@@ -31,6 +31,10 @@ LICENCES = {
               "skal lisenstaker lenke til både denne lisensen og til kilden til informasjonen. […] Er informasjonen endret skal lisenstaker tydelig "
               "angi at endringer er blitt gjort av lisenstaker. […] Lisenstaker skal ikke bruke informasjonen på en måte som fremstår som villedende, "
               "og heller ikke fordreie eller uriktig fremstille informasjonen."),
+    # What the publisher's metadata links to as "noConditionsApply", a value of the EU's code list for them.
+    "no conditions apply": dict(
+        url="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply", lang="en",
+        terms="No conditions apply to access and use."),
     "ODbL 1.0": dict(
         url="https://opendatacommons.org/licenses/odbl/summary/", lang="en",
         terms="You must attribute any public use of the database, or works produced from the database, in the manner specified in the ODbL."),

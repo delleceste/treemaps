@@ -52,6 +52,10 @@ So for a European country the work is usually step 2 only.
    or in a zip; `query` joins the tables of a GeoPackage where the species are in one of their own;
    `join` does it for a shapefile with a separate table. For other formats, such as Esri's File Geodatabase, `sql` says what
    `ogr2ogr` takes from them; neighbouring areas alike in all its columns are made one.
+   or in a zip; `query` joins the tables of a GeoPackage where the species are in one of their own. `joined` makes one wood of small neighbouring stands of a type.
+   or in a zip; `query` joins the tables of a GeoPackage where the species are in one of their own.
+   `join` does it for a shapefile with a separate table.
+   or in a zip; `query` joins the tables of a GeoPackage where the species are in one of their own. `by_hand` marks files behind a login.
 4. **Load** with `python -m treemaps.import_woods NAME`. Other maps in the file stay. Give the number of woods, and the share of the wooded area with a species.
    For a large country load into a copy of `data/woods.sqlite` first. France took 11 minutes.
 5. **Check**: areas against the official hectares, random points against the original outlines, no gap or doubling at borders, tiles not much over 150 kB zipped (41 of Spain are, up to 354 kB: leaving out the smallest woods would hide up to a third of the area).
@@ -91,6 +95,7 @@ kill $(cat data/service.pid)
 | China | loaded: 774,897 records of 1,050 genera, key `0026638-261214114630708`. Mostly specimens, piled on the middles of counties and mountains; 208 genera given leaves | no open map found in a first search |
 | France | loaded | loaded, 1,679,640 woods. See below |
 | Spain | loaded | loaded, 911,270 woods. See below |
+| Finland | loaded | described and tried on five of 19 files, not loaded yet. See below |
 | Slovakia | loaded | loaded, 458,407 woods. See below |
 | Norway | loaded | described and tried on the whole country, 1,804,297 woods, not in the live file yet. See below |
 | Slovenia | loaded | Doubtful. See below |
@@ -98,10 +103,12 @@ kill $(cat data/service.pid)
 | Belarus | loaded | Nothing open. The official map of stands is paid for and may not be passed on. See below |
 | Bulgaria | loaded | Not loaded: the map is very good, but nothing allows its reuse yet. The user can ask the forest agency. See below |
 | Moldova | loaded, but only 815 squares | Not loaded: the official map has species for its 89,635 areas (bare ones have none), but the forest catalogue record says "Cu drept de autor". One letter may settle it. See below |
+| Czechia | loaded | open map found and described, not loaded: **the user has to download 14 files, which needs an account**. See below |
 | Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec described and tried on three of 60 sheets, not loaded yet. See below |
 | Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
 | Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
+| Romania | loaded | described and tried on the whole country: 36,195 woods, in some protected areas only. See below |
 | Other European countries | loaded | not looked at yet |
 
 ### France: BD Forêt V2, IGN
@@ -128,6 +135,25 @@ kill $(cat data/service.pid)
   from three regions; twelve known places on both sides of the French border.
 - Newer for the País Vasco: its own map of 2024, CC BY 4.0 (<https://opendata.euskadi.eus/catalogo/-/mapa-forestal-del-pais-vasco/>). It would have to replace the MFE25 there, not join it.
 
+### Finland: metsävarakuviot, Suomen metsäkeskus
+
+- `python -m treemaps.import_woods finland`: 19 files, one per province (two for Lapland, none for Åland), 21.8 GB zipped. They are made anew every week: change the date in the credit when
+  loading. One is unpacked at a time, the largest to about 6 GB.
+- CC BY 4.0, from the [product description](https://www.metsakeskus.fi/sites/default/files/document/tietotuotekuvaus-metsavarakuviot.pdf): "Metsäkeskuksen avoin metsä- ja luontotieto
+  julkaistaan Creative Commons Nimeä 4.0 lisenssillä (CC BY 4.0). Lisenssin kohteena olevia aineistoja voi käyttää vapaasti kaikin mahdollisin tavoin, edellyttäen, että aineiston lähde
+  mainitaan. Lisäksi on merkittävä, jos aineistoon on tehty muutoksia."
+- 12,967,466 stands of 1.4 hectares on average. Those of the same trees whose middles lie in the same square of 4 km become one wood (`joined`). That halves the file (Kanta-Häme: 49 MB instead of
+  104), and small stands no longer vanish when zoomed out: at zoom 7, 36% of the area of spruce is drawn instead of 14%.
+- The species are codes, with cubic metres for each layer of trees. Named are the main species and those with a fifth of the timber or more. "Lehtipuu" (broadleaved tree), larch, fir,
+  willow and "sembramänty" (*Pinus cembra* or *P. sibirica*) name none. Of the area tried 98% names a species, but birches nearly always go as "lehtipuu", present in 28% of it.
+- Left out: open ground just felled, and land that hardly grows trees (joutomaa).
+- Checked on five provinces, 2.4 million stands: stated and measured hectares agree (0 of 24,804 samples off by 5%); the area is that of the land not owned by the state (Lapland 2.81 million
+  hectares against 2.78); pine, spruce and broadleaved lead on 29, 61 and 10% in Kanta-Häme, against 31, 54 and 14% in the national inventory; 45 points against the publisher's map service.
+- **State forests**: the forestry company's stands are not open. For protected areas Metsähallitus calls its
+  [biotope map](https://www.metsa.fi/maat-ja-vedet/paikkatieto/suojelualueiden-biotooppikuviot/) open: 2.3 million hectares with pine, spruce, birch or mountain birch as main tree.
+  But it names no licence, only "Lähde: Metsähallitus", and a [state catalogue](https://ckanfeo.ymparisto.fi/dataset/biotooppikuviot) forbids passing on a map of the same name.
+  Ask Metsähallitus for the terms before loading it.
+- The multi-source inventory of Luke covers all of Finland, but is a raster.
 ### Slovakia: forest stands (JPRL) of the Národné lesnícke centrum (NLC)
 
 - `python -m treemaps.import_woods slovakia`: two files, 436 MB, three minutes. The outlines are in one, the trees in another, a table of the storeys of each stand; `join` in the `Source` brings
@@ -251,6 +277,45 @@ kill $(cat data/service.pid)
   geoportal.md is not the State's: the name is for sale.
 - **Observations**: our export leaves out next to nothing that is open and placed on the map: GBIF now has 1,242 such records of the tree genera asked for in Europe, we hold 1,222. Left out by our rules: 767 under CC BY-NC, 715 of them
   from iNaturalist, and 2,101 open ones without coordinates, mostly herbarium sheets and seed-bank lists. No forest inventory was seen among the largest data sets.
+### Czechia: Konsolidovaná vrstva ekosystémů 2025 (KVES), AOPK ČR
+
+- **To load it**: make an account at <https://idm.nature.cz/idm/#/registration>, open <https://data.nature.cz/ds/145>, "stáhnout data", tab "Kraje", put the 14 zips in `data/`, then
+  `python -m treemaps.import_woods czechia`. The site calls the map open data, but each file leads to a login. Its viewing service (`gis.nature.cz`) could be asked for the same
+  areas; that would go around the login, so only class totals and 12 small samples were read there.
+- CC BY 4.0, from that page: "Tato datová sada poskytovaná Agenturou ochrany přírody a krajiny České republiky podléhá licenci Creative Commons Uveďte původ 4.0 Mezinárodní.
+  Pro uvedení původu použijte označení: (c) AOPK ČR".
+- A map of the whole country in 44 classes, made by the nature agency from its habitat mapping, the forest institute's stand types, ZABAGED and others. 3.6 million areas and 3.02 million
+  hectares are woods or dwarf pine. Classes that name a tree cover 1.31 million hectares, 43%: spruce 796,000, natural beech 281,000, Scots pine 233,000, dwarf pine 2,100.
+  The dominant trees are in the [description of the 2022 edition](https://webgis.nature.cz/publicdocs/opendata/kves/Konsolidovana_vrstva_ekosystemu_2022_popis.pdf); none was found for 2025.
+- **"Bučiny nepřírodní" (471,000 ha) are mostly not beech today.** On the forest institute's map of stand types, 64% of 468 sample points in them were spruce, 21% beech, maple or cherry. All beech
+  in the country is 262,057 ha in the [ministry's report for 2024](https://mze.gov.cz/public/portal/mze/-a85392---35AYJG9Z/zprava-o-stavu-lesa-a-lesniho-hospodarstvi-cr-v-roce-2024), table 4.3.1.
+  So that class names no tree. The same test agreed for managed spruce (95% of 790 points), managed pine (94% of 48) and natural dry pine (98% of 58), less for natural spruce
+  (86% of 73) and natural beech (54% of 355 beech, maple or cherry). Counted are points whose colour could be told, in 12 squares of 1.6 km, so these shares are rough.
+- Still to check with the files: that they have the column `KOD`, as the service does; whether woods at the border of two regions are in both files; load time and size, with
+  twice as many areas as France. After loading, add Czechia to `README.md` and to "Pale areas" in `web/index.html`, and say there that a wood called "Bučiny nepřírodní" may be of spruce.
+- Better, but not open: **the forest institute's stand types** (NLI, formerly ÚHÚL; "Druhová skladba" in <https://ga.nli.gov.cz/DsNli/Iles/>), polygons from the forest plans with the share of each group of
+  trees, where spruce, fir and Scots pine are groups of one species. No licence found: its service has empty fields for the terms. The user could ask NLI for them, and for leave to reuse them commercially
+  with credit, with the form on <https://nli.gov.cz/portfolio/poskytovani-dat/>. Its listed WMS services (site types, felling, health) name no species of today's stands.
+- Also CC BY 4.0 and behind the same login: the [habitat mapping](https://data.nature.cz/ds/21) itself, natural woods by habitat type, more detailed than KVES and updated in December 2026. It has no managed woods to speak of.
+### Romania: habitats in the management plans of protected areas, Ministry of Environment
+
+- `python -m treemaps.import_woods romania`: 38 pages, 54 MB, two minutes to download and six to load. The ministry's INSPIRE service `HB_planManagement_view` (version of April 2024)
+  gives polygons with a habitat code of the EU's directive. Only some protected areas: 1.06 million of the 7.04 million hectares of forest (national inventory, 2013-2018).
+  The service has nothing for Bucegi, Retezat, Semenic, Letea or Babadag.
+- Terms: the [record on geoportal.gov.ro](https://geoportal.gov.ro/metadata_manager_v2/rest/metadata/item/1686212590648r8144069666490401/html) links to the EU's "noConditionsApply": "No conditions
+  apply to access and use." The download service (WFS) says the same: "Fees: no conditions apply", "AccessConstraints: None". No credit is asked for; we give it. There is no page of terms with a named licence.
+- What names species: the ministry's names of the habitats, without the trees that such a wood may lack according to the national guide of 2014 (address in `woods_sources.py`). 90% of the area.
+  *Quercus robur* in the mixed riverside woods (91F0) and *Tilia tomentosa* (91Z0, not in the guide) rest on the name alone. The largest without:
+  91M0 (65,932 ha, "pure or mixed" Turkey, sessile or Hungarian oak) and 92A0 (19,581 ha, white willow or white or black poplar).
+- A second table has finer names for about 1,000 areas of 9130, 9110, 91M0 and others (such as beech with hornbeam); they are not used.
+- Not loaded: thickets of tamarisk (92D0), and heaths, scrub and mountain pine, whose codes do not start with 9.
+- Checked: all 37,641 areas there and different; outlines within 0.1% of the stated hectares for 98% of those over half a hectare; 781 of 792 random points with the
+  same type as in the original; the beech wood of Luncavița, the black pines of Domogled and the spruces of Ceahlău where they should be. 1,335 areas that come twice are loaded once. Others
+  still overlap in part, mostly with the same type: about 0.3% of the area. Not looked at in a browser.
+- Not usable: the "Forest Map of Romania" by ecosystem types of INCDS Marin Drăcea (1:100,000, images of 2000) and its map of lime and black locust woods have only a description on
+  geoportal.gov.ro, with "otherRestrictions" and no address of the data; ask INCDS. The national inventory (<https://roifn.ro/site/date-brute/>) gives sample plots by county since cycle IV, not
+  outlines; it asks to be cited, but names no licence, and the page ends with "Toate drepturile rezervate". geo-spatial.org lists no
+  forest map. data.gov.ro was closed for maintenance on 30 December 2026: look there again.
 
 ### Québec: Carte écoforestière à jour, MRNF
 
@@ -258,6 +323,7 @@ kill $(cat data/service.pid)
   <https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations>. South of the 52nd parallel, public and private land; cities are blank.
 - The species are in a table of their own, with their share of the basal area by storey. The importer takes the main storey, and the species with 20% or more. Codes for
   groups ("épinettes", "peupliers", "feuillus indéterminés") name none. A few old stands (inventory 3) have only a group code of another kind, and name none.
+- Neighbouring stands of the same type and trees are joined within squares of 4 km, as in Finland: on three sheets 243,007 stands became 85,146 woods.
 - Checked on sheet 31G: 147 random points against the original read with GDAL, all with the same species.
 
 ### Russia (looked at on 30 December 2026)

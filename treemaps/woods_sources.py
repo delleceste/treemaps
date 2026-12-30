@@ -13,6 +13,7 @@ from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import quote
 
 # ---- from Italian names to species ----
 
@@ -129,6 +130,8 @@ class Source:
     join: tuple | None = None            # for shapefiles whose trees are in a table of their own: (attribute, URL, name in data/, path -> {attribute: more attributes})
     query: str | None = None             # for GeoPackages with several tables: what to select, {sheet} being the end of the file's name
     sql: str = ""           # for files that Python cannot read: what ogr2ogr takes from them, before it joins neighbours that are alike
+    joined: bool = False    # small neighbouring areas of one type become one wood: `query` gives their area and `square`, and those of a square are joined
+    by_hand: bool = False   # the files need a login: the user downloads them from `page`
 
 
 def tidy(text):
@@ -331,15 +334,26 @@ Juglans nigra noyer noir; OA Ulmus americana orme d’Amérique; OO Ulmus rubra 
 virginiana ostryer de Virginie; PA Populus balsamifera peuplier baumier; PB Pinus strobus pin blanc; PC Pinus rigida pin rigide; PD Populus
 grandidentata peuplier à grandes dents; PG Pinus banksiana pin gris; PL Populus deltoides peuplier deltoïde; PR Pinus resinosa pin rouge; PS
 Pinus sylvestris pin sylvestre; PT Populus tremuloides peuplier faux-tremble; PU Tsuga canadensis pruche du Canada; SB Abies balsamea sapin
-baumier; TA Tilia americana tilleul d’Amérique; TO Thuja occidentalis thuya occidental""".split(";"))}
+baumier; TA Tilia americana tilleul d’Amérique; TO Thuja occidentalis thuya occidental""".replace("\n", " ").split(";"))}
 QUEBEC_GROUPS = dict(item.split(None, 1) for item in """
 CH chênes; EP épinettes; ER érables; FH feuillus de stations humides; FI feuillus intolérants à l’ombre; FN feuillus non commerciaux; FR
 frênes; FT feuillus tolérants à l’ombre; FX feuillus indéterminés; FZ feuillus reboisés; OR ormes; PE peupliers; PH peuplier hybride; PI
-pins; RX résineux indéterminés; RZ résineux reboisés; SE sapin baumier et épinette blanche""".split(";"))
+pins; RX résineux indéterminés; RZ résineux reboisés; SE sapin baumier et épinette blanche""".replace("\n", " ").split(";"))
 QUEBEC_COVER = dict(R="résineux", M="mélangé", F="feuillu")
 QUEBEC_SHEETS = """
 11M 11N 12E 12F 12K 12L 12M 12N 21E 21K 21L 21M 21N 21O 22A 22B 22C 22D 22E 22F 22G 22H 22I 22J 22K 22L 22M 22N 22O 22P 23B 23C 31A 31B 31F
 31G 31H 31I 31J 31K 31L 31M 31N 31O 31P 32A 32B 32C 32D 32E 32F 32G 32H 32I 32J 32K 32L 32N 32O 32P""".split()
+
+
+# Without a type of cover it is water, open ground, or a wood felled or burnt that has not grown back. For `square` see Finland's.
+QUEBEC_STANDS = """
+SELECT q.*, p.geom FROM (
+  SELECT p.fid AS number, CAST((b.minx + b.maxx) / 8000 + 1000 AS INTEGER) * 10000 + CAST((b.miny + b.maxy) / 8000 + 1000 AS INTEGER) AS square,
+    p.type_couv, p.superficie AS area, e.trees
+  FROM pee_maj_{sheet} p JOIN rtree_pee_maj_{sheet}_geom b ON b.id = p.fid
+  LEFT JOIN (SELECT geoc_maj, etage, group_concat(essence || ':' || st_ess_pc) AS trees FROM essence_maj_{sheet} GROUP BY 1, 2) e
+    ON e.geoc_maj = p.geoc_maj AND e.etage = coalesce(p.et_domi, 'SUP')
+  WHERE p.type_couv IS NOT NULL ORDER BY square LIMIT -1) q CROSS JOIN pee_maj_{sheet} p ON p.fid = q.number"""
 
 
 def quebec_shares(row):
@@ -359,6 +373,49 @@ def trees_quebec(name, row):
     """The species with a fifth of the stand or more. SE is stated as two species, balsam fir and white spruce, without the share of each."""
     codes = [part for code, share in quebec_shares(row) if share >= 20 for part in (("SB", "EB") if code == "SE" else (code,))]
     return list(dict.fromkeys(QUEBEC[code][0] for code in codes if code in QUEBEC))
+
+
+# Finland gives the species of each stand by code, from the list at https://koodistot.suomi.fi/codescheme;registryCode=metsarek;schemeCode=paapuulaji-v_1_0
+# None: groups and genera. "Lehtipuu", any broadleaved tree, is what laser scanning tells of birches and aspens. "Sembramänty" is
+# Pinus cembra by name, but most of those planted in Finland are Pinus sibirica.
+FINLAND = {
+    "1": ("mänty", "Pinus sylvestris"), "2": ("kuusi", "Picea abies"), "3": ("rauduskoivu", "Betula pendula"), "4": ("hieskoivu", "Betula pubescens"),
+    "5": ("haapa", "Populus tremula"), "6": ("harmaaleppä", "Alnus incana"), "7": ("tervaleppä", "Alnus glutinosa"), "8": ("muu havupuu", None),
+    "9": ("muu lehtipuu", None), "10": ("douglaskuusi", "Pseudotsuga menziesii"), "11": ("kataja", "Juniperus communis"),
+    "12": ("kontortamänty", "Pinus contorta"), "13": ("kynäjalava", "Ulmus laevis"), "14": ("lehtikuusi", None), "15": ("metsälehmus", "Tilia cordata"),
+    "16": ("mustakuusi", "Picea mariana"), "17": ("paju", None), "18": ("pihlaja", "Sorbus aucuparia"), "19": ("pihta", None), "20": ("raita", "Salix caprea"),
+    "21": ("saarni", "Fraxinus excelsior"), "22": ("sembramänty", None), "23": ("serbiankuusi", "Picea omorika"), "24": ("tammi", "Quercus robur"),
+    "25": ("tuomi", "Prunus padus"), "26": ("vaahtera", "Acer platanoides"), "27": ("visakoivu", "Betula pendula"), "28": ("vuorijalava", "Ulmus glabra"),
+    "29": ("lehtipuu", None), "30": ("havupuu", None)}
+FINLAND_FILES = """Etelä-Karjala Etelä-Pohjanmaa Etelä-Savo Kainuu Kanta-Häme Keski-Pohjanmaa Keski-Suomi Kymenlaakso Lappi_E Lappi_P Pirkanmaa Pohjanmaa
+Pohjois-Karjala Pohjois-Pohjanmaa Pohjois-Savo Päijät-Häme Satakunta Uusimaa Varsinais-Suomi""".split()   # there is none for Åland
+FINNISH = dict(FINLAND.values())
+# The trees of today (class 2) and their cubic metres by species, without undergrowth (storey 2) and trees spared at felling (4).
+# `square` numbers the squares of 4 km. The outlines are read last (LIMIT -1 keeps SQLite from changing that), so that only short rows are sorted.
+FINLAND_STANDS = """
+SELECT q.*, s.area, s.geometry FROM (
+  SELECT s.id AS number, CAST((b.minx + b.maxx) / 8000 AS INTEGER) * 10000 + CAST((b.miny + b.maxy) / 8000 AS INTEGER) AS square,
+    g.maingroup, t.developmentclass, t.maintreespecies,
+    (SELECT group_concat(r.treespecies || ':' || r.volume, ' ') FROM treestratum r
+     WHERE r.treestandid = t.treestandid AND ifnull(r.storey, '') NOT IN ('2', '4') AND r.volume > 0) AS volumes
+  FROM stand s JOIN rtree_stand_geometry b ON b.id = s.id JOIN treestand t ON t.standid = s.standid AND t.treestandclass = '2'
+  LEFT JOIN growthplacedata g ON g.standid = s.standid ORDER BY square LIMIT -1) q CROSS JOIN stand s ON s.id = q.number"""
+
+
+def read_finland(row):
+    """The main species, then those with a fifth of the timber or more, by their share."""
+    # 1 and 2 are forest land and poorly growing forest land. A0: open, felled and not yet grown again.
+    if row["maingroup"] not in ("1", "2") or row["developmentclass"] == "A0" or not row["maintreespecies"]:
+        return None
+    volumes = defaultdict(float)
+    for code, volume in (item.split(":") for item in (row["volumes"] or "").split()):
+        volumes[code] += float(volume)
+    much = sorted((c for c in volumes if volumes[c] * 5 >= sum(volumes.values())), key=lambda c: -volumes[c])
+    return ", ".join(dict.fromkeys(FINLAND[c][0] for c in (row["maintreespecies"], *much))).capitalize(), ""
+
+
+def trees_finland(name, row):
+    return list(dict.fromkeys(FINNISH[n] for n in name.lower().split(", ") if FINNISH[n]))
 
 
 # Slovakia: the codes of trees in forest management plans, table 3 of <https://khulag.tuzvo.sk/sites/default/files/ciselniky_pouzivane_pri_vyhotovovani_psl.pdf>.
@@ -441,6 +498,59 @@ def trees_norway(name, row):
     return ["Picea abies"] * bool(spruce and native) + ["Pinus sylvestris"] * bool(pine)
 
 
+# Czechia: the woods among the 44 classes of its map of ecosystems, by code, and the tree that the class means. The publisher's description of the 2022
+# edition names the dominant tree of the natural ones. "Nepřírodní" are the managed woods. "Bučiny nepřírodní" names no tree on purpose: at sample points
+# most of them were spruce on the forest institute's map. Oak and hornbeam, ravine, floodplain and bog woods have several trees.
+CZECHIA = {code: (name, trees) for code, name, *trees in (
+    ("D111", "Bory nepřírodní", "Pinus sylvestris"), ("D112", "Bučiny nepřírodní"), ("D113", "Doubravy a dubohabřiny nepřírodní"),
+    ("D114", "Lužní a mokřadní lesy nepřírodní"), ("D115", "Porosty exotických dřevin"), ("D116", "Smrčiny nepřírodní", "Picea abies"),
+    ("D117", "Les nepřírodní - neurčeno"), ("D121", "Lužní a mokřadní lesy přírodní"), ("D122", "Doubravy a dubohabřiny přírodní"),
+    ("D123", "Suťové lesy přírodní"), ("D124", "Bučiny přírodní", "Fagus sylvatica"), ("D125", "Suché bory přírodní", "Pinus sylvestris"),
+    ("D126", "Smrčiny přírodní", "Picea abies"), ("D127", "Rašelinné lesy přírodní"), ("D211", "Kosodřevina přírodní", "Pinus mugo"),
+    ("D221", "Kosodřevina nepůvodní", "Pinus mugo"))}
+CZECHIA_REGIONS = """Jihocesky Jihomoravsky Karlovarsky Kralovehradecky Liberecky Moravskoslezsky Olomoucky Pardubicky Plzensky Stredocesky Ustecky
+Zlinsky""".split()
+
+
+# Romania: habitats mapped for the management plans of protected areas, by code of the EU's Habitats Directive. The names are the official Romanian ones.
+# A tree is listed if the ministry's own name of the habitat has it, unless the national guide says that such a wood may be without (Ghid sintetic de
+# monitorizare, 2014, https://ibiol.ro/posmediu/pdf/Ghiduri/). It does not describe 91Z0. So none for 91M0, "pure or mixed" of three oaks, nor for 92A0 and 91E0, of willows, poplars or alders; beech
+# alone for 9150, which may have fir; and for 91Y0 the hornbeam, as its oaks differ. 92D0 is not here: thickets of tamarisk.
+ROMANIA = {code: (name, trees) for code, name, *trees in (item.strip().split(" | ") for item in """
+9110 | Păduri de fag de tip Luzulo-Fagetum | Fagus sylvatica;
+9130 | Păduri de fag de tip Asperulo-Fagetum | Fagus sylvatica;
+9150 | Păduri medio-europene de fag din Cephalanthero-Fagion | Fagus sylvatica;
+9160 | Păduri cu stejar pedunculat sau stejar subatlantic și medioeuropean și cu Carpinion betuli;
+9170 | Păduri de stejar cu carpen de tip Galio-Carpinetum | Quercus petraea | Carpinus betulus;
+9180 | Păduri din Tilio-Acerion pe versanți abrupți, grohotișuri și ravene | Acer pseudoplatanus | Fraxinus excelsior | Ulmus glabra;
+91AA | Vegetație forestieră ponto-sarmatică cu stejar pufos | Quercus pubescens;
+91D0 | Turbării cu vegetație forestieră;
+91E0 | Păduri aluviale cu Alnus glutinosa și Fraxinus excelsior (Alno-Padion, Alnion incanae, Salicion albae);
+91F0 | Păduri ripariene mixte cu Quercus robur, Ulmus laevis, Fraxinus excelsior sau Fraxinus angustifolia | Quercus robur;
+91H0 | Vegetație forestieră panonică cu Quercus pubescens | Quercus pubescens;
+91I0 | Vegetație de silvostepă eurosiberiană cu Quercus spp.;
+91K0 | Păduri ilirice de Fagus sylvatica (Aremonio-Fagion) | Fagus sylvatica;
+91L0 | Păduri ilirice de stejar cu carpen (Erythronio-Carpinion) | Quercus petraea;
+91M0 | Păduri balcano-panonice de cer și gorun;
+91Q0 | Păduri relictare cu Pinus sylvestris pe substrate calcaroase | Pinus sylvestris;
+91V0 | Păduri dacice de fag (Symphyto-Fagion) | Fagus sylvatica;
+91X0 | Păduri dobrogene de fag;
+91Y0 | Păduri dacice de stejar și carpen | Carpinus betulus;
+91Z0 | Păduri de tei argintiu specifice zonei Moesice | Tilia tomentosa;
+9260 | Păduri de Castanea sativa | Castanea sativa | Quercus petraea;
+92A0 | Zăvoaie cu Salix alba și Populus alba;
+9410 | Păduri acidofile de Picea abies din regiunea montană (Vaccinio-Piceetea) | Picea abies;
+9420 | Păduri de Larix decidua și/sau Pinus cembra din regiunea montană;
+9530 | Vegetație forestieră sub-mediteraneeană cu endemitul Pinus nigra ssp. banatica | Pinus nigra
+""".split(";"))}
+ROMANIA_AREAS = 37641   # with a code that starts with 9, as counted by the service
+
+
+def read_romania(row):
+    code = row["id_localid"]
+    return (ROMANIA[code][0], "") if code in ROMANIA else None
+
+
 def by_name(trees):
     """For the maps whose species follow from the type alone."""
     return lambda name, row: trees(name)
@@ -517,11 +627,12 @@ SOURCES = dict(
         "https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations",
         [("https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/DONNEES_FOR_ECO_SUD/Cartes_ecoforestieres_perturbations/02-Donnees/Decoupage250K/"
           f"{sheet}/CARTE_ECO_MAJ_{sheet}_GPKG.zip", f"CARTE_ECO_MAJ_{sheet}_GPKG.zip") for sheet in QUEBEC_SHEETS],
-        32198, "", read_quebec, trees_quebec, lambda row: row["superficie"], area="CA",
-        # Without a type of cover it is water, open ground, or a wood felled or burnt that has not grown back.
-        query="""SELECT p.geom, p.type_couv, p.superficie, group_concat(e.essence || ':' || e.st_ess_pc) AS trees
-                 FROM pee_maj_{sheet} p LEFT JOIN essence_maj_{sheet} e ON e.geoc_maj = p.geoc_maj AND e.etage = coalesce(p.et_domi, 'SUP')
-                 WHERE p.type_couv IS NOT NULL GROUP BY p.fid"""),
+        32198, "", read_quebec, trees_quebec, lambda row: row["area"], area="CA", joined=True, query=QUEBEC_STANDS),
+    finland=Source(
+        12, "Finland", 2026, "Sisältää Suomen metsäkeskuksen metsävarakuviot-aineistoa 12/2026 (CC BY 4.0)",
+        "https://www.metsakeskus.fi/fi/metsa-ja-luontotieto/rajapinnat-ja-paikkatietoaineistot/paikkatietoaineistot",
+        [(f"https://avoin.metsakeskus.fi/aineistot/MV/Maakunta/MV_{quote(name)}.zip", f"finland-{name}.zip") for name in FINLAND_FILES],
+        3067, "", read_finland, trees_finland, lambda row: row["area"], area="FI", query=FINLAND_STANDS, joined=True),
     slovakia=Source(
         19, "Slovakia", 2025, "Národné lesnícke centrum, JPRL a opis lesných porastov 2025 (CC BY 4.0)",
         "https://data.slovensko.sk/datasety/2896fcca-3332-4d1a-a2bc-fd11c21ac538",
@@ -536,4 +647,17 @@ SOURCES = dict(
         [(f"https://kart8.nibio.no/uttak_Download/sr16/{c}_{dict([('18', 25833), ('55', 25833), ('56', 25835)]).get(c, 25832)}_sr16_gdb.zip", f"sr16-{c}.gdb.zip")
          for c in NORWAY_COUNTIES],
         3035, "", lambda row: (NORWAY_KINDS[row["treslag"]], ""), trees_norway, area="NO", sql=NORWAY),
+    czechia=Source(
+        18, "Czechia", 2025, "© AOPK ČR, Konsolidovaná vrstva ekosystémů 2025 (CC BY 4.0)", "https://data.nature.cz/ds/145",
+        [(f"https://data.nature.cz/ds/145/download/kraj/{name}_KVES_2025.zip", f"{name}_KVES_2025.zip")
+         for name in [*(f"{region}Kraj" for region in CZECHIA_REGIONS), "Praha", "Vysocina"]],
+        5514, "Krovak_East_North", lambda row: (CZECHIA[row["kod"]][0], "") if row["kod"] in CZECHIA else None,
+        lambda name, row: CZECHIA[row["kod"]][1], area="CZ", by_hand=True),
+    romania=Source(
+        21, "Romania", 2024, "Ministerul Mediului, Apelor și Pădurilor, România, habitats in the management plans of protected areas, 2024 (no conditions apply)",
+        "https://geoportal.gov.ro/metadata_manager_v2/rest/metadata/item/1686212590648r8144069666490401/html",
+        [("https://inspire.mmap.ro/server/rest/services/INSPIRE/HB_planManagement_view/MapServer/1/query?f=json&where=id_localid+LIKE+%279%25%27"
+          f"&outFields=objectid,id_localid&orderByFields=objectid&outSR=3035&geometryPrecision=1&resultRecordCount=1000&resultOffset={start}",
+          f"romania-habitate-{start:05}.json") for start in range(0, ROMANIA_AREAS, 1000)],
+        3035, "", read_romania, lambda name, row: ROMANIA[row["id_localid"]][1], area="RO"),
 )

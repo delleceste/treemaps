@@ -724,7 +724,7 @@ def test_sources_are_told_apart():
     sources = woods_sources.SOURCES.values()
     files = [name for s in sources for _, name in s.files]
     assert len({s.number for s in sources}) == len({s.credit for s in sources}) == len(sources) and len(set(files)) == len(files)
-    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)", "(Licence Ouverte 2.0)", "(NLOD 1.0)")) for s in sources)
+    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)", "(Licence Ouverte 2.0)", "(no conditions apply)", "(NLOD 1.0)")) for s in sources)
 
 
 def ring(west, south, east, north, clockwise=True):
@@ -925,6 +925,35 @@ def test_spain_names_up_to_three_species_and_no_groups():
     assert len(spain.files) == sum(-(-n // 5000) for n in woods_sources.SPAIN_WOODS.values()) and sum(woods_sources.SPAIN_WOODS.values()) == 911383
 
 
+def test_romania_names_only_the_trees_of_every_wood_of_a_habitat(tmp_path):
+    romania = woods_sources.SOURCES["romania"]
+
+    def trees(code):
+        row = dict(id_localid=code)
+        return romania.read(row) and romania.trees(romania.read(row)[0], row)
+
+    assert trees("91V0") == ["Fagus sylvatica"] and trees("9170") == ["Quercus petraea", "Carpinus betulus"]
+    assert trees("91M0") == trees("92A0") == trees("9420") == [] and trees("92D0") is None   # one oak or another; willow or poplar; "și/sau"; shrubs
+    assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", t) for _, named in woods_sources.ROMANIA.values() for t in named)
+    assert romania.files[-1][1] == "romania-habitate-37000.json"
+
+    square = [[5400000, 2600000], [5400000, 2601000], [5401000, 2601000], [5401000, 2600000], [5400000, 2600000]]
+    page = dict(spatialReference=dict(wkid=3035), features=[
+        dict(attributes=dict(objectid=1, id_localid="9410"), geometry=dict(rings=[square])), dict(attributes=dict(objectid=2, id_localid="9410"))])
+
+    def load(**changes):
+        (tmp_path / "x.json").write_text(json.dumps(page | changes))
+        return import_woods.load(tmp_path / "woods.sqlite", [(romania, import_woods.areas_of(dataclasses.replace(romania, files=[("", "x.json")]), tmp_path))])
+
+    assert load() == dict(Romania=dict(woods=1, hectares=100, with_trees=1, hectares_with_trees=100, empty=1, unknown={}))
+    for wrong, changes in (("full", dict(exceededTransferLimit=True)), ("EPSG", dict(spatialReference=dict(wkid=4258)))):
+        with pytest.raises(ValueError, match=wrong):
+            load(**changes)
+    (tmp_path / "x.json").write_text('{"error": {"code": 500}}')
+    with pytest.raises(ValueError, match="no areas"):
+        list(import_woods.areas_of(dataclasses.replace(romania, files=[("", "x.json")]), tmp_path))
+
+
 def test_quebec_joins_the_species_of_the_main_storey(tmp_path):
     quebec = woods_sources.SOURCES["quebec"]
     db = sqlite3.connect(tmp_path / "CARTE_ECO_MAJ_31G.gpkg")
@@ -932,10 +961,12 @@ def test_quebec_joins_the_species_of_the_main_storey(tmp_path):
         INSERT INTO gpkg_contents VALUES('pee_maj_31g', 'features', 32198), ('meta_maj_31g', 'features', 32198), ('essence_maj_31g', 'attributes', 0);
         INSERT INTO gpkg_geometry_columns VALUES('pee_maj_31g', 'geom', 32198), ('meta_maj_31g', 'geom', 32198);
         CREATE TABLE pee_maj_31g(fid INTEGER PRIMARY KEY, geom, geoc_maj, type_couv, et_domi, superficie);
+        CREATE VIRTUAL TABLE rtree_pee_maj_31g_geom USING rtree(id, minx, maxx, miny, maxy);
         CREATE TABLE essence_maj_31g(geoc_maj, etage, essence, st_ess_pc);
         INSERT INTO pee_maj_31g VALUES(1, x'00', 'a', 'M', NULL, 5), (2, x'00', 'b', 'F', 'INF', 6), (3, x'00', 'c', NULL, NULL, 7), (4, x'00', 'd', 'R', NULL, 8);
         INSERT INTO essence_maj_31g VALUES('a', 'SUP', 'ES', 30), ('a', 'SUP', 'PU', 60), ('a', 'SUP', 'BJ', 10), ('a', 'INF', 'HG', 100),
-            ('b', 'SUP', 'BP', 100), ('b', 'INF', 'EO', 100), ('d', 'SUP', 'RX', NULL)""")
+            ('b', 'SUP', 'BP', 100), ('b', 'INF', 'EO', 100), ('d', 'SUP', 'RX', NULL);
+        INSERT INTO rtree_pee_maj_31g_geom SELECT fid, 9000 * fid, 9000 * fid + 9, -500000, -499990 FROM pee_maj_31g""")
     db.close()
     with zipfile.ZipFile(tmp_path / "CARTE_ECO_MAJ_31G_GPKG.zip", "w") as z:
         z.write(tmp_path / "CARTE_ECO_MAJ_31G.gpkg", "CARTE_ECO_MAJ_31G.gpkg")
@@ -944,8 +975,55 @@ def test_quebec_joins_the_species_of_the_main_storey(tmp_path):
         ("Peuplement mélangé à pruche du Canada", ["Tsuga canadensis", "Acer saccharum"], 5), ("Peuplement feuillu à érable rouge", ["Acer rubrum"], 6), ("Peuplement résineux", [], 8)]
     assert quebec.trees("x", dict(trees="SE:70,EP:30")) == ["Abies balsamea", "Picea glauca"]
     assert len(quebec.files) == 60 and not set(woods_sources.QUEBEC) & set(woods_sources.QUEBEC_GROUPS)
-    assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) for name, _ in woods_sources.QUEBEC.values())
+    assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) and "\n" not in french for name, french in woods_sources.QUEBEC.values())
     assert not [p for p in tmp_path.iterdir() if p.is_dir()]   # the unpacked map is gone
+
+
+def test_finland_names_the_main_species_and_those_with_a_fifth_of_the_timber():
+    finland = woods_sources.SOURCES["finland"]
+    assert len({name for _, name in finland.files}) == 19
+
+    def wood(main, volumes, group="1", stage="03"):
+        kind = finland.read(dict(maintreespecies=main, volumes=volumes, maingroup=group, developmentclass=stage))
+        return kind and (kind[0], finland.trees(kind[0], {}))
+
+    assert wood("1", "1:45 2:10 2:10 29:20 3:15") == ("Mänty, kuusi, lehtipuu", ["Pinus sylvestris", "Picea abies"])
+    assert wood("2", "1:80 2:20") == ("Kuusi, mänty", ["Picea abies", "Pinus sylvestris"]) and wood("3", None) == ("Rauduskoivu", ["Betula pendula"])
+    assert wood("29", "29:90 1:10") == ("Lehtipuu", []) and wood("27", "27:5 3:5") == ("Visakoivu, rauduskoivu", ["Betula pendula"])
+    assert wood("1", "1:9", group="3") is wood("1", "1:9", stage="A0") is wood(None, None) is None
+
+
+def test_neighbouring_stands_of_a_type_become_one_wood(tmp_path):
+    """Three stands in a row: pine, pine, spruce."""
+    rows = [("1", [(0, 0), (0, 100), (100, 100), (100, 0)]), ("1", [(100, 0), (100, 100), (200, 100), (200, 0)]),
+            ("2", [(200, 0), (200, 100), (300, 100), (300, 0)])]
+    db = sqlite3.connect(tmp_path / "map.gpkg")
+    db.executescript("""CREATE TABLE gpkg_contents(table_name, data_type, srs_id); INSERT INTO gpkg_contents VALUES('stand', 'features', 3067);
+        CREATE TABLE gpkg_geometry_columns(table_name, column_name); INSERT INTO gpkg_geometry_columns VALUES('stand', 'geometry');
+        CREATE TABLE stand(id INTEGER PRIMARY KEY, standid, area, geometry); CREATE TABLE growthplacedata(standid, maingroup);
+        CREATE TABLE treestand(standid, treestandid, treestandclass, developmentclass, maintreespecies);
+        CREATE TABLE treestratum(treestandid, storey, treespecies, volume);
+        CREATE VIRTUAL TABLE rtree_stand_geometry USING rtree(id, minx, maxx, miny, maxy)""")
+    for i, (main, ring) in enumerate(rows, 1):
+        points = [v for p in (*ring, ring[0]) for v in p]
+        blob = b"GP\0\1" + struct.pack("<iBIII", 3067, 1, 3, 1, len(points) // 2) + struct.pack(f"<{len(points)}d", *points)
+        db.execute("INSERT INTO stand VALUES(?,?,1,?)", (i, 70 + i, blob))
+        db.execute("INSERT INTO growthplacedata VALUES(?,'1')", (70 + i,))
+        db.executemany("INSERT INTO treestand VALUES(?,?,?,'03',?)", [(70 + i, 10 * i, "2", main), (70 + i, 10 * i + 1, "3", "3")])
+        db.executemany("INSERT INTO treestratum VALUES(?,?,?,?)", [(10 * i, "1", main, 50), (10 * i, "2", "4", 90), (10 * i + 1, "1", "4", 90)])
+        db.execute("INSERT INTO rtree_stand_geometry VALUES(?,?,?,0,100)", (i, ring[0][0], ring[-1][0]))
+    db.commit()
+    with zipfile.ZipFile(tmp_path / "map.zip", "w") as z:
+        z.write(tmp_path / "map.gpkg", "MV_x.gpkg")
+    finland = dataclasses.replace(woods_sources.SOURCES["finland"], files=[("", "map.zip")])
+    pine, spruce = import_woods.areas_of(finland, tmp_path)
+    assert finland.read(pine[0]) == ("Mänty", "") and pine[0]["area"] == 2 and finland.read(spruce[0]) == ("Kuusi", "")
+    ring, = pine[1](pine[2])
+    assert import_woods.signed_area(ring) == -20000 and set(ring) == {(0, 0), (0, 100), (100, 100), (200, 100), (200, 0), (100, 0)}
+    assert len(list(import_woods.areas_of(dataclasses.replace(finland, joined=False), tmp_path))) == 3
+    with pytest.raises(ValueError, match="EPSG:3067"):
+        list(import_woods.areas_of(dataclasses.replace(finland, epsg=25832), tmp_path))
+    assert not [p for p in tmp_path.iterdir() if p.is_dir()]   # the unpacked file is gone
 
 
 def test_slovakia_joins_the_storeys_of_each_stand(tmp_path):
@@ -990,6 +1068,17 @@ def test_ogr2ogr_joins_the_neighbours_of_a_kind(tmp_path):
                                  sql=woods_sources.NORWAY.replace("geo\n", "geometry\n"))
     found = sorted((*source.read(row), round(import_woods.outline(source.epsg, (decode, data))[2])) for row, decode, data in import_woods.areas_of(source, tmp_path))
     assert found == [("Furudominert", "", 62), ("Grandominert", "", 62), ("Grandominert", "", 124)]
+
+
+def test_czechia_names_no_tree_for_managed_beech_woods_and_waits_for_its_files(tmp_path):
+    czechia = woods_sources.SOURCES["czechia"]
+    trees = lambda code: czechia.trees("x", dict(kod=code))
+    assert czechia.read(dict(kod="D116")) == ("Smrčiny nepřírodní", "") and czechia.read(dict(kod="B111")) is None   # arable land
+    assert trees("D116") == trees("D126") == ["Picea abies"] and trees("D124") == ["Fagus sylvatica"] and trees("D112") == trees("D122") == []
+    assert len({name for _, name in czechia.files}) == 14
+    with pytest.raises(ValueError, match="need a login.*Praha_KVES_2025.zip"):
+        next(import_woods.areas_of(czechia, tmp_path))
+    assert import_woods.to_download(woods_sources.SOURCES["spain"], tmp_path) == []   # fetched by the importer itself
 
 
 @pytest.mark.skipif(not shutil.which("bsdtar"), reason="needs bsdtar")
