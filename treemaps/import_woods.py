@@ -15,25 +15,27 @@ import shutil
 import sqlite3
 import struct
 import subprocess
+import tempfile
 import time
 import zipfile
 from collections import defaultdict, deque
 from functools import lru_cache, partial
 from itertools import islice
 from multiprocessing import Pool
+from pathlib import Path
 
 from pyproj import Transformer
 
 from .build_data import DATA, fetch
-from .woods import FIRST_REGION, LEVELS, STORED, WORLD, Woods, inside, pack, unpack
+from .woods import LAYOUT, LEVELS, STORED, WORLD, Woods, inside, layout, pack, unpack
 from .woods_sources import SOURCES
 
-SCHEMA = """
+SCHEMA = f"""PRAGMA user_version = {LAYOUT};
 CREATE TABLE sources(id INTEGER PRIMARY KEY, credit TEXT, url TEXT, area TEXT, region TEXT, year INTEGER);
 CREATE TABLE woods(id INTEGER PRIMARY KEY, source INTEGER, type TEXT, category TEXT, hectares REAL);
 CREATE TABLE trees(species TEXT, wood INTEGER, PRIMARY KEY(species, wood)) WITHOUT ROWID;
 CREATE INDEX trees_wood ON trees(wood);
-CREATE TABLE shapes(level INTEGER, wood INTEGER, rings BLOB, PRIMARY KEY(level, wood));
+CREATE TABLE shapes(level INTEGER, wood INTEGER, rings BLOB, PRIMARY KEY(level, wood)) WITHOUT ROWID;
 CREATE VIRTUAL TABLE boxes USING rtree_i32(wood, x0, x1, y0, y1);
 """
 # Tiles of whole regions, which would take seconds to draw. Made again at each import, as they join the sources.
@@ -146,21 +148,36 @@ def unpacked(path):
     return {ending: run("-xOf", path, f"{stems[0]}.{ending}") for ending in ("prj", "dbf", "shp")}
 
 
+def geopackage(path, source):
+    """(attributes, geometry) of each area of a GeoPackage, or of the one in a zip."""
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+        if path.suffix == ".zip":   # SQLite needs a file
+            with zipfile.ZipFile(path) as archive:
+                member, = (m for m in archive.infolist() if m.filename.endswith(".gpkg"))
+                path = Path(archive.extract(member, folder))
+        db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        db.row_factory = sqlite3.Row
+        tables = db.execute("SELECT table_name, column_name, srs_id FROM gpkg_contents JOIN (SELECT table_name, column_name FROM gpkg_geometry_columns) USING(table_name) WHERE data_type = 'features'").fetchall()
+        for _, _, epsg in tables:
+            if epsg != source.epsg:
+                raise ValueError(f"{path.name} is in EPSG:{epsg}, not {source.epsg}: check the coordinates before loading it.")
+        (table, geometry, _), *more = tables
+        if more and not source.query:
+            raise ValueError(f"{path.name} has several maps: the source must say what to select.")
+        for row in db.execute(source.query.format(sheet=path.stem.rpartition("_")[2].lower()) if source.query else f'SELECT * FROM "{table}"'):
+            yield {k.lower(): row[k] for k in row.keys()}, row[geometry]
+        db.close()
+
+
 def areas_of(source, folder):
     """(attributes, decoder, bytes of the outline) of each area of a source."""
     count = 0
     for url, name in source.files:
         path, before = fetch(url, folder / name), count
-        if name.endswith(".gpkg"):
-            db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
-            db.row_factory = sqlite3.Row
-            (table, epsg), = db.execute("SELECT table_name, srs_id FROM gpkg_contents WHERE data_type = 'features'")
-            if epsg != source.epsg:
-                raise ValueError(f"{name} is in EPSG:{epsg}, not {source.epsg}: check the coordinates before loading it.")
-            geometry, = db.execute("SELECT column_name FROM gpkg_geometry_columns").fetchone()
-            for row in db.execute(f'SELECT * FROM "{table}"'):
+        if source.query or name.endswith(".gpkg"):
+            for row, geometry in geopackage(path, source):
                 count += 1
-                yield {k.lower(): row[k] for k in row.keys()}, gpkg_rings, row[geometry]
+                yield row, gpkg_rings, geometry
             continue
         for parts in [unpacked(path)] if name.endswith(".7z") else in_zip(path):
             if not re.search(source.grid, parts["prj"].decode("latin1"), re.S):
@@ -269,7 +286,7 @@ def outline(epsg, item):
                 break
             less = shape   # the finest level keeps every wood: it also tells which wood a point is in
         shape = less
-        levels[level] = pack(shape)
+        levels[level] = pack(shape, level)
     return [min(xs), max(xs), min(ys), max(ys)], levels, size / 1e4
 
 
@@ -279,13 +296,12 @@ def outline(epsg, item):
 def start(new, path, numbers):
     """The new file, with what the old one has of other sources."""
     if path.exists():
+        if layout(path) != LAYOUT:   # its other maps would be lost without a word
+            raise ValueError(f"{path} was made by another version, and its outlines cannot be read: move it away and load all its maps again.")
         shutil.copyfile(path, new)
     db = sqlite3.connect(new)
     db.executescript("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF")
     if path.exists():
-        if "region" not in [c[1] for c in db.execute("PRAGMA table_info(sources)")]:   # from when there was only Friuli
-            db.executescript("ALTER TABLE sources ADD COLUMN region TEXT; ALTER TABLE sources ADD COLUMN year INTEGER")
-            db.execute("UPDATE sources SET region = ?", (FIRST_REGION,))
         if {n for n, in db.execute("SELECT id FROM sources")} - numbers:
             for number in numbers:
                 for table in ("trees", "shapes", "boxes"):

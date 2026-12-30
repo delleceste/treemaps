@@ -39,6 +39,8 @@ China has an export of its own, made with `docs/gbif-export/cn.sql` (one query f
 Its open records are mostly herbarium specimens. Few state how exactly they were placed, and many sit on the middle of a county or a mountain range, so
 single squares hold hundreds of species. Four squares that only mean "somewhere in China" are left out (`NOWHERE` in `treemaps/import_gbif.py`).
 
+Canada can be chosen too, but until its export is loaded (`docs/gbif-export/ca.sql`) it is read live from GBIF.
+
 To open it from a phone on the same network, add `--host 0.0.0.0` and browse to this computer's address.
 The "find me" button needs HTTPS there, because browsers allow location only on HTTPS or localhost.
 Without it, "Trees here" opens at the point you tapped last.
@@ -46,7 +48,7 @@ Without it, "Trees here" opens at the point you tapped last.
 The page opens where you left it: same genus, area, centre and zoom, and the same point if "Trees here" was on. This is remembered in the browser only,
 so each browser or phone has its own. A link to another genus or area starts with the whole area.
 
-The outlines of woods, for France, Spain and eight Italian regions, are optional. To load them, then restart the service (6.4 GB to download, then 20 minutes and 4.6 GB on disk; needs twice that space while loading, and `bsdtar` for France):
+The outlines of woods, for France, Spain and eight Italian regions, are optional. To load them, then restart the service (6.4 GB to download, then 20 minutes and 2 GB on disk; needs twice that space while loading, and `bsdtar` for France):
 
 ```sh
 .venv/bin/python -m treemaps.import_woods                  # every map
@@ -63,7 +65,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 
 | Endpoint | Returns |
 |---|---|
-| `GET /api/v1/areas` | the world, Europe and its countries, and China, with bounding boxes |
+| `GET /api/v1/areas` | the world, Europe and its countries, China and Canada, with bounding boxes |
 | `GET /api/v1/genera?area=IT` | tree genera in the area, with Italian and English names |
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |
 | `GET /api/v1/genera/{genus}/sources?area=IT` | every dataset to credit, for genera in our own copy |

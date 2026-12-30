@@ -2,10 +2,11 @@
 
 import sqlite3
 import threading
-from array import array
 from functools import lru_cache
+from itertools import accumulate
 
 from . import mvt
+from .areas import AREAS
 from .store import mercator
 
 EXTENT = 4096
@@ -13,25 +14,55 @@ MARGIN = 64  # around a tile, in its own units, so that outlines are not drawn a
 STORED = range(7, 10)  # zooms whose tiles are in the file: they cover whole regions, and drawing one can take seconds
 LEVELS = range(7, 14)  # zooms with an outline of their own; maps enlarge the last one
 WORLD = 1 << 26  # coordinates are whole numbers of 1/WORLD of the world's width, about 0.4 m in Italy
-FORMAT = 1  # raise when the content of the tiles changes
-FIRST_REGION = "Friuli Venezia Giulia"  # the only one in files made before they named their regions
+FINEST = 14  # the level at which a tile has a grid line for each coordinate: 4096 of them in 1/2**14 of the world
+FORMAT = 2  # raise when the content of the tiles changes
+LAYOUT = 2  # raise when pack() changes; kept in the file as its user_version
 
 
-def pack(shape):
-    """[[outer, hole, ...], ...] as bytes: number of polygons, then of rings in each, then of points in each, then the points."""
-    rings = [r for polygon in shape for r in polygon]
-    return array("i", [len(shape), *map(len, shape), *map(len, rings), *(v for r in rings for p in r for v in p)]).tobytes()
+def pack(shape, level):
+    """[[outer, hole, ...], ...] as bytes: number of polygons, then of rings in each, then of points in each, then the x and the y of all points.
+
+    Points are rounded to the grid that tiles of the level are drawn on, and each is given by its distance from the one before."""
+    shift = max(0, FINEST - level)
+    half = 1 << shift >> 1
+    rings = [ring for polygon in shape for ring in polygon]
+    values = [shift, len(shape), *map(len, shape), *map(len, rings)]
+    for axis in (0, 1):
+        before = 0
+        for ring in rings:
+            for point in ring:
+                now = point[axis] + half >> shift
+                values.append(now - before)
+                before = now
+    out = bytearray()
+    for n in values:   # seven bits a byte, the lowest first; the sign is the lowest of all
+        n = n << 1 if n >= 0 else ~(n << 1)
+        while n > 127:
+            out.append(n & 127 | 128)
+            n >>= 7
+        out.append(n)
+    return bytes(out)
 
 
 def unpack(blob):
-    a = array("i", blob)
-    n = a[0]
-    counts, q = a[1:n + 1], n + 1
-    sizes, q = a[q:q + sum(counts)], q + sum(counts)
-    rings = []
+    values, n, bits = [], 0, 0
+    for byte in blob:
+        if byte > 127:
+            n |= (byte & 127) << bits
+            bits += 7
+        else:
+            n |= byte << bits
+            values.append(~(n >> 1) if n & 1 else n >> 1)
+            n = bits = 0
+    shift, polygons = values[:2]
+    counts, q = values[2:polygons + 2], polygons + 2
+    sizes, q = values[q:q + sum(counts)], q + sum(counts)
+    middle = q + sum(sizes)
+    points = [(x << shift, y << shift) for x, y in zip(accumulate(values[q:middle]), accumulate(values[middle:]))]
+    q, rings = 0, []
     for size in sizes:
-        rings.append(list(zip(a[q:q + 2 * size:2], a[q + 1:q + 2 * size:2])))
-        q += 2 * size
+        rings.append(points[q:q + size])
+        q += size
     left = iter(rings)
     return [[next(left) for _ in range(k)] for k in counts]
 
@@ -64,11 +95,27 @@ def inside(shape, x, y):
     return found
 
 
+def within(country, area):
+    """Whether a country, by its code, is the area or a part of it."""
+    return area in (country, "WORLD") or area == "EUROPE" == AREAS[country]["region"]
+
+
+def layout(path):
+    db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        return db.execute("PRAGMA user_version").fetchone()[0]
+    finally:
+        db.close()
+
+
 class Woods:
     """Answers "no woods" to everything when the file is missing: this data is optional."""
 
     def __init__(self, path):
         self.uri = f"file:{path}?mode=ro" if path.exists() else None
+        if self.uri and (found := layout(path)) != LAYOUT:
+            print(f"{path} has outlines of layout {found}, not {LAYOUT}, and is ignored: load the woods again with python -m treemaps.import_woods", flush=True)
+            self.uri = None
         self.version = f"{FORMAT}-{int(path.stat().st_mtime)}" if self.uri else None
         self.local = threading.local()
         self.tile = lru_cache(maxsize=2000)(self._tile)
@@ -84,9 +131,8 @@ class Woods:
 
     def _sources(self):
         """{id: dict(region, area, credit, url)}"""
-        named = any(c[1] == "region" for c in self.rows("PRAGMA table_info(sources)"))
-        return {i: dict(region=region or FIRST_REGION, area=area, credit=credit, url=url) for i, region, area, credit, url in self.rows(
-            f"SELECT id, {'region' if named else 'NULL'}, area, credit, url FROM sources ORDER BY id")}
+        return {i: dict(region=region, area=area, credit=credit, url=url) for i, region, area, credit, url in self.rows(
+            "SELECT id, region, area, credit, url FROM sources ORDER BY id")}
 
     def _hectares(self):
         """{species: [(source, hectares of its woods that name the species), ...]}"""
@@ -99,12 +145,12 @@ class Woods:
 
     def of(self, species, area):
         """(hectares, sources) of the woods in the area that name the species, or None."""
-        found = [(self.sources()[i], ha) for i, ha in self.hectares().get(species, []) if area in ("EUROPE", self.sources()[i]["area"])]
+        found = [(self.sources()[i], ha) for i, ha in self.hectares().get(species, []) if within(self.sources()[i]["area"], area)]
         return (round(sum(ha for _, ha in found)), [source for source, _ in found]) if found else None
 
     def regions(self, area):
         """The regions of the area whose woods are mapped, of whatever trees, with the page of each map."""
-        return sorted((dict(name=s["region"], url=s["url"]) for s in self.sources().values() if area in ("EUROPE", s["area"])), key=lambda r: r["name"])
+        return sorted((dict(name=s["region"], url=s["url"]) for s in self.sources().values() if within(s["area"], area)), key=lambda r: r["name"])
 
     def at(self, lat, lon):
         """The wood a point is in, or None."""

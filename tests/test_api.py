@@ -814,19 +814,26 @@ def test_stored_tiles_are_those_that_would_be_drawn(wooded):
     assert {z for _, z, *_ in stored} == {7, 8, 9} and all(woods.draw(*tile) == woods.tile(*tile) == data for *tile, data in stored)
 
 
-def test_a_file_from_before_there_were_regions(wooded, tmp_path):
+def test_a_file_of_another_layout_is_ignored_and_not_added_to(wooded, tmp_path, capsys):
     path = tmp_path / "woods.sqlite"
     db = sqlite3.connect(path)
-    db.executescript("DROP TABLE tiles; ALTER TABLE sources DROP COLUMN region; ALTER TABLE sources DROP COLUMN year;")
+    db.execute("PRAGMA user_version = 0")
     db.close()
+    before = path.read_bytes()
     woods = service.app.state.woods = woods_store.Woods(path)
-    assert woods.at(43.005, 11.005)["region"] == "Friuli Venezia Giulia"
-    mx, my = build_data.mercator(11.005, 43.005)
-    assert woods.tile("Quercus ilex", 9, int(mx * 512), int(my * 512))   # drawn, as none is stored
-    data, rows = species(wooded)
-    assert (rows["Quercus ilex"]["woods_ha"], rows["Quercus ilex"]["woods_in"]) == (30, ["Friuli Venezia Giulia"])
-    import_woods.load(path, [(VENETO, veneto())])
-    assert [r["name"] for r in woods_store.Woods(path).regions("IT")] == ["Friuli Venezia Giulia", "Veneto"]
+    assert woods.at(43.005, 11.005) is None and "import_woods" in capsys.readouterr().out and "woods_ha" not in species(wooded)[1]["Quercus ilex"]
+    with pytest.raises(ValueError, match="another version"):
+        import_woods.load(path, [(VENETO, veneto())])
+    assert path.read_bytes() == before
+
+
+def test_outlines_are_packed_to_the_grid_of_their_level():
+    shape = [[[(5, 1000), (-3, 7), (1 << 26, 64), (5, 1000)], [(8, 8), (16, 8), (8, 16)]], [[(0, 0), (1, 1), (2, 0)]]]
+    assert woods_store.unpack(woods_store.pack(shape, 14)) == shape
+    for level in (7, 10, 13):
+        half = 1 << 14 - level >> 1
+        points = lambda s: [p for polygon in s for ring in polygon for p in ring]
+        assert all(abs(a - b) <= half for p, q in zip(points(shape), points(woods_store.unpack(woods_store.pack(shape, level))), strict=True) for a, b in zip(p, q))
 
 
 def test_maps_are_read_from_geopackages_and_nested_zips(tmp_path):
@@ -880,6 +887,29 @@ def test_spain_names_up_to_three_species_and_no_groups():
     assert trees("24", "45", "0") == ["Pinus halepensis", "Quercus ilex"] and trees("245", "45", "20") == ["Quercus ilex"] and trees("57", "0", "0") == []
     assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z-]+", name) for name in woods_sources.SPAIN.values())
     assert len(spain.files) == sum(-(-n // 5000) for n in woods_sources.SPAIN_WOODS.values()) and sum(woods_sources.SPAIN_WOODS.values()) == 911383
+
+
+def test_quebec_joins_the_species_of_the_main_storey(tmp_path):
+    quebec = woods_sources.SOURCES["quebec"]
+    db = sqlite3.connect(tmp_path / "CARTE_ECO_MAJ_31G.gpkg")
+    db.executescript("""CREATE TABLE gpkg_contents(table_name, data_type, srs_id); CREATE TABLE gpkg_geometry_columns(table_name, column_name, srs_id);
+        INSERT INTO gpkg_contents VALUES('pee_maj_31g', 'features', 32198), ('meta_maj_31g', 'features', 32198), ('essence_maj_31g', 'attributes', 0);
+        INSERT INTO gpkg_geometry_columns VALUES('pee_maj_31g', 'geom', 32198), ('meta_maj_31g', 'geom', 32198);
+        CREATE TABLE pee_maj_31g(fid INTEGER PRIMARY KEY, geom, geoc_maj, type_couv, et_domi, superficie);
+        CREATE TABLE essence_maj_31g(geoc_maj, etage, essence, st_ess_pc);
+        INSERT INTO pee_maj_31g VALUES(1, x'00', 'a', 'M', NULL, 5), (2, x'00', 'b', 'F', 'INF', 6), (3, x'00', 'c', NULL, NULL, 7), (4, x'00', 'd', 'R', NULL, 8);
+        INSERT INTO essence_maj_31g VALUES('a', 'SUP', 'ES', 30), ('a', 'SUP', 'PU', 60), ('a', 'SUP', 'BJ', 10), ('a', 'INF', 'HG', 100),
+            ('b', 'SUP', 'BP', 100), ('b', 'INF', 'EO', 100), ('d', 'SUP', 'RX', NULL)""")
+    db.close()
+    with zipfile.ZipFile(tmp_path / "CARTE_ECO_MAJ_31G_GPKG.zip", "w") as z:
+        z.write(tmp_path / "CARTE_ECO_MAJ_31G.gpkg", "CARTE_ECO_MAJ_31G.gpkg")
+    rows = [row for row, _, _ in import_woods.areas_of(dataclasses.replace(quebec, files=[("", "CARTE_ECO_MAJ_31G_GPKG.zip")]), tmp_path)]
+    assert [(quebec.read(row)[0], quebec.trees("x", row), quebec.hectares(row)) for row in rows] == [
+        ("Peuplement mélangé à pruche du Canada", ["Tsuga canadensis", "Acer saccharum"], 5), ("Peuplement feuillu à érable rouge", ["Acer rubrum"], 6), ("Peuplement résineux", [], 8)]
+    assert quebec.trees("x", dict(trees="SE:70,EP:30")) == ["Abies balsamea", "Picea glauca"]
+    assert len(quebec.files) == 60 and not set(woods_sources.QUEBEC) & set(woods_sources.QUEBEC_GROUPS)
+    assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) for name, _ in woods_sources.QUEBEC.values())
+    assert not [p for p in tmp_path.iterdir() if p.is_dir()]   # the unpacked map is gone
 
 
 @pytest.mark.skipif(not shutil.which("bsdtar"), reason="needs bsdtar")

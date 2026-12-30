@@ -123,6 +123,7 @@ class Source:
     hectares: Callable | None = None     # attributes -> hectares; without it they are measured on the outline
     encoding: str = "utf-8"
     area: str = "IT"        # the country, as in areas.py
+    query: str | None = None             # for GeoPackages with several tables: what to select, {sheet} being the end of the file's name
 
 
 def tidy(text):
@@ -312,6 +313,49 @@ def trees_spain(name, row):
     return list(dict.fromkeys(SPAIN[code] for code in (row["id_sp1"], row["id_sp2"], row["id_sp3"]) if code in SPAIN))
 
 
+# Québec: the codes of its dictionary (DICTIONNAIRE_CARTE_ECO_MAJ.xlsx) that mean one species, and those that mean a group.
+QUEBEC = {code: (f"{genus} {name}", french) for code, genus, name, french in (item.split(None, 3) for item in """
+BG Betula populifolia bouleau gris; BJ Betula alleghaniensis bouleau jaune; BP Betula papyrifera bouleau à papier; CB Quercus alba chêne
+blanc; CC Carya cordiformis caryer cordiforme; CF Carya ovata caryer à fruits doux; CG Quercus macrocarpa chêne à gros fruits; CI Quercus
+bicolor chêne bicolore; CR Quercus rubra chêne rouge; CT Prunus serotina cerisier tardif; EA Acer saccharinum érable argenté; EB Picea
+glauca épinette blanche; EI Acer nigrum érable noir; EN Picea mariana épinette noire; EO Acer rubrum érable rouge; ES Acer saccharum érable
+à sucre; EU Picea rubens épinette rouge; EV Picea abies épinette de Norvège; FA Fraxinus americana frêne d’Amérique; FO Fraxinus nigra frêne
+noir; FP Fraxinus pennsylvanica frêne de Pennsylvanie; HG Fagus grandifolia hêtre à grandes feuilles; ME Larix decidua mélèze européen; MH
+Larix marschlinsii mélèze hybride; MJ Larix kaempferi mélèze japonais; ML Larix laricina mélèze laricin; NC Juglans cinerea noyer cendré; NN
+Juglans nigra noyer noir; OA Ulmus americana orme d’Amérique; OO Ulmus rubra orme rouge; OT Ulmus thomasii orme de Thomas; OV Ostrya
+virginiana ostryer de Virginie; PA Populus balsamifera peuplier baumier; PB Pinus strobus pin blanc; PC Pinus rigida pin rigide; PD Populus
+grandidentata peuplier à grandes dents; PG Pinus banksiana pin gris; PL Populus deltoides peuplier deltoïde; PR Pinus resinosa pin rouge; PS
+Pinus sylvestris pin sylvestre; PT Populus tremuloides peuplier faux-tremble; PU Tsuga canadensis pruche du Canada; SB Abies balsamea sapin
+baumier; TA Tilia americana tilleul d’Amérique; TO Thuja occidentalis thuya occidental""".split(";"))}
+QUEBEC_GROUPS = dict(item.split(None, 1) for item in """
+CH chênes; EP épinettes; ER érables; FH feuillus de stations humides; FI feuillus intolérants à l’ombre; FN feuillus non commerciaux; FR
+frênes; FT feuillus tolérants à l’ombre; FX feuillus indéterminés; FZ feuillus reboisés; OR ormes; PE peupliers; PH peuplier hybride; PI
+pins; RX résineux indéterminés; RZ résineux reboisés; SE sapin baumier et épinette blanche""".split(";"))
+QUEBEC_COVER = dict(R="résineux", M="mélangé", F="feuillu")
+QUEBEC_SHEETS = """
+11M 11N 12E 12F 12K 12L 12M 12N 21E 21K 21L 21M 21N 21O 22A 22B 22C 22D 22E 22F 22G 22H 22I 22J 22K 22L 22M 22N 22O 22P 23B 23C 31A 31B 31F
+31G 31H 31I 31J 31K 31L 31M 31N 31O 31P 32A 32B 32C 32D 32E 32F 32G 32H 32I 32J 32K 32L 32N 32O 32P""".split()
+
+
+def quebec_shares(row):
+    """[(code, % of the basal area), ...] in the main storey of the stand, the largest first."""
+    return sorted(((code, int(share)) for code, share in (item.split(":") for item in (row["trees"] or "").split(",") if item)), key=lambda t: (-t[1], t[0]))
+
+
+def read_quebec(row):
+    cover, shares = f"Peuplement {QUEBEC_COVER[row['type_couv']]}", quebec_shares(row)
+    if not shares:
+        return cover, ""
+    code = shares[0][0]
+    return f"{cover} à {QUEBEC[code][1] if code in QUEBEC else QUEBEC_GROUPS.get(code, code)}".replace("’", "'"), ""
+
+
+def trees_quebec(name, row):
+    """The species with a fifth of the stand or more. SE is stated as two species, balsam fir and white spruce, without the share of each."""
+    codes = [part for code, share in quebec_shares(row) if share >= 20 for part in (("SB", "EB") if code == "SE" else (code,))]
+    return list(dict.fromkeys(QUEBEC[code][0] for code in codes if code in QUEBEC))
+
+
 def by_name(trees):
     """For the maps whose species follow from the type alone."""
     return lambda name, row: trees(name)
@@ -383,4 +427,14 @@ SOURCES = dict(
           f"mfe25-{region}-{start}.zip") for region, count in SPAIN_WOODS.items() for start in range(0, count, 5000)],
         4326, "World Geodetic System 1984", lambda row: (row["descr_fora"], row["nb_tipestr"]), trees_spain, lambda row: float(row["area"]),
         encoding="latin1", area="ES"),
+    quebec=Source(
+        11, "Québec", 2026, "Ministère des Ressources naturelles et des Forêts du Québec, Carte écoforestière à jour, 2026 (CC BY 4.0)",
+        "https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations",
+        [("https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/DONNEES_FOR_ECO_SUD/Cartes_ecoforestieres_perturbations/02-Donnees/Decoupage250K/"
+          f"{sheet}/CARTE_ECO_MAJ_{sheet}_GPKG.zip", f"CARTE_ECO_MAJ_{sheet}_GPKG.zip") for sheet in QUEBEC_SHEETS],
+        32198, "", read_quebec, trees_quebec, lambda row: row["superficie"], area="CA",
+        # Without a type of cover it is water, open ground, or a wood felled or burnt that has not grown back.
+        query="""SELECT p.geom, p.type_couv, p.superficie, group_concat(e.essence || ':' || e.st_ess_pc) AS trees
+                 FROM pee_maj_{sheet} p LEFT JOIN essence_maj_{sheet} e ON e.geoc_maj = p.geoc_maj AND e.etage = coalesce(p.et_domi, 'SUP')
+                 WHERE p.type_couv IS NOT NULL GROUP BY p.fid"""),
 )

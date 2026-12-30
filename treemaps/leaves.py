@@ -1,4 +1,4 @@
-"""Which leaf icon each tree has: one for every genus of Europe and the commonest of China, and for the species that are common or differ from their genus.
+"""Which leaf icon each tree has: one for every genus of Europe and Canada and the commonest of China, and for the species that are common or differ from their genus.
 
 Run:  python -m treemaps.leaves          writes web/leaves.json, with the drawings of leaf_shapes
 
@@ -61,7 +61,7 @@ GENERA = {
     "Yucca": "swords", "Zelkova": "egg-saw-veined", "Ziziphus": "jujube",
 }
 
-# ---- the commonest genera of China that Europe does not have: shape -> genera. Only shapes that others have too ----
+# ---- the commonest genera of China, and those of Canada, that Europe does not have: shape -> genera. Only shapes that others have too ----
 
 ELSEWHERE = {
     "egg": """Lindera Litsea Neolitsea Cinnamomum Camphora Cryptocarya Beilschmiedia Syzygium Lyonia Antidesma Premna Lagerstroemia
@@ -73,20 +73,20 @@ ELSEWHERE = {
         Adina Tarenna Cleyera Diplospora Melastoma Ardisia Skimmia Excoecaria Glycosmis Tetrapilus Rauvolfia Distylium
         Distyliopsis Prinsepia Anneslea Mangifera Pavetta""",
     "long-saw": """Eurya Elaeocarpus Helicia Pieris Pyrenaria Debregeasia Polyspora Weniomeles Stranvaesia""",
-    "egg-saw": """Symplocos Camellia Pourthiaea Schima Itea Grewia Ehretia Hovenia Helwingia Xylosma Alniphyllum Maesa Croton Casearia
+    "egg-saw": """Sorbaronia Symplocos Camellia Pourthiaea Schima Itea Grewia Ehretia Hovenia Helwingia Xylosma Alniphyllum Maesa Croton Casearia
         Stewartia Gaultheria Pterostyrax Homalium Cleidion Oreocnide Flacourtia Bennettiodendron Melliodendron Ostodes
         Chaenomeles""",
     "egg-saw-veined": """Saurauia Corylopsis""",
     "egg-long-tip-saw": """Stachyurus Callicarpa Boehmeria Aphananthe Rhamnella Pteroceltis Dipentodon""",
-    "egg-large": """Sloanea Artocarpus Sterculia Camptotheca Terminalia Microcos Pterospermum Claoxylon Emmenopterys""",
+    "egg-large": """Asimina Sloanea Artocarpus Sterculia Camptotheca Terminalia Microcos Pterospermum Claoxylon Emmenopterys""",
     "round": """Triadica""",
     "round-saw": """Euptelea""",
-    "spoon": """Ternstroemia Catunaregam Alstonia""",
-    "spoon-saw": """Meliosma Enkianthus Rhaphiolepis""",
+    "spoon": """Arctostaphylos Ternstroemia Catunaregam Alstonia""",
+    "spoon-saw": """Artemisia Meliosma Enkianthus Rhaphiolepis""",
     "heart": """Exbucklandia Tetracentron""",
     "heart-tip": """Mallotus Macaranga Merremia Alchornea Discocleidion Davidia""",
     "heart-large": """Vernicia Idesia""",
-    "narrow": """Homonoia""",
+    "narrow": """Shepherdia Homonoia""",
     "twig-round": """Breynia""",
     "twig-egg": """Sageretia Flueggea""",
     "twig-pointed": """Glochidion Sarcococca Decaspermum Cratoxylum Lasianthus Nageia""",
@@ -95,7 +95,7 @@ ELSEWHERE = {
     "star": """Brassaiopsis""",
     "maple-pointed": """Tetrapanax""",
     "passion": """Firmiana Jatropha""",
-    "guelder": """Ribes""",
+    "guelder": """Physocarpus Ribes""",
     "manna-ash": """Zanthoxylum Picrasma Brucea Garuga""",
     "elder": """Turpinia Tapiscia Dipteronia""",
     "black-walnut": """Platycarya Cyclocarya""",
@@ -110,6 +110,7 @@ ELSEWHERE = {
     "yew": """Keteleeria Torreya Amentotaxus""",
     "fern": """Gymnosphaera""",
     "feather-palm": """Arenga Caryota""",
+    "three-small": """Purshia""",
 }
 GENERA |= {genus: shape for shape, group in ELSEWHERE.items() for genus in group.split()}
 

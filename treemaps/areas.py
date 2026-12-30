@@ -62,6 +62,7 @@ EUROPE_L3 = (
 
 # Countries outside Europe. An export of its own can be loaded for each.
 ELSEWHERE = {
+    "CA": dict(name="Canada", l3="ABT BRC LAB MAN NBR NFL NSC NUN NWT ONT PEI QUE SAS YUK".split(), inv=None, bbox=(-141.0, 41.7, -52.6, 70.0)),
     "CN": dict(name="China", l3=["CHC", "CHH", "CHI", "CHM", "CHN", "CHQ", "CHS", "CHT", "CHX"], inv=None, bbox=(73.5, 18.0, 135.1, 53.6)),
 }
 # `region`: which export would hold the area; None where records are only read live. Being native has no meaning for the whole world.
