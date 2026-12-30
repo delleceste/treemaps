@@ -91,6 +91,7 @@ kill $(cat data/service.pid)
 | Spain | loaded | loaded, 911,270 woods. See below |
 | Finland | loaded | described and tried on five of 19 files, not loaded yet. See below |
 | Slovenia | loaded | Doubtful. See below |
+| Hungary | loaded | nothing loaded: the forest map may not be republished. The ministry's ecosystem map is CC BY 4.0 and names some species, but it is a raster and only the user can ask for it. See below |
 | Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec described and tried on three of 60 sheets, not loaded yet. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
 | Other European countries | loaded | not looked at yet |
@@ -145,6 +146,31 @@ kill $(cat data/service.pid)
   the software's default and no permission. The user decides, perhaps after writing to ZGS.
 - The shares of timber are by group (`lzskdv11`, `21`, `30`, `34`, `39`, `41`, `50`, `60`, `70`, `80`). A few look like single species, such as spruce, fir and beech; the codes are not
   confirmed.
+
+### Hungary: looked at on 30 December 2026, nothing loaded
+
+- **The forest map** (Erdőtérkép, <https://erdoterkep.nebih.gov.hu/>) shows every sub-compartment of the National Forestry Database with its stand type (faállománytípus), but
+  its terms rule it out. Its map service (<https://erdoterkep.nebih.gov.hu/geoserver/nebih/wfs?service=WFS&version=2.0.0&request=GetCapabilities>) says: "Előzetes írásbeli engedély
+  nélkül tilos a szolgáltatásból származó adatok vagy rétegek saját geoszolgáltatásba történő integrálása, újrapublikálása, illetve az azokból származtatott szolgáltatás létrehozása.
+  Az engedélyt kizárólag nem kereskedelmi (kormányzati illetve, tudományos) célú felhasználáshoz tudjuk megadni." So no republishing without written permission, which is given only
+  for non-commercial use by government or science. The stands are not among the layers the service lists. The ministry sells extracts by the hectare. No stand was downloaded.
+- **The ecosystem map** (Ökoszisztéma-alaptérkép, Ministry of Agriculture, 2019, state of 2015-2016, <http://alapterkep.termeszetem.hu/>) is the one to try. Its forests were classed from
+  the same database. The page carries the CC BY 4.0 logo and link, and says: "A letölthető adatbázisok szabadon felhasználhatók, amennyiben a forrásra vonatkozó hivatkozásokat
+  feltüntetik." The credit asked for: "Az adatbázis/elemzés az Ökoszisztéma-alaptérkép felhasználásával készült, Agrárminisztérium, 2019 (KEHOP-430-VEKOP-15-2016-00001)".
+  Three things stand in the way:
+  - It is a raster (GeoTIFF, 20 m), which the importer cannot read. It would have to be turned into polygons first.
+  - The download opens only after a questionnaire on the purpose of use, so the user has to fill it in. The file wanted is the fourth level of the forest classes ("Az Ökoszisztéma-alaptérkép
+    erdőkategóriáinak mélyebb – 4. szintű – tematikus bontása"), with the map itself.
+  - The help tab of the same page allows commercial use too, but on condition of "az eredeti művek módosítás nélküli továbbadása", passing the originals on unmodified. That contradicts
+    CC BY 4.0. Ask okoszisztemaszolgaltatasok@termeszetem.hu which holds before loading it.
+- **What it would name**, by the rules in its [documentation](https://termeszetvedelem.hu/_user/browser/File/KEHOP/NOSZTEP/KEHOP_TERK_modszertan_V5_0-nyilv%c4%82%cb%87nos-20191106.pdf):
+  *Robinia pseudoacacia* (44021, 70% or more, and 44022, 50 to 70%), *Pinus sylvestris* (44011), *Pinus nigra* (44012) and *Picea abies* (44013), 70% or more each. *Fagus sylvatica* (4101)
+  mostly has 50% or more, but some stands left over were added with less. Not to be taken as one species: "cseresek" (4103), which may be up to 90% sessile oak and more; oak and hornbeam
+  (4102, 4109); "molyhos tölgyesek" (4104), with 20% downy oak or even less; "égeresek" (4302), two alders and mixtures; native poplars (4107); hybrid poplars and willows (44031, 44032).
+- A version 2 at 10 m, for 2016 and 2023, was shown as a beta on 1 December 2026 and is being checked by experts (<https://termeszetem.hu/hu/news/uj-hirek-az-okoszisztema-alapterkeprol>).
+  It is promised to be freely available: better to wait for it, and to read its licence then.
+- The national INSPIRE catalogue (<https://inspire.lechnerkozpont.hu/inspire/search/>, 303 records) has no map of forest stands. CORINE Land Cover 50 is CC BY 4.0 and has polygons, but its
+  classes ("lombos erdő ültetvények") name no species.
 
 ### Québec: Carte écoforestière à jour, MRNF
 
