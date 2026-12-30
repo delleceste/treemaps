@@ -1,6 +1,7 @@
 """Load the outlines of woods from official forest maps into data/woods.sqlite.
 
-Run:  python -m treemaps.import_woods                    every map in woods_sources.py, then restart the service
+Run:  python -m treemaps.import_woods                    every map in woods_sources.py, then restart the service.
+                                                  Those that need a login are left out until you have downloaded their files
       python -m treemaps.import_woods veneto lazio       only these: the others already in the file stay
 
 The maps label each wood with a forest type, such as "Ostrio-querceto a scotano". woods_sources.py says where each map comes from and
@@ -169,9 +170,16 @@ def geopackage(path, source):
         db.close()
 
 
+def to_download(source, folder):
+    """The files of a source that only the user can get, and that are not there yet."""
+    return [name for _, name in source.files if source.by_hand and not (folder / name).exists()]
+
+
 def areas_of(source, folder):
     """(attributes, decoder, bytes of the outline) of each area of a source."""
     count = 0
+    if missing := to_download(source, folder):
+        raise ValueError(f"These files need a login. Download them from {source.page} into {folder}: {', '.join(missing)}")
     for url, name in source.files:
         path, before = fetch(url, folder / name), count
         if source.query or name.endswith(".gpkg"):
@@ -449,8 +457,8 @@ def load(path, sources, run=map):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("maps", nargs="*", metavar="map", help=f"one or more of: {', '.join(SOURCES)} (default: all)")
-    names = parser.parse_args().maps or list(SOURCES)
+    parser.add_argument("maps", nargs="*", metavar="map", help=f"one or more of: {', '.join(SOURCES)} (default: all whose files can be had)")
+    names = parser.parse_args().maps or [n for n, source in SOURCES.items() if not to_download(source, DATA)]
     if wrong := [n for n in names if n not in SOURCES]:
         parser.error(f"unknown map: {', '.join(wrong)}")
     DATA.mkdir(exist_ok=True)

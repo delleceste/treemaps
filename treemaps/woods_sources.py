@@ -124,6 +124,7 @@ class Source:
     encoding: str = "utf-8"
     area: str = "IT"        # the country, as in areas.py
     query: str | None = None             # for GeoPackages with several tables: what to select, {sheet} being the end of the file's name
+    by_hand: bool = False   # the files need a login: the user downloads them from `page`
 
 
 def tidy(text):
@@ -356,6 +357,20 @@ def trees_quebec(name, row):
     return list(dict.fromkeys(QUEBEC[code][0] for code in codes if code in QUEBEC))
 
 
+# Czechia: the woods among the 44 classes of its map of ecosystems, by code, and the tree that the class means. The publisher's description of the 2022
+# edition names the dominant tree of the natural ones. "Nepřírodní" are the managed woods. "Bučiny nepřírodní" names no tree on purpose: at sample points
+# most of them were spruce on the forest institute's map. Oak and hornbeam, ravine, floodplain and bog woods have several trees.
+CZECHIA = {code: (name, trees) for code, name, *trees in (
+    ("D111", "Bory nepřírodní", "Pinus sylvestris"), ("D112", "Bučiny nepřírodní"), ("D113", "Doubravy a dubohabřiny nepřírodní"),
+    ("D114", "Lužní a mokřadní lesy nepřírodní"), ("D115", "Porosty exotických dřevin"), ("D116", "Smrčiny nepřírodní", "Picea abies"),
+    ("D117", "Les nepřírodní - neurčeno"), ("D121", "Lužní a mokřadní lesy přírodní"), ("D122", "Doubravy a dubohabřiny přírodní"),
+    ("D123", "Suťové lesy přírodní"), ("D124", "Bučiny přírodní", "Fagus sylvatica"), ("D125", "Suché bory přírodní", "Pinus sylvestris"),
+    ("D126", "Smrčiny přírodní", "Picea abies"), ("D127", "Rašelinné lesy přírodní"), ("D211", "Kosodřevina přírodní", "Pinus mugo"),
+    ("D221", "Kosodřevina nepůvodní", "Pinus mugo"))}
+CZECHIA_REGIONS = """Jihocesky Jihomoravsky Karlovarsky Kralovehradecky Liberecky Moravskoslezsky Olomoucky Pardubicky Plzensky Stredocesky Ustecky
+Zlinsky""".split()
+
+
 def by_name(trees):
     """For the maps whose species follow from the type alone."""
     return lambda name, row: trees(name)
@@ -437,4 +452,10 @@ SOURCES = dict(
         query="""SELECT p.geom, p.type_couv, p.superficie, group_concat(e.essence || ':' || e.st_ess_pc) AS trees
                  FROM pee_maj_{sheet} p LEFT JOIN essence_maj_{sheet} e ON e.geoc_maj = p.geoc_maj AND e.etage = coalesce(p.et_domi, 'SUP')
                  WHERE p.type_couv IS NOT NULL GROUP BY p.fid"""),
+    czechia=Source(
+        18, "Czechia", 2025, "© AOPK ČR, Konsolidovaná vrstva ekosystémů 2025 (CC BY 4.0)", "https://data.nature.cz/ds/145",
+        [(f"https://data.nature.cz/ds/145/download/kraj/{name}_KVES_2025.zip", f"{name}_KVES_2025.zip")
+         for name in [*(f"{region}Kraj" for region in CZECHIA_REGIONS), "Praha", "Vysocina"]],
+        5514, "Krovak_East_North", lambda row: (CZECHIA[row["kod"]][0], "") if row["kod"] in CZECHIA else None,
+        lambda name, row: CZECHIA[row["kod"]][1], area="CZ", by_hand=True),
 )

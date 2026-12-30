@@ -912,6 +912,17 @@ def test_quebec_joins_the_species_of_the_main_storey(tmp_path):
     assert not [p for p in tmp_path.iterdir() if p.is_dir()]   # the unpacked map is gone
 
 
+def test_czechia_names_no_tree_for_managed_beech_woods_and_waits_for_its_files(tmp_path):
+    czechia = woods_sources.SOURCES["czechia"]
+    trees = lambda code: czechia.trees("x", dict(kod=code))
+    assert czechia.read(dict(kod="D116")) == ("Smrčiny nepřírodní", "") and czechia.read(dict(kod="B111")) is None   # arable land
+    assert trees("D116") == trees("D126") == ["Picea abies"] and trees("D124") == ["Fagus sylvatica"] and trees("D112") == trees("D122") == []
+    assert len({name for _, name in czechia.files}) == 14
+    with pytest.raises(ValueError, match="need a login.*Praha_KVES_2025.zip"):
+        next(import_woods.areas_of(czechia, tmp_path))
+    assert import_woods.to_download(woods_sources.SOURCES["spain"], tmp_path) == []   # fetched by the importer itself
+
+
 @pytest.mark.skipif(not shutil.which("bsdtar"), reason="needs bsdtar")
 def test_a_7z_archive_is_read_as_a_zip_is(tmp_path):
     for ending in ("prj", "dbf", "shp"):
