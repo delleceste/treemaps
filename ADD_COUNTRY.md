@@ -96,18 +96,18 @@ kill $(cat data/service.pid)
 | China | loaded: 774,897 records of 1,050 genera, key `0026638-261214114630708`. Mostly specimens, piled on the middles of counties and mountains; 208 genera given leaves | no open map found in a first search |
 | France | loaded | loaded, 1,679,640 woods. See below |
 | Spain | loaded | loaded, 911,270 woods. See below |
-| Finland | loaded | described and tried on five of 19 files, not loaded yet. See below |
+| Finland | loaded | loaded, 404,710 woods, without most state forests. See below |
 | Slovakia | loaded | loaded, 458,407 woods. See below |
-| Norway | loaded | described and tried on the whole country, 1,804,297 woods, not in the live file yet. See below |
-| Germany | loaded | described and loaded in a trial: 1,813,488 woods, most from satellite images. See below |
-| Sweden | loaded | described and loaded in a trial: 4,313,507 woods from satellite images. See below |
+| Norway | loaded | loaded, 1,804,297 woods. See below |
+| Germany | loaded | loaded: 1,813,334 woods, most from satellite images. See below |
+| Sweden | loaded | loaded: 4,313,507 woods from satellite images. See below |
 | Slovenia | loaded | Doubtful. See below |
 | Hungary | loaded | nothing loaded: the forest map may not be republished. The ministry's ecosystem map is CC BY 4.0 and names some species, but it is a raster and only the user can ask for it. See below |
 | Belarus | loaded | Nothing open. The official map of stands is paid for and may not be passed on. See below |
 | Bulgaria | loaded | Not loaded: the map is very good, but nothing allows its reuse yet. The user can ask the forest agency. See below |
 | Moldova | loaded, but only 815 squares | Not loaded: the official map has species for its 89,635 areas (bare ones have none), but the forest catalogue record says "Cu drept de autor". One letter may settle it. See below |
 | Czechia | loaded | open map found and described, not loaded: **the user has to download 14 files, which needs an account**. See below |
-| Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec described and tried on three of 53 sheets, not loaded yet. See below |
+| Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec loaded, 1,460,242 woods. See below |
 | Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
 | Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
@@ -221,7 +221,7 @@ kill $(cat data/service.pid)
 - Joining the pixels to patches of 0.5 ha takes 10% off the wooded area. 23.7 million hectares become 21.2: pine 9.0 (inventory 8.9 without contorta), spruce 4.9 (5.7), both 2.1 (3.0). The
   inventory's figures, for 2023, leave out protected areas.
 - **The high mountains are blank**, about 5 million hectares from Dalarna to Lapland: the edition has no data there, though mountain birch grows in the valleys (Abisko). The edition of 2018 covers them.
-- The map is dense, so 174 of its 1,090 stored tiles are over 150 kB zipped, the largest 371 kB.
+- The map is dense, so 174 of its 1,090 stored tiles were over 150 kB zipped, the largest 371 kB, before corners were rounded to a pixel at zooms 7 to 9.
 - Not used: the layers with the share of each tree (`NMD2023_Tradslag_v1_2.zip`, 10 GB) would tell beech from oak, and contorta from pine.
 
 ### Slovenia: stands of the Forest Service (ZGS)
