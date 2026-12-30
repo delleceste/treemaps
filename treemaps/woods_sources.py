@@ -7,9 +7,11 @@ e/o abete rosso" may be either, so it gives neither.
 
 import csv
 import re
+from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import quote
 
 # ---- from Italian names to species ----
 
@@ -124,6 +126,7 @@ class Source:
     encoding: str = "utf-8"
     area: str = "IT"        # the country, as in areas.py
     query: str | None = None             # for GeoPackages with several tables: what to select, {sheet} being the end of the file's name
+    joined: bool = False    # small neighbouring areas of one type become one wood: `query` gives their area and `square`, and those of a square are joined
 
 
 def tidy(text):
@@ -356,6 +359,49 @@ def trees_quebec(name, row):
     return list(dict.fromkeys(QUEBEC[code][0] for code in codes if code in QUEBEC))
 
 
+# Finland gives the species of each stand by code, from the list at https://koodistot.suomi.fi/codescheme;registryCode=metsarek;schemeCode=paapuulaji-v_1_0
+# None: groups and genera. "Lehtipuu", any broadleaved tree, is what laser scanning tells of birches and aspens. "Sembramänty" is
+# Pinus cembra by name, but most of those planted in Finland are Pinus sibirica.
+FINLAND = {
+    "1": ("mänty", "Pinus sylvestris"), "2": ("kuusi", "Picea abies"), "3": ("rauduskoivu", "Betula pendula"), "4": ("hieskoivu", "Betula pubescens"),
+    "5": ("haapa", "Populus tremula"), "6": ("harmaaleppä", "Alnus incana"), "7": ("tervaleppä", "Alnus glutinosa"), "8": ("muu havupuu", None),
+    "9": ("muu lehtipuu", None), "10": ("douglaskuusi", "Pseudotsuga menziesii"), "11": ("kataja", "Juniperus communis"),
+    "12": ("kontortamänty", "Pinus contorta"), "13": ("kynäjalava", "Ulmus laevis"), "14": ("lehtikuusi", None), "15": ("metsälehmus", "Tilia cordata"),
+    "16": ("mustakuusi", "Picea mariana"), "17": ("paju", None), "18": ("pihlaja", "Sorbus aucuparia"), "19": ("pihta", None), "20": ("raita", "Salix caprea"),
+    "21": ("saarni", "Fraxinus excelsior"), "22": ("sembramänty", None), "23": ("serbiankuusi", "Picea omorika"), "24": ("tammi", "Quercus robur"),
+    "25": ("tuomi", "Prunus padus"), "26": ("vaahtera", "Acer platanoides"), "27": ("visakoivu", "Betula pendula"), "28": ("vuorijalava", "Ulmus glabra"),
+    "29": ("lehtipuu", None), "30": ("havupuu", None)}
+FINLAND_FILES = """Etelä-Karjala Etelä-Pohjanmaa Etelä-Savo Kainuu Kanta-Häme Keski-Pohjanmaa Keski-Suomi Kymenlaakso Lappi_E Lappi_P Pirkanmaa Pohjanmaa
+Pohjois-Karjala Pohjois-Pohjanmaa Pohjois-Savo Päijät-Häme Satakunta Uusimaa Varsinais-Suomi""".split()   # there is none for Åland
+FINNISH = dict(FINLAND.values())
+# The trees of today (class 2) and their cubic metres by species, without undergrowth (storey 2) and trees spared at felling (4).
+# `square` numbers the squares of 4 km. The outlines are read last (LIMIT -1 keeps SQLite from changing that), so that only short rows are sorted.
+FINLAND_STANDS = """
+SELECT q.*, s.area, s.geometry FROM (
+  SELECT s.id AS number, CAST((b.minx + b.maxx) / 8000 AS INTEGER) * 10000 + CAST((b.miny + b.maxy) / 8000 AS INTEGER) AS square,
+    g.maingroup, t.developmentclass, t.maintreespecies,
+    (SELECT group_concat(r.treespecies || ':' || r.volume, ' ') FROM treestratum r
+     WHERE r.treestandid = t.treestandid AND ifnull(r.storey, '') NOT IN ('2', '4') AND r.volume > 0) AS volumes
+  FROM stand s JOIN rtree_stand_geometry b ON b.id = s.id JOIN treestand t ON t.standid = s.standid AND t.treestandclass = '2'
+  LEFT JOIN growthplacedata g ON g.standid = s.standid ORDER BY square LIMIT -1) q CROSS JOIN stand s ON s.id = q.number"""
+
+
+def read_finland(row):
+    """The main species, then those with a fifth of the timber or more, by their share."""
+    # 1 and 2 are forest land and poorly growing forest land. A0: open, felled and not yet grown again.
+    if row["maingroup"] not in ("1", "2") or row["developmentclass"] == "A0" or not row["maintreespecies"]:
+        return None
+    volumes = defaultdict(float)
+    for code, volume in (item.split(":") for item in (row["volumes"] or "").split()):
+        volumes[code] += float(volume)
+    much = sorted((c for c in volumes if volumes[c] * 5 >= sum(volumes.values())), key=lambda c: -volumes[c])
+    return ", ".join(dict.fromkeys(FINLAND[c][0] for c in (row["maintreespecies"], *much))).capitalize(), ""
+
+
+def trees_finland(name, row):
+    return list(dict.fromkeys(FINNISH[n] for n in name.lower().split(", ") if FINNISH[n]))
+
+
 def by_name(trees):
     """For the maps whose species follow from the type alone."""
     return lambda name, row: trees(name)
@@ -437,4 +483,9 @@ SOURCES = dict(
         query="""SELECT p.geom, p.type_couv, p.superficie, group_concat(e.essence || ':' || e.st_ess_pc) AS trees
                  FROM pee_maj_{sheet} p LEFT JOIN essence_maj_{sheet} e ON e.geoc_maj = p.geoc_maj AND e.etage = coalesce(p.et_domi, 'SUP')
                  WHERE p.type_couv IS NOT NULL GROUP BY p.fid"""),
+    finland=Source(
+        12, "Finland", 2026, "Sisältää Suomen metsäkeskuksen metsävarakuviot-aineistoa 12/2026 (CC BY 4.0)",
+        "https://www.metsakeskus.fi/fi/metsa-ja-luontotieto/rajapinnat-ja-paikkatietoaineistot/paikkatietoaineistot",
+        [(f"https://avoin.metsakeskus.fi/aineistot/MV/Maakunta/MV_{quote(name)}.zip", f"finland-{name}.zip") for name in FINLAND_FILES],
+        3067, "", read_finland, trees_finland, lambda row: row["area"], area="FI", query=FINLAND_STANDS, joined=True),
 )

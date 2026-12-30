@@ -49,7 +49,7 @@ So for a European country the work is usually step 2 only.
 2. **Look at a sample** before anything large: one province, its fields, how many areas, how many of them name a species.
 3. **Describe it** as a `Source` in `treemaps/woods_sources.py`: a new `number`, `area` (country code), `region`, `credit` ending in the licence in brackets, `page`,
    `files`, `epsg`, `grid`, `read` and `trees`. Species names must be those GBIF uses. The importer reads shapefiles in zips and 7z archives, and GeoPackages, plain
-   or in a zip; `query` joins the tables of a GeoPackage where the species are in one of their own.
+   or in a zip; `query` joins the tables of a GeoPackage where the species are in one of their own. `joined` makes one wood of small neighbouring stands of a type.
 4. **Load** with `python -m treemaps.import_woods NAME`. Other maps in the file stay. Give the number of woods, and the share of the wooded area with a species.
    For a large country load into a copy of `data/woods.sqlite` first. France took 11 minutes.
 5. **Check**: areas against the official hectares, random points against the original outlines, no gap or doubling at borders, tiles not much over 150 kB zipped (41 of Spain are, up to 354 kB: leaving out the smallest woods would hide up to a third of the area).
@@ -89,6 +89,7 @@ kill $(cat data/service.pid)
 | China | loaded: 774,897 records of 1,050 genera, key `0026638-261214114630708`. Mostly specimens, piled on the middles of counties and mountains; 208 genera given leaves | no open map found in a first search |
 | France | loaded | loaded, 1,679,640 woods. See below |
 | Spain | loaded | loaded, 911,270 woods. See below |
+| Finland | loaded | described and tried on five of 19 files, not loaded yet. See below |
 | Slovenia | loaded | Doubtful. See below |
 | Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec described and tried on three of 60 sheets, not loaded yet. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
@@ -117,6 +118,26 @@ kill $(cat data/service.pid)
 - Checked: every page complete and all 911,383 areas different (the Canaries repeat numbers of Extremadura, for other woods); outlines within 2% of the stated hectares in 2,702 samples
   from three regions; twelve known places on both sides of the French border.
 - Newer for the País Vasco: its own map of 2024, CC BY 4.0 (<https://opendata.euskadi.eus/catalogo/-/mapa-forestal-del-pais-vasco/>). It would have to replace the MFE25 there, not join it.
+
+### Finland: metsävarakuviot, Suomen metsäkeskus
+
+- `python -m treemaps.import_woods finland`: 19 files, one per province (two for Lapland, none for Åland), 21.8 GB zipped. They are made anew every week: change the date in the credit when
+  loading. One is unpacked at a time, the largest to about 6 GB.
+- CC BY 4.0, from the [product description](https://www.metsakeskus.fi/sites/default/files/document/tietotuotekuvaus-metsavarakuviot.pdf): "Metsäkeskuksen avoin metsä- ja luontotieto
+  julkaistaan Creative Commons Nimeä 4.0 lisenssillä (CC BY 4.0). Lisenssin kohteena olevia aineistoja voi käyttää vapaasti kaikin mahdollisin tavoin, edellyttäen, että aineiston lähde
+  mainitaan. Lisäksi on merkittävä, jos aineistoon on tehty muutoksia."
+- 12,967,466 stands of 1.4 hectares on average. Those of the same trees whose middles lie in the same square of 4 km become one wood (`joined`). That halves the file (Kanta-Häme: 49 MB instead of
+  104), and small stands no longer vanish when zoomed out: at zoom 7, 36% of the area of spruce is drawn instead of 14%.
+- The species are codes, with cubic metres for each layer of trees. Named are the main species and those with a fifth of the timber or more. "Lehtipuu" (broadleaved tree), larch, fir,
+  willow and "sembramänty" (*Pinus cembra* or *P. sibirica*) name none. Of the area tried 98% names a species, but birches nearly always go as "lehtipuu", present in 28% of it.
+- Left out: open ground just felled, and land that hardly grows trees (joutomaa).
+- Checked on five provinces, 2.4 million stands: stated and measured hectares agree (0 of 24,804 samples off by 5%); the area is that of the land not owned by the state (Lapland 2.81 million
+  hectares against 2.78); pine, spruce and broadleaved lead on 29, 61 and 10% in Kanta-Häme, against 31, 54 and 14% in the national inventory; 45 points against the publisher's map service.
+- **State forests**: the forestry company's stands are not open. For protected areas Metsähallitus calls its
+  [biotope map](https://www.metsa.fi/maat-ja-vedet/paikkatieto/suojelualueiden-biotooppikuviot/) open: 2.3 million hectares with pine, spruce, birch or mountain birch as main tree.
+  But it names no licence, only "Lähde: Metsähallitus", and a [state catalogue](https://ckanfeo.ymparisto.fi/dataset/biotooppikuviot) forbids passing on a map of the same name.
+  Ask Metsähallitus for the terms before loading it.
+- The multi-source inventory of Luke covers all of Finland, but is a raster.
 
 ### Slovenia: stands of the Forest Service (ZGS)
 

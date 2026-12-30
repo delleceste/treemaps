@@ -20,7 +20,7 @@ import time
 import zipfile
 from collections import defaultdict, deque
 from functools import lru_cache, partial
-from itertools import islice
+from itertools import groupby, islice
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -120,6 +120,35 @@ def gpkg_rings(blob):
     return rings
 
 
+def joined_rings(blobs):
+    """Rings of neighbouring polygons of a GeoPackage as one: the edges that two of them share go. Where only one side
+    of a border has a point, that bit of it stays."""
+    after = defaultdict(list)   # point -> the points that follow it, outer rings clockwise
+    for blob in blobs:
+        for ring in gpkg_rings(blob):
+            ring = [(round(x, 2), round(y, 2)) for x, y in ring]
+            for a, b in zip(ring, ring[1:]):
+                if a in after.get(b, ()):
+                    after[b].remove(a)
+                elif a != b:
+                    after[a].append(b)
+    rings = []
+    for first in after:
+        while after[first]:
+            path, seen = [first], {first: 0}
+            while after[path[-1]]:
+                point = after[path[-1]].pop()
+                if point in seen:   # back at a point of the path: what lies between is a ring
+                    rings.append(path[seen[point]:] + [point])
+                    for p in path[seen[point] + 1:]:
+                        del seen[p]
+                    del path[seen[point] + 1:]
+                else:
+                    seen[point] = len(path)
+                    path.append(point)
+    return [r for r in rings if abs(signed_area(r)) >= 1]   # smaller ones are only slits in such a border
+
+
 def shapefiles(archive):
     """{ending: (archive, member)} of each shapefile in a zip, also of those in a zip inside it."""
     found = defaultdict(dict)
@@ -169,15 +198,30 @@ def geopackage(path, source):
         db.close()
 
 
+def joined(source, rows):
+    """(attributes, outlines) of the areas of a GeoPackage, where those of one type in the same `square` have become one, with the hectares of all."""
+    for _, near in groupby(rows, key=lambda item: item[0]["square"]):
+        kinds = {}
+        for row, geometry in near:
+            if kind := source.read(row):
+                if kind in kinds:
+                    kinds[kind][0]["area"] += row["area"]
+                    kinds[kind][1].append(geometry)
+                else:
+                    kinds[kind] = row, [geometry]
+        yield from kinds.values()
+
+
 def areas_of(source, folder):
     """(attributes, decoder, bytes of the outline) of each area of a source."""
     count = 0
     for url, name in source.files:
         path, before = fetch(url, folder / name), count
         if source.query or name.endswith(".gpkg"):
-            for row, geometry in geopackage(path, source):
+            rows = geopackage(path, source)
+            for row, geometry in joined(source, rows) if source.joined else rows:
                 count += 1
-                yield row, gpkg_rings, geometry
+                yield row, joined_rings if source.joined else gpkg_rings, geometry
             continue
         for parts in [unpacked(path)] if name.endswith(".7z") else in_zip(path):
             if not re.search(source.grid, parts["prj"].decode("latin1"), re.S):
@@ -209,7 +253,8 @@ def polygons(rings):
         if len(outer) == 1:
             outer[0].append(hole)
             continue
-        around = [p for p in outer if contains(p[0], *hole[0])]
+        middle = [(a + b) / 2 for a, b in zip(*hole[:2])]   # of a side: a corner may lie on the outer ring
+        around = [p for p in outer if contains(p[0], *middle)]
         if around:
             min(around, key=lambda p: signed_area(p[0])).append(hole)
     return outer

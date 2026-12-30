@@ -912,6 +912,53 @@ def test_quebec_joins_the_species_of_the_main_storey(tmp_path):
     assert not [p for p in tmp_path.iterdir() if p.is_dir()]   # the unpacked map is gone
 
 
+def test_finland_names_the_main_species_and_those_with_a_fifth_of_the_timber():
+    finland = woods_sources.SOURCES["finland"]
+    assert len({name for _, name in finland.files}) == 19
+
+    def wood(main, volumes, group="1", stage="03"):
+        kind = finland.read(dict(maintreespecies=main, volumes=volumes, maingroup=group, developmentclass=stage))
+        return kind and (kind[0], finland.trees(kind[0], {}))
+
+    assert wood("1", "1:45 2:10 2:10 29:20 3:15") == ("Mänty, kuusi, lehtipuu", ["Pinus sylvestris", "Picea abies"])
+    assert wood("2", "1:80 2:20") == ("Kuusi, mänty", ["Picea abies", "Pinus sylvestris"]) and wood("3", None) == ("Rauduskoivu", ["Betula pendula"])
+    assert wood("29", "29:90 1:10") == ("Lehtipuu", []) and wood("27", "27:5 3:5") == ("Visakoivu, rauduskoivu", ["Betula pendula"])
+    assert wood("1", "1:9", group="3") is wood("1", "1:9", stage="A0") is wood(None, None) is None
+
+
+def test_neighbouring_stands_of_a_type_become_one_wood(tmp_path):
+    """Three stands in a row: pine, pine, spruce."""
+    rows = [("1", [(0, 0), (0, 100), (100, 100), (100, 0)]), ("1", [(100, 0), (100, 100), (200, 100), (200, 0)]),
+            ("2", [(200, 0), (200, 100), (300, 100), (300, 0)])]
+    db = sqlite3.connect(tmp_path / "map.gpkg")
+    db.executescript("""CREATE TABLE gpkg_contents(table_name, data_type, srs_id); INSERT INTO gpkg_contents VALUES('stand', 'features', 3067);
+        CREATE TABLE gpkg_geometry_columns(table_name, column_name); INSERT INTO gpkg_geometry_columns VALUES('stand', 'geometry');
+        CREATE TABLE stand(id INTEGER PRIMARY KEY, standid, area, geometry); CREATE TABLE growthplacedata(standid, maingroup);
+        CREATE TABLE treestand(standid, treestandid, treestandclass, developmentclass, maintreespecies);
+        CREATE TABLE treestratum(treestandid, storey, treespecies, volume);
+        CREATE VIRTUAL TABLE rtree_stand_geometry USING rtree(id, minx, maxx, miny, maxy)""")
+    for i, (main, ring) in enumerate(rows, 1):
+        points = [v for p in (*ring, ring[0]) for v in p]
+        blob = b"GP\0\1" + struct.pack("<iBIII", 3067, 1, 3, 1, len(points) // 2) + struct.pack(f"<{len(points)}d", *points)
+        db.execute("INSERT INTO stand VALUES(?,?,1,?)", (i, 70 + i, blob))
+        db.execute("INSERT INTO growthplacedata VALUES(?,'1')", (70 + i,))
+        db.executemany("INSERT INTO treestand VALUES(?,?,?,'03',?)", [(70 + i, 10 * i, "2", main), (70 + i, 10 * i + 1, "3", "3")])
+        db.executemany("INSERT INTO treestratum VALUES(?,?,?,?)", [(10 * i, "1", main, 50), (10 * i, "2", "4", 90), (10 * i + 1, "1", "4", 90)])
+        db.execute("INSERT INTO rtree_stand_geometry VALUES(?,?,?,0,100)", (i, ring[0][0], ring[-1][0]))
+    db.commit()
+    with zipfile.ZipFile(tmp_path / "map.zip", "w") as z:
+        z.write(tmp_path / "map.gpkg", "MV_x.gpkg")
+    finland = dataclasses.replace(woods_sources.SOURCES["finland"], files=[("", "map.zip")])
+    pine, spruce = import_woods.areas_of(finland, tmp_path)
+    assert finland.read(pine[0]) == ("Mänty", "") and pine[0]["area"] == 2 and finland.read(spruce[0]) == ("Kuusi", "")
+    ring, = pine[1](pine[2])
+    assert import_woods.signed_area(ring) == -20000 and set(ring) == {(0, 0), (0, 100), (100, 100), (200, 100), (200, 0), (100, 0)}
+    assert len(list(import_woods.areas_of(dataclasses.replace(finland, joined=False), tmp_path))) == 3
+    with pytest.raises(ValueError, match="EPSG:3067"):
+        list(import_woods.areas_of(dataclasses.replace(finland, epsg=25832), tmp_path))
+    assert not [p for p in tmp_path.iterdir() if p.is_dir()]   # the unpacked file is gone
+
+
 @pytest.mark.skipif(not shutil.which("bsdtar"), reason="needs bsdtar")
 def test_a_7z_archive_is_read_as_a_zip_is(tmp_path):
     for ending in ("prj", "dbf", "shp"):
