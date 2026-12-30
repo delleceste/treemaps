@@ -1,0 +1,433 @@
+# Forest types of Piemonte: the codes used in the regional forest map and their names. From the Region's own list of June 2018, at the
+# end of "Tipi forestali del Piemonte", https://www.regione.piemonte.it/web/sites/default/files/media/documenti/2019-03/tipi_forestali_del_piemonte.pdf
+AB10B	Abetina eutrofica, var. con latifoglie miste
+AB10C	Abetina eutrofica, var. con faggio
+AB10X	Abetina eutrofica
+AB13X	Abetina eutrofica, st. asciutto con sorbo montano
+AB20A	Abetina mesotrofica mesalpica, var. con larice
+AB20B	Abetina mesotrofica mesalpica, var. con faggio
+AB20C	Abetina mesotrofica mesalpica, var. con abete rosso
+AB20D	Abetina mesotrofica mesalpica, var. con latifoglie miste
+AB20X	Abetina mesotrofica mesalpica
+AB30A	Abetina oligotrofica mesalpica, var. con larice
+AB30B	Abetina oligotrofica mesalpica, var. con abete rosso
+AB30C	Abetina oligotrofica mesalpica, var. con faggio
+AB30D	Abetina oligotrofica mesalpica, var. con latifoglie miste
+AB30X	Abetina oligotrofica mesalpica
+AB40A	Abetina altimontana a megaforbie, var. con abete rosso
+AB40C	Abetina altimontana a megaforbie, var. con latifoglie miste
+AB40X	Abetina altimontana a megaforbie
+AB51A	Abetina endalpica, st. inferiore, var. con abete rosso
+AB51B	Abetina endalpica, st. inferiore, var. con larice
+AB51X	Abetina endalpica, st. inferiore
+AB52A	Abetina endalpica, st. superiore, var. con pino cembro
+AF40A	Acero-tiglio-frassineto di forra, var. con ontano bianco
+AF40B	Acero-tiglio-frassineto di forra, var. con olmo montano
+AF40C	Acero-tiglio-frassineto di forra, var. ad acero di monte
+AF40D	Acero-tiglio-frassineto di forra, var. a tiglio cordato
+AF40X	Acero-tiglio-frassineto di forra
+AF41X	Acero-tiglio-frassineto di forra, st. pedemontano con ontano nero e/o farnia
+AF42X	Acero-tiglio-frassineto di forra, st. dei canaloni di valanga con maggiociondolo alpino
+AF50A	Acero-tiglio-frassineto d'invasione, var. a tiglio cordato
+AF50B	Acero-tiglio-frassineto d'invasione, var. a frassino maggiore
+AF50C	Acero-tiglio-frassineto d'invasione, var. ad acero di monte
+AF50D	Acero-tiglio-frassineto d'invasione, var. con faggio
+AF50E	Acero-tiglio-frassineto d'invasione, var. con castagno
+AF50X	Acero-tiglio-frassineto d'invasione
+AF60X	Tilieto di tiglio a grandi foglie
+AF61X	Tilieto di tiglio a grandi foglie, st. con acero opalo del Piemonte meridionale
+AN11A	Alneto di ontano nero, st. umido, var. con ontano bianco
+AN11B	Alneto di ontano nero, st. umido, var. con frassino maggiore
+AN11X	Alneto di ontano nero, st. umido
+AN12A	Alneto di ontano nero, st. paludoso, var. con frassino maggiore
+AN12X	Alneto di ontano nero, st. paludoso
+AN21A	Alneto di ontano bianco, st. di versante, var. con acero di monte e frassino maggiore
+AN21X	Alneto di ontano bianco, st. di versante
+AN22A	Alneto di ontano bianco, st. ripario, var. con acero di monte e frassino maggiore
+AN22X	Alneto di ontano bianco, st. ripario
+AS10A	Arbusteto montano xerofilo di Prunus sp.pl/Berberis vulgaris, var. termofila con P. mahaleb e Colutea arborescens
+AS10C	Arbusteto montano xerofilo di Prunus sp.pl/Berberis vulgaris, var. con latifoglie miste
+AS10D	Arbusteto montano xerofilo di Prunus sp.pl/Berberis vulgaris, var. con conifere
+AS10X	Arbusteto montano xerofilo di Prunus sp.pl/Berberis vulgaris
+AS20X	Arbusteto rupestre di Amelanchier ovalis
+AS22X	Arbusteto rupestre di Amelanchier ovalis, st. con Juniperus phoenicea e/o Juniperus thurifera
+AS30A	Ginepreto di Juniperus communis, var. arborata
+AS30X	Ginepreto di Juniperus communis
+AS60X	Arbusteto montano di Buxus sempervirens
+AS70A	Arbusteto mesoxerofilo di Prunus spinosa e Cornus sanguinea, var. arborata (con latifoglie miste e/o pino silvestre)
+AS70X	Arbusteto mesoxerofilo di Prunus spinosa e Cornus sanguinea
+AS80A	Arbusteto appenninico ad Erica arborea, var. arborata
+AS80X	Arbusteto appenninico ad Erica arborea
+AS90A	Arbusteto di Spartium junceum, var. arborata
+AS90X	Arbusteto di Spartium junceum
+AS91X	Arbusteto di Spartium junceum, st. xero-termofilo di calanco con scotano e terebinto
+BS10X	Betuleto planiziale di brughiera
+BS20A	Betuleto montano, var. con larice
+BS20B	Betuleto montano, var. con rovere
+BS20C	Betuleto montano, var. con faggio
+BS20X	Betuleto montano
+BS31A	Boscaglie d'invasione, st. planiziale e collinare, var. ad olmo e/o acero campestre
+BS31B	Boscaglie d'invasione, st. planiziale e collinare, var. a sclerofille esotiche
+BS31C	Boscaglie d'invasione, st. planiziale e collinare, var. ad ailanto
+BS31D	Boscaglie d'invasione, st. planiziale e collinare, var. a ciliegio
+BS31X	Boscaglie d'invasione, st. planiziale e collinare
+BS32A	Boscaglie d'invasione, st. montano, var. a sorbo degli uccellatori
+BS32B	Boscaglie d'invasione, st. montano, var. a sorbo montano
+BS32C	Boscaglie d'invasione, st. montano, var. a maggiociondoli
+BS32D	Boscaglie d'invasione, st. montano, var. a saliconi
+BS32E	Boscaglie d'invasione, st. montano, var. con abete rosso
+BS32F	Boscaglie d'invasione, st. montano, var. a ciliegio
+BS32G	Boscaglie d'invasione, st. montano, var. con larice
+BS32X	Boscaglie d'invasione, st. montano
+BS40A	Corileto d'invasione, var. con latifoglie varie
+BS40X	Corileto d'invasione
+BS50X	Pioppeto d'invasione a pioppo tremolo
+BS70X	Saliceto paludoso di Salix cinerea
+BS80A	Boscaglia rupestre pioniera, var. a bagolaro
+BS80B	Boscaglia rupestre pioniera, var. a betulla
+BS80C	Boscaglia rupestre pioniera, var. a nocciolo
+BS80X	Boscaglia rupestre pioniera
+CA10X	Castagneto da frutto
+CA20A	Castagneto mesoneutrofilo a Salvia glutinosa delle Alpi, var. con robinia
+CA20B	Castagneto mesoneutrofilo a Salvia glutinosa delle Alpi, var. con latifoglie miste
+CA20C	Castagneto mesoneutrofilo a Salvia glutinosa delle Alpi, var. con faggio
+CA20D	Castagneto mesoneutrofilo a Salvia glutinosa delle Alpi, var. con rovere e/o roverella
+CA20H	Castagneto mesoneutrofilo a Salvia glutinosa delle Alpi, var. con larice e/o pino silvestre
+CA20I	Castagneto mesoneutrofilo a Salvia glutinosa delle Alpi, var. con abete bianco e/o abete rosso
+CA20M	Castagneto mesoneutrofilo a Salvia glutinosa delle Alpi, var. con tiglio cordato
+CA20X	Castagneto mesoneutrofilo a Salvia glutinosa delle Alpi
+CA30A	Castagneto acidofilo a Teucrium scorodonia delle Alpi, var. con betulla
+CA30B	Castagneto acidofilo a Teucrium scorodonia delle Alpi, var. con pino silvestre
+CA30C	Castagneto acidofilo a Teucrium scorodonia delle Alpi, var. con rovere e/o roverella
+CA30D	Castagneto acidofilo a Teucrium scorodonia delle Alpi, var. con pino strobo naturalizzato
+CA30E	Castagneto acidofilo a Teucrium scorodonia delle Alpi, var. con larice
+CA30F	Castagneto acidofilo a Teucrium scorodonia delle Alpi, var. con faggio
+CA30G	Castagneto acidofilo a Teucrium scorodonia delle Alpi, var. con tiglio cordato
+CA30H	Castagneto acidofilo a Teucrium scorodonia delle Alpi, var. con abete rosso
+CA30X	Castagneto acidofilo a Teucrium scorodonia delle Alpi
+CA40A	Castagneto acidofilo a Physospermum cornubiense dell'Appennino e dei rilievi collinari interni, var. con rovere
+CA40C	Castagneto acidofilo a Physospermum cornubiense dell'Appennino e dei rilievi collinari interni, var. con sorbo montano
+CA40D	Castagneto acidofilo a Physospermum cornubiense dell'Appennino e dei rilievi collinari interni, var. con faggio
+CA40E	Castagneto acidofilo a Physospermum cornubiense dell'Appennino e dei rilievi collinari interni, var. con robinia
+CA40G	Castagneto acidofilo a Physospermum cornubiense dell'Appennino e dei rilievi collinari interni, var. con pino silvestre
+CA40H	Castagneto acidofilo a Physospermum cornubiense dell'Appennino e dei rilievi collinari interni, var. con pino marittimo
+CA40X	Castagneto acidofilo a Physospermum cornubiense dell'Appennino e dei rilievi collinari interni
+CA50A	Castagneto neutrofilo dell'Appennino e dei rilievi collinari interni, var. con pino silvestre
+CA50B	Castagneto neutrofilo dell'Appennino e dei rilievi collinari interni, var. con carpino nero
+CA50C	Castagneto neutrofilo dell'Appennino e dei rilievi collinari interni, var. con querce
+CA50D	Castagneto neutrofilo dell'Appennino e dei rilievi collinari interni, var. con latifoglie miste
+CA50X	Castagneto neutrofilo dell'Appennino e dei rilievi collinari interni
+CE10A	Cerreta mesofila, var. con castagno
+CE10B	Cerreta mesofila, var. con latifoglie miste
+CE10X	Cerreta mesofila
+CE20A	Cerreta mesoxerofila, var. con carpino nero
+CE20B	Cerreta mesoxerofila, var. con roverella
+CE20C	Cerreta mesoxerofila, var. con castagno
+CE20D	Cerreta mesoxerofila, var. con orniello
+CE20F	Cerreta mesoxerofila, var. con pino silvestre
+CE20X	Cerreta mesoxerofila
+CE21X	Cerreta mesoxerofila, st. delle Alpi
+CE30A	Cerreta acidofila, var. con betulla
+CE30B	Cerreta acidofila, var. con castagno
+CE30C	Cerreta acidofila, var. con rovere
+CE30X	Cerreta acidofila
+CE32X	Cerreta acidofila, st. mesoxerofilo a Luzula pedemontana del Piemonte meridionale
+CE40A	Cerreta mista appenninica a Sesleria cylindrica, var. con carpino nero
+CE40B	Cerreta mista appenninica a Sesleria cylindrica, var. con orniello
+CE40X	Cerreta mista appenninica a Sesleria cylindrica
+FA10A	Faggeta appenninica a Physospermum cornubiense, var. con rovere
+FA10C	Faggeta appenninica a Physospermum cornubiense, var. con castagno
+FA10X	Faggeta appenninica a Physospermum cornubiense
+FA21X	Faggeta eutrofica appenninica, st. superiore ad Adenostyles australis
+FA22A	Faggeta eutrofica appenninica, st. inferiore con acero opalo, var. con carpino nero
+FA22B	Faggeta eutrofica appenninica, st. inferiore con acero opalo, var. con latifoglie miste
+FA22X	Faggeta eutrofica appenninica, st. inferiore con acero opalo
+FA30B	Faggeta mesoxerofila, var. con pino silvestre
+FA30C	Faggeta mesoxerofila, var. con acero opalo
+FA30X	Faggeta mesoxerofila
+FA40A	Faggeta eutrofica delle Alpi, var. con abete bianco
+FA40C	Faggeta eutrofica delle Alpi, var. con latifoglie miste
+FA40X	Faggeta eutrofica delle Alpi
+FA41A	Faggeta eutrofica delle Alpi, st. inferiore delle Alpi Cuneesi con acero opalo, var. con latifoglie miste
+FA41B	Faggeta eutrofica delle Alpi, st. inferiore delle Alpi Cuneesi con acero opalo, var. con bosso
+FA41X	Faggeta eutrofica delle Alpi, st. inferiore delle Alpi Cuneesi con acero opalo
+FA50A	Faggeta mesotrofica, var. con abete bianco
+FA50B	Faggeta mesotrofica, var. con latifoglie mesofile
+FA50C	Faggeta mesotrofica, var. con larice
+FA50D	Faggeta mesotrofica, var. con abete rosso
+FA50X	Faggeta mesotrofica
+FA60A	Faggeta oligotrofica, var. con abete bianco
+FA60B	Faggeta oligotrofica, var. con larice
+FA60C	Faggeta oligotrofica, var. con castagno
+FA60D	Faggeta oligotrofica, var. con pino silvestre
+FA60E	Faggeta oligotrofica, var. con abete rosso
+FA60F	Faggeta oligotrofica, var. con latifoglie miste su suoli superficiali
+FA60G	Faggeta oligotrofica, var. con rovere
+FA60H	Faggeta oligotrofica, var. con betulla
+FA60X	Faggeta oligotrofica
+FA70X	Faggeta altimontana a megaforbie
+FA81X	Faggeta basifila pioniera, st. a bosso
+FA82X	Faggeta basifila pioniera, st. ad Astragalus sempervirens
+LC10X	Lariceto pascolivo
+LC20A	Lariceto montano, var. con latifoglie miste
+LC20B	Lariceto montano, var. con faggio e/o abete bianco
+LC20C	Lariceto montano, var. con abete rosso
+LC20E	Lariceto montano, var. con pino silvestre
+LC20X	Lariceto montano
+LC31A	Lariceto mesoxerofilo subalpino, st. basifilo, var. con pino silvestre
+LC31X	Lariceto mesoxerofilo subalpino, st. basifilo
+LC32A	Lariceto mesoxerofilo subalpino, st. acidofilo, var. con pino silvestre
+LC32B	Lariceto mesoxerofilo subalpino, st. acidofilo, var. con abete rosso
+LC32X	Lariceto mesoxerofilo subalpino, st. acidofilo
+LC33X	Lariceto mesoxerofilo subalpino, st. steppico a ginepro sabino
+LC40A	Lariceto a megaforbie, var. con abete bianco
+LC40X	Lariceto a megaforbie
+LC41X	Lariceto a megaforbie, st. ad innevamento prolungato con ontano verde
+LC51A	Larici-cembreto su rodoreto-vaccinieto, st. inferiore, var. con abete bianco
+LC51B	Larici-cembreto su rodoreto-vaccinieto, st. inferiore, var. con abete rosso
+LC51C	Larici-cembreto su rodoreto-vaccinieto, st. inferiore, var. con pino cembro
+LC51E	Larici-cembreto su rodoreto-vaccinieto, st. inferiore, var. a larice
+LC51X	Larici-cembreto su rodoreto-vaccinieto, st. inferiore
+LC52A	Larici-cembreto su rodoreto-vaccinieto, st. superiore, var. con pino uncinato
+LC52B	Larici-cembreto su rodoreto-vaccinieto, st. superiore, var. a larice
+LC52C	Larici-cembreto su rodoreto-vaccinieto, st. superiore, var. a pino cembro
+LC52X	Larici-cembreto su rodoreto-vaccinieto, st. superiore
+LC60A	Lariceto dei campi di massi, var. con abete rosso
+LC60X	Lariceto dei campi di massi
+LC70A	Cembreta xero-acidofila, var. con larice e/o pino uncinato
+LC70X	Cembreta xero-acidofila
+LC80X	Lariceto di greto
+OS10A	Orno-ostrieto dell'Appennino calcareo-marnoso a Knautia drymeia, var. con querce
+OS10B	Orno-ostrieto dell'Appennino calcareo-marnoso a Knautia drymeia, var. con faggio
+OS10C	Orno-ostrieto dell'Appennino calcareo-marnoso a Knautia drymeia, var. con acero opalo
+OS10D	Orno-ostrieto dell'Appennino calcareo-marnoso a Knautia drymeia, var. con castagno
+OS10F	Orno-ostrieto dell'Appennino calcareo-marnoso a Knautia drymeia, var. d'invasione con latifoglie miste
+OS10X	Orno-ostrieto dell'Appennino calcareo-marnoso a Knautia drymeia
+OS11X	Orno-ostrieto dell'Appennino calcareo-marnoso a Knautia drymeia, st. pioniero
+OS20B	Orno-ostrieto delle Alpi Liguri e Marittime, var. con castagno
+OS20D	Orno-ostrieto delle Alpi Liguri e Marittime, var. con pino silvestre
+OS20E	Orno-ostrieto delle Alpi Liguri e Marittime, var. con acero opalo
+OS20F	Orno-ostrieto delle Alpi Liguri e Marittime, var. con faggio
+OS20G	Orno-ostrieto delle Alpi Liguri e Marittime, var. d'invasione a orniello
+OS20X	Orno-ostrieto delle Alpi Liguri e Marittime
+OS30A	Orno-ostrieto dei rilievi collinari marnoso-arenacei, var. con robinia
+OS30B	Orno-ostrieto dei rilievi collinari marnoso-arenacei, var. con castagno
+OS30C	Orno-ostrieto dei rilievi collinari marnoso-arenacei, var. con querce
+OS30D	Orno-ostrieto dei rilievi collinari marnoso-arenacei, var. con pino silvestre
+OS30F	Orno-ostrieto dei rilievi collinari marnoso-arenacei, var. con faggio e/o carpino bianco
+OS30G	Orno-ostrieto dei rilievi collinari marnoso-arenacei, var. d'invasione a orniello
+OS30X	Orno-ostrieto dei rilievi collinari marnoso-arenacei
+OV31X	Alneto di ontano verde, st. primario
+OV32A	Alneto di ontano verde, st. d'invasione, var. con larice
+OV32B	Alneto di ontano verde, st. d'invasione, var. con latifoglie
+OV32X	Alneto di ontano verde, st. d'invasione
+PE10A	Pecceta montana mesalpica, var. con larice
+PE10B	Pecceta montana mesalpica, var. con pino silvestre
+PE10C	Pecceta montana mesalpica, var. con latifoglie miste
+PE10D	Pecceta montana mesalpica, var. con abete bianco e/o faggio
+PE10X	Pecceta montana mesalpica
+PE11X	Pecceta montana mesalpica, st. di forra
+PE12X	Pecceta montana mesalpica, st. altimontano delle Alpi Marittime
+PE30D	Pecceta montana endalpica, var. con larice
+PE30X	Pecceta montana endalpica
+PE32A	Pecceta montana endalpica, st. asciutto a Viburnum lantana, var. con pino silvestre
+PE40A	Pecceta subalpina, var. con larice
+PE40X	Pecceta subalpina
+PM11X	Pineta di pino marittimo, st. rupicolo
+PM12A	Pineta di pino marittimo, st. d'invasione, var. con querce
+PM12C	Pineta di pino marittimo, st. d'invasione, var. con latifoglie miste
+PM12X	Pineta di pino marittimo, st. d'invasione
+PN11A	Pineta di pino uncinato eretto, st. acidofilo a Rhododendron ferrugineum, var. con larice
+PN11B	Pineta di pino uncinato eretto, st. acidofilo a Rhododendron ferrugineum, var. con pino silvestre
+PN11X	Pineta di pino uncinato eretto, st. acidofilo a Rhododendron ferrugineum
+PN12X	Pineta di pino uncinato eretto, st. basifilo superiore a Globularia cordifolia
+PN13A	Pineta di pino uncinato eretto, st. basifilo inferiore a Cytisus sessifolius, var. con pino silvestre
+PN13X	Pineta di pino uncinato eretto, st. basifilo inferiore a Cytisus sessifolius
+PN21X	Pineta di pino montano prostrato, st. basifilo
+PN23X	Pineta di pino montano prostrato, st. acidofilo
+PS10X	Pineta di brughiera su morene e terrazzi fluvio-glaciali
+PS20A	Pineta endalpica basifila di pino silvestre, var. con roverella
+PS20X	Pineta endalpica basifila di pino silvestre
+PS30X	Pineta endalpica acidofila di pino silvestre
+PS40A	Pineta endalpica di greto di pino silvestre, var. con ontano bianco
+PS40X	Pineta endalpica di greto di pino silvestre
+PS50A	Pineta endalpica mesoxerofila di pino silvestre, var. con larice e/o abete rosso
+PS50B	Pineta endalpica mesoxerofila di pino silvestre, var. con castagno e/o roverella
+PS50C	Pineta endalpica mesoxerofila di pino silvestre, var. con latifoglie miste
+PS50X	Pineta endalpica mesoxerofila di pino silvestre
+PS60A	Pineta mesalpica acidofila di pino silvestre, var. con faggio e/o abete bianco
+PS60B	Pineta mesalpica acidofila di pino silvestre, var. con rovere e/o roverella
+PS60C	Pineta mesalpica acidofila di pino silvestre, var. con castagno
+PS60D	Pineta mesalpica acidofila di pino silvestre, var. con larice
+PS60F	Pineta mesalpica acidofila di pino silvestre, var. con latifoglie miste
+PS60X	Pineta mesalpica acidofila di pino silvestre
+PS70B	Pineta mesalpica basifila di pino silvestre, var. con latifoglie miste
+PS70X	Pineta mesalpica basifila di pino silvestre
+PS71X	Pineta mesalpica basifila di pino silvestre, st. xerofilo ad Achnaterum calamagrostis
+PS90A	Pineta di pino silvestre dei rilievi collinari interni, var. con querce
+PS90B	Pineta di pino silvestre dei rilievi collinari interni, var. con orniello
+PS90D	Pineta di pino silvestre dei rilievi collinari interni, var. con latifoglie miste
+PS90X	Pineta di pino silvestre dei rilievi collinari interni
+QC10A	Querco-carpineto della bassa pianura, var. con nocciolo
+QC10B	Querco-carpineto della bassa pianura, var. con/a latifoglie mesofile
+QC10C	Querco-carpineto della bassa pianura, var. con quercia rossa
+QC10D	Querco-carpineto della bassa pianura, var. a carpino bianco
+QC10F	Querco-carpineto della bassa pianura, var. con pioppi
+QC10H	Querco-carpineto della bassa pianura, var. con robinia
+QC10X	Querco-carpineto della bassa pianura
+QC12F	Querco-carpineto della bassa pianura, st. golenale, var. con pioppo nero e/o bianco
+QC12G	Querco-carpineto della bassa pianura, st. golenale, var. a frassino maggiore
+QC12H	Querco-carpineto della bassa pianura, st. golenale, var. con robinia
+QC12X	Querco-carpineto della bassa pianura, st. golenale
+QC20A	Querco-carpineto d'alta pianura a elevate precipitazioni, var. con roverella e sorbo montano
+QC20B	Querco-carpineto d'alta pianura a elevate precipitazioni, var. con rovere
+QC20C	Querco-carpineto d'alta pianura a elevate precipitazioni, var. con cerro e orniello
+QC20D	Querco-carpineto d'alta pianura a elevate precipitazioni, var. d'invasione a frassino maggiore
+QC20E	Querco-carpineto d'alta pianura a elevate precipitazioni, var. d'invasione pura a farnia
+QC20F	Querco-carpineto d'alta pianura a elevate precipitazioni, var. con nocciolo
+QC20H	Querco-carpineto d'alta pianura a elevate precipitazioni, var. con robinia
+QC20I	Querco-carpineto d'alta pianura a elevate precipitazioni, var. con castagno
+QC20X	Querco-carpineto d'alta pianura a elevate precipitazioni
+QC22A	Querco-carpineto d'alta pianura a elevate precipitazioni, st. idromorfo a Molinia arundinacea, var. con pioppo tremolo e/o betulla
+QC22B	Querco-carpineto d'alta pianura a elevate precipitazioni, st. idromorfo a Molinia arundinacea, var. con/a pino strobo naturalizzato
+QC22X	Querco-carpineto d'alta pianura a elevate precipitazioni, st. idromorfo a Molinia arundinacea
+QC30A	Querco-carpineto d'alta pianura a basse precipitazioni, var. con cerro
+QC30B	Querco-carpineto d'alta pianura a basse precipitazioni, var. con robinia
+QC30C	Querco-carpineto d'alta pianura a basse precipitazioni, var. con castagno
+QC30X	Querco-carpineto d'alta pianura a basse precipitazioni
+QC40A	Querceto misto d'impluvio dei rilievi collinari interni, var. con robinia
+QC40B	Querceto misto d'impluvio dei rilievi collinari interni, var. con castagno
+QC40C	Querceto misto d'impluvio dei rilievi collinari interni, var. a carpino bianco
+QC40D	Querceto misto d'impluvio dei rilievi collinari interni, var. con cerro e/o roverella
+QC40X	Querceto misto d'impluvio dei rilievi collinari interni
+QC41A	Querceto misto d'impluvio dei rilievi collinari interni, st. su marne ed arenarie delle Langhe, var. con robinia
+QC41B	Querceto misto d'impluvio dei rilievi collinari interni, st. su marne ed arenarie delle Langhe, var. con castagno
+QC41C	Querceto misto d'impluvio dei rilievi collinari interni, st. su marne ed arenarie delle Langhe, var. con latifoglie miste
+QC41X	Querceto misto d'impluvio dei rilievi collinari interni, st. su marne ed arenarie delle Langhe
+QC42A	Querceto misto d'impluvio dei rilievi collinari interni, st. su sabbie astiane, var. con castagno
+QC42B	Querceto misto d'impluvio dei rilievi collinari interni, st. su sabbie astiane, var. con robinia
+QC42C	Querceto misto d'impluvio dei rilievi collinari interni, st. su sabbie astiane, var. con latifoglie miste
+QC42X	Querceto misto d'impluvio dei rilievi collinari interni, st. su sabbie astiane
+QC60A	Querco-carpineto mesoxerofilo del Monferrato e/o Colline del Po, var. con castagno
+QC60B	Querco-carpineto mesoxerofilo del Monferrato e/o Colline del Po, var. con robinia
+QC60C	Querco-carpineto mesoxerofilo del Monferrato e/o Colline del Po, var. con roverella
+QC60X	Querco-carpineto mesoxerofilo del Monferrato e/o Colline del Po
+QR10B	Orno-querceto di roverella, var. con carpino nero
+QR10C	Orno-querceto di roverella, var. con pino silvestre
+QR10D	Orno-querceto di roverella, var. d'invasione a orniello
+QR10X	Orno-querceto di roverella
+QR11A	Orno-querceto di roverella, st. delle Colline del Po, var. con pino silvestre
+QR11B	Orno-querceto di roverella, st. delle Colline del Po, var. d'invasione a orniello
+QR11X	Orno-querceto di roverella, st. delle Colline del Po
+QR12A	Orno-querceto di roverella, st. delle Alpi Liguri e Marittime, var. con carpino nero
+QR12B	Orno-querceto di roverella, st. delle Alpi Liguri e Marittime, var. con castagno
+QR12X	Orno-querceto di roverella, st. delle Alpi Liguri e Marittime
+QR13X	Orno-querceto di roverella, st. mesofilo con betulla
+QR20A	Querceto mesoxerofilo di roverella dei rilievi collinari interni e dell'Appennino, var. con robinia
+QR20B	Querceto mesoxerofilo di roverella dei rilievi collinari interni e dell'Appennino, var. con pioppo bianco e/o nero
+QR20D	Querceto mesoxerofilo di roverella dei rilievi collinari interni e dell'Appennino, var. con cerro
+QR20E	Querceto mesoxerofilo di roverella dei rilievi collinari interni e dell'Appennino, var. con carpino nero
+QR20F	Querceto mesoxerofilo di roverella dei rilievi collinari interni e dell'Appennino, var. con castagno
+QR20G	Querceto mesoxerofilo di roverella dei rilievi collinari interni e dell'Appennino, var. con pino silvestre
+QR20H	Querceto mesoxerofilo di roverella dei rilievi collinari interni e dell'Appennino, var. con orniello
+QR20X	Querceto mesoxerofilo di roverella dei rilievi collinari interni e dell'Appennino
+QR30A	Querceto xero-acidofilo di roverella con Erica arborea, var. con castagno
+QR30B	Querceto xero-acidofilo di roverella con Erica arborea, var. con pino silvestre
+QR30C	Querceto xero-acidofilo di roverella con Erica arborea, var. con cerro
+QR30X	Querceto xero-acidofilo di roverella con Erica arborea
+QR40A	Querceto xero-basifilo di roverella delle Alpi, var. con pino silvestre
+QR40X	Querceto xero-basifilo di roverella delle Alpi
+QR50A	Querceto mesoxerofilo di roverella delle Alpi, var. con castagno
+QR50B	Querceto mesoxerofilo di roverella delle Alpi, var. con latifoglie miste
+QR50C	Querceto mesoxerofilo di roverella delle Alpi, var. con pino silvestre
+QR50X	Querceto mesoxerofilo di roverella delle Alpi
+QR52B	Querceto mesoxerofilo di roverella delle Alpi, st. con bosso delle Valli Cuneesi, var. con latifoglie miste
+QR52C	Querceto mesoxerofilo di roverella delle Alpi, st. con bosso delle Valli Cuneesi, var. con pino silvestre
+QR52X	Querceto mesoxerofilo di roverella delle Alpi, st. con bosso delle Valli Cuneesi
+QR70A	Querceto xero-acidofilo di roverella delle Alpi, var. con latifoglie miste
+QR70B	Querceto xero-acidofilo di roverella delle Alpi, var. con castagno
+QR70C	Querceto xero-acidofilo di roverella delle Alpi, var. con pino silvestre
+QR70X	Querceto xero-acidofilo di roverella delle Alpi
+QV10A	Querceto di rovere a Teucrium scorodonia, var. con faggio
+QV10B	Querceto di rovere a Teucrium scorodonia, var. con pino silvestre
+QV10C	Querceto di rovere a Teucrium scorodonia, var. con castagno
+QV10D	Querceto di rovere a Teucrium scorodonia, var. con betulla
+QV10E	Querceto di rovere a Teucrium scorodonia, var. con latifoglie miste
+QV10F	Querceto di rovere a Teucrium scorodonia, var. con robinia
+QV10X	Querceto di rovere a Teucrium scorodonia
+QV11X	Querceto di rovere a Teucrium scorodonia, st. mesoxerofilo con roverella
+QV20A	Querco-tiglieto, var. con castagno
+QV20B	Querco-tiglieto, var. con acero di monte
+QV20C	Querco-tiglieto, var. a tiglio cordato
+QV20D	Querco-tiglieto, var. con abete rosso
+QV20X	Querco-tiglieto
+QV30X	Querceto di rovere/roverella con orniello ed Erica cinerea
+QV51A	Querceto di rovere a Physospermum cornubiense dei rilievi collinari interni, st. delle sabbie astiane, var. con castagno
+QV51C	Querceto di rovere a Physospermum cornubiense dei rilievi collinari interni, st. delle sabbie astiane, var. con robinia
+QV51X	Querceto di rovere a Physospermum cornubiense dei rilievi collinari interni, st. delle sabbie astiane
+QV52A	Querceto di rovere a Physospermum cornubiense dei rilievi collinari interni, st. dei substrati misti della Collina Torinese, var. con castagno
+QV52B	Querceto di rovere a Physospermum cornubiense dei rilievi collinari interni, st. dei substrati misti della Collina Torinese, var. con faggio
+QV52C	Querceto di rovere a Physospermum cornubiense dei rilievi collinari interni, st. dei substrati misti della Collina Torinese, var. con robinia
+QV52X	Querceto di rovere a Physospermum cornubiense dei rilievi collinari interni, st. dei substrati misti della Collina Torinese
+QV53A	Querceto di rovere a Physospermum cornubiense dei rilievi collinari interni, st. dei paleosuoli dell'Alessandrino, var. con cerro
+QV53B	Querceto di rovere a Physospermum cornubiense dei rilievi collinari interni, st. dei paleosuoli dell'Alessandrino, var. con castagno
+QV53X	Querceto di rovere a Physospermum cornubiense dei rilievi collinari interni, st. dei paleosuoli dell'Alessandrino
+QV60A	Querceto di rovere a Physospermum cornubiense dei substrati silicatici dell'Appennino, var. con castagno
+QV60B	Querceto di rovere a Physospermum cornubiense dei substrati silicatici dell'Appennino, var. con robinia
+QV60C	Querceto di rovere a Physospermum cornubiense dei substrati silicatici dell'Appennino, var. con pino silvestre
+QV60D	Querceto di rovere a Physospermum cornubiense dei substrati silicatici dell'Appennino, var. con pino marittimo e/o pino nero
+QV60X	Querceto di rovere a Physospermum cornubiense dei substrati silicatici dell'Appennino
+QV61A	Querceto di rovere a Physospermum cornubiense dei substrati silicatici dell'Appennino, st. mesofilo, var. con carpino bianco
+QV61B	Querceto di rovere a Physospermum cornubiense dei substrati silicatici dell'Appennino, st. mesofilo, var. con faggio
+QV61X	Querceto di rovere a Physospermum cornubiense dei substrati silicatici dell'Appennino, st. mesofilo
+QV70B	Querceto di rovere a Potentilla alba, var. con latifoglie mesofile
+QV70X	Querceto di rovere a Potentilla alba
+RB10B	Robinieto, var. con latifoglie mesofile
+RB10C	Robinieto, var. con castagno
+RB10D	Robinieto, var. con ailanto
+RB10E	Robinieto, var. con sclerofille esotiche
+RB10F	Robinieto, var. con Prunus serotina
+RB10G	Robinieto, var. con altre esotiche invasive
+RB10X	Robinieto
+RB13X	Robinieto, st. di greto
+RI10A	Rimboschimento dei piani planiziale e collinare, var. con latifoglie codominanti d'invasione
+RI10B	Rimboschimento dei piani planiziale e collinare, var. a pino strobo
+RI10C	Rimboschimento dei piani planiziale e collinare, var. a quercia rossa
+RI10D	Rimboschimento dei piani planiziale e collinare, var. a latifoglie autoctone
+RI10E	Rimboschimento dei piani planiziale e collinare, var. con conifere miste
+RI10F	Rimboschimento dei piani planiziale e collinare, var. con pino nero
+RI10G	Rimboschimento dei piani planiziale e collinare, var. con pino silvestre
+RI10X	Rimboschimento dei piani planiziale e collinare
+RI20A	Rimboschimento del piano montano, var. con latifoglie codominanti d'invasione
+RI20B	Rimboschimento del piano montano, var. a pino nero
+RI20C	Rimboschimento del piano montano, var. a larice europeo
+RI20D	Rimboschimento del piano montano, var. a abete rosso
+RI20E	Rimboschimento del piano montano, var. a pino marittimo
+RI20F	Rimboschimento del piano montano, var. a pino silvestre
+RI20G	Rimboschimento del piano montano, var. a douglasia
+RI20H	Rimboschimento del piano montano, var. a conifere miste
+RI20X	Rimboschimento del piano montano
+RI30A	Rimboschimento del piano subalpino, var. a larice
+RI30B	Rimboschimento del piano subalpino, var. a abete rosso
+RI30C	Rimboschimento del piano subalpino, var. a pino uncinato
+RI30X	Rimboschimento del piano subalpino
+SP10A	Saliceto arbustivo ripario, var. con/a esotiche invasive
+SP10B	Saliceto arbustivo ripario, var. a Salix daphnoides
+SP10C	Saliceto arbustivo ripario, var. con/a Buddleja davidii
+SP10D	Saliceto arbustivo ripario, var. con pioppo nero e/o pioppo bianco
+SP10X	Saliceto arbustivo ripario
+SP20A	Saliceto di salice bianco, var. con esotiche invasive
+SP20B	Saliceto di salice bianco, var. con pioppo nero e/o bianco
+SP20X	Saliceto di salice bianco
+SP21X	Saliceto di salice bianco, st. paludoso con ontano nero e/o bianco
+SP30A	Pioppeto di pioppo nero, var. con pioppo bianco
+SP30B	Pioppeto di pioppo nero, var. con pino silvestre e/o larice
+SP30C	Pioppeto di pioppo nero, var. con latifoglie miste
+SP30D	Pioppeto di pioppo nero, var. con salice bianco
+SP30X	Pioppeto di pioppo nero
+SP31X	Pioppeto di pioppo nero, st. mesoxerofilo di greto e di conoide
+SP40A	Pioppeto di pioppo bianco, var. con pioppo nero
+SP40B	Pioppeto di pioppo bianco, var. con salice bianco
+SP40C	Pioppeto di pioppo bianco, var. con robinia
+SP40D	Pioppeto di pioppo bianco, var. con esotiche invasive
+SP40X	Pioppeto di pioppo bianco

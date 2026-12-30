@@ -1,4 +1,6 @@
 import asyncio
+import dataclasses
+import io
 import json
 import math
 import os
@@ -6,16 +8,16 @@ import random
 import re
 import sqlite3
 import struct
+import zipfile
 from functools import partial
 
 import httpx
 import mapbox_vector_tile
 import pytest
 from fastapi.testclient import TestClient
-from pyproj import Transformer
 
 from treemaps import app as service
-from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaves, mvt, scatter, surveys
+from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaves, mvt, scatter, surveys, woods_sources
 from treemaps import woods as woods_store
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
@@ -533,7 +535,47 @@ def test_browsers_check_for_new_versions_of_the_page(client):
     ("Querco-carpineto planiziale", ["Carpinus betulus"]),
 ])
 def test_trees_are_read_from_forest_types(name, trees):
-    assert import_woods.trees_of(name) == trees
+    assert woods_sources.trees_of(name) == woods_sources.FVG.trees(name, {}) == trees
+
+
+@pytest.mark.parametrize("region, row, trees", [
+    ("lombardia", dict(tip_rl="Orno-ostrieto tipico var. con faggio", categoria="Orno-ostrieti"),
+     ["Fagus sylvatica", "Ostrya carpinifolia", "Fraxinus ornus"]),
+    ("lombardia", dict(tip_rl="Querceto di rovere e/o farnia del pianalto", categoria="Querceti"), []),   # either oak
+    ("lombardia", dict(tip_rl="Lariceto in successione con pecceta", categoria="Lariceti"), ["Larix decidua"]),
+    ("lombardia", dict(tip_rl="Betuleti e Corileti non classificabili", categoria="Betuleti e Corileti"), []),
+    ("lombardia", dict(tip_rl="Cespuglieti DUSAF", categoria="Non classificabile DUSAF"), None),
+    ("trentino", dict(tipi_descr="faggeta con carpino nero"), ["Fagus sylvatica", "Ostrya carpinifolia"]),   # carPINO NERO is no pine
+    ("trentino", dict(tipi_descr="pineta con faggio o specie nobili"), []),
+    ("trentino", dict(tipi_descr="querceto di rovere (o cerro)"), ["Quercus petraea"]),
+    ("veneto", dict(categoria="Lariceti e larici-cembreti"), ["Larix decidua"]),
+    ("veneto", dict(categoria="Castagneti e rovereti"), []),
+    ("piemonte", dict(ca_1="LC", tf_1="LC51X", vp_1=None), ["Larix decidua", "Pinus cembra"]),
+    ("piemonte", dict(ca_1="LC", tf_1="LC51E", vp_1=None), ["Larix decidua"]),   # "var. a larice": nearly only larch
+    ("piemonte", dict(ca_1="LC", tf_1="LC51B", vp_1="K"), ["Picea abies", "Larix decidua", "Pinus cembra"]),
+    ("piemonte", dict(ca_1="QC", tf_1="QC10X", vp_1=None), []),
+    ("piemonte", dict(ca_1="QC", tf_1="QC10D", vp_1=None), ["Carpinus betulus"]),
+    ("piemonte", dict(ca_1="FA", tf_1="FA60X", vp_1="Z"), None),   # burnt
+    ("liguria", dict(cod_catfor="CA", descr_cod0="CASTAGNETO ACIDOFILO var con pino silvestre e/o altre conifere"), ["Castanea sativa"]),
+    ("liguria", dict(cod_catfor="PC", descr_cod0="PINETA INTERNA SU OFIOLITI DI PINO MARITTIMO"), ["Pinus pinaster"]),   # "su" the rock
+    ("liguria", dict(cod_catfor="NA", descr_cod0="aree non classificabili antropizzate"), None),
+    ("emilia", dict(nomeuso="Bosco", nometipo="Cerrete", nomecat="x", specie1="Quercus cerris - Cerro", specie2="Sorbus domestica - Sorbo domestico"),
+     ["Cormus domestica", "Quercus cerris"]),
+    ("emilia", dict(nomeuso="Parco, giardino", nometipo="Cerrete", nomecat="x", specie1="Quercus cerris - Cerro", specie2=""), None),
+    ("lazio", dict(categoria="Cerreta", tipologia="Querceto a cerro e farnetto"), ["Quercus cerris", "Quercus conferta"]),
+    ("lazio", dict(categoria="Ostrieto", tipologia="Orno-ostrieto e boscaglie a carpinella"), []),
+])
+def test_each_map_has_its_own_words(region, row, trees):
+    source = woods_sources.SOURCES[region]
+    read = source.read(row)
+    assert (read and source.trees(read[0], row)) == trees
+
+
+def test_sources_are_told_apart():
+    sources = woods_sources.SOURCES.values()
+    files = [name for s in sources for _, name in s.files]
+    assert len({s.number for s in sources}) == len({s.credit for s in sources}) == len(sources) and len(set(files)) == len(files)
+    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)")) for s in sources)
 
 
 def ring(west, south, east, north, clockwise=True):
@@ -552,19 +594,37 @@ def shapefile(*shapes):
     return out
 
 
-@pytest.fixture
-def wooded(own, tmp_path):
+def areas(rows, *shapes):
+    records = import_woods.shp_records(shapefile(*shapes))
+    return [(row, import_woods.shp_rings, record) for row, record in zip(rows, records, strict=True)]
+
+
+FRIULI = dataclasses.replace(woods_sources.FVG, epsg=4326)
+VENETO = dataclasses.replace(woods_sources.SOURCES["veneto"], epsg=4326)
+BEECH_AND_SPRUCE = ring(11.10, 43.00, 11.11, 43.01)
+
+
+def friuli():
     """Two woods: one of holm oak with a clearing and a second part, one of beech and spruce."""
     rows = [dict(nome_tipo="Lecceta con pino nero", nome_cat="FORMAZIONI COSTIERE", area="30"),
             dict(nome_tipo="Piceo-faggeto dei suoli xerici", nome_cat="PICEO-FAGGETI", area="12.4")]
-    shapes = import_woods.read_shapes(shapefile(
-        [ring(11.00, 43.00, 11.03, 43.03), ring(11.01, 43.01, 11.02, 43.02, clockwise=False), ring(11.05, 43.00, 11.06, 43.01)],
-        [ring(11.10, 43.00, 11.11, 43.01)]))
-    to_mercator = Transformer.from_crs(4326, 3857, always_xy=True).transform
-    result = import_woods.load(tmp_path / "woods.sqlite", rows, shapes, to_mercator)
-    assert result == dict(woods=2, trees=2, unknown={})
-    assert not (tmp_path / "woods.new").exists()
-    service.app.state.woods = woods_store.Woods(tmp_path / "woods.sqlite")
+    return areas(rows, [ring(11.00, 43.00, 11.03, 43.03), ring(11.01, 43.01, 11.02, 43.02, clockwise=False), ring(11.05, 43.00, 11.06, 43.01)],
+                 [BEECH_AND_SPRUCE])
+
+
+def veneto():
+    """A beech wood, the same again as from the file of the next province, and one that Friuli's map has too."""
+    beech, border = ring(11.20, 43.00, 11.21, 43.01), ring(11.101, 43.00, 11.111, 43.01)
+    return areas([dict(categoria="Faggete", sup_ha=ha) for ha in ("80", "80", "81")], [beech], [beech], [border])
+
+
+@pytest.fixture
+def wooded(own, tmp_path):
+    path = tmp_path / "woods.sqlite"
+    result, = import_woods.load(path, [(FRIULI, friuli())]).values()
+    assert result == dict(woods=2, hectares=42, with_trees=2, hectares_with_trees=42, unknown={})
+    assert not path.with_suffix(".new").exists()
+    service.app.state.woods = woods_store.Woods(path)
     return own
 
 
@@ -572,19 +632,19 @@ def test_the_wood_a_point_is_in(wooded):
     def wood(lon, lat):
         return trees(wooded, lat=lat, lon=lon)[0]["wood"]
     assert wood(11.005, 43.005) == dict(type="Lecceta con pino nero", category="Formazioni costiere",
-                                        species=["Pinus nigra", "Quercus ilex"], credit=import_woods.CREDIT)
+                                        species=["Pinus nigra", "Quercus ilex"], region="Friuli Venezia Giulia", credit=FRIULI.credit)
     assert wood(11.015, 43.015) is None        # in the clearing
     assert wood(11.04, 43.005) is None         # between the two parts
     assert wood(11.055, 43.005)["type"] == "Lecceta con pino nero"
     assert wood(11.105, 43.005)["species"] == ["Fagus sylvatica", "Picea abies"]
     data, _ = trees(wooded, lat=43.005, lon=11.005)
-    assert data["attribution"][-1] == dict(name=import_woods.CREDIT, url=import_woods.PAGE, what="outlines of woods by forest type")
+    assert data["attribution"][-1] == dict(name=FRIULI.credit, url=FRIULI.page, what="outlines of woods by forest type")
 
 
 def test_species_with_woods_say_so(wooded):
     data, rows = species(wooded)
     assert rows["Quercus ilex"]["woods_ha"] == 30 and "woods_ha" not in rows["Quercus conferta"]
-    assert data["attribution"][-1]["name"] == import_woods.CREDIT
+    assert data["attribution"][-1]["name"] == FRIULI.credit
     assert "woods" in species(wooded, area="EUROPE")[0]["layers"]
     assert "woods" not in species(wooded, area="ES")[0]["layers"]
 
@@ -615,6 +675,73 @@ def test_a_wood_larger_than_the_tile_is_cut_to_it(wooded):
     feature, = mapbox_vector_tile.decode(r.content, default_options=dict(y_coord_down=True))["woods"]["features"]
     polygons = feature["geometry"]["coordinates"] if feature["geometry"]["type"] == "MultiPolygon" else [feature["geometry"]["coordinates"]]
     assert all(-64 <= v <= 4160 for p in polygons for line in p for point in line for v in point)
+
+
+def test_each_map_can_be_loaded_alone(wooded, tmp_path):
+    path = tmp_path / "woods.sqlite"
+    for _ in range(2):   # loading it again replaces it
+        result, = import_woods.load(path, [(VENETO, veneto())]).values()
+        assert (result["woods"], result["repeated"], result["hectares"]) == (2, 1, 161)
+        woods = service.app.state.woods = woods_store.Woods(path)
+        assert woods.rows("SELECT source, count(*) FROM woods GROUP BY 1") == [(1, 2), (2, 1)]   # Friuli's wood is not counted twice
+        assert woods.rows("SELECT count(*) FROM shapes WHERE level = 13") == woods.rows("SELECT count(*) FROM boxes") == [(3,)]
+    assert woods.of("Fagus sylvatica", "IT")[0] == 92 and [s["region"] for s in woods.of("Fagus sylvatica", "IT")[1]] == ["Friuli Venezia Giulia", "Veneto"]
+    assert woods.at(43.005, 11.205)["region"] == "Veneto" and woods.at(43.005, 11.105)["region"] == "Friuli Venezia Giulia"
+    assert woods.at(43.015, 11.015) is None and woods.at(43.005, 11.005)["species"] == ["Pinus nigra", "Quercus ilex"]
+    data, rows = species(wooded)
+    assert rows["Quercus ilex"]["woods_in"] == ["Friuli Venezia Giulia"] and VENETO.credit not in [a["name"] for a in data["attribution"]]
+    assert [r["name"] for r in data["layers"]["woods"]["regions"]] == ["Friuli Venezia Giulia", "Veneto"]
+
+
+def test_stored_tiles_are_those_that_would_be_drawn(wooded):
+    woods = service.app.state.woods
+    stored = woods.rows("SELECT species, z, x, y, data FROM tiles")
+    assert {z for _, z, *_ in stored} == {7, 8, 9} and all(woods.draw(*tile) == woods.tile(*tile) == data for *tile, data in stored)
+
+
+def test_a_file_from_before_there_were_regions(wooded, tmp_path):
+    path = tmp_path / "woods.sqlite"
+    db = sqlite3.connect(path)
+    db.executescript("DROP TABLE tiles; ALTER TABLE sources DROP COLUMN region; ALTER TABLE sources DROP COLUMN year;")
+    db.close()
+    woods = service.app.state.woods = woods_store.Woods(path)
+    assert woods.at(43.005, 11.005)["region"] == "Friuli Venezia Giulia"
+    mx, my = build_data.mercator(11.005, 43.005)
+    assert woods.tile("Quercus ilex", 9, int(mx * 512), int(my * 512))   # drawn, as none is stored
+    data, rows = species(wooded)
+    assert (rows["Quercus ilex"]["woods_ha"], rows["Quercus ilex"]["woods_in"]) == (30, ["Friuli Venezia Giulia"])
+    import_woods.load(path, [(VENETO, veneto())])
+    assert [r["name"] for r in woods_store.Woods(path).regions("IT")] == ["Friuli Venezia Giulia", "Veneto"]
+
+
+def test_maps_are_read_from_geopackages_and_nested_zips(tmp_path):
+    outer, hole = ring(0, 0, 100, 100), ring(10, 10, 20, 20)   # both clockwise: a GeoPackage does not say which way they turn
+    polygon = struct.pack("<BII", 1, 3, 2) + b"".join(struct.pack("<I10d", 5, *(v for p in r for v in p)) for r in (outer, hole))
+    blob = b"GP\0\3" + struct.pack("<i4d", 32632, 0, 100, 0, 100) + struct.pack("<BII", 1, 6, 1) + polygon
+    db = sqlite3.connect(tmp_path / "map.gpkg")
+    db.executescript("""CREATE TABLE gpkg_contents(table_name, data_type, srs_id); INSERT INTO gpkg_contents VALUES('m', 'features', 32632);
+                        CREATE TABLE gpkg_geometry_columns(table_name, column_name); INSERT INTO gpkg_geometry_columns VALUES('m', 'geom');
+                        CREATE TABLE m(geom BLOB, TF_1 TEXT)""")
+    db.execute("INSERT INTO m VALUES(?, 'FA60X')", (blob,))
+    db.commit()
+    piemonte = dataclasses.replace(woods_sources.SOURCES["piemonte"], files=[("", "map.gpkg")])
+    (row, decode, data), = import_woods.areas_of(piemonte, tmp_path)
+    assert row["tf_1"] == "FA60X" and [import_woods.signed_area(r) for r in decode(data)] == [-10000, 100]
+    with pytest.raises(ValueError, match="EPSG:32632"):
+        list(import_woods.areas_of(dataclasses.replace(piemonte, epsg=25832), tmp_path))
+
+    header = struct.pack("<4xIHH20x", 1, 65, 11) + b"CATEGORIA\0\0C" + bytes(4) + b"\x0a" + bytes(15) + b"\r"
+    inner = io.BytesIO()
+    with zipfile.ZipFile(inner, "w") as z:
+        for ending, content in dict(prj=b'PROJCS["Monte_Mario_Italy_1"]', dbf=header + b" Faggete   ", shp=shapefile([outer])).items():
+            z.writestr(f"bl.{ending}", content)
+    with zipfile.ZipFile(tmp_path / "map.zip", "w") as z:
+        z.writestr("maps/BL.zip", inner.getvalue())
+    source = dataclasses.replace(VENETO, files=[("", "map.zip")])
+    (row, decode, data), = import_woods.areas_of(source, tmp_path)
+    assert row == dict(categoria="Faggete") and decode(data) == [outer]
+    with pytest.raises(ValueError, match="coordinates"):
+        list(import_woods.areas_of(dataclasses.replace(source, grid="Italy_2"), tmp_path))
 
 
 def test_everything_works_without_woods(own):

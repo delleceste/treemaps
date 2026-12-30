@@ -1,4 +1,4 @@
-"""Read-only queries on data/woods.sqlite (from import_woods): outlines of woods and their main trees."""
+"""Read-only queries on data/woods.sqlite (from import_woods): outlines of woods and their main trees, from the maps of some regions."""
 
 import sqlite3
 import threading
@@ -10,9 +10,11 @@ from .store import mercator
 
 EXTENT = 4096
 MARGIN = 64  # around a tile, in its own units, so that outlines are not drawn along tile edges
+STORED = range(7, 10)  # zooms whose tiles are in the file: they cover whole regions, and drawing one can take seconds
 LEVELS = range(7, 14)  # zooms with an outline of their own; maps enlarge the last one
-WORLD = 1 << 26  # coordinates are whole numbers of 1/WORLD of the world's width, about 0.4 m in Friuli
+WORLD = 1 << 26  # coordinates are whole numbers of 1/WORLD of the world's width, about 0.4 m in Italy
 FORMAT = 1  # raise when the content of the tiles changes
+FIRST_REGION = "Friuli Venezia Giulia"  # the only one in files made before they named their regions
 
 
 def pack(shape):
@@ -52,6 +54,16 @@ def clip(ring, low, high):
     return ring
 
 
+def inside(shape, x, y):
+    """Whether a point is in a shape from unpack()."""
+    found = False
+    for ring in (r for polygon in shape for r in polygon):   # a hole turns it back to outside
+        for (x1, y1), (x2, y2) in zip(ring[-1:] + ring[:-1], ring):
+            if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+                found = not found
+    return found
+
+
 class Woods:
     """Answers "no woods" to everything when the file is missing: this data is optional."""
 
@@ -61,6 +73,7 @@ class Woods:
         self.local = threading.local()
         self.tile = lru_cache(maxsize=2000)(self._tile)
         self.hectares = lru_cache(maxsize=1)(self._hectares)
+        self.sources = lru_cache(maxsize=1)(self._sources)
 
     def rows(self, sql, args=()):
         if not self.uri:
@@ -69,35 +82,48 @@ class Woods:
             self.local.db = sqlite3.connect(self.uri, uri=True, check_same_thread=False)
         return self.local.db.execute(sql, args).fetchall()
 
+    def _sources(self):
+        """{id: dict(region, area, credit, url)}"""
+        named = any(c[1] == "region" for c in self.rows("PRAGMA table_info(sources)"))
+        return {i: dict(region=region or FIRST_REGION, area=area, credit=credit, url=url) for i, region, area, credit, url in self.rows(
+            f"SELECT id, {'region' if named else 'NULL'}, area, credit, url FROM sources ORDER BY id")}
+
     def _hectares(self):
-        """{species: (hectares of woods that name it, country, credit, url)}"""
-        return {r[0]: r[1:] for r in self.rows(
-            """SELECT t.species, sum(w.hectares), s.area, s.credit, s.url FROM trees t JOIN woods w ON w.id = t.wood
-               JOIN sources s ON s.id = w.source GROUP BY t.species""")}
+        """{species: [(source, hectares of its woods that name the species), ...]}"""
+        found = {}
+        for species, source, hectares in self.rows(
+                "SELECT t.species, w.source, sum(w.hectares) FROM trees t JOIN woods w ON w.id = t.wood GROUP BY 1, 2"):
+            found.setdefault(species, []).append((source, hectares))
+        return found
 
     def of(self, species, area):
-        """(hectares, credit, url) of the woods in the area that name the species, or None."""
-        found = self.hectares().get(species)
-        return (round(found[0]), *found[2:]) if found and area in ("EUROPE", found[1]) else None
+        """(hectares, sources) of the woods in the area that name the species, or None."""
+        found = [(self.sources()[i], ha) for i, ha in self.hectares().get(species, []) if area in ("EUROPE", self.sources()[i]["area"])]
+        return (round(sum(ha for _, ha in found)), [source for source, _ in found]) if found else None
+
+    def regions(self, area):
+        """The regions of the area whose woods are mapped, of whatever trees, with the page of each map."""
+        return sorted((dict(name=s["region"], url=s["url"]) for s in self.sources().values() if area in ("EUROPE", s["area"])), key=lambda r: r["name"])
 
     def at(self, lat, lon):
         """The wood a point is in, or None."""
         x, y = (round(v * WORLD) for v in mercator(lon, max(-85, min(85, lat))))
-        for wood, kind, category, credit, url, blob in self.rows(
-                """SELECT w.id, w.type, w.category, s.credit, s.url, g.rings FROM boxes b JOIN woods w ON w.id = b.wood
-                   JOIN sources s ON s.id = w.source JOIN shapes g ON g.wood = w.id AND g.level = ?
-                   WHERE b.x0 <= ? AND b.x1 >= ? AND b.y0 <= ? AND b.y1 >= ?""", (LEVELS[-1], x, x, y, y)):
-            inside = False
-            for ring in (r for polygon in unpack(blob) for r in polygon):   # a hole turns it back to outside
-                for (x1, y1), (x2, y2) in zip(ring[-1:] + ring[:-1], ring):
-                    if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
-                        inside = not inside
-            if inside:
-                species = [s for (s,) in self.rows("SELECT species FROM trees WHERE wood = ? ORDER BY 1", (wood,))]
-                return dict(type=kind, category=category, species=species, credit=credit, url=url)
+        for wood, kind, category, source, blob in self.rows(
+                """SELECT w.id, w.type, w.category, w.source, g.rings FROM boxes b JOIN woods w ON w.id = b.wood
+                   JOIN shapes g ON g.wood = w.id AND g.level = ?
+                   WHERE b.x0 <= ? AND b.x1 >= ? AND b.y0 <= ? AND b.y1 >= ? ORDER BY b.wood""", (LEVELS[-1], x, x, y, y)):
+            if inside(unpack(blob), x, y):
+                species = [s for s, in self.rows("SELECT species FROM trees WHERE wood = ? ORDER BY 1", (wood,))]
+                s = self.sources()[source]
+                return dict(type=kind, category=category, species=species, region=s["region"], credit=s["credit"], url=s["url"])
         return None
 
     def _tile(self, species, z, x, y):
+        if z in STORED and self.rows("SELECT 1 FROM sqlite_master WHERE name = 'tiles'"):   # not in files from before there were several maps
+            return next((data for data, in self.rows("SELECT data FROM tiles WHERE species = ? AND z = ? AND x = ? AND y = ?", (species, z, x, y))), b"")
+        return self.draw(species, z, x, y)
+
+    def draw(self, species, z, x, y):
         """Vector tile, layer `woods`: the woods that name the species, one feature per forest `type`."""
         if not LEVELS[0] <= z <= LEVELS[-1]:
             return b""
@@ -105,8 +131,9 @@ class Woods:
         left, top, scale, pad = x * size, y * size, EXTENT / size, size * MARGIN // EXTENT
         rows = self.rows(
             """SELECT w.type, g.rings, b.x0 >= ?1 AND b.x1 <= ?2 AND b.y0 >= ?3 AND b.y1 <= ?4
-               FROM trees t JOIN boxes b ON b.wood = t.wood JOIN shapes g ON g.wood = t.wood AND g.level = ?5 JOIN woods w ON w.id = t.wood
-               WHERE t.species = ?6 AND b.x1 >= ?1 AND b.x0 <= ?2 AND b.y1 >= ?3 AND b.y0 <= ?4 ORDER BY w.type, w.id""",
+               FROM boxes b CROSS JOIN trees t ON t.species = ?6 AND t.wood = b.wood
+               CROSS JOIN shapes g ON g.level = ?5 AND g.wood = b.wood CROSS JOIN woods w ON w.id = b.wood
+               WHERE b.x1 >= ?1 AND b.x0 <= ?2 AND b.y1 >= ?3 AND b.y0 <= ?4 ORDER BY w.type, w.id""",   # CROSS: first what is in the tile
             (left - pad, left + size + pad, top - pad, top + size + pad, z, species))
         features = {}
         for kind, blob, whole in rows:

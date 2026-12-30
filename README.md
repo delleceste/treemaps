@@ -34,10 +34,11 @@ To open it from a phone on the same network, add `--host 0.0.0.0` and browse to 
 The "find me" button needs HTTPS there, because browsers allow location only on HTTPS or localhost.
 Without it, "Trees here" opens at the point you tapped last, which is remembered in the browser only.
 
-The outlines of woods (Friuli Venezia Giulia only) are optional. To load them, then restart the service (26 MB to download, half a minute, 38 MB on disk):
+The outlines of woods, for eight Italian regions, are optional. To load them, then restart the service (960 MB to download, then 3 minutes, 1.5 GB of memory and 850 MB on disk; needs twice that space while loading):
 
 ```sh
-.venv/bin/python -m treemaps.import_woods
+.venv/bin/python -m treemaps.import_woods                  # every map
+.venv/bin/python -m treemaps.import_woods veneto lazio     # only these; the others already loaded stay
 ```
 
 A page can be linked directly: `/?genus=Pinus&area=EUROPE`.
@@ -56,7 +57,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/leaves/{z}/{x}/{y}.mvt` | one point per species and neighbourhood with its `size`, from zoom 10, for drawing leaves; add `genus=Quercus&area=IT` for one genus |
 | `GET /api/v1/trees?lat=43.77&lon=11.25&lang=it` | every tree species around a point, of any genus; `radius_km` is chosen if left out |
 | `GET /api/v1/near?genus=Quercus&lat=45.65&lon=13.78&radius_km=5` | species recorded around a point |
-| `GET /api/v1/woods/{z}/{x}/{y}.mvt?species=Fagus sylvatica` | woods with the species among the main trees, as vector tiles (polygons, zooms 7 to 13) |
+| `GET /api/v1/woods/{z}/{x}/{y}.mvt?species=Fagus sylvatica` | woods with the species among the main trees, as vector tiles (polygons, zooms 7 to 13); the species list says in which regions (`woods_in`) |
 | `GET /api/v1/inventory/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | forest plots as vector tiles |
 
 **Android:** the quickest app is a WebView (or Trusted Web Activity) on the page. A native one would use MapLibre Native with
@@ -70,7 +71,14 @@ When it is `live`, `layers.records` needs `{key}` replaced with each of a specie
 | [GBIF](https://www.gbif.org) | observations: our own copy for 225 genera ([export of 30 December 2026](https://doi.org/10.15468/dl.cmz233)), live for the rest | only CC0 and CC BY records are used |
 | [EU-Forest](https://doi.org/10.1038/sdata.2016.123) | 588,983 inventory records on a 1 km grid | CC0 |
 | [WCVP](https://doi.org/10.34885/egs6-cp24) v16, Kew | accepted names, synonyms, native areas, world-wide | CC BY |
-| [Forest types](https://irdat.regione.fvg.it/consultatore-dati-ambientali-territoriali/detail/irdat/10191/direct), Regione autonoma Friuli Venezia Giulia | outlines of 20,553 woods, in that region only | IODL 2.0 |
+| [Forest types](https://irdat.regione.fvg.it/consultatore-dati-ambientali-territoriali/detail/irdat/10191/direct), Friuli Venezia Giulia | outlines of woods, undated | IODL 2.0 |
+| [Regional forest map](https://www.regione.veneto.it/web/agricoltura-e-foreste/ricerca-forestale-e-cartografia), Veneto | outlines of woods, 2005, only groups of forest types | IODL 2.0 |
+| [Forest types](https://geodati.gov.it/resource/id/p_TN:920383ad-092c-4f8f-8f8a-1c9db904b36f), Trentino | outlines of woods, 2021 | CC BY 4.0 |
+| [Forest map](https://geodati.gov.it/resource/id/r_lombar:7ceabf1c-28b2-4c0b-b4ba-4be3d17afa33), Lombardia | outlines of woods, 2025 | CC BY 4.0 |
+| [Regional forest map](https://geodati.gov.it/resource/id/r_piemon:130b499f-3e2d-4388-8cf0-66892cd7ee25), Piemonte | outlines of woods, 2025 | CC BY 4.0 |
+| [Forest types](https://geodati.gov.it/resource/id/r_liguri:D.2661), Liguria | outlines of woods, 2025 | CC BY 4.0 |
+| [Regional forest map](https://ambiente.regione.emilia-romagna.it/it/parchi-natura2000/foreste/quadro-conoscitivo/sistema-informativo-regionale/carta-forestale-regionale), Emilia-Romagna | outlines of woods, 2025 | CC BY 4.0 |
+| [Forest map by types](https://dati.lazio.it/dataset/carta-forestale-su-base-tipologica-della-regione-lazio), Lazio | outlines of woods, 2011, images of 2005 to 2007 | CC BY 4.0 |
 | [OpenFreeMap](https://openfreemap.org) | background map | OpenStreetMap, ODbL |
 
 ### Which source is trusted
@@ -140,13 +148,19 @@ Before charging: replace the live service with our own export (step 4 in the est
 
 GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite` (counts for a day, names for 90 days).
 
-### Woods of Friuli Venezia Giulia
+### Woods of Italian regions
 
 - When a single species is on the map, the woods with it among their main trees are drawn as pale areas under the dots. "Trees here" names the wood the
-  point is in.
+  point is in. Only the eight regions listed above have them.
 - They show **main trees only**: a species scattered in other woods, such as *Fraxinus ornus*, is under-represented, and no area does not mean no tree.
-- The map gives forest types in Italian, not species. `treemaps/import_woods.py` turns the names into species with a list of words, which covers 97% of the
-  area and leaves out what a name does not state. **A botanist should check that list.**
+- The maps give forest types in Italian, not species. `treemaps/woods_sources.py` turns the types of each map into the trees they state, and leaves out what
+  a name does not state: "querceto" alone is no species of oak, and "rovere e/o farnia" is neither. **A botanist should check those lists.**
+- Share of the mapped area whose type states a tree: Friuli Venezia Giulia 97%, Veneto 79%, Trentino 96%, Lombardia 86%, Piemonte 93%, Liguria 96%,
+  Emilia-Romagna over 99%, Lazio 87%. The import lists the largest types left out.
+- The maps differ in age, scale and detail, so woods may change at a border where nothing changes on the ground.
+- Where two maps have the same wood, that of the source listed first in `woods_sources.py` stays, so none is counted twice.
+- To add a map, add a `Source` there. Its page must give a licence that allows any reuse with credit, and it must show the woods of today: maps of natural
+  potential vegetation, such as South Tyrol's, do not qualify.
 
 ## Scaling to every tree on the planet
 

@@ -162,11 +162,12 @@ def add_woods(woods, answer):
     for row in answer["species"]:
         if found := woods.of(row["name"], answer["area"]["code"]):
             row["woods_ha"] = found[0]
-            credits[found[1]] = found[2]
+            row["woods_in"] = sorted(source["region"] for source in found[1])
+            credits |= {source["credit"]: source["url"] for source in found[1]}
     if credits:
         answer["layers"]["woods"] = dict(
             tiles=f"/api/v1/woods/{{z}}/{{x}}/{{y}}.mvt?species={{species}}&v={woods.version}",
-            source_layer="woods", minzoom=LEVELS[0], maxzoom=LEVELS[-1])
+            source_layer="woods", minzoom=LEVELS[0], maxzoom=LEVELS[-1], regions=woods.regions(answer["area"]["code"]))
         answer["attribution"] = answer["attribution"] + [woods_credit(name, url) for name, url in credits.items()]
     return answer
 
@@ -207,7 +208,8 @@ async def species(
     `source` is "own" for genera in our own copy: `squares` counts squares of about 1 km where the species was found,
     `surveyed` those confirmed by an official forest inventory, `records` the other sightings.
     It is "live" for the rest: `records` are GBIF's, `inventory` the EU-Forest plots, and the two may overlap.
-    `woods_ha`, where present, is the area of mapped woods with the species among the main trees; `layers.woods` draws them."""
+    `woods_ha`, where present, is the area of mapped woods with the species among the main trees, in the regions `woods_in`.
+    `layers.woods` draws them; its `regions` are all those with a map of woods."""
     store, client = request.app.state.store, request.app.state.gbif
     genus, area = check_genus(store, genus), check_area(area)
     box = parse_bbox(bbox) if bbox else None

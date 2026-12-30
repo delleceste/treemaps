@@ -337,7 +337,7 @@ function syncWoods(layer, shown, on) {
   if (!s) return;
   if (!map.getSource('woods')) {
     map.addSource('woods', { type: 'vector', tiles: [url], minzoom: layer.minzoom, maxzoom: layer.maxzoom,
-      attribution: '<a href="https://irdat.regione.fvg.it/consultatore-dati-ambientali-territoriali/detail/irdat/10191/direct">Regione FVG</a>' });
+      attribution: 'Woods: ' + layer.regions.filter(r => s.woods_in.includes(r.name)).map(r => `<a href="${r.url}">${r.name}</a>`).join(', ') });
     const names = map.getStyle().layers.find(l => l.type === 'symbol')?.id;   // place names stay readable on top
     map.addLayer({ id: 'woods', source: 'woods', 'source-layer': layer.source_layer, type: 'fill', paint: { 'fill-opacity': 0.3 } }, names);
     map.addLayer({ id: 'woods-edge', source: 'woods', 'source-layer': layer.source_layer, type: 'line',
@@ -348,10 +348,15 @@ function syncWoods(layer, shown, on) {
   map.setPaintProperty('woods-edge', 'line-color', colour(s.name));
 }
 
+const inWords = names => new Intl.ListFormat('en').format(names);
+
 function woodsNote(d) {
-  const shown = d.species.filter(s => visible(s.name));
-  return shown.length === 1 && shown[0].woods_ha
-    ? `Pale areas are woods with ${shown[0].name} among the main trees: ${fmt.format(shown[0].woods_ha)} hectares, mapped only in Friuli Venezia Giulia.` : null;
+  const [s, ...more] = d.species.filter(s => visible(s.name));
+  if (!s?.woods_ha || more.length) return null;
+  const others = d.layers.woods.regions.map(r => r.name).filter(name => !s.woods_in.includes(name));
+  return `Pale areas are woods with ${s.name} among the main trees: ${fmt.format(s.woods_ha)} hectares in ${inWords(s.woods_in)}. `
+    + (others.length ? `The forest ${others.length > 1 ? 'maps' : 'map'} of ${inWords(others)} ${others.length > 1 ? 'name' : 'names'} none. ` : '')
+    + 'Woods elsewhere are not mapped here.';
 }
 
 // A layer whose tiles hold all species of the genus, told apart by the property `species`.
@@ -481,7 +486,7 @@ const foundIn = (s, d) => `found in ${fmt.format(s.squares)} of ${fmt.format(d.s
 // The mapped wood that the pin is in, if any.
 function renderWood(wood) {
   $('wood').hidden = !wood;
-  if (wood) $('wood').replaceChildren('The pin is in a wood: ', el('b', { textContent: wood.type }),
+  if (wood) $('wood').replaceChildren(`The pin is in a wood on the forest map of ${wood.region}: `, el('b', { textContent: wood.type }),
     ...(wood.species.length ? ['. Main trees: ', el('em', { textContent: wood.species.join(', ') })] : []));
 }
 
