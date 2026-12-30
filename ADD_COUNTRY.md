@@ -93,6 +93,7 @@ kill $(cat data/service.pid)
 | Slovakia | loaded | described and tried on the whole country: 458,407 woods. See below |
 | Slovenia | loaded | Doubtful. See below |
 | Hungary | loaded | nothing loaded: the forest map may not be republished. The ministry's ecosystem map is CC BY 4.0 and names some species, but it is a raster and only the user can ask for it. See below |
+| Belarus | loaded | Nothing open. The official map of stands is paid for and may not be passed on. See below |
 | Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec described and tried on three of 60 sheets, not loaded yet. See below |
 | Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
@@ -169,6 +170,25 @@ kill $(cat data/service.pid)
   It is promised to be freely available: better to wait for it, and to read its licence then.
 - The national INSPIRE catalogue (<https://inspire.lechnerkozpont.hu/inspire/search/>, 303 records) has no map of forest stands. CORINE Land Cover 50 is CC BY 4.0 and has polygons, but its
   classes ("lombos erdő ültetvények") name no species.
+### Belarus: stands of Belgosles, not open (looked at on 30 December 2026)
+
+- The map exists. Belgosles, the state forest survey under the Ministry of Forestry, keeps outlines of every stand with its description, and sells extracts as
+  [shapefiles](https://belgosles.by/vidy-rabot/izgotovlenie-v-elektronnom-vide-izobrazheniya/). It is seen through three services, all behind a registration, with a price list or contract:
+  the portal ["Леса Беларуси"](https://belgosles.by/vidy-rabot/portal-lesa-belarusi/), the phone app ["Мобильная ГисЛес"](https://belgosles.by/vidy-rabot/mobilnaya-gisles/) and
+  ["Лесфонд"](https://belgosles.by/vidy-rabot/obrabotka-materialov-aero-kosmosemki-2/) on the land geoportal. No fields were seen, so neither the number of stands nor their species codes are known.
+- The terms forbid what Treemaps does. [Contract of the portal](https://belgosles.by/wp-content/uploads/2026/12/itog1.pdf), 5.3.3: "использовать информацию, содержащуюся на Портале Исполнителя, для
+  собственного потребления без права ее распространения (предоставления) третьим лицам"; 5.4 forbids copies and any use but for reference.
+  [Contract of the app](https://belgosles.by/wp-content/uploads/2026/04/publicmgis230425.pdf), 5.7: "не осуществлять распространение картографической и таксационной информации Исполнителя в любой форме и
+  любым способом, как возмездно, так и безвозмездно". So paying or registering does not help: it takes a separate written permission.
+- Open to all, but no map of species: the [forest cadastre](https://belgosles.by/wp-content/uploads/2026/03/kadastr-2026_.pdf) has tables only, by district and forest enterprise (1 January 2026: 8,402,900
+  hectares of woods; pine 4,022,900, birch 1,984,200, black alder 792,400, spruce 751,900, oak 272,800). The [ministry's map](https://www.mlh.by/maps/map.php) shows where entering the woods is forbidden, by district.
+  The code of the [cadastral map](https://map.nca.by/) has one plain "Forest" colour, and no species.
+- Not seen: the national geoportal <https://nipd.by/> did not answer, `data.gov.by` has no address, and <https://gismap.by/> and <https://vl.nca.by/> refuse our client (403). The user could open nipd.by
+  and gismap.by in a browser and look for a forest layer and its terms.
+- The Academy of Sciences (Institute of Experimental Botany) writes of a vegetation map in the making; no download was found. The university's [map from satellite images](https://journals.bsu.by/index.php/geography/en/article/view/6036)
+  covers one nature reserve, Озёры.
+- What the user could do: write to Belgosles (info@belgosles.by, ul. Zheleznodorozhnaya 27k1, 220089 Minsk) and ask for the outlines of stands with their main species for the whole country, with written
+  permission to publish them simplified, commercially too, with credit.
 
 ### Québec: Carte écoforestière à jour, MRNF
 
