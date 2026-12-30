@@ -27,6 +27,9 @@ const state = {
   pinned: false,       // the genus map was opened from that point, and still shows it
 };
 let request = 0;
+const savedShare = recall('panel-share');
+// On a phone the panel is a sheet: `share` of the screen's height, or `compact` while the map matters more.
+const sheet = { share: savedShare > 0 && savedShare < 1 ? savedShare : 0.46, compact: false };
 
 const map = new maplibregl.Map({
   container: 'map',
@@ -46,14 +49,24 @@ map.addControl({
   onRemove() { this.box.remove(); },
 }, 'top-right');
 map.addControl(new maplibregl.ScaleControl(), 'bottom-left');
+showHeight();
 map.setPadding(framing());   // keeps the centre of the map clear of the panel
 const mapReady = new Promise(done => map.once('load', done));
 // On a phone the open attribution box hides popups; it stays one tap away.
 if (!wide.matches) mapReady.then(() => document.querySelector('.maplibregl-ctrl-attrib-button')?.click());
 
+function panelHeight() { return Math.round(Math.max(120, Math.min(0.85, sheet.compact ? 200 / innerHeight : sheet.share) * innerHeight)); }
+function showHeight() { document.documentElement.style.setProperty('--panel-h', `${panelHeight()}px`); }
+function setPanel({ open = true, compact = sheet.compact } = {}) {
+  sheet.compact = compact;
+  $('panel').classList.toggle('closed', !open);
+  $('handle').ariaExpanded = String(open);
+  showHeight();
+}
+
 function framing() {
-  const sheet = $('panel').classList.contains('closed') ? 60 : innerHeight * 0.46 + 8;
-  return wide.matches ? { top: 20, bottom: 20, left: 410, right: 60 } : { top: 64, bottom: sheet, left: 8, right: 8 };
+  const covered = $('panel').classList.contains('closed') ? 60 : panelHeight() + 8;
+  return wide.matches ? { top: 20, bottom: 20, left: 410, right: 60 } : { top: 64, bottom: covered, left: 8, right: 8 };
 }
 
 // The part of the map not covered by the header and the panel, as west,south,east,north.
@@ -299,12 +312,13 @@ function setMode(mode) {
     $(`mode-${m}`).ariaPressed = String(m === mode);
     $(`by-${m}`).hidden = m !== mode;
   }
+  if (mode === 'place' && sheet.compact) { setPanel({ compact: false }); map.easeTo({ padding: framing(), duration: 200 }); }
   message(null);
   document.querySelectorAll('.maplibregl-popup-close-button').forEach(b => b.click());
   mapReady.then(() => { syncMap(); drawPlace(); });
 }
 
-function unpin() { state.pinned = false; mapReady.then(drawPlace); }
+function unpin() { state.pinned = false; setPanel({ compact: false }); map.setPadding(framing()); mapReady.then(drawPlace); }
 
 function circle([lon, lat], km) {
   const ring = Array.from({ length: 65 }, (_, i) => {
@@ -416,6 +430,8 @@ async function showSpecies(s) {
   setMode('genus');
   $('show-records').checked = $('show-inventory').checked = true;
   loadGenera();
+  if (!wide.matches) setPanel({ compact: true });
+  map.setPadding(framing());
   mapReady.then(framePlace);
   await load({ solo: s.name });
   if (state.mode === 'genus' && state.solo === s.name && state.pinned) {
@@ -467,7 +483,7 @@ async function findMe() {
     $('find-me').classList.remove('busy');
   }
   if ($('message').hidden) return;
-  if ($('panel').classList.contains('closed')) $('handle').click();
+  if ($('panel').classList.contains('closed')) { setPanel(); map.easeTo({ padding: framing(), duration: 200 }); }
   $('content').scrollTop = 0;
 }
 
@@ -541,11 +557,44 @@ async function loadGenera() {
 $('area').onchange = () => { state.area = $('area').value; $('in-view').checked = false; unpin(); setMode('genus'); loadGenera(); load({ frame: true }); };
 $('in-view').onchange = () => load();
 $('show-records').onchange = $('show-inventory').onchange = async () => { await mapReady; syncMap(); };
+
+// Tapping the top of the panel hides or shows it; on a phone, dragging it changes the height, and dragging it right down hides it.
+let drag = null;
 $('handle').onclick = () => {
-  $('handle').ariaExpanded = String(!$('panel').classList.toggle('closed'));
+  if (drag?.moved) { drag = null; return; }   // the click that ends a drag
+  setPanel({ open: $('panel').classList.contains('closed') });
   map.easeTo({ padding: framing(), duration: 200 });
 };
-wide.onchange = () => map.setPadding(framing());
+$('handle').onpointerdown = e => {
+  drag = null;
+  if (wide.matches || !e.isPrimary) return;
+  drag = { y: e.clientY, height: panelHeight(), moved: false };
+  $('handle').setPointerCapture(e.pointerId);
+};
+$('handle').onpointermove = e => {
+  if (!drag || !$('handle').hasPointerCapture(e.pointerId)) return;
+  if (!drag.moved && Math.abs(e.clientY - drag.y) < 8) return;
+  drag.moved = true;
+  drag.now = Math.max(40, Math.min(innerHeight * 0.85, drag.height + drag.y - e.clientY));
+  document.documentElement.style.setProperty('--panel-h', `${drag.now}px`);
+};
+$('handle').onpointerup = $('handle').onpointercancel = () => {
+  if (!drag?.moved) return;
+  if (drag.now < 110) setPanel({ open: false });   // comes back as high as it was
+  else {
+    sheet.share = drag.now / innerHeight;
+    remember('panel-share', sheet.share);
+    setPanel({ compact: false });
+  }
+  map.easeTo({ padding: framing(), duration: 200 });
+};
+$('restore').onclick = () => { setPanel(); map.easeTo({ padding: framing(), duration: 200 }); $('handle').focus({ preventScroll: true }); };
+// The button that brings the panel back says what the map shows.
+new MutationObserver(() => {
+  $('restore').textContent = state.mode === 'genus' && state.solo ? state.solo : $('summary').textContent;
+}).observe($('summary'), { childList: true, characterData: true, subtree: true });
+
+wide.onchange = window.onresize = () => { showHeight(); map.setPadding(framing()); };
 $('about-open').onclick = () => { $('about').showModal(); listDatasets(); };
 
 async function listDatasets() {

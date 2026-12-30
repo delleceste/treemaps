@@ -27,7 +27,7 @@
 </header>
 
 <section id="panel" aria-label="Species">
-  <button id="handle" type="button" aria-expanded="true" aria-controls="content"><span id="summary">Loading…</span></button>
+  <button id="handle" type="button" aria-expanded="true" aria-controls="content" title="Tap to hide, drag to resize"><span id="summary">Loading…</span></button>
   <div id="content">
     <div class="modes" role="group" aria-label="What to show">
       <button id="mode-genus" type="button" aria-pressed="true">One genus</button>
@@ -61,6 +61,7 @@
     <button id="about-open" type="button" class="link">About the data, and what the map cannot tell you</button>
   </div>
 </section>
+<button id="restore" type="button" title="Show the panel"></button>
 
 <dialog id="about">
   <h2>About the data</h2>
