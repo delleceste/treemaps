@@ -20,7 +20,7 @@ from fastapi.testclient import TestClient
 
 from treemaps import app as service
 from treemaps import areas as areas_of_the_world
-from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, licences, mvt, regions, scatter, surveys, woods_sources
+from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, licences, mvt, raster_woods, regions, scatter, surveys, woods_sources
 from treemaps import woods as woods_store
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
@@ -724,7 +724,7 @@ def test_sources_are_told_apart():
     sources = woods_sources.SOURCES.values()
     files = [name for s in sources for _, name in s.files]
     assert len({s.number for s in sources}) == len({s.credit for s in sources}) == len(sources) and len(set(files)) == len(files)
-    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)", "(Licence Ouverte 2.0)")) for s in sources)
+    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)", "(Licence Ouverte 2.0)", "(dl-de/by-2-0)")) for s in sources)
 
 
 def ring(west, south, east, north, clockwise=True):
@@ -923,6 +923,33 @@ def test_spain_names_up_to_three_species_and_no_groups():
     assert trees("24", "45", "0") == ["Pinus halepensis", "Quercus ilex"] and trees("245", "45", "20") == ["Quercus ilex"] and trees("57", "0", "0") == []
     assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z-]+", name) for name in woods_sources.SPAIN.values())
     assert len(spain.files) == sum(-(-n // 5000) for n in woods_sources.SPAIN_WOODS.values()) and sum(woods_sources.SPAIN_WOODS.values()) == 911383
+
+
+def test_satellite_maps_say_so_and_name_no_groups():
+    germany, nrw, thueringen = (woods_sources.SOURCES[name] for name in ("germany", "nrw", "thueringen"))
+    named = lambda source: {source.read(row)[0][10:-21]: source.trees("x", row) for row in ({"class": n} for n in source.raster.classes.values())}
+    assert all(source.read({"class": 2})[0] == f"Dominant: {tree} (satellite estimate)" for source, tree in ((germany, "spruce"), (nrw, "beech")))
+    assert {kind for kind, trees in named(germany).items() if not trees} == {"Douglas fir, often mistaken for spruce", "larch", "oak", "birch", "other broadleaves"}
+    assert named(nrw)["spruce"] == named(germany)["spruce"] == ["Picea abies"] and named(nrw)["oak"] == []
+    assert germany.raster.classes[0] == 1 and 666 not in germany.raster.classes and nrw.raster.classes[9] == 8   # 666: canopy lost; 9: spruce
+    stand = dict(ba_kurz="TEI", klartext="Eiche > 120 Jahre", area=25000)
+    assert (thueringen.read(stand)[0], thueringen.trees("x", stand), thueringen.hectares(stand)) == ("Eiche > 120 Jahre", ["Quercus petraea"], 2.5)
+    assert thueringen.trees("x", dict(ba_kurz="EI")) == [] and all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) for name in woods_sources.THUERINGEN.values())
+
+
+@pytest.mark.skipif(not shutil.which("gdal"), reason="needs GDAL")
+def test_a_raster_becomes_woods_without_specks(tmp_path):
+    pixels = [[7 if x < 30 else 0 for x in range(60)] for _ in range(60)]                          # wood on the left half, 300 m wide
+    for x, y, value in [(10, 10, 3), (45, 10, 7), (46, 10, 7), (10, 40, 0), (50, 50, 666)]:
+        pixels[y][x] = value
+    grid = "ncols 60\nnrows 60\nxllcorner 4320000\nyllcorner 3210000\ncellsize 10\n"
+    (tmp_path / "map.asc").write_text(grid + "\n".join(" ".join(map(str, row)) for row in pixels))
+    raster_woods.run("gdal_translate", "-q", "-a_srs", "EPSG:3035", tmp_path / "map.asc", tmp_path / "map.tif")
+    source = dataclasses.replace(woods_sources.SOURCES["germany"], files=[("", "map.tif")], raster=raster_woods.Raster({7: 2}))
+    (row, decoder, blob), = import_woods.areas_of(source, tmp_path)
+    (outer, *holes), = [decoder(blob)]
+    assert source.trees("x", row) == ["Picea abies"] and not holes and abs(import_woods.signed_area(outer)) == 300 * 600
+    assert not [p for p in tmp_path.iterdir() if p.is_dir()]
 
 
 def test_quebec_joins_the_species_of_the_main_storey(tmp_path):

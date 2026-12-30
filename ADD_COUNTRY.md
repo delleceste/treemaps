@@ -45,7 +45,8 @@ So for a European country the work is usually step 2 only.
 
 1. **Search**: the national forest service, the national geoportal and INSPIRE catalogue, the open-data portal, then regions if the country leaves forests to
    them. Wanted: polygons of today's woods with their species or forest type. Potential vegetation, or only "broadleaved / conifer", is of no use.
-   Maps made from satellite images may do if nothing official exists. They are rasters, which the importer cannot read yet.
+   Maps made from satellite images may do if nothing official exists. They are rasters: give the `Source` a `Raster`, which says which values are woods, and `treemaps/raster_woods.py`
+   makes outlines of them with GDAL's command-line tools. Compare the map with official stands wherever some exist, and let doubtful classes name no species.
 2. **Look at a sample** before anything large: one province, its fields, how many areas, how many of them name a species.
 3. **Describe it** as a `Source` in `treemaps/woods_sources.py`: a new `number`, `area` (country code), `region`, `credit` ending in the licence in brackets, `page`,
    `files`, `epsg`, `grid`, `read` and `trees`. Species names must be those GBIF uses. The importer reads shapefiles in zips and 7z archives, and GeoPackages, plain
@@ -91,6 +92,7 @@ kill $(cat data/service.pid)
 | France | loaded | loaded, 1,679,640 woods. See below |
 | Spain | loaded | loaded, 911,270 woods. See below |
 | Slovakia | loaded | loaded, 458,407 woods. See below |
+| Germany | loaded | described and loaded in a trial: 1,813,488 woods, most from satellite images. See below |
 | Slovenia | loaded | Doubtful. See below |
 | Hungary | loaded | nothing loaded: the forest map may not be republished. The ministry's ecosystem map is CC BY 4.0 and names some species, but it is a raster and only the user can ask for it. See below |
 | Belarus | loaded | Nothing open. The official map of stands is paid for and may not be passed on. See below |
@@ -140,6 +142,21 @@ kill $(cat data/service.pid)
 - Over 99% of the area names a species. Left out: 5,000 hectares of stands without trees, and forest roads, meadows, water and rock. Woods without a plan, such as those on farmland, are not in the map.
 - Checked: 2,873 points against the original read with GDAL, all with the same species; outlines within 0.2% of the stated hectares; 1.95 million hectares, as in the
   [official report for 2020](https://www.enviroportal.sk/uploads/report/11205.pdf), with 35.9% beech and 21.0% spruce, there 34.6% and 21.8%. 22 tiles exceed 150 kB zipped, up to 341 kB.
+
+### Germany: DLR's satellite map, and the maps of two states
+
+- `python -m treemaps.import_woods germany nrw thueringen`: 0.7 GB, 9 minutes, 0.8 GB on disk. Forests are a matter of the states, and only two have an open map with species of the woods
+  of **all** owners. Both outrank the national map, which is cut along the state boundaries (BKG, VG250), so no wood is there twice.
+- **Thüringen**: stands with their main tree, by ThüringenForst; CC BY 4.0 according to [GovData](https://www.govdata.de/suche/daten/baumarten). The date of each stand is mostly between 2009 and 2020, so spruce
+  that died since is still there. The abbreviations are explained in `THUERINGEN`; plain "Eiche", "Birke", "Lärche" name no species.
+- **Nordrhein-Westfalen**: a raster of 10 m by the state's forest service, dl-de/by-2-0. It states 95% accuracy in state forests.
+- **The rest**: [Tree Species Germany 2022](https://doi.org/10.15489/smh8w3j8i962) of the German Aerospace Center (DLR), a raster of 10 m. "The Tree Species Germany dataset is licensed under CC-BY-4.0."
+  Pine, spruce, fir, beech and alder name a species, those of table 1 in [its paper](https://doi.org/10.1080/01431161.2025.2530236). Oak and birch are two species each, larch is not told apart from Japanese larch.
+- Cells of 30 m, patches from 0.5 ha: the wooded area shrinks by 9% (scattered pixels and small copses), but the main tree agrees with Thüringen's stands on 70% of the area, up from 61%. Right there:
+  spruce 81%, pine 79%, beech 70%, oak 49%, alder 21%, Douglas fir 5%. In Nordrhein-Westfalen 10% of "Douglas fir" is Douglas fir: hence no species for it. Fir could not be checked, as those states have hardly any.
+- The states together have 9.5 million hectares on these maps, against 11.0 in the national inventory of 2022, which counts treeless forest land too.
+- **State forests only**, so not used: Saarland (stands of 2024, CC BY 4.0) and Baden-Württemberg. Nothing open with species was found for the other states. The Thünen Institute's map was offline
+  ("Wiederverfügbarkeit zu Ende Q1/2027"): worth a look then.
 
 ### Slovenia: stands of the Forest Service (ZGS)
 

@@ -26,6 +26,7 @@ from pathlib import Path
 
 from pyproj import Transformer
 
+from . import raster_woods
 from .build_data import DATA, fetch
 from .woods import LAYOUT, LEVELS, STORED, WORLD, Woods, inside, layout, pack, unpack
 from .woods_sources import SOURCES
@@ -171,6 +172,11 @@ def geopackage(path, source):
 
 def areas_of(source, folder):
     """(attributes, decoder, bytes of the outline) of each area of a source."""
+    if source.raster:
+        with raster_woods.outlines([fetch(url, folder / name) for url, name in source.files], source.raster) as path:
+            for row, geometry in geopackage(path, source):
+                yield row, gpkg_rings, geometry
+        return
     count, more = 0, {}
     if source.join:
         key, url, name, table = source.join
