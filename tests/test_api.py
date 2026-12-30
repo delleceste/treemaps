@@ -896,10 +896,12 @@ def test_quebec_joins_the_species_of_the_main_storey(tmp_path):
         INSERT INTO gpkg_contents VALUES('pee_maj_31g', 'features', 32198), ('meta_maj_31g', 'features', 32198), ('essence_maj_31g', 'attributes', 0);
         INSERT INTO gpkg_geometry_columns VALUES('pee_maj_31g', 'geom', 32198), ('meta_maj_31g', 'geom', 32198);
         CREATE TABLE pee_maj_31g(fid INTEGER PRIMARY KEY, geom, geoc_maj, type_couv, et_domi, superficie);
+        CREATE VIRTUAL TABLE rtree_pee_maj_31g_geom USING rtree(id, minx, maxx, miny, maxy);
         CREATE TABLE essence_maj_31g(geoc_maj, etage, essence, st_ess_pc);
         INSERT INTO pee_maj_31g VALUES(1, x'00', 'a', 'M', NULL, 5), (2, x'00', 'b', 'F', 'INF', 6), (3, x'00', 'c', NULL, NULL, 7), (4, x'00', 'd', 'R', NULL, 8);
         INSERT INTO essence_maj_31g VALUES('a', 'SUP', 'ES', 30), ('a', 'SUP', 'PU', 60), ('a', 'SUP', 'BJ', 10), ('a', 'INF', 'HG', 100),
-            ('b', 'SUP', 'BP', 100), ('b', 'INF', 'EO', 100), ('d', 'SUP', 'RX', NULL)""")
+            ('b', 'SUP', 'BP', 100), ('b', 'INF', 'EO', 100), ('d', 'SUP', 'RX', NULL);
+        INSERT INTO rtree_pee_maj_31g_geom SELECT fid, 9000 * fid, 9000 * fid + 9, -500000, -499990 FROM pee_maj_31g""")
     db.close()
     with zipfile.ZipFile(tmp_path / "CARTE_ECO_MAJ_31G_GPKG.zip", "w") as z:
         z.write(tmp_path / "CARTE_ECO_MAJ_31G.gpkg", "CARTE_ECO_MAJ_31G.gpkg")

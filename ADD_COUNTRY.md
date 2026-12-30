@@ -152,6 +152,7 @@ kill $(cat data/service.pid)
   <https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations>. South of the 52nd parallel, public and private land; cities are blank.
 - The species are in a table of their own, with their share of the basal area by storey. The importer takes the main storey, and the species with 20% or more. Codes for
   groups ("épinettes", "peupliers", "feuillus indéterminés") name none. A few old stands (inventory 3) have only a group code of another kind, and name none.
+- Neighbouring stands of the same type and trees are joined within squares of 4 km, as in Finland: on three sheets 243,007 stands became 85,146 woods.
 - Checked on sheet 31G: 147 random points against the original read with GDAL, all with the same species.
 
 ### North America (looked at on 30 December 2026)

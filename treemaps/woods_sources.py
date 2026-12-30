@@ -340,6 +340,17 @@ QUEBEC_SHEETS = """
 31G 31H 31I 31J 31K 31L 31M 31N 31O 31P 32A 32B 32C 32D 32E 32F 32G 32H 32I 32J 32K 32L 32N 32O 32P""".split()
 
 
+# Without a type of cover it is water, open ground, or a wood felled or burnt that has not grown back. For `square` see Finland's.
+QUEBEC_STANDS = """
+SELECT q.*, p.geom FROM (
+  SELECT p.fid AS number, CAST((b.minx + b.maxx) / 8000 + 1000 AS INTEGER) * 10000 + CAST((b.miny + b.maxy) / 8000 + 1000 AS INTEGER) AS square,
+    p.type_couv, p.superficie AS area, e.trees
+  FROM pee_maj_{sheet} p JOIN rtree_pee_maj_{sheet}_geom b ON b.id = p.fid
+  LEFT JOIN (SELECT geoc_maj, etage, group_concat(essence || ':' || st_ess_pc) AS trees FROM essence_maj_{sheet} GROUP BY 1, 2) e
+    ON e.geoc_maj = p.geoc_maj AND e.etage = coalesce(p.et_domi, 'SUP')
+  WHERE p.type_couv IS NOT NULL ORDER BY square LIMIT -1) q CROSS JOIN pee_maj_{sheet} p ON p.fid = q.number"""
+
+
 def quebec_shares(row):
     """[(code, % of the basal area), ...] in the main storey of the stand, the largest first."""
     return sorted(((code, int(share)) for code, share in (item.split(":") for item in (row["trees"] or "").split(",") if item)), key=lambda t: (-t[1], t[0]))
@@ -478,11 +489,7 @@ SOURCES = dict(
         "https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations",
         [("https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/DONNEES_FOR_ECO_SUD/Cartes_ecoforestieres_perturbations/02-Donnees/Decoupage250K/"
           f"{sheet}/CARTE_ECO_MAJ_{sheet}_GPKG.zip", f"CARTE_ECO_MAJ_{sheet}_GPKG.zip") for sheet in QUEBEC_SHEETS],
-        32198, "", read_quebec, trees_quebec, lambda row: row["superficie"], area="CA",
-        # Without a type of cover it is water, open ground, or a wood felled or burnt that has not grown back.
-        query="""SELECT p.geom, p.type_couv, p.superficie, group_concat(e.essence || ':' || e.st_ess_pc) AS trees
-                 FROM pee_maj_{sheet} p LEFT JOIN essence_maj_{sheet} e ON e.geoc_maj = p.geoc_maj AND e.etage = coalesce(p.et_domi, 'SUP')
-                 WHERE p.type_couv IS NOT NULL GROUP BY p.fid"""),
+        32198, "", read_quebec, trees_quebec, lambda row: row["area"], area="CA", joined=True, query=QUEBEC_STANDS),
     finland=Source(
         12, "Finland", 2026, "Sisältää Suomen metsäkeskuksen metsävarakuviot-aineistoa 12/2026 (CC BY 4.0)",
         "https://www.metsakeskus.fi/fi/metsa-ja-luontotieto/rajapinnat-ja-paikkatietoaineistot/paikkatietoaineistot",

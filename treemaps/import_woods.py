@@ -199,16 +199,18 @@ def geopackage(path, source):
 
 
 def joined(source, rows):
-    """(attributes, outlines) of the areas of a GeoPackage, where those of one type in the same `square` have become one, with the hectares of all."""
+    """(attributes, outlines) of the areas of a GeoPackage, where those of one type and the same trees in the same `square` have become one, with
+    the hectares of all."""
     for _, near in groupby(rows, key=lambda item: item[0]["square"]):
         kinds = {}
         for row, geometry in near:
             if kind := source.read(row):
-                if kind in kinds:
-                    kinds[kind][0]["area"] += row["area"]
-                    kinds[kind][1].append(geometry)
+                key = kind, *source.trees(kind[0], row)
+                if key in kinds:
+                    kinds[key][0]["area"] += row["area"]
+                    kinds[key][1].append(geometry)
                 else:
-                    kinds[kind] = row, [geometry]
+                    kinds[key] = row, [geometry]
         yield from kinds.values()
 
 
