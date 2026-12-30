@@ -96,6 +96,7 @@ kill $(cat data/service.pid)
 | Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec described and tried on three of 60 sheets, not loaded yet. See below |
 | Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
+| Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
 | Other European countries | loaded | not looked at yet |
 
 ### France: BD Forêt V2, IGN
@@ -197,6 +198,25 @@ kill $(cat data/service.pid)
   regional statistics and satellite images. The best candidate should the importer learn to read rasters.
   [Land Resources of Russia](https://databasin.org/datasets/fcfd2ca292954b3eb91f7edc1118834f/) (IIASA, 2002, scale 1:1 million): "© 2002 Copyright", with acknowledgement asked for but no permission to reuse stated; the download
   needs an account. The maps of the Space Research Institute (IKI): no download or licence found. Global Forest Watch: no dataset with Russian leases or species in its public list.
+### Ukraine: stands of Ukrderzhlisproekt (looked at on 30 December 2026)
+
+No open map found that gives today's woods with their species. The right one exists, but not for the public:
+
+- **Map of stands** (квартально-видільна мережа) of the state forest planning association Ukrderzhlisproekt, in <https://gis.lisproekt.gov.ua/portal/apps/sites/#/gis-lisproekt>. The forest agency's
+  [report for 2025](https://forest.gov.ua/storage/app/sites/8/uploaded-files/publicnii-zvit-golovi-2025.pdf) (3.4.4) says stands can be looked at and exported there. Without an account the front
+  page opens, but the pages tried behind it (cadastre prototype, self-sown woods, forest inventory, felling, forest works) answer "You do not have permissions to access this resource". Only borders of oblasts,
+  districts and communities, and places to visit, are public. No licence is stated.
+- **Geoportal "Forests of Ukraine"**, <https://forestry.org.ua/mv>: "Авторизований доступ до лісових ресурсів та публічний до рубок, місць відпочинку та пожеж", so stands need an account.
+- **National geoportal**, <https://nsdi.gov.ua/login>: CC BY 4.0, but closed to private persons and companies in wartime: "на період воєнного стану та протягом одного місяця після його припинення
+  або скасування обмежено доступ фізичних та юридичних осіб приватного права, суб'єктів господарювання, що належать до державного сектору, до публічної частини національного геопорталу."
+- **Open-data portal**, <https://data.gov.ua>: the forest data found are CC BY tables without outlines. The [cadastre](https://data.gov.ua/dataset/9990cd12-3f53-42ba-8d4b-c0f333ab6b62) has totals by oblast. The
+  [list of sanitary measures](https://data.gov.ua/dataset/8ce0f975-8962-410f-a905-d90539e2f014) gives the species of stands ("10АКБ"), but only of those with planned felling, and places them by compartment number.
+- **Inventory by satellite 2023**, <https://nfi.lisproekt.gov.ua/rs-inventory/>: 20 m pixels, which the importer cannot read, in seven classes of dominant trees:
+  pine, spruce with fir, oak, beech, hornbeam and two mixed groups. The site gives totals by region; no download of the map and no licence found.
+- `https://data.forest.gov.ua` is behind a check against automated requests, so what it holds is not known. The open data of Lviv oblast (`data.loda.gov.ua`) refused our requests.
+
+The national geoportal is closed because of the war, the others give no reason. Look for no way round, and use no copies from elsewhere. What the user can do: open `data.forest.gov.ua` in a browser, and write to Ukrderzhlisproekt
+(office@lisproekt.gov.ua) for the outlines of stands with their main species, under CC BY 4.0 and with commercial use named, now or when martial law ends.
 
 ### North America (looked at on 30 December 2026)
 
