@@ -9,6 +9,7 @@ turns its types into the trees they state.
 
 import argparse
 import io
+import json
 import os
 import re
 import shutil
@@ -169,6 +170,24 @@ def geopackage(path, source):
         db.close()
 
 
+def esri_rings(rings):
+    """Rings of a polygon of an ArcGIS service, which turn as in a shapefile."""
+    return rings
+
+
+def esri_page(path, source, last):
+    """(attributes, rings) of each area in one page of answers of an ArcGIS service."""
+    page = json.loads(path.read_bytes())
+    if "features" not in page:   # an error comes as a normal answer
+        raise ValueError(f"{path.name} has no areas: delete it and load again.")
+    if page.get("spatialReference", {}).get("wkid") != source.epsg:
+        raise ValueError(f"{path.name} is not in EPSG:{source.epsg}: check the coordinates before loading it.")
+    if last and page.get("exceededTransferLimit"):
+        raise ValueError(f"{path.name} is full: there may be more areas than the pages listed.")
+    for area in page["features"]:
+        yield area["attributes"], area.get("geometry", {}).get("rings", [])
+
+
 def areas_of(source, folder):
     """(attributes, decoder, bytes of the outline) of each area of a source."""
     count = 0
@@ -178,6 +197,11 @@ def areas_of(source, folder):
             for row, geometry in geopackage(path, source):
                 count += 1
                 yield row, gpkg_rings, geometry
+            continue
+        if name.endswith(".json"):
+            for row, rings in esri_page(path, source, name == source.files[-1][1]):
+                count += 1
+                yield row, esri_rings, rings
             continue
         for parts in [unpacked(path)] if name.endswith(".7z") else in_zip(path):
             if not re.search(source.grid, parts["prj"].decode("latin1"), re.S):
