@@ -52,6 +52,7 @@ So for a European country the work is usually step 2 only.
    or in a zip; `query` joins the tables of a GeoPackage where the species are in one of their own. `joined` makes one wood of small neighbouring stands of a type.
    or in a zip; `query` joins the tables of a GeoPackage where the species are in one of their own.
    `join` does it for a shapefile with a separate table.
+   or in a zip; `query` joins the tables of a GeoPackage where the species are in one of their own. `by_hand` marks files behind a login.
 4. **Load** with `python -m treemaps.import_woods NAME`. Other maps in the file stay. Give the number of woods, and the share of the wooded area with a species.
    For a large country load into a copy of `data/woods.sqlite` first. France took 11 minutes.
 5. **Check**: areas against the official hectares, random points against the original outlines, no gap or doubling at borders, tiles not much over 150 kB zipped (41 of Spain are, up to 354 kB: leaving out the smallest woods would hide up to a third of the area).
@@ -98,6 +99,7 @@ kill $(cat data/service.pid)
 | Belarus | loaded | Nothing open. The official map of stands is paid for and may not be passed on. See below |
 | Bulgaria | loaded | Not loaded: the map is very good, but nothing allows its reuse yet. The user can ask the forest agency. See below |
 | Moldova | loaded, but only 815 squares | Not loaded: the official map has species for its 89,635 areas (bare ones have none), but the forest catalogue record says "Cu drept de autor". One letter may settle it. See below |
+| Czechia | loaded | open map found and described, not loaded: **the user has to download 14 files, which needs an account**. See below |
 | Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec described and tried on three of 60 sheets, not loaded yet. See below |
 | Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
@@ -249,6 +251,26 @@ kill $(cat data/service.pid)
   geoportal.md is not the State's: the name is for sale.
 - **Observations**: our export leaves out next to nothing that is open and placed on the map: GBIF now has 1,242 such records of the tree genera asked for in Europe, we hold 1,222. Left out by our rules: 767 under CC BY-NC, 715 of them
   from iNaturalist, and 2,101 open ones without coordinates, mostly herbarium sheets and seed-bank lists. No forest inventory was seen among the largest data sets.
+### Czechia: Konsolidovaná vrstva ekosystémů 2025 (KVES), AOPK ČR
+
+- **To load it**: make an account at <https://idm.nature.cz/idm/#/registration>, open <https://data.nature.cz/ds/145>, "stáhnout data", tab "Kraje", put the 14 zips in `data/`, then
+  `python -m treemaps.import_woods czechia`. The site calls the map open data, but each file leads to a login. Its viewing service (`gis.nature.cz`) could be asked for the same
+  areas; that would go around the login, so only class totals and 12 small samples were read there.
+- CC BY 4.0, from that page: "Tato datová sada poskytovaná Agenturou ochrany přírody a krajiny České republiky podléhá licenci Creative Commons Uveďte původ 4.0 Mezinárodní.
+  Pro uvedení původu použijte označení: (c) AOPK ČR".
+- A map of the whole country in 44 classes, made by the nature agency from its habitat mapping, the forest institute's stand types, ZABAGED and others. 3.6 million areas and 3.02 million
+  hectares are woods or dwarf pine. Classes that name a tree cover 1.31 million hectares, 43%: spruce 796,000, natural beech 281,000, Scots pine 233,000, dwarf pine 2,100.
+  The dominant trees are in the [description of the 2022 edition](https://webgis.nature.cz/publicdocs/opendata/kves/Konsolidovana_vrstva_ekosystemu_2022_popis.pdf); none was found for 2025.
+- **"Bučiny nepřírodní" (471,000 ha) are mostly not beech today.** On the forest institute's map of stand types, 64% of 468 sample points in them were spruce, 21% beech, maple or cherry. All beech
+  in the country is 262,057 ha in the [ministry's report for 2024](https://mze.gov.cz/public/portal/mze/-a85392---35AYJG9Z/zprava-o-stavu-lesa-a-lesniho-hospodarstvi-cr-v-roce-2024), table 4.3.1.
+  So that class names no tree. The same test agreed for managed spruce (95% of 790 points), managed pine (94% of 48) and natural dry pine (98% of 58), less for natural spruce
+  (86% of 73) and natural beech (54% of 355 beech, maple or cherry). Counted are points whose colour could be told, in 12 squares of 1.6 km, so these shares are rough.
+- Still to check with the files: that they have the column `KOD`, as the service does; whether woods at the border of two regions are in both files; load time and size, with
+  twice as many areas as France. After loading, add Czechia to `README.md` and to "Pale areas" in `web/index.html`, and say there that a wood called "Bučiny nepřírodní" may be of spruce.
+- Better, but not open: **the forest institute's stand types** (NLI, formerly ÚHÚL; "Druhová skladba" in <https://ga.nli.gov.cz/DsNli/Iles/>), polygons from the forest plans with the share of each group of
+  trees, where spruce, fir and Scots pine are groups of one species. No licence found: its service has empty fields for the terms. The user could ask NLI for them, and for leave to reuse them commercially
+  with credit, with the form on <https://nli.gov.cz/portfolio/poskytovani-dat/>. Its listed WMS services (site types, felling, health) name no species of today's stands.
+- Also CC BY 4.0 and behind the same login: the [habitat mapping](https://data.nature.cz/ds/21) itself, natural woods by habitat type, more detailed than KVES and updated in December 2026. It has no managed woods to speak of.
 
 ### Québec: Carte écoforestière à jour, MRNF
 
