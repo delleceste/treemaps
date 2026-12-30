@@ -346,7 +346,7 @@ const foundIn = (s, d) => `found in ${fmt.format(s.squares)} of ${fmt.format(d.s
 
 function renderPlace() {
   const d = state.place, asList = $('as-list').checked;
-  $('cloud').hidden = asList;
+  $('cloud').hidden = $('common-label').hidden = asList;   // the list always has both names
   $('place-list').hidden = !asList;
   if (!d) {
     $('summary').textContent = 'Trees here';
@@ -363,11 +363,11 @@ function renderPlace() {
 
   const top = Math.max(...listed.map(s => s.share));
   const byName = new Intl.Collator(lang).compare;
-  // Two species can share a common name; the one found more often gets it.
-  const plain = s => s.common_name && d.species.find(o => o.common_name === s.common_name) === s ? s.common_name : null;
+  // Latin names, unless common ones are asked for. Two species can share a common name: the one found more often gets it.
+  const plain = s => $('common').checked && s.common_name && d.species.find(o => o.common_name === s.common_name) === s ? s.common_name : null;
   const label = s => plain(s) ?? s.name;
   $('cloud').replaceChildren(...listed.slice(0, CLOUD).sort((a, b) => byName(label(a), label(b))).map(s => {
-    const tag = el('button', { type: 'button', className: s.status, title: `${s.name}: ${foundIn(s, d)}` },
+    const tag = el('button', { type: 'button', className: s.status, title: `${[s.name, s.common_name].filter(Boolean).join(', ')}: ${foundIn(s, d)}` },
       plain(s) ?? el('em', { textContent: s.name }));
     tag.style.fontSize = `${(13 + 21 * s.share / top).toFixed(1)}px`;
     tag.onclick = () => showSpecies(s);
@@ -450,6 +450,8 @@ $('mode-place').onclick = () => { setMode('place'); if (state.place) renderPlace
 $('locate').onclick = locate;
 $('radius').onchange = () => { if (point) lookAround(...point, { frame: true }); };
 $('native-only').onchange = $('as-list').onchange = renderPlace;
+$('common').checked = localStorage.getItem('common-names') === '1';
+$('common').onchange = () => { localStorage.setItem('common-names', $('common').checked ? '1' : '0'); renderPlace(); };
 
 // ---- controls ------------------------------------------------------------
 

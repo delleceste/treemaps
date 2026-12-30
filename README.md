@@ -78,6 +78,7 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
 
 - A name's size is the part of the surrounding squares, among those with any tree on record, where the species was found. It tells common from rare
   nearby, but depends on where people looked, so it is **not the chance of meeting the tree**.
+- The cloud shows Latin names; "Common names" switches to those of the browser's language, where there is one.
 - Without `radius_km` the search widens from 2 to 5, 10 and 20 km, until there are 10 species and the commonest is in at least 5 squares.
 - About 16% of the export's rows are placed no better than within 2 km, for instance at the centre of a 10 km square. A record less precise
   than the radius is left out here, though it is still on the genus maps.
