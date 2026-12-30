@@ -76,6 +76,10 @@ async function api(path) {
   return body;
 }
 
+// Kept in this browser only. Browsers that block storage throw, and then nothing is remembered.
+function remember(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* not remembered */ } }
+function recall(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } }
+
 function message(text) {
   $('message').textContent = text ?? '';
   $('message').hidden = !text;
@@ -247,7 +251,7 @@ function syncPoints(id, layer, on, names, colourProperty, paint, kinds) {
 }
 
 map.on('click', async e => {
-  if (state.mode === 'place') { const { lng, lat } = e.lngLat.wrap(); lookAround(lng, lat); return; }
+  if (state.mode === 'place') { const { lng, lat } = e.lngLat.wrap(); remember('last-tap', [lng, lat]); lookAround(lng, lat); return; }
   if (!state.data) return;
   const { lng, lat } = e.lngLat.wrap();
   const kmPerPixel = 156.543 * Math.cos(lat * Math.PI / 180) / 2 ** (map.getZoom() + 1);
@@ -413,14 +417,18 @@ function whereAmI() {
   });
 }
 
-// Trees around the device or, if that fails, around the middle of the map.
-async function locate() {
+// Trees around the device or, if that fails, around the point tapped last, or else the middle of the map.
+// `asked`: the user wants the device's location, so say why there is none.
+async function locate(asked = true) {
   $('summary').textContent = 'Finding you…';
   let here, why;
   try { here = await whereAmI(); } catch (e) { why = e.message; }
   if (state.mode !== 'place') return;
-  await lookAround(...(here ?? map.getCenter().wrap().toArray()), { frame: true });
-  if (why && state.mode === 'place') message(`${why} Showing the middle of the map: tap it to choose a place.`);
+  const last = recall('last-tap');
+  await lookAround(...(here ?? last ?? map.getCenter().wrap().toArray()), { frame: true });
+  if (!why || !state.place || state.mode !== 'place') return;   // without an answer, lookAround has said what went wrong
+  if (last) message(`${asked ? `${why} ` : ''}Showing the place you tapped last.`);
+  else message(`${why} Showing the middle of the map: tap it to choose a place.`);
 }
 
 // The button on the map. MapLibre's own one goes dead, without a word, once the location is refused.
@@ -446,12 +454,12 @@ async function findMe() {
 }
 
 $('mode-genus').onclick = () => { setMode('genus'); if (state.data) renderList(); else load({ frame: true }); };
-$('mode-place').onclick = () => { setMode('place'); if (state.place) renderPlace(); else locate(); };
-$('locate').onclick = locate;
+$('mode-place').onclick = () => { setMode('place'); if (state.place) renderPlace(); else locate(false); };
+$('locate').onclick = () => locate();
 $('radius').onchange = () => { if (point) lookAround(...point, { frame: true }); };
 $('native-only').onchange = $('as-list').onchange = renderPlace;
-$('common').checked = localStorage.getItem('common-names') === '1';
-$('common').onchange = () => { localStorage.setItem('common-names', $('common').checked ? '1' : '0'); renderPlace(); };
+$('common').checked = Boolean(recall('common-names'));
+$('common').onchange = () => { remember('common-names', $('common').checked); renderPlace(); };
 
 // ---- controls ------------------------------------------------------------
 

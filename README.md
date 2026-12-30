@@ -30,6 +30,7 @@ whole planet. Loading a genus again replaces it.
 
 To open it from a phone on the same network, add `--host 0.0.0.0` and browse to this computer's address.
 The "find me" button needs HTTPS there, because browsers allow location only on HTTPS or localhost.
+Without it, "Trees here" opens at the point you tapped last, which is remembered in the browser only.
 
 A page can be linked directly: `/?genus=Pinus&area=EUROPE`.
 
