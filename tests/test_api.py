@@ -19,7 +19,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from treemaps import app as service
-from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, licences, mvt, scatter, surveys, woods_sources
+from treemaps import areas as areas_of_the_world
+from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, licences, mvt, regions, scatter, surveys, woods_sources
 from treemaps import woods as woods_store
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
@@ -552,6 +553,41 @@ def test_a_country_elsewhere_is_loaded_beside_europe(own, tmp_path):
     assert around["area"]["code"] == "CN" and around["covers"] == ["Europe", "China"]
     near = own.get("/api/v1/near", params=dict(genus="Quercus", lat=30.0, lon=110.0, area="CN")).json()
     assert [s["name"] for s in near["species"]] == ["Quercus libani"]
+
+
+def test_russia_is_in_europe_as_far_as_the_urals_and_in_an_export_of_its_own(own, tmp_path):
+    before = species(own, area="EUROPE")[0]["squares"]
+    row = lambda lat, lon, n, genus="Quercus": world_row(f"{genus} russica", lat, lon, n, genus=genus, countrycode="RU")
+    italy, west = world_row("Quercus ilex", 44.0, 11.0, 7), row(55.0, 37.0, 1)
+    # Europe's export holds the west, and a few places in Chukotka said to be in Europe.
+    use_own_copy(tmp_path, [italy, west, row(66.0, -175.0, 1), row(56.0, 38.0, 1, "Fagus")])
+    europe, _ = species(own, area="EUROPE")
+    oaks = europe["squares"]
+    assert sum(s["name"] == "Quercus russica" and s["squares"] == 1 for s in europe["species"]) == 1 and oaks < before + 2
+    assert species(own, area="RU")[0]["source"] == "live"   # the west alone would pass for the whole
+    whole = [west, row(66.0, -175.0, 1), row(56.0, 93.0, 5), row(43.0, 132.0, 5)]
+    for step in ("russia", "europe", "russia"):   # in any order, nothing is lost or counted twice
+        if step == "russia":
+            use_own_copy(tmp_path, whole, sql=export_query.query([], "RU"), key="0000003-3")
+        else:
+            result = use_own_copy(tmp_path, [italy, west, row(56.0, 38.0, 2, "Fagus")])
+            assert (result["records"], result["left_out"]) == (9, 1)   # Russia's own export has no Fagus here
+        (europe, _), (russia, _) = species(own, area="EUROPE"), species(own, area="RU")
+        assert europe["squares"] == oaks and (russia["source"], russia["squares"], russia["records"]) == ("own", 4, 12)
+    tile = lambda area, x, y: own.get(f"/api/v1/records/2/{x}/{y}.mvt?genus=Quercus&area={area}").status_code
+    assert (tile("EUROPE", 2, 1), tile("EUROPE", 3, 1), tile("RU", 2, 1), tile("RU", 3, 1), tile("RU", 0, 0)) == (200, 204, 200, 200, 200)
+    tree = own.get("/api/v1/tree", params=dict(name="Quercus russica", lat=43.0, lon=132.0)).json()
+    assert tree["area"] == dict(code="RU", name="Russia") and (tree["europe"], tree["countries"]) == (1, dict(RU=4))
+    assert trees(own, lat=43.0, lon=132.0)[0]["area"]["code"] == "RU"
+    assert {d["dataset"] for d in own.get("/api/v1/genera/Quercus/sources?area=RU").json()["datasets"]} == {"d1"}
+
+
+def test_russia_has_only_its_own_regions():
+    parts, names = regions.regions(), areas_of_the_world.AREAS["RU"]["l3"]
+    assert len(set(names)) == 21 and {"RUC", "NCS", "SAK"} < set(names) and not {"KRY", "BLT", "TCS", "UKR"} & set(names)
+    assert {c for c, r in parts.items() if r["part"] in ("Siberia", "Russian Far East")} < set(names)
+    places = dict(RUC=(55.75, 37.6), NCS=(43.5, 43.5), WSB=(55.0, 73.4), PRM=(43.8, 132.5), MAG=(66.0, -175.0))
+    assert {code: regions.region_at(lon, lat) for code, (lat, lon) in places.items()} == {code: code for code in places}
 
 
 def test_relatives_leave_out_the_tree_itself_and_say_where_they_are_native(client):

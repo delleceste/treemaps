@@ -340,7 +340,7 @@ async def tree(
     lon: Annotated[float, Query(ge=-180, le=180)],
 ):
     """One tree species: its names, family and form, the parts of the world where it is native (`native_in`), how many 1 km squares of our own
-    copy have it in each country (`countries`), and in `here` its records in the square around the point, or null. `status` is for `area`:
+    copy have it in Europe (`europe`) and in each country (`countries`), and in `here` its records in the square around the point, or null. `status` is for `area`:
     the country of that square or, without records there, the checklist's region at the point."""
     store = request.app.state.store
     if not store.records_uri:

@@ -22,7 +22,7 @@ import zipfile
 
 from pyproj import Transformer
 
-from .areas import COUNTRIES, inside
+from .areas import COUNTRIES
 from .build_data import DATA, fetch, mercator
 from .gbif import API, BASIS, LANGUAGES, LICENCES, Gbif, GbifError
 from .store import Store
@@ -50,8 +50,10 @@ to_wgs84 = Transformer.from_crs(3035, 4326, always_xy=True)
 
 
 # Middles of a country, where records known only to be "in China" were put: thousands of species on one spot, and next to none around it.
-# The first is a checklist of mountains 1,000 km away, the others are museum and laboratory specimens.
-NOWHERE = {("CN", 35.86, 104.2), ("CN", 38.07, 104.69), ("CN", 36.52, 103.89), ("CN", 35.0, 105.0)}
+# In China the first is a checklist of mountains 1,000 km away, the others are museum and laboratory specimens. In Russia they are museum specimens
+# labelled "Russian Federation", "Siberia" or nothing, on round or central points of Siberia.
+NOWHERE = {("CN", 35.86, 104.2), ("CN", 38.07, 104.69), ("CN", 36.52, 103.89), ("CN", 35.0, 105.0),
+           ("RU", 61.95, 96.58), ("RU", 61.52, 105.32), ("RU", 60.0, 100.0)}
 
 
 def usable(row):
@@ -152,26 +154,28 @@ def load(path, store, key, info, rows, datasets):
         shutil.copyfile(path, new)
     db = sqlite3.connect(new)
     region = region_of(info["request"]["sql"])
+    # What this export replaces. Europe's holds a part of Russia: once Russia's own has a genus, that one stays and Europe's part is left out.
+    mine = "genus || ' ' || country NOT IN (SELECT genus || ' ' || region FROM covered)" if region == "EUROPE" else f"country = '{region}'"
     try:
         if [name for _, name, *_ in db.execute("PRAGMA table_info(covered)")] == ["genus", "export"]:   # made when there was only Europe
             db.executescript("""ALTER TABLE covered RENAME TO before; CREATE TABLE covered(genus TEXT, region TEXT, export TEXT, PRIMARY KEY(genus, region));
                                 INSERT INTO covered SELECT genus, 'EUROPE', export FROM before; DROP TABLE before;""")
         db.executescript("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA temp_store=FILE; PRAGMA cache_size=-256000; PRAGMA threads=4;" + SCHEMA)
-        kept, left_out = stage(db, rows)
+        read = sum(stage(db, rows))
         if "genus IN" not in info["request"]["sql"] and region != "EUROPE":   # all plants were asked for
             trees = [(g,) for g, in store.rows("SELECT DISTINCT genus FROM species WHERE is_tree")]
             db.execute("CREATE TEMP TABLE trees(genus TEXT PRIMARY KEY)")
             db.executemany("INSERT INTO trees VALUES(?)", trees)
             db.execute("DELETE FROM staged WHERE genus NOT IN (SELECT genus FROM trees)")
-            before, kept = kept, db.execute("SELECT coalesce(sum(n), 0) FROM staged").fetchone()[0]
-            left_out += before - kept
-        if not kept:
+        if not db.execute("SELECT 1 FROM staged LIMIT 1").fetchone():
             raise SystemExit("The export has no usable records; nothing was changed.")
         if region == "EUROPE":
             stage_inventory(db, store)
         db.execute("CREATE TEMP TABLE loaded AS SELECT DISTINCT genus FROM staged")
         db.execute("DELETE FROM covered WHERE region = ? AND genus IN (SELECT genus FROM loaded)", (region,))
-        db.execute(f"DELETE FROM credits WHERE {inside(region)} AND genus IN (SELECT genus FROM loaded)")
+        db.execute(f"DELETE FROM staged WHERE NOT ({mine})")
+        kept, = db.execute("SELECT coalesce(sum(n), 0) FROM staged").fetchone()
+        db.execute(f"DELETE FROM credits WHERE {mine} AND genus IN (SELECT genus FROM loaded)")
         db.create_function("mx", 1, lambda lon: mercator(lon, 0)[0], deterministic=True)
         db.create_function("my", 1, lambda lat: mercator(0, lat)[1], deterministic=True)
         # n counts the sightings that are not from an inventory: repeated surveys add nothing.
@@ -180,7 +184,7 @@ def load(path, store, key, info, rows, datasets):
         old = {name for _, name, *_ in db.execute("PRAGMA table_info(squares)")}
         if old:
             db.execute(f"""INSERT INTO fresh SELECT genus, species, country, lon, lat, mx, my, surveyed, n, {'accuracy' if 'accuracy' in old else 0}
-                           FROM squares WHERE NOT ({inside(region)} AND genus IN (SELECT genus FROM loaded))""")
+                           FROM squares WHERE NOT ({mine} AND genus IN (SELECT genus FROM loaded))""")
             db.execute("DROP TABLE squares")
         db.execute("""INSERT INTO fresh SELECT genus, species, country, lon, lat, mx(lon), my(lat), max(survey), sum(n * (1 - survey)), min(accuracy)
                       FROM staged GROUP BY genus, species, country, lon, lat""")
@@ -190,10 +194,10 @@ def load(path, store, key, info, rows, datasets):
         db.execute("REPLACE INTO exports VALUES(?,?,?,?)", (key, info["doi"], info["created"][:10], "'CY'" in info["request"]["sql"]))
         db.executemany("REPLACE INTO datasets VALUES(?,?,?)", datasets)
         db.execute("DELETE FROM datasets WHERE key NOT IN (SELECT dataset FROM credits)")
-        result = dict(records=kept, left_out=left_out)
+        result = dict(records=kept, left_out=read - kept)
         result["genera"], = db.execute("SELECT count(*) FROM covered WHERE export = ?", (key,)).fetchone()
         result["squares"], result["surveyed"] = db.execute(
-            f"SELECT count(*), sum(surveyed) FROM squares WHERE {inside(region)} AND species != '' AND genus IN (SELECT genus FROM covered WHERE export = ?)", (key,)).fetchone()
+            f"SELECT count(*), sum(surveyed) FROM squares WHERE {mine} AND species != '' AND genus IN (SELECT genus FROM covered WHERE export = ?)", (key,)).fetchone()
         result["to_review"] = [k for k, title in db.execute("SELECT key, title FROM datasets ORDER BY 2") if k not in SURVEYS and LOOKS_LIKE_SURVEY.search(title or "")]
         db.commit()
         db.executescript(INDEXES + "ANALYZE main;")

@@ -1,4 +1,4 @@
-"""Which leaf icon each tree has: one for every genus of Europe and Canada and the commonest of China, and for the species that are common or differ from their genus.
+"""Which leaf icon each tree has: one for every genus of Europe, Canada and Russia (but its herbs) and the commonest of China, and for the species that are common or differ from their genus.
 
 Run:  python -m treemaps.leaves          writes web/leaves.json, with the drawings of leaf_shapes
 
@@ -61,7 +61,7 @@ GENERA = {
     "Yucca": "swords", "Zelkova": "egg-saw-veined", "Ziziphus": "jujube",
 }
 
-# ---- the commonest genera of China, and those of Canada, that Europe does not have: shape -> genera. Only shapes that others have too ----
+# ---- the commonest genera of China, those of Canada, and the woody ones of Russia, that Europe does not have: shape -> genera. Only shapes that others have too ----
 
 ELSEWHERE = {
     "egg": """Lindera Litsea Neolitsea Cinnamomum Camphora Cryptocarya Beilschmiedia Syzygium Lyonia Antidesma Premna Lagerstroemia
@@ -71,24 +71,24 @@ ELSEWHERE = {
         Rhodoleia Drypetes Gomphandra Gironniera""",
     "long": """Castanopsis Lithocarpus Machilus Phoebe Actinodaphne Daphniphyllum Illicium Adinandra Osmanthus Chengiodendron Aidia
         Adina Tarenna Cleyera Diplospora Melastoma Ardisia Skimmia Excoecaria Glycosmis Tetrapilus Rauvolfia Distylium
-        Distyliopsis Prinsepia Anneslea Mangifera Pavetta""",
-    "long-saw": """Eurya Elaeocarpus Helicia Pieris Pyrenaria Debregeasia Polyspora Weniomeles Stranvaesia""",
+        Distyliopsis Prinsepia Anneslea Mangifera Pavetta Periploca""",
+    "long-saw": """Eurya Elaeocarpus Helicia Pieris Pyrenaria Debregeasia Polyspora Weniomeles Stranvaesia Leucothoe""",
     "egg-saw": """Sorbaronia Symplocos Camellia Pourthiaea Schima Itea Grewia Ehretia Hovenia Helwingia Xylosma Alniphyllum Maesa Croton Casearia
         Stewartia Gaultheria Pterostyrax Homalium Cleidion Oreocnide Flacourtia Bennettiodendron Melliodendron Ostodes
-        Chaenomeles""",
-    "egg-saw-veined": """Saurauia Corylopsis""",
+        Chaenomeles Deutzia Pseudocydonia""",
+    "egg-saw-veined": """Saurauia Corylopsis Micromeles""",
     "egg-long-tip-saw": """Stachyurus Callicarpa Boehmeria Aphananthe Rhamnella Pteroceltis Dipentodon""",
     "egg-large": """Asimina Sloanea Artocarpus Sterculia Camptotheca Terminalia Microcos Pterospermum Claoxylon Emmenopterys""",
     "round": """Triadica""",
-    "round-saw": """Euptelea""",
-    "spoon": """Arctostaphylos Ternstroemia Catunaregam Alstonia""",
-    "spoon-saw": """Artemisia Meliosma Enkianthus Rhaphiolepis""",
-    "heart": """Exbucklandia Tetracentron""",
-    "heart-tip": """Mallotus Macaranga Merremia Alchornea Discocleidion Davidia""",
+    "round-saw": """Euptelea Celastrus""",
+    "spoon": """Arctostaphylos Ternstroemia Catunaregam Alstonia Daphne""",
+    "spoon-saw": """Artemisia Meliosma Enkianthus Rhaphiolepis Spiraea Pyracantha""",
+    "heart": """Exbucklandia Tetracentron Aristolochia""",
+    "heart-tip": """Mallotus Macaranga Merremia Alchornea Discocleidion Davidia Smilax""",
     "heart-large": """Vernicia Idesia""",
-    "narrow": """Shepherdia Homonoia""",
+    "narrow": """Shepherdia Homonoia Hippophae""",
     "twig-round": """Breynia""",
-    "twig-egg": """Sageretia Flueggea""",
+    "twig-egg": """Sageretia Flueggea Atraphaxis""",
     "twig-pointed": """Glochidion Sarcococca Decaspermum Cratoxylum Lasianthus Nageia""",
     "three": """Bischofia Metapanax Melicope Gamblea Erythrina""",
     "chaste-tree": """Heptapleurum Eleutherococcus Macropanax""",
@@ -97,12 +97,12 @@ ELSEWHERE = {
     "passion": """Firmiana Jatropha""",
     "guelder": """Physocarpus Ribes""",
     "manna-ash": """Zanthoxylum Picrasma Brucea Garuga""",
-    "elder": """Turpinia Tapiscia Dipteronia""",
+    "elder": """Turpinia Tapiscia Dipteronia Clematis""",
     "black-walnut": """Platycarya Cyclocarya""",
     "terebinth": """Toxicodendron Ormosia Clausena Choerospondias Aglaia Cipadessa Murraya Pongamia Heynea Canarium Micromelum
         Bretschneidera Averrhoa Decaisnea""",
     "mastic": """Engelhardia Sapindus Dimocarpus""",
-    "robinia": """Dalbergia Indigofera""",
+    "robinia": """Dalbergia Indigofera Corethrodendron""",
     "silk-tree": """Archidendron""",
     "mimosa": """Senegalia""",
     "chinaberry": """Radermachera Heteropanax""",
@@ -110,7 +110,11 @@ ELSEWHERE = {
     "yew": """Keteleeria Torreya Amentotaxus""",
     "fern": """Gymnosphaera""",
     "feather-palm": """Arenga Caryota""",
-    "three-small": """Purshia""",
+    "three-small": """Purshia Chamaecytisus""",
+    "she-oak": """Ephedra Calligonum Eremosparton""",
+    "tamarisk": """Halostachys""",
+    "twig-fine": """Reaumuria Xylosalsola""",
+    "thuja": """Thujopsis""",
 }
 GENERA |= {genus: shape for shape, group in ELSEWHERE.items() for genus in group.split()}
 
@@ -125,17 +129,17 @@ EXCEPTIONS = {
     # beech, birch and elm families
     "beech": {"Fagus": "sylvatica orientalis"}, "hornbeam": {"Carpinus": "betulus"}, "hornbeam-oriental": {"Carpinus": "orientalis"}, "hop-hornbeam": {"Ostrya": "carpinifolia"},
     "chestnut": {"Castanea": "sativa"}, "hazel": {"Corylus": "avellana"}, "elm-field": {"Ulmus": "minor"}, "elm-wych": {"Ulmus": "glabra"}, "elm-white": {"Ulmus": "laevis"},
-    "birch-silver": {"Betula": "pendula"}, "birch-downy": {"Betula": "pubescens"}, "alder-black": {"Alnus": "glutinosa"}, "alder-grey": {"Alnus": "incana rubra"}, "alder-italian": {"Alnus": "cordata"},
+    "birch-silver": {"Betula": "pendula"}, "birch-downy": {"Betula": "pubescens"}, "alder-black": {"Alnus": "glutinosa"}, "alder-grey": {"Alnus": "incana rubra hirsuta"}, "alder-italian": {"Alnus": "cordata"},
     "alder-green": {"Alnus": "alnobetula viridis"}, "nettle-tree": {"Celtis": "australis"},
     # limes, poplars, willows
     "lime-small": {"Tilia": "cordata"}, "lime-large": {"Tilia": "platyphyllos europaea"}, "lime-silver": {"Tilia": "tomentosa"}, "poplar-black": {"Populus": "nigra"}, "poplar-white": {"Populus": "alba"},
-    "poplar-aspen": {"Populus": "tremula tremuloides grandidentata"}, "poplar-grey": {"Populus": "canescens"}, "poplar-canadian": {"Populus": "canadensis deltoides"},
-    "poplar-balsam": {"Populus": "balsamifera trichocarpa"},
-    "willow-white": {"Salix": "alba"}, "willow-crack": {"Salix": "fragilis rubens babylonica"}, "willow-goat": {"Salix": "caprea appendiculata"}, "willow-grey": {"Salix": "cinerea atrocinerea multinervis"},
-    "willow-eared": {"Salix": "aurita"}, "willow-osier": {"Salix": "viminalis eleagnos elaeagnos"}, "willow-bay": {"Salix": "pentandra"}, "willow-dark": {"Salix": "myrsinifolia"},
+    "poplar-aspen": {"Populus": "tremula tremuloides grandidentata davidiana"}, "poplar-grey": {"Populus": "canescens"}, "poplar-canadian": {"Populus": "canadensis deltoides"},
+    "poplar-balsam": {"Populus": "balsamifera trichocarpa suaveolens laurifolia koreana maximowiczii"},
+    "willow-white": {"Salix": "alba"}, "willow-crack": {"Salix": "fragilis rubens babylonica"}, "willow-goat": {"Salix": "caprea appendiculata bebbiana taraikensis abscondita"}, "willow-grey": {"Salix": "cinerea atrocinerea multinervis"},
+    "willow-eared": {"Salix": "aurita"}, "willow-osier": {"Salix": "viminalis eleagnos elaeagnos udensis schwerinii gmelinii"}, "willow-bay": {"Salix": "pentandra pseudopentandra"}, "willow-dark": {"Salix": "myrsinifolia"},
     "willow-purple": {"Salix": "purpurea"}, "willow-almond": {"Salix": "triandra daphnoides"},
     # maples
-    "maple-sycamore": {"Acer": "pseudoplatanus heldreichii"}, "maple-norway": {"Acer": "platanoides cappadocicum saccharum"}, "maple-field": {"Acer": "campestre"},
+    "maple-sycamore": {"Acer": "pseudoplatanus heldreichii"}, "maple-norway": {"Acer": "platanoides cappadocicum saccharum pictum"}, "maple-field": {"Acer": "campestre"},
     "maple-montpellier": {"Acer": "monspessulanum sempervirens buergerianum"}, "maple-italian": {"Acer": "opalus obtusatum"}, "maple-silver": {"Acer": "saccharinum"}, "maple-red": {"Acer": "rubrum"},
     "maple-tatarian": {"Acer": "tataricum"}, "maple-ash-leaved": {"Acer": "negundo"}, "maple-fine": {"Acer": "palmatum japonicum"},
     # rose family
@@ -149,7 +153,7 @@ EXCEPTIONS = {
     "wild-service": {"Sorbus": "torminalis", "Aria": "torminalis"},
     # leaflets
     "ash-common": {"Fraxinus": "excelsior"}, "ash-narrow-leaved": {"Fraxinus": "angustifolia"}, "ash-manna": {"Fraxinus": "ornus"}, "walnut-common": {"Juglans": "regia"},
-    "walnut-black": {"Juglans": "nigra cinerea"}, "wingnut": {"Pterocarya": "fraxinifolia"}, "tree-of-heaven-tree": {"Ailanthus": "altissima"}, "sumac-staghorn": {"Rhus": "typhina coriaria"},
+    "walnut-black": {"Juglans": "nigra cinerea mandshurica"}, "wingnut": {"Pterocarya": "fraxinifolia"}, "tree-of-heaven-tree": {"Ailanthus": "altissima"}, "sumac-staghorn": {"Rhus": "typhina coriaria"},
     "robinia-tree": {"Robinia": "pseudoacacia"}, "mastic-tree": {"Pistacia": "lentiscus"}, "terebinth-tree": {"Pistacia": "terebinthus"}, "carob-tree": {"Ceratonia": "siliqua"},
     "honey-locust-tree": {"Gleditsia": "triacanthos"}, "laburnum-tree": {"Laburnum": "anagyroides alpinum"}, "elder-tree": {"Sambucus": "nigra"}, "conker-tree": {"Aesculus": "hippocastanum"},
     # shrubs and trees of gardens and scrub
@@ -167,7 +171,7 @@ EXCEPTIONS = {
     "larch-european": {"Larix": "decidua kaempferi"}, "cedar-atlas": {"Cedrus": "atlantica libani"}, "cedar-deodar": {"Cedrus": "deodara"}, "spruce-norway": {"Picea": "abies"},
     "spruce-blue": {"Picea": "pungens"}, "spruce-sitka": {"Picea": "sitchensis glauca"}, "fir-silver": {"Abies": "alba"}, "fir-grand": {"Abies": "grandis"}, "douglas-fir": {"Pseudotsuga": "menziesii"},
     "hemlock-western": {"Tsuga": "heterophylla"}, "yew-tree": {"Taxus": "baccata"}, "pine-scots": {"Pinus": "sylvestris"}, "pine-mountain": {"Pinus": "mugo uncinata"}, "pine-black": {"Pinus": "nigra"},
-    "pine-stone": {"Pinus": "pinea"}, "pine-aleppo": {"Pinus": "halepensis brutia"}, "pine-maritime": {"Pinus": "pinaster"}, "pine-swiss": {"Pinus": "cembra"},
+    "pine-stone": {"Pinus": "pinea"}, "pine-aleppo": {"Pinus": "halepensis brutia"}, "pine-maritime": {"Pinus": "pinaster"}, "pine-swiss": {"Pinus": "cembra sibirica pumila koraiensis"},
     "pine-weymouth": {"Pinus": "strobus peuce wallichiana parviflora"}, "pine-lodgepole": {"Pinus": "contorta banksiana"}, "pine-monterey": {"Pinus": "radiata canariensis ponderosa taeda jeffreyi"},
     "cypress-italian": {"Cupressus": "sempervirens"}, "cypress-lawson": {"Chamaecyparis": "lawsoniana"}, "thuja": {"Thuja": "plicata occidentalis", "Platycladus": "orientalis"}, "juniper-common": {"Juniperus": "communis"},
     "juniper-prickly": {"Juniperus": "oxycedrus macrocarpa"}, "juniper-phoenician": {"Juniperus": "phoenicea turbinata thurifera sabina virginiana chinensis"}, "coast-redwood": {"Sequoia": "sempervirens"},
