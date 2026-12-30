@@ -52,7 +52,7 @@ What to keep in mind when reading the map:
 - WCVP areas are botanical: all of former Yugoslavia is one unit, and so are the Baltic States. The API says so in `checklist_note`.
 - GBIF, WCVP and EU-Forest disagree on names. Synonyms are joined through WCVP; ambiguous ones are left as "unknown", not guessed.
 - Records that are not CC0 or CC BY are left out, so that the data allows commercial use. This removes 16% of the oak records in
-  Italy and in Europe, including all of iNaturalist, and more for some species (*Q. robur* in Italy: 2,042 → 669).
+  Italy and in Europe, including most of iNaturalist (its observers choose their own licence), and more for some species (*Q. robur* in Italy: 2,042 → 669).
 - The licence filter works only on GBIF's `adhoc` tiles, which group points into cells: about 28×20 km up to zoom 6,
   4×5 km up to zoom 9, about 1 km after that. **Do not switch to the finer `density` tiles: they ignore the filter without an error.**
 
