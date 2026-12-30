@@ -90,6 +90,7 @@ kill $(cat data/service.pid)
 | France | loaded | loaded, 1,679,640 woods. See below |
 | Spain | loaded | loaded, 911,270 woods. See below |
 | Slovenia | loaded | Doubtful. See below |
+| Moldova | loaded, but only 815 squares | Not loaded: the official map has species for its 89,635 areas (bare ones have none), but the forest catalogue record says "Cu drept de autor". One letter may settle it. See below |
 | Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec described and tried on three of 60 sheets, not loaded yet. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
 | Other European countries | loaded | not looked at yet |
@@ -124,6 +125,26 @@ kill $(cat data/service.pid)
   the software's default and no permission. The user decides, perhaps after writing to ZGS.
 - The shares of timber are by group (`lzskdv11`, `21`, `30`, `34`, `39`, `41`, `50`, `60`, `70`, `80`). A few look like single species, such as spruce, fir and beech; the codes are not
   confirmed.
+
+### Moldova: stands of Moldsilva and its institute ICAS (looked at on 30 December 2026)
+
+- **What exists**: layer `specii_de _baza2025` (with that space) of the workspace `moldsilva` on <https://geodata.gov.md>, the map service of the cadastre agency AGCC. One stand looked at has main species, share
+  of each species in tenths ("GO6FR2TE1DT1"), age, area and the date 31 December 2018. EPSG:4026. An older layer, `specii_de _baza`, showed only the main species. The newer one gives Moldsilva as the only owner, so expect no private or village woods.
+  A bare area beside it had no species. The count of 89,635 areas is from a private copy on [Source Cooperative](https://source.coop/nlebovits/moldova-geodata/moldsilva/specii_de_baza2025): the official download service (WFS) answers 403 "Request forbidden by administrative rules".
+- **Terms: not good enough.** The [national catalogue](https://geoportalinds.gov.md) (CSW at `/geonetwork/srv/eng/csw`) contradicts itself:
+  - data set "Fondul forestier", stands with their species, `2436eb06-8167-4c29-9269-0244ca6860cb`, 2019: "Cu drept de autor" (under copyright);
+  - view service "Fondul forestier", `76adac90-d3d2-4a6c-8385-987651858551`, 2016: "no conditions to access and use";
+  - data set "Hotarul fondului forestier (1997-2020)", `b0805fba-957d-4562-9836-6bb72ced91a0`: "Nu există restricții pentru utilizarea datelor spațiale", but it holds outlines only, no species.
+  - No record for the two species layers was found. The "none" in the map service's own answer is the software's default. The private copy is labelled CC BY 4.0 by its author, who says that this is not AGCC's statement.
+- **What may open it**: Law 109/2025 on open data and Government Decision 563/2025. The [draft sent to the Government](https://www.gov.md/sites/default/files/media/documents/sedinte-de-guvern/2025-09/NU-551-MDED-2025.pdf)
+  puts high-value spatial data under CC BY 4.0 or an equal licence (point 31), and lists land cover, habitats and species distribution among them (annex 3), but asks for the licence to be stated in the data's
+  own record (point 20). Nothing says so for this layer. The final text, on legis.md, is behind a check for humans and was not read.
+- **What the user can do**: write to Moldsilva (msilva@moldsilva.gov.md) and ICAS (icas@moldsilva.gov.md), with AGCC (info@agcc.gov.md) in copy: may `specii_de _baza2025` be reused, also commercially, with credit, under
+  CC BY 4.0 or the standard open-data licence; how can it be downloaded; and is there a list of the species codes. With a yes, it is a `Source` much like Spain's.
+- **Others**: the open-data portal (dataset.gov.md) has only tables from Moldsilva, on timber, hunting and leases. The first national forest inventory runs from 2026 to 2030, and no results were found.
+  geoportal.md is not the State's: the name is for sale.
+- **Observations**: our export leaves out next to nothing that is open and placed on the map: GBIF now has 1,242 such records of the tree genera asked for in Europe, we hold 1,222. Left out by our rules: 767 under CC BY-NC, 715 of them
+  from iNaturalist, and 2,101 open ones without coordinates, mostly herbarium sheets and seed-bank lists. No forest inventory was seen among the largest data sets.
 
 ### Québec: Carte écoforestière à jour, MRNF
 
