@@ -409,3 +409,11 @@ def test_genera_and_web_app(client):
         dict(genus="Quercus", family="Fagaceae", tree_species=3, name_it="quercia", name_en="oak")]
     assert "Treemaps" in client.get("/").text
     assert json.loads(client.get("/manifest.webmanifest").text)["name"] == "Treemaps"
+
+
+def test_browsers_check_for_new_versions_of_the_page(client):
+    for path in ("/", "/app.js", "/style.css"):
+        r = client.get(path)
+        assert r.headers["cache-control"] == "no-cache"
+        again = client.get(path, headers={"if-none-match": r.headers["etag"]})
+        assert (again.status_code, again.headers["cache-control"]) == (304, "no-cache")

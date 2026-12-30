@@ -317,4 +317,13 @@ def records_tile(request: Request, z: int, x: int, y: int, genus: str, area: Are
     return tile(request, "records_tile", z, x, y, genus, area)
 
 
-app.mount("/", StaticFiles(directory=WEB, html=True), name="web")
+class WebFiles(StaticFiles):
+    """Makes browsers ask every time whether a file has changed. Otherwise they may run an old script on a new page."""
+
+    def file_response(self, *args, **kwargs):
+        response = super().file_response(*args, **kwargs)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
+app.mount("/", WebFiles(directory=WEB, html=True), name="web")

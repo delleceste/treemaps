@@ -10,15 +10,17 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div id="map"></div>
 
+<div id="backdrop" hidden></div>
 <header>
   <div class="search">
-    <input id="genus" type="search" role="combobox" aria-label="Tree genus" aria-expanded="false" aria-controls="suggestions"
+    <input id="genus" type="text" inputmode="search" enterkeyhint="search" role="combobox" aria-label="Tree genus" aria-expanded="false" aria-controls="suggestions"
            placeholder="Genus, e.g. Quercus" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="genus-close" type="button" aria-label="Close the list" hidden>✕</button>
     <ul id="suggestions" role="listbox" hidden></ul>
   </div>
   <select id="area" aria-label="Area"></select>
@@ -88,6 +90,6 @@
 </dialog>
 
 <noscript>This map needs JavaScript.</noscript>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>

@@ -36,7 +36,14 @@ const map = new maplibregl.Map({
 });
 map.touchZoomRotate.disableRotation();
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true } }), 'top-right');
+map.addControl({
+  onAdd() {
+    const button = el('button', { id: 'find-me', type: 'button', title: 'Find my location', ariaLabel: 'Find my location', onclick: () => findMe() });
+    button.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>';
+    return this.box = el('div', { className: 'maplibregl-ctrl maplibregl-ctrl-group' }, button);
+  },
+  onRemove() { this.box.remove(); },
+}, 'top-right');
 map.addControl(new maplibregl.ScaleControl(), 'bottom-left');
 map.setPadding(framing());   // keeps the centre of the map clear of the panel
 const mapReady = new Promise(done => map.once('load', done));
@@ -394,18 +401,48 @@ function showSpecies(s) {
   load({ solo: s.name });
 }
 
-function locate() {
-  const middle = why => {
-    const { lng, lat } = map.getCenter().wrap();
-    lookAround(lng, lat, { frame: true }).then(() => { if (state.mode === 'place') message(`${why} Showing the middle of the map: tap it to choose a place.`); });
-  };
-  if (!window.isSecureContext) return middle('Your location is available only over HTTPS.');
-  if (!navigator.geolocation) return middle('Your location is not available.');
+// [lon, lat] of the device. Fails with an error that says what the user can do about it.
+function whereAmI() {
+  return new Promise((found, fail) => {
+    if (!window.isSecureContext) return fail(Error('Browsers give your location only to HTTPS pages, and this page is not one.'));
+    if (!navigator.geolocation) return fail(Error('This browser cannot tell your location.'));
+    navigator.geolocation.getCurrentPosition(
+      p => found([p.coords.longitude, p.coords.latitude]),
+      e => fail(Error(e.code === 1 ? 'Your location is blocked: allow it for this page in the settings of the browser or phone.' : 'Your location could not be found just now.')),
+      { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 });
+  });
+}
+
+// Trees around the device or, if that fails, around the middle of the map.
+async function locate() {
   $('summary').textContent = 'Finding you…';
-  navigator.geolocation.getCurrentPosition(
-    p => { if (state.mode === 'place') lookAround(p.coords.longitude, p.coords.latitude, { frame: true }); },
-    () => { if (state.mode === 'place') middle('Your location is not available.'); },
-    { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 });
+  let here, why;
+  try { here = await whereAmI(); } catch (e) { why = e.message; }
+  if (state.mode !== 'place') return;
+  await lookAround(...(here ?? map.getCenter().wrap().toArray()), { frame: true });
+  if (why && state.mode === 'place') message(`${why} Showing the middle of the map: tap it to choose a place.`);
+}
+
+// The button on the map. MapLibre's own one goes dead, without a word, once the location is refused.
+const me = new maplibregl.Marker({ element: el('div', { className: 'me' }) });
+async function findMe() {
+  $('find-me').classList.add('busy');
+  try {
+    if (state.mode === 'place') await locate();
+    else {
+      const here = await whereAmI();
+      me.setLngLat(here).addTo(map);
+      map.easeTo({ center: here, zoom: Math.max(map.getZoom(), 11) });
+      message(null);
+    }
+  } catch (e) {
+    message(`${e.message} You can move the map by hand.`);
+  } finally {
+    $('find-me').classList.remove('busy');
+  }
+  if ($('message').hidden) return;
+  if ($('panel').classList.contains('closed')) $('handle').click();
+  $('content').scrollTop = 0;
 }
 
 $('mode-genus').onclick = () => { setMode('genus'); if (state.data) renderList(); else load({ frame: true }); };
@@ -432,7 +469,11 @@ function suggest() {
   }));
   open(hits.length > 0);
 }
-function open(on) { list.hidden = !on; input.ariaExpanded = String(on); }
+function open(on) {
+  list.hidden = $('backdrop').hidden = $('genus-close').hidden = !on;
+  input.ariaExpanded = String(on);
+}
+function dismiss() { open(false); input.value = state.genus; input.blur(); }
 function choose(genus) {
   open(false);
   input.value = genus;
@@ -445,7 +486,11 @@ function choose(genus) {
 input.onfocus = () => { input.select(); const typed = input.value; input.value = ''; suggest(); input.value = typed; input.select(); };
 input.oninput = suggest;
 input.onblur = () => setTimeout(() => { open(false); input.value = state.genus; }, 150);
-list.onpointerdown = e => e.preventDefault();   // keep the focus, so blur does not close the list first
+// Keep the focus, so that blur does not close the list before the tap is complete.
+list.onpointerdown = $('backdrop').onpointerdown = $('genus-close').onpointerdown = e => e.preventDefault();
+// The backdrop catches taps outside the list: the map would neither close it nor ignore them.
+$('backdrop').onclick = $('genus-close').onclick = dismiss;
+input.onclick = () => { if (list.hidden) input.onfocus(); };   // still focused after a phone's keyboard was put away
 list.onclick = e => { const li = e.target.closest('li'); if (li) choose(li.dataset.genus); };
 input.onkeydown = e => {
   const items = [...list.children];
