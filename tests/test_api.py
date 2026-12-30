@@ -912,6 +912,26 @@ def test_quebec_joins_the_species_of_the_main_storey(tmp_path):
     assert not [p for p in tmp_path.iterdir() if p.is_dir()]   # the unpacked map is gone
 
 
+def test_slovakia_joins_the_storeys_of_each_stand(tmp_path):
+    storeys = [("a", 30, "", "SM", 100, "", 0), ("a", 70, "", "BK", 90, "JD", 10), ("a", 0, "", "BO", 100, "", 0),   # the last: trees left over, without area
+               ("b", 5, "108", "JS", 60, "TB", 40), ("c", 5, "511", "JS", 60, "DS", 40), ("d", 5, "511", "", 0, "", 0)]
+    columns = ["IDPS", "VYM", "HSLT", *(f"{c}{i}" for i in range(1, 9) for c in ("DR", "ZS"))]
+    with zipfile.ZipFile(tmp_path / "sk-opis-2025.zip", "w") as z:
+        z.writestr("opis.csv", "\r\n".join(";".join(map(str, [*row, *[""] * (len(columns) - len(row))])) for row in [columns, *storeys]).encode("cp1250"))
+    header = struct.pack("<4xIHH20x", 5, 65, 2) + b"IDPS".ljust(11, b"\0") + b"C" + bytes(4) + b"\x01" + bytes(15) + b"\r"
+    with zipfile.ZipFile(tmp_path / "sk-jprl-2025.zip", "w") as z:
+        for ending, content in dict(prj=b'PROJCS["S-JTSK_Krovak_East_North"]', dbf=header + b" a b c d  ", shp=shapefile(*[[ring(0, 0, 100, 100)]] * 5)).items():
+            z.writestr(f"JPRL.{ending}", content)
+    slovakia = woods_sources.SOURCES["slovakia"]
+    rows = [row for row, _, _ in import_woods.areas_of(slovakia, tmp_path)]
+    assert rows[0]["trees"] == "BK:63,SM:30,JD:7"
+    assert [(slovakia.read(row) or [None])[0] for row in rows] == [
+        "Lesný porast, hlavná drevina buk lesný", *["Lesný porast, hlavná drevina jaseň štíhly"] * 2, None, None]   # d is bare, the last is no stand
+    assert [slovakia.trees("x", row) for row in rows[:3]] == [["Fagus sylvatica", "Picea abies"], [], ["Fraxinus excelsior", "Quercus robur"]]
+    assert not set(woods_sources.SLOVAKIA) & set(woods_sources.SLOVAKIA_GROUPS)
+    assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) and "\n" not in slovak for name, slovak in woods_sources.SLOVAKIA.values())
+
+
 @pytest.mark.skipif(not shutil.which("bsdtar"), reason="needs bsdtar")
 def test_a_7z_archive_is_read_as_a_zip_is(tmp_path):
     for ending in ("prj", "dbf", "shp"):

@@ -171,7 +171,10 @@ def geopackage(path, source):
 
 def areas_of(source, folder):
     """(attributes, decoder, bytes of the outline) of each area of a source."""
-    count = 0
+    count, more = 0, {}
+    if source.join:
+        key, url, name, table = source.join
+        more = table(fetch(url, folder / name))
     for url, name in source.files:
         path, before = fetch(url, folder / name), count
         if source.query or name.endswith(".gpkg"):
@@ -184,7 +187,7 @@ def areas_of(source, folder):
                 raise ValueError(f"{name} has unexpected coordinates: check them before loading it.")
             for row, shape in zip(read_table(parts["dbf"], source.encoding), shp_records(parts["shp"]), strict=True):
                 count += 1
-                yield row | dict(file=name), shp_rings, shape
+                yield row | dict(file=name) | (more.get(row[key], {}) if more else {}), shp_rings, shape
         if "startIndex" in url and name == source.files[-1][1] and count - before >= 5000:
             raise ValueError(f"{name} is full: there may be more areas than the pages listed.")
 
