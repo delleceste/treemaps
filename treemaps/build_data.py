@@ -18,6 +18,8 @@ from pathlib import Path
 
 from pyproj import Transformer
 
+from .store import mercator
+
 DATA = Path(__file__).resolve().parent.parent / "data"
 SOURCES = {
     "eu-forest-species.csv": "https://ndownloader.figshare.com/files/6662535",
@@ -88,11 +90,6 @@ def load_wcvp(db, path):
                 if r["plant_name_id"] in keep and r["area_code_l3"] and r["extinct"] == "0" and r["location_doubtful"] == "0"
             ),
         )
-
-
-def mercator(lon, lat):
-    """Web-mercator position as fractions 0..1 of the world, origin top-left."""
-    return (lon + 180) / 360, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2
 
 
 def load_inventory(db, path):

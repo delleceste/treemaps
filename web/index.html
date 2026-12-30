@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div id="map"></div>
@@ -75,6 +75,8 @@
   <p><b>Trees here</b> lists every tree species on record around a point, including tall shrubs and planted trees. The larger the name, the
      more of the surrounding squares it was found in. That separates common from rare, but it also depends on where people looked, so
      it is not the chance of meeting the tree. Records placed too vaguely for the distance shown are left out.</p>
+  <p><b>Leaves</b> appear on the map as you zoom in, the commonest species first. They show the kind of leaf a genus has, and are not meant for
+     identifying a tree. Records say only which 1 km square a tree is in: each leaf is drawn somewhere in that square.</p>
   <p><b>Where the two overlap, the inventory is trusted.</b> Each species
      counts once per square of about 1 km, however often it was reported, and a square with an inventory is a ring. Switch the forest
      surveys off to see the other sightings there.</p>
@@ -92,6 +94,6 @@
 </dialog>
 
 <noscript>This map needs JavaScript.</noscript>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

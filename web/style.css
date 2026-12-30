@@ -55,6 +55,12 @@ header select { max-width: 40%; }
 #handle::before {
   content: ""; position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--ink-2); opacity: .5;
 }
+.leaf { flex: none; display: inline-block; width: 1.15em; height: 1.15em; margin-right: .2em; vertical-align: -.2em; }
+.leaf svg { display: block; width: 100%; height: 100%; fill: var(--c, var(--ink-2)); }
+.pick .leaf { float: left; width: 30px; height: 30px; margin: 4px 10px 0 0; }
+.pick small, .pick em { overflow: hidden; }
+#suggestions .leaf { width: 22px; height: 22px; margin: 0; align-self: center; }
+
 #restore { display: none; }
 @media (max-width: 799.9px) {
   #handle { padding-right: 48px; touch-action: none; }

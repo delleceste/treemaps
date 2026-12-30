@@ -99,6 +99,68 @@ function message(text) {
   $('message').hidden = !text;
 }
 
+// ---- leaves --------------------------------------------------------------
+
+let leaves = null;   // web/leaves.json: the shapes, and which one each genus or species has
+const leavesReady = fetch('leaves.json').then(r => r.json()).then(d => {
+  leaves = Object.assign(d, { paths: new Map() });
+}).catch(() => {});   // without them the map has dots only
+
+const leafOf = name => leaves?.species[name] ?? leaves?.genera[name.split(' ')[0]];
+
+function leafIcon(name) {
+  const icon = el('span', { className: 'leaf', ariaHidden: 'true' }), shape = leafOf(name);
+  if (shape) icon.innerHTML = `<svg viewBox="0 0 ${leaves.box} ${leaves.box}"><path d="${leaves.shapes[shape]}"/></svg>`;
+  return icon;
+}
+
+// The map asks for each picture when it first needs it: "leaf|shape|colour".
+map.on('styleimagemissing', ({ id }) => {
+  const [kind, shape, colour] = id.split('|');
+  if (kind !== 'leaf' || !leaves || map.hasImage(id)) return;
+  const size = 72, edge = 6, canvas = Object.assign(document.createElement('canvas'), { width: size, height: size }), c = canvas.getContext('2d');
+  const path = new Path2D(leaves.shapes[shape] ?? leaves.shapes.egg), scale = (size - 2 * edge) / leaves.box;
+  c.setTransform(scale, 0, 0, scale, edge, edge);
+  Object.assign(c, { strokeStyle: HALO, lineWidth: 2 * edge / scale * 0.8, lineJoin: 'round', fillStyle: colour });
+  c.stroke(path);
+  c.fill(path);
+  map.addImage(id, c.getImageData(0, 0, size, size), { pixelRatio: 2 });
+});
+
+const STATUS_COLOURS = dark ? { native: '#7fd095', introduced: '#f0ae70' } : { native: '#17703a', introduced: '#a04a00' };
+
+// Leaves for one genus in the colours of its species, or for every tree around in those of the tag cloud. Where there is no room
+// for all, the commonest species wins; the others appear as one zooms in.
+function syncLeaves(shown) {
+  const place = state.mode === 'place';
+  const layer = leaves && (place ? state.place : state.data)?.layers?.leaves, wanted = layer && (place || (shown.length > 0 && $('show-records').checked));
+  const url = layer && location.origin + layer.tiles;
+  if (map.getSource('leaves') && (!wanted || sourceUrls.leaves !== url)) { map.removeLayer('leaves'); map.removeSource('leaves'); }
+  if (!wanted) return;
+  if (!map.getSource('leaves')) {
+    map.addSource('leaves', { type: 'vector', tiles: [url], minzoom: layer.minzoom, maxzoom: 12 });
+    map.addLayer({
+      id: 'leaves', source: 'leaves', 'source-layer': layer.source_layer, type: 'symbol', minzoom: layer.minzoom,
+      layout: {
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.55, 13, 0.8, 16, 1.1], 'icon-padding': 0,
+        'symbol-sort-key': ['-', 0, ['get', 'common']],
+        'text-font': ['Noto Sans Italic'], 'text-size': 12, 'text-anchor': 'left', 'text-offset': [1.4, 0], 'text-max-width': 7, 'text-justify': 'left', 'text-optional': true,
+      },
+      paint: { 'text-halo-color': HALO, 'text-halo-width': 1.5 },
+    });
+    sourceUrls.leaves = url;
+  }
+  const colours = place ? ['match', ['get', 'status'], ...Object.entries(STATUS_COLOURS).flat(), GREY]
+    : ['match', ['get', 'species'], ...shown.flatMap(s => [s.name, colour(s.name)]), GREY];
+  map.setFilter('leaves', !place ? ['in', ['get', 'species'], ['literal', shown.map(s => s.name)]] : $('native-only').checked ? ['==', ['get', 'status'], 'native'] : null);
+  map.setLayoutProperty('leaves', 'icon-image', ['concat', 'leaf|', ['get', 'leaf'], '|', colours]);
+  const known = place && $('common').checked ? state.place.species.filter(s => s.common_name).flatMap(s => [s.name, s.common_name]) : [];
+  const name = known.length ? ['match', ['get', 'species'], ...known, ['get', 'species']] : ['get', 'species'];
+  map.setLayoutProperty('leaves', 'text-field', ['step', ['zoom'], '', 13, name]);
+  map.setPaintProperty('leaves', 'text-color', colours);
+  map.moveLayer('leaves');
+}
+
 // ---- data ----------------------------------------------------------------
 
 async function load({ frame = false, solo = null } = {}) {
@@ -129,6 +191,8 @@ async function load({ frame = false, solo = null } = {}) {
     if (frame) map.fitBounds(data.area.bbox, { duration: 600 });
     await mapReady;
     if (mine === request) syncMap();
+    await leavesReady;
+    if (mine === request) { renderList(); syncMap(); }
   } catch (e) {
     if (mine !== request) return;
     message(e.message);
@@ -190,6 +254,7 @@ function renderList() {
     };
     const pick = el('button', { type: 'button', className: 'pick', title: 'Show only this species', ariaPressed: String(state.solo === s.name) },
       el('em', { textContent: s.name }), el('small', { textContent: statusText(s) }));
+    pick.prepend(leafIcon(s.name));
     pick.onclick = () => { state.solo = state.solo === s.name ? null : s.name; renderList(); syncMap(); };
     const swatch = el('span', { className: 'swatch' });
     const row = el('li', { className: state.solo === s.name ? 'solo' : '' },
@@ -248,6 +313,7 @@ function syncMap() {
     map.setPaintProperty(id, 'circle-color', colour(s.name));
     map.moveLayer(id);
   }
+  syncLeaves(shown);
 }
 
 // A layer whose tiles hold all species of the genus, told apart by the property `species`.
@@ -359,9 +425,11 @@ async function lookAround(lon, lat, { frame = false } = {}) {
     if (mine === placeRequest) $('panel').classList.remove('busy');
   }
   if (state.mode !== 'place') return;
+  await leavesReady;
   renderPlace();
   await mapReady;
   drawPlace();
+  syncMap();
   if (frame && state.place) framePlace();
 }
 
@@ -386,7 +454,7 @@ function renderPlace() {
   $('place-help').replaceChildren(...(listed.length ? [
     asList ? '' : 'Larger: found in more of the 1 km squares around. ',
     el('b', { className: 'native', textContent: 'Native' }), ', ', el('b', { className: 'introduced', textContent: 'introduced' }),
-    ` or not listed in ${d.area.name}. Tap a name for its map, or the map to look elsewhere.`,
+    ` or not listed in ${d.area.name}. Tap a name for its map, or the map to look elsewhere. On the map, more leaves appear as you zoom in, the commonest first.`,
   ] : ['Nothing on record. That does not prove there are no trees: tap the map to look elsewhere, or choose a larger distance.']));
 
   const top = Math.max(...listed.map(s => s.share));
@@ -396,7 +464,7 @@ function renderPlace() {
   const label = s => plain(s) ?? s.name;
   $('cloud').replaceChildren(...listed.slice(0, CLOUD).sort((a, b) => byName(label(a), label(b))).map(s => {
     const tag = el('button', { type: 'button', className: s.status, title: `${[s.name, s.common_name].filter(Boolean).join(', ')}: ${foundIn(s, d)}` },
-      plain(s) ?? el('em', { textContent: s.name }));
+      leafIcon(s.name), plain(s) ?? el('em', { textContent: s.name }));
     tag.style.fontSize = `${(13 + 21 * s.share / top).toFixed(1)}px`;
     tag.onclick = () => showSpecies(s);
     return el('li', {}, tag);
@@ -405,6 +473,8 @@ function renderPlace() {
     const status = { native: 'native', introduced: 'introduced', unlisted: `not listed for ${d.area.name}`, unknown: 'name not in the checklist' }[s.status];
     const pick = el('button', { type: 'button', className: 'pick', title: 'Show its map' },
       el('em', { textContent: s.name }), el('small', { textContent: [s.common_name, status].filter(Boolean).join(' · ') }));
+    pick.prepend(leafIcon(s.name));
+    pick.className += ` ${s.status}`;
     pick.onclick = () => showSpecies(s);
     return el('li', {}, pick, el('span', { className: 'counts' }, el('b', { textContent: `${fmt.format(s.squares)} of ${fmt.format(d.squares)}` }),
       s.surveyed ? `${fmt.format(s.surveyed)} surveyed` : null));
@@ -491,9 +561,10 @@ $('mode-genus').onclick = () => { setMode('genus'); if (state.data) renderList()
 $('mode-place').onclick = () => { setMode('place'); if (state.place) renderPlace(); else locate(false); };
 $('locate').onclick = () => locate();
 $('radius').onchange = () => { if (point) lookAround(...point, { frame: true }); };
-$('native-only').onchange = $('as-list').onchange = renderPlace;
+$('native-only').onchange = () => { renderPlace(); mapReady.then(syncMap); };
+$('as-list').onchange = renderPlace;
 $('common').checked = Boolean(recall('common-names'));
-$('common').onchange = () => { remember('common-names', $('common').checked); renderPlace(); };
+$('common').onchange = () => { remember('common-names', $('common').checked); renderPlace(); mapReady.then(syncMap); };
 
 // ---- controls ------------------------------------------------------------
 
@@ -507,7 +578,7 @@ function suggest() {
   const hits = state.genera.filter(starts);
   active = -1;
   list.replaceChildren(...hits.slice(0, 60).map(g => {
-    const li = el('li', { role: 'option' }, el('em', { textContent: g.genus }), el('small', { textContent: own(g) }), el('small', { textContent: `${g.tree_species} species` }));
+    const li = el('li', { role: 'option' }, leafIcon(g.genus), el('em', { textContent: g.genus }), el('small', { textContent: own(g) }), el('small', { textContent: `${g.tree_species} species` }));
     li.dataset.genus = g.genus;
     return li;
   }));

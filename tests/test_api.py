@@ -12,7 +12,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from treemaps import app as service
-from treemaps import build_data, export_query, gbif, import_gbif, mvt, surveys
+from treemaps import build_data, export_query, gbif, import_gbif, leaves, mvt, surveys
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
 COUNTS = {1: 100, 2: 50, 3: 5, 4: 2, 5: 1}  # 5 is a doubtful homonym of 1
@@ -228,6 +228,54 @@ def test_own_tile_tells_surveys_from_sightings(own):
     mx, my = build_data.mercator(11.0, 43.0)
     x, y = ilex["both"]["geometry"]["coordinates"]
     assert abs(x - (mx * 32 - 16) * 4096) <= 16 and abs(y - (my * 32 - 11) * 4096) <= 16
+
+
+def leaf_tile(client, address, z, lon, lat):
+    mx, my = build_data.mercator(lon, lat)
+    x, y = int(mx * 2**z), int(my * 2**z)
+    r = client.get(address.format(z=z, x=x, y=y))
+    if r.status_code == 204:
+        return {}
+    layer = mapbox_vector_tile.decode(r.content, default_options=dict(y_coord_down=True))["leaves"]
+    found = {}
+    for f in layer["features"]:
+        points = f["geometry"]["coordinates"]
+        points = [points] if f["geometry"]["type"] == "Point" else points
+        found[f["properties"]["species"]] = f["properties"], [((x + px / 4096) / 2**z * 360 - 180, (y + py / 4096) / 2**z) for px, py in points]
+    return found
+
+
+def test_leaves_are_drawn_within_their_square(own):
+    address = trees(own, radius_km=2)[0]["layers"]["leaves"]["tiles"]
+    found = leaf_tile(own, address, 12, 11.0, 44.0)
+    assert set(found) == {"Quercus ilex", "Quercus conferta"}
+    assert found["Quercus ilex"][0]["leaf"] == "spiny-soft" and found["Quercus conferta"][0]["leaf"] == "oak-round"
+    assert found["Quercus ilex"][0]["status"] == "native"
+    south, north = build_data.mercator(11.0, 43.995)[1], build_data.mercator(11.0, 44.005)[1]
+    points = [p for _, ps in found.values() for p in ps]
+    assert len(set(points)) == 2 and all(abs(lon - 11.0) <= 0.005 and north <= y <= south for lon, y in points)
+    assert leaf_tile(own, address, 9, 11.0, 44.0) == {}
+
+
+def test_the_commonest_leaves_come_first(own, monkeypatch):
+    monkeypatch.setattr("treemaps.store.LEAVES_PER_SQUARE", {10: 1})
+    monkeypatch.setattr(service.app.state.store, "commonness", lambda *a: {"Quercus ilex": 1, "Quercus conferta": 5})
+    address = species(own)[0]["layers"]["leaves"]["tiles"]
+    assert set(leaf_tile(own, address, 10, 11.0, 44.0)) == {"Quercus conferta"}
+    assert set(leaf_tile(own, address, 12, 11.0, 44.0)) == {"Quercus ilex", "Quercus conferta"}
+
+
+def test_leaves_need_our_own_copy(client):
+    assert client.get("/api/v1/leaves/12/2173/1482.mvt").status_code == 404
+
+
+def test_every_genus_has_a_leaf():
+    query = (leaves.OUT.parent.parent / "docs" / "gbif-export" / "europe.sql").read_text()
+    exported = set(re.findall(r"'([A-Z][a-z]+)'", query.split("genus IN")[1]))
+    assert exported == set(leaves.GENERA)
+    assert {*leaves.GENERA.values(), *leaves.SPECIES.values()} == set(leaves.SHAPES)
+    assert json.loads(leaves.OUT.read_text()) == leaves.build()  # else run python -m treemaps.leaves
+    assert leaves.leaf_of("Quercus robur") == "oak-round" and leaves.leaf_of("Nonsense alba") is None
 
 
 def test_tile_writer_agrees_with_a_reference_decoder():

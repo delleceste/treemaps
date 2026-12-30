@@ -17,7 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from . import gbif
 from .areas import AREAS
 from .build_data import DATA
-from .store import Store
+from .store import LEAF_FORMAT, LEAVES_FROM, Store
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 ATTRIBUTION = [
@@ -73,6 +73,11 @@ def parse_bbox(text):
     if not (-180 <= w < e <= 180 and -90 <= s < n <= 90):
         raise HTTPException(422, "bbox must be west,south,east,north in degrees")
     return w, s, e, n
+
+
+def leaf_layer(store, genus=None, area="EUROPE"):
+    where = f"genus={genus}&area={area}&" if genus else ""
+    return dict(tiles=f"/api/v1/leaves/{{z}}/{{x}}/{{y}}.mvt?{where}v={LEAF_FORMAT}-{store.version}", source_layer="leaves", minzoom=LEAVES_FROM)
 
 
 def export_credit(export):
@@ -201,7 +206,7 @@ async def species(
             records=sum(s[2] for s in squares.values()),
             species=rows,
             others=others,
-            layers=dict(squares=dict(tiles=tiles, source_layer="records")),
+            layers=dict(squares=dict(tiles=tiles, source_layer="records"), leaves=leaf_layer(store, genus, area)),
             attribution=[credit, *ATTRIBUTION],
             sources=f"/api/v1/genera/{genus}/sources?area={area}",
         )
@@ -296,7 +301,7 @@ def trees(
         )
     credits = [export_credit(e) for e in store.exports()]
     return dict(lat=lat, lon=lon, radius_km=km, area=dict(code=area, name=AREAS[area]["name"]), checklist_note=AREAS[area].get("coarse"),
-                squares=squares, species=found, attribution=[*credits, *ATTRIBUTION])
+                squares=squares, species=found, layers=dict(leaves=leaf_layer(store)), attribution=[*credits, *ATTRIBUTION])
 
 
 def tile(request, draw, z, x, y, genus, area):
@@ -320,6 +325,21 @@ def records_tile(request: Request, z: int, x: int, y: int, genus: str, area: Are
     if not request.app.state.store.export(genus, area):
         raise HTTPException(404, f"{genus} is not in our own copy for {area}")
     return tile(request, "records_tile", z, x, y, genus, area)
+
+
+@app.get("/api/v1/leaves/{z}/{x}/{y}.mvt")
+def leaves_tile(request: Request, z: int, x: int, y: int, genus: str | None = None, area: Area = "EUROPE"):
+    """Our own copy, one point per species and square, for drawing leaves: every tree, or one genus.
+
+    Layer `leaves`, properties `species`, `leaf` (a shape in /leaves.json), `status` and `common`. From zoom 10. The point is only
+    somewhere within the square."""
+    if not (0 <= z <= 14 and 0 <= x < 2**z and 0 <= y < 2**z):
+        raise HTTPException(404, "No such tile")
+    store = request.app.state.store
+    if not store.records_uri:
+        raise HTTPException(404, "There is no own copy of the records")
+    data = store.leaves_tile(z, x, y, check_genus(store, genus) if genus else None, check_area(area))
+    return Response(data, 200 if data else 204, media_type="application/vnd.mapbox-vector-tile", headers={"Cache-Control": "public, max-age=86400"})
 
 
 class WebFiles(StaticFiles):
