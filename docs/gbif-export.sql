@@ -1,4 +1,5 @@
 SELECT
+  genus,
   species,
   speciesKey,
   countryCode,
@@ -14,5 +15,5 @@ WHERE genus = 'Quercus'
   AND continent = 'EUROPE'
   AND decimalLatitude IS NOT NULL
   AND decimalLongitude IS NOT NULL
-GROUP BY species, speciesKey, countryCode, datasetKey, license,
+GROUP BY genus, species, speciesKey, countryCode, datasetKey, license,
   basisOfRecord, occurrenceStatus, hasGeospatialIssues, eeaCellCode

@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from treemaps import app as service
-from treemaps import build_data, gbif
+from treemaps import build_data, gbif, import_gbif
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
 COUNTS = {1: 100, 2: 50, 3: 5, 4: 2, 5: 1}  # 5 is a doubtful homonym of 1
@@ -151,6 +151,95 @@ def test_counts_and_map_use_only_open_licences(client, fake):
 def test_europe_map_is_limited_to_europe(client):
     data, _ = species(client, area="EUROPE")
     assert httpx.URL(data["layers"]["records"]["tiles"].format(z=0, x=0, y=0, key=1)).params["continent"] == "EUROPE"
+
+
+def export_row(species="Quercus ilex", cell="1kmE4425N2235", records=1, **changes):
+    row = dict(genus="Quercus", species=species, countrycode="IT", datasetkey="d1", license="CC0_1_0", basisofrecord="HUMAN_OBSERVATION",
+               occurrencestatus="DETECTED", hasgeospatialissues="false", eeacellcode=cell, records=str(records))
+    return row | changes
+
+
+UNUSABLE = [
+    dict(license="CC_BY_NC_4_0"), dict(license=""), dict(basisofrecord="LIVING_SPECIMEN"), dict(basisofrecord="FOSSIL_SPECIMEN"),
+    dict(occurrencestatus="NOT_DETECTED"), dict(hasgeospatialissues="true"), dict(cell=""),
+]
+
+
+def load_export(tmp_path, rows):
+    db = sqlite3.connect(tmp_path / "records.sqlite")
+    try:
+        return import_gbif.load(db, "0000001-1", "10.15468/dl.test", "2026-12-30", rows, [("d1", "Herbarium", "10.1/h"), ("d2", "Survey", None), ("dx", "Unused", None)])
+    finally:
+        db.close()
+
+
+@pytest.fixture
+def own(tmp_path, client):
+    """The service with its own copy of Quercus, as after an import and a restart."""
+    rows = [export_row(records=7), export_row(records=5, datasetkey="d2", license="CC_BY_4_0"), export_row("Quercus conferta", records=2),
+            export_row("", records=3), export_row(records=4, countrycode="ES", cell="1kmE3100N2000"), *(export_row(records=1000, **u) for u in UNUSABLE)]
+    result = load_export(tmp_path, rows)
+    assert (result["records"], result["left_out"], result["datasets"]) == (21, 1000 * len(UNUSABLE), 2)
+    service.app.state.store = service.Store(tmp_path / "trees.sqlite", tmp_path / "records.sqlite")
+    return client
+
+
+def test_own_copy_replaces_live_counts_and_tiles(own, fake):
+    data, rows = species(own)
+    assert data["records"] == 17
+    assert {n: (r["records"], r["inventory"]) for n, r in rows.items()} == {
+        "Quercus ilex": (12, 2), "Quercus conferta": (2, 1), "Quercus trojana": (0, 1)}
+    assert rows["Quercus ilex"]["common_name"] == "leccio"
+    assert not any(q.url.path.endswith("occurrence/search") for q in fake.requests)
+    assert data["layers"]["records"]["per"] == "genus" and data["attribution"][0]["url"] == "https://doi.org/10.15468/dl.test"
+
+    mx, my = build_data.mercator(*import_gbif.locate(["1kmE4425N2235"])["1kmE4425N2235"])
+    x, y = int(mx * 32), int(my * 32)
+    r = own.get(data["layers"]["records"]["tiles"].format(z=5, x=x, y=y))
+    layer = mapbox_vector_tile.decode(r.content, default_options=dict(y_coord_down=True))["records"]
+    assert {f["properties"]["species"]: f["properties"]["total"] for f in layer["features"]} == {"Quercus ilex": 10, "Quercus conferta": 1}
+    px, py = layer["features"][0]["geometry"]["coordinates"]
+    assert abs(px - (mx * 32 - x) * 4096) <= 16 and abs(py - (my * 32 - y) * 4096) <= 16
+
+
+def test_own_copy_credits_every_dataset(own):
+    d = own.get("/api/v1/genera/Quercus/sources?area=IT").json()
+    assert d["export"]["doi"] == "10.15468/dl.test"
+    assert [(x["title"], x["doi"], x["licences"], x["records"]) for x in d["datasets"]] == [
+        ("Herbarium", "10.1/h", ["CC0_1_0"], 12), ("Survey", None, ["CC_BY_4_0"], 5)]
+
+
+def test_own_copy_does_not_cover_cyprus(own):
+    data, _ = species(own, area="CY")
+    assert data["layers"]["records"]["per"] == "species" and data["sources"] is None
+    assert own.get("/api/v1/genera/Quercus/sources?area=CY").status_code == 404
+    assert own.get("/api/v1/records/5/17/11.mvt?genus=Quercus&area=CY").status_code == 404
+
+
+def test_importing_again_replaces_and_an_empty_export_changes_nothing(tmp_path):
+    load_export(tmp_path, [export_row(records=7)])
+    assert load_export(tmp_path, [export_row(records=9)])["records"] == 9
+    with pytest.raises(SystemExit):
+        load_export(tmp_path, [export_row(license="CC_BY_NC_4_0")])
+    db = sqlite3.connect(tmp_path / "records.sqlite")
+    assert db.execute("SELECT sum(n) FROM cells").fetchone() == (9,)
+    db.close()
+
+
+def test_genus_level_records_need_a_genus_column_when_genera_are_mixed():
+    def without_genus(row):
+        return {k: v for k, v in row.items() if k != "genus"}
+    one = [without_genus(export_row()), without_genus(export_row(""))]
+    assert all(k[0] == "Quercus" for k in import_gbif.summarise(one)[0])
+    with pytest.raises(SystemExit):
+        import_gbif.summarise([*one, without_genus(export_row("Fagus sylvatica"))])
+
+
+def test_live_queries_leave_out_absences(client, fake):
+    data, _ = species(client)
+    search = next(q for q in fake.requests if q.url.path.endswith("occurrence/search"))
+    assert search.url.params["occurrenceStatus"] == "DETECTED"
+    assert "occurrenceStatus=DETECTED" in data["layers"]["records"]["tiles"]
 
 
 def test_responses_are_cached(client, fake):

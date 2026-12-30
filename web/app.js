@@ -111,9 +111,10 @@ async function load({ frame = false } = {}) {
   }
 }
 
-// While panning, species that leave the view keep their colour for when they come back.
+// The most recorded species get the hues, and those that already have one keep it.
+// While panning nothing is released, so a species has its colour when it comes back into view.
 function assignHues(species, keep) {
-  const names = new Set(species.map(s => s.name));
+  const names = new Set(species.slice(0, HUES.length).map(s => s.name));
   if (!keep) for (const name of state.hue.keys()) if (!names.has(name)) state.hue.delete(name);
   const free = HUES.map((_, i) => i).filter(i => ![...state.hue.values()].includes(i));
   for (const s of species) if (free.length && !state.hue.has(s.name)) state.hue.set(s.name, free.shift());
@@ -175,16 +176,22 @@ const radius = scale => ['interpolate', ['linear'], ['zoom'], ...[[3, 1.1], [6, 
 // GBIF sends one dot per cell, so a dot grows with the number of records in it: 1 -> 1x, 100 -> 2x, 10,000 -> 3x.
 const perCell = ['+', 1, ['*', 0.5, ['log10', ['max', 1, ['get', 'total']]]]];
 
+const sourceUrls = {};
+
 function syncMap() {
   const d = state.data;
   const shown = d ? d.species.filter(s => visible(s.name)) : [];
   const wanted = new Map();
-  if (d && $('show-records').checked) {
+  if (d && d.layers.records.per === 'species' && $('show-records').checked) {
     for (const s of shown) if (s.records) for (const key of s.gbif_keys) wanted.set(`records-${d.area.code}-${key}`, [s, key]);
   }
   for (const layer of map.getStyle().layers.map(l => l.id)) {
     if (layer.startsWith('records-') && !wanted.has(layer)) { map.removeLayer(layer); map.removeSource(layer); }
   }
+  // The large rings of the forest plots go below the small dots.
+  syncPoints('inventory', d?.layers.inventory, $('show-inventory').checked, shown.flatMap(s => s.inventory_names.map(n => [n, colour(s.name)])), 'circle-stroke-color', {
+    'circle-color': 'transparent', 'circle-radius': radius(1.4), 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 4, 0.8, 10, 2],
+  });
   // Commonest first, so rarer species end up on top.
   for (const [id, [s, key]] of wanted) {
     if (!map.getSource(id)) {
@@ -197,26 +204,29 @@ function syncMap() {
     map.setPaintProperty(id, 'circle-color', colour(s.name));
     map.moveLayer(id);
   }
-  syncInventory(d, shown);
+  // Our own copy: one source with every species.
+  const own = d?.layers.records.per === 'genus' ? d.layers.records : null;
+  syncPoints('own-records', own, $('show-records').checked, shown.map(s => [s.name, colour(s.name)]), 'circle-color', {
+    'circle-radius': radius(['*', 0.9, perCell]), 'circle-opacity': 0.8,
+    'circle-stroke-color': HALO, 'circle-stroke-width': ['step', ['zoom'], 0, 9, 1],
+  });
 }
 
-function syncInventory(d, shown) {
-  const id = 'inventory', url = d && location.origin + d.layers.inventory.tiles;
-  const names = shown.flatMap(s => s.inventory_names.map(n => [n, colour(s.name)]));
-  if (map.getSource(id) && (state.inventoryUrl !== url || !names.length || !$('show-inventory').checked)) {
-    map.removeLayer(id); map.removeSource(id);
-  }
-  if (!names.length || !$('show-inventory').checked) return;
+// A layer whose tiles hold all species of the genus, told apart by the property `species`.
+function syncPoints(id, layer, on, names, colourProperty, paint) {
+  const url = layer && location.origin + layer.tiles;
+  const wanted = on && url && names.length > 0;
+  if (map.getSource(id) && (!wanted || sourceUrls[id] !== url)) { map.removeLayer(id); map.removeSource(id); }
+  if (!wanted) return;
   if (!map.getSource(id)) {
     map.addSource(id, { type: 'vector', tiles: [url], maxzoom: 12 });
-    map.addLayer({
-      id, source: id, 'source-layer': d.layers.inventory.source_layer, type: 'circle',
-      paint: { 'circle-color': 'transparent', 'circle-radius': radius(1.4), 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 4, 0.8, 10, 2] },
-    });
-    state.inventoryUrl = url;
+    map.addLayer({ id, source: id, 'source-layer': layer.source_layer, type: 'circle', paint });
+    sourceUrls[id] = url;
   }
   map.setFilter(id, ['in', ['get', 'species'], ['literal', names.map(n => n[0])]]);
-  map.setPaintProperty(id, 'circle-stroke-color', ['match', ['get', 'species'], ...names.flat(), GREY]);
+  map.setPaintProperty(id, colourProperty, ['match', ['get', 'species'], ...names.flat(), GREY]);
+  // Commonest first, so rarer species end up on top.
+  map.setLayoutProperty(id, 'circle-sort-key', ['match', ['get', 'species'], ...names.flatMap(([n], i) => [n, i]), 0]);
   map.moveLayer(id);
 }
 
@@ -304,7 +314,21 @@ $('handle').onclick = () => {
   map.easeTo({ padding: framing(), duration: 200 });
 };
 wide.onchange = () => map.setPadding(framing());
-$('about-open').onclick = () => $('about').showModal();
+$('about-open').onclick = () => { $('about').showModal(); listDatasets(); };
+
+async function listDatasets() {
+  const box = $('datasets'), url = state.data?.sources;
+  box.replaceChildren();
+  if (!url) return;
+  try {
+    const { datasets } = await api(url.replace('/api/v1/', ''));
+    box.replaceChildren(
+      el('summary', { textContent: `${fmt.format(datasets.length)} datasets behind ${state.data.genus} in ${state.data.area.name}` }),
+      el('ol', {}, ...datasets.map(d => el('li', {},
+        d.doi ? el('a', { href: `https://doi.org/${d.doi}`, target: '_blank', rel: 'noopener', textContent: d.title }) : d.title,
+        ` (${fmt.format(d.records)})`))));
+  } catch (e) { box.replaceChildren(el('summary', { textContent: `Could not load the dataset list: ${e.message}` })); }
+}
 
 input.value = state.genus;
 try {

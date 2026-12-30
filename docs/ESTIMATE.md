@@ -31,6 +31,15 @@ whatever software is used. For those, only the native region from the checklist 
 - GBIF counts and tiles are global and need no hosting.
 - Only `areas.py` (the list of countries), the common names and EU-Forest are European.
 
+## Measured on the first export (*Quercus*, Europe)
+
+One request to GBIF took 11 minutes and gave a 16 MB file. After filtering it holds 4,542,543 records in 684,214 squares
+(species × 1 km × country) from 4,303 datasets: 17 seconds to load, 125 MB on disk.
+
+At the same ratio, 150 million records would take about 4 GB. Expect more: rarely recorded species share squares less often.
+A GBIF query may have 12,000 characters, so the 228 tree genera of Europe fit in one request and the 4,096 of the world in about six.
+Outside Europe a different grid is needed, because the 1 km grid used here is European.
+
 ## Steps (estimates)
 
 Effort is for one developer; it is a judgement, not a measurement.
@@ -40,7 +49,7 @@ Effort is for one developer; it is a judgement, not a measurement.
 | 1. Europe | this version | done | any small server, under 1 GB of disk |
 | 2. World, same method | all countries in `areas.py`, search over 4,096 genera, native regions drawn as shaded polygons | 1–2 weeks | the same |
 | 3. More inventories | USA (FIA), then Canada, Australia, Brazil and others, one importer each | 1–2 weeks per country | tens of GB |
-| 4. Own copy of the GBIF tree records | 1 km detail at every zoom; filters by date and quality; duplicates removed; no dependence on GBIF's limits | 3–6 weeks | about 10–50 GB |
+| 4. Own copy of the GBIF tree records | 1 km detail at every zoom; filters by date and quality; duplicates removed; no dependence on GBIF's limits | 1–3 weeks (done for *Quercus* in Europe) | about 5–20 GB |
 | 5. Modelled ranges | probability maps from climate and soil for the roughly 20,000 species with at least 100 records | 3–6 months, and a botanist to check them | a large machine for days to weeks |
 
 Steps 1 and 2 give nearly all of the breadth. Step 5 is a research project, and the first one whose maps could be *wrong* rather than just incomplete.

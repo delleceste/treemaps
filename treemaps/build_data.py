@@ -40,16 +40,20 @@ ANALYZE;
 """
 
 
-def download(name):
-    path = DATA / name
+def fetch(url, path):
+    """Download url to path, unless it is already there."""
     if not path.exists():
-        print("downloading", name, flush=True)
+        print("downloading", path.name, flush=True)
         part = path.with_suffix(path.suffix + ".part")
-        with urllib.request.urlopen(SOURCES[name], timeout=60) as src, open(part, "wb") as dst:
+        with urllib.request.urlopen(url, timeout=60) as src, open(part, "wb") as dst:
             while chunk := src.read(1 << 20):
                 dst.write(chunk)
         part.rename(path)
     return path
+
+
+def download(name):
+    return fetch(SOURCES[name], DATA / name)
 
 
 def wcvp_rows(archive, member):

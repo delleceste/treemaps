@@ -31,6 +31,7 @@ LICENCES = ["CC0_1_0", "CC_BY_4_0"]
 # Shared by the counts and the map tiles: they must always describe the same records.
 FILTER = [
     ("hasCoordinate", "true"), ("hasGeospatialIssue", "false"),
+    ("occurrenceStatus", "DETECTED"),  # GBIF also holds records of trees looked for and not found
     *[("basisOfRecord", b) for b in BASIS], *[("license", x) for x in LICENCES],
 ]
 LANGUAGES = {"it": "ita", "en": "eng", "de": "deu", "fr": "fra", "es": "spa"}
@@ -94,6 +95,13 @@ class Gbif:
         if m.get("matchType") != "EXACT" or m.get("rank") != rank:
             return None
         return m.get("speciesKey" if rank == "SPECIES" else "genusKey") or m.get("usageKey")
+
+    async def try_match(self, name):
+        """Species key by name, or None; also None when GBIF fails, since only common names depend on it."""
+        try:
+            return await self.match(name, "SPECIES")
+        except GbifError:
+            return None
 
     async def species_counts(self, genus_key, where):
         """{species key: number of records} of a genus, plus the total including records not named to species."""

@@ -1,9 +1,10 @@
-"""Read-only queries on data/trees.sqlite (built by build_data)."""
+"""Read-only queries on data/trees.sqlite (from build_data) and data/records.sqlite (from import_gbif)."""
 
 import math
 import re
 import sqlite3
 import threading
+from functools import lru_cache
 
 import mapbox_vector_tile
 
@@ -19,15 +20,19 @@ def marks(n):
 
 
 class Store:
-    def __init__(self, path):
+    def __init__(self, path, records=None):
         if not path.exists():
             raise SystemExit(f"{path} is missing. Build it first: python -m treemaps.build_data")
         self.uri = f"file:{path}?mode=ro"
+        self.records_uri = f"file:{records}?mode=ro" if records and records.exists() else None
         self.local = threading.local()
+        self.records_tile = lru_cache(maxsize=2000)(self._records_tile)
 
     def rows(self, sql, args=()):
         if not hasattr(self.local, "db"):
             self.local.db = sqlite3.connect(self.uri, uri=True, check_same_thread=False)
+            if self.records_uri:
+                self.local.db.execute("ATTACH ? AS own", (self.records_uri,))
         return self.local.db.execute(sql, args).fetchall()
 
     def genus(self, name):
@@ -95,17 +100,59 @@ class Store:
             f"""SELECT DISTINCT species, CAST((mx*{n}-{x}+1)*{CELLS} AS INT), CAST((my*{n}-{y}+1)*{CELLS} AS INT)
                 FROM inventory WHERE {where} AND mx BETWEEN ? AND ? AND my BETWEEN ? AND ?""",
             (*args, (x - pad) / n, (x + 1 + pad) / n, (y - pad) / n, (y + 1 + pad) / n))
-        points = {}
-        size = EXTENT // CELLS
-        for species, cx, cy in rows:
-            points.setdefault(species, []).append(((cx - CELLS) * size + size // 2, (cy - CELLS) * size + size // 2))
-        if not points:
-            return b""
-        features = [
-            dict(geometry=dict(type="MultiPoint", coordinates=p), properties=dict(species=s)) for s, p in points.items()
-        ]
-        return mapbox_vector_tile.encode(
-            [dict(name="inventory", features=features)], default_options=dict(extents=EXTENT, y_coord_down=True))
+        return encode("inventory", ((dict(species=s), cx, cy) for s, cx, cy in rows))
+
+    # ---- our own copy of GBIF records ----
+
+    def export(self, genus, area):
+        """The GBIF export that holds this genus, or None when GBIF has to be asked live."""
+        # Exports are made for GBIF's continent EUROPE, and GBIF puts Cyprus in Asia.
+        if not self.records_uri or area == "CY":
+            return None
+        rows = self.rows("SELECT e.key, e.doi, e.created FROM own.covered c JOIN own.exports e ON e.key = c.export WHERE c.genus = ?", (genus,))
+        return dict(key=rows[0][0], doi=rows[0][1], created=rows[0][2]) if rows else None
+
+    @staticmethod
+    def _records_where(genus, area):
+        return ("genus = ?", [genus]) if area == "EUROPE" else ("genus = ? AND country = ?", [genus, area])
+
+    def record_counts(self, genus, area, bbox=None):
+        """{species: records}; the key '' holds records named only to genus."""
+        where, args = self._records_where(genus, area)
+        if bbox:
+            where += " AND lon BETWEEN ? AND ? AND lat BETWEEN ? AND ?"
+            args += [bbox[0], bbox[2], bbox[1], bbox[3]]
+        return dict(self.rows(f"SELECT species, sum(n) FROM own.cells WHERE {where} GROUP BY species", args))
+
+    def credits(self, genus, area):
+        """Datasets behind the records, largest first."""
+        where, args = self._records_where(genus, area)
+        rows = self.rows(
+            f"""SELECT c.dataset, d.title, d.doi, group_concat(DISTINCT c.licence), sum(c.n) FROM own.credits c
+                LEFT JOIN own.datasets d ON d.key = c.dataset WHERE {where} GROUP BY c.dataset ORDER BY 5 DESC, 1""", args)
+        return [dict(dataset=k, title=t or k, doi=doi, licences=sorted(lic.split(",")), records=n) for k, t, doi, lic, n in rows]
+
+    def _records_tile(self, genus, area, z, x, y):
+        """Vector tile, layer `records`: per species, `total` is the records at each point rounded down to 1, 10, 100…"""
+        n, pad = 2**z, 1 / 64
+        where, args = self._records_where(genus, area)
+        rows = self.rows(
+            f"""SELECT species, CAST((mx*{n}-{x}+1)*{CELLS} AS INT) cx, CAST((my*{n}-{y}+1)*{CELLS} AS INT) cy, sum(n)
+                FROM own.cells WHERE {where} AND species != '' AND mx BETWEEN ? AND ? AND my BETWEEN ? AND ?
+                GROUP BY species, cx, cy""",
+            (*args, (x - pad) / n, (x + 1 + pad) / n, (y - pad) / n, (y + 1 + pad) / n))
+        return encode("records", ((dict(species=s, total=10 ** (len(str(t)) - 1)), cx, cy) for s, cx, cy, t in rows))
+
+
+def encode(layer, points):
+    """Tile with one multipoint per distinct set of properties. Positions are in CELLS, shifted by one tile."""
+    groups, size = {}, EXTENT // CELLS
+    for properties, cx, cy in points:
+        groups.setdefault(tuple(properties.items()), []).append(((cx - CELLS) * size + size // 2, (cy - CELLS) * size + size // 2))
+    if not groups:
+        return b""
+    features = [dict(geometry=dict(type="MultiPoint", coordinates=p), properties=dict(k)) for k, p in groups.items()]
+    return mapbox_vector_tile.encode([dict(name=layer, features=features)], default_options=dict(extents=EXTENT, y_coord_down=True))
 
 
 def distance_km(lat1, lon1, lat2, lon2):

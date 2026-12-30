@@ -15,6 +15,15 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest -q
 ```
 
+*Quercus* comes from our own copy of the GBIF records (1 km detail, no live requests); other genera are read live. To load an export:
+
+```sh
+.venv/bin/python -m treemaps.import_gbif 0026064-261214114630708   # then restart the service
+```
+
+To make a new export, log in at <https://www.gbif.org/occurrence/download/sql>, submit `docs/gbif-export.sql` with the genera you want
+(`genus IN ('Fagus', 'Acer')`), and use the download key from GBIF's email. Loading a genus again replaces it.
+
 To open it from a phone on the same network, add `--host 0.0.0.0` and browse to this computer's address.
 The "find me" button needs HTTPS there, because browsers allow location only on HTTPS or localhost.
 
@@ -29,17 +38,20 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/areas` | Europe and its countries, with bounding boxes |
 | `GET /api/v1/genera?area=IT` | tree genera in the area, with Italian and English names |
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |
+| `GET /api/v1/genera/{genus}/sources?area=IT` | every dataset to credit, for genera in our own copy |
+| `GET /api/v1/records/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | observations as vector tiles, for genera in our own copy |
 | `GET /api/v1/near?genus=Quercus&lat=45.65&lon=13.78&radius_km=5` | species recorded around a point |
 | `GET /api/v1/inventory/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | forest plots as vector tiles |
 
 **Android:** the quickest app is a WebView (or Trusted Web Activity) on the page. A native one would use MapLibre Native with
-the same vector tiles: take `layers.records.tiles` and replace `{key}` with each of a species' `gbif_keys`.
+the same vector tiles, from `layers.records`. If `per` is `genus`, one tile holds all species (property `species`);
+if it is `species`, replace `{key}` in the URL with each of a species' `gbif_keys`.
 
 ## Data
 
 | Source | Used for | Licence |
 |---|---|---|
-| [GBIF](https://www.gbif.org) | observations: counts and map tiles, fetched live | only CC0 and CC BY records are used |
+| [GBIF](https://www.gbif.org) | observations: our own copy for *Quercus* ([export of 30 December 2026](https://doi.org/10.15468/dl.agwxbs)), live for the rest | only CC0 and CC BY records are used |
 | [EU-Forest](https://doi.org/10.1038/sdata.2016.123) | 588,983 inventory records on a 1 km grid | CC0 |
 | [WCVP](https://doi.org/10.34885/egs6-cp24) v16, Kew | accepted names, synonyms, native areas, world-wide | CC BY |
 | [OpenFreeMap](https://openfreemap.org) | background map | OpenStreetMap, ODbL |
@@ -53,7 +65,8 @@ What to keep in mind when reading the map:
 - GBIF, WCVP and EU-Forest disagree on names. Synonyms are joined through WCVP; ambiguous ones are left as "unknown", not guessed.
 - Records that are not CC0 or CC BY are left out, so that the data allows commercial use. This removes 16% of the oak records in
   Italy and in Europe, including most of iNaturalist (its observers choose their own licence), and more for some species (*Q. robur* in Italy: 2,042 → 669).
-- The licence filter works only on GBIF's `adhoc` tiles, which group points into cells: about 28×20 km up to zoom 6,
+- GBIF also holds records of trees looked for and *not* found. They are left out (about 11,000 for oaks in Europe).
+- For genera read live, the licence filter works only on GBIF's `adhoc` tiles, which group points into cells: about 28×20 km up to zoom 6,
   4×5 km up to zoom 9, about 1 km after that. **Do not switch to the finer `density` tiles: they ignore the filter without an error.**
 
 [GBIF's terms](https://www.gbif.org/terms) (read 30 December 2026) allow any use of CC0 and CC BY records; CC BY requires crediting the
@@ -63,11 +76,12 @@ site with advertisements, which is why those records are left out altogether.
 The [data user agreement](https://www.gbif.org/terms/data-user) (version of 15 September 2026) adds three duties:
 
 - **Credit every publisher publicly**, by DOI where appropriate. Data read from the live search API gets no DOI, so each dataset must be
-  identified and credited. The app only links to GBIF's search page so far, which is not enough for a public release.
+  identified and credited. The app lists them for genera in our own copy; for the others it only links to GBIF's search page, which is not enough
+  for a public release.
 - **Keep the owner's identifier with the data** when passing it on: exports must include `datasetKey`.
 - **Do not disturb GBIF's service** through the API. The cache and the limit of 4 parallel requests are there for that.
 
-Before publishing: list the contributing datasets in the app, with the DOI of the export.
+Before publishing: bring every genus into our own copy, so that all contributing datasets are listed.
 Before charging: replace the live service with our own export (step 4 in the estimate), and check the licences of the common names, which GBIF collects from many checklists.
 
 GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite` (counts for a day, names for 90 days).
