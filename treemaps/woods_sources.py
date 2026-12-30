@@ -273,6 +273,45 @@ FRANCE = """
 """.split()   # department and date
 
 
+# Spain gives up to three main species by code. The names are those of the map's dictionary (mfe25_dd.xlsx), in the spelling with most records in GBIF.
+# Codes left out are groups or genera, such as 20 "Pinos", 49 "Otros quercus" and 57 "Salix spp.". "Quercus ilex" includes what others call Quercus rotundifolia.
+SPAIN = {code: f"{genus} {name}" for code, genus, name in (item.split() for item in """
+1 Heberdenia excelsa; 3 Frangula alnus; 4 Rhamnus alaternus; 5 Euonymus europaeus; 6 Myrtus communis; 8 Phillyrea latifolia; 9
+Cornus sanguinea; 11 Ailanthus altissima; 12 Malus sylvestris; 13 Celtis australis; 14 Taxus baccata; 17 Cedrus atlantica; 18
+Chamaecyparis lawsoniana; 21 Pinus sylvestris; 22 Pinus uncinata; 23 Pinus pinea; 24 Pinus halepensis; 25 Pinus nigra; 26 Pinus
+pinaster; 27 Pinus canariensis; 28 Pinus radiata; 31 Abies alba; 32 Abies pinsapo; 33 Picea abies; 34 Pseudotsuga menziesii; 36
+Cupressus sempervirens; 37 Juniperus communis; 38 Juniperus thurifera; 39 Juniperus phoenicea; 41 Quercus robur; 42 Quercus
+petraea; 43 Quercus pyrenaica; 44 Quercus faginea; 45 Quercus ilex; 46 Quercus suber; 47 Quercus canariensis; 48 Quercus rubra; 51
+Populus alba; 52 Populus tremula; 54 Alnus glutinosa; 55 Fraxinus angustifolia; 56 Ulmus minor; 58 Populus nigra; 61 Eucalyptus
+globulus; 62 Eucalyptus camaldulensis; 64 Eucalyptus nitens; 65 Ilex aquifolium; 66 Olea europaea; 67 Ceratonia siliqua; 68
+Arbutus unedo; 71 Fagus sylvatica; 72 Castanea sativa; 74 Corylus avellana; 75 Juglans regia; 76 Acer campestre; 79 Platanus
+hispanica; 81 Myrica faya; 82 Ilex canariensis; 83 Erica arborea; 84 Persea indica; 85 Sideroxylon marmulano; 86 Picconia excelsa;
+87 Ocotea foetens; 88 Apollonias barbujana; 92 Robinia pseudoacacia; 93 Pistacia terebinthus; 94 Laurus nobilis; 96 Rhus coriaria;
+97 Sambucus nigra; 98 Carpinus betulus; 207 Acacia melanoxylon; 215 Crataegus monogyna; 217 Cedrus deodara; 219 Tetraclinis
+articulata; 229 Pinus banksiana; 230 Pinus strobus; 235 Larix decidua; 236 Hesperocyparis arizonica; 237 Juniperus oxycedrus; 238
+Juniperus turbinata; 243 Quercus pubescens; 244 Quercus lusitanica; 245 Quercus ilex; 253 Tamarix canariensis; 255 Fraxinus
+excelsior; 256 Ulmus glabra; 257 Salix alba; 258 Populus canadensis; 264 Eucalyptus viminalis; 268 Arbutus canariensis; 273 Betula
+pubescens; 275 Juglans nigra; 276 Acer monspessulanum; 277 Tilia cordata; 278 Aria edulis; 279 Platanus orientalis; 281 Myrica
+rivas-martinezii; 282 Ilex perado; 283 Erica scoparia; 289 Pleiomeris canariensis; 291 Buxus balearica; 292 Styphnolobium
+japonicum; 293 Pistacia atlantica; 294 Laurus azorica; 295 Prunus spinosa; 297 Sambucus racemosa; 299 Ficus carica; 307 Acacia
+dealbata; 315 Crataegus laevigata; 317 Cedrus libani; 335 Larix kaempferi; 336 Hesperocyparis lusitanica; 337 Juniperus cedrus;
+344 Quercus alpestris; 355 Fraxinus ornus; 356 Ulmus pumila; 357 Salix atrocinerea; 364 Eucalyptus gomphocephala; 373 Betula
+pendula; 376 Acer negundo; 377 Tilia platyphyllos; 378 Sorbus aucuparia; 389 Rhamnus glandulosa; 392 Gleditsia triacanthos; 395
+Prunus avium; 415 Crataegus laciniata; 435 Larix marschlinsii; 436 Hesperocyparis macrocarpa; 457 Salix babylonica; 464 Eucalyptus
+robusta; 469 Phoenix canariensis; 476 Acer opalus; 478 Cormus domestica; 489 Visnea mocanera; 495 Prunus lusitanica; 499 Morus
+alba; 515 Crataegus azarolus; 557 Salix cantabrica; 569 Dracaena draco; 576 Acer pseudoplatanus; 578 Aria torminalis; 595 Prunus
+padus; 599 Morus nigra; 657 Salix caprea; 676 Acer platanoides; 678 Aria latifolia; 757 Salix eleagnos; 778 Aria chamaemespilus;
+857 Salix fragilis; 858 Salix canariensis; 957 Salix purpurea""".split(";"))}
+# Woods with trees in each region (code of the statistical office), as counted by the service. Without Ceuta and Melilla, which have none.
+SPAIN_WOODS = {
+    11: 49870, 12: 15400, 13: 7369, 21: 116867, 22: 16134, 23: 7946, 24: 68352, 30: 16700, 41: 154551, 42: 126142, 43: 46260, 51: 77987, 52: 42391,
+    53: 5754, 61: 149136, 62: 7014, 70: 3510}
+
+
+def trees_spain(name, row):
+    return list(dict.fromkeys(SPAIN[code] for code in (row["id_sp1"], row["id_sp2"], row["id_sp3"]) if code in SPAIN))
+
+
 def by_name(trees):
     """For the maps whose species follow from the type alone."""
     return lambda name, row: trees(name)
@@ -335,4 +374,13 @@ SOURCES = dict(
         [(f"https://data.geopf.fr/telechargement/download/BDFORET/{name}/{name}.7z", f"{name}.7z")
          for name in (f"BDFORET_2-0__SHP_LAMB93_D{d}" for d in FRANCE)],
         2154, "RGF.*93", read_france, trees_france, area="FR"),
+    spain=Source(
+        10, "Spain", 2025, "© Ministerio para la Transición Ecológica y el Reto Demográfico, Mapa Forestal de España 1:25.000, regions dated 2011 to 2025 (CC BY 4.0)",
+        "https://iepnb.gob.es/recursos/servicios-interoperables",
+        [("https://iepnb.gob.es/geoserver/mfe25/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=mfe25:mfe25_form_arbolada&outputFormat=SHAPE-ZIP"
+          f"&srsName=EPSG:4326&count=5000&sortBy=objectid&startIndex={start}&CQL_FILTER=cd_nuts2={region}%20AND%20id_sp1%3E0"
+          "&propertyName=objectid,cd_nuts2,cd_pro_ine,descr_forarb,nb_tipestr,nm_fccarb,id_sp1,nm_o1,id_sp2,nm_o2,id_sp3,nm_o3,area,geom",
+          f"mfe25-{region}-{start}.zip") for region, count in SPAIN_WOODS.items() for start in range(0, count, 5000)],
+        4326, "World Geodetic System 1984", lambda row: (row["descr_fora"], row["nb_tipestr"]), trees_spain, lambda row: float(row["area"]),
+        encoding="latin1", area="ES"),
 )

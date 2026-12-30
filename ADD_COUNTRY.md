@@ -51,7 +51,7 @@ So for a European country the work is usually step 2 only.
    `files`, `epsg`, `grid`, `read` and `trees`. Species names must be those GBIF uses. The importer reads shapefiles in zips and 7z archives, and GeoPackages.
 4. **Load** with `python -m treemaps.import_woods NAME`. Other maps in the file stay. Give the number of woods, and the share of the wooded area with a species.
    For a large country load into a copy of `data/woods.sqlite` first. France took 11 minutes.
-5. **Check**: areas against the official hectares, random points against the original outlines, no gap or doubling at borders, no tile over about 150 kB zipped.
+5. **Check**: areas against the official hectares, random points against the original outlines, no gap or doubling at borders, tiles not much over 150 kB zipped (41 of Spain are, up to 354 kB: leaving out the smallest woods would hide up to a third of the area).
 6. Update the texts that say where woods are mapped: "Pale areas" in `web/index.html`, and "Woods" and the sources table in `README.md`.
 
 ## Step 3. Leaves
@@ -87,8 +87,9 @@ kill $(cat data/service.pid)
 | Italy | loaded | 8 regions loaded, see `woods_sources.py`. Two doubts to settle before a public release: a 2006 file inside Veneto's download forbids passing it on, though the Region's page says IODL 2.0; for Emilia-Romagna only the site's general notes say CC BY 4.0. Missing: Alto Adige (potential vegetation only), Valle d'Aosta (CC BY 4.0, but needs SPID: ask the user), Abruzzo (reportedly non-commercial), Puglia, Basilicata, Sicilia (no licence stated), Toscana (coarse, conflicting licences), Sardegna (partial), Marche, Umbria, Molise, Campania, Calabria (nothing found in a brief search) |
 | China | loaded: 774,897 records of 1,050 genera, key `0026638-261214114630708`. Mostly specimens, piled on the middles of counties and mountains; 208 genera given leaves | no open map found in a first search |
 | France | loaded | loaded, 1,679,640 woods. See below |
-| **Spain** | loaded | **Good, but the user must download it.** See below |
+| Spain | loaded | loaded, 911,270 woods. See below |
 | Slovenia | loaded | Doubtful. See below |
+| Canada, United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
 | Other European countries | loaded | not looked at yet |
 
 ### France: BD Forêt V2, IGN
@@ -104,13 +105,16 @@ kill $(cat data/service.pid)
 
 ### Spain: Mapa Forestal de España 1:25,000 (MFE25), MITECO
 
-- Terms, from <https://www.miteco.gob.es/es/atencion-al-ciudadano/aviso-legal.html>: "Esta información puede ser utilizada en parte o en su integridad, sin necesidad de
-  autorización expresa, siempre que se cite la fuente de los documentos objeto de la reutilización, con excepción de los contenidos sobre los que existan derechos de
-  propiedad intelectual o industrial por parte de terceros."
-- 17 regional files, linked from <https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe.html>. **Each has a check for humans (ALTCHA), so the user
-  has to click them.** Galicia is a `.rar`.
-- The data dictionary (`mfe25_dd.xlsx`, on that page) lists 436 tree species by code and scientific name, so this should be the richest map. EPSG:25830, Canarias 32628.
-  The names of the species fields are still to be read from a file.
+- Loaded with `python -m treemaps.import_woods spain`, from the ministry's public map service (WFS), listed on <https://iepnb.gob.es/recursos/servicios-interoperables>:
+  191 pages of 5,000 areas. One request at a time with a pause; it takes about 45 minutes. The files on MITECO's download pages hold the same map, but behind a check for humans.
+- CC BY 4.0, from <https://iepnb.gob.es/aviso-legal>: "Asimismo, si no se indica lo contrario, los conjuntos de datos se publican en este Portal, bajo los términos de la Licencia
+  Creative Commons-Reconocimiento (CC-by 4.0)." The credit asked for: "© Ministerio para la Transición Ecológica y el Reto Demográfico".
+- Up to three main species by code, with their share in tenths; the dictionary is `mfe25_dd.xlsx` on MITECO's page. Over 99% of the wooded area names a species.
+- Dates differ by region: 2011 for Galicia, País Vasco and Navarra, 2025 for Andalucía, whose data MITECO calls provisional.
+- "Quercus ilex" covers the holm oaks that GBIF mostly calls *Quercus rotundifolia* in Spain, so the woods show under *Quercus ilex*.
+- Checked: every page complete and all 911,383 areas different (the Canaries repeat numbers of Extremadura, for other woods); outlines within 2% of the stated hectares in 2,702 samples
+  from three regions; twelve known places on both sides of the French border.
+- Newer for the País Vasco: its own map of 2024, CC BY 4.0 (<https://opendata.euskadi.eus/catalogo/-/mapa-forestal-del-pais-vasco/>). It would have to replace the MFE25 there, not join it.
 
 ### Slovenia: stands of the Forest Service (ZGS)
 
@@ -118,3 +122,18 @@ kill $(cat data/service.pid)
   the software's default and no permission. The user decides, perhaps after writing to ZGS.
 - The shares of timber are by group (`lzskdv11`, `21`, `30`, `34`, `39`, `41`, `50`, `60`, `70`, `80`). A few look like single species, such as spruce, fir and beech; the codes are not
   confirmed.
+
+### North America (looked at on 30 December 2026, nothing loaded)
+
+- **Observations**: open plant records are 14.4 million for the US, 3.2 for Canada, 3.7 for Mexico. Leaving out CC BY-NC loses some 62 to 65% of the records of tree genera in the US and
+  Canada, 26% in Mexico. The queries are `docs/gbif-export/cn.sql` with `US`, `CA` or `MX` as the country. Checklist codes: CA = ABT BRC LAB MAN NBR NFL NSC NUN NWT ONT PEI QUE SAS YUK;
+  MX = MXC MXE MXG MXI MXN MXS MXT; US = the mainland states, WDC, ASK, HAW. The Aleutians cross 180°, so give the US a fixed bounding box.
+- **Canada, woods**: the best. Polygons with species and shares: [Québec](https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations) (CC BY 4.0, GeoPackage in zip,
+  12.4 GB or 60 sheets, species in a table of their own), [British Columbia](https://catalogue.data.gov.bc.ca/dataset/2ebb35d8-c82f-4a17-9c96-612ac3532d55) (OGL-BC, 6.5 million polygons),
+  [Ontario](https://www.arcgis.com/home/item.html?id=9de0dad6f1b3435eb46df8ee49f4ecfd) (OGL-Ontario). The last two are File Geodatabases: convert with `ogr2ogr`. New Brunswick, Yukon and Nova Scotia
+  look good too, but the user has to read their licences first (pages with a check for humans).
+- **United States, woods**: national species maps are rasters only (TreeMap 2022, basal area by species; CC0), which the importer cannot read.
+- **Inventory plots** need an importer of their own. Québec CC BY 4.0. US FIA is CC0, to be downloaded by the user, with plots moved by up to a mile and up to 20% of the private ones swapped:
+  never show them as exact. Canada's MAGPlot is only good to 10 km.
+- **Mexico**: the INFyS inventory is good, but the only terms found allow personal use only. Not without a written answer from CONAFOR. INEGI's map names genera, not species.
+- **Leaves missing** for 7 genera of Canada, 281 of the US (the first 20 are three quarters of the gap), 566 of Mexico.

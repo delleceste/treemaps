@@ -251,7 +251,7 @@ function statusText(s) {
 // Whom the data in view comes from and on what terms: a line that always stays at the bottom of the panel, and all of it at the end of the list.
 function showCredits(d) {
   const link = (text, href) => el('a', { href, target: '_blank', rel: 'noopener', textContent: text });
-  $('credits-line').replaceChildren(el('span', { textContent: `${d.area.name}: ${d.attribution.map(a => a.short).join(', ')}` }), el('u', { textContent: 'Credits and terms' }));
+  $('credits-line').replaceChildren(el('span', { textContent: `${d.area.name}: ${[...new Set(d.attribution.map(a => a.short))].join(', ')}` }), el('u', { textContent: 'Credits and terms' }));
   $('credits-area').textContent = d.area.name;
   $('sources').replaceChildren(...d.attribution.map(a => el('li', {}, link(a.name, a.url), `: ${a.what}. ${a.licences.join(' or ')}.${a.changes ? ` Changed here: ${a.changes}.` : ''}`)));
   $('terms').replaceChildren(...d.terms.flatMap(t => [el('dt', {}, link(t.licence, t.url)), el('dd', {}, el('q', { lang: t.lang, textContent: t.terms }))]));

@@ -39,6 +39,9 @@ CREATE VIRTUAL TABLE boxes USING rtree_i32(wood, x0, x1, y0, y1);
 # Tiles of whole regions, which would take seconds to draw. Made again at each import, as they join the sources.
 # Not WITHOUT ROWID: a search among keys would then read whole tiles.
 TILES = "CREATE TABLE tiles(species TEXT, z INTEGER, x INTEGER, y INTEGER, data BLOB, PRIMARY KEY(species, z, x, y))"
+# What the list of species needs of each source: adding it up takes seconds when the file is not in memory yet.
+TOTALS = """DROP TABLE IF EXISTS totals;
+CREATE TABLE totals AS SELECT t.species, w.source, sum(w.hectares) AS hectares FROM trees t JOIN woods w ON w.id = t.wood GROUP BY 1, 2"""
 BLOCK = 10_000_000  # numbers for the woods of each source
 BATCH = 20_000  # areas handed out at once: a Pool would otherwise read a whole country into memory
 HALF = 20037508.342789244  # half the width of the world in EPSG:3857
@@ -417,6 +420,7 @@ def load(path, sources, run=map):
         db.commit()
         # All drawn first: the file cannot be read and written at once.
         db.executemany("INSERT INTO tiles VALUES(?,?,?,?,?)", [row for row in list(run(partial(draw, new), tile_jobs(db))) if row[4]])
+        db.executescript(TOTALS)
         db.execute("ANALYZE")
         db.commit()
         db.close()

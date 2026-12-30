@@ -874,6 +874,14 @@ def test_france_names_a_tree_only_where_one_species_is_meant():
     assert trees("NC", kind="Lande", code="LA4") is None and trees("NR", kind="Forêt fermée sans couvert arboré") is None
 
 
+def test_spain_names_up_to_three_species_and_no_groups():
+    spain = woods_sources.SOURCES["spain"]
+    trees = lambda *codes: spain.trees("x", dict(zip(("id_sp1", "id_sp2", "id_sp3"), codes)))
+    assert trees("24", "45", "0") == ["Pinus halepensis", "Quercus ilex"] and trees("245", "45", "20") == ["Quercus ilex"] and trees("57", "0", "0") == []
+    assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z-]+", name) for name in woods_sources.SPAIN.values())
+    assert len(spain.files) == sum(-(-n // 5000) for n in woods_sources.SPAIN_WOODS.values()) and sum(woods_sources.SPAIN_WOODS.values()) == 911383
+
+
 @pytest.mark.skipif(not shutil.which("bsdtar"), reason="needs bsdtar")
 def test_a_7z_archive_is_read_as_a_zip_is(tmp_path):
     for ending in ("prj", "dbf", "shp"):

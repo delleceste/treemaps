@@ -91,7 +91,8 @@ class Woods:
     def _hectares(self):
         """{species: [(source, hectares of its woods that name the species), ...]}"""
         found = {}
-        for species, source, hectares in self.rows(
+        stored = self.rows("SELECT 1 FROM sqlite_master WHERE name = 'totals'")   # not in older files
+        for species, source, hectares in self.rows("SELECT species, source, hectares FROM totals" if stored else
                 "SELECT t.species, w.source, sum(w.hectares) FROM trees t JOIN woods w ON w.id = t.wood GROUP BY 1, 2"):
             found.setdefault(species, []).append((source, hectares))
         return found
