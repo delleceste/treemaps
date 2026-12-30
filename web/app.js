@@ -459,9 +459,14 @@ async function showTree({ name, size, at: [lon, lat], densest = null }) {
     d.native_in.length ? el('p', { className: 'range', textContent: `Native to ${some(d.native_in, 3)}` }) : '',
     el('dl', {}, ...facts.flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })])),
     el('footer', {}, state.mode === 'genus' && state.solo === name ? null : only, link('Wikipedia', `https://${lang}.wikipedia.org/w/index.php?search=${query}`), link('GBIF', `https://www.gbif.org/species/search?q=${query}`)));
-  const settle = () => {
-    popup.setLngLat([lon, lat]);   // re-anchor now that the size is known
-    if (popup.isOpen()) uncover(popup.getElement().getBoundingClientRect());
+  const settle = () => {   // now that the size is known
+    if (!popup.isOpen()) return;
+    // Above or below the leaf, wherever the map has to move less to show all of the card.
+    const f = framing(), { x, y } = map.project([lon, lat]), { offsetWidth: w, offsetHeight: h } = popup.getElement(), gap = size / 2 + 2;
+    const above = Math.max(0, h + gap + f.top - y), below = Math.max(0, y + gap + h - (innerHeight - f.bottom));
+    popup.options.anchor = (above <= below ? 'bottom' : 'top') + (x - w / 2 < f.left ? '-left' : x + w / 2 > innerWidth - f.right ? '-right' : '');
+    popup.setLngLat([lon, lat]);
+    uncover(popup.getElement().getBoundingClientRect());
   };
   settle();
   try {
