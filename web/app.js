@@ -114,37 +114,46 @@ function leafIcon(name) {
   return icon;
 }
 
-// The map asks for each picture when it first needs it: "leaf|shape|colour".
-map.on('styleimagemissing', ({ id }) => {
-  const [kind, shape, colour] = id.split('|');
+// The map asks for each picture when it first needs it: "leaf|shape|colour|pixels", and waits for it to be added.
+map.setMissingStyleImageResolver(async id => {
+  const [kind, shape, colour, across] = id.split('|');
   if (kind !== 'leaf' || !leaves || map.hasImage(id)) return;
-  const size = 72, edge = 6, canvas = Object.assign(document.createElement('canvas'), { width: size, height: size }), c = canvas.getContext('2d');
+  const ratio = Math.max(1, devicePixelRatio), size = Math.round(across * ratio), edge = Math.max(1.5, size / 16);
+  const canvas = Object.assign(document.createElement('canvas'), { width: size, height: size }), c = canvas.getContext('2d');
   const path = new Path2D(leaves.shapes[shape] ?? leaves.shapes.egg), scale = (size - 2 * edge) / leaves.box;
   c.setTransform(scale, 0, 0, scale, edge, edge);
   Object.assign(c, { strokeStyle: HALO, lineWidth: 2 * edge / scale * 0.8, lineJoin: 'round', fillStyle: colour });
   c.stroke(path);
   c.fill(path);
-  map.addImage(id, c.getImageData(0, 0, size, size), { pixelRatio: 2 });
+  map.addImage(id, c.getImageData(0, 0, size, size), { pixelRatio: size / across });
 });
 
+// A picture for small, middling and large leaves, as one that is scaled down a lot looks ragged.
+const leafImage = ['step', ['get', 'size'], 28, 29, 44, 45, 68];
 const STATUS_COLOURS = dark ? { native: '#7fd095', introduced: '#f0ae70' } : { native: '#17703a', introduced: '#a04a00' };
 
-// Leaves for one genus in the colours of its species, or for every tree around in those of the tag cloud. Where there is no room
-// for all, the commonest species wins; the others appear as one zooms in.
+// Leaves for one genus in the colours of its species, or for every tree around in those of the tag cloud. The server gives each a
+// size and a place where it touches no other (treemaps/scatter.py), so all are drawn, and place names give way to them.
 function syncLeaves(shown) {
   const place = state.mode === 'place';
   const layer = leaves && (place ? state.place : state.data)?.layers?.leaves, wanted = layer && (place || (shown.length > 0 && $('show-records').checked));
   const url = layer && location.origin + layer.tiles;
-  if (map.getSource('leaves') && (!wanted || sourceUrls.leaves !== url)) { map.removeLayer('leaves'); map.removeSource('leaves'); }
+  if (map.getSource('leaves') && (!wanted || sourceUrls.leaves !== url)) { map.removeLayer('leaves'); map.removeLayer('leaf-names'); map.removeSource('leaves'); }
   if (!wanted) return;
   if (!map.getSource('leaves')) {
-    map.addSource('leaves', { type: 'vector', tiles: [url], minzoom: layer.minzoom, maxzoom: 12 });
+    map.addSource('leaves', { type: 'vector', tiles: [url], minzoom: layer.minzoom, maxzoom: 14 });
     map.addLayer({
       id: 'leaves', source: 'leaves', 'source-layer': layer.source_layer, type: 'symbol', minzoom: layer.minzoom,
       layout: {
-        'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.55, 13, 0.8, 16, 1.1], 'icon-padding': 0,
-        'symbol-sort-key': ['-', 0, ['get', 'common']],
-        'text-font': ['Noto Sans Italic'], 'text-size': 12, 'text-anchor': 'left', 'text-offset': [1.4, 0], 'text-max-width': 7, 'text-justify': 'left', 'text-optional': true,
+        'icon-size': ['/', ['get', 'size'], leafImage], 'icon-padding': 0, 'icon-allow-overlap': true,
+      },
+    });
+    // The names have a layer of their own, below: the map places it after all the leaves, so no name runs across a leaf.
+    map.addLayer({
+      id: 'leaf-names', source: 'leaves', 'source-layer': layer.source_layer, type: 'symbol', minzoom: 13,
+      layout: {
+        'symbol-sort-key': ['-', 0, ['get', 'size']],
+        'text-font': ['Noto Sans Italic'], 'text-size': 12, 'text-anchor': 'left', 'text-offset': ['interpolate', ['linear'], ['get', 'size'], 20, ['literal', [1.2, 0]], 64, ['literal', [3.1, 0]]], 'text-max-width': 7, 'text-justify': 'left',
       },
       paint: { 'text-halo-color': HALO, 'text-halo-width': 1.5 },
     });
@@ -152,13 +161,13 @@ function syncLeaves(shown) {
   }
   const colours = place ? ['match', ['get', 'status'], ...Object.entries(STATUS_COLOURS).flat(), GREY]
     : ['match', ['get', 'species'], ...shown.flatMap(s => [s.name, colour(s.name)]), GREY];
-  map.setFilter('leaves', !place ? ['in', ['get', 'species'], ['literal', shown.map(s => s.name)]] : $('native-only').checked ? ['==', ['get', 'status'], 'native'] : null);
-  map.setLayoutProperty('leaves', 'icon-image', ['concat', 'leaf|', ['get', 'leaf'], '|', colours]);
+  const filter = !place ? ['in', ['get', 'species'], ['literal', shown.map(s => s.name)]] : $('native-only').checked ? ['==', ['get', 'status'], 'native'] : null;
+  for (const id of ['leaf-names', 'leaves']) { map.setFilter(id, filter); map.moveLayer(id); }
+  map.setLayoutProperty('leaves', 'icon-image', ['concat', 'leaf|', ['get', 'leaf'], '|', colours, '|', ['to-string', leafImage]]);
   const known = place && $('common').checked ? state.place.species.filter(s => s.common_name).flatMap(s => [s.name, s.common_name]) : [];
   const name = known.length ? ['match', ['get', 'species'], ...known, ['get', 'species']] : ['get', 'species'];
-  map.setLayoutProperty('leaves', 'text-field', ['step', ['zoom'], '', 13, name]);
-  map.setPaintProperty('leaves', 'text-color', colours);
-  map.moveLayer('leaves');
+  map.setLayoutProperty('leaf-names', 'text-field', name);
+  map.setPaintProperty('leaf-names', 'text-color', colours);
 }
 
 // ---- data ----------------------------------------------------------------
@@ -491,7 +500,7 @@ function renderPlace() {
   $('place-help').replaceChildren(...(listed.length ? [
     asList ? '' : 'Larger: found in more of the 1 km squares around. ',
     el('b', { className: 'native', textContent: 'Native' }), ', ', el('b', { className: 'introduced', textContent: 'introduced' }),
-    ` or not listed in ${d.area.name}. Tap a name for its map, or the map to look elsewhere. On the map, more leaves appear as you zoom in, the commonest first.`,
+    ` or not listed in ${d.area.name}. Tap a name for its map, or the map to look elsewhere. On the map, a larger leaf means more of the squares around it have the species; zoom in for more.`,
   ] : ['Nothing on record. That does not prove there are no trees: tap the map to look elsewhere, or choose a larger distance.']));
 
   const top = Math.max(...listed.map(s => s.share));

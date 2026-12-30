@@ -1,0 +1,153 @@
+"""Places leaves on the map: one for each species in each neighbourhood, larger where more of the squares around have it.
+
+The method is a Poisson-disc scatter with discs of different sizes, measured in screen pixels and worked out anew for each zoom:
+- The densest species goes first, on the spot where it is densest, always in a square where it is on record.
+- No two leaves touch, and a species does not come again within APART. So rarer species fill the gaps, and when one zooms in
+  a large leaf splits into smaller ones, with room for species that did not fit before.
+- The world is cut into cells, filled in four rounds like the colours of a chequered floor (even/odd column and row). A cell looks only at
+  the neighbours of earlier rounds, so each tile can be drawn alone, and a leaf stays where it is when the map is moved.
+"""
+
+import math
+import threading
+from functools import lru_cache
+from itertools import accumulate
+from operator import add
+from zlib import crc32
+
+TILE, CELL = 512, 256  # pixels: a tile as MapLibre shows it, and a cell
+APART = 250            # between leaves of one species; at most CELL, as only the neighbouring cells are looked at
+AROUND = 125           # half the side of the window in which density is measured
+SMALL, LARGE = 20, 64  # size of a leaf; its area grows with the density
+MAIN = 10              # so many species of a cell should find room: where they are all dense, the leaves shrink
+FILL = 0.45            # part of a cell that leaves may cover (as discs); what is left out appears as one zooms in
+GAP = 3
+GOLDEN = 2.39996
+
+
+def pixels(lon, lat, z):
+    n = TILE * 2**z
+    return (lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n
+
+
+def degrees(x, y, z):
+    n = TILE * 2**z
+    return x / n * 360 - 180, math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n))))
+
+
+class Scatter:
+    """`load(west, south, east, north, *what)` gives (species, country, lon, lat) rows, lon and lat being the middle of a 0.01° square."""
+
+    def __init__(self, load):
+        self.load = load
+        self.cell = lru_cache(maxsize=4000)(self._cell)
+        self.block = lru_cache(maxsize=200)(self._block)
+        self.lock = threading.Lock()   # tiles asked for together need the same cells: one works them out, the others find them ready
+
+    def _block(self, z, bx, by, what):
+        """{(column, row) of a cell: {species: {(i, j) of a square: country}}} for 4 x 4 cells, read at once."""
+        west, north = degrees(bx * 4 * CELL, by * 4 * CELL, z)
+        east, south = degrees((bx + 1) * 4 * CELL, (by + 1) * 4 * CELL, z)
+        cells, touched = {}, {}
+        for name, country, lon, lat in self.load(west - 0.005, south - 0.005, east + 0.005, north + 0.005, *what):
+            square = round(lon * 100), round(lat * 100)
+            if square not in touched:   # the cells that the square is in, in part at least
+                (x1, y1), (x2, y2) = pixels(lon - 0.005, lat + 0.005, z), pixels(lon + 0.005, lat - 0.005, z)
+                touched[square] = [cells.setdefault((cx, cy), {}) for cx in range(int(x1 // CELL), int(x2 // CELL) + 1)
+                                   for cy in range(int(y1 // CELL), int(y2 // CELL) + 1) if cx // 4 == bx and cy // 4 == by]
+            for cell in touched[square]:
+                cell.setdefault(name, {})[square] = country
+        return cells
+
+    def squares(self, z, cx, cy, what):
+        return self.block(z, cx // 4, cy // 4, what).get((cx, cy), {})
+
+    def _cell(self, z, cx, cy, what):
+        """[(x, y, size, species, country, square)] of the leaves in a cell, x and y in pixels of the world at this zoom."""
+        here = self.squares(z, cx, cy, what)
+        if not here:
+            return []
+        around = [self.squares(z, cx + dx, cy + dy, what) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
+        turn = cx % 2 + 2 * (cy % 2)
+        placed = [leaf for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (cx + dx) % 2 + 2 * ((cy + dy) % 2) < turn
+                  for leaf in self.cell(z, cx + dx, cy + dy, what)]
+        x0, y0, reach = cx * CELL, cy * CELL, LARGE + GAP
+        close = [leaf[:3] for leaf in placed if x0 - reach < leaf[0] < x0 + CELL + reach and y0 - reach < leaf[1] < y0 + CELL + reach]
+
+        # A square and the window around it, in squares.
+        middle = degrees((cx + 0.5) * CELL, (cy + 0.5) * CELL, z)[1]
+        wide = TILE * 2**z / 36000
+        high = wide / math.cos(math.radians(middle))
+        di, dj = int(AROUND / wide), int(AROUND / high)
+        whole = (2 * di + 1) * (2 * dj + 1)
+
+        columns, rows = zip(*(square for squares in here.values() for square in squares))
+        i0, i1, j0, j1 = min(columns) - di, max(columns) + di, min(rows) - dj, max(rows) + dj
+        ranked = []
+        for name, squares in here.items():
+            count = window({(i, j) for cell in around if name in cell for i, j in cell[name] if i0 <= i <= i1 and j0 <= j <= j1}, di, dj)
+            spots = sorted(((count(i, j) / whole, i, j) for i, j in squares), key=lambda s: (-s[0], crc32(f"{name}{s[1]},{s[2]}".encode())))
+            ranked.append((spots, name))
+        ranked.sort(key=lambda r: (-r[0][0][0], r[1]))
+        sizes = [max(SMALL, LARGE * math.sqrt(spots[0][0])) for spots, _ in ranked]
+        room = FILL * CELL**2
+        shrink = min(1, math.sqrt(room / sum(s * s for s in sizes[:MAIN])))
+
+        tries = max(1, min(40, int(wide * high / 200)))   # places to try within one square
+        mine = []
+        for spots, name in ranked:
+            if room <= 0:
+                break
+            same = [(leaf[:2], leaf[5]) for leaf in placed if leaf[3] == name]
+            seed = crc32(name.encode())
+            for density, i, j in spots[:40]:
+                if any((i, j) == square for _, square in same):
+                    continue
+                size = max(SMALL, LARGE * math.sqrt(density) * shrink)
+                mx, my = pixels(i / 100, j / 100, z)
+                found = None
+                for k in range(tries):
+                    # A sunflower's spiral fills the square evenly. Each species starts elsewhere on it, or all would stand in rows.
+                    k = (k + seed) % tries
+                    r, a = 0.45 * math.sqrt(k / tries), k * GOLDEN
+                    x, y = mx + r * wide * math.cos(a), my + r * high * math.sin(a)
+                    if not (x0 <= x < x0 + CELL and y0 <= y < y0 + CELL) or any(math.dist((x, y), p) < APART for p, _ in same):
+                        continue
+                    if all((x - px)**2 + (y - py)**2 >= ((size + s) / 2 + GAP)**2 for px, py, s in close):
+                        found = x, y, round(size), name, here[name][i, j], (i, j)
+                        break
+                if found:
+                    close.append(found[:3])
+                    mine.append(found)
+                    room -= found[2]**2
+                    break
+        return mine
+
+    def tile(self, z, x, y, *what):
+        """The leaves of a tile, x and y from 0 to 1 within it."""
+        with self.lock:
+            return [((px / TILE) - x, (py / TILE) - y, size, name, country)
+                    for cy in (2 * y, 2 * y + 1) for cx in (2 * x, 2 * x + 1) for px, py, size, name, country, _ in self.cell(z, cx, cy, what)]
+
+
+def window(squares, di, dj):
+    """A function that counts the squares within di columns and dj rows of a given one."""
+    if not di and not dj:
+        return lambda i, j: 1
+    i0, j0 = min(i for i, _ in squares), min(j for _, j in squares)
+    columns, rows = max(i for i, _ in squares) - i0 + 1, max(j for _, j in squares) - j0 + 1
+    if len(squares) * len(squares) < 4 * columns * rows:
+        return lambda i, j: sum(abs(a - i) <= di and abs(b - j) <= dj for a, b in squares)
+    line = [[0] * columns for _ in range(rows)]
+    for i, j in squares:
+        line[j - j0][i - i0] = 1
+    sums = [[0] * (columns + 1)]   # number of squares above and to the left
+    for j in range(rows):
+        sums.append(list(map(add, accumulate(line[j], initial=0), sums[-1])))
+
+    def count(i, j):
+        a, b = max(0, i - i0 - di), min(columns, i - i0 + di + 1)
+        c, d = max(0, j - j0 - dj), min(rows, j - j0 + dj + 1)
+        return sums[d][b] - sums[c][b] - sums[d][a] + sums[c][a]
+
+    return count

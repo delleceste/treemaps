@@ -1,5 +1,6 @@
 import asyncio
 import json
+import math
 import os
 import random
 import re
@@ -14,7 +15,7 @@ from fastapi.testclient import TestClient
 from pyproj import Transformer
 
 from treemaps import app as service
-from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaves, mvt, surveys
+from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaves, mvt, scatter, surveys
 from treemaps import woods as woods_store
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
@@ -260,12 +261,45 @@ def test_leaves_are_drawn_within_their_square(own):
     assert leaf_tile(own, address, 9, 11.0, 44.0) == {}
 
 
-def test_the_commonest_leaves_come_first(own, monkeypatch):
-    monkeypatch.setattr("treemaps.store.LEAVES_PER_SQUARE", {10: 1})
-    monkeypatch.setattr(service.app.state.store, "commonness", lambda *a: {"Quercus ilex": 1, "Quercus conferta": 5})
-    address = species(own)[0]["layers"]["leaves"]["tiles"]
-    assert set(leaf_tile(own, address, 10, 11.0, 44.0)) == {"Quercus conferta"}
-    assert set(leaf_tile(own, address, 12, 11.0, 44.0)) == {"Quercus ilex", "Quercus conferta"}
+def scattered():
+    """A made-up country of 60 x 60 squares: one species everywhere, one in half of them, thirty in a few."""
+    rng, rows = random.Random(1), []
+    for i in range(1100, 1160):
+        for j in range(4400, 4460):
+            names = ["Everywhere"] + ["Half"] * (rng.random() < 0.5) + [f"Rare {k}" for k in range(30) if rng.random() < 0.03]
+            rows += [(name, "IT", i / 100, j / 100) for name in names]
+    return rows, scatter.Scatter(lambda w, s, e, n: [r for r in rows if w <= r[2] <= e and s <= r[3] <= n])
+
+
+@pytest.mark.parametrize("z", [10, 11, 13])
+def test_leaves_neither_touch_nor_repeat_nearby(z):
+    rows, found = scattered()
+    mx, my = build_data.mercator(11.3, 44.3)
+    x, y = int(mx * 2**z), int(my * 2**z)
+    leaves_ = [((x + dx + px) * 512, (y + dy + py) * 512, size, name) for dx in (0, 1) for dy in (0, 1)
+               for px, py, size, name, _ in found.tile(z, x + dx, y + dy)]
+    assert len(leaves_) > 20
+    recorded = {(r[0], round(r[2] * 100), round(r[3] * 100)) for r in rows}
+    for k, a in enumerate(leaves_):
+        lon, lat = scatter.degrees(a[0], a[1], z)
+        assert (a[3], round(lon * 100), round(lat * 100)) in recorded
+        for b in leaves_[:k]:
+            distance = math.dist(a[:2], b[:2])
+            assert distance >= (a[2] + b[2]) / 2 and (a[3] != b[3] or distance >= scatter.APART - 1)
+    # A tile is the same whichever is asked for first, so a leaf does not jump when the map is moved.
+    assert scattered()[1].tile(z, x + 1, y + 1) == found.tile(z, x + 1, y + 1)
+
+
+def test_leaves_are_larger_where_denser_and_rare_ones_come_with_zoom():
+    _, found = scattered()
+    seen = {}
+    for z in (10, 13):
+        mx, my = build_data.mercator(11.3, 44.3)
+        tile = found.tile(z, int(mx * 2**z), int(my * 2**z))
+        seen[z] = {name: max(leaf[2] for leaf in tile if leaf[3] == name) for name in {leaf[3] for leaf in tile}}
+    rare = [size for name, size in seen[10].items() if name.startswith("Rare")]
+    assert seen[10]["Everywhere"] > seen[10]["Half"] > max(rare)
+    assert min(size for name, size in seen[13].items()) > min(rare)   # fewer squares around, so each counts for more
 
 
 def test_leaves_need_our_own_copy(client):

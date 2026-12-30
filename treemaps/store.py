@@ -11,12 +11,12 @@ from . import mvt
 from .areas import AREAS
 from .common_names import GENUS_NAMES
 from .leaves import leaf_of
+from .scatter import Scatter
 
 EXTENT = 4096
 TILE_FORMAT = 2  # raise when the content of the tiles changes
-LEAF_FORMAT = 1  # the same for the leaf tiles
-LEAVES_FROM, REGION = 10, 9  # zoom at which leaves begin; zoom of the tile over which commonness is counted
-LEAVES_PER_SQUARE = {10: 2, 11: 5}
+LEAF_FORMAT = 2  # the same for the leaf tiles
+LEAVES_FROM = 10  # zoom
 CELLS = 256  # points closer than 1/256 of a tile are drawn as one
 
 
@@ -40,7 +40,7 @@ class Store:
         self.local = threading.local()
         self.records_tile = lru_cache(maxsize=2000)(self._records_tile)
         self.leaves_tile = lru_cache(maxsize=1000)(self._leaves_tile)
-        self.commonness = lru_cache(maxsize=300)(self._commonness)
+        self.scatter = Scatter(self._leaf_rows)
         self.status_in = lru_cache(maxsize=50_000)(self._status_in)
         self.resolve = lru_cache(maxsize=20_000)(self._resolve)
         self.mostly_trees = lru_cache(maxsize=5000)(self._mostly_trees)
@@ -205,9 +205,8 @@ class Store:
         found = self.resolve(name)
         return self.status(found[0], country if country in AREAS else "EUROPE") if found else "unknown"
 
-    def _leaf_rows(self, box, genus, area):
+    def _leaf_rows(self, west, south, east, north, genus, area):
         """(species, country, lon, lat) in a box: of one genus, or of every tree, without those placed vaguely."""
-        west, south, east, north = box
         if genus:
             where, args = self._own_where(genus, area)
             left, top = mercator(west, north)
@@ -219,34 +218,15 @@ class Store:
                          (*lats, west, east))
         return [r for r in rows if self.is_tree(r[0])]
 
-    def _commonness(self, x, y, genus, area):
-        """{species: number of squares} in a tile of zoom REGION, some 50 km across: which leaves come first."""
-        return Counter(r[0] for r in self._leaf_rows(tile_box(REGION, x, y), genus, area))
-
     def _leaves_tile(self, z, x, y, genus=None, area="EUROPE"):
-        """Vector tile, layer `leaves`: a point for each species in each square. Properties: `species`, `leaf` (its shape in
-        leaves.json), `status`, and `common`, the number of squares around that have the species.
-
-        The records say only which square a tree is in. The commonest species is put in the middle and the others around it, all
-        within the square, so that there is room for more of them the further one zooms in."""
+        """Vector tile, layer `leaves`: see scatter. Properties: `species`, `leaf` (its shape in leaves.json), `status`, and `size` in pixels."""
         if z < LEAVES_FROM:
             return b""
-        west, south, east, north = tile_box(z, x, y)
-        common = self.commonness(x >> (z - REGION), y >> (z - REGION), genus, area)
-        squares = {}
-        for name, country, lon, lat in self._leaf_rows((west - 0.01, south - 0.01, east + 0.01, north + 0.01), genus, area):
-            squares.setdefault((lon, lat), {}).setdefault(name, country)
-        features, n = {}, 2**z
-        for (lon, lat), names in squares.items():
-            ranked = sorted(names, key=lambda name: (-common[name], name))
-            for k, name in enumerate(ranked[:LEAVES_PER_SQUARE.get(z)]):
-                r, a = 0.0045 * math.sqrt(k / len(ranked)), k * 2.39996   # a sunflower's spiral fills the square evenly
-                mx, my = mercator(lon + r * math.cos(a), lat + r * math.sin(a))
-                px, py = math.floor((mx * n - x) * EXTENT), math.floor((my * n - y) * EXTENT)
-                if 0 <= px < EXTENT and 0 <= py < EXTENT:
-                    features.setdefault((name, self.status_in(name, names[name]), common[name]), []).append((px, py))
-        return mvt.encode("leaves", ((dict(species=name, leaf=leaf_of(name) or "egg", status=status, common=c), sorted(points))
-                                     for (name, status, c), points in features.items()), EXTENT)
+        features = {}
+        for px, py, size, name, country in self.scatter.tile(z, x, y, genus, area):
+            features.setdefault((name, self.status_in(name, country), size), []).append((int(px * EXTENT), int(py * EXTENT)))
+        return mvt.encode("leaves", ((dict(species=name, leaf=leaf_of(name) or "egg", status=status, size=size), sorted(points))
+                                     for (name, status, size), points in features.items()), EXTENT)
 
     def common_names(self, names, lang):
         """{species: common name} from our own copy; `lang` must be one of gbif.LANGUAGES."""
@@ -278,16 +258,6 @@ class Store:
             (*args, (x - pad) / n, (x + 1 + pad) / n, (y - pad) / n, (y + 1 + pad) / n))
         return encode("records", (
             (dict(species=s, kind=kind, total=10 ** (len(str(max(t, 1))) - 1)), cx, cy) for s, kind, cx, cy, t in rows))
-
-
-def tile_box(z, x, y):
-    """west, south, east, north of a tile."""
-    n = 2**z
-
-    def lat(row):
-        return math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * row / n))))
-
-    return x / n * 360 - 180, lat(y + 1), (x + 1) / n * 360 - 180, lat(y)
 
 
 def encode(layer, points):

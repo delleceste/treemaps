@@ -53,7 +53,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |
 | `GET /api/v1/genera/{genus}/sources?area=IT` | every dataset to credit, for genera in our own copy |
 | `GET /api/v1/records/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | our own copy as vector tiles |
-| `GET /api/v1/leaves/{z}/{x}/{y}.mvt` | a point per species and square, from zoom 10, for drawing leaves; add `genus=Quercus&area=IT` for one genus |
+| `GET /api/v1/leaves/{z}/{x}/{y}.mvt` | one point per species and neighbourhood with its `size`, from zoom 10, for drawing leaves; add `genus=Quercus&area=IT` for one genus |
 | `GET /api/v1/trees?lat=43.77&lon=11.25&lang=it` | every tree species around a point, of any genus; `radius_km` is chosen if left out |
 | `GET /api/v1/near?genus=Quercus&lat=45.65&lon=13.78&radius_km=5` | species recorded around a point |
 | `GET /api/v1/woods/{z}/{x}/{y}.mvt?species=Fagus sylvatica` | woods with the species among the main trees, as vector tiles (polygons, zooms 7 to 13) |
@@ -104,8 +104,11 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
   the rest of the genus. `treemaps/leaves.py` draws them: change a shape or the tables there, then run `python -m treemaps.leaves`.
 - They show the **kind** of leaf (lobed, toothed, feathered, needles in twos) and are drawn from general knowledge, not from a reference work.
   They are no key for identifying a tree.
-- On the map, leaves start at zoom 10 with the commonest species of the surrounding 50 km or so; rarer ones fill in as you zoom, and names appear at 13.
-- A record says only which 1 km square a tree is in. Several species in a square are spread around its middle, so **a leaf is not the position of a tree**.
+- On the map, from zoom 10, one leaf stands for a species in a neighbourhood of about 250 pixels. Its area grows with the density: the part of the
+  1 km squares around that have the species on record. The densest go first, no two touch, and rarer ones fill the gaps. This is worked out for each
+  zoom (`treemaps/scatter.py`), so zooming in splits the large leaves and makes room for more species; names appear at 13.
+- Density depends on where people looked, and in a square crowded with species all leaves shrink, so compare sizes only within a view.
+- A record says only which 1 km square a tree is in. A leaf stands somewhere in a square with the species, so **a leaf is not the position of a tree**.
 
 What to keep in mind when reading the map:
 

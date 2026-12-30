@@ -355,10 +355,10 @@ def records_tile(request: Request, z: int, x: int, y: int, genus: str, area: Are
 
 @app.get("/api/v1/leaves/{z}/{x}/{y}.mvt")
 def leaves_tile(request: Request, z: int, x: int, y: int, genus: str | None = None, area: Area = "EUROPE"):
-    """Our own copy, one point per species and square, for drawing leaves: every tree, or one genus.
+    """Our own copy, one point per species and neighbourhood, for drawing leaves: every tree, or one genus.
 
-    Layer `leaves`, properties `species`, `leaf` (a shape in /leaves.json), `status` and `common`. From zoom 10. The point is only
-    somewhere within the square."""
+    Layer `leaves`, properties `species`, `leaf` (a shape in /leaves.json), `status` and `size`, in pixels where a tile is 512 pixels
+    wide: the more of the squares around have the species, the larger. From zoom 10. The point is only somewhere within such a square."""
     if not (0 <= z <= 14 and 0 <= x < 2**z and 0 <= y < 2**z):
         raise HTTPException(404, "No such tile")
     store = request.app.state.store
