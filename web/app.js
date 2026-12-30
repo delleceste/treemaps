@@ -15,9 +15,13 @@ const lang = LANGS.find(l => navigator.language.toLowerCase().startsWith(l)) ?? 
 const fmt = new Intl.NumberFormat(navigator.language);
 
 const params = new URLSearchParams(location.search);
+// What the map showed last time in this browser. A link to another genus or area starts afresh, as the view would not fit it.
+let last = recall('view');
+if (![last?.lon, last?.lat, last?.zoom].every(Number.isFinite) || Math.abs(last.lat) > 90 || (params.get('genus') || last.genus) !== last.genus
+  || (params.get('area') || last.area).toUpperCase() !== last.area) last = null;
 const state = {
-  genus: params.get('genus') || 'Quercus',
-  area: (params.get('area') || 'IT').toUpperCase(),
+  genus: params.get('genus') || last?.genus || 'Quercus',
+  area: (params.get('area') || last?.area || 'IT').toUpperCase(),
   areas: [], genera: [], data: null,
   hue: new Map(),      // species name -> index in HUES; kept while the species stays listed
   chosen: new Map(),   // species name -> on/off, when the user decided
@@ -34,7 +38,7 @@ const sheet = { share: savedShare > 0 && savedShare < 1 ? savedShare : 0.46, com
 const map = new maplibregl.Map({
   container: 'map',
   style: `https://tiles.openfreemap.org/styles/${dark ? 'dark' : 'positron'}`,
-  bounds: [6.6, 36.6, 18.6, 47.1],
+  ...(last ? { center: [last.lon, last.lat], zoom: last.zoom } : { bounds: [6.6, 36.6, 18.6, 47.1] }),
   attributionControl: { compact: true, customAttribution: '<a href="https://www.gbif.org">GBIF.org</a> · EU-Forest · WCVP Kew' },
   dragRotate: false, pitchWithRotate: false, touchPitch: false,
 });
@@ -197,7 +201,7 @@ async function load({ frame = false, solo = null } = {}) {
     }
     message(data.species.length ? null : `No ${data.genus} recorded here.`);
     renderList();
-    if (frame) map.fitBounds(data.area.bbox, { duration: 600 });
+    if (frame) map.fitBounds(data.area.bbox, { duration: 600 }); else keepView();
     await mapReady;
     if (mine === request) syncMap();
     await leavesReady;
@@ -364,6 +368,7 @@ function woodsNote(d) {
   const others = d.layers.woods.regions.map(r => r.name).filter(name => !s.woods_in.includes(name));
   return `Pale areas are woods with ${s.name} among the main trees: ${fmt.format(s.woods_ha)} hectares in ${inWords(s.woods_in)}. `
     + (others.length ? `The forest ${others.length > 1 ? 'maps' : 'map'} of ${inWords(others)} ${others.length > 1 ? 'name' : 'names'} none. ` : '')
+    + (s.woods_in.includes('France') ? 'In France only pure stands are named, not mixed woods. ' : '')
     + 'Woods elsewhere are not mapped here.';
 }
 
@@ -534,6 +539,14 @@ function uncover(r) {
   if (low || high || left || right) map.panBy([right - left, high ? -high : low], { duration: 250 });
 }
 
+// Only a view that goes with the genus and area shown: not while another country is loading.
+function keepView() {
+  if (state.data?.area.code !== state.area || state.data.genus !== state.genus) return;
+  const { lng, lat } = map.getCenter().wrap();
+  remember('view', { genus: state.genus, area: state.area, lon: lng, lat, zoom: map.getZoom(), point: state.mode === 'place' ? point : null });
+}
+map.on('moveend', keepView);
+
 let settle;
 map.on('moveend', () => {
   if (!$('in-view').checked || state.mode !== 'genus') return;
@@ -610,6 +623,7 @@ function setMode(mode) {
   hint(null);
   document.querySelectorAll('.maplibregl-popup-close-button').forEach(b => b.click());
   mapReady.then(() => { syncMap(); drawPlace(); });
+  keepView();
 }
 
 function unpin() { state.pinned = false; setPanel({ compact: false }); map.setPadding(framing()); mapReady.then(drawPlace); }
@@ -636,6 +650,7 @@ function drawPlace() {
 async function lookAround(lon, lat, { frame = false } = {}) {
   const mine = ++placeRequest;
   point = [lon, lat];
+  keepView();
   $('panel').classList.add('busy');
   $('summary').textContent = 'Looking for trees…';
   message(null);
@@ -924,11 +939,12 @@ try {
   const [world, europe, ...countries] = state.areas;
   countries.sort((a, b) => a.name.localeCompare(b.name));
   $('area').replaceChildren(...[world, europe, ...countries].map(a => el('option', { value: a.code, textContent: a.name })));
-  if (!state.areas.some(a => a.code === state.area)) state.area = 'IT';
+  if (!state.areas.some(a => a.code === state.area)) { state.area = 'IT'; last = null; }
   $('area').value = state.area;
   loadGenera();
-  await load({ frame: true });
+  await load({ frame: !last });
   input.value = state.genus;
+  if (Array.isArray(last?.point) && last.point.every(Number.isFinite) && state.mode === 'genus') { setMode('place'); lookAround(...last.point); }
 } catch (e) {
   $('summary').textContent = 'Treemaps';
   message(`Cannot reach the server: ${e.message}`);

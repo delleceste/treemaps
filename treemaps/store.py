@@ -16,7 +16,7 @@ from .scatter import Scatter
 
 EXTENT = 4096
 TILE_FORMAT = 2  # raise when the content of the tiles changes
-LEAF_FORMAT = 3  # the same for the leaf tiles
+LEAF_FORMAT = 4  # the same for the leaf tiles
 LEAVES_FROM = 10  # zoom
 CELLS = 256  # points closer than 1/256 of a tile are drawn as one
 

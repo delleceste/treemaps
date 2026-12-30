@@ -19,6 +19,12 @@ LICENCES = {
               "o un collegamento (link) ad essa. non riutilizzare le Informazioni in un modo che suggerisca che abbiano carattere di ufficialità o che "
               "il Licenziante approvi l'uso che fai delle Informazioni; prendere ogni misura ragionevole affinché gli usi innanzi consentiti non "
               "traggano in inganno altri soggetti e le Informazioni medesime non vengano travisate."),
+    "Licence Ouverte 2.0": dict(
+        url="https://www.etalab.gouv.fr/licence-ouverte-open-licence/", lang="fr",
+        terms='Sous réserve de : mentionner la paternité de l’«Information» : sa source (a minima le nom du « Concédant ») et la date de la '
+              'dernière mise à jour de l’« Information » réutilisée. […] Cette mention de paternité ne doit ni conférer un caractère '
+              'officiel à la « Réutilisation » de l’« Information », ni suggérer une quelconque reconnaissance ou caution par le « Concédant '
+              '», ou par toute autre entité publique, du « Réutilisateur » ou de sa « Réutilisation ».'),
     "ODbL 1.0": dict(
         url="https://opendatacommons.org/licenses/odbl/summary/", lang="en",
         terms="You must attribute any public use of the database, or works produced from the database, in the manner specified in the ODbL."),

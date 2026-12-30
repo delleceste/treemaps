@@ -1,4 +1,4 @@
-"""Load the outlines of woods from the official forest maps of Italian regions into data/woods.sqlite.
+"""Load the outlines of woods from official forest maps into data/woods.sqlite.
 
 Run:  python -m treemaps.import_woods                    every map in woods_sources.py, then restart the service
       python -m treemaps.import_woods veneto lazio       only these: the others already in the file stay
@@ -14,6 +14,7 @@ import re
 import shutil
 import sqlite3
 import struct
+import subprocess
 import time
 import zipfile
 from collections import defaultdict, deque
@@ -39,6 +40,7 @@ CREATE VIRTUAL TABLE boxes USING rtree_i32(wood, x0, x1, y0, y1);
 # Not WITHOUT ROWID: a search among keys would then read whole tiles.
 TILES = "CREATE TABLE tiles(species TEXT, z INTEGER, x INTEGER, y INTEGER, data BLOB, PRIMARY KEY(species, z, x, y))"
 BLOCK = 10_000_000  # numbers for the woods of each source
+BATCH = 20_000  # areas handed out at once: a Pool would otherwise read a whole country into memory
 HALF = 20037508.342789244  # half the width of the world in EPSG:3857
 
 
@@ -124,6 +126,23 @@ def shapefiles(archive):
     yield from (files for files in found.values() if {"shp", "dbf", "prj"} <= files.keys())
 
 
+def in_zip(path):
+    """{ending: bytes} of each shapefile in a zip."""
+    with zipfile.ZipFile(path) as archive:
+        for files in shapefiles(archive):
+            yield {ending: files[ending][0].read(files[ending][1]) for ending in ("prj", "dbf", "shp")}
+
+
+def unpacked(path):
+    """{ending: bytes} of the shapefile in a 7z archive, which Python cannot open. FreeBSD and macOS call bsdtar tar."""
+    tool = shutil.which("bsdtar") or "tar"
+    run = lambda *args: subprocess.run([tool, *args], check=True, capture_output=True).stdout
+    stems = [name[:-4] for name in run("-tf", path).decode().splitlines() if name.lower().endswith(".shp")]
+    if len(stems) != 1:
+        raise ValueError(f"{path.name} has {len(stems)} shapefiles, not one.")
+    return {ending: run("-xOf", path, f"{stems[0]}.{ending}") for ending in ("prj", "dbf", "shp")}
+
+
 def areas_of(source, folder):
     """(attributes, decoder, bytes of the outline) of each area of a source."""
     count = 0
@@ -140,14 +159,12 @@ def areas_of(source, folder):
                 count += 1
                 yield {k.lower(): row[k] for k in row.keys()}, gpkg_rings, row[geometry]
             continue
-        with zipfile.ZipFile(path) as archive:
-            for files in shapefiles(archive):
-                parts = {ending: files[ending][0].read(files[ending][1]) for ending in ("prj", "dbf", "shp")}
-                if not re.search(source.grid, parts["prj"].decode("latin1"), re.S):
-                    raise ValueError(f"{name} has unexpected coordinates: check them before loading it.")
-                for row, shape in zip(read_table(parts["dbf"], source.encoding), shp_records(parts["shp"]), strict=True):
-                    count += 1
-                    yield row, shp_rings, shape
+        for parts in [unpacked(path)] if name.endswith(".7z") else in_zip(path):
+            if not re.search(source.grid, parts["prj"].decode("latin1"), re.S):
+                raise ValueError(f"{name} has unexpected coordinates: check them before loading it.")
+            for row, shape in zip(read_table(parts["dbf"], source.encoding), shp_records(parts["shp"]), strict=True):
+                count += 1
+                yield row | dict(file=name), shp_rings, shape
         if "startIndex" in url and name == source.files[-1][1] and count - before >= 5000:
             raise ValueError(f"{name} is full: there may be more areas than the pages listed.")
 
@@ -295,8 +312,13 @@ def add(db, source, areas, run):
             else:
                 count["skipped"] += 1
 
+    def outlines():
+        left = items()
+        while batch := list(islice(left, BATCH)):
+            yield from run(partial(outline, source.epsg), batch)
+
     unknown, seen = defaultdict(float), set()
-    for number, result in enumerate(run(partial(outline, source.epsg), items()), 1):
+    for number, result in enumerate(outlines(), 1):
         row, name, category = kept.popleft()
         if not result:
             count["empty"] += 1
@@ -310,6 +332,8 @@ def add(db, source, areas, run):
             hectares = source.hectares(row)
         wood = source.number * BLOCK + number
         species = source.trees(name, row)
+        if not species:   # never drawn: the finest outline is enough to tell which wood a point is in
+            levels = {LEVELS[-1]: levels[LEVELS[-1]]}
         db.execute("INSERT INTO woods VALUES(?,?,?,?,?)", (wood, source.number, name, category, hectares))
         db.executemany("INSERT INTO trees VALUES(?,?)", [(s, wood) for s in species])
         db.execute("INSERT INTO boxes VALUES(?,?,?,?,?)", (wood, *box))

@@ -37,7 +37,9 @@ So for a European country the work is usually step 2 only.
 3. **Only the user can submit it**, as GBIF wants a login: <https://www.gbif.org/occurrence/download/sql>. Show the query in the chat. The answer needed is the key,
    like `0026188-261214114630708`. The state of a download can be read without a login: `https://api.gbif.org/v1/occurrence/download/KEY`.
 4. `python -m treemaps.import_gbif KEY`. It replaces only that country's records. Look at the datasets it prints as possible inventories.
-5. Check how well records are placed. Herbarium specimens may be piled on the middle of a county.
+5. Check how well records are placed: list the squares with most species, and how many species lie around each. Herbarium specimens may be piled on the middle
+   of a county, which has to be said. Thousands of species with nothing around them on the middle of the country are no place at all: add that point to `NOWHERE`
+   in `treemaps/import_gbif.py` and load again.
 
 ## Step 2. Woods from official forest maps
 
@@ -46,15 +48,16 @@ So for a European country the work is usually step 2 only.
    Maps made from satellite images may do if nothing official exists. They are rasters, which the importer cannot read yet.
 2. **Look at a sample** before anything large: one province, its fields, how many areas, how many of them name a species.
 3. **Describe it** as a `Source` in `treemaps/woods_sources.py`: a new `number`, `area` (country code), `region`, `credit` ending in the licence in brackets, `page`,
-   `files`, `epsg`, `grid`, `read` and `trees`. Species names must be those GBIF uses. The importer reads shapefiles in zips, and GeoPackages.
+   `files`, `epsg`, `grid`, `read` and `trees`. Species names must be those GBIF uses. The importer reads shapefiles in zips and 7z archives, and GeoPackages.
 4. **Load** with `python -m treemaps.import_woods NAME`. Other maps in the file stay. Give the number of woods, and the share of the wooded area with a species.
+   For a large country load into a copy of `data/woods.sqlite` first. France took 11 minutes.
 5. **Check**: areas against the official hectares, random points against the original outlines, no gap or doubling at borders, no tile over about 150 kB zipped.
 6. Update the texts that say where woods are mapped: "Pale areas" in `web/index.html`, and "Woods" and the sources table in `README.md`.
 
 ## Step 3. Leaves
 
 Find the genera of the country without a shape (`GENERA` in `treemaps/leaves.py`), commonest first. Draw them in `treemaps/leaf_shapes.py`, or give them the shape
-of a genus with similar leaves, then run `python -m treemaps.leaves`.
+of a genus with similar leaves (`ELSEWHERE` there, as done for China: a genus without any is drawn as a plain oval leaf), then run `python -m treemaps.leaves`.
 
 ## Step 4. Credits and terms
 
@@ -82,21 +85,22 @@ kill $(cat data/service.pid)
 | Country | Observations | Woods |
 |---|---|---|
 | Italy | loaded | 8 regions loaded, see `woods_sources.py`. Two doubts to settle before a public release: a 2006 file inside Veneto's download forbids passing it on, though the Region's page says IODL 2.0; for Emilia-Romagna only the site's general notes say CC BY 4.0. Missing: Alto Adige (potential vegetation only), Valle d'Aosta (CC BY 4.0, but needs SPID: ask the user), Abruzzo (reportedly non-commercial), Puglia, Basilicata, Sicilia (no licence stated), Toscana (coarse, conflicting licences), Sardegna (partial), Marche, Umbria, Molise, Campania, Calabria (nothing found in a brief search) |
-| China | live; `docs/gbif-export/cn.sql` waits for the user to submit it | no open map found in a first search |
-| **France** | loaded | **Next, nothing in the way.** See below |
+| China | loaded: 774,897 records of 1,050 genera, key `0026638-261214114630708`. Mostly specimens, piled on the middles of counties and mountains; 208 genera given leaves | no open map found in a first search |
+| France | loaded | loaded, 1,679,640 woods. See below |
 | **Spain** | loaded | **Good, but the user must download it.** See below |
 | Slovenia | loaded | Doubtful. See below |
 | Other European countries | loaded | not looked at yet |
 
 ### France: BD Forêt V2, IGN
 
-- Licence Ouverte 2.0, according to <https://www.data.gouv.fr> and <https://geoservices.ign.fr/bdforet>. The exact words to quote still have to be copied.
-- 96 files, one per department, dated 2014 to 2018 or so. The list: `https://data.geopf.fr/telechargement/resource/BDFORET?page=1&limit=50` (4 pages; those named
-  `BDFORET_2-0__SHP_LAMB93_D...`). A file: `https://data.geopf.fr/telechargement/download/BDFORET/NAME/NAME.7z`. Python's default client name gets a 403.
-- 7z archives, which the importer cannot open yet; `bsdtar -xf` can. Shapefile `FORMATION_VEGETALE`, Lambert-93 (EPSG:2154).
-- Fields: `TFV` (type, "Forêt fermée de hêtre pur") and `ESSENCE`. Clear species: Hêtre, Châtaignier, Robinier, Douglas, Mélèze, Pin sylvestre, Pin maritime, Pin d'Alep.
-  Not clear, so no species: Feuillus, Conifères, Mixte, Chênes décidus, "Sapin, épicéa", "Pin laricio, pin noir", Peuplier. Only pure woods are named, so expect a modest share.
-- Checked on Territoire de Belfort only: 3.9 MB, 2,407 areas, of which about 165 name one species. Mostly mixed woods there.
+- Loaded with `python -m treemaps.import_woods france`: 96 files, one per department, 2.9 GB. Licence Ouverte 2.0, stated on
+  <https://www.data.gouv.fr/datasets/bd-foret-r> and in each file's `LISEZ-MOI.pdf`; quoted in `treemaps/licences.py`.
+- Python's default client name gets a 403, so `build_data.fetch` names itself.
+- Only stands called pure name a tree: 19% of the mapped wooded area (177,282 woods, 3.4 million hectares). Mixed woods, "chênes décidus", "sapin ou épicéa" and poplar plantations name no species and
+  get none. Names of two species count where only one of them makes woods in that department: see `trees_france`.
+- Checked: hectares by type against the official table inside each department's archive: within 0.3% in nine departments, within 5% in the Ardèche. Twelve known places. Larch across
+  the border with Piemonte: no gap, no doubling.
+- A version 3 was in beta test in June 2026 (see data.gouv.fr): worth a look later.
 
 ### Spain: Mapa Forestal de España 1:25,000 (MFE25), MITECO
 

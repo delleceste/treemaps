@@ -7,7 +7,9 @@ import os
 import random
 import re
 import sqlite3
+import shutil
 import struct
+import subprocess
 import zipfile
 from functools import partial
 
@@ -325,7 +327,7 @@ def test_leaves_need_our_own_copy(client):
 def test_every_genus_has_a_leaf():
     query = (leaves.OUT.parent.parent / "docs" / "gbif-export" / "europe.sql").read_text()
     exported = set(re.findall(r"'([A-Z][a-z]+)'", query.split("genus IN")[1]))
-    assert exported == set(leaves.GENERA)
+    assert exported == set(leaves.GENERA) - {g for group in leaves.ELSEWHERE.values() for g in group.split()}
     assert {*leaves.GENERA.values(), *leaves.SPECIES.values()} == set(leaf_shapes.SHAPES)
     assert json.loads(leaves.OUT.read_text()) == leaves.build()  # else run python -m treemaps.leaves
     assert leaves.leaf_of("Quercus robur") == "oak-english" and leaves.leaf_of("Nonsense alba") is None
@@ -539,8 +541,9 @@ def test_a_country_elsewhere_is_loaded_beside_europe(own, tmp_path):
     assert species(own, area="EUROPE")[0]["squares"] == before["squares"] and species(own, area="CN")[0]["source"] == "live"
     for _ in range(2):   # loading it again changes nothing
         result = use_own_copy(tmp_path, [world_row("Quercus libani", 30.0, 110.0, 4, **far), world_row("Quercus ilex", 31.0, 110.0, 1, **far),
-                                         world_row("Poa annua", 30.0, 110.0, 9, genus="Poa", **far)], sql=export_query.query([], "CN"), key="0000002-2")
-        assert (result["records"], result["left_out"], result["squares"], result["genera"]) == (5, 9, 2, 1)
+                                         world_row("Poa annua", 30.0, 110.0, 9, genus="Poa", **far), world_row("", 30.0, 110.0, 6, genus="", **far),
+                                         world_row("Larix gmelinii", 35.86, 104.2, 8, genus="Larix", **far)], sql=export_query.query([], "CN"), key="0000002-2")
+        assert (result["records"], result["left_out"], result["squares"], result["genera"]) == (5, 23, 2, 1)
         after, china = species(own, area="EUROPE")[0], species(own, area="CN")[0]
         assert (after["squares"], after["records"], after["surveyed"]) == (before["squares"], before["records"], before["surveyed"])
         assert china["source"] == "own" and china["squares"] == 2 and china["surveyed"] == 0
@@ -685,7 +688,7 @@ def test_sources_are_told_apart():
     sources = woods_sources.SOURCES.values()
     files = [name for s in sources for _, name in s.files]
     assert len({s.number for s in sources}) == len({s.credit for s in sources}) == len(sources) and len(set(files)) == len(files)
-    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)")) for s in sources)
+    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)", "(Licence Ouverte 2.0)")) for s in sources)
 
 
 def ring(west, south, east, north, clockwise=True):
@@ -851,9 +854,32 @@ def test_maps_are_read_from_geopackages_and_nested_zips(tmp_path):
         z.writestr("maps/BL.zip", inner.getvalue())
     source = dataclasses.replace(VENETO, files=[("", "map.zip")])
     (row, decode, data), = import_woods.areas_of(source, tmp_path)
-    assert row == dict(categoria="Faggete") and decode(data) == [outer]
+    assert row == dict(categoria="Faggete", file="map.zip") and decode(data) == [outer]
     with pytest.raises(ValueError, match="coordinates"):
         list(import_woods.areas_of(dataclasses.replace(source, grid="Italy_2"), tmp_path))
+
+
+def test_france_names_a_tree_only_where_one_species_is_meant():
+    france = woods_sources.SOURCES["france"]
+    assert len({name for _, name in france.files}) == 96
+
+    def trees(essence, department="038", kind="Forêt fermée", code="FF"):
+        row = dict(tfv=kind, code_tfv=code, tfv_g11="x", essence=essence, file=f"BDFORET_2-0__SHP_LAMB93_D{department}_2014-04-01.7z")
+        return france.read(row) and france.trees(kind, row)
+
+    assert trees("Hêtre") == ["Fagus sylvatica"] and trees("Pin d\x92Alep") == ["Pinus halepensis"]
+    assert trees("Mélèze") == ["Larix decidua"] and trees("Mélèze", "019") == []
+    assert trees("Chênes sempervirents", "084") == ["Quercus ilex"] and trees("Chênes sempervirents", "083") == []
+    assert trees("Sapin, épicéa") == trees("Chênes décidus") == trees("Feuillus") == []
+    assert trees("NC", kind="Lande", code="LA4") is None and trees("NR", kind="Forêt fermée sans couvert arboré") is None
+
+
+@pytest.mark.skipif(not shutil.which("bsdtar"), reason="needs bsdtar")
+def test_a_7z_archive_is_read_as_a_zip_is(tmp_path):
+    for ending in ("prj", "dbf", "shp"):
+        (tmp_path / f"m.{ending}").write_bytes(ending.encode())
+    subprocess.run(["bsdtar", "-a", "-cf", "m.7z", "m.prj", "m.dbf", "m.shp"], cwd=tmp_path, check=True)
+    assert import_woods.unpacked(tmp_path / "m.7z") == dict(prj=b"prj", dbf=b"dbf", shp=b"shp")
 
 
 def test_everything_works_without_woods(own):

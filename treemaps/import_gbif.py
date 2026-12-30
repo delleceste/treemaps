@@ -49,6 +49,11 @@ EEA_CELL = re.compile(r"1kmE(\d+)N(\d+)$")
 to_wgs84 = Transformer.from_crs(3035, 4326, always_xy=True)
 
 
+# Middles of a country, where records known only to be "in China" were put: thousands of species on one spot, and next to none around it.
+# The first is a checklist of mountains 1,000 km away, the others are museum and laboratory specimens.
+NOWHERE = {("CN", 35.86, 104.2), ("CN", 38.07, 104.69), ("CN", 36.52, 103.89), ("CN", 35.0, 105.0)}
+
+
 def usable(row):
     """Trees that were found (not looked for and missed), wild, well located, and free for commercial use.
 
@@ -58,7 +63,7 @@ def usable(row):
         and row.get("basisofrecord", BASIS[0]) in BASIS
         and row.get("occurrencestatus", "DETECTED") in ("DETECTED", "PRESENT")
         and row.get("hasgeospatialissues", "false") == "false"
-        and bool(row.get("eeacellcode") or (row.get("lat") and row.get("lon")))
+        and bool(row.get("eeacellcode") or (row.get("lat") and row.get("lon") and (row["countrycode"], float(row["lat"]), float(row["lon"])) not in NOWHERE))
     )
 
 
@@ -99,7 +104,8 @@ def stage(db, rows):
     db.execute("CREATE TEMP TABLE staged(genus TEXT, species TEXT, country TEXT, lon REAL, lat REAL, dataset TEXT, licence TEXT, survey INTEGER, n INTEGER, accuracy INTEGER)")
     kept = left_out = 0
     for batch in batches(rows):
-        good = [r for r in batch if usable(r)]
+        # A record without a genus, in an export that has the column, is known only to its family or so.
+        good = [r for r in batch if usable(r) and (r["species"] or r.get("genus") != "")]
         n = sum(int(r["records"]) for r in good)
         kept += n
         left_out += sum(int(r["records"]) for r in batch) - n

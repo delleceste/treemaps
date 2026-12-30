@@ -230,6 +230,49 @@ def trees_lazio(name, row):
     return [] if "carpinella" in name else certain(f"{row['categoria']}, {name}")
 
 
+# France names a tree only for stands it calls pure. Pin laricio and pin noir are both forms of Pinus nigra.
+ESSENCES = {
+    "Hêtre": "Fagus sylvatica", "Châtaignier": "Castanea sativa", "Robinier": "Robinia pseudoacacia", "Douglas": "Pseudotsuga menziesii",
+    "Pin sylvestre": "Pinus sylvestris", "Pin maritime": "Pinus pinaster", "Pin d'Alep": "Pinus halepensis", "Pin laricio, pin noir": "Pinus nigra"}
+# Names of two species or more, in the departments where only one of them makes woods. Elsewhere larches may be planted Larix kaempferi or
+# hybrids, pines "à crochets ou cembro" may be either, and evergreen oaks may be cork oaks.
+ALPS, PYRENEES = {"004", "005", "006", "026", "038", "073", "074"}, {"009", "031", "064", "065", "066"}
+CORK_OAK = {"006", "011", "013", "02A", "02B", "033", "034", "040", "047", "064", "066", "083"}
+
+
+def read_france(row):
+    # LA: heath and grassland. "sans couvert arboré": felled or not yet grown.
+    kind = row["tfv"].replace("\x92", "’")   # some files are not in the encoding they claim
+    return None if row["code_tfv"].startswith("LA") or "sans couvert arboré" in kind else (kind, row["tfv_g11"])
+
+
+def trees_france(name, row):
+    department, named = re.search(r"_D(\w{3})_", row["file"])[1], row["essence"].replace("\x92", "'").replace("’", "'")
+    if named == "Mélèze" and department in ALPS:
+        return ["Larix decidua"]
+    if named == "Pin à crochets, pin cembro" and department in PYRENEES:
+        return ["Pinus uncinata"]
+    if named == "Chênes sempervirents" and department not in CORK_OAK:
+        return ["Quercus ilex"]
+    return [ESSENCES[named]] if named in ESSENCES else []
+
+
+FRANCE = """
+001_2014-04-01 002_2017-10-04 003_2014-04-01 004_2014-04-01 005_2015-04-01 006_2021-03-01 007_2014-04-01 008_2022-04-01
+009_2017-10-04 010_2021-03-01 011_2018-11-20 012_2014-04-01 013_2014-04-01 014_2014-04-01 015_2015-04-01 016_2018-01-15
+017_2017-10-04 018_2014-04-01 019_2016-02-16 021_2017-10-04 022_2018-10-01 023_2017-05-10 024_2019-01-09 025_2016-02-16
+026_2014-04-01 027_2014-04-01 028_2017-05-10 029_2014-04-01 02A_2017-05-10 02B_2016-02-16 030_2018-11-20 031_2019-01-09
+032_2015-04-01 033_2017-05-10 034_2018-01-15 035_2018-10-01 036_2021-03-01 037_2017-05-10 038_2014-04-01 039_2016-02-16
+040_2018-10-01 041_2017-05-10 042_2014-04-01 043_2021-11-15 044_2018-10-01 045_2015-04-01 046_2017-05-10 047_2018-10-01
+048_2017-05-10 049_2018-10-01 050_2018-10-01 051_2021-03-01 052_2014-04-01 053_2018-10-01 054_2014-04-01 055_2015-04-01
+056_2021-03-01 057_2014-04-01 058_2014-04-01 059_2014-04-01 060_2015-04-01 061_2014-04-01 062_2014-04-01 063_2014-04-01
+064_2014-04-01 065_2014-04-01 066_2018-11-20 067_2014-04-01 068_2014-04-01 069_2014-04-01 070_2015-06-01 071_2018-11-20
+072_2022-04-01 073_2014-04-01 074_2014-04-01 075_2018-01-15 076_2015-06-01 077_2017-10-04 078_2019-01-09 079_2014-04-01
+080_2015-04-01 081_2014-04-01 082_2017-10-04 083_2015-04-01 084_2022-04-01 085_2014-04-01 086_2014-04-01 087_2016-02-16
+088_2015-04-01 089_2014-04-01 090_2015-06-01 091_2018-01-15 092_2018-01-15 093_2018-01-15 094_2017-10-04 095_2015-04-01
+""".split()   # department and date
+
+
 def by_name(trees):
     """For the maps whose species follow from the type alone."""
     return lambda name, row: trees(name)
@@ -287,4 +330,9 @@ SOURCES = dict(
         [("https://geoportale.regione.lazio.it/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=geonode%3Atipi_forestali2"
           "&outputFormat=SHAPE-ZIP&srs=EPSG%3A25833&format_options=charset%3AUTF-8", "lazio-carta-forestale.zip")],
         25833, "ETRS.*(33N|zone 33)", read_lazio, trees_lazio, lambda row: float(row["hectares"])),
+    france=Source(
+        9, "France", 2022, "IGN, BD Forêt version 2, departments dated 2014 to 2022 (Licence Ouverte 2.0)", "https://www.data.gouv.fr/datasets/bd-foret-r",
+        [(f"https://data.geopf.fr/telechargement/download/BDFORET/{name}/{name}.7z", f"{name}.7z")
+         for name in (f"BDFORET_2-0__SHP_LAMB93_D{d}" for d in FRANCE)],
+        2154, "RGF.*93", read_france, trees_france, area="FR"),
 )
