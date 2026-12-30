@@ -34,6 +34,12 @@ To open it from a phone on the same network, add `--host 0.0.0.0` and browse to 
 The "find me" button needs HTTPS there, because browsers allow location only on HTTPS or localhost.
 Without it, "Trees here" opens at the point you tapped last, which is remembered in the browser only.
 
+The outlines of woods (Friuli Venezia Giulia only) are optional. To load them, then restart the service (26 MB to download, half a minute, 38 MB on disk):
+
+```sh
+.venv/bin/python -m treemaps.import_woods
+```
+
 A page can be linked directly: `/?genus=Pinus&area=EUROPE`.
 
 ## API
@@ -50,6 +56,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/leaves/{z}/{x}/{y}.mvt` | a point per species and square, from zoom 10, for drawing leaves; add `genus=Quercus&area=IT` for one genus |
 | `GET /api/v1/trees?lat=43.77&lon=11.25&lang=it` | every tree species around a point, of any genus; `radius_km` is chosen if left out |
 | `GET /api/v1/near?genus=Quercus&lat=45.65&lon=13.78&radius_km=5` | species recorded around a point |
+| `GET /api/v1/woods/{z}/{x}/{y}.mvt?species=Fagus sylvatica` | woods with the species among the main trees, as vector tiles (polygons, zooms 7 to 13) |
 | `GET /api/v1/inventory/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | forest plots as vector tiles |
 
 **Android:** the quickest app is a WebView (or Trusted Web Activity) on the page. A native one would use MapLibre Native with
@@ -63,6 +70,7 @@ When it is `live`, `layers.records` needs `{key}` replaced with each of a specie
 | [GBIF](https://www.gbif.org) | observations: our own copy for 225 genera ([export of 30 December 2026](https://doi.org/10.15468/dl.cmz233)), live for the rest | only CC0 and CC BY records are used |
 | [EU-Forest](https://doi.org/10.1038/sdata.2016.123) | 588,983 inventory records on a 1 km grid | CC0 |
 | [WCVP](https://doi.org/10.34885/egs6-cp24) v16, Kew | accepted names, synonyms, native areas, world-wide | CC BY |
+| [Forest types](https://irdat.regione.fvg.it/consultatore-dati-ambientali-territoriali/detail/irdat/10191/direct), Regione autonoma Friuli Venezia Giulia | outlines of 20,553 woods, in that region only | IODL 2.0 |
 | [OpenFreeMap](https://openfreemap.org) | background map | OpenStreetMap, ODbL |
 
 ### Which source is trusted
@@ -128,6 +136,14 @@ Before publishing: check that no genus is still read live, so that all contribut
 Before charging: replace the live service with our own export (step 4 in the estimate), and check the licences of the common names, which GBIF collects from many checklists.
 
 GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite` (counts for a day, names for 90 days).
+
+### Woods of Friuli Venezia Giulia
+
+- When a single species is on the map, the woods with it among their main trees are drawn as pale areas under the dots. "Trees here" names the wood the
+  point is in.
+- They show **main trees only**: a species scattered in other woods, such as *Fraxinus ornus*, is under-represented, and no area does not mean no tree.
+- The map gives forest types in Italian, not species. `treemaps/import_woods.py` turns the names into species with a list of words, which covers 97% of the
+  area and leaves out what a name does not state. **A botanist should check that list.**
 
 ## Scaling to every tree on the planet
 
