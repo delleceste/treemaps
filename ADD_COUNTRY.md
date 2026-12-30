@@ -49,8 +49,9 @@ So for a European country the work is usually step 2 only.
 2. **Look at a sample** before anything large: one province, its fields, how many areas, how many of them name a species.
 3. **Describe it** as a `Source` in `treemaps/woods_sources.py`: a new `number`, `area` (country code), `region`, `credit` ending in the licence in brackets, `page`,
    `files`, `epsg`, `grid`, `read` and `trees`. Species names must be those GBIF uses. The importer reads shapefiles in zips and 7z archives, and GeoPackages, plain
-   or in a zip; `query` joins the tables of a GeoPackage where the species are in one of their own.
-   `join` does it for a shapefile with a separate table.
+   or in a zip; `query` joins the tables of a GeoPackage where the species are in one of their own;
+   `join` does it for a shapefile with a separate table. For other formats, such as Esri's File Geodatabase, `sql` says what
+   `ogr2ogr` takes from them; neighbouring areas alike in all its columns are made one.
 4. **Load** with `python -m treemaps.import_woods NAME`. Other maps in the file stay. Give the number of woods, and the share of the wooded area with a species.
    For a large country load into a copy of `data/woods.sqlite` first. France took 11 minutes.
 5. **Check**: areas against the official hectares, random points against the original outlines, no gap or doubling at borders, tiles not much over 150 kB zipped (41 of Spain are, up to 354 kB: leaving out the smallest woods would hide up to a third of the area).
@@ -91,6 +92,7 @@ kill $(cat data/service.pid)
 | France | loaded | loaded, 1,679,640 woods. See below |
 | Spain | loaded | loaded, 911,270 woods. See below |
 | Slovakia | loaded | loaded, 458,407 woods. See below |
+| Norway | loaded | described and tried on the whole country, 1,804,297 woods, not in the live file yet. See below |
 | Slovenia | loaded | Doubtful. See below |
 | Hungary | loaded | nothing loaded: the forest map may not be republished. The ministry's ecosystem map is CC BY 4.0 and names some species, but it is a raster and only the user can ask for it. See below |
 | Belarus | loaded | Nothing open. The official map of stands is paid for and may not be passed on. See below |
@@ -140,6 +142,27 @@ kill $(cat data/service.pid)
 - Over 99% of the area names a species. Left out: 5,000 hectares of stands without trees, and forest roads, meadows, water and rock. Woods without a plan, such as those on farmland, are not in the map.
 - Checked: 2,873 points against the original read with GDAL, all with the same species; outlines within 0.2% of the stated hectares; 1.95 million hectares, as in the
   [official report for 2020](https://www.enviroportal.sk/uploads/report/11205.pdf), with 35.9% beech and 21.0% spruce, there 34.6% and 21.8%. 22 tiles exceed 150 kB zipped, up to 341 kB.
+
+### Norway: Skogressurskart SR16 (SR16V), NIBIO
+
+- `python -m treemaps.import_woods norway`: 15 counties, 4.4 GB, File Geodatabases, converted by `ogr2ogr`. Described on
+  <https://kartkatalog.geonorge.no/metadata/27206b9e-4830-4f71-810d-d04c0dc32b59>, with NLOD 1.0. NIBIO's download page (<https://nibio.no/tjenester/nedlasting-av-kartdata>) says: "Alle data
+  som ikke krever passord ved nedlastning kan brukes fritt, og er gjort tilgjengelig av NIBIO under Norsk lisens for offentlige data NLOD ver1.0. Følgende kildetekst må oppgis ved
+  publisering: Kilde: NIBIO."
+- **An estimate, not a survey**: calculated from laser and satellite data and the plots of the national inventory. NIBIO found the main tree right in about 90% of the stands it compared.
+- Stands have a class: dominated by spruce, by pine, by broadleaved trees, mixed conifers, mixed. "Lauv" names no species. In the mixed class a conifer counts from 25% of the stand.
+- "Furu" is *Pinus sylvestris*: *Pinus contorta* covers some 60 km², 0.2% of the pine woods. "Gran" is any spruce (Breidenbach et al. 2021, <https://arxiv.org/abs/2004.07503>). It is
+  *Picea abies* in eastern and southern Norway, in Trøndelag, and in the seven municipalities of Nordland where it is native and dominant (NIBIO Rapport 6/111/2020). In Rogaland, Vestland,
+  Møre og Romsdal, the rest of Nordland, Troms and Finnmark spruce was planted. *Picea sitchensis* has some 5,500 of the 12,900 hectares of spruce in Rogaland, 6,000 of 37,100 in Møre
+  og Romsdal and 13,000 in Nordland (<https://snl.no/sitkagran>), so no species is given there: 4% of the country's spruce woods.
+- The 8.5 million stands average 1.3 hectares. Neighbours of the same class are joined within each municipality. Tried without joining on Vestfold: twice the file, 282 instead of
+  120 kB for the largest tile, zipped, and only 5% of the woods visible at zoom 7 and 44% at zoom 8, instead of 63% and 81%, as the smallest are left out there.
+- Left out: 51,000 hectares felled, where nothing stands. Stands felled in part stay.
+- Checked: 8,493,539 stands in the files, as many by municipality as by file; joined woods within 0.05% of their hectares; 299 of 300 random points in six counties give the class of the
+  original; sixteen known places. The map has 11.4 million hectares of wood, the national inventory 12.1 (SSB table 14591). Spruce 3.38, pine 3.37, broadleaved 4.29 million
+  hectares, against 3.4, 3.6 and 5.2 by the inventory of 2014 to 2018. 30 of 788 stored tiles are over 150 kB zipped, up to 265.
+- Not used: AR5, which is only for members of Norge digitalt, and forestry plans (skogbruksplan), which have to be asked for at Landbruksdirektoratet. Whether they name more
+  species was not seen.
 
 ### Slovenia: stands of the Forest Service (ZGS)
 

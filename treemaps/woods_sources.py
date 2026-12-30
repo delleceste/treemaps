@@ -128,6 +128,7 @@ class Source:
     area: str = "IT"        # the country, as in areas.py
     join: tuple | None = None            # for shapefiles whose trees are in a table of their own: (attribute, URL, name in data/, path -> {attribute: more attributes})
     query: str | None = None             # for GeoPackages with several tables: what to select, {sheet} being the end of the file's name
+    sql: str = ""           # for files that Python cannot read: what ogr2ogr takes from them, before it joins neighbours that are alike
 
 
 def tidy(text):
@@ -421,6 +422,25 @@ def trees_slovakia(name, row):
     return list(dict.fromkeys(SLOVAKIA[code][0] for code in codes if code in SLOVAKIA))
 
 
+# Norway's map knows spruce, pine and broadleaved trees. Its 8.5 million stands are small, so neighbours alike in what is shown are made one, within
+# each municipality (with `objectid AS stand` picked too, each would stay on its own). srhoydem is the mean height: 0 where all was felled. In "blanding"
+# a conifer counts from a quarter of the stand, about what each has at least in "barblanding".
+NORWAY = """SELECT komid, srtreslagsam AS treslag, srtreslagsam = 4 AND gran_prosent >= 25 AS gran, srtreslagsam = 4 AND furu_prosent >= 25 AS furu, geo
+    FROM sr16 WHERE srtreslagsam BETWEEN 1 AND 5 AND srhoydem > 0"""
+NORWAY_COUNTIES = "03 11 15 18 31 32 33 34 39 40 42 46 50 55 56".split()
+NORWAY_KINDS = {1: "Grandominert", 2: "Furudominert", 3: "Barblanding", 4: "Blanding", 5: "Lauvdominert"}
+# "Gran" is any spruce. In practice it is Picea abies in eastern and southern Norway and Trøndelag, and in the seven municipalities of Nordland where it
+# is native and dominant (NIBIO Rapport 6/111/2020, page 22). Elsewhere spruce was planted, along the coast often Picea sitchensis: no species there.
+NORWAY_SPRUCE = {3, 31, 32, 33, 34, 39, 40, 42, 50, 1811, 1813, 1824, 1825, 1826, 1832, 1833}
+
+
+def trees_norway(name, row):
+    spruce = row["treslag"] in (1, 3) or row["gran"]
+    pine = row["treslag"] in (2, 3) or row["furu"]   # Pinus contorta makes 0.2% of the pine woods
+    native = row["komid"] in NORWAY_SPRUCE or row["komid"] // 100 in NORWAY_SPRUCE
+    return ["Picea abies"] * bool(spruce and native) + ["Pinus sylvestris"] * bool(pine)
+
+
 def by_name(trees):
     """For the maps whose species follow from the type alone."""
     return lambda name, row: trees(name)
@@ -510,4 +530,10 @@ SOURCES = dict(
         5514, "S-JTSK_Krovak_East_North", read_slovakia, trees_slovakia, lambda row: float(row["plocha"]) / 1e4, "cp1250", "SK",
         join=("idps", "https://nlcskorg-my.sharepoint.com/:u:/g/personal/islhp_nlcsk_org/IQCmrley4rfSSqFqZzoYy5JJAetmOsVs_B4toczL83ShJfg?e=67rNIK&download=1",
               "sk-opis-2025.zip", stands_slovakia)),
+    norway=Source(
+        13, "Norway", 2026, "Kilde: NIBIO, Skogressurskart SR16, neighbouring stands of a kind joined (NLOD 1.0)",
+        "https://kartkatalog.geonorge.no/metadata/27206b9e-4830-4f71-810d-d04c0dc32b59",
+        [(f"https://kart8.nibio.no/uttak_Download/sr16/{c}_{dict([('18', 25833), ('55', 25833), ('56', 25835)]).get(c, 25832)}_sr16_gdb.zip", f"sr16-{c}.gdb.zip")
+         for c in NORWAY_COUNTIES],
+        3035, "", lambda row: (NORWAY_KINDS[row["treslag"]], ""), trees_norway, area="NO", sql=NORWAY),
 )

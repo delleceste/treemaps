@@ -169,6 +169,27 @@ def geopackage(path, source):
         db.close()
 
 
+def converted(path, source):
+    """A GeoPackage with what source.sql picks from a file that Python cannot read, neighbours alike in all columns made one. Kept for the next time."""
+    out, picked, new = (path.with_suffix(ending) for ending in (".gpkg", ".picked.gpkg", ".new.gpkg"))
+    if not out.exists():
+        run = lambda *args: subprocess.run(["ogr2ogr", *args, "-nln", "areas", "-lco", "GEOMETRY_NAME=geom", "-lco", "SPATIAL_INDEX=NO"], check=True)
+        picked.unlink(missing_ok=True)
+        new.unlink(missing_ok=True)
+        run(picked, path, "-t_srs", f"EPSG:{source.epsg}", "-dialect", "SQLite", "-sql", source.sql)
+        db = sqlite3.connect(picked)
+        kinds = ", ".join(c[1] for c in db.execute("PRAGMA table_info(areas)") if c[1] not in ("fid", "geom"))
+        db.execute(f"CREATE INDEX kinds ON areas({kinds})")   # without it ogr2ogr sorts all outlines in memory, 8 GB for Vestland
+        db.commit()
+        db.close()
+        # One outline that crosses itself would make the union of its whole group empty.
+        run(new, picked, "-explodecollections", "-sql",
+            f"SELECT {kinds}, ST_CollectionExtract(ST_Union(ST_MakeValid(geom)), 3) AS geom FROM areas GROUP BY {kinds}")
+        picked.unlink()
+        new.rename(out)
+    return out
+
+
 def areas_of(source, folder):
     """(attributes, decoder, bytes of the outline) of each area of a source."""
     count, more = 0, {}
@@ -177,7 +198,9 @@ def areas_of(source, folder):
         more = table(fetch(url, folder / name))
     for url, name in source.files:
         path, before = fetch(url, folder / name), count
-        if source.query or name.endswith(".gpkg"):
+        if source.sql:
+            path = converted(path, source)
+        if source.query or path.suffix == ".gpkg":
             for row, geometry in geopackage(path, source):
                 count += 1
                 yield row, gpkg_rings, geometry

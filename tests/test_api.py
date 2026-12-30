@@ -724,7 +724,7 @@ def test_sources_are_told_apart():
     sources = woods_sources.SOURCES.values()
     files = [name for s in sources for _, name in s.files]
     assert len({s.number for s in sources}) == len({s.credit for s in sources}) == len(sources) and len(set(files)) == len(files)
-    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)", "(Licence Ouverte 2.0)")) for s in sources)
+    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)", "(Licence Ouverte 2.0)", "(NLOD 1.0)")) for s in sources)
 
 
 def ring(west, south, east, north, clockwise=True):
@@ -966,6 +966,30 @@ def test_slovakia_joins_the_storeys_of_each_stand(tmp_path):
     assert [slovakia.trees("x", row) for row in rows[:3]] == [["Fagus sylvatica", "Picea abies"], [], ["Fraxinus excelsior", "Quercus robur"]]
     assert not set(woods_sources.SLOVAKIA) & set(woods_sources.SLOVAKIA_GROUPS)
     assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) and "\n" not in slovak for name, slovak in woods_sources.SLOVAKIA.values())
+
+
+def test_norway_names_spruce_only_where_no_other_is_planted():
+    norway = woods_sources.SOURCES["norway"]
+    trees = lambda kind, komid, gran=0, furu=0: norway.trees("x", dict(treslag=kind, komid=komid, gran=gran, furu=furu))
+    assert trees(1, 3403) == trees(1, 301) == trees(1, 1833) == ["Picea abies"] and trees(1, 4601) == trees(1, 1804) == trees(1, 5503) == []
+    assert trees(3, 5001) == ["Picea abies", "Pinus sylvestris"] and trees(3, 1103) == trees(2, 3403) == ["Pinus sylvestris"] and trees(5, 3403) == []
+    assert trees(4, 3403) == [] and trees(4, 3403, gran=1) == ["Picea abies"] and trees(4, 4601, 1, 1) == ["Pinus sylvestris"]
+    assert len(norway.files) == 15 and "/56_25835_" in norway.files[-1][0] and "/18_25833_" in norway.files[3][0]
+
+
+@pytest.mark.skipif(not shutil.which("ogr2ogr"), reason="needs ogr2ogr")
+def test_ogr2ogr_joins_the_neighbours_of_a_kind(tmp_path):
+    square = lambda x, height=90, kind=1: dict(type="Feature", properties=dict(komid=3403, srtreslagsam=kind, gran_prosent=80.0, furu_prosent=20.0, srhoydem=height),
+                                               geometry=dict(type="Polygon", coordinates=[[[x, 60], [x, 60.01], [x + 0.01, 60.01], [x + 0.01, 60], [x, 60]]]))
+    # Two spruce stands side by side, one apart, a pine stand, a felled one.
+    stands = [square(11), square(11.01), square(11.05), square(11.02, kind=2), square(11.03, height=0)]
+    stands.append(square(11.005))   # crosses itself, on both of the first
+    stands[-1]["geometry"]["coordinates"] = [[[11.005, 60.002], [11.015, 60.008], [11.015, 60.002], [11.005, 60.008], [11.005, 60.002]]]
+    (tmp_path / "map.json").write_text(json.dumps(dict(type="FeatureCollection", name="sr16", features=stands)))
+    source = dataclasses.replace(woods_sources.SOURCES["norway"], files=[("", "map.json")],
+                                 sql=woods_sources.NORWAY.replace("geo\n", "geometry\n"))
+    found = sorted((*source.read(row), round(import_woods.outline(source.epsg, (decode, data))[2])) for row, decode, data in import_woods.areas_of(source, tmp_path))
+    assert found == [("Furudominert", "", 62), ("Grandominert", "", 62), ("Grandominert", "", 124)]
 
 
 @pytest.mark.skipif(not shutil.which("bsdtar"), reason="needs bsdtar")

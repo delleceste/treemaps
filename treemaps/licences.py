@@ -25,6 +25,12 @@ LICENCES = {
               'dernière mise à jour de l’« Information » réutilisée. […] Cette mention de paternité ne doit ni conférer un caractère '
               'officiel à la « Réutilisation » de l’« Information », ni suggérer une quelconque reconnaissance ou caution par le « Concédant '
               '», ou par toute autre entité publique, du « Réutilisateur » ou de sa « Réutilisation ».'),
+    "NLOD 1.0": dict(
+        url="https://data.norge.no/nlod/no/1.0", lang="no",
+        terms="Lisenstaker skal navngi lisensgiver slik det blir spesifisert av lisensgiver, og henvise til denne lisensen. Når det er praktisk mulig, "
+              "skal lisenstaker lenke til både denne lisensen og til kilden til informasjonen. […] Er informasjonen endret skal lisenstaker tydelig "
+              "angi at endringer er blitt gjort av lisenstaker. […] Lisenstaker skal ikke bruke informasjonen på en måte som fremstår som villedende, "
+              "og heller ikke fordreie eller uriktig fremstille informasjonen."),
     "ODbL 1.0": dict(
         url="https://opendatacommons.org/licenses/odbl/summary/", lang="en",
         terms="You must attribute any public use of the database, or works produced from the database, in the manner specified in the ODbL."),
