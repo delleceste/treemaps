@@ -56,8 +56,12 @@ What to keep in mind when reading the map:
 - The licence filter works only on GBIF's `adhoc` tiles, which group points into cells: about 28×20 km up to zoom 6,
   4×5 km up to zoom 9, about 1 km after that. **Do not switch to the finer `density` tiles: they ignore the filter without an error.**
 
-Before charging for an app: read [GBIF's terms](https://www.gbif.org/terms) on the live service (not checked), replace the live
-service with our own export (step 4 in the estimate), and check the licences of the common names, which GBIF collects from many checklists.
+[GBIF's terms](https://www.gbif.org/terms) (read 30 December 2026) allow any use of CC0 and CC BY records; CC BY requires crediting the
+sources in the way each publisher specifies. They leave "commercial" undefined for CC BY-NC and note that some would count even a
+site with advertisements, which is why those records are left out altogether.
+
+Before charging for an app: read GBIF's separate data user agreement (linked from the terms, not checked yet), replace the live service
+with our own export (step 4 in the estimate), and check the licences of the common names, which GBIF collects from many checklists.
 
 GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite` (counts for a day, names for 90 days).
 
