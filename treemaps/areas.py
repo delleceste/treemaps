@@ -60,4 +60,19 @@ EUROPE_L3 = (
     "UKR CYP"
 ).split()
 
-AREAS = {"EUROPE": dict(name="Europe", l3=EUROPE_L3, inv=None, bbox=EUROPE_BBOX), **COUNTRIES}
+# Countries outside Europe. An export of its own can be loaded for each.
+ELSEWHERE = {
+    "CN": dict(name="China", l3=["CHC", "CHH", "CHI", "CHM", "CHN", "CHQ", "CHS", "CHT", "CHX"], inv=None, bbox=(73.5, 18.0, 135.1, 53.6)),
+}
+# `region`: which export would hold the area; None where records are only read live. Being native has no meaning for the whole world.
+AREAS = {
+    "WORLD": dict(name="World", l3=None, inv=None, bbox=(-168.0, -48.0, 178.0, 70.0), region=None),
+    "EUROPE": dict(name="Europe", l3=EUROPE_L3, inv=None, bbox=EUROPE_BBOX, region="EUROPE"),
+    **{code: a | dict(region="EUROPE") for code, a in COUNTRIES.items()},
+    **{code: a | dict(region=code) for code, a in ELSEWHERE.items()},
+}
+
+
+def inside(region):
+    """SQL for the records of our own copy that belong to a region."""
+    return f"country = '{region}'" if region in ELSEWHERE else f"country NOT IN ({', '.join(map(repr, ELSEWHERE))})"

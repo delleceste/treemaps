@@ -45,6 +45,20 @@ header input, header select {
 .tree .status { color: var(--c); font-weight: 600; }
 .tree dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; padding: 8px 0; }
 .tree dt { color: var(--ink-2); } .tree dd { margin: 0; }
+.tree .relatives { margin: 8px 0 0; padding: 6px 0 3px; border: solid var(--line); border-width: 1px 0; }
+.tree .range { margin-top: 8px; }
+.tree h4 { margin: 0 0 4px; font-size: 13px; font-weight: 400; color: var(--ink-2); }
+.tree .relatives ul { display: flex; gap: 6px; margin: 0 -10px 0 0; padding: 0 0 4px; list-style: none; overflow-x: auto; overscroll-behavior: contain; }
+.tree .relatives button { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 3px 9px 3px 5px; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; font: inherit; line-height: 1.2; text-align: left; white-space: nowrap; cursor: pointer; }
+.tree .relatives button:hover { background: var(--hover); }
+.tree .relatives .leaf { width: 26px; height: 26px; }
+.tree .relatives small { display: block; color: var(--ink-2); font-size: 12px; }
+.near li button { padding: 4px 0; border: 0; background: none; color: var(--accent); font: inherit; font-style: italic; text-align: left; cursor: pointer; }
+@media (min-width: 800px) {
+  .tree-card .maplibregl-popup-content { max-height: 60dvh; }
+  .tree .relatives ul { display: block; max-height: 150px; overflow: hidden auto; }
+  .tree .relatives button { width: calc(100% - 10px); margin-bottom: 4px; }
+}
 .tree footer { display: flex; gap: 14px; align-items: center; margin-right: -14px; }
 .tree footer button { min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--hover); cursor: pointer; }
 .tree footer a { color: var(--accent); padding: 8px 0; }

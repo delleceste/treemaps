@@ -22,7 +22,7 @@ import zipfile
 
 from pyproj import Transformer
 
-from .areas import COUNTRIES
+from .areas import COUNTRIES, inside
 from .build_data import DATA, fetch, mercator
 from .gbif import API, BASIS, LANGUAGES, LICENCES, Gbif, GbifError
 from .store import Store
@@ -30,7 +30,7 @@ from .surveys import LOOKS_LIKE_SURVEY, SURVEYS
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS exports(key TEXT PRIMARY KEY, doi TEXT, created TEXT, cyprus INTEGER);
-CREATE TABLE IF NOT EXISTS covered(genus TEXT PRIMARY KEY, export TEXT);
+CREATE TABLE IF NOT EXISTS covered(genus TEXT, region TEXT, export TEXT, PRIMARY KEY(genus, region));
 CREATE TABLE IF NOT EXISTS credits(genus TEXT, country TEXT, dataset TEXT, licence TEXT, survey INTEGER, n INTEGER);
 CREATE TABLE IF NOT EXISTS datasets(key TEXT PRIMARY KEY, title TEXT, doi TEXT);
 CREATE TABLE IF NOT EXISTS common_names(species TEXT PRIMARY KEY, it TEXT, en TEXT, de TEXT, fr TEXT, es TEXT);
@@ -88,6 +88,12 @@ def batches(items, size=BATCH):
         yield batch
 
 
+def region_of(sql):
+    """The part of the world an export is about: a country outside Europe, or EUROPE."""
+    found = re.search(r"AND countryCode = '(\w\w)'", sql)
+    return found[1] if found else "EUROPE"
+
+
 def stage(db, rows):
     """Copy the usable rows to the temporary table `staged`; returns (records kept, records left out)."""
     db.execute("CREATE TEMP TABLE staged(genus TEXT, species TEXT, country TEXT, lon REAL, lat REAL, dataset TEXT, licence TEXT, survey INTEGER, n INTEGER, accuracy INTEGER)")
@@ -139,15 +145,27 @@ def load(path, store, key, info, rows, datasets):
     if path.exists():
         shutil.copyfile(path, new)
     db = sqlite3.connect(new)
+    region = region_of(info["request"]["sql"])
     try:
+        if [name for _, name, *_ in db.execute("PRAGMA table_info(covered)")] == ["genus", "export"]:   # made when there was only Europe
+            db.executescript("""ALTER TABLE covered RENAME TO before; CREATE TABLE covered(genus TEXT, region TEXT, export TEXT, PRIMARY KEY(genus, region));
+                                INSERT INTO covered SELECT genus, 'EUROPE', export FROM before; DROP TABLE before;""")
         db.executescript("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA temp_store=FILE; PRAGMA cache_size=-256000; PRAGMA threads=4;" + SCHEMA)
         kept, left_out = stage(db, rows)
+        if "genus IN" not in info["request"]["sql"] and region != "EUROPE":   # all plants were asked for
+            trees = [(g,) for g, in store.rows("SELECT DISTINCT genus FROM species WHERE is_tree")]
+            db.execute("CREATE TEMP TABLE trees(genus TEXT PRIMARY KEY)")
+            db.executemany("INSERT INTO trees VALUES(?)", trees)
+            db.execute("DELETE FROM staged WHERE genus NOT IN (SELECT genus FROM trees)")
+            before, kept = kept, db.execute("SELECT coalesce(sum(n), 0) FROM staged").fetchone()[0]
+            left_out += before - kept
         if not kept:
             raise SystemExit("The export has no usable records; nothing was changed.")
-        stage_inventory(db, store)
+        if region == "EUROPE":
+            stage_inventory(db, store)
         db.execute("CREATE TEMP TABLE loaded AS SELECT DISTINCT genus FROM staged")
-        for table in ("covered", "credits"):
-            db.execute(f"DELETE FROM {table} WHERE genus IN (SELECT genus FROM loaded)")
+        db.execute("DELETE FROM covered WHERE region = ? AND genus IN (SELECT genus FROM loaded)", (region,))
+        db.execute(f"DELETE FROM credits WHERE {inside(region)} AND genus IN (SELECT genus FROM loaded)")
         db.create_function("mx", 1, lambda lon: mercator(lon, 0)[0], deterministic=True)
         db.create_function("my", 1, lambda lat: mercator(0, lat)[1], deterministic=True)
         # n counts the sightings that are not from an inventory: repeated surveys add nothing.
@@ -156,20 +174,20 @@ def load(path, store, key, info, rows, datasets):
         old = {name for _, name, *_ in db.execute("PRAGMA table_info(squares)")}
         if old:
             db.execute(f"""INSERT INTO fresh SELECT genus, species, country, lon, lat, mx, my, surveyed, n, {'accuracy' if 'accuracy' in old else 0}
-                           FROM squares WHERE genus NOT IN (SELECT genus FROM loaded)""")
+                           FROM squares WHERE NOT ({inside(region)} AND genus IN (SELECT genus FROM loaded))""")
             db.execute("DROP TABLE squares")
         db.execute("""INSERT INTO fresh SELECT genus, species, country, lon, lat, mx(lon), my(lat), max(survey), sum(n * (1 - survey)), min(accuracy)
                       FROM staged GROUP BY genus, species, country, lon, lat""")
         db.execute("ALTER TABLE fresh RENAME TO squares")
         db.execute("INSERT INTO credits SELECT genus, country, dataset, licence, survey, sum(n) FROM staged WHERE dataset IS NOT NULL GROUP BY 1,2,3,4,5")
-        db.execute("INSERT INTO covered SELECT genus, ? FROM loaded", (key,))
+        db.execute("INSERT INTO covered SELECT genus, ?, ? FROM loaded", (region, key))
         db.execute("REPLACE INTO exports VALUES(?,?,?,?)", (key, info["doi"], info["created"][:10], "'CY'" in info["request"]["sql"]))
         db.executemany("REPLACE INTO datasets VALUES(?,?,?)", datasets)
         db.execute("DELETE FROM datasets WHERE key NOT IN (SELECT dataset FROM credits)")
         result = dict(records=kept, left_out=left_out)
         result["genera"], = db.execute("SELECT count(*) FROM covered WHERE export = ?", (key,)).fetchone()
         result["squares"], result["surveyed"] = db.execute(
-            "SELECT count(*), sum(surveyed) FROM squares WHERE species != '' AND genus IN (SELECT genus FROM covered WHERE export = ?)", (key,)).fetchone()
+            f"SELECT count(*), sum(surveyed) FROM squares WHERE {inside(region)} AND species != '' AND genus IN (SELECT genus FROM covered WHERE export = ?)", (key,)).fetchone()
         result["to_review"] = [k for k, title in db.execute("SELECT key, title FROM datasets ORDER BY 2") if k not in SURVEYS and LOOKS_LIKE_SURVEY.search(title or "")]
         db.commit()
         db.executescript(INDEXES + "ANALYZE main;")

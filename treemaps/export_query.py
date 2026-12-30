@@ -1,6 +1,6 @@
 """Write the SQL queries that ask GBIF for our own copy of the tree records.
 
-Run:  python -m treemaps.export_query EUROPE docs/gbif-export     (or WORLD)
+Run:  python -m treemaps.export_query EUROPE docs/gbif-export     (or CN, or WORLD)
 
 GBIF accepts 12,000 characters per query, so a long list of genera becomes several files.
 Submit each one at https://www.gbif.org/occurrence/download/sql, then load it with import_gbif.
@@ -9,14 +9,15 @@ Submit each one at https://www.gbif.org/occurrence/download/sql, then load it wi
 import argparse
 from pathlib import Path
 
-from .areas import AREAS
+from .areas import AREAS, ELSEWHERE
 from .build_data import DATA
 from .gbif import BASIS, LICENCES
 from .store import Store, marks
 
 LIMIT = 11_500
 # GBIF puts Cyprus in Asia; import_gbif looks for 'CY' in the query to know that it is included.
-REGIONS = {"EUROPE": "\n  AND (continent = 'EUROPE' OR countryCode = 'CY')", "WORLD": ""}
+REGIONS = {"EUROPE": "\n  AND (continent = 'EUROPE' OR countryCode = 'CY')", "WORLD": "",
+           **{code: f"\n  AND countryCode = '{code}'" for code in ELSEWHERE}}
 
 
 def quoted(values):
@@ -24,7 +25,8 @@ def quoted(values):
 
 
 def query(genera, region):
-    """Records per species, dataset and 0.01 degree cell (about 1 km), with the filters of the live service."""
+    """Records per species, dataset and 0.01 degree cell (about 1 km), with the filters of the live service.
+    Without `genera`, all plants: import_gbif then keeps the genera with trees."""
     return f"""SELECT
   genus,
   species,
@@ -42,8 +44,8 @@ WHERE kingdom = 'Plantae'{REGIONS[region]}
   AND hasGeospatialIssues = FALSE
   AND occurrenceStatus = 'DETECTED'
   AND license IN ({quoted(LICENCES)})
-  AND basisOfRecord IN ({quoted(BASIS)})
-  AND genus IN ({quoted(genera)})
+  AND basisOfRecord IN ({quoted(BASIS)}){f"""
+  AND genus IN ({quoted(genera)})""" if genera else ""}
 GROUP BY genus, species, countryCode, datasetKey, license,
   ROUND(decimalLatitude, 2), ROUND(decimalLongitude, 2)
 """
@@ -74,7 +76,8 @@ def main():
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
     genera = tree_genera(Store(DATA / "trees.sqlite"), args.region)
-    parts = queries(genera, args.region)
+    # China has more tree genera than fit in one query, but few enough open records to ask for all plants at once.
+    parts = [query([], args.region)] if args.region in ELSEWHERE else queries(genera, args.region)
     args.folder.mkdir(parents=True, exist_ok=True)
     for i, sql in enumerate(parts, 1):
         path = args.folder / f"{args.region.lower()}{f'-{i}' if len(parts) > 1 else ''}.sql"
