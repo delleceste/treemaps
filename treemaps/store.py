@@ -4,6 +4,7 @@ import math
 import re
 import sqlite3
 import threading
+from collections import Counter
 from functools import lru_cache
 
 from . import mvt
@@ -29,6 +30,8 @@ class Store:
         self.version = f"{TILE_FORMAT}-{int(records.stat().st_mtime)}" if self.records_uri else None
         self.local = threading.local()
         self.records_tile = lru_cache(maxsize=2000)(self._records_tile)
+        self.resolve = lru_cache(maxsize=20_000)(self._resolve)
+        self.mostly_trees = lru_cache(maxsize=5000)(self._mostly_trees)
 
     def rows(self, sql, args=()):
         if not hasattr(self.local, "db"):
@@ -54,7 +57,7 @@ class Store:
             out.append(dict(genus=genus, family=family, tree_species=n, name_it=it, name_en=en))
         return out
 
-    def resolve(self, name):
+    def _resolve(self, name):
         """(species id, accepted name, is_tree) for a scientific name, or None if absent or ambiguous."""
         plain = re.sub(r"\s*[×]\s*", " ", name).strip()
         genus, _, rest = plain.partition(" ")
@@ -63,6 +66,14 @@ class Store:
                WHERE n.name IN (?, ?)""", (plain, f"{genus} × {rest}"))
         rows = [r for r in rows if r[3]] or rows
         return rows[0][:3] if len({r[0] for r in rows}) == 1 else None
+
+    def _mostly_trees(self, genus):
+        return bool(self.rows("SELECT avg(is_tree) >= 0.5 FROM species WHERE genus = ?", (genus,))[0][0])
+
+    def is_tree(self, name):
+        """Whether the checklist calls the species a tree. For a name it does not have, whether most of the genus are."""
+        found = self.resolve(name)
+        return bool(found[2]) if found else self.mostly_trees(name.partition(" ")[0])
 
     def status(self, species_id, area):
         l3 = AREAS[area]["l3"]
@@ -143,6 +154,46 @@ class Store:
                 a, b, c = out.get(species, (0, 0, 0))
                 out[species] = (a + 1, b + surveyed, c + n)
         return out
+
+    def trees_near(self, lat, lon, km):
+        """Every tree species of our own copy found within km of a point, in most squares first.
+
+        Returns (species, number of squares where any tree was found, commonest country code). Records placed less
+        precisely than the search itself (say, "somewhere in this 10 km square") are left out."""
+        dlat = km / 111.0
+        dlon = dlat / max(math.cos(math.radians(lat)), 0.05)
+        lats = [round(i / 100, 2) for i in range(math.floor((lat - dlat) * 100), math.ceil((lat + dlat) * 100) + 1)]
+        rows = self.rows(
+            f"""SELECT genus, species, country, lon, lat, surveyed, n FROM own.squares
+                WHERE lat IN ({marks(len(lats))}) AND lon BETWEEN ? AND ? AND species != '' AND accuracy <= ?""",
+            (*lats, lon - dlon, lon + dlon, max(km, 2) * 1000))
+        squares, countries, found = set(), Counter(), {}
+        for genus, name, country, x, y, surveyed, n in rows:
+            if distance_km(lat, lon, y, x) > km or not self.is_tree(name):
+                continue
+            squares.add((x, y))
+            countries[country] += 1
+            accepted = self.resolve(name)
+            tree = found.setdefault(accepted[0] if accepted else name, dict(names=Counter(), squares=set(), surveyed=set(), records=0))
+            tree["names"][genus, name] += 1
+            tree["squares"].add((x, y))
+            tree["records"] += n
+            if surveyed:
+                tree["surveyed"].add((x, y))
+        out = []
+        for tree in found.values():   # GBIF may use two names for one species: show the one used most
+            genus, name = min(tree["names"], key=lambda k: (-tree["names"][k], k))
+            out.append(dict(name=name, genus=genus, squares=len(tree["squares"]), surveyed=len(tree["surveyed"]), records=tree["records"]))
+        out.sort(key=lambda t: (-t["squares"], -t["surveyed"], -t["records"], t["name"]))
+        return out, len(squares), countries.most_common(1)[0][0] if countries else None
+
+    def common_names(self, names, lang):
+        """{species: common name} from our own copy; `lang` must be one of gbif.LANGUAGES."""
+        return dict(self.rows(f"SELECT species, {lang} FROM own.common_names WHERE species IN ({marks(len(names))})", names))
+
+    def exports(self):
+        return [dict(doi=doi, created=created) for doi, created in self.rows(
+            "SELECT doi, created FROM own.exports WHERE key IN (SELECT export FROM own.covered) ORDER BY created DESC")]
 
     def credits(self, genus, area):
         """Datasets behind the records, largest first."""

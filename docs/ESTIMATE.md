@@ -35,10 +35,11 @@ whatever software is used. For those, only the native region from the checklist 
 
 One request to GBIF took 11 minutes and gave a 16 MB file. After filtering it holds 4,542,543 records in 684,214 squares
 (species × 1 km × country) from 4,303 datasets. With EU-Forest it loads in 13 seconds, using 163 MB of memory and 138 MB on disk.
-Memory use does not grow with the export.
+Most of the work is done on disk, so memory use stays limited.
 
-The 228 tree genera of Europe have about 50 million usable records. At the same ratio they would take about 1.5 GB, and 150 million
-records about 5 GB. Expect more: rarely recorded species share squares less often.
+The second export, all tree genera of Europe, took GBIF 14 minutes and is a 312 MB file. It holds 50,585,597 records in 16,785,063 squares
+of 225 genera, from 6,690 datasets. It loads in about 4 minutes, using 1.9 GB of memory and 4.4 GB on disk. At the same ratio,
+150 million records would take about 13 GB.
 A GBIF query may have 12,000 characters, so the 228 tree genera of Europe fit in one request and the 4,096 of the world in about six.
 The 0.01 degree grid is the same everywhere, so Europe does not have to be redone.
 
@@ -51,7 +52,7 @@ Effort is for one developer; it is a judgement, not a measurement.
 | 1. Europe | this version | done | any small server, under 1 GB of disk |
 | 2. World, same method | all countries in `areas.py`, search over 4,096 genera, native regions drawn as shaded polygons | 1–2 weeks | the same |
 | 3. More inventories | USA (FIA), then Canada, Australia, Brazil and others, one importer each | 1–2 weeks per country | tens of GB |
-| 4. Own copy of the GBIF tree records | 1 km detail at every zoom; filters by date and quality; duplicates removed; no dependence on GBIF's limits | 1–3 weeks (done for *Quercus* in Europe) | about 5–20 GB |
+| 4. Own copy of the GBIF tree records | 1 km detail at every zoom; filters by date and quality; duplicates removed; no dependence on GBIF's limits | 1–3 weeks (done for Europe) | about 5–20 GB |
 | 5. Modelled ranges | probability maps from climate and soil for the roughly 20,000 species with at least 100 records | 3–6 months, and a botanist to check them | a large machine for days to weeks |
 
 Steps 1 and 2 give nearly all of the breadth. Step 5 is a research project, and the first one whose maps could be *wrong* rather than just incomplete.

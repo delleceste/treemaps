@@ -15,6 +15,8 @@ SURVEYS = {
     "eb97768a-339d-4c1b-bff8-a87e7e016a6d": "Portugal, national forest inventory 2005 (ICNF)",
     "7dccad9d-1339-4a81-9f42-c67d9a897377": "Portugal, national forest inventory 2010 (ICNF)",
     "0fe87daf-ed3c-4544-9d41-e187c408ee71": "Portugal, national forest inventory 2015 (ICNF)",
+    "d59ccafb-251e-46cf-9319-37b58d88e7c5": "Sweden, national forest inventory, current plots (SLU)",
+    "e1a32bea-73df-4b9b-af2e-6e148ab2641b": "Sweden, national forest inventory, discontinued plots (SLU)",
 }
 
 # Titles worth a look when a new export is loaded.

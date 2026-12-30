@@ -27,14 +27,34 @@
 <section id="panel" aria-label="Species">
   <button id="handle" type="button" aria-expanded="true" aria-controls="content"><span id="summary">Loading…</span></button>
   <div id="content">
+    <div class="modes" role="group" aria-label="What to show">
+      <button id="mode-genus" type="button" aria-pressed="true">One genus</button>
+      <button id="mode-place" type="button" aria-pressed="false">Trees here</button>
+    </div>
+    <p id="message" role="status" hidden></p>
+    <div id="by-genus">
     <div class="chips">
       <label><input type="checkbox" id="show-records" checked> <i class="dot"></i> Observations</label>
       <label><input type="checkbox" id="show-inventory" checked> <i class="ring"></i> Forest surveys</label>
       <label><input type="checkbox" id="in-view"> Count only this view</label>
     </div>
-    <p id="message" role="status" hidden></p>
     <ul id="species"></ul>
     <p id="others"></p>
+    </div>
+    <div id="by-place" hidden>
+      <div class="chips">
+        <label>Within <select id="radius">
+          <option value="">auto</option><option value="2">2 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="20">20 km</option>
+        </select></label>
+        <label><input type="checkbox" id="native-only"> Native only</label>
+        <label><input type="checkbox" id="as-list"> As a list</label>
+        <button id="locate" type="button" class="link">My location</button>
+      </div>
+      <p id="place-help"></p>
+      <ul id="cloud"></ul>
+      <ul id="place-list" hidden></ul>
+      <p id="place-note"></p>
+    </div>
     <button id="about-open" type="button" class="link">About the data, and what the map cannot tell you</button>
   </div>
 </section>
@@ -48,10 +68,13 @@
      where people looked. Roads, cities and well-studied regions are over-represented, and <b>an empty area does not mean the
      species is absent</b>. Fossils, botanic gardens, records of trees looked for and not found, and records whose licence forbids
      commercial use (most of iNaturalist) are left out.</p>
-  <p><b>Where the two overlap, the inventory is trusted.</b> For the genera in our own copy (so far <i>Quercus</i>), each species
+  <p><b>Trees here</b> lists every tree species on record around a point, including tall shrubs and planted trees. The larger the name, the
+     more of the surrounding squares it was found in. That separates common from rare, but it also depends on where people looked, so
+     it is not the chance of meeting the tree. Records placed too vaguely for the distance shown are left out.</p>
+  <p><b>Where the two overlap, the inventory is trusted.</b> Each species
      counts once per square of about 1 km, however often it was reported, and a square with an inventory is a ring. Switch the forest
      surveys off to see the other sightings there.</p>
-  <p>The other genera are still read live from GBIF. For them the numbers count reports, not places, a dot covers a cell of about
+  <p>A few genera missing from our own copy are read live from GBIF. For them the numbers count reports, not places, a dot covers a cell of about
      28 × 20 km on a country map, and dots may repeat what the rings show.</p>
   <p><b>Native, introduced, not listed</b> come from Kew's World Checklist. “Not listed” means the checklist does not
      have the species in that area: often a planted tree or a misidentification.</p>

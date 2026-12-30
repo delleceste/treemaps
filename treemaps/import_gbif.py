@@ -6,10 +6,11 @@ Queries come from export_query. Genera already loaded are replaced. The unit is 
 0.01 degrees (about 1 km): a species counts once per square, however often it was reported,
 and official inventories (see surveys.py) outrank other sightings.
 
-Rows are sorted and grouped on disk, so memory use does not grow with the export.
+Rows are sorted and grouped mostly on disk: 20 million of them take about 2 GB of memory.
 """
 
 import argparse
+import asyncio
 import csv
 import io
 import json
@@ -23,18 +24,24 @@ from pyproj import Transformer
 
 from .areas import COUNTRIES
 from .build_data import DATA, fetch, mercator
-from .gbif import API, BASIS, LICENCES
+from .gbif import API, BASIS, LANGUAGES, LICENCES, Gbif, GbifError
 from .store import Store
 from .surveys import LOOKS_LIKE_SURVEY, SURVEYS
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS exports(key TEXT PRIMARY KEY, doi TEXT, created TEXT, cyprus INTEGER);
 CREATE TABLE IF NOT EXISTS covered(genus TEXT PRIMARY KEY, export TEXT);
-CREATE TABLE IF NOT EXISTS squares(genus TEXT, species TEXT, country TEXT, lon REAL, lat REAL, mx REAL, my REAL, surveyed INTEGER, n INTEGER);
 CREATE TABLE IF NOT EXISTS credits(genus TEXT, country TEXT, dataset TEXT, licence TEXT, survey INTEGER, n INTEGER);
 CREATE TABLE IF NOT EXISTS datasets(key TEXT PRIMARY KEY, title TEXT, doi TEXT);
-CREATE INDEX IF NOT EXISTS squares_place ON squares(genus, mx, my, species, country, surveyed, n);
-CREATE INDEX IF NOT EXISTS squares_country ON squares(genus, country, species, surveyed, n, lon, lat);
+CREATE TABLE IF NOT EXISTS common_names(species TEXT PRIMARY KEY, it TEXT, en TEXT, de TEXT, fr TEXT, es TEXT);
+"""
+# `accuracy`: metres within which the best-placed record of the square lies, 0 when precise or not stated.
+SQUARES = """CREATE TABLE {}(genus TEXT, species TEXT, country TEXT, lon REAL, lat REAL, mx REAL, my REAL,
+             surveyed INTEGER, n INTEGER, accuracy INTEGER)"""
+INDEXES = """
+CREATE INDEX squares_place ON squares(genus, mx, my, species, country, surveyed, n);
+CREATE INDEX squares_country ON squares(genus, country, species, surveyed, n, lon, lat);
+CREATE INDEX squares_spot ON squares(lat, lon, genus, species, country, surveyed, n, accuracy);
 CREATE INDEX IF NOT EXISTS credits_genus ON credits(genus, country);
 """
 BATCH = 50_000
@@ -83,7 +90,7 @@ def batches(items, size=BATCH):
 
 def stage(db, rows):
     """Copy the usable rows to the temporary table `staged`; returns (records kept, records left out)."""
-    db.execute("CREATE TEMP TABLE staged(genus TEXT, species TEXT, country TEXT, lon REAL, lat REAL, dataset TEXT, licence TEXT, survey INTEGER, n INTEGER)")
+    db.execute("CREATE TEMP TABLE staged(genus TEXT, species TEXT, country TEXT, lon REAL, lat REAL, dataset TEXT, licence TEXT, survey INTEGER, n INTEGER, accuracy INTEGER)")
     kept = left_out = 0
     for batch in batches(rows):
         good = [r for r in batch if usable(r)]
@@ -91,9 +98,10 @@ def stage(db, rows):
         kept += n
         left_out += sum(int(r["records"]) for r in batch) - n
         if good:
-            db.executemany("INSERT INTO staged VALUES(?,?,?,?,?,?,?,?,?)", (
+            db.executemany("INSERT INTO staged VALUES(?,?,?,?,?,?,?,?,?,?)", (
                 (r.get("genus") or r["species"].partition(" ")[0], r["species"], r["countrycode"], lon, lat,
-                 r["datasetkey"], r["license"], r["datasetkey"] in SURVEYS, int(r["records"]))
+                 r["datasetkey"], r["license"], r["datasetkey"] in SURVEYS, int(r["records"]),
+                 round(float(r.get("bestuncertainty") or 0)))
                 for r, (lon, lat) in zip(good, positions(good))))
     # Without a genus column, records named only to genus are clear only if there is a single genus.
     genera = [g for (g,) in db.execute("SELECT DISTINCT genus FROM staged WHERE genus != ''")]
@@ -107,8 +115,11 @@ def stage(db, rows):
 def stage_inventory(db, store):
     """Add EU-Forest to `staged`, under the names GBIF uses for the same species. n = 0: these are not GBIF records."""
     iso = {a["inv"]: code for code, a in COUNTRIES.items() if a["inv"]}
-    for (genus,) in db.execute("SELECT DISTINCT genus FROM staged").fetchall():
-        names = {s for (s,) in db.execute("SELECT DISTINCT species FROM staged WHERE genus = ? AND species != ''", (genus,))}
+    by_genus = {}
+    for genus, species in db.execute("SELECT DISTINCT genus, species FROM staged").fetchall():
+        by_genus.setdefault(genus, set()).add(species)
+    for genus, names in by_genus.items():
+        names.discard("")
         accepted = {}
         for name in sorted(names, key=lambda n: (n != (store.resolve(n) or (0, ""))[1], n)):  # accepted names first
             if found := store.resolve(name):
@@ -118,7 +129,7 @@ def stage_inventory(db, store):
             if species not in rename:
                 found = store.resolve(species)
                 rename[species] = species if species in names or not found else accepted.get(found[0], species)
-            db.execute("INSERT INTO staged VALUES(?,?,?,?,?,NULL,NULL,1,0)", (genus, rename[species], iso[country], round(lon, 2), round(lat, 2)))
+            db.execute("INSERT INTO staged VALUES(?,?,?,?,?,NULL,NULL,1,0,0)", (genus, rename[species], iso[country], round(lon, 2), round(lat, 2)))
 
 
 def load(path, store, key, info, rows, datasets):
@@ -129,20 +140,29 @@ def load(path, store, key, info, rows, datasets):
         shutil.copyfile(path, new)
     db = sqlite3.connect(new)
     try:
-        db.executescript("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA temp_store=FILE;" + SCHEMA)
+        db.executescript("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA temp_store=FILE; PRAGMA cache_size=-256000; PRAGMA threads=4;" + SCHEMA)
         kept, left_out = stage(db, rows)
         if not kept:
             raise SystemExit("The export has no usable records; nothing was changed.")
         stage_inventory(db, store)
-        for table in ("covered", "squares", "credits"):
-            db.execute(f"DELETE FROM {table} WHERE genus IN (SELECT DISTINCT genus FROM staged)")
+        db.execute("CREATE TEMP TABLE loaded AS SELECT DISTINCT genus FROM staged")
+        for table in ("covered", "credits"):
+            db.execute(f"DELETE FROM {table} WHERE genus IN (SELECT genus FROM loaded)")
         db.create_function("mx", 1, lambda lon: mercator(lon, 0)[0], deterministic=True)
         db.create_function("my", 1, lambda lat: mercator(0, lat)[1], deterministic=True)
         # n counts the sightings that are not from an inventory: repeated surveys add nothing.
-        db.execute("""INSERT INTO squares SELECT genus, species, country, lon, lat, mx(lon), my(lat), max(survey), sum(n * (1 - survey))
+        # The table is written anew, because indexing at the end is much faster than keeping indexes up to date.
+        db.execute(SQUARES.format("fresh"))
+        old = {name for _, name, *_ in db.execute("PRAGMA table_info(squares)")}
+        if old:
+            db.execute(f"""INSERT INTO fresh SELECT genus, species, country, lon, lat, mx, my, surveyed, n, {'accuracy' if 'accuracy' in old else 0}
+                           FROM squares WHERE genus NOT IN (SELECT genus FROM loaded)""")
+            db.execute("DROP TABLE squares")
+        db.execute("""INSERT INTO fresh SELECT genus, species, country, lon, lat, mx(lon), my(lat), max(survey), sum(n * (1 - survey)), min(accuracy)
                       FROM staged GROUP BY genus, species, country, lon, lat""")
+        db.execute("ALTER TABLE fresh RENAME TO squares")
         db.execute("INSERT INTO credits SELECT genus, country, dataset, licence, survey, sum(n) FROM staged WHERE dataset IS NOT NULL GROUP BY 1,2,3,4,5")
-        db.execute("INSERT INTO covered SELECT DISTINCT genus, ? FROM staged", (key,))
+        db.execute("INSERT INTO covered SELECT genus, ? FROM loaded", (key,))
         db.execute("REPLACE INTO exports VALUES(?,?,?,?)", (key, info["doi"], info["created"][:10], "'CY'" in info["request"]["sql"]))
         db.executemany("REPLACE INTO datasets VALUES(?,?,?)", datasets)
         db.execute("DELETE FROM datasets WHERE key NOT IN (SELECT dataset FROM credits)")
@@ -151,8 +171,8 @@ def load(path, store, key, info, rows, datasets):
         result["squares"], result["surveyed"] = db.execute(
             "SELECT count(*), sum(surveyed) FROM squares WHERE species != '' AND genus IN (SELECT genus FROM covered WHERE export = ?)", (key,)).fetchone()
         result["to_review"] = [k for k, title in db.execute("SELECT key, title FROM datasets ORDER BY 2") if k not in SURVEYS and LOOKS_LIKE_SURVEY.search(title or "")]
-        db.execute("ANALYZE main")
         db.commit()
+        db.executescript(INDEXES + "ANALYZE main;")
         db.close()
         new.rename(path)
         return result
@@ -177,6 +197,31 @@ def dataset_list(key):
             return out
 
 
+async def add_common_names(path, store, transport=None):
+    """Fetch the common names of trees that have none yet, so that the service need not ask GBIF. Returns how many failed."""
+    db = sqlite3.connect(path)
+    known = {s for (s,) in db.execute("SELECT species FROM common_names")}
+    names = [s for (s,) in db.execute("SELECT DISTINCT species FROM squares WHERE species != ''") if s not in known and store.is_tree(s)]
+    client = Gbif(path.with_name("gbif-cache.sqlite"), transport)
+
+    async def fetch_one(name):
+        try:
+            key = await client.match(name, "SPECIES")
+            found = await client.common_names(key) if key else {}
+        except GbifError:
+            return None   # tried again at the next import
+        return (name, *(found.get(lang) for lang in LANGUAGES))
+
+    try:
+        rows = await asyncio.gather(*map(fetch_one, names))
+    finally:
+        await client.close()
+    db.executemany(f"INSERT INTO common_names(species, {', '.join(LANGUAGES)}) VALUES(?{',?' * len(LANGUAGES)})", filter(None, rows))
+    db.commit()
+    db.close()
+    return rows.count(None)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("keys", nargs="+", metavar="KEY", help="GBIF download key")
@@ -197,6 +242,9 @@ def main():
         print(key, result)
         for dataset in review:
             print(f"  is this a forest inventory? https://www.gbif.org/dataset/{dataset}  (if so, add it to surveys.py and load again)")
+    print("fetching common names", flush=True)
+    if failed := asyncio.run(add_common_names(DATA / "records.sqlite", store)):
+        print(f"  GBIF did not answer for {failed} species; they will be asked again at the next import")
 
 
 if __name__ == "__main__":

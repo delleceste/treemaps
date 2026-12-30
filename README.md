@@ -3,6 +3,8 @@
 Pick a tree **genus** and an area: every species of the genus appears on one map, each in its own colour,
 with observations (GBIF) next to forest-inventory plots (EU-Forest) and a check against Kew's plant checklist.
 
+Or turn it round: **Trees here** shows every tree species recorded around you, or around a point you tap, as a tag cloud or a list.
+
 It covers Europe, country by country, and opens on *Quercus* in Italy. It is a web service with a JSON API
 and a mobile-friendly page that uses it, so an Android app can use either.
 
@@ -15,11 +17,11 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest -q
 ```
 
-*Quercus* comes from our own copy of the GBIF records (squares of about 1 km, no live requests); other genera are read live.
-To load an export, then restart the service:
+The tree genera of Europe come from our own copy of the GBIF records (squares of about 1 km, no live requests); any other genus is read live.
+To load an export, then restart the service (about 4 minutes, 2 GB of memory and 4.4 GB on disk; needs twice that space while loading):
 
 ```sh
-.venv/bin/python -m treemaps.import_gbif 0026064-261214114630708
+.venv/bin/python -m treemaps.import_gbif 0026188-261214114630708
 ```
 
 To make a new export, log in at <https://www.gbif.org/occurrence/download/sql>, submit `docs/gbif-export/europe.sql` (all 228 tree genera
@@ -42,6 +44,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |
 | `GET /api/v1/genera/{genus}/sources?area=IT` | every dataset to credit, for genera in our own copy |
 | `GET /api/v1/records/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | our own copy as vector tiles |
+| `GET /api/v1/trees?lat=43.77&lon=11.25&lang=it` | every tree species around a point, of any genus; `radius_km` is chosen if left out |
 | `GET /api/v1/near?genus=Quercus&lat=45.65&lon=13.78&radius_km=5` | species recorded around a point |
 | `GET /api/v1/inventory/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | forest plots as vector tiles |
 
@@ -53,7 +56,7 @@ When it is `live`, `layers.records` needs `{key}` replaced with each of a specie
 
 | Source | Used for | Licence |
 |---|---|---|
-| [GBIF](https://www.gbif.org) | observations: our own copy for *Quercus* ([export of 30 December 2026](https://doi.org/10.15468/dl.agwxbs)), live for the rest | only CC0 and CC BY records are used |
+| [GBIF](https://www.gbif.org) | observations: our own copy for 225 genera ([export of 30 December 2026](https://doi.org/10.15468/dl.cmz233)), live for the rest | only CC0 and CC BY records are used |
 | [EU-Forest](https://doi.org/10.1038/sdata.2016.123) | 588,983 inventory records on a 1 km grid | CC0 |
 | [WCVP](https://doi.org/10.34885/egs6-cp24) v16, Kew | accepted names, synonyms, native areas, world-wide | CC BY |
 | [OpenFreeMap](https://openfreemap.org) | background map | OpenStreetMap, ODbL |
@@ -70,6 +73,17 @@ in only 36,577 species-squares). So in our own copy:
 
 `import_gbif` prints datasets that look like inventories but are not listed yet. Check each one before adding it. Compilations that mix an inventory
 with other sources stay with the sightings, such as Andalusia's REDIAM flora, which alone holds 40% of the European oak records.
+
+### Trees here
+
+- A name's size is the part of the surrounding squares, among those with any tree on record, where the species was found. It tells common from rare
+  nearby, but depends on where people looked, so it is **not the chance of meeting the tree**.
+- Without `radius_km` the search widens from 2 to 5, 10 and 20 km, until there are 10 species and the commonest is in at least 5 squares.
+- About 16% of the export's rows are placed no better than within 2 km, for instance at the centre of a 10 km square. A record less precise
+  than the radius is left out here, though it is still on the genus maps.
+- "Tree" is what the WCVP checklist calls one, which includes tall shrubs such as *Viburnum tinus*. For a name the checklist does not have (such as
+  *Platanus hispanica*), it counts if at least half of its genus are trees.
+- Common names are fetched from GBIF once, by `import_gbif`. Of 2,253 species, 1,538 have an English name and 403 an Italian one.
 
 What to keep in mind when reading the map:
 
@@ -96,7 +110,7 @@ The [data user agreement](https://www.gbif.org/terms/data-user) (version of 15 S
 - **Keep the owner's identifier with the data** when passing it on: exports must include `datasetKey`.
 - **Do not disturb GBIF's service** through the API. The cache and the limit of 4 parallel requests are there for that.
 
-Before publishing: bring every genus into our own copy, so that all contributing datasets are listed.
+Before publishing: check that no genus is still read live, so that all contributing datasets are listed.
 Before charging: replace the live service with our own export (step 4 in the estimate), and check the licences of the common names, which GBIF collects from many checklists.
 
 GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite` (counts for a day, names for 90 days).

@@ -22,6 +22,8 @@ const state = {
   hue: new Map(),      // species name -> index in HUES; kept while the species stays listed
   chosen: new Map(),   // species name -> on/off, when the user decided
   solo: null,
+  mode: 'genus',       // or 'place': every tree around a point
+  place: null,         // the last answer about a point
 };
 let request = 0;
 
@@ -74,11 +76,12 @@ function message(text) {
 
 // ---- data ----------------------------------------------------------------
 
-async function load({ frame = false } = {}) {
+async function load({ frame = false, solo = null } = {}) {
   const mine = ++request;
   const query = new URLSearchParams({ area: state.area, lang });
   const inView = $('in-view').checked;
   if (inView) query.set('bbox', visibleBox());
+  if (solo) query.set('limit', 60);   // it may be a rare one
   history.replaceState(null, '', '?' + new URLSearchParams({ genus: state.genus, area: state.area }));
   $('panel').classList.add('busy');
   if (frame) $('summary').textContent = `Loading ${state.genus}…`;
@@ -88,6 +91,7 @@ async function load({ frame = false } = {}) {
     if (data.genus !== state.data?.genus) { state.hue.clear(); state.chosen.clear(); state.solo = null; }
     state.data = data;
     state.genus = data.genus;
+    if (solo) state.solo = solo;
     if (!data.species.some(s => s.name === state.solo)) state.solo = null;
     assignHues(data.species, inView);
     message(data.species.length ? null : `No ${data.genus} recorded here.`);
@@ -139,6 +143,7 @@ function statusText(s) {
 
 function renderList() {
   const d = state.data;
+  if (state.mode !== 'genus') return;
   const scope = $('in-view').checked ? 'this view' : d.area.name;
   $('summary').replaceChildren(el('b', {}, el('em', { textContent: d.genus })), d.source === 'own'
     ? ` in ${scope} · ${fmt.format(d.squares)} squares of 1 km, ${fmt.format(d.surveyed)} surveyed`
@@ -182,7 +187,7 @@ const perCell = ['+', 1, ['*', 0.5, ['log10', ['max', 1, ['get', 'total']]]]];
 const sourceUrls = {};
 
 function syncMap() {
-  const d = state.data;
+  const d = state.mode === 'genus' ? state.data : null;
   const shown = d ? d.species.filter(s => visible(s.name)) : [];
   const live = d?.source === 'live' ? d.layers : {}, own = d?.source === 'own' ? d.layers.squares : null;
   const sightings = $('show-records').checked, surveys = $('show-inventory').checked;
@@ -235,6 +240,7 @@ function syncPoints(id, layer, on, names, colourProperty, paint, kinds) {
 }
 
 map.on('click', async e => {
+  if (state.mode === 'place') { const { lng, lat } = e.lngLat.wrap(); lookAround(lng, lat); return; }
   if (!state.data) return;
   const { lng, lat } = e.lngLat.wrap();
   const kmPerPixel = 156.543 * Math.cos(lat * Math.PI / 180) / 2 ** (map.getZoom() + 1);
@@ -258,10 +264,155 @@ map.on('click', async e => {
 
 let settle;
 map.on('moveend', () => {
-  if (!$('in-view').checked) return;
+  if (!$('in-view').checked || state.mode !== 'genus') return;
   clearTimeout(settle);
   settle = setTimeout(load, 500);
 });
+
+// ---- trees here ----------------------------------------------------------
+
+const CLOUD = 60;   // more names than this are only in the list
+const marker = new maplibregl.Marker({ color: dark ? '#84b9f3' : '#1b64be' });
+let placeRequest = 0, point = null;   // point: [lon, lat] last asked about
+
+function setMode(mode) {
+  if (mode === state.mode) return;
+  state.mode = mode;
+  for (const m of ['genus', 'place']) {
+    $(`mode-${m}`).ariaPressed = String(m === mode);
+    $(`by-${m}`).hidden = m !== mode;
+  }
+  message(null);
+  document.querySelectorAll('.maplibregl-popup-close-button').forEach(b => b.click());
+  mapReady.then(() => { syncMap(); drawPlace(); });
+}
+
+function circle([lon, lat], km) {
+  const ring = Array.from({ length: 65 }, (_, i) => {
+    const a = i / 32 * Math.PI, dy = km / 111.2;
+    return [lon + dy * Math.cos(a) / Math.cos(lat * Math.PI / 180), lat + dy * Math.sin(a)];
+  });
+  return { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring] } };
+}
+
+function drawPlace() {
+  const on = state.mode === 'place' && point;
+  if (on) marker.setLngLat(point).addTo(map); else marker.remove();
+  const data = { type: 'FeatureCollection', features: on && state.place ? [circle([state.place.lon, state.place.lat], state.place.radius_km)] : [] };
+  if (map.getSource('place')) { map.getSource('place').setData(data); return; }
+  map.addSource('place', { type: 'geojson', data });
+  const color = dark ? '#84b9f3' : '#1b64be';
+  map.addLayer({ id: 'place-fill', source: 'place', type: 'fill', paint: { 'fill-color': color, 'fill-opacity': 0.08 } });
+  map.addLayer({ id: 'place-line', source: 'place', type: 'line', paint: { 'line-color': color, 'line-width': 2 } });
+}
+
+async function lookAround(lon, lat, { frame = false } = {}) {
+  const mine = ++placeRequest;
+  point = [lon, lat];
+  $('panel').classList.add('busy');
+  $('summary').textContent = 'Looking for trees…';
+  message(null);
+  try {
+    const query = new URLSearchParams({ lat: lat.toFixed(3), lon: lon.toFixed(3), lang });
+    if ($('radius').value) query.set('radius_km', $('radius').value);
+    const place = await api(`trees?${query}`);
+    if (mine !== placeRequest) return;
+    state.place = place;
+  } catch (e) {
+    if (mine !== placeRequest) return;
+    state.place = null;
+    message(e.message);
+  } finally {
+    if (mine === placeRequest) $('panel').classList.remove('busy');
+  }
+  if (state.mode !== 'place') return;
+  renderPlace();
+  await mapReady;
+  drawPlace();
+  if (frame && state.place) {
+    const [ring] = circle(point, state.place.radius_km).geometry.coordinates;
+    map.fitBounds([Math.min(...ring.map(p => p[0])), Math.min(...ring.map(p => p[1])), Math.max(...ring.map(p => p[0])), Math.max(...ring.map(p => p[1]))], { duration: 600 });
+  }
+}
+
+const foundIn = (s, d) => `found in ${fmt.format(s.squares)} of ${fmt.format(d.squares)} squares${s.surveyed ? `, ${fmt.format(s.surveyed)} surveyed` : ''}`;
+
+function renderPlace() {
+  const d = state.place, asList = $('as-list').checked;
+  $('cloud').hidden = asList;
+  $('place-list').hidden = !asList;
+  if (!d) {
+    $('summary').textContent = 'Trees here';
+    for (const id of ['cloud', 'place-list', 'place-help', 'place-note']) $(id).replaceChildren();
+    return;
+  }
+  const listed = d.species.filter(s => !$('native-only').checked || s.status === 'native');
+  $('summary').replaceChildren(el('b', { textContent: `${fmt.format(listed.length)} tree species` }), ` recorded within ${d.radius_km} km`);
+  $('place-help').replaceChildren(...(listed.length ? [
+    asList ? '' : 'Larger: found in more of the 1 km squares around. ',
+    el('b', { className: 'native', textContent: 'Native' }), ', ', el('b', { className: 'introduced', textContent: 'introduced' }),
+    ` or not listed in ${d.area.name}. Tap a name for its map, or the map to look elsewhere.`,
+  ] : ['Nothing on record. That does not prove there are no trees: tap the map to look elsewhere, or choose a larger distance.']));
+
+  const top = Math.max(...listed.map(s => s.share));
+  const byName = new Intl.Collator(lang).compare;
+  // Two species can share a common name; the one found more often gets it.
+  const plain = s => s.common_name && d.species.find(o => o.common_name === s.common_name) === s ? s.common_name : null;
+  const label = s => plain(s) ?? s.name;
+  $('cloud').replaceChildren(...listed.slice(0, CLOUD).sort((a, b) => byName(label(a), label(b))).map(s => {
+    const tag = el('button', { type: 'button', className: s.status, title: `${s.name}: ${foundIn(s, d)}` },
+      plain(s) ?? el('em', { textContent: s.name }));
+    tag.style.fontSize = `${(13 + 21 * s.share / top).toFixed(1)}px`;
+    tag.onclick = () => showSpecies(s);
+    return el('li', {}, tag);
+  }));
+  $('place-list').replaceChildren(...listed.map(s => {
+    const status = { native: 'native', introduced: 'introduced', unlisted: `not listed for ${d.area.name}`, unknown: 'name not in the checklist' }[s.status];
+    const pick = el('button', { type: 'button', className: 'pick', title: 'Show its map' },
+      el('em', { textContent: s.name }), el('small', { textContent: [s.common_name, status].filter(Boolean).join(' · ') }));
+    pick.onclick = () => showSpecies(s);
+    return el('li', {}, pick, el('span', { className: 'counts' }, el('b', { textContent: `${fmt.format(s.squares)} of ${fmt.format(d.squares)}` }),
+      s.surveyed ? `${fmt.format(s.surveyed)} surveyed` : null));
+  }));
+  const notes = [];
+  if (!asList && listed.length > CLOUD) notes.push(`${fmt.format(listed.length - CLOUD)} rarer species are only in the list.`);
+  if (d.checklist_note) notes.push(`Native status is for ${d.checklist_note} as a whole.`);
+  $('place-note').textContent = notes.join(' ');
+  $('sources').replaceChildren(...d.attribution.map(a =>
+    el('li', {}, el('a', { href: a.url, target: '_blank', rel: 'noopener', textContent: a.name }), `: ${a.what}`)));
+}
+
+function showSpecies(s) {
+  state.genus = s.genus;
+  state.area = state.place.area.code;
+  $('area').value = state.area;
+  $('in-view').checked = false;
+  input.value = s.genus;
+  $('content').scrollTop = 0;
+  setMode('genus');
+  loadGenera();
+  load({ solo: s.name });
+}
+
+function locate() {
+  const middle = why => {
+    const { lng, lat } = map.getCenter().wrap();
+    lookAround(lng, lat, { frame: true }).then(() => { if (state.mode === 'place') message(`${why} Showing the middle of the map: tap it to choose a place.`); });
+  };
+  if (!window.isSecureContext) return middle('Your location is available only over HTTPS.');
+  if (!navigator.geolocation) return middle('Your location is not available.');
+  $('summary').textContent = 'Finding you…';
+  navigator.geolocation.getCurrentPosition(
+    p => { if (state.mode === 'place') lookAround(p.coords.longitude, p.coords.latitude, { frame: true }); },
+    () => { if (state.mode === 'place') middle('Your location is not available.'); },
+    { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 });
+}
+
+$('mode-genus').onclick = () => { setMode('genus'); if (state.data) renderList(); else load({ frame: true }); };
+$('mode-place').onclick = () => { setMode('place'); if (state.place) renderPlace(); else locate(); };
+$('locate').onclick = locate;
+$('radius').onchange = () => { if (point) lookAround(...point, { frame: true }); };
+$('native-only').onchange = $('as-list').onchange = renderPlace;
 
 // ---- controls ------------------------------------------------------------
 
@@ -287,6 +438,7 @@ function choose(genus) {
   input.value = genus;
   input.blur();
   state.genus = genus;
+  setMode('genus');
   load({ frame: true });
 }
 
@@ -312,7 +464,7 @@ input.onkeydown = e => {
 async function loadGenera() {
   try { state.genera = await api(`genera?area=${state.area}`); } catch { state.genera = []; }
 }
-$('area').onchange = () => { state.area = $('area').value; $('in-view').checked = false; loadGenera(); load({ frame: true }); };
+$('area').onchange = () => { state.area = $('area').value; $('in-view').checked = false; setMode('genus'); loadGenera(); load({ frame: true }); };
 $('in-view').onchange = () => load();
 $('show-records').onchange = $('show-inventory').onchange = async () => { await mapReady; syncMap(); };
 $('handle').onclick = () => {

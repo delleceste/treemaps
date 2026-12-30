@@ -1,3 +1,4 @@
+import asyncio
 import json
 import os
 import random
@@ -253,6 +254,76 @@ def test_near_uses_own_copy(own, fake):
     d = own.get("/api/v1/near", params=dict(genus="Quercus", lat=43.0, lon=11.0, radius_km=3, area="IT")).json()
     assert {s["name"]: (s["squares"], s["surveyed"]) for s in d["species"]} == {"Quercus ilex": (1, 1), "Quercus conferta": (1, 1)}
     assert not any(q.url.path.endswith("occurrence/search") for q in fake.requests)
+
+
+def trees(client, **params):
+    r = client.get("/api/v1/trees", params=dict(lat=43.0, lon=11.0, lang="it") | params)
+    assert r.status_code == 200, r.text
+    return r.json(), {t["name"]: t for t in r.json()["species"]}
+
+
+def test_trees_around_a_point(own, fake):
+    fake.requests.clear()
+    data, rows = trees(own, radius_km=2)
+    assert data["squares"] == 1 and data["area"]["code"] == "IT" and data["radius_km"] == 2
+    assert {n: (t["squares"], t["surveyed"], t["share"], t["status"]) for n, t in rows.items()} == {
+        "Quercus ilex": (1, 1, 1, "native"), "Quercus conferta": (1, 1, 1, "native")}
+    assert data["attribution"][0]["url"] == "https://doi.org/10.15468/dl.test"
+    assert fake.requests == []  # never asks GBIF
+
+
+def test_trees_widens_until_enough_is_found(own, monkeypatch):
+    assert trees(own)[0]["radius_km"] == 20  # only two species exist here
+    monkeypatch.setattr(service, "ENOUGH_SPECIES", 2)
+    assert trees(own)[0]["radius_km"] == 20  # and each in a single square
+    monkeypatch.setattr(service, "ENOUGH_SQUARES", 1)
+    assert trees(own)[0]["radius_km"] == 2
+    nothing, _ = trees(own, lat=10, lon=-150)
+    assert (nothing["species"], nothing["squares"], nothing["area"]["code"]) == ([], 0, "EUROPE")
+    assert own.get("/api/v1/trees", params=dict(lat=43, lon=11, radius_km=500)).status_code == 422
+
+
+def test_trees_needs_our_own_copy(client):
+    assert client.get("/api/v1/trees", params=dict(lat=43, lon=11)).status_code == 503
+
+
+def test_trees_joins_synonyms_and_skips_what_is_vague_or_no_tree(client, tmp_path):
+    db = sqlite3.connect(tmp_path / "trees.sqlite")
+    db.execute("INSERT INTO species VALUES(60, 'Rosa', 'Rosa canina', 'Rosaceae', 'shrub', 0)")
+    db.execute("INSERT INTO names VALUES('Rosa canina', 60, 1)")
+    db.commit()
+    db.close()
+    use_own_copy(tmp_path, [
+        world_row("Quercus conferta", 44.0, 11.0), world_row("Quercus conferta", 44.01, 11.0),
+        world_row("Quercus frainetto", 44.0, 11.0), world_row("Quercus frainetto", 44.0, 11.01),   # the same species
+        world_row("Quercus nova", 44.0, 11.0),                                                     # not in the checklist, but an oak
+        world_row("Quercus libani", 44.0, 11.0, bestuncertainty="7071"),                           # somewhere in a 10 km square
+        world_row("Rosa canina", 44.0, 11.0, genus="Rosa"),
+    ])
+    data, rows = trees(client, lat=44.0, lon=11.0, radius_km=5)
+    assert {n: t["squares"] for n, t in rows.items()} == {"Quercus conferta": 3, "Quercus nova": 1}
+    assert rows["Quercus nova"]["status"] == "unknown" and data["squares"] == 3
+    assert "Quercus libani" in trees(client, lat=44.0, lon=11.0, radius_km=10)[1]
+
+
+def test_common_names_are_fetched_once_and_retried_after_a_failure(own, tmp_path):
+    def add(gbif_server):
+        return asyncio.run(import_gbif.add_common_names(tmp_path / "records.sqlite", service.app.state.store, httpx.MockTransport(gbif_server)))
+    (tmp_path / "gbif-cache.sqlite").rename(tmp_path / "old-cache.sqlite")
+    assert add(lambda request: httpx.Response(400)) > 0
+    fresh = FakeGbif()
+    assert add(fresh) == 0 and fresh.requests
+    assert trees(own, radius_km=2)[1]["Quercus ilex"]["common_name"] == "leccio"
+    assert trees(own, radius_km=2, lang="de")[1]["Quercus ilex"]["common_name"] is None
+    again = FakeGbif()
+    assert add(again) == 0 and again.requests == []
+
+
+def test_an_import_keeps_the_other_genera(own, tmp_path):
+    use_own_copy(tmp_path, [world_row("Fagus sylvatica", 44.0, 11.0, genus="Fagus")])
+    db = sqlite3.connect(tmp_path / "records.sqlite")
+    assert db.execute("SELECT genus, sum(n) FROM squares WHERE n > 0 GROUP BY 1").fetchall() == [("Fagus", 1), ("Quercus", 67)]
+    db.close()
 
 
 def test_own_copy_credits_every_dataset(own):

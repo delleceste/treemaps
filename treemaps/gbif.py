@@ -116,14 +116,22 @@ class Gbif:
         d = await self.get(f"species/{key}", ttl=90 * DAY)
         return d.get("canonicalName") or d["scientificName"]
 
+    async def common_names(self, key):
+        """{language: the common name most sources agree on}, for the languages that have one."""
+        d = await self.get(f"species/{key}/vernacularNames", [("limit", 300)], 90 * DAY)
+        out = {}
+        for lang, code in LANGUAGES.items():
+            names = Counter(r["vernacularName"].strip().lower() for r in d["results"] if r.get("language") == code)
+            if names:
+                out[lang] = names.most_common(1)[0][0]
+        return out
+
     async def common_name(self, key, lang):
-        """The common name most sources agree on; None when there is none, or GBIF fails."""
+        """None when there is no common name, or GBIF fails."""
         try:
-            d = await self.get(f"species/{key}/vernacularNames", [("limit", 300)], 90 * DAY)
+            return (await self.common_names(key)).get(lang)
         except GbifError:
             return None
-        names = Counter(r["vernacularName"].strip().lower() for r in d["results"] if r.get("language") == LANGUAGES[lang])
-        return names.most_common(1)[0][0] if names else None
 
 
 def tile_url(where):

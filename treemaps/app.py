@@ -25,6 +25,10 @@ ATTRIBUTION = [
     dict(name="WCVP v16, Royal Botanic Gardens, Kew (CC BY)", url="https://doi.org/10.34885/egs6-cp24", what="native ranges and names"),
 ]
 
+# Radii tried in turn around a point, until there are enough species, and the commonest is in enough squares to tell common
+# from rare. The data is in squares of about 1 km, so a smaller radius makes no sense.
+RADII, ENOUGH_SPECIES, ENOUGH_SQUARES = (2, 5, 10, 20), 10, 5
+
 Area = Annotated[str, Query(description="EUROPE or an ISO country code, see /api/v1/areas")]
 Lang = Literal["it", "en", "de", "fr", "es"]
 
@@ -69,6 +73,10 @@ def parse_bbox(text):
     if not (-180 <= w < e <= 180 and -90 <= s < n <= 90):
         raise HTTPException(422, "bbox must be west,south,east,north in degrees")
     return w, s, e, n
+
+
+def export_credit(export):
+    return dict(name=f"GBIF.org ({export['created']}) and its data publishers (CC0, CC BY)", url=f"https://doi.org/{export['doi']}", what="occurrence records")
 
 
 async def merge(request, area, counts, inventory, limit, lang):
@@ -180,7 +188,7 @@ async def species(
         squares = store.squares(genus, area, box)
         rows, others = await own_rows(request, area, squares, limit, lang)
         tiles = f"/api/v1/records/{{z}}/{{x}}/{{y}}.mvt?genus={genus}&area={area}&v={store.version}"
-        credit = dict(name=f"GBIF.org ({export['created']}) and its data publishers (CC0, CC BY)", url=f"https://doi.org/{export['doi']}", what="occurrence records")
+        credit = export_credit(export)
         return answer | dict(
             source="own",
             squares=sum(s[0] for s in squares.values()),
@@ -250,6 +258,40 @@ async def near(
     counts, total = await client.species_counts(key, [("geoDistance", f"{lat:.3f},{lon:.3f},{radius_km:g}km")]) if key else ({}, 0)
     rows, others = await merge(request, area, counts, store.inventory_near(genus, lat, lon, radius_km), 15, lang)
     return dict(genus=genus, lat=lat, lon=lon, radius_km=radius_km, source="live", records=total, species=rows, others=others)
+
+
+@app.get("/api/v1/trees")
+def trees(
+    request: Request,
+    lat: Annotated[float, Query(ge=-90, le=90)],
+    lon: Annotated[float, Query(ge=-180, le=180)],
+    radius_km: Annotated[float | None, Query(ge=1, le=20, description="leave out to widen the search until enough is found")] = None,
+    lang: Lang = "en",
+):
+    """Every tree species recorded around a point, of any genus, from our own copy only.
+
+    `share` is the part of the squares (about 1 km, with any tree on record) where the species was found. It tells common
+    from rare nearby, but it depends on where people looked: it is not the chance of meeting the tree."""
+    store = request.app.state.store
+    if not store.records_uri:
+        raise HTTPException(503, "This needs our own copy of the records: see import_gbif in the README")
+    for km in [radius_km] if radius_km else RADII:
+        found, squares, country = store.trees_near(lat, lon, km)
+        if len(found) >= ENOUGH_SPECIES and found[0]["squares"] >= ENOUGH_SQUARES:
+            break
+    area = country if country in AREAS else "EUROPE"
+    common = store.common_names([t["name"] for t in found], lang)
+    for tree in found:
+        accepted = store.resolve(tree["name"])
+        tree |= dict(
+            share=round(tree["squares"] / squares, 4),
+            common_name=common.get(tree["name"]),
+            accepted_name=accepted[1] if accepted else None,
+            status=store.status(accepted[0], area) if accepted else "unknown",
+        )
+    credits = [export_credit(e) for e in store.exports()]
+    return dict(lat=lat, lon=lon, radius_km=km, area=dict(code=area, name=AREAS[area]["name"]), checklist_note=AREAS[area].get("coarse"),
+                squares=squares, species=found, attribution=[*credits, *ATTRIBUTION])
 
 
 def tile(request, draw, z, x, y, genus, area):
