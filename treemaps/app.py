@@ -330,6 +330,25 @@ def trees(
                 squares=squares, species=found, wood=wood, layers=dict(leaves=leaf_layer(store)), attribution=[*credits, *ATTRIBUTION, *wood_credits])
 
 
+@app.get("/api/v1/tree")
+def tree(
+    request: Request,
+    name: Annotated[str, Query(max_length=100, description="a species as the other answers name it")],
+    lat: Annotated[float, Query(ge=-90, le=90)],
+    lon: Annotated[float, Query(ge=-180, le=180)],
+):
+    """One tree species: its names, family and form, how many 1 km squares have it in each country (`countries`), and in `here` its records in
+    the square around the point, or null. `status` is for the country of that square, or for Europe."""
+    store = request.app.state.store
+    if not store.records_uri:
+        raise HTTPException(503, "This needs our own copy of the records: see import_gbif in the README")
+    found = store.tree(name, lat, lon)
+    if not found:
+        raise HTTPException(404, f"No records of {name!r}")
+    area = found["here"]["country"] if found["here"] and found["here"]["country"] in AREAS else "EUROPE"
+    return found | dict(status=store.status_in(name, area), area=dict(code=area, name=AREAS[area]["name"]), checklist_note=AREAS[area].get("coarse"))
+
+
 def tile(request, draw, z, x, y, genus, area):
     if not (0 <= z <= 14 and 0 <= x < 2**z and 0 <= y < 2**z):
         raise HTTPException(404, "No such tile")

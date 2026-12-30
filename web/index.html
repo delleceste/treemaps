@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div id="map"></div>
@@ -62,6 +62,7 @@
     <button id="about-open" type="button" class="link">About the data, and what the map cannot tell you</button>
   </div>
 </section>
+<p id="hint" role="status" hidden></p>
 <button id="restore" type="button" title="Show the panel"></button>
 
 <dialog id="about">
@@ -76,7 +77,7 @@
   <p><b>Pale areas</b>, when a single species is on the map, are woods where it is one of the main trees. They come from the official
      forest-type map of Friuli Venezia Giulia, so there are none elsewhere, and trees scattered in other woods are not shown.</p>
   <p><b>Trees here</b> lists every tree species on record around a point, including tall shrubs and planted trees. The larger the name, the
-     more of the surrounding squares it was found in. That separates common from rare, but it also depends on where people looked, so
+     more of the surrounding squares it was found in. Tap a leaf on the map for details of that tree. To move the area, press and hold the map, or right-click it. That separates common from rare, but it also depends on where people looked, so
      it is not the chance of meeting the tree. Records placed too vaguely for the distance shown are left out.</p>
   <p><b>Leaves</b> appear on the map as you zoom in. Each stands for its surroundings: the larger it is, the more of the 1 km squares around have the
      species on record. Zoom in and it splits into smaller areas, with room for rarer species. They show the kind of leaf a genus has, and are not
@@ -98,6 +99,6 @@
 </dialog>
 
 <noscript>This map needs JavaScript.</noscript>
-<script type="module" src="app.js?v=5"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>

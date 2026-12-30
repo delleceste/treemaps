@@ -302,6 +302,18 @@ def test_leaves_are_larger_where_denser_and_rare_ones_come_with_zoom():
     assert min(size for name, size in seen[13].items()) > min(rare)   # fewer squares around, so each counts for more
 
 
+def test_details_of_one_tree(own):
+    ask = lambda **q: own.get("/api/v1/tree", params=dict(name="Quercus ilex", lat=44.003, lon=10.997) | q)
+    d = ask().json()
+    assert (d["name"], d["genus"], d["family"], d["lifeform"], d["status"]) == ("Quercus ilex", "Quercus", "Fagaceae", "tree", "native")
+    assert d["here"] == dict(country="IT", surveyed=False, records=7) and d["area"]["code"] == "IT"
+    assert d["countries"]["IT"] == 4 and d["squares"] == sum(d["countries"].values())
+    assert ask(lat=43.0, lon=11.0).json()["here"]["surveyed"] is True
+    assert ask(lat=50, lon=8).json()["here"] is None and ask(lat=50, lon=8).json()["area"]["code"] == "EUROPE"
+    assert ask(name="Quercus conferta").json()["accepted_name"] == "Quercus frainetto"
+    assert ask(name="Nonsense alba").status_code == 404
+
+
 def test_leaves_need_our_own_copy(client):
     assert client.get("/api/v1/leaves/12/2173/1482.mvt").status_code == 404
 

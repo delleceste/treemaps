@@ -374,7 +374,11 @@ function syncPoints(id, layer, on, names, colourProperty, paint, kinds) {
 }
 
 map.on('click', async e => {
-  if (state.mode === 'place') { const { lng, lat } = e.lngLat.wrap(); remember('last-tap', [lng, lat]); lookAround(lng, lat); return; }
+  const open = card?.isOpen();   // this tap closes it
+  if (press.done) { press.done = false; return; }   // the end of a long press
+  const leaf = leafAt(e.point);
+  if (leaf) { showTree(leaf); return; }
+  if (state.mode === 'place') { if (!open) hint('Press and hold to move the area here'); return; }
   if (!state.data) return;
   const { lng, lat } = e.lngLat.wrap();
   const kmPerPixel = 156.543 * Math.cos(lat * Math.PI / 180) / 2 ** (map.getZoom() + 1);
@@ -396,6 +400,69 @@ map.on('click', async e => {
   popup.setLngLat(e.lngLat);   // re-anchor now that the size is known
 });
 
+// ---- one tree ------------------------------------------------------------
+
+let card = null;   // the popup about a tapped leaf
+
+// The leaf, or name of one, at a point of the screen, as { name, size, at }. A finger may miss it a little.
+function leafAt({ x, y }) {
+  const layers = ['leaves', 'leaf-names'].filter(id => map.getLayer(id));
+  if (!layers.length) return null;
+  const off = at => { const p = map.project(at); return Math.hypot(p.x - x, p.y - y); };
+  // Leaves of one species and size in a tile come as a single feature with several points: the nearest is meant.
+  const nearest = found => found.flatMap(({ properties: { species: name, size }, geometry: { type, coordinates } }) =>
+    (type === 'Point' ? [coordinates] : coordinates).map(at => ({ name, size, at }))).sort((a, b) => off(a.at) - off(b.at))[0];
+  const reach = 12;
+  return nearest(map.queryRenderedFeatures([x, y], { layers }).slice(0, 1))
+    ?? nearest(map.queryRenderedFeatures([[x - reach, y - reach], [x + reach, y + reach]], { layers })) ?? null;
+}
+
+async function showTree({ name, size, at: [lon, lat] }) {
+  const box = el('div', { className: 'tree' }, el('h3', { textContent: name }), el('p', { textContent: 'Looking…' }));
+  const popup = card = new maplibregl.Popup({ maxWidth: '300px', offset: size / 2 + 2, padding: framing(), className: 'tree-card' })
+    .setLngLat([lon, lat]).setDOMContent(box).addTo(map);
+  let d;
+  try {
+    d = await api('tree?' + new URLSearchParams({ name, lat: lat.toFixed(4), lon: lon.toFixed(4) }));
+  } catch (e) {
+    box.lastChild.textContent = e.message;
+    return;
+  }
+  const near = state.mode === 'place' && state.place?.species.find(s => s.name === name), n = d.here?.records ?? 0;
+  const squares = c => `${fmt.format(c)} square${c === 1 ? '' : 's'}`;
+  const status = { native: `Native in ${d.area.name}`, introduced: `Introduced in ${d.area.name}`, unlisted: `Not listed for ${d.area.name}`, unknown: 'Name not in the checklist' }[d.status];
+  const facts = [
+    ['In the checklist', d.accepted_name && d.accepted_name !== name ? d.accepted_name : null],
+    ['In this 1 km square', d.here && [n && `${fmt.format(n)} observation${n === 1 ? '' : 's'}`, d.here.surveyed && 'forest survey'].filter(Boolean).join(', ')],
+    ['In your area', near && `${fmt.format(near.squares)} of ${squares(state.place.squares)} within ${state.place.radius_km} km`],
+    [d.area.name, d.area.code !== 'EUROPE' && squares(d.countries[d.area.code] ?? 0)],
+    ['Europe', squares(d.squares)],
+  ].filter(([, value]) => value);
+  const link = (text, href) => el('a', { textContent: text, href, target: '_blank', rel: 'noopener' }), query = encodeURIComponent(name);
+  const only = el('button', { type: 'button', textContent: 'Show only this tree' });
+  only.onclick = () => {
+    popup.remove();
+    if (state.mode === 'place') showSpecies(near || { name, genus: d.genus, countries: [d.here?.country ?? 'EUROPE'] }, { frame: Boolean(near) });
+    else { state.solo = name; renderList(); syncMap(); }
+  };
+  const plain = d.common_names[lang] ?? d.common_names.en, kind = [d.family, d.lifeform].filter(Boolean).join(', ');
+  box.classList.add(d.status);
+  box.replaceChildren(el('header', {}, leafIcon(name), el('div', {}, el('h3', { textContent: name }),
+    plain ? el('p', { textContent: plain }) : null, kind ? el('p', { className: 'kind', textContent: kind }) : null,
+    el('p', { className: 'status', textContent: status }))),
+    el('dl', {}, ...facts.flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })])),
+    el('footer', {}, state.mode === 'genus' && state.solo === name ? null : only, link('Wikipedia', `https://${lang}.wikipedia.org/w/index.php?search=${query}`), link('GBIF', `https://www.gbif.org/species/search?q=${query}`)));
+  popup.setLngLat([lon, lat]);   // re-anchor now that the size is known
+  if (popup.isOpen()) uncover(popup.getElement().getBoundingClientRect());
+}
+
+// Moves the map a little if the header or the panel would cover part of a card.
+function uncover(r) {
+  const f = framing(), low = Math.max(0, r.bottom - (innerHeight - f.bottom)), high = Math.max(0, f.top - r.top);
+  const right = Math.max(0, r.right - (innerWidth - f.right)), left = Math.max(0, f.left - r.left);
+  if (low || high || left || right) map.panBy([right - left, high ? -high : low], { duration: 250 });
+}
+
 let settle;
 map.on('moveend', () => {
   if (!$('in-view').checked || state.mode !== 'genus') return;
@@ -408,6 +475,57 @@ map.on('moveend', () => {
 const CLOUD = 60;   // more names than this are only in the list
 const marker = new maplibregl.Marker({ color: dark ? '#84b9f3' : '#1b64be' });
 let placeRequest = 0, point = null;   // point: [lon, lat] last asked about
+let hinting;
+
+// A line on the map itself for a moment, as the panel may be hidden.
+function hint(text) {
+  clearTimeout(hinting);
+  $('hint').textContent = text ?? '';
+  $('hint').hidden = !text;
+  if (text) hinting = setTimeout(() => hint(null), 3000);
+}
+
+// A long press moves the area, and so does a right click; a tap is for the leaves. Not every browser reports a long press as a
+// `contextmenu`, so it is timed here, and whichever comes first counts.
+const press = { timer: null, at: null, touch: false, done: false };
+
+function moveArea(x, y) {
+  clearTimeout(press.timer);
+  if (state.mode !== 'place' || press.done) return;
+  press.done = true;
+  const box = map.getCanvas().getBoundingClientRect(), { lng, lat } = map.unproject([x - box.x, y - box.y]).wrap();
+  hint(null);
+  card?.remove();
+  navigator.vibrate?.(20);
+  marker.setLngLat([lng, lat]).addTo(map);   // at once, before the answer is there
+  remember('last-tap', [lng, lat]);
+  lookAround(lng, lat);
+}
+
+const surface = map.getCanvasContainer();
+surface.addEventListener('pointerdown', e => {
+  clearTimeout(press.timer);
+  press.touch = e.pointerType === 'touch';
+  if (!e.isPrimary || e.button) return;   // a second finger means zooming
+  Object.assign(press, { done: false, at: [e.clientX, e.clientY] });
+  if (e.target === map.getCanvas()) press.timer = setTimeout(moveArea, 550, e.clientX, e.clientY);
+});
+surface.addEventListener('pointermove', e => { if (press.at && Math.hypot(e.clientX - press.at[0], e.clientY - press.at[1]) > 8) clearTimeout(press.timer); });
+for (const end of ['pointerup', 'pointercancel']) surface.addEventListener(end, () => clearTimeout(press.timer));
+surface.addEventListener('contextmenu', e => {
+  if (state.mode !== 'place' || e.target !== map.getCanvas()) return;
+  e.preventDefault();
+  if (!press.touch) press.done = false;   // a right click is no part of a press
+  moveArea(e.clientX, e.clientY);
+  if (!press.touch) press.done = false;   // and no click follows it
+});
+
+if (matchMedia('(hover: hover)').matches) {
+  for (const id of ['leaves', 'leaf-names']) {
+    map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer'; });
+    map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
+  }
+}
 
 function setMode(mode) {
   if (mode === state.mode) return;
@@ -418,6 +536,7 @@ function setMode(mode) {
   }
   if (mode === 'place' && sheet.compact) { setPanel({ compact: false }); map.easeTo({ padding: framing(), duration: 200 }); }
   message(null);
+  hint(null);
   document.querySelectorAll('.maplibregl-popup-close-button').forEach(b => b.click());
   mapReady.then(() => { syncMap(); drawPlace(); });
 }
@@ -500,8 +619,8 @@ function renderPlace() {
   $('place-help').replaceChildren(...(listed.length ? [
     asList ? '' : 'Larger: found in more of the 1 km squares around. ',
     el('b', { className: 'native', textContent: 'Native' }), ', ', el('b', { className: 'introduced', textContent: 'introduced' }),
-    ` or not listed in ${d.area.name}. Tap a name for its map, or the map to look elsewhere. On the map, a larger leaf means more of the squares around it have the species; zoom in for more.`,
-  ] : ['Nothing on record. That does not prove there are no trees: tap the map to look elsewhere, or choose a larger distance.']));
+    ` or not listed in ${d.area.name}. Tap a name for its map, or a leaf on the map for its details; press and hold the map to move the area. A larger leaf means more of the squares around it have the species; zoom in for more.`,
+  ] : ['Nothing on record. That does not prove there are no trees: press and hold the map to look elsewhere, or choose a larger distance.']));
 
   const top = Math.max(...listed.map(s => s.share));
   const byName = new Intl.Collator(lang).compare;
@@ -534,7 +653,7 @@ function renderPlace() {
 }
 
 // The map of one species, still around the point, so that what the list counted can be seen.
-async function showSpecies(s) {
+async function showSpecies(s, { frame = true } = {}) {
   const d = state.place;
   state.genus = s.genus;
   state.area = s.countries.every(c => c === d.area.code) ? d.area.code : 'EUROPE';   // near a border, show both sides
@@ -548,9 +667,9 @@ async function showSpecies(s) {
   loadGenera();
   if (!wide.matches) setPanel({ compact: true });
   map.setPadding(framing());
-  mapReady.then(framePlace);
+  if (frame) mapReady.then(framePlace);
   await load({ solo: s.name });
-  if (state.mode === 'genus' && state.solo === s.name && state.pinned) {
+  if (s.squares && state.mode === 'genus' && state.solo === s.name && state.pinned) {
     message(`${s.name}: ${foundIn(s, d)} within ${d.radius_km} km of the pin. Each mark is the middle of a 1 km square, not a tree.`);
   }
 }
@@ -578,7 +697,7 @@ async function locate(asked = true) {
   await lookAround(...(here ?? last ?? map.getCenter().wrap().toArray()), { frame: true });
   if (!why || !state.place || state.mode !== 'place') return;   // without an answer, lookAround has said what went wrong
   if (last) message(`${asked ? `${why} ` : ''}Showing the place you tapped last.`);
-  else message(`${why} Showing the middle of the map: tap it to choose a place.`);
+  else message(`${why} Showing the middle of the map: press and hold it to choose a place.`);
 }
 
 // The button on the map. MapLibre's own one goes dead, without a word, once the location is refused.

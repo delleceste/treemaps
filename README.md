@@ -55,6 +55,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/records/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | our own copy as vector tiles |
 | `GET /api/v1/leaves/{z}/{x}/{y}.mvt` | one point per species and neighbourhood with its `size`, from zoom 10, for drawing leaves; add `genus=Quercus&area=IT` for one genus |
 | `GET /api/v1/trees?lat=43.77&lon=11.25&lang=it` | every tree species around a point, of any genus; `radius_km` is chosen if left out |
+| `GET /api/v1/tree?name=Quercus ilex&lat=45.65&lon=13.78` | one species: names, family, squares per country, and its records in the square around a point |
 | `GET /api/v1/near?genus=Quercus&lat=45.65&lon=13.78&radius_km=5` | species recorded around a point |
 | `GET /api/v1/woods/{z}/{x}/{y}.mvt?species=Fagus sylvatica` | woods with the species among the main trees, as vector tiles (polygons, zooms 7 to 13) |
 | `GET /api/v1/inventory/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | forest plots as vector tiles |
@@ -88,6 +89,7 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
 
 ### Trees here
 
+- Once the area is set, taps on the map are for the leaves: each opens a card about that tree. Press and hold the map, or right-click it, to move the area.
 - A name's size is the part of the surrounding squares, among those with any tree on record, where the species was found. It tells common from rare
   nearby, but depends on where people looked, so it is **not the chance of meeting the tree**.
 - The cloud shows Latin names; "Common names" switches to those of the browser's language, where there is one.

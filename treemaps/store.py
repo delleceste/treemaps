@@ -228,6 +228,24 @@ class Store:
         return mvt.encode("leaves", ((dict(species=name, leaf=leaf_of(name) or "egg", status=status, size=size), sorted(points))
                                      for (name, status, size), points in features.items()), EXTENT)
 
+    def tree(self, name, lat, lon):
+        """What our own copy and the checklist know of a species, and of its records in the 0.01° square around a point; None if not in our copy."""
+        genus = name.partition(" ")[0]
+        countries = self.rows("SELECT country, count(*), sum(surveyed > 0) FROM own.squares WHERE genus = ? AND species = ? GROUP BY country", (genus, name))
+        if not countries:
+            return None
+        here = self.rows("SELECT country, surveyed, n FROM own.squares WHERE lat = ? AND lon = ? AND genus = ? AND species = ?",
+                         (round(lat, 2), round(lon, 2), genus, name))
+        found = self.resolve(name)
+        about = self.rows("SELECT name, family, lifeform FROM species WHERE id = ?", (found[0],))[0] if found else (None, None, None)
+        names = self.rows("SELECT it, en, de, fr, es FROM own.common_names WHERE species = ?", (name,))
+        return dict(
+            name=name, genus=genus, accepted_name=about[0], family=about[1], lifeform=about[2],
+            common_names={k: v for k, v in zip(("it", "en", "de", "fr", "es"), names[0]) if v} if names else {},
+            here=dict(country=here[0][0], surveyed=any(r[1] for r in here), records=sum(r[2] for r in here)) if here else None,
+            countries={c: n for c, n, _ in sorted(countries, key=lambda r: (-r[1], r[0]))}, squares=sum(r[1] for r in countries),
+            surveyed=sum(r[2] for r in countries))
+
     def common_names(self, names, lang):
         """{species: common name} from our own copy; `lang` must be one of gbif.LANGUAGES."""
         return dict(self.rows(f"SELECT species, {lang} FROM own.common_names WHERE species IN ({marks(len(names))})", names))
