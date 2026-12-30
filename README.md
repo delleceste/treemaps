@@ -28,7 +28,11 @@ To load an export, then restart the service (about 4 minutes, 2 GB of memory and
 
 To make a new export, log in at <https://www.gbif.org/occurrence/download/sql>, submit `docs/gbif-export/europe.sql` (all 228 tree genera
 of Europe), and use the download key from GBIF's email. `python -m treemaps.export_query WORLD some-folder` writes the six queries for the
-whole planet. Loading a genus again replaces it.
+whole planet. Loading a genus again replaces it, within Europe or within the other country that the export is about.
+
+China is read live from GBIF until an export for it is loaded: submit `docs/gbif-export/cn.sql` in the same way (one query for all plants; the import
+keeps the genera with trees). "Trees here" and the leaves on the map need that copy. The open records of China are mostly herbarium specimens,
+few of which state how exactly they were placed.
 
 To open it from a phone on the same network, add `--host 0.0.0.0` and browse to this computer's address.
 The "find me" button needs HTTPS there, because browsers allow location only on HTTPS or localhost.
@@ -49,13 +53,16 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 
 | Endpoint | Returns |
 |---|---|
-| `GET /api/v1/areas` | Europe and its countries, with bounding boxes |
+| `GET /api/v1/areas` | the world, Europe and its countries, and China, with bounding boxes |
 | `GET /api/v1/genera?area=IT` | tree genera in the area, with Italian and English names |
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |
 | `GET /api/v1/genera/{genus}/sources?area=IT` | every dataset to credit, for genera in our own copy |
 | `GET /api/v1/records/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | our own copy as vector tiles |
 | `GET /api/v1/leaves/{z}/{x}/{y}.mvt` | one point per species and neighbourhood with its `size`, from zoom 10, for drawing leaves; add `genus=Quercus&area=IT` for one genus |
 | `GET /api/v1/trees?lat=43.77&lon=11.25&lang=it` | every tree species around a point, of any genus; `radius_km` is chosen if left out |
+| `GET /api/v1/tree?name=Quercus ilex&lat=45.65&lon=13.78` | one species: names, family, squares per country, and its records in the square around a point |
+| `GET /api/v1/genera/{genus}/relatives?of=Larix decidua` | the tree species of a genus in the whole world, most recorded first, and where each is native |
+| `GET /api/v1/densest?name=Larix sibirica` | the place in the world where a species is most recorded, within its native range |
 | `GET /api/v1/near?genus=Quercus&lat=45.65&lon=13.78&radius_km=5` | species recorded around a point |
 | `GET /api/v1/woods/{z}/{x}/{y}.mvt?species=Fagus sylvatica` | woods with the species among the main trees, as vector tiles (polygons, zooms 7 to 13); the species list says in which regions (`woods_in`) |
 | `GET /api/v1/inventory/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | forest plots as vector tiles |
@@ -71,6 +78,7 @@ When it is `live`, `layers.records` needs `{key}` replaced with each of a specie
 | [GBIF](https://www.gbif.org) | observations: our own copy for 225 genera ([export of 30 December 2026](https://doi.org/10.15468/dl.cmz233)), live for the rest | only CC0 and CC BY records are used |
 | [EU-Forest](https://doi.org/10.1038/sdata.2016.123) | 588,983 inventory records on a 1 km grid | CC0 |
 | [WCVP](https://doi.org/10.34885/egs6-cp24) v16, Kew | accepted names, synonyms, native areas, world-wide | CC BY |
+| [WGSRPD](https://github.com/tdwg/wgsrpd), TDWG | rough outlines of the regions in which WCVP states native ranges (`treemaps/regions.json`) | CC BY 4.0 according to [tdwg.org](https://www.tdwg.org/standards/wgsrpd/) |
 | [Forest types](https://irdat.regione.fvg.it/consultatore-dati-ambientali-territoriali/detail/irdat/10191/direct), Friuli Venezia Giulia | outlines of woods, undated | IODL 2.0 |
 | [Regional forest map](https://www.regione.veneto.it/web/agricoltura-e-foreste/ricerca-forestale-e-cartografia), Veneto | outlines of woods, 2005, only groups of forest types | IODL 2.0 |
 | [Forest types](https://geodati.gov.it/resource/id/p_TN:920383ad-092c-4f8f-8f8a-1c9db904b36f), Trentino | outlines of woods, 2021 | CC BY 4.0 |
@@ -96,6 +104,9 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
 
 ### Trees here
 
+- Once the area is set, taps on the map are for the leaves: each opens a card about that tree. Press and hold the map, or right-click it, to move the area.
+- The card also lists the other trees of the genus. Tapping one goes to where in the world it is most recorded **within its native range**: Japanese larch
+  has most records in Britain, where it is planted, but the map goes to Japan. Records show where people looked, so this is not strictly where most trees are.
 - A name's size is the part of the surrounding squares, among those with any tree on record, where the species was found. It tells common from rare
   nearby, but depends on where people looked, so it is **not the chance of meeting the tree**.
 - The cloud shows Latin names; "Common names" switches to those of the browser's language, where there is one.
@@ -108,10 +119,13 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
 
 ### Leaf icons
 
-- `web/leaves.json` holds 120 leaf shapes as SVG paths, a shape for each of the 228 genera, and one for 110 species whose leaf differs from
-  the rest of the genus. `treemaps/leaves.py` draws them: change a shape or the tables there, then run `python -m treemaps.leaves`.
-- They show the **kind** of leaf (lobed, toothed, feathered, needles in twos) and are drawn from general knowledge, not from a reference work.
-  They are no key for identifying a tree.
+- `web/leaves.json` holds 236 leaf shapes as SVG paths, a shape for each of the 228 genera, and one for 260 species, which make up 96% of the
+  squares in Italy and in Europe. `treemaps/leaves.py` says which tree has which shape, and `treemaps/leaf_shapes.py` draws them: change either, then
+  run `python -m treemaps.leaves`.
+- They show what sets a tree apart: the outline, margin and veins of the leaf, the number and length of needles, and often the fruit beside it. So a
+  hornbeam has a three-lobed bract, a hop-hornbeam a hop, a wild cherry two glands on the stalk, and the pedunculate oak an acorn on a long stalk.
+- They are schematic, drawn from general botanical knowledge and not from a reference work. They are **no key for identifying a tree**, and at 20 pixels
+  look-alikes such as elm and hazel differ little.
 - On the map, from zoom 10, one leaf stands for a species in a neighbourhood of about 250 pixels. Its area grows with the density: the part of the
   1 km squares around that have the species on record. The densest go first, no two touch, and rarer ones fill the gaps. This is worked out for each
   zoom (`treemaps/scatter.py`), so zooming in splits the large leaves and makes room for more species; names appear at 13.

@@ -17,6 +17,8 @@ from fastapi.staticfiles import StaticFiles
 from . import gbif
 from .areas import AREAS
 from .build_data import DATA
+from .densest import densest
+from .regions import describe as region_names, region_at, regions
 from .store import LEAF_FORMAT, LEAVES_FROM, Store
 from .woods import LEVELS, Woods
 
@@ -24,13 +26,14 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 ATTRIBUTION = [
     dict(name="EU-Forest, Mauri et al. 2017 (CC0)", url="https://doi.org/10.1038/sdata.2016.123", what="forest inventory plots"),
     dict(name="WCVP v16, Royal Botanic Gardens, Kew (CC BY)", url="https://doi.org/10.34885/egs6-cp24", what="native ranges and names"),
+    dict(name="WGSRPD, Biodiversity Information Standards, TDWG (CC BY)", url="https://www.tdwg.org/standards/wgsrpd/", what="outlines of the regions of those ranges"),
 ]
 
 # Radii tried in turn around a point, until there are enough species, and the commonest is in enough squares to tell common
 # from rare. The data is in squares of about 1 km, so a smaller radius makes no sense.
 RADII, ENOUGH_SPECIES, ENOUGH_SQUARES = (2, 5, 10, 20), 10, 5
 
-Area = Annotated[str, Query(description="EUROPE or an ISO country code, see /api/v1/areas")]
+Area = Annotated[str, Query(description="WORLD, EUROPE or an ISO country code, see /api/v1/areas")]
 Lang = Literal["it", "en", "de", "fr", "es"]
 
 
@@ -86,10 +89,12 @@ def export_credit(export):
     return dict(name=f"GBIF.org ({export['created']}) and its data publishers (CC0, CC BY)", url=f"https://doi.org/{export['doi']}", what="occurrence records")
 
 
-async def merge(request, area, counts, inventory, limit, lang):
+async def merge(request, area, counts, inventory, limit, lang, include=None):
     """One row per species, joining live GBIF counts, inventory counts and the WCVP checklist."""
     store, client = request.app.state.store, request.app.state.gbif
     keys = sorted(counts, key=counts.get, reverse=True)[:limit]
+    if include and (key := await client.match(include, "SPECIES")) in counts and key not in keys:
+        keys.append(key)
     rows = {}
     for key, name in zip(keys, await asyncio.gather(*map(client.name, keys))):
         # GBIF can hold one name under several keys (the accepted taxon plus doubtful homonyms).
@@ -184,7 +189,7 @@ def health(request: Request):
 @app.get("/api/v1/areas")
 def areas():
     """Areas that can be queried, with the bounding box to frame them."""
-    return [dict(code=c, name=a["name"], bbox=a["bbox"], has_inventory=c == "EUROPE" or bool(a["inv"])) for c, a in AREAS.items()]
+    return [dict(code=c, name=a["name"], bbox=a["bbox"], has_inventory=c == "EUROPE" or bool(a["inv"]), in_europe=a["region"] == "EUROPE") for c, a in AREAS.items()]
 
 
 @app.get("/api/v1/genera")
@@ -200,7 +205,7 @@ async def species(
     area: Area = "IT",
     bbox: Annotated[str | None, Query(description="west,south,east,north: count only inside this box")] = None,
     limit: Annotated[int, Query(ge=1, le=60)] = 30,
-    include: Annotated[str | None, Query(description="a species to list even if it is beyond the limit (own copy only)")] = None,
+    include: Annotated[str | None, Query(description="a species to list even if it is beyond the limit")] = None,
     lang: Lang = "en",
 ):
     """Species of a genus in an area, commonest first, with the tile layers that draw them.
@@ -215,7 +220,7 @@ async def species(
     box = parse_bbox(bbox) if bbox else None
     answer = dict(
         genus=genus,
-        area=dict(code=area, name=AREAS[area]["name"], bbox=AREAS[area]["bbox"]),
+        area=dict(code=area, name=AREAS[area]["name"], bbox=AREAS[area]["bbox"], in_europe=AREAS[area]["region"] == "EUROPE"),
         checklist_note=AREAS[area].get("coarse"),
     )
     if export := store.export(genus, area):
@@ -238,13 +243,13 @@ async def species(
     key = await client.match(genus, "GENUS")
     if key is None:
         raise HTTPException(404, f"GBIF has no exact match for genus {genus}")
-    in_area = [("continent", "EUROPE")] if area == "EUROPE" else [("country", area)]
+    in_area = [] if area == "WORLD" else [("continent", "EUROPE")] if area == "EUROPE" else [("country", area)]
     where = list(in_area)
     if box:
         where += [("decimalLongitude", f"{box[0]},{box[2]}"), ("decimalLatitude", f"{box[1]},{box[3]}")]
     counts, total = await client.species_counts(key, where)
     inventory = store.inventory_counts(genus, area, box)
-    rows, others = await merge(request, area, counts, inventory, limit, lang)
+    rows, others = await merge(request, area, counts, inventory, limit, lang, include)
     credit = dict(name="GBIF.org and its data publishers (CC0, CC BY)", url=gbif.search_page(key, in_area), what="occurrence records")
     return add_woods(request.app.state.woods, answer | dict(
         source="live",
@@ -286,7 +291,7 @@ async def near(
     store, client = request.app.state.store, request.app.state.gbif
     genus, area = check_genus(store, genus), check_area(area)
     if store.export(genus, area):
-        rows, others = await own_rows(request, area, store.squares_near(genus, lat, lon, radius_km), 15, lang)
+        rows, others = await own_rows(request, area, store.squares_near(genus, lat, lon, radius_km, AREAS[area]["region"]), 15, lang)
         return dict(genus=genus, lat=lat, lon=lon, radius_km=radius_km, source="own", species=rows, others=others)
     key = await client.match(genus, "GENUS")
     counts, total = await client.species_counts(key, [("geoDistance", f"{lat:.3f},{lon:.3f},{radius_km:g}km")]) if key else ({}, 0)
@@ -329,7 +334,83 @@ def trees(
     if wood:
         wood_credits = [woods_credit(wood["credit"], wood.pop("url"))]
     return dict(lat=lat, lon=lon, radius_km=km, area=dict(code=area, name=AREAS[area]["name"]), checklist_note=AREAS[area].get("coarse"),
-                squares=squares, species=found, wood=wood, layers=dict(leaves=leaf_layer(store)), attribution=[*credits, *ATTRIBUTION, *wood_credits])
+                squares=squares, species=found, covers=store.covers(), wood=wood, layers=dict(leaves=leaf_layer(store)), attribution=[*credits, *ATTRIBUTION, *wood_credits])
+
+
+@app.get("/api/v1/tree")
+async def tree(
+    request: Request,
+    name: Annotated[str, Query(max_length=100, description="a species as the other answers name it")],
+    lat: Annotated[float, Query(ge=-90, le=90)],
+    lon: Annotated[float, Query(ge=-180, le=180)],
+):
+    """One tree species: its names, family and form, the parts of the world where it is native (`native_in`), how many 1 km squares of our own
+    copy have it in each country (`countries`), and in `here` its records in the square around the point, or null. `status` is for `area`:
+    the country of that square or, without records there, the checklist's region at the point."""
+    store = request.app.state.store
+    if not store.records_uri:
+        raise HTTPException(503, "This needs our own copy of the records: see import_gbif in the README")
+    found = store.tree(name, lat, lon)
+    if not found:
+        raise HTTPException(404, f"No records of {name!r}")
+    if not found["common_names"]:
+        client = request.app.state.gbif
+        try:
+            key = await client.match(name, "SPECIES")
+            found["common_names"] = await client.common_names(key) if key else {}
+        except gbif.GbifError:
+            pass
+    accepted = store.resolve(name)
+    if not found["here"] and (code := region_at(lon, lat)):
+        country = next((c for c, a in AREAS.items() if c not in ("WORLD", "EUROPE") and code in a["l3"] and not a.get("coarse")), None)
+        return found | dict(status=store.status_there(accepted[0], [code]) if accepted else "unknown",
+                            area=dict(code=country, name=regions()[code]["name"]), checklist_note=None)
+    area = found["here"]["country"] if found["here"] and found["here"]["country"] in AREAS else "EUROPE"
+    return found | dict(status=store.status_in(name, area), area=dict(code=area, name=AREAS[area]["name"]), checklist_note=AREAS[area].get("coarse"))
+
+
+@app.get("/api/v1/genera/{genus}/relatives")
+async def relatives(
+    request: Request,
+    genus: str,
+    of: Annotated[str | None, Query(max_length=100, description="a species to leave out")] = None,
+    limit: Annotated[int, Query(ge=1, le=40)] = 20,
+    lang: Lang = "en",
+):
+    """The tree species of a genus in the whole world, most recorded first, with the regions where each is native."""
+    store, client = request.app.state.store, request.app.state.gbif
+    genus = check_genus(store, genus)
+    key = await client.match(genus, "GENUS")
+    counts, _ = await client.species_counts(key, []) if key else ({}, 0)
+    keys = sorted(counts, key=counts.get, reverse=True)[:2 * limit]   # some are shrubs, or second names of others
+    left_out, out = store.resolve(of) if of else None, []
+    seen = {left_out[0]} if left_out else set()
+    for key, name in zip(keys, await asyncio.gather(*map(client.name, keys))):
+        found = store.resolve(name)
+        if found and found[2] and found[0] not in seen and len(out) < limit:
+            seen.add(found[0])
+            out.append(dict(name=name, records=counts[key], native_in=region_names(store.native_in(found[0])), key=key))
+    for row, common in zip(out, await asyncio.gather(*(client.common_name(r.pop("key"), lang) for r in out))):
+        row["common_name"] = common
+    return dict(genus=genus, species=out)
+
+
+@app.get("/api/v1/densest")
+async def where_densest(request: Request, name: Annotated[str, Query(max_length=100, description="a species")]):
+    """The place in the world with most records of a species in and around it, within its native range if it has any there.
+
+    Records tell where people looked as much as where trees grow. `region` names the place, `records` counts the whole world, and `area` is
+    the smallest of our areas (EUROPE, CN or WORLD) whose map shows the place."""
+    store, client = request.app.state.store, request.app.state.gbif
+    key, known = await client.match(name, "SPECIES"), store.resolve(name)
+    found = key and await densest(client, key, store.native_in(known[0]) if known else [])
+    if not found:
+        raise HTTPException(404, f"No open records of {name}")
+    code, genus = region_at(*found["at"]), name.partition(" ")[0]
+    area = next((a for a in ("EUROPE", "CN") if code in AREAS[a]["l3"]), "WORLD")
+    if store.export(genus, area) and name not in store.squares(genus, area):
+        area = "WORLD"
+    return dict(name=name, genus=genus, region=regions()[code]["name"] if code else None, area=dict(code=area, name=AREAS[area]["name"])) | found
 
 
 def tile(request, draw, z, x, y, genus, area):

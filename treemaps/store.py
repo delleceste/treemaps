@@ -8,14 +8,15 @@ from collections import Counter
 from functools import lru_cache
 
 from . import mvt
-from .areas import AREAS
+from .areas import AREAS, inside
 from .common_names import GENUS_NAMES
 from .leaves import leaf_of
+from .regions import describe
 from .scatter import Scatter
 
 EXTENT = 4096
 TILE_FORMAT = 2  # raise when the content of the tiles changes
-LEAF_FORMAT = 2  # the same for the leaf tiles
+LEAF_FORMAT = 3  # the same for the leaf tiles
 LEAVES_FROM = 10  # zoom
 CELLS = 256  # points closer than 1/256 of a tile are drawn as one
 
@@ -34,10 +35,11 @@ class Store:
         if not path.exists():
             raise SystemExit(f"{path} is missing. Build it first: python -m treemaps.build_data")
         self.uri = f"file:{path}?mode=ro"
+        self.local = threading.local()
         self.records_uri = f"file:{records}?mode=ro" if records and records.exists() else None
         # Part of the tile address, so that browsers drop old tiles when the data changes.
+        self.by_region = bool(self.records_uri and self.rows("SELECT 1 FROM pragma_table_info('covered', 'own') WHERE name = 'region'"))
         self.version = f"{TILE_FORMAT}-{int(records.stat().st_mtime)}" if self.records_uri else None
-        self.local = threading.local()
         self.records_tile = lru_cache(maxsize=2000)(self._records_tile)
         self.leaves_tile = lru_cache(maxsize=1000)(self._leaves_tile)
         self.scatter = Scatter(self._leaf_rows)
@@ -59,10 +61,8 @@ class Store:
     def genera(self, area):
         """Tree genera that WCVP lists in the area, native or introduced, largest first."""
         l3 = AREAS[area]["l3"]
-        rows = self.rows(
-            f"""SELECT genus, family, count(*) FROM species
-                WHERE is_tree AND id IN (SELECT species_id FROM range WHERE area IN ({marks(len(l3))}))
-                GROUP BY genus, family ORDER BY 3 DESC, 1""", l3)
+        listed = f"AND id IN (SELECT species_id FROM range WHERE area IN ({marks(len(l3))}))" if l3 else ""
+        rows = self.rows(f"SELECT genus, family, count(*) FROM species WHERE is_tree {listed} GROUP BY genus, family ORDER BY 3 DESC, 1", l3 or ())
         out = []
         for genus, family, n in rows:
             it, en = GENUS_NAMES.get(genus, (None, None))
@@ -88,7 +88,15 @@ class Store:
         return bool(found[2]) if found else self.mostly_trees(name.partition(" ")[0])
 
     def status(self, species_id, area):
+        """Status in an area; None for the whole world."""
         l3 = AREAS[area]["l3"]
+        return self.status_there(species_id, l3) if l3 else None
+
+    def native_in(self, species_id):
+        """Codes of the checklist's regions where the species is native."""
+        return [code for code, in self.rows("SELECT DISTINCT area FROM range WHERE species_id = ? AND introduced = 0 ORDER BY 1", (species_id,))]
+
+    def status_there(self, species_id, l3):
         rows = self.rows(f"SELECT DISTINCT introduced FROM range WHERE species_id=? AND area IN ({marks(len(l3))})", (species_id, *l3))
         return "native" if (0,) in rows else "introduced" if rows else "unlisted"
 
@@ -133,7 +141,11 @@ class Store:
         """The GBIF export that holds this genus, or None when GBIF has to be asked live."""
         if not self.records_uri:
             return None
-        rows = self.rows("SELECT e.key, e.doi, e.created, e.cyprus FROM own.covered c JOIN own.exports e ON e.key = c.export WHERE c.genus = ?", (genus,))
+        region = AREAS[area]["region"]
+        if not region or (region != "EUROPE" and not self.by_region):
+            return None
+        rows = self.rows(f"""SELECT e.key, e.doi, e.created, e.cyprus FROM own.covered c JOIN own.exports e ON e.key = c.export
+                             WHERE c.genus = ? {"AND c.region = ?" if self.by_region else ""}""", (genus, region) if self.by_region else (genus,))
         # GBIF puts Cyprus in Asia, so an export of the continent EUROPE lacks it unless asked for.
         if not rows or (area == "CY" and not rows[0][3]):
             return None
@@ -142,7 +154,9 @@ class Store:
     @staticmethod
     def _own_where(genus, area, bbox=None):
         sql, args = "genus = ?", [genus]
-        if area != "EUROPE":
+        if area == "EUROPE":
+            sql += " AND " + inside(area)
+        else:
             sql += " AND country = ?"
             args.append(area)
         if bbox:
@@ -156,10 +170,10 @@ class Store:
         rows = self.rows(f"SELECT species, count(*), sum(surveyed), sum(n) FROM own.squares WHERE {where} AND species != '' GROUP BY species", args)
         return {r[0]: r[1:] for r in rows}
 
-    def squares_near(self, genus, lat, lon, km):
+    def squares_near(self, genus, lat, lon, km, region="EUROPE"):
         dlat = km / 111.0
         dlon = dlat / max(math.cos(math.radians(lat)), 0.05)
-        where, args = self._own_where(genus, "EUROPE", (lon - dlon, lat - dlat, lon + dlon, lat + dlat))
+        where, args = self._own_where(genus, region, (lon - dlon, lat - dlat, lon + dlon, lat + dlat))
         out = {}
         for species, x, y, surveyed, n in self.rows(f"SELECT species, lon, lat, surveyed, n FROM own.squares WHERE {where} AND species != ''", args):
             if distance_km(lat, lon, y, x) <= km:
@@ -228,6 +242,25 @@ class Store:
         return mvt.encode("leaves", ((dict(species=name, leaf=leaf_of(name) or "egg", status=status, size=size), sorted(points))
                                      for (name, status, size), points in features.items()), EXTENT)
 
+    def tree(self, name, lat, lon):
+        """What our own copy and the checklist know of a species, and of its records in the 0.01° square around a point.
+        None if neither has it."""
+        genus = name.partition(" ")[0]
+        countries = self.rows("SELECT country, count(*), sum(surveyed > 0) FROM own.squares WHERE genus = ? AND species = ? GROUP BY country", (genus, name))
+        found = self.resolve(name)
+        if not countries and not found:
+            return None
+        here = self.rows("SELECT country, surveyed, n FROM own.squares WHERE lat = ? AND lon = ? AND genus = ? AND species = ?",
+                         (round(lat, 2), round(lon, 2), genus, name))
+        about = self.rows("SELECT name, family, lifeform FROM species WHERE id = ?", (found[0],))[0] if found else (None, None, None)
+        names = self.rows("SELECT it, en, de, fr, es FROM own.common_names WHERE species = ?", (name,))
+        return dict(
+            name=name, genus=genus, accepted_name=about[0], family=about[1], lifeform=about[2],
+            common_names={k: v for k, v in zip(("it", "en", "de", "fr", "es"), names[0]) if v} if names else {},
+            here=dict(country=here[0][0], surveyed=any(r[1] for r in here), records=sum(r[2] for r in here)) if here else None,
+            countries={c: n for c, n, _ in sorted(countries, key=lambda r: (-r[1], r[0]))}, squares=sum(r[1] for r in countries),
+            surveyed=sum(r[2] for r in countries), native_in=describe(self.native_in(found[0])) if found else [])
+
     def common_names(self, names, lang):
         """{species: common name} from our own copy; `lang` must be one of gbif.LANGUAGES."""
         return dict(self.rows(f"SELECT species, {lang} FROM own.common_names WHERE species IN ({marks(len(names))})", names))
@@ -235,6 +268,12 @@ class Store:
     def exports(self):
         return [dict(doi=doi, created=created) for doi, created in self.rows(
             "SELECT doi, created FROM own.exports WHERE key IN (SELECT export FROM own.covered) ORDER BY created DESC")]
+
+    def covers(self):
+        """Names of the parts of the world that our own copy holds."""
+        if not self.records_uri:
+            return []
+        return [AREAS[r]["name"] for r, in self.rows("SELECT DISTINCT region FROM own.covered ORDER BY region != 'EUROPE', 1")] if self.by_region else ["Europe"]
 
     def credits(self, genus, area):
         """Datasets behind the records, largest first."""

@@ -14,6 +14,8 @@ from urllib.parse import urlencode
 
 import httpx
 
+from . import mvt
+
 API = "https://api.gbif.org/v1/"
 # "adhoc" tiles accept every search filter. The finer "density" tiles silently ignore
 # `license`, so they would put non-commercial records back on the map.
@@ -56,27 +58,30 @@ class Gbif:
         self.db.close()
 
     async def get(self, path, params=(), ttl=DAY):
-        url = str(httpx.URL(API + path, params=list(params)))
+        return await self._get(str(httpx.URL(API + path, params=list(params))), ttl, lambda r: r.json())
+
+    async def _get(self, url, ttl, read):
         row = self.db.execute("SELECT body FROM cache WHERE url=? AND expires>?", (url, time.time())).fetchone()
         if row:
             return json.loads(row[0])
         task = self.in_flight.get(url)
         if task is None:
-            task = self.in_flight[url] = asyncio.create_task(self._fetch(url, ttl))
+            task = self.in_flight[url] = asyncio.create_task(self._fetch(url, ttl, read))
             task.add_done_callback(lambda _: self.in_flight.pop(url, None))
         return await asyncio.shield(task)
 
-    async def _fetch(self, url, ttl):
+    async def _fetch(self, url, ttl, read):
         error = None
         for attempt in range(4):
             wait = 2**attempt
             try:
                 async with self.slots:
                     r = await self.http.get(url)
-                if r.status_code == 200:
-                    self.db.execute("REPLACE INTO cache VALUES(?,?,?)", (url, time.time() + ttl, r.text))
+                if r.status_code in (200, 204):   # 204: an empty tile
+                    answer = read(r)
+                    self.db.execute("REPLACE INTO cache VALUES(?,?,?)", (url, time.time() + ttl, json.dumps(answer, ensure_ascii=False)))
                     self.db.commit()
-                    return r.json()
+                    return answer
                 error = f"GBIF answered {r.status_code}"
                 if r.status_code != 429 and r.status_code < 500:
                     break
@@ -111,6 +116,12 @@ class Gbif:
         )
         facets = d.get("facets") or [{"counts": []}]
         return {int(c["name"]): c["count"] for c in facets[0]["counts"]}, d["count"]
+
+    async def points(self, key, z, x, y):
+        """[x, y, records, geohash] of each cell with records in a map tile; x and y are fractions of the tile."""
+        url = tile_url([]).replace("{key}", str(key)).format(z=z, x=x, y=y)
+        read = lambda r: [[round(px, 5), round(py, 5), p["total"], p["geohash"]] for px, py, p in mvt.points(r.content)]
+        return await self._get(url, 30 * DAY, read)
 
     async def name(self, key):
         d = await self.get(f"species/{key}", ttl=90 * DAY)

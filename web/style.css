@@ -31,6 +31,37 @@ header input, header select {
 #genus-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; font-size: 18px; cursor: pointer; }
 #find-me { display: flex; align-items: center; justify-content: center; }
 #find-me svg { width: 20px; height: 20px; fill: none; stroke: #333; stroke-width: 2; }
+#map .maplibregl-canvas-container { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+#hint {
+  position: fixed; z-index: 1; top: calc(62px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 130px); margin: 0;
+  padding: 8px 14px; border-radius: 18px; background: var(--accent); color: var(--surface); font-size: 14px; text-align: center; box-shadow: 0 1px 6px #0005; pointer-events: none;
+}
+.tree { font: 14px/1.35 system-ui, sans-serif; }
+.tree header { position: static; display: flex; gap: 10px; }
+.tree .leaf { width: 56px; height: 56px; margin: 0; }
+.tree h3 { margin: 0; font-size: 17px; font-weight: 600; font-style: italic; line-height: 1.2; }
+.tree p { margin: 1px 0 0; }
+.tree .kind { color: var(--ink-2); }
+.tree .status { color: var(--c); font-weight: 600; }
+.tree dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; padding: 8px 0; }
+.tree dt { color: var(--ink-2); } .tree dd { margin: 0; }
+.tree .relatives { margin: 8px 0 0; padding: 6px 0 3px; border: solid var(--line); border-width: 1px 0; }
+.tree .range { margin-top: 8px; }
+.tree h4 { margin: 0 0 4px; font-size: 13px; font-weight: 400; color: var(--ink-2); }
+.tree .relatives ul { display: flex; gap: 6px; margin: 0 -10px 0 0; padding: 0 0 4px; list-style: none; overflow-x: auto; overscroll-behavior: contain; }
+.tree .relatives button { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 3px 9px 3px 5px; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; font: inherit; line-height: 1.2; text-align: left; white-space: nowrap; cursor: pointer; }
+.tree .relatives button:hover { background: var(--hover); }
+.tree .relatives .leaf { width: 26px; height: 26px; }
+.tree .relatives small { display: block; color: var(--ink-2); font-size: 12px; }
+.near li button { padding: 4px 0; border: 0; background: none; color: var(--accent); font: inherit; font-style: italic; text-align: left; cursor: pointer; }
+@media (min-width: 800px) {
+  .tree-card .maplibregl-popup-content { max-height: 60dvh; }
+  .tree .relatives ul { display: block; max-height: 150px; overflow: hidden auto; }
+  .tree .relatives button { width: calc(100% - 10px); margin-bottom: 4px; }
+}
+.tree footer { display: flex; gap: 14px; align-items: center; margin-right: -14px; }
+.tree footer button { min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--hover); cursor: pointer; }
+.tree footer a { color: var(--accent); padding: 8px 0; }
 #find-me.busy svg { opacity: .35; }
 .me { width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: #1b64be; box-shadow: 0 0 4px #0008; }
 header select { max-width: 40%; }
@@ -132,6 +163,7 @@ dialog form button { min-height: 44px; padding: 0 20px; border: 1px solid var(--
 body:has(#panel.closed) :is(.maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right) { bottom: 56px; }
 
 @media (min-width: 800px) {
+  #hint { top: 12px; left: calc(50% + 200px); }
   header { width: 384px; right: auto; }
   #panel, #panel.closed { top: 60px; left: 8px; right: auto; bottom: 8px; width: 384px; height: auto; border-radius: 10px; }
   #panel.closed { bottom: auto; }

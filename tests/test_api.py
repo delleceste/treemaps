@@ -17,7 +17,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from treemaps import app as service
-from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaves, mvt, scatter, surveys, woods_sources
+from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, mvt, scatter, surveys, woods_sources
 from treemaps import woods as woods_store
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
@@ -178,10 +178,10 @@ UNUSABLE = [
 INVENTORY = next(iter(surveys.SURVEYS))
 
 
-def load_export(tmp_path, rows, sql="continent = 'EUROPE'"):
+def load_export(tmp_path, rows, sql="continent = 'EUROPE'", key="0000001-1"):
     info = dict(doi="10.15468/dl.test", created="2026-12-30T12:00:00", request=dict(sql=sql))
     datasets = [("d1", "Herbarium", "10.1/h"), ("d2", "National Forest Inventory of Utopia", None), (INVENTORY, "IFN", "10.1/i"), ("dx", "Unused", None)]
-    return import_gbif.load(tmp_path / "records.sqlite", service.Store(tmp_path / "trees.sqlite"), "0000001-1", info, rows, datasets)
+    return import_gbif.load(tmp_path / "records.sqlite", service.Store(tmp_path / "trees.sqlite"), key, info, rows, datasets)
 
 
 def use_own_copy(tmp_path, rows, **kw):
@@ -255,7 +255,7 @@ def test_leaves_are_drawn_within_their_square(own):
     address = trees(own, radius_km=2)[0]["layers"]["leaves"]["tiles"]
     found = leaf_tile(own, address, 12, 11.0, 44.0)
     assert set(found) == {"Quercus ilex", "Quercus conferta"}
-    assert found["Quercus ilex"][0]["leaf"] == "spiny-soft" and found["Quercus conferta"][0]["leaf"] == "oak-round"
+    assert found["Quercus ilex"][0]["leaf"] == "oak-holm" and found["Quercus conferta"][0]["leaf"] == "oak-hungarian"
     assert found["Quercus ilex"][0]["status"] == "native"
     south, north = build_data.mercator(11.0, 43.995)[1], build_data.mercator(11.0, 44.005)[1]
     points = [p for _, ps in found.values() for p in ps]
@@ -304,6 +304,20 @@ def test_leaves_are_larger_where_denser_and_rare_ones_come_with_zoom():
     assert min(size for name, size in seen[13].items()) > min(rare)   # fewer squares around, so each counts for more
 
 
+def test_details_of_one_tree(own):
+    ask = lambda **q: own.get("/api/v1/tree", params=dict(name="Quercus ilex", lat=44.003, lon=10.997) | q)
+    d = ask().json()
+    assert (d["name"], d["genus"], d["family"], d["lifeform"], d["status"]) == ("Quercus ilex", "Quercus", "Fagaceae", "tree", "native")
+    assert d["here"] == dict(country="IT", surveyed=False, records=7) and d["area"]["code"] == "IT"
+    assert d["countries"]["IT"] == 4 and d["squares"] == sum(d["countries"].values())
+    assert ask(lat=43.0, lon=11.0).json()["here"]["surveyed"] is True
+    away = ask(lat=50, lon=8).json()   # no record there: the checklist's region at the point counts
+    assert away["here"] is None and away["area"] == dict(code="DE", name="Germany") and away["status"] == "unlisted"
+    assert d["native_in"] == ["Italy"] and ask(name="Quercus libani").json()["squares"] == 0   # known to the checklist only
+    assert ask(name="Quercus conferta").json()["accepted_name"] == "Quercus frainetto"
+    assert ask(name="Nonsense alba").status_code == 404
+
+
 def test_leaves_need_our_own_copy(client):
     assert client.get("/api/v1/leaves/12/2173/1482.mvt").status_code == 404
 
@@ -312,9 +326,32 @@ def test_every_genus_has_a_leaf():
     query = (leaves.OUT.parent.parent / "docs" / "gbif-export" / "europe.sql").read_text()
     exported = set(re.findall(r"'([A-Z][a-z]+)'", query.split("genus IN")[1]))
     assert exported == set(leaves.GENERA)
-    assert {*leaves.GENERA.values(), *leaves.SPECIES.values()} == set(leaves.SHAPES)
+    assert {*leaves.GENERA.values(), *leaves.SPECIES.values()} == set(leaf_shapes.SHAPES)
     assert json.loads(leaves.OUT.read_text()) == leaves.build()  # else run python -m treemaps.leaves
-    assert leaves.leaf_of("Quercus robur") == "oak-round" and leaves.leaf_of("Nonsense alba") is None
+    assert leaves.leaf_of("Quercus robur") == "oak-english" and leaves.leaf_of("Nonsense alba") is None
+
+
+def test_look_alikes_have_leaves_of_their_own():
+    for group in ("Larix decidua,Cedrus atlantica,Cedrus deodara,Picea abies,Abies alba,Taxus baccata,Pseudotsuga menziesii",
+                  "Prunus avium,Carpinus betulus,Castanea sativa,Fagus sylvatica,Ostrya carpinifolia,Ulmus minor,Corylus avellana,Betula pendula,Alnus glutinosa",
+                  "Quercus robur,Quercus petraea,Quercus pubescens,Quercus cerris,Quercus ilex,Quercus suber,Quercus coccifera,Quercus rubra"):
+        names = group.split(",")
+        assert len({leaves.leaf_of(name) for name in names}) == len(names)
+    listed = [f"{genus} {name}" for group in leaves.EXCEPTIONS.values() for genus, names in group.items() for name in names.split()]
+    assert len(listed) == len(set(listed)) and {name.split()[0] for name in listed} <= set(leaves.GENERA)
+
+
+def test_leaf_drawings_fill_their_square():
+    for name, path in leaves.build()["shapes"].items():
+        xs, ys = [], []
+        for part in path.split("M")[1:]:
+            numbers = [int(n) for n in re.findall(r"-?\d+", part)]
+            for values, start, steps in ((xs, numbers[0], numbers[2::2]), (ys, numbers[1], numbers[3::2])):
+                values.append(start)
+                for step in steps:
+                    values.append(values[-1] + step)
+        assert min(xs + ys) >= leaves.EDGE - 1 and max(xs + ys) <= leaves.BOX - leaves.EDGE + 1, name
+        assert max(max(xs) - min(xs), max(ys) - min(ys)) >= leaves.BOX - 2 * leaves.EDGE - 2, name
 
 
 def test_tile_writer_agrees_with_a_reference_decoder():
@@ -475,6 +512,69 @@ def test_export_queries_fit_gbif_and_hold_every_genus_once():
     assert len(parts) > 1 and all(len(q) < 12_000 for q in parts)
     assert [g for q in parts for g in re.findall(r"Genus\d{4}", q)] == genera
     assert "'CY'" in export_query.query(["Quercus"], "EUROPE")
+    china = export_query.query([], "CN")
+    assert "countryCode = 'CN'" in china and "genus IN" not in china and import_gbif.region_of(china) == "CN"
+    assert import_gbif.region_of(export_query.query(["Quercus"], "EUROPE")) == "EUROPE"
+
+
+def test_a_country_elsewhere_is_loaded_beside_europe(own, tmp_path):
+    before = species(own, area="EUROPE")[0]
+    assert species(own, area="CN")[0]["source"] == species(own, area="WORLD")[0]["source"] == "live"
+    far = dict(countrycode="CN", datasetkey="d2")
+    # First the layout that files had when there was only Europe.
+    db = sqlite3.connect(tmp_path / "records.sqlite")
+    db.executescript("CREATE TABLE old(genus TEXT PRIMARY KEY, export TEXT); INSERT INTO old SELECT genus, export FROM covered; DROP TABLE covered; ALTER TABLE old RENAME TO covered")
+    db.close()
+    service.app.state.store = service.Store(tmp_path / "trees.sqlite", tmp_path / "records.sqlite")
+    assert species(own, area="EUROPE")[0]["squares"] == before["squares"] and species(own, area="CN")[0]["source"] == "live"
+    for _ in range(2):   # loading it again changes nothing
+        result = use_own_copy(tmp_path, [world_row("Quercus libani", 30.0, 110.0, 4, **far), world_row("Quercus ilex", 31.0, 110.0, 1, **far),
+                                         world_row("Poa annua", 30.0, 110.0, 9, genus="Poa", **far)], sql=export_query.query([], "CN"), key="0000002-2")
+        assert (result["records"], result["left_out"], result["squares"], result["genera"]) == (5, 9, 2, 1)
+        after, china = species(own, area="EUROPE")[0], species(own, area="CN")[0]
+        assert (after["squares"], after["records"], after["surveyed"]) == (before["squares"], before["records"], before["surveyed"])
+        assert china["source"] == "own" and china["squares"] == 2 and china["surveyed"] == 0
+        assert {d["dataset"] for d in own.get("/api/v1/genera/Quercus/sources?area=EUROPE").json()["datasets"]} >= {"d1", "d2"}
+    around, _ = trees(own, lat=30.0, lon=110.0)
+    assert around["area"]["code"] == "CN" and around["covers"] == ["Europe", "China"]
+    near = own.get("/api/v1/near", params=dict(genus="Quercus", lat=30.0, lon=110.0, area="CN")).json()
+    assert [s["name"] for s in near["species"]] == ["Quercus libani"]
+
+
+def test_relatives_leave_out_the_tree_itself_and_say_where_they_are_native(client):
+    d = client.get("/api/v1/genera/Quercus/relatives", params=dict(of="Quercus ilex", lang="it")).json()
+    assert [s["name"] for s in d["species"]] == ["Quercus conferta", "Quercus libani", "Quercus trojana"]
+    assert d["species"][0]["native_in"] == ["Italy"] and d["species"][1]["native_in"] == ["Turkey"]
+
+
+def test_densest_place_is_within_the_native_range(client, fake):
+    def cells(z, places):
+        """A tile as GBIF makes them, through the reference encoder."""
+        def at(lon, lat):
+            x, y = build_data.mercator(lon, lat)
+            return x * 2**z, y * 2**z
+        def tile(tx, ty):
+            features = [dict(geometry=f"POINT({int((x - tx) * 4096)} {int((y - ty) * 4096)})", properties=dict(total=n, geohash=f"{z}-{i}"))
+                        for i, (lon, lat, n) in enumerate(places) for x, y in [at(lon, lat)] if (int(x), int(y)) == (tx, ty)]
+            return mapbox_vector_tile.encode([dict(name="occurrence", features=features)], default_options=dict(y_coord_down=True)) if features else b""
+        return tile
+    # Oaks in Britain are planted; in Italy one garden reports a lot, but the wood is around 43, 11.
+    wide, close = cells(1, [(-1.5, 52, 90_000), (11.2, 43, 5000), (100, 30, 10)]), cells(5, [(12.4, 41.95, 900)] + [(11 + i / 20, 43.1, 200) for i in range(6)])
+    ask = fake.__call__
+    def answer(request):
+        found = re.search(r"/adhoc/(\d+)/(\d+)/(\d+)\.mvt", request.url.path)
+        if not found:
+            return ask(request)
+        z, x, y = map(int, found.groups())
+        data = (wide if z == 1 else close)(x, y)
+        return httpx.Response(200 if data else 204, content=data)
+    service.app.state.gbif.http = httpx.AsyncClient(base_url=gbif.API, transport=httpx.MockTransport(answer))
+    d = client.get("/api/v1/densest?name=Quercus ilex").json()
+    assert d["at"] == pytest.approx([11.1, 43.1], abs=0.11) and d["native"] is True and d["region"] == "Italy"
+    assert d["records"] == 95_010 and d["area"]["code"] == "EUROPE"
+    d = client.get("/api/v1/densest?name=Quercus libani").json()   # native to Turkey, without records there
+    assert d["native"] is False
+    assert client.get("/api/v1/densest?name=Nonsense alba").status_code == 404
 
 
 def test_live_queries_leave_out_absences(client, fake):
