@@ -283,6 +283,23 @@ def test_trees_widens_until_enough_is_found(own, monkeypatch):
     assert own.get("/api/v1/trees", params=dict(lat=43, lon=11, radius_km=500)).status_code == 422
 
 
+def test_trees_across_a_border(client, tmp_path):
+    use_own_copy(tmp_path, [world_row("Quercus ilex", 44.0, 11.0), world_row("Quercus ilex", 44.01, 11.0, countrycode="SI"),
+                            world_row("Quercus trojana", 44.01, 11.0, countrycode="SI"), world_row("Quercus conferta", 44.0, 11.0), world_row("Quercus libani", 44.0, 11.0)])
+    data, rows = trees(client, lat=44.0, lon=11.0, radius_km=5)
+    assert data["area"]["code"] == "IT"
+    assert {n: t["countries"] for n, t in rows.items()} == {
+        "Quercus ilex": ["IT", "SI"], "Quercus trojana": ["SI"], "Quercus conferta": ["IT"], "Quercus libani": ["IT"]}
+
+
+def test_a_rare_species_can_be_asked_for(own):
+    assert list(species(own, limit=1)[1]) == ["Quercus ilex"]
+    data, rows = species(own, limit=1, include="Quercus trojana")
+    assert list(rows) == ["Quercus ilex", "Quercus trojana"]
+    assert data["others"] == dict(species=1, squares=2)
+    assert list(species(own, limit=1, include="Quercus nonsense")[1]) == ["Quercus ilex"]
+
+
 def test_trees_needs_our_own_copy(client):
     assert client.get("/api/v1/trees", params=dict(lat=43, lon=11)).status_code == 503
 

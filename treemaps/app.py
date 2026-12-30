@@ -118,9 +118,13 @@ async def merge(request, area, counts, inventory, limit, lang):
     return out, dict(species=len(rest), records=sum(rest))
 
 
-async def own_rows(request, area, squares, limit, lang):
-    """One row per species from our own copy, those found in most squares first."""
+async def own_rows(request, area, squares, limit, lang, include=None):
+    """One row per species from our own copy, those found in most squares first; `include` is listed even if it is too rare."""
     names = sorted(squares, key=lambda n: (-squares[n][0], n))
+    if include in names[limit:]:
+        names.remove(include)
+        names.insert(limit, include)
+        limit += 1
     keys = await asyncio.gather(*map(request.app.state.gbif.try_match, names[:limit]))
     out = [
         dict(name=name, gbif_keys=[key] if key else [], squares=squares[name][0], surveyed=squares[name][1], records=squares[name][2])
@@ -169,6 +173,7 @@ async def species(
     area: Area = "IT",
     bbox: Annotated[str | None, Query(description="west,south,east,north: count only inside this box")] = None,
     limit: Annotated[int, Query(ge=1, le=60)] = 30,
+    include: Annotated[str | None, Query(description="a species to list even if it is beyond the limit (own copy only)")] = None,
     lang: Lang = "en",
 ):
     """Species of a genus in an area, commonest first, with the tile layers that draw them.
@@ -186,7 +191,7 @@ async def species(
     )
     if export := store.export(genus, area):
         squares = store.squares(genus, area, box)
-        rows, others = await own_rows(request, area, squares, limit, lang)
+        rows, others = await own_rows(request, area, squares, limit, lang, include)
         tiles = f"/api/v1/records/{{z}}/{{x}}/{{y}}.mvt?genus={genus}&area={area}&v={store.version}"
         credit = export_credit(export)
         return answer | dict(

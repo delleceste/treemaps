@@ -24,6 +24,7 @@ const state = {
   solo: null,
   mode: 'genus',       // or 'place': every tree around a point
   place: null,         // the last answer about a point
+  pinned: false,       // the genus map was opened from that point, and still shows it
 };
 let request = 0;
 
@@ -92,7 +93,7 @@ async function load({ frame = false, solo = null } = {}) {
   const query = new URLSearchParams({ area: state.area, lang });
   const inView = $('in-view').checked;
   if (inView) query.set('bbox', visibleBox());
-  if (solo) query.set('limit', 60);   // it may be a rare one
+  if (solo) query.set('include', solo);   // it may be a rare one
   history.replaceState(null, '', '?' + new URLSearchParams({ genus: state.genus, area: state.area }));
   $('panel').classList.add('busy');
   if (frame) $('summary').textContent = `Loading ${state.genus}…`;
@@ -105,6 +106,11 @@ async function load({ frame = false, solo = null } = {}) {
     if (solo) state.solo = solo;
     if (!data.species.some(s => s.name === state.solo)) state.solo = null;
     assignHues(data.species, inView);
+    if (state.solo && !state.hue.has(state.solo)) {   // the only species on the map should not be grey
+      const [last, hue] = [...state.hue].at(-1);
+      state.hue.delete(last);
+      state.hue.set(state.solo, hue);
+    }
     message(data.species.length ? null : `No ${data.genus} recorded here.`);
     renderList();
     if (frame) map.fitBounds(data.area.bbox, { duration: 600 });
@@ -298,6 +304,8 @@ function setMode(mode) {
   mapReady.then(() => { syncMap(); drawPlace(); });
 }
 
+function unpin() { state.pinned = false; mapReady.then(drawPlace); }
+
 function circle([lon, lat], km) {
   const ring = Array.from({ length: 65 }, (_, i) => {
     const a = i / 32 * Math.PI, dy = km / 111.2;
@@ -307,7 +315,7 @@ function circle([lon, lat], km) {
 }
 
 function drawPlace() {
-  const on = state.mode === 'place' && point;
+  const on = point && (state.mode === 'place' || state.pinned);
   if (on) marker.setLngLat(point).addTo(map); else marker.remove();
   const data = { type: 'FeatureCollection', features: on && state.place ? [circle([state.place.lon, state.place.lat], state.place.radius_km)] : [] };
   if (map.getSource('place')) { map.getSource('place').setData(data); return; }
@@ -340,10 +348,12 @@ async function lookAround(lon, lat, { frame = false } = {}) {
   renderPlace();
   await mapReady;
   drawPlace();
-  if (frame && state.place) {
-    const [ring] = circle(point, state.place.radius_km).geometry.coordinates;
-    map.fitBounds([Math.min(...ring.map(p => p[0])), Math.min(...ring.map(p => p[1])), Math.max(...ring.map(p => p[0])), Math.max(...ring.map(p => p[1]))], { duration: 600 });
-  }
+  if (frame && state.place) framePlace();
+}
+
+function framePlace() {
+  const [ring] = circle(point, state.place.radius_km).geometry.coordinates, lons = ring.map(p => p[0]), lats = ring.map(p => p[1]);
+  map.fitBounds([Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)], { duration: 600 });
 }
 
 const foundIn = (s, d) => `found in ${fmt.format(s.squares)} of ${fmt.format(d.squares)} squares${s.surveyed ? `, ${fmt.format(s.surveyed)} surveyed` : ''}`;
@@ -393,16 +403,24 @@ function renderPlace() {
     el('li', {}, el('a', { href: a.url, target: '_blank', rel: 'noopener', textContent: a.name }), `: ${a.what}`)));
 }
 
-function showSpecies(s) {
+// The map of one species, still around the point, so that what the list counted can be seen.
+async function showSpecies(s) {
+  const d = state.place;
   state.genus = s.genus;
-  state.area = state.place.area.code;
+  state.area = s.countries.every(c => c === d.area.code) ? d.area.code : 'EUROPE';   // near a border, show both sides
+  state.pinned = true;
   $('area').value = state.area;
   $('in-view').checked = false;
   input.value = s.genus;
   $('content').scrollTop = 0;
   setMode('genus');
+  $('show-records').checked = $('show-inventory').checked = true;
   loadGenera();
-  load({ solo: s.name });
+  mapReady.then(framePlace);
+  await load({ solo: s.name });
+  if (state.mode === 'genus' && state.solo === s.name && state.pinned) {
+    message(`${s.name}: ${foundIn(s, d)} within ${d.radius_km} km of the pin. Each mark is the middle of a 1 km square, not a tree.`);
+  }
 }
 
 // [lon, lat] of the device. Fails with an error that says what the user can do about it.
@@ -489,6 +507,7 @@ function choose(genus) {
   input.value = genus;
   input.blur();
   state.genus = genus;
+  unpin();
   setMode('genus');
   load({ frame: true });
 }
@@ -519,7 +538,7 @@ input.onkeydown = e => {
 async function loadGenera() {
   try { state.genera = await api(`genera?area=${state.area}`); } catch { state.genera = []; }
 }
-$('area').onchange = () => { state.area = $('area').value; $('in-view').checked = false; setMode('genus'); loadGenera(); load({ frame: true }); };
+$('area').onchange = () => { state.area = $('area').value; $('in-view').checked = false; unpin(); setMode('genus'); loadGenera(); load({ frame: true }); };
 $('in-view').onchange = () => load();
 $('show-records').onchange = $('show-inventory').onchange = async () => { await mapReady; syncMap(); };
 $('handle').onclick = () => {

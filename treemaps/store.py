@@ -174,16 +174,18 @@ class Store:
             squares.add((x, y))
             countries[country] += 1
             accepted = self.resolve(name)
-            tree = found.setdefault(accepted[0] if accepted else name, dict(names=Counter(), squares=set(), surveyed=set(), records=0))
+            tree = found.setdefault(accepted[0] if accepted else name, dict(names=Counter(), squares=set(), surveyed=set(), records=0, countries=set()))
             tree["names"][genus, name] += 1
             tree["squares"].add((x, y))
+            tree["countries"].add(country)
             tree["records"] += n
             if surveyed:
                 tree["surveyed"].add((x, y))
         out = []
         for tree in found.values():   # GBIF may use two names for one species: show the one used most
             genus, name = min(tree["names"], key=lambda k: (-tree["names"][k], k))
-            out.append(dict(name=name, genus=genus, squares=len(tree["squares"]), surveyed=len(tree["surveyed"]), records=tree["records"]))
+            out.append(dict(name=name, genus=genus, squares=len(tree["squares"]), surveyed=len(tree["surveyed"]), records=tree["records"],
+                            countries=sorted(tree["countries"])))
         out.sort(key=lambda t: (-t["squares"], -t["surveyed"], -t["records"], t["name"]))
         return out, len(squares), countries.most_common(1)[0][0] if countries else None
 
