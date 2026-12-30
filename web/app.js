@@ -450,14 +450,13 @@ async function showTree({ name, size, at: [lon, lat], densest = null }) {
   }
   const near = state.mode === 'place' && state.place?.species.find(s => s.name === name), n = d.here?.records ?? 0;
   const squares = c => `${fmt.format(c)} square${c === 1 ? '' : 's'}`;
-  const europe = Object.entries(d.countries).reduce((sum, [c, n]) => sum + (state.areas.find(a => a.code === c)?.in_europe === false ? 0 : n), 0);
   const status = { native: `Native in ${d.area.name}`, introduced: `Introduced in ${d.area.name}`, unlisted: `Not listed for ${d.area.name}`, unknown: 'Name not in the checklist' }[d.status];
   const facts = [
     ['In the checklist', d.accepted_name && d.accepted_name !== name ? d.accepted_name : null],
     ['In this 1 km square', d.here && [n && `${fmt.format(n)} observation${n === 1 ? '' : 's'}`, d.here.surveyed && 'forest survey'].filter(Boolean).join(', ')],
     ['In your area', near && `${fmt.format(near.squares)} of ${squares(state.place.squares)} within ${state.place.radius_km} km`],
     [d.area.name, d.area.code !== 'EUROPE' && d.countries[d.area.code] > 0 && squares(d.countries[d.area.code])],
-    ['Europe', europe > 0 && squares(europe)],
+    ['Europe', d.europe > 0 && squares(d.europe)],
     ['World', densest && `${fmt.format(densest.records)} observations, densest here`],
   ].filter(([, value]) => value);
   const link = (text, href) => el('a', { textContent: text, href, target: '_blank', rel: 'noopener' }), query = encodeURIComponent(name);

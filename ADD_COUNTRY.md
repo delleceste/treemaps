@@ -93,6 +93,7 @@ kill $(cat data/service.pid)
 | Slovakia | loaded | described and tried on the whole country: 458,407 woods. See below |
 | Slovenia | loaded | Doubtful. See below |
 | Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec described and tried on three of 60 sheets, not loaded yet. See below |
+| Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
 | Other European countries | loaded | not looked at yet |
 
@@ -149,6 +150,27 @@ kill $(cat data/service.pid)
 - The species are in a table of their own, with their share of the basal area by storey. The importer takes the main storey, and the species with 20% or more. Codes for
   groups ("épinettes", "peupliers", "feuillus indéterminés") name none. A few old stands (inventory 3) have only a group code of another kind, and name none.
 - Checked on sheet 31G: 147 random points against the original read with GDAL, all with the same species.
+
+### Russia (looked at on 30 December 2026)
+
+- **Observations.** Europe's export holds 231,341 squares of Russia, 133 genera, 443,793 records: all but 336 lie between 19 and 67° E, as GBIF's continent EUROPE ends at the Urals.
+  Of Russia's 4.74 million open plant records 1.90 million are in Asia, and not in our copy. So Russia is in `ELSEWHERE`, with a query of its own for the whole country and all plants.
+- `load` gives each genus of a country to one export only: Russia's own replaces the part from Europe's, and loading Europe's again skips what Russia's has.
+  `RUSSIA_IN_EUROPE` in `treemaps/areas.py` says how far east the map of Europe goes.
+- Checklist: five regions of European Russia, the North Caucasus, Siberia and the Far East. Kaliningrad is under the Baltic States (BLT) and Crimea under KRY, which is with Ukraine here,
+  as GBIF gives its records the country code UA.
+- After loading: much of Siberia and the Far East comes from dots on printed maps ("Flora of Siberia", "Vascular plants of the Soviet Far East") and from lists of
+  local floras, both placed vaguely. Three points that only mean "in Russia" are in `NOWHERE`.
+- **Woods, the official map:** the public forest map of the Federal Forestry Agency (Rosleskhoz), <https://pub.fgislk.gov.ru/map/>, part of the state system ФГИС ЛК. It has the stands
+  (лесотаксационные выделы); according to the authors of [a QGIS plugin](https://plugins.qgis.org/plugins/NL_FGISLK_Layers/) each comes with its main tree (`tree_species`). No licence is on the page, only "НСПД Ⓒ".
+  The [Forest Code, article 93.7](https://www.consultant.ru/document/cons_doc_LAW_64299/5080283e1d8b648c1c222a65193c6f54d3038470/), leaves the rights to the agency, and data from the register are given for a fee
+  to all but a list of bodies: "предоставляются за плату". The page also limits what can be asked at once. Not without a written permission from Rosleskhoz (Pyatnitskaya 59/19, Moscow).
+- The agency's own site, <https://rosleshoz.gov.ru/opendata/>, says "Материалы сайта публикуются по лицензии Creative Commons Attribution 4.0 International License", but that is another site, and its 38 open
+  datasets are tables, without maps.
+- **Research maps:** [Map of Russian forest for the year 2009](https://zenodo.org/records/6056054) (Schepaschenko and others, IIASA), CC BY 4.0, main tree on a grid of 150 m: a raster, modelled from
+  regional statistics and satellite images. The best candidate should the importer learn to read rasters.
+  [Land Resources of Russia](https://databasin.org/datasets/fcfd2ca292954b3eb91f7edc1118834f/) (IIASA, 2002, scale 1:1 million): "© 2002 Copyright", with acknowledgement asked for but no permission to reuse stated; the download
+  needs an account. The maps of the Space Research Institute (IKI): no download or licence found. Global Forest Watch: no dataset with Russian leases or species in its public list.
 
 ### North America (looked at on 30 December 2026)
 

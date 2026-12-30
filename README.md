@@ -41,6 +41,10 @@ single squares hold hundreds of species. Four squares that only mean "somewhere 
 
 Canada can be chosen too, but until its export is loaded (`docs/gbif-export/ca.sql`) it is read live from GBIF.
 
+So can Russia (`docs/gbif-export/ru.sql`). Europe's export holds Russia only as far as the Urals: that part is on the map of Europe and in "Trees here", but the
+map of Russia needs the whole country. Once Russia's own export is loaded it takes the place of that part, and loading Europe's again leaves it alone. The map of
+Europe shows Russia as far as 67° E.
+
 To open it from a phone on the same network, add `--host 0.0.0.0` and browse to this computer's address.
 The "find me" button needs HTTPS there, because browsers allow location only on HTTPS or localhost.
 Without it, "Trees here" opens at the point you tapped last.
@@ -65,7 +69,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 
 | Endpoint | Returns |
 |---|---|
-| `GET /api/v1/areas` | the world, Europe and its countries, China and Canada, with bounding boxes |
+| `GET /api/v1/areas` | the world, Europe and its countries, China, Canada and Russia, with bounding boxes |
 | `GET /api/v1/genera?area=IT` | tree genera in the area, with Italian and English names |
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |
 | `GET /api/v1/genera/{genus}/sources?area=IT` | every dataset to credit, for genera in our own copy |

@@ -60,11 +60,15 @@ EUROPE_L3 = (
     "UKR CYP"
 ).split()
 
-# Countries outside Europe. An export of its own can be loaded for each.
+# Countries outside Europe, or not only in it. An export of its own can be loaded for each.
 ELSEWHERE = {
     "CA": dict(name="Canada", l3="ABT BRC LAB MAN NBR NFL NSC NUN NWT ONT PEI QUE SAS YUK".split(), inv=None, bbox=(-141.0, 41.7, -52.6, 70.0)),
     "CN": dict(name="China", l3=["CHC", "CHH", "CHI", "CHM", "CHN", "CHQ", "CHS", "CHT", "CHX"], inv=None, bbox=(73.5, 18.0, 135.1, 53.6)),
+    # Chukotka's far end lies beyond 180°: the box stops there. Kaliningrad is under BLT, with the Baltic States, and Crimea under KRY: see UA.
+    "RU": dict(name="Russia", l3="RUC RUE RUN RUS RUW NCS ALT BRY CTA IRK KRA TVA WSB YAK AMU KAM KHA KUR MAG PRM SAK".split(), inv=None, bbox=(19.6, 41.2, 180.0, 74.0)),
 }
+# Europe's export holds Russia as far as the Urals, and Russia's own all of it. The map of Europe shows what lies between these degrees east.
+RUSSIA_IN_EUROPE = (19, 67)
 # `region`: which export would hold the area; None where records are only read live. Being native has no meaning for the whole world.
 AREAS = {
     "WORLD": dict(name="World", l3=None, inv=None, bbox=(-168.0, -48.0, 178.0, 70.0), region=None),
@@ -74,6 +78,10 @@ AREAS = {
 }
 
 
-def inside(region):
-    """SQL for the records of our own copy that belong to a region."""
-    return f"country = '{region}'" if region in ELSEWHERE else f"country NOT IN ({', '.join(map(repr, ELSEWHERE))})"
+def inside(region, lon="lon"):
+    """SQL for the records of our own copy that the map of a region shows. `lon` is how the table gives the longitude: None if it has no places."""
+    if region in ELSEWHERE:
+        return f"country = '{region}'"
+    away = ", ".join(repr(c) for c in ELSEWHERE if c != "RU")
+    west, east = RUSSIA_IN_EUROPE
+    return f"country NOT IN ({away})" + (f" AND (country != 'RU' OR {lon} BETWEEN {west} AND {east})" if lon else "")
