@@ -111,7 +111,7 @@ kill $(cat data/service.pid)
 | Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
 | Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
-| Romania | loaded | described and tried on the whole country: 36,195 woods, in some protected areas only. See below |
+| Romania | loaded | loaded: 36,195 woods, in some protected areas only. See below |
 | Other European countries | loaded | not looked at yet |
 
 ### France: BD Forêt V2, IGN
