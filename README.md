@@ -118,3 +118,14 @@ GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite`
 ## Scaling to every tree on the planet
 
 See [docs/ESTIMATE.md](docs/ESTIMATE.md).
+
+## Licence
+
+Copyright (C) 2026 Giacomo Strangolino. Treemaps is free software under the [GNU Affero General Public License](LICENSE), version 3 or, at your
+option, any later version. It comes without any warranty.
+
+Whoever runs a modified version as a network service must offer its users the modified source. The About panel links to this repository: point it to
+your own source if you change the code.
+
+This covers the code only. The data keeps the licences listed under [Data](#data), and MapLibre GL JS, in `web/vendor`, is under the
+[BSD 3-clause licence](web/vendor/maplibre-LICENSE.txt).
