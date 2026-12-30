@@ -52,7 +52,7 @@ Without it, "Trees here" opens at the point you tapped last.
 The page opens where you left it: same genus, area, centre and zoom, and the same point if "Trees here" was on. This is remembered in the browser only,
 so each browser or phone has its own. A link to another genus or area starts with the whole area.
 
-The outlines of woods, for France, Spain, Slovakia, Finland eight Italian regions and some protected areas of Romania, are optional. To load them, then restart the service (28 GB to download, 22 of them for Finland, then about an hour and 5 GB on disk; needs twice that space while loading, 6 GB more for Finland's largest province, and `bsdtar` for France):
+The outlines of woods, for France, Spain, Slovakia, Finland, eight Italian regions and some protected areas of Romania, are optional. To load them, then restart the service (28 GB to download, 22 of them for Finland, then about an hour and 5 GB on disk; needs twice that space while loading, 6 GB more for Finland's largest province, and `bsdtar` for France):
 
 ```sh
 .venv/bin/python -m treemaps.import_woods                  # every map
