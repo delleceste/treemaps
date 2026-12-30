@@ -90,6 +90,7 @@ kill $(cat data/service.pid)
 | France | loaded | loaded, 1,679,640 woods. See below |
 | Spain | loaded | loaded, 911,270 woods. See below |
 | Slovenia | loaded | Doubtful. See below |
+| Bulgaria | loaded | Not loaded: the map is very good, but nothing allows its reuse yet. The user can ask the forest agency. See below |
 | Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec described and tried on three of 60 sheets, not loaded yet. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
 | Other European countries | loaded | not looked at yet |
@@ -124,6 +125,25 @@ kill $(cat data/service.pid)
   the software's default and no permission. The user decides, perhaps after writing to ZGS.
 - The shares of timber are by group (`lzskdv11`, `21`, `30`, `34`, `39`, `41`, `50`, `60`, `70`, `80`). A few look like single species, such as spruce, fir and beech; the codes are not
   confirmed.
+
+### Bulgaria: forest inventory of the Executive Forest Agency (ИАГ), looked at on 30 December 2026
+
+- **The map exists and is open to look at**: <https://maps.iag.bg>, linked from the agency's home page as its public map. Behind it is a map service without login,
+  `https://maps.iag.bg/geoserver/wfs`, EPSG:32635. Layer `IAG:dleso_full` (titled 2025) has 6,109,214 rows, one for each tree of a stand, with the outline repeated: `key_id` and `DGS` tell the stand,
+  `TR_SP` the species in Bulgarian ("Бук", "Зимен дъб", "Бял бор"), `STAGE` the storey, `PART` the share in tenths, `DOCAREA` the hectares, `FMP_YEAR` the year of the inventory.
+  `IAG:dleso_brief` has 1,436,334 rows with the species as abbreviations ("бк:здб", "9:1"). There are also editions of 2022 and 2023.
+- **No permission found.** The WFS leaves fees and constraints empty; the WMS says "none", which is no licence. The site's terms, <https://www.iag.bg/misc/lang/1/cat/usage/display>, protect all its
+  information "доколкото не съставлява обществена информация" (unless it is public information), and go on: "Никаква част от обектите на закрила не може да се възпроизвежда, да се превежда, променя или
+  използва по какъвто и да е начин без предварителното писмено съгласие на Изпълнителна агенция по горите." (No part may be used in any way without the agency's written consent.)
+- **What the user can do**: ask the agency (iag@iag.bg) in writing. The law on access to public information (ЗДОИ, <https://devnya-rs.justice.bg/upload/116416/zdoi.pdf>) covers spatial data and commercial
+  reuse (art. 2а), and gives information for reuse "след отправяне на писмено искане" (after a written request, art. 41е), without conditions or under standard ones (art. 41а, 6). Ask for `dleso_full`, for commercial
+  reuse with credit, under CC BY 4.0 or in words that say as much.
+- **Sample**, two squares of 6 km: near Haskovo 225 stands, near Belovo 948. Outlines add up to the stated hectares within 0.2%; 88% and 96% of the area names a tree or shrub. If permission comes: read the outline once for
+  each stand, take the shares of the first storey ("I етаж"), and leave out names of groups and shrubs. Rows measured 4 kB as JSON, so ask for the needed fields only: all of it would be some 25 GB.
+- **Not usable**: the open-data portal data.egov.bg answers 403 to a plain client, and its copy on data.europa.eu shows registers of forest plans, no map of stands. The INSPIRE catalogue (inspireportal.egov.bg) has no
+  forest map. The habitat layers of the Ministry of Environment, under "No conditions apply to access and use", are squares of 10 km. Its habitat mapping of the Natura 2000 sites was found only as reports and
+  PDF maps, on a site that says "Всички права запазени" (all rights reserved). WWF's map of old forests (gis.wwf.bg/forests) needs Flash, and no terms were found.
+  On ArcGIS Online a private account shows copies of the inventory for Yambol and Sliven (`LESO_BAZA_*`), without a licence.
 
 ### Québec: Carte écoforestière à jour, MRNF
 
