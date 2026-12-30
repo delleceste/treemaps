@@ -108,6 +108,19 @@ def layout(path):
         db.close()
 
 
+def corners(ring):
+    """The ring without repeated points and points on a straight line, also where it turns back on itself."""
+    ring, k = list(ring), 0
+    while len(ring) > 2 and k < len(ring):
+        (x0, y0), (x1, y1), (x2, y2) = ring[k - 1], ring[k], ring[(k + 1) % len(ring)]
+        if (x1 - x0) * (y2 - y1) == (y1 - y0) * (x2 - x1):
+            ring.pop(k)
+            k = max(0, k - 1)
+        else:
+            k += 1
+    return ring if len(ring) > 2 else []
+
+
 class Woods:
     """Answers "no woods" to everything when the file is missing: this data is optional."""
 
@@ -182,6 +195,7 @@ class Woods:
                CROSS JOIN shapes g ON g.level = ?5 AND g.wood = b.wood CROSS JOIN woods w ON w.id = b.wood
                WHERE b.x1 >= ?1 AND b.x0 <= ?2 AND b.y1 >= ?3 AND b.y0 <= ?4 ORDER BY w.type, w.id""",   # CROSS: first what is in the tile
             (left - pad, left + size + pad, top - pad, top + size + pad, z, species))
+        grid = EXTENT // 512 if z in STORED else 1   # a pixel: the woods of a region are many and tiny, and this halves the heaviest tiles
         features = {}
         for kind, blob, whole in rows:
             for polygon in unpack(blob):
@@ -189,8 +203,7 @@ class Woods:
                     ring = [((px - left) * scale, (py - top) * scale) for px, py in ring]
                     if not whole:
                         ring = clip(ring, -MARGIN, EXTENT + MARGIN)
-                    ring = [(round(px), round(py)) for px, py in ring]
-                    ring = [p for k, p in enumerate(ring) if p != ring[k - 1]]
+                    ring = corners([(round(px / grid) * grid, round(py / grid) * grid) for px, py in ring])
                     turn = sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(ring[-1:] + ring[:-1], ring))
                     if turn > 0 if i == 0 else turn < 0:
                         features.setdefault(kind, []).append(ring)

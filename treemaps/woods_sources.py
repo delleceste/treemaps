@@ -343,8 +343,9 @@ CH chênes; EP épinettes; ER érables; FH feuillus de stations humides; FI feui
 frênes; FT feuillus tolérants à l’ombre; FX feuillus indéterminés; FZ feuillus reboisés; OR ormes; PE peupliers; PH peuplier hybride; PI
 pins; RX résineux indéterminés; RZ résineux reboisés; SE sapin baumier et épinette blanche""".replace("\n", " ").split(";"))
 QUEBEC_COVER = dict(R="résineux", M="mélangé", F="feuillu")
+# Seven more, 11M, 11N, 12K to 12N and 22P in the far east, give no shares of the trees, only codes of groups: they are left out.
 QUEBEC_SHEETS = """
-11M 11N 12E 12F 12K 12L 12M 12N 21E 21K 21L 21M 21N 21O 22A 22B 22C 22D 22E 22F 22G 22H 22I 22J 22K 22L 22M 22N 22O 22P 23B 23C 31A 31B 31F
+12E 12F 21E 21K 21L 21M 21N 21O 22A 22B 22C 22D 22E 22F 22G 22H 22I 22J 22K 22L 22M 22N 22O 23B 23C 31A 31B 31F
 31G 31H 31I 31J 31K 31L 31M 31N 31O 31P 32A 32B 32C 32D 32E 32F 32G 32H 32I 32J 32K 32L 32N 32O 32P""".split()
 
 

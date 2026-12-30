@@ -107,7 +107,7 @@ kill $(cat data/service.pid)
 | Bulgaria | loaded | Not loaded: the map is very good, but nothing allows its reuse yet. The user can ask the forest agency. See below |
 | Moldova | loaded, but only 815 squares | Not loaded: the official map has species for its 89,635 areas (bare ones have none), but the forest catalogue record says "Cu drept de autor". One letter may settle it. See below |
 | Czechia | loaded | open map found and described, not loaded: **the user has to download 14 files, which needs an account**. See below |
-| Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec described and tried on three of 60 sheets, not loaded yet. See below |
+| Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec described and tried on three of 53 sheets, not loaded yet. See below |
 | Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
 | Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
@@ -353,7 +353,7 @@ kill $(cat data/service.pid)
 
 ### Québec: Carte écoforestière à jour, MRNF
 
-- `python -m treemaps.import_woods quebec`: 60 sheets, 12.4 GB zipped. The ministry's server gives between 20 and 500 kB/s, so expect hours. CC BY 4.0, stated on
+- `python -m treemaps.import_woods quebec`: 53 sheets, about 12 GB zipped. Seven more in the far east (11M, 11N, 12K to 12N, 22P) have no table of tree shares, only codes of groups, and are left out. The ministry's server gives between 20 and 500 kB/s, so expect hours. CC BY 4.0, stated on
   <https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations>. South of the 52nd parallel, public and private land; cities are blank.
 - The species are in a table of their own, with their share of the basal area by storey. The importer takes the main storey, and the species with 20% or more. Codes for
   groups ("épinettes", "peupliers", "feuillus indéterminés") name none. A few old stands (inventory 3) have only a group code of another kind, and name none.

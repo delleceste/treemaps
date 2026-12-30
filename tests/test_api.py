@@ -1004,7 +1004,7 @@ def test_quebec_joins_the_species_of_the_main_storey(tmp_path):
     assert [(quebec.read(row)[0], quebec.trees("x", row), quebec.hectares(row)) for row in rows] == [
         ("Peuplement mélangé à pruche du Canada", ["Tsuga canadensis", "Acer saccharum"], 5), ("Peuplement feuillu à érable rouge", ["Acer rubrum"], 6), ("Peuplement résineux", [], 8)]
     assert quebec.trees("x", dict(trees="SE:70,EP:30")) == ["Abies balsamea", "Picea glauca"]
-    assert len(quebec.files) == 60 and not set(woods_sources.QUEBEC) & set(woods_sources.QUEBEC_GROUPS)
+    assert len(quebec.files) == 53 and not set(woods_sources.QUEBEC) & set(woods_sources.QUEBEC_GROUPS)
     assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) and "\n" not in french for name, french in woods_sources.QUEBEC.values())
     assert not [p for p in tmp_path.iterdir() if p.is_dir()]   # the unpacked map is gone
 
@@ -1124,3 +1124,12 @@ def test_everything_works_without_woods(own):
     assert "woods" not in data["layers"] and "woods_ha" not in rows["Quercus ilex"]
     assert trees(own, radius_km=2)[0]["wood"] is None
     assert own.get("/api/v1/woods/11/1086/750.mvt?species=Quercus ilex").status_code == 404
+
+
+def test_corners_keeps_only_real_ones():
+    from treemaps.woods import corners
+    square = [(0, 0), (8, 0), (8, 8), (0, 8)]
+    assert corners(square) == square
+    assert sorted(corners([(0, 0), (8, 0), (8, 0), (16, 0), (16, 16), (8, 16), (0, 16)])) == [(0, 0), (0, 16), (16, 0), (16, 16)]
+    assert sorted(corners([(0, 0), (8, 0), (8, 8), (16, 8), (8, 8), (0, 8)])) == sorted(square)   # a spike
+    assert corners([(0, 0), (8, 0), (16, 0)]) == corners([(0, 0), (8, 8)]) == corners([]) == []
