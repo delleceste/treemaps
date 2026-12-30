@@ -60,8 +60,15 @@ What to keep in mind when reading the map:
 sources in the way each publisher specifies. They leave "commercial" undefined for CC BY-NC and note that some would count even a
 site with advertisements, which is why those records are left out altogether.
 
-Before charging for an app: read GBIF's separate data user agreement (linked from the terms, not checked yet), replace the live service
-with our own export (step 4 in the estimate), and check the licences of the common names, which GBIF collects from many checklists.
+The [data user agreement](https://www.gbif.org/terms/data-user) (version of 15 September 2026) adds three duties:
+
+- **Credit every publisher publicly**, by DOI where appropriate. Data read from the live search API gets no DOI, so each dataset must be
+  identified and credited. The app only links to GBIF's search page so far, which is not enough for a public release.
+- **Keep the owner's identifier with the data** when passing it on: exports must include `datasetKey`.
+- **Do not disturb GBIF's service** through the API. The cache and the limit of 4 parallel requests are there for that.
+
+Before publishing: list the contributing datasets in the app, with the DOI of the export.
+Before charging: replace the live service with our own export (step 4 in the estimate), and check the licences of the common names, which GBIF collects from many checklists.
 
 GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite` (counts for a day, names for 90 days).
 

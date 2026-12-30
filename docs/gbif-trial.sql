@@ -1,6 +1,7 @@
 SELECT
   speciesKey,
   species,
+  datasetKey,
   license,
   GBIF_EEARGCode(1000, decimalLatitude, decimalLongitude, 0) AS eeaCellCode,
   COUNT(*) AS records
@@ -16,4 +17,4 @@ WHERE genusKey = 2877951
   AND basisOfRecord IN ('HUMAN_OBSERVATION', 'MACHINE_OBSERVATION', 'OBSERVATION',
     'OCCURRENCE', 'PRESERVED_SPECIMEN', 'MATERIAL_SAMPLE', 'MATERIAL_CITATION')
   AND speciesKey IS NOT NULL
-GROUP BY speciesKey, species, license, eeaCellCode
+GROUP BY speciesKey, species, datasetKey, license, eeaCellCode
