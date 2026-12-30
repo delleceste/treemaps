@@ -1,0 +1,320 @@
+import * as maplibregl from './vendor/maplibre-gl.mjs';
+
+const $ = id => document.getElementById(id);
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+const wide = matchMedia('(min-width: 800px)');
+// Fixed, colour-blind-checked order. Species beyond these are grey, never a reused hue.
+const HUES = dark
+  ? ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263']
+  : ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+const GREY = dark ? '#9c9c9c' : '#777777';
+const HALO = dark ? '#191919' : '#ffffff';
+const EUROPE = [-32, 27, 50, 72];
+const LANGS = ['it', 'en', 'de', 'fr', 'es'];
+const lang = LANGS.find(l => navigator.language.toLowerCase().startsWith(l)) ?? 'en';
+const fmt = new Intl.NumberFormat(navigator.language);
+
+const params = new URLSearchParams(location.search);
+const state = {
+  genus: params.get('genus') || 'Quercus',
+  area: (params.get('area') || 'IT').toUpperCase(),
+  areas: [], genera: [], data: null,
+  hue: new Map(),      // species name -> index in HUES; kept while the species stays listed
+  chosen: new Map(),   // species name -> on/off, when the user decided
+  solo: null,
+};
+let request = 0;
+
+const map = new maplibregl.Map({
+  container: 'map',
+  style: `https://tiles.openfreemap.org/styles/${dark ? 'dark' : 'positron'}`,
+  bounds: [6.6, 36.6, 18.6, 47.1],
+  attributionControl: { compact: true, customAttribution: '<a href="https://www.gbif.org">GBIF.org</a> · EU-Forest · WCVP Kew' },
+  dragRotate: false, pitchWithRotate: false, touchPitch: false,
+});
+map.touchZoomRotate.disableRotation();
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true } }), 'top-right');
+map.addControl(new maplibregl.ScaleControl(), 'bottom-left');
+map.setPadding(framing());   // keeps the centre of the map clear of the panel
+const mapReady = new Promise(done => map.once('load', done));
+// On a phone the open attribution box hides popups; it stays one tap away.
+if (!wide.matches) mapReady.then(() => document.querySelector('.maplibregl-ctrl-attrib-button')?.click());
+
+function framing() {
+  const sheet = $('panel').classList.contains('closed') ? 60 : innerHeight * 0.46 + 8;
+  return wide.matches ? { top: 20, bottom: 20, left: 410, right: 60 } : { top: 64, bottom: sheet, left: 8, right: 8 };
+}
+
+// The part of the map not covered by the header and the panel, as west,south,east,north.
+function visibleBox() {
+  const f = framing(), { clientWidth: w, clientHeight: h } = map.getContainer();
+  const a = map.unproject([f.left, h - f.bottom]), b = map.unproject([w - f.right, f.top]);
+  const clamp = (v, m) => Math.max(-m, Math.min(m, v)).toFixed(2);
+  return [clamp(a.lng, 180), clamp(a.lat, 90), clamp(b.lng, 180), clamp(b.lat, 90)].join();
+}
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(c => c != null));
+  return node;
+}
+
+async function api(path) {
+  const r = await fetch('/api/v1/' + path);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw Error(typeof body.detail === 'string' ? body.detail : `The server answered ${r.status}`);
+  return body;
+}
+
+function message(text) {
+  $('message').textContent = text ?? '';
+  $('message').hidden = !text;
+}
+
+// ---- data ----------------------------------------------------------------
+
+async function load({ frame = false } = {}) {
+  const mine = ++request;
+  const query = new URLSearchParams({ area: state.area, lang });
+  const inView = $('in-view').checked;
+  if (inView) query.set('bbox', visibleBox());
+  history.replaceState(null, '', '?' + new URLSearchParams({ genus: state.genus, area: state.area }));
+  $('panel').classList.add('busy');
+  if (frame) $('summary').textContent = `Loading ${state.genus}…`;
+  try {
+    const data = await api(`genera/${encodeURIComponent(state.genus)}/species?${query}`);
+    if (mine !== request) return;
+    if (data.genus !== state.data?.genus) { state.hue.clear(); state.chosen.clear(); state.solo = null; }
+    state.data = data;
+    state.genus = data.genus;
+    if (!data.species.some(s => s.name === state.solo)) state.solo = null;
+    assignHues(data.species, inView);
+    message(data.species.length ? null : `No ${data.genus} recorded here.`);
+    renderList();
+    if (frame) map.fitBounds(data.area.bbox, { duration: 600 });
+    await mapReady;
+    if (mine === request) syncMap();
+  } catch (e) {
+    if (mine !== request) return;
+    message(e.message);
+    if (frame) {
+      state.data = null;
+      $('summary').textContent = state.genus;
+      $('species').replaceChildren();
+      $('others').textContent = '';
+      await mapReady;
+      syncMap();
+    }
+  } finally {
+    if (mine === request) $('panel').classList.remove('busy');
+  }
+}
+
+// While panning, species that leave the view keep their colour for when they come back.
+function assignHues(species, keep) {
+  const names = new Set(species.map(s => s.name));
+  if (!keep) for (const name of state.hue.keys()) if (!names.has(name)) state.hue.delete(name);
+  const free = HUES.map((_, i) => i).filter(i => ![...state.hue.values()].includes(i));
+  for (const s of species) if (free.length && !state.hue.has(s.name)) state.hue.set(s.name, free.shift());
+}
+
+const colour = name => HUES[state.hue.get(name)] ?? GREY;
+const visible = name => state.solo ? state.solo === name : state.chosen.get(name) ?? state.hue.has(name);
+
+// ---- list ----------------------------------------------------------------
+
+function statusText(s) {
+  const where = state.data.area.name;
+  const text = {
+    native: null,
+    introduced: 'introduced',
+    unlisted: `⚠ not listed for ${where}`,
+    unknown: '⚠ name not in the checklist',
+  }[s.status];
+  const synonym = s.accepted_name && s.accepted_name !== s.name ? `= ${s.accepted_name}` : null;
+  return [s.common_name, synonym, text].filter(Boolean).join(' · ');
+}
+
+function renderList() {
+  const d = state.data;
+  const scope = $('in-view').checked ? 'this view' : d.area.name;
+  $('summary').replaceChildren(el('b', {}, el('em', { textContent: d.genus })), ` in ${scope} · ${fmt.format(d.records)} observations · ${fmt.format(d.inventory)} plots`);
+  $('species').replaceChildren(...d.species.map(s => {
+    const box = el('input', { type: 'checkbox', checked: visible(s.name), ariaLabel: `Show ${s.name}` });
+    box.onchange = () => {
+      if (state.solo) {   // leaving solo: keep what is on screen, plus this change
+        for (const o of d.species) state.chosen.set(o.name, o.name === state.solo);
+        state.solo = null;
+      }
+      state.chosen.set(s.name, box.checked);
+      renderList(); syncMap();
+    };
+    const pick = el('button', { type: 'button', className: 'pick', title: 'Show only this species', ariaPressed: String(state.solo === s.name) },
+      el('em', { textContent: s.name }), el('small', { textContent: statusText(s) }));
+    pick.onclick = () => { state.solo = state.solo === s.name ? null : s.name; renderList(); syncMap(); };
+    const swatch = el('span', { className: 'swatch' });
+    const row = el('li', { className: state.solo === s.name ? 'solo' : '' },
+      el('label', {}, box, swatch), pick,
+      el('span', { className: 'counts' }, el('b', { textContent: fmt.format(s.records) }), s.inventory ? `${fmt.format(s.inventory)} plots` : null));
+    row.style.setProperty('--c', colour(s.name));
+    return row;
+  }));
+  const notes = [];
+  if (d.others.species) notes.push(`${d.others.species} more species with ${fmt.format(d.others.records)} observations in total are not shown.`);
+  if (d.checklist_note) notes.push(`Native status is for ${d.checklist_note} as a whole.`);
+  $('others').textContent = notes.join(' ');
+  $('sources').replaceChildren(...d.attribution.map(a =>
+    el('li', {}, el('a', { href: a.url, target: '_blank', rel: 'noopener', textContent: a.name }), `: ${a.what}`)));
+}
+
+// ---- map -----------------------------------------------------------------
+
+const radius = scale => ['interpolate', ['linear'], ['zoom'], 3, 1.1 * scale, 6, 2 * scale, 10, 5 * scale, 14, 8 * scale];
+
+function syncMap() {
+  const d = state.data;
+  const shown = d ? d.species.filter(s => visible(s.name)) : [];
+  const wanted = new Map();
+  if (d && $('show-records').checked) {
+    for (const s of shown) if (s.records) for (const key of s.gbif_keys) wanted.set(`records-${d.area.code}-${key}`, [s, key]);
+  }
+  for (const layer of map.getStyle().layers.map(l => l.id)) {
+    if (layer.startsWith('records-') && !wanted.has(layer)) { map.removeLayer(layer); map.removeSource(layer); }
+  }
+  // Commonest first, so rarer species end up on top.
+  for (const [id, [s, key]] of wanted) {
+    if (!map.getSource(id)) {
+      map.addSource(id, { type: 'vector', tiles: [d.layers.records.tiles.replace('{key}', key)], bounds: EUROPE, maxzoom: 14 });
+      map.addLayer({
+        id, source: id, 'source-layer': d.layers.records.source_layer, type: 'circle',
+        paint: { 'circle-radius': radius(1), 'circle-opacity': 0.75, 'circle-stroke-color': HALO, 'circle-stroke-width': ['step', ['zoom'], 0, 8, 1] },
+      });
+    }
+    map.setPaintProperty(id, 'circle-color', colour(s.name));
+    map.moveLayer(id);
+  }
+  syncInventory(d, shown);
+}
+
+function syncInventory(d, shown) {
+  const id = 'inventory', url = d && location.origin + d.layers.inventory.tiles;
+  const names = shown.flatMap(s => s.inventory_names.map(n => [n, colour(s.name)]));
+  if (map.getSource(id) && (state.inventoryUrl !== url || !names.length || !$('show-inventory').checked)) {
+    map.removeLayer(id); map.removeSource(id);
+  }
+  if (!names.length || !$('show-inventory').checked) return;
+  if (!map.getSource(id)) {
+    map.addSource(id, { type: 'vector', tiles: [url], maxzoom: 12 });
+    map.addLayer({
+      id, source: id, 'source-layer': d.layers.inventory.source_layer, type: 'circle',
+      paint: { 'circle-color': 'transparent', 'circle-radius': radius(1.4), 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 4, 0.8, 10, 2] },
+    });
+    state.inventoryUrl = url;
+  }
+  map.setFilter(id, ['in', ['get', 'species'], ['literal', names.map(n => n[0])]]);
+  map.setPaintProperty(id, 'circle-stroke-color', ['match', ['get', 'species'], ...names.flat(), GREY]);
+  map.moveLayer(id);
+}
+
+map.on('click', async e => {
+  if (!state.data) return;
+  const { lng, lat } = e.lngLat.wrap();
+  const kmPerPixel = 156.543 * Math.cos(lat * Math.PI / 180) / 2 ** (map.getZoom() + 1);
+  const km = Math.max(1, Math.min(50, Math.round(kmPerPixel * 24)));
+  const box = el('div', { textContent: 'Looking…' });
+  const popup = new maplibregl.Popup({ maxWidth: '280px', padding: framing() }).setLngLat(e.lngLat).setDOMContent(box).addTo(map);
+  try {
+    const d = await api('near?' + new URLSearchParams({ genus: state.genus, lat: lat.toFixed(3), lon: lng.toFixed(3), radius_km: km, area: state.area, lang }));
+    box.replaceChildren(el('b', {}, el('em', { textContent: d.genus }), ` within ${d.radius_km} km`),
+      d.species.length
+        ? el('ul', {}, ...d.species.slice(0, 8).map(s => el('li', {}, el('em', { textContent: s.name }),
+            `: ${fmt.format(s.records)}${s.inventory ? ` + ${fmt.format(s.inventory)} plots` : ''}`)))
+        : el('p', { textContent: 'No records. That does not prove it is absent.' }));
+  } catch (err) {
+    box.textContent = err.message;
+  }
+  popup.setLngLat(e.lngLat);   // re-anchor now that the size is known
+});
+
+let settle;
+map.on('moveend', () => {
+  if (!$('in-view').checked) return;
+  clearTimeout(settle);
+  settle = setTimeout(load, 500);
+});
+
+// ---- controls ------------------------------------------------------------
+
+const input = $('genus'), list = $('suggestions');
+let active = -1;
+
+function suggest() {
+  const q = input.value.trim().toLowerCase();
+  const own = g => (lang === 'it' ? g.name_it : g.name_en) ?? '';
+  const starts = g => [g.genus, g.name_it, g.name_en].filter(Boolean).some(name => ` ${name.toLowerCase()}`.includes(` ${q}`));
+  const hits = state.genera.filter(starts);
+  active = -1;
+  list.replaceChildren(...hits.slice(0, 60).map(g => {
+    const li = el('li', { role: 'option' }, el('em', { textContent: g.genus }), el('small', { textContent: own(g) }), el('small', { textContent: `${g.tree_species} species` }));
+    li.dataset.genus = g.genus;
+    return li;
+  }));
+  open(hits.length > 0);
+}
+function open(on) { list.hidden = !on; input.ariaExpanded = String(on); }
+function choose(genus) {
+  open(false);
+  input.value = genus;
+  input.blur();
+  state.genus = genus;
+  load({ frame: true });
+}
+
+input.onfocus = () => { input.select(); const typed = input.value; input.value = ''; suggest(); input.value = typed; input.select(); };
+input.oninput = suggest;
+input.onblur = () => setTimeout(() => { open(false); input.value = state.genus; }, 150);
+list.onpointerdown = e => e.preventDefault();   // keep the focus, so blur does not close the list first
+list.onclick = e => { const li = e.target.closest('li'); if (li) choose(li.dataset.genus); };
+input.onkeydown = e => {
+  const items = [...list.children];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (!items.length) return;
+    active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+    items.forEach((li, i) => { li.ariaSelected = String(i === active); });
+    items[active].scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter') {
+    const pick = items[active]?.dataset.genus ?? items[0]?.dataset.genus ?? input.value.trim();
+    if (pick) choose(pick);
+  } else if (e.key === 'Escape') input.blur();
+};
+
+async function loadGenera() {
+  try { state.genera = await api(`genera?area=${state.area}`); } catch { state.genera = []; }
+}
+$('area').onchange = () => { state.area = $('area').value; $('in-view').checked = false; loadGenera(); load({ frame: true }); };
+$('in-view').onchange = () => load();
+$('show-records').onchange = $('show-inventory').onchange = async () => { await mapReady; syncMap(); };
+$('handle').onclick = () => {
+  $('handle').ariaExpanded = String(!$('panel').classList.toggle('closed'));
+  map.easeTo({ padding: framing(), duration: 200 });
+};
+wide.onchange = () => map.setPadding(framing());
+$('about-open').onclick = () => $('about').showModal();
+
+input.value = state.genus;
+try {
+  state.areas = await api('areas');
+  const [europe, ...countries] = state.areas;
+  countries.sort((a, b) => a.name.localeCompare(b.name));
+  $('area').replaceChildren(...[europe, ...countries].map(a => el('option', { value: a.code, textContent: a.name })));
+  if (!state.areas.some(a => a.code === state.area)) state.area = 'IT';
+  $('area').value = state.area;
+  loadGenera();
+  await load({ frame: true });
+  input.value = state.genus;
+} catch (e) {
+  $('summary').textContent = 'Treemaps';
+  message(`Cannot reach the server: ${e.message}`);
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Treemaps</title>
+<meta name="description" content="Pick a tree genus and see where each of its species grows in Europe.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<header>
+  <div class="search">
+    <input id="genus" type="search" role="combobox" aria-label="Tree genus" aria-expanded="false" aria-controls="suggestions"
+           placeholder="Genus, e.g. Quercus" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <ul id="suggestions" role="listbox" hidden></ul>
+  </div>
+  <select id="area" aria-label="Area"></select>
+</header>
+
+<section id="panel" aria-label="Species">
+  <button id="handle" type="button" aria-expanded="true" aria-controls="content"><span id="summary">Loading…</span></button>
+  <div id="content">
+    <div class="chips">
+      <label><input type="checkbox" id="show-records" checked> <i class="dot"></i> Observations</label>
+      <label><input type="checkbox" id="show-inventory" checked> <i class="ring"></i> Forest plots</label>
+      <label><input type="checkbox" id="in-view"> Count only this view</label>
+    </div>
+    <p id="message" role="status" hidden></p>
+    <ul id="species"></ul>
+    <p id="others"></p>
+    <button id="about-open" type="button" class="link">About the data, and what the map cannot tell you</button>
+  </div>
+</section>
+
+<dialog id="about">
+  <h2>About the data</h2>
+  <p><b>Observations</b> (dots) are records from GBIF: herbaria, published surveys, and apps such as iNaturalist and Pl@ntNet.
+     They show where people recorded a tree. Roads, cities and well-studied regions are over-represented,
+     and <b>an empty area does not mean the species is absent</b>. Fossils and botanic-garden collections are left out.</p>
+  <p><b>Forest plots</b> (rings) come from EU-Forest, mostly national forest inventories on a 1 km grid.
+     They are more even, but date from 2017 or earlier, cover forests only, and vary a lot between countries.</p>
+  <p><b>Native, introduced, not listed</b> come from Kew's World Checklist. “Not listed” means the checklist does not
+     have the species in that area: often a planted tree or a misidentification.</p>
+  <p>Oaks, willows and other groups hybridise and are often confused. Treat species-level maps of them with care.</p>
+  <h3>Sources</h3>
+  <ul id="sources"></ul>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<noscript>This map needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

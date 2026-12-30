@@ -1,0 +1,114 @@
+"""Small GBIF client: cached on disk, few parallel requests, backs off when told to.
+
+GBIF is a free public service that answers 429 when pushed, so every response is
+cached and identical requests in flight are shared.
+"""
+
+import asyncio
+import json
+import sqlite3
+import time
+from collections import Counter
+
+import httpx
+
+API = "https://api.gbif.org/v1/"
+TILES = "https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}.mvt"
+DAY = 86400
+
+# Everything except fossils and living collections (botanic gardens): neither says
+# where a tree grows in the landscape.
+BASIS = [
+    "HUMAN_OBSERVATION", "MACHINE_OBSERVATION", "OBSERVATION", "OCCURRENCE",
+    "PRESERVED_SPECIMEN", "MATERIAL_SAMPLE", "MATERIAL_CITATION",
+]
+LANGUAGES = {"it": "ita", "en": "eng", "de": "deu", "fr": "fra", "es": "spa"}
+
+
+class GbifError(Exception):
+    pass
+
+
+class Gbif:
+    def __init__(self, cache_path, transport=None):
+        self.db = sqlite3.connect(cache_path)
+        self.db.execute("CREATE TABLE IF NOT EXISTS cache(url TEXT PRIMARY KEY, expires REAL, body TEXT)")
+        self.db.execute("DELETE FROM cache WHERE expires < ?", (time.time(),))
+        self.db.commit()
+        self.http = httpx.AsyncClient(base_url=API, timeout=30, transport=transport)
+        self.slots = asyncio.Semaphore(4)
+        self.in_flight = {}
+
+    async def close(self):
+        await self.http.aclose()
+        self.db.close()
+
+    async def get(self, path, params=(), ttl=DAY):
+        url = str(httpx.URL(API + path, params=list(params)))
+        row = self.db.execute("SELECT body FROM cache WHERE url=? AND expires>?", (url, time.time())).fetchone()
+        if row:
+            return json.loads(row[0])
+        task = self.in_flight.get(url)
+        if task is None:
+            task = self.in_flight[url] = asyncio.create_task(self._fetch(url, ttl))
+            task.add_done_callback(lambda _: self.in_flight.pop(url, None))
+        return await asyncio.shield(task)
+
+    async def _fetch(self, url, ttl):
+        error = None
+        for attempt in range(4):
+            wait = 2**attempt
+            try:
+                async with self.slots:
+                    r = await self.http.get(url)
+                if r.status_code == 200:
+                    self.db.execute("REPLACE INTO cache VALUES(?,?,?)", (url, time.time() + ttl, r.text))
+                    self.db.commit()
+                    return r.json()
+                error = f"GBIF answered {r.status_code}"
+                if r.status_code != 429 and r.status_code < 500:
+                    break
+                retry_after = r.headers.get("retry-after", "")
+                if retry_after.isdigit():
+                    wait = min(int(retry_after), 15)
+            except httpx.HTTPError as e:
+                error = f"GBIF unreachable ({type(e).__name__})"
+            if attempt < 3:
+                await asyncio.sleep(wait)
+        raise GbifError(error)
+
+    async def match(self, name, rank):
+        """GBIF key of a plant name, or None when there is no exact match."""
+        m = await self.get("species/match", [("name", name), ("rank", rank), ("kingdom", "Plantae"), ("strict", "true")], 90 * DAY)
+        if m.get("matchType") != "EXACT" or m.get("rank") != rank:
+            return None
+        return m.get("speciesKey" if rank == "SPECIES" else "genusKey") or m.get("usageKey")
+
+    async def species_counts(self, genus_key, where):
+        """{species key: number of records} of a genus, plus the total including records not named to species."""
+        d = await self.get(
+            "occurrence/search",
+            [("genusKey", genus_key), ("hasCoordinate", "true"), ("hasGeospatialIssue", "false"), ("limit", 0),
+             ("facet", "speciesKey"), ("facetLimit", 1000), *[("basisOfRecord", b) for b in BASIS], *where],
+        )
+        facets = d.get("facets") or [{"counts": []}]
+        return {int(c["name"]): c["count"] for c in facets[0]["counts"]}, d["count"]
+
+    async def name(self, key):
+        d = await self.get(f"species/{key}", ttl=90 * DAY)
+        return d.get("canonicalName") or d["scientificName"]
+
+    async def common_name(self, key, lang):
+        """The common name most sources agree on; None when there is none, or GBIF fails."""
+        try:
+            d = await self.get(f"species/{key}/vernacularNames", [("limit", 300)], 90 * DAY)
+        except GbifError:
+            return None
+        names = Counter(r["vernacularName"].strip().lower() for r in d["results"] if r.get("language") == LANGUAGES[lang])
+        return names.most_common(1)[0][0] if names else None
+
+
+def tile_url(country=None):
+    """Tile URL template; the client fills {z} {x} {y} and {key}."""
+    query = "srs=EPSG:3857&taxonKey={key}" + "".join(f"&basisOfRecord={b}" for b in BASIS)
+    return f"{TILES}?{query}" + (f"&country={country}" if country else "")

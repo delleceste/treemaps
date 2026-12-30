@@ -1,0 +1,10 @@
+{
+  "name": "Treemaps",
+  "short_name": "Treemaps",
+  "description": "Where each species of a tree genus grows in Europe",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
