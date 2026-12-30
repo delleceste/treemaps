@@ -29,7 +29,7 @@
   <div id="content">
     <div class="chips">
       <label><input type="checkbox" id="show-records" checked> <i class="dot"></i> Observations</label>
-      <label><input type="checkbox" id="show-inventory" checked> <i class="ring"></i> Forest plots</label>
+      <label><input type="checkbox" id="show-inventory" checked> <i class="ring"></i> Forest surveys</label>
       <label><input type="checkbox" id="in-view"> Count only this view</label>
     </div>
     <p id="message" role="status" hidden></p>
@@ -41,15 +41,18 @@
 
 <dialog id="about">
   <h2>About the data</h2>
-  <p><b>Observations</b> (dots) are records from GBIF: herbaria, published surveys, and apps such as Pl@ntNet.
-     A dot stands for all records of a species in one cell, and grows with their number. Cells are 1 km wide for the genera
-     in our own copy (so far <i>Quercus</i>, except in Cyprus). The others are read live from GBIF, in cells of about 28 × 20 km
-     on a country map that shrink as you zoom in.
-     They show where people recorded a tree. Roads, cities and well-studied regions are over-represented,
-     and <b>an empty area does not mean the species is absent</b>. Fossils and botanic-garden collections are left out,
-     and so are records whose licence forbids commercial use, which includes most of iNaturalist.</p>
-  <p><b>Forest plots</b> (rings) come from EU-Forest, mostly national forest inventories on a 1 km grid.
-     They are more even, but date from 2017 or earlier, cover forests only, and vary a lot between countries.</p>
+  <p>The map shows <b>where a species was found, not how many trees there are</b>.</p>
+  <p><b>Rings</b> are official forest inventories: EU-Forest, and for some countries the national inventory itself. Surveyors
+     visited places chosen in advance, so they are the most reliable source. They cover forests only, and EU-Forest dates from 2017 or earlier.</p>
+  <p><b>Dots</b> are other sightings from GBIF: herbaria, vegetation maps, published studies, and apps such as Pl@ntNet. They show
+     where people looked. Roads, cities and well-studied regions are over-represented, and <b>an empty area does not mean the
+     species is absent</b>. Fossils, botanic gardens, records of trees looked for and not found, and records whose licence forbids
+     commercial use (most of iNaturalist) are left out.</p>
+  <p><b>Where the two overlap, the inventory is trusted.</b> For the genera in our own copy (so far <i>Quercus</i>), each species
+     counts once per square of about 1 km, however often it was reported, and a square with an inventory is a ring. Switch the forest
+     surveys off to see the other sightings there.</p>
+  <p>The other genera are still read live from GBIF. For them the numbers count reports, not places, a dot covers a cell of about
+     28 × 20 km on a country map, and dots may repeat what the rings show.</p>
   <p><b>Native, introduced, not listed</b> come from Kew's World Checklist. “Not listed” means the checklist does not
      have the species in that area: often a planted tree or a misidentification.</p>
   <p>Oaks, willows and other groups hybridise and are often confused. Treat species-level maps of them with care.</p>

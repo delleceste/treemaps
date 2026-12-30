@@ -6,12 +6,12 @@ import sqlite3
 import threading
 from functools import lru_cache
 
-import mapbox_vector_tile
-
+from . import mvt
 from .areas import AREAS
 from .common_names import GENUS_NAMES
 
 EXTENT = 4096
+TILE_FORMAT = 2  # raise when the content of the tiles changes
 CELLS = 256  # points closer than 1/256 of a tile are drawn as one
 
 
@@ -25,6 +25,8 @@ class Store:
             raise SystemExit(f"{path} is missing. Build it first: python -m treemaps.build_data")
         self.uri = f"file:{path}?mode=ro"
         self.records_uri = f"file:{records}?mode=ro" if records and records.exists() else None
+        # Part of the tile address, so that browsers drop old tiles when the data changes.
+        self.version = f"{TILE_FORMAT}-{int(records.stat().st_mtime)}" if self.records_uri else None
         self.local = threading.local()
         self.records_tile = lru_cache(maxsize=2000)(self._records_tile)
 
@@ -102,46 +104,68 @@ class Store:
             (*args, (x - pad) / n, (x + 1 + pad) / n, (y - pad) / n, (y + 1 + pad) / n))
         return encode("inventory", ((dict(species=s), cx, cy) for s, cx, cy in rows))
 
-    # ---- our own copy of GBIF records ----
+    # ---- our own copy: GBIF sightings and forest inventories, in squares of 0.01 degrees ----
 
     def export(self, genus, area):
         """The GBIF export that holds this genus, or None when GBIF has to be asked live."""
-        # Exports are made for GBIF's continent EUROPE, and GBIF puts Cyprus in Asia.
-        if not self.records_uri or area == "CY":
+        if not self.records_uri:
             return None
-        rows = self.rows("SELECT e.key, e.doi, e.created FROM own.covered c JOIN own.exports e ON e.key = c.export WHERE c.genus = ?", (genus,))
-        return dict(key=rows[0][0], doi=rows[0][1], created=rows[0][2]) if rows else None
+        rows = self.rows("SELECT e.key, e.doi, e.created, e.cyprus FROM own.covered c JOIN own.exports e ON e.key = c.export WHERE c.genus = ?", (genus,))
+        # GBIF puts Cyprus in Asia, so an export of the continent EUROPE lacks it unless asked for.
+        if not rows or (area == "CY" and not rows[0][3]):
+            return None
+        return dict(key=rows[0][0], doi=rows[0][1], created=rows[0][2])
 
     @staticmethod
-    def _records_where(genus, area):
-        return ("genus = ?", [genus]) if area == "EUROPE" else ("genus = ? AND country = ?", [genus, area])
-
-    def record_counts(self, genus, area, bbox=None):
-        """{species: records}; the key '' holds records named only to genus."""
-        where, args = self._records_where(genus, area)
+    def _own_where(genus, area, bbox=None):
+        sql, args = "genus = ?", [genus]
+        if area != "EUROPE":
+            sql += " AND country = ?"
+            args.append(area)
         if bbox:
-            where += " AND lon BETWEEN ? AND ? AND lat BETWEEN ? AND ?"
+            sql += " AND lon BETWEEN ? AND ? AND lat BETWEEN ? AND ?"
             args += [bbox[0], bbox[2], bbox[1], bbox[3]]
-        return dict(self.rows(f"SELECT species, sum(n) FROM own.cells WHERE {where} GROUP BY species", args))
+        return sql, args
+
+    def squares(self, genus, area, bbox=None):
+        """{species: (squares, of which surveyed, sightings outside inventories)}. Records named only to genus are left out."""
+        where, args = self._own_where(genus, area, bbox)
+        rows = self.rows(f"SELECT species, count(*), sum(surveyed), sum(n) FROM own.squares WHERE {where} AND species != '' GROUP BY species", args)
+        return {r[0]: r[1:] for r in rows}
+
+    def squares_near(self, genus, lat, lon, km):
+        dlat = km / 111.0
+        dlon = dlat / max(math.cos(math.radians(lat)), 0.05)
+        where, args = self._own_where(genus, "EUROPE", (lon - dlon, lat - dlat, lon + dlon, lat + dlat))
+        out = {}
+        for species, x, y, surveyed, n in self.rows(f"SELECT species, lon, lat, surveyed, n FROM own.squares WHERE {where} AND species != ''", args):
+            if distance_km(lat, lon, y, x) <= km:
+                a, b, c = out.get(species, (0, 0, 0))
+                out[species] = (a + 1, b + surveyed, c + n)
+        return out
 
     def credits(self, genus, area):
         """Datasets behind the records, largest first."""
-        where, args = self._records_where(genus, area)
+        where, args = self._own_where(genus, area)
         rows = self.rows(
-            f"""SELECT c.dataset, d.title, d.doi, group_concat(DISTINCT c.licence), sum(c.n) FROM own.credits c
-                LEFT JOIN own.datasets d ON d.key = c.dataset WHERE {where} GROUP BY c.dataset ORDER BY 5 DESC, 1""", args)
-        return [dict(dataset=k, title=t or k, doi=doi, licences=sorted(lic.split(",")), records=n) for k, t, doi, lic, n in rows]
+            f"""SELECT c.dataset, d.title, d.doi, group_concat(DISTINCT c.licence), max(c.survey), sum(c.n) FROM own.credits c
+                LEFT JOIN own.datasets d ON d.key = c.dataset WHERE {where} GROUP BY c.dataset ORDER BY 6 DESC, 1""", args)
+        return [dict(dataset=k, title=t or k, doi=doi, licences=sorted(lic.split(",")), forest_inventory=bool(survey), records=n)
+                for k, t, doi, lic, survey, n in rows]
 
     def _records_tile(self, genus, area, z, x, y):
-        """Vector tile, layer `records`: per species, `total` is the records at each point rounded down to 1, 10, 100…"""
+        """Vector tile, layer `records`. Properties: `species`; `kind`: "survey", "sighting", or "both" where an
+        inventory and other sightings agree; `total`: sightings at the point, rounded down to 1, 10, 100…"""
         n, pad = 2**z, 1 / 64
-        where, args = self._records_where(genus, area)
+        where, args = self._own_where(genus, area)
         rows = self.rows(
-            f"""SELECT species, CAST((mx*{n}-{x}+1)*{CELLS} AS INT) cx, CAST((my*{n}-{y}+1)*{CELLS} AS INT) cy, sum(n)
-                FROM own.cells WHERE {where} AND species != '' AND mx BETWEEN ? AND ? AND my BETWEEN ? AND ?
-                GROUP BY species, cx, cy""",
+            f"""SELECT species, CASE WHEN NOT surveyed THEN 'sighting' WHEN n > 0 THEN 'both' ELSE 'survey' END kind,
+                       CAST((mx*{n}-{x}+1)*{CELLS} AS INT) cx, CAST((my*{n}-{y}+1)*{CELLS} AS INT) cy, sum(n)
+                FROM own.squares WHERE {where} AND species != '' AND mx BETWEEN ? AND ? AND my BETWEEN ? AND ?
+                GROUP BY species, kind, cx, cy""",
             (*args, (x - pad) / n, (x + 1 + pad) / n, (y - pad) / n, (y + 1 + pad) / n))
-        return encode("records", ((dict(species=s, total=10 ** (len(str(t)) - 1)), cx, cy) for s, cx, cy, t in rows))
+        return encode("records", (
+            (dict(species=s, kind=kind, total=10 ** (len(str(max(t, 1))) - 1)), cx, cy) for s, kind, cx, cy, t in rows))
 
 
 def encode(layer, points):
@@ -149,10 +173,7 @@ def encode(layer, points):
     groups, size = {}, EXTENT // CELLS
     for properties, cx, cy in points:
         groups.setdefault(tuple(properties.items()), []).append(((cx - CELLS) * size + size // 2, (cy - CELLS) * size + size // 2))
-    if not groups:
-        return b""
-    features = [dict(geometry=dict(type="MultiPoint", coordinates=p), properties=dict(k)) for k, p in groups.items()]
-    return mapbox_vector_tile.encode([dict(name=layer, features=features)], default_options=dict(extents=EXTENT, y_coord_down=True))
+    return mvt.encode(layer, ((dict(k), sorted(p)) for k, p in groups.items()), EXTENT)
 
 
 def distance_km(lat1, lon1, lat2, lon2):

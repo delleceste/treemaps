@@ -1,4 +1,7 @@
 import json
+import os
+import random
+import re
 import sqlite3
 from functools import partial
 
@@ -8,7 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from treemaps import app as service
-from treemaps import build_data, gbif, import_gbif
+from treemaps import build_data, export_query, gbif, import_gbif, mvt, surveys
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
 COUNTS = {1: 100, 2: 50, 3: 5, 4: 2, 5: 1}  # 5 is a doubtful homonym of 1
@@ -165,74 +168,138 @@ UNUSABLE = [
 ]
 
 
-def load_export(tmp_path, rows):
-    db = sqlite3.connect(tmp_path / "records.sqlite")
-    try:
-        return import_gbif.load(db, "0000001-1", "10.15468/dl.test", "2026-12-30", rows, [("d1", "Herbarium", "10.1/h"), ("d2", "Survey", None), ("dx", "Unused", None)])
-    finally:
-        db.close()
+INVENTORY = next(iter(surveys.SURVEYS))
+
+
+def load_export(tmp_path, rows, sql="continent = 'EUROPE'"):
+    info = dict(doi="10.15468/dl.test", created="2026-12-30T12:00:00", request=dict(sql=sql))
+    datasets = [("d1", "Herbarium", "10.1/h"), ("d2", "National Forest Inventory of Utopia", None), (INVENTORY, "IFN", "10.1/i"), ("dx", "Unused", None)]
+    return import_gbif.load(tmp_path / "records.sqlite", service.Store(tmp_path / "trees.sqlite"), "0000001-1", info, rows, datasets)
+
+
+def use_own_copy(tmp_path, rows, **kw):
+    result = load_export(tmp_path, rows, **kw)
+    service.app.state.store = service.Store(tmp_path / "trees.sqlite", tmp_path / "records.sqlite")
+    return result
+
+
+def world_row(species, lat, lon, records=1, **changes):
+    """A row as returned by the queries of export_query."""
+    return dict(genus="Quercus", species=species, countrycode="IT", datasetkey="d1", license="CC0_1_0", lat=str(lat), lon=str(lon),
+                records=str(records), lastyear="2020", bestuncertainty="10") | changes
 
 
 @pytest.fixture
 def own(tmp_path, client):
-    """The service with its own copy of Quercus, as after an import and a restart."""
-    rows = [export_row(records=7), export_row(records=5, datasetkey="d2", license="CC_BY_4_0"), export_row("Quercus conferta", records=2),
-            export_row("", records=3), export_row(records=4, countrycode="ES", cell="1kmE3100N2000"), *(export_row(records=1000, **u) for u in UNUSABLE)]
-    result = load_export(tmp_path, rows)
-    assert (result["records"], result["left_out"], result["datasets"]) == (21, 1000 * len(UNUSABLE), 2)
-    service.app.state.store = service.Store(tmp_path / "trees.sqlite", tmp_path / "records.sqlite")
+    """The service with its own copy of Quercus, as after an import and a restart. EU-Forest has Q. ilex at 43.0, 11.0."""
+    result = use_own_copy(tmp_path, [
+        world_row("Quercus ilex", 43.0, 11.0, 50),                          # same square as EU-Forest
+        world_row("Quercus ilex", 43.0, 11.0, 5, datasetkey="d2", license="CC_BY_4_0"),
+        world_row("Quercus ilex", 44.0, 11.0, 7),                           # sightings only
+        world_row("Quercus ilex", 42.0, 12.0, 300, datasetkey=INVENTORY),   # an inventory inside GBIF
+        world_row("Quercus conferta", 44.0, 11.0, 2),
+        world_row("", 44.0, 11.0, 3),
+        world_row("Quercus ilex", 44.0, 11.0, 1000, license="CC_BY_NC_4_0"),
+    ])
+    assert (result["records"], result["left_out"], result["to_review"]) == (367, 1000, ["d2"])
     return client
 
 
-def test_own_copy_replaces_live_counts_and_tiles(own, fake):
+def test_a_square_counts_once_and_inventories_win(own, fake):
     data, rows = species(own)
-    assert data["records"] == 17
-    assert {n: (r["records"], r["inventory"]) for n, r in rows.items()} == {
-        "Quercus ilex": (12, 2), "Quercus conferta": (2, 1), "Quercus trojana": (0, 1)}
+    # Q. ilex in Italy: 43.0/11.0 (EU-Forest and sightings), 45.65/13.78 (EU-Forest), 42.0/12.0 (GBIF inventory), 44.0/11.0 (sightings)
+    assert {k: rows["Quercus ilex"][k] for k in ("squares", "surveyed", "records")} == dict(squares=4, surveyed=3, records=62)
+    # EU-Forest's Q. frainetto is GBIF's Q. conferta
+    assert (rows["Quercus conferta"]["squares"], rows["Quercus conferta"]["surveyed"]) == (2, 1)
+    assert "Quercus frainetto" not in rows and rows["Quercus trojana"]["squares"] == 1
     assert rows["Quercus ilex"]["common_name"] == "leccio"
+    assert (data["source"], data["squares"], data["surveyed"]) == ("own", 7, 5)
+    assert data["attribution"][0]["url"] == "https://doi.org/10.15468/dl.test"
     assert not any(q.url.path.endswith("occurrence/search") for q in fake.requests)
-    assert data["layers"]["records"]["per"] == "genus" and data["attribution"][0]["url"] == "https://doi.org/10.15468/dl.test"
 
-    mx, my = build_data.mercator(*import_gbif.locate(["1kmE4425N2235"])["1kmE4425N2235"])
-    x, y = int(mx * 32), int(my * 32)
-    r = own.get(data["layers"]["records"]["tiles"].format(z=5, x=x, y=y))
+
+def test_own_tile_tells_surveys_from_sightings(own):
+    data, _ = species(own)
+    r = own.get(data["layers"]["squares"]["tiles"].format(z=5, x=16, y=11))
     layer = mapbox_vector_tile.decode(r.content, default_options=dict(y_coord_down=True))["records"]
-    assert {f["properties"]["species"]: f["properties"]["total"] for f in layer["features"]} == {"Quercus ilex": 10, "Quercus conferta": 1}
-    px, py = layer["features"][0]["geometry"]["coordinates"]
-    assert abs(px - (mx * 32 - x) * 4096) <= 16 and abs(py - (my * 32 - y) * 4096) <= 16
+    ilex = {f["properties"]["kind"]: f for f in layer["features"] if f["properties"]["species"] == "Quercus ilex"}
+    assert ilex["both"]["properties"]["total"] == 10 and ilex["sighting"]["properties"]["total"] == 1
+    mx, my = build_data.mercator(11.0, 43.0)
+    x, y = ilex["both"]["geometry"]["coordinates"]
+    assert abs(x - (mx * 32 - 16) * 4096) <= 16 and abs(y - (my * 32 - 11) * 4096) <= 16
+
+
+def test_tile_writer_agrees_with_a_reference_decoder():
+    rng = random.Random(1)
+    features = [(dict(species=f"Quercus sp{i} ×é", total=10**i, kind="survey"), [(rng.randint(-64, 4160), rng.randint(-64, 4160)) for _ in range(i * 40 + 1)])
+                for i in range(6)]
+    layer = mapbox_vector_tile.decode(mvt.encode("records", features, 4096), default_options=dict(y_coord_down=True))["records"]
+    assert (layer["extent"], layer["version"], len(layer["features"])) == (4096, 2, 6)
+    for (properties, points), f in zip(features, layer["features"]):
+        got = f["geometry"]["coordinates"]
+        assert f["properties"] == properties
+        assert [tuple(p) for p in (got if f["geometry"]["type"] == "MultiPoint" else [got])] == points
+    assert mvt.encode("records", [], 4096) == b""
+
+
+def test_tile_address_changes_with_the_data(own, tmp_path):
+    before = species(own)[0]["layers"]["squares"]["tiles"]
+    os.utime(tmp_path / "records.sqlite", (1, 1))
+    service.app.state.store = service.Store(tmp_path / "trees.sqlite", tmp_path / "records.sqlite")
+    assert species(own)[0]["layers"]["squares"]["tiles"] != before
+
+
+def test_near_uses_own_copy(own, fake):
+    d = own.get("/api/v1/near", params=dict(genus="Quercus", lat=43.0, lon=11.0, radius_km=3, area="IT")).json()
+    assert {s["name"]: (s["squares"], s["surveyed"]) for s in d["species"]} == {"Quercus ilex": (1, 1), "Quercus conferta": (1, 1)}
+    assert not any(q.url.path.endswith("occurrence/search") for q in fake.requests)
 
 
 def test_own_copy_credits_every_dataset(own):
     d = own.get("/api/v1/genera/Quercus/sources?area=IT").json()
     assert d["export"]["doi"] == "10.15468/dl.test"
-    assert [(x["title"], x["doi"], x["licences"], x["records"]) for x in d["datasets"]] == [
-        ("Herbarium", "10.1/h", ["CC0_1_0"], 12), ("Survey", None, ["CC_BY_4_0"], 5)]
+    assert [(x["title"], x["doi"], x["licences"], x["forest_inventory"], x["records"]) for x in d["datasets"]] == [
+        ("IFN", "10.1/i", ["CC0_1_0"], True, 300), ("Herbarium", "10.1/h", ["CC0_1_0"], False, 62),
+        ("National Forest Inventory of Utopia", None, ["CC_BY_4_0"], False, 5)]
 
 
-def test_own_copy_does_not_cover_cyprus(own):
-    data, _ = species(own, area="CY")
-    assert data["layers"]["records"]["per"] == "species" and data["sources"] is None
+def test_cyprus_is_live_unless_the_export_asked_for_it(own, tmp_path):
+    assert species(own, area="CY")[0]["source"] == "live"
     assert own.get("/api/v1/genera/Quercus/sources?area=CY").status_code == 404
     assert own.get("/api/v1/records/5/17/11.mvt?genus=Quercus&area=CY").status_code == 404
+    use_own_copy(tmp_path, [world_row("Quercus ilex", 35.0, 33.0, countrycode="CY")], sql="(continent = 'EUROPE' OR countryCode = 'CY')")
+    assert species(own, area="CY")[0]["source"] == "own"
 
 
-def test_importing_again_replaces_and_an_empty_export_changes_nothing(tmp_path):
-    load_export(tmp_path, [export_row(records=7)])
-    assert load_export(tmp_path, [export_row(records=9)])["records"] == 9
+def test_first_export_format_and_its_filters(client, tmp_path):
+    result = load_export(tmp_path, [export_row(records=7), export_row("", records=1), *(export_row(records=1000, **u) for u in UNUSABLE)])
+    assert (result["records"], result["left_out"]) == (8, 1000 * len(UNUSABLE))
+    lon, lat = import_gbif.positions([export_row()])[0]
+    assert import_gbif.to_wgs84.transform(4425500, 2235500) == pytest.approx((lon, lat), abs=0.006)
+
+
+def test_importing_again_replaces_and_a_bad_export_changes_nothing(client, tmp_path):
+    load_export(tmp_path, [world_row("Quercus ilex", 44.0, 11.0, 7)])
+    load_export(tmp_path, [world_row("Quercus ilex", 44.0, 11.0, 9)])
+    before = (tmp_path / "records.sqlite").read_bytes()
     with pytest.raises(SystemExit):
-        load_export(tmp_path, [export_row(license="CC_BY_NC_4_0")])
+        load_export(tmp_path, [world_row("Quercus ilex", 44.0, 11.0, license="CC_BY_NC_4_0")])
+    mixed = [{k: v for k, v in world_row(s, 44.0, 11.0).items() if k != "genus"} for s in ("Quercus ilex", "Fagus sylvatica", "")]
+    with pytest.raises(SystemExit):
+        load_export(tmp_path, mixed)
+    assert (tmp_path / "records.sqlite").read_bytes() == before
+    assert not (tmp_path / "records.new").exists()
     db = sqlite3.connect(tmp_path / "records.sqlite")
-    assert db.execute("SELECT sum(n) FROM cells").fetchone() == (9,)
+    assert db.execute("SELECT sum(n) FROM squares").fetchone() == (9,)
     db.close()
 
 
-def test_genus_level_records_need_a_genus_column_when_genera_are_mixed():
-    def without_genus(row):
-        return {k: v for k, v in row.items() if k != "genus"}
-    one = [without_genus(export_row()), without_genus(export_row(""))]
-    assert all(k[0] == "Quercus" for k in import_gbif.summarise(one)[0])
-    with pytest.raises(SystemExit):
-        import_gbif.summarise([*one, without_genus(export_row("Fagus sylvatica"))])
+def test_export_queries_fit_gbif_and_hold_every_genus_once():
+    genera = [f"Genus{i:04}" for i in range(3000)]
+    parts = export_query.queries(genera, "WORLD")
+    assert len(parts) > 1 and all(len(q) < 12_000 for q in parts)
+    assert [g for q in parts for g in re.findall(r"Genus\d{4}", q)] == genera
+    assert "'CY'" in export_query.query(["Quercus"], "EUROPE")
 
 
 def test_live_queries_leave_out_absences(client, fake):

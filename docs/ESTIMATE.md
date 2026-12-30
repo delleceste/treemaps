@@ -34,11 +34,13 @@ whatever software is used. For those, only the native region from the checklist 
 ## Measured on the first export (*Quercus*, Europe)
 
 One request to GBIF took 11 minutes and gave a 16 MB file. After filtering it holds 4,542,543 records in 684,214 squares
-(species × 1 km × country) from 4,303 datasets: 17 seconds to load, 125 MB on disk.
+(species × 1 km × country) from 4,303 datasets. With EU-Forest it loads in 13 seconds, using 163 MB of memory and 138 MB on disk.
+Memory use does not grow with the export.
 
-At the same ratio, 150 million records would take about 4 GB. Expect more: rarely recorded species share squares less often.
+The 228 tree genera of Europe have about 50 million usable records. At the same ratio they would take about 1.5 GB, and 150 million
+records about 5 GB. Expect more: rarely recorded species share squares less often.
 A GBIF query may have 12,000 characters, so the 228 tree genera of Europe fit in one request and the 4,096 of the world in about six.
-Outside Europe a different grid is needed, because the 1 km grid used here is European.
+The 0.01 degree grid is the same everywhere, so Europe does not have to be redone.
 
 ## Steps (estimates)
 

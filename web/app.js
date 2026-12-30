@@ -140,7 +140,9 @@ function statusText(s) {
 function renderList() {
   const d = state.data;
   const scope = $('in-view').checked ? 'this view' : d.area.name;
-  $('summary').replaceChildren(el('b', {}, el('em', { textContent: d.genus })), ` in ${scope} · ${fmt.format(d.records)} observations · ${fmt.format(d.inventory)} plots`);
+  $('summary').replaceChildren(el('b', {}, el('em', { textContent: d.genus })), d.source === 'own'
+    ? ` in ${scope} · ${fmt.format(d.squares)} squares of 1 km, ${fmt.format(d.surveyed)} surveyed`
+    : ` in ${scope} · ${fmt.format(d.records)} observations · ${fmt.format(d.inventory)} plots`);
   $('species').replaceChildren(...d.species.map(s => {
     const box = el('input', { type: 'checkbox', checked: visible(s.name), ariaLabel: `Show ${s.name}` });
     box.onchange = () => {
@@ -157,12 +159,13 @@ function renderList() {
     const swatch = el('span', { className: 'swatch' });
     const row = el('li', { className: state.solo === s.name ? 'solo' : '' },
       el('label', {}, box, swatch), pick,
-      el('span', { className: 'counts' }, el('b', { textContent: fmt.format(s.records) }), s.inventory ? `${fmt.format(s.inventory)} plots` : null));
+      el('span', { className: 'counts' }, el('b', { textContent: fmt.format(s.squares ?? s.records) }),
+        s.surveyed ? `${fmt.format(s.surveyed)} surveyed` : s.inventory ? `${fmt.format(s.inventory)} plots` : null));
     row.style.setProperty('--c', colour(s.name));
     return row;
   }));
   const notes = [];
-  if (d.others.species) notes.push(`${d.others.species} more species with ${fmt.format(d.others.records)} observations in total are not shown.`);
+  if (d.others.species) notes.push(`${d.others.species} more species, with ${d.source === 'own' ? `${fmt.format(d.others.squares)} squares` : `${fmt.format(d.others.records)} observations`} in total, are not shown.`);
   if (d.checklist_note) notes.push(`Native status is for ${d.checklist_note} as a whole.`);
   $('others').textContent = notes.join(' ');
   $('sources').replaceChildren(...d.attribution.map(a =>
@@ -181,17 +184,23 @@ const sourceUrls = {};
 function syncMap() {
   const d = state.data;
   const shown = d ? d.species.filter(s => visible(s.name)) : [];
+  const live = d?.source === 'live' ? d.layers : {}, own = d?.source === 'own' ? d.layers.squares : null;
+  const sightings = $('show-records').checked, surveys = $('show-inventory').checked;
   const wanted = new Map();
-  if (d && d.layers.records.per === 'species' && $('show-records').checked) {
+  if (live.records && sightings) {
     for (const s of shown) if (s.records) for (const key of s.gbif_keys) wanted.set(`records-${d.area.code}-${key}`, [s, key]);
   }
   for (const layer of map.getStyle().layers.map(l => l.id)) {
     if (layer.startsWith('records-') && !wanted.has(layer)) { map.removeLayer(layer); map.removeSource(layer); }
   }
-  // The large rings of the forest plots go below the small dots.
-  syncPoints('inventory', d?.layers.inventory, $('show-inventory').checked, shown.flatMap(s => s.inventory_names.map(n => [n, colour(s.name)])), 'circle-stroke-color', {
-    'circle-color': 'transparent', 'circle-radius': radius(1.4), 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 4, 0.8, 10, 2],
-  });
+  const names = shown.map(s => [s.name, colour(s.name)]);
+  const ring = { 'circle-color': 'transparent', 'circle-radius': radius(1.4), 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 4, 0.8, 10, 2] };
+  const dot = { 'circle-radius': radius(['*', 0.9, perCell]), 'circle-opacity': 0.8, 'circle-stroke-color': HALO, 'circle-stroke-width': ['step', ['zoom'], 0, 9, 1] };
+  // The large rings of the forest inventories go below the small dots.
+  syncPoints('inventory', live.inventory, surveys, shown.flatMap(s => (s.inventory_names ?? []).map(n => [n, colour(s.name)])), 'circle-stroke-color', ring);
+  // In our own copy a square with an inventory is a ring; its other sightings show only when the inventories are off.
+  syncPoints('own-surveys', own, surveys, names, 'circle-stroke-color', ring, ['survey', 'both']);
+  syncPoints('own-sightings', own, sightings, names, 'circle-color', dot, surveys ? ['sighting'] : ['sighting', 'both']);
   // Commonest first, so rarer species end up on top.
   for (const [id, [s, key]] of wanted) {
     if (!map.getSource(id)) {
@@ -204,16 +213,10 @@ function syncMap() {
     map.setPaintProperty(id, 'circle-color', colour(s.name));
     map.moveLayer(id);
   }
-  // Our own copy: one source with every species.
-  const own = d?.layers.records.per === 'genus' ? d.layers.records : null;
-  syncPoints('own-records', own, $('show-records').checked, shown.map(s => [s.name, colour(s.name)]), 'circle-color', {
-    'circle-radius': radius(['*', 0.9, perCell]), 'circle-opacity': 0.8,
-    'circle-stroke-color': HALO, 'circle-stroke-width': ['step', ['zoom'], 0, 9, 1],
-  });
 }
 
 // A layer whose tiles hold all species of the genus, told apart by the property `species`.
-function syncPoints(id, layer, on, names, colourProperty, paint) {
+function syncPoints(id, layer, on, names, colourProperty, paint, kinds) {
   const url = layer && location.origin + layer.tiles;
   const wanted = on && url && names.length > 0;
   if (map.getSource(id) && (!wanted || sourceUrls[id] !== url)) { map.removeLayer(id); map.removeSource(id); }
@@ -223,7 +226,8 @@ function syncPoints(id, layer, on, names, colourProperty, paint) {
     map.addLayer({ id, source: id, 'source-layer': layer.source_layer, type: 'circle', paint });
     sourceUrls[id] = url;
   }
-  map.setFilter(id, ['in', ['get', 'species'], ['literal', names.map(n => n[0])]]);
+  const listed = ['in', ['get', 'species'], ['literal', names.map(n => n[0])]];
+  map.setFilter(id, kinds ? ['all', listed, ['in', ['get', 'kind'], ['literal', kinds]]] : listed);
   map.setPaintProperty(id, colourProperty, ['match', ['get', 'species'], ...names.flat(), GREY]);
   // Commonest first, so rarer species end up on top.
   map.setLayoutProperty(id, 'circle-sort-key', ['match', ['get', 'species'], ...names.flatMap(([n], i) => [n, i]), 0]);
@@ -242,7 +246,9 @@ map.on('click', async e => {
     box.replaceChildren(el('b', {}, el('em', { textContent: d.genus }), ` within ${d.radius_km} km`),
       d.species.length
         ? el('ul', {}, ...d.species.slice(0, 8).map(s => el('li', {}, el('em', { textContent: s.name }),
-            `: ${fmt.format(s.records)}${s.inventory ? ` + ${fmt.format(s.inventory)} plots` : ''}`)))
+            d.source === 'own'
+              ? `: ${fmt.format(s.squares)} square${s.squares === 1 ? '' : 's'}${s.surveyed ? `, ${fmt.format(s.surveyed)} surveyed` : ''}`
+              : `: ${fmt.format(s.records)}${s.inventory ? ` + ${fmt.format(s.inventory)} plots` : ''}`)))
         : el('p', { textContent: 'No records. That does not prove it is absent.' }));
   } catch (err) {
     box.textContent = err.message;
@@ -326,7 +332,7 @@ async function listDatasets() {
       el('summary', { textContent: `${fmt.format(datasets.length)} datasets behind ${state.data.genus} in ${state.data.area.name}` }),
       el('ol', {}, ...datasets.map(d => el('li', {},
         d.doi ? el('a', { href: `https://doi.org/${d.doi}`, target: '_blank', rel: 'noopener', textContent: d.title }) : d.title,
-        ` (${fmt.format(d.records)})`))));
+        ` (${fmt.format(d.records)}${d.forest_inventory ? ', forest inventory' : ''})`))));
   } catch (e) { box.replaceChildren(el('summary', { textContent: `Could not load the dataset list: ${e.message}` })); }
 }
 

@@ -71,18 +71,11 @@ def parse_bbox(text):
     return w, s, e, n
 
 
-async def merge(request, area, counts, inventory, limit, lang, by_name=False):
-    """One row per species, joining GBIF counts, inventory counts and the WCVP checklist.
-
-    `counts` has GBIF's species keys, or species names if `by_name` (our own copy)."""
+async def merge(request, area, counts, inventory, limit, lang):
+    """One row per species, joining live GBIF counts, inventory counts and the WCVP checklist."""
     store, client = request.app.state.store, request.app.state.gbif
+    keys = sorted(counts, key=counts.get, reverse=True)[:limit]
     rows = {}
-    if by_name:
-        names = sorted(counts, key=counts.get, reverse=True)[:limit]
-        found = await asyncio.gather(*(client.try_match(n) for n in names))
-        for name, key in zip(names, found):
-            rows[name] = dict(name=name, gbif_keys=[key] if key else [], records=counts[name], inventory=0, inventory_names=[])
-    keys = [] if by_name else sorted(counts, key=counts.get, reverse=True)[:limit]
     for key, name in zip(keys, await asyncio.gather(*map(client.name, keys))):
         # GBIF can hold one name under several keys (the accepted taxon plus doubtful homonyms).
         row = rows.setdefault(name, dict(name=name, gbif_keys=[], records=0, inventory=0, inventory_names=[]))
@@ -103,26 +96,45 @@ async def merge(request, area, counts, inventory, limit, lang, by_name=False):
         else:
             unplaced.append(name)
     # In the inventory but not among the most recorded species: look its key up.
-    for name, key in zip(unplaced, await asyncio.gather(*(client.try_match(n) for n in unplaced))):
+    for name, key in zip(unplaced, await asyncio.gather(*(client.match(n, "SPECIES") for n in unplaced))):
         row = next((r for r in rows.values() if key in r["gbif_keys"]), None)
         if row is None:
-            row = rows[name] = dict(name=name, gbif_keys=[key] if key else [], records=counts.get(name if by_name else key, 0), inventory=0, inventory_names=[])
+            row = rows[name] = dict(name=name, gbif_keys=[key] if key else [], records=counts.get(key, 0), inventory=0, inventory_names=[])
         row["inventory"] += inventory[name]
         row["inventory_names"].append(name)
+
+    out = sorted(rows.values(), key=lambda r: (-r["records"] - r["inventory"], r["name"]))
+    await describe(request, out, area, lang)
+    shown = {key for r in out for key in r["gbif_keys"]}
+    rest = [n for k, n in counts.items() if k not in shown]
+    return out, dict(species=len(rest), records=sum(rest))
+
+
+async def own_rows(request, area, squares, limit, lang):
+    """One row per species from our own copy, those found in most squares first."""
+    names = sorted(squares, key=lambda n: (-squares[n][0], n))
+    keys = await asyncio.gather(*map(request.app.state.gbif.try_match, names[:limit]))
+    out = [
+        dict(name=name, gbif_keys=[key] if key else [], squares=squares[name][0], surveyed=squares[name][1], records=squares[name][2])
+        for name, key in zip(names, keys)
+    ]
+    await describe(request, out, area, lang)
+    return out, dict(species=len(names) - len(out), squares=sum(squares[n][0] for n in names[limit:]))
+
+
+async def describe(request, rows, area, lang):
+    """Add the common name and what the WCVP checklist says to each row."""
+    store, client = request.app.state.store, request.app.state.gbif
 
     async def common(row):
         return await client.common_name(row["gbif_keys"][0], lang) if row["gbif_keys"] else None
 
-    out = sorted(rows.values(), key=lambda r: (-r["records"] - r["inventory"], r["name"]))
-    for row, common_name in zip(out, await asyncio.gather(*map(common, out))):
+    for row, common_name in zip(rows, await asyncio.gather(*map(common, rows))):
         found = store.resolve(row["name"])
         row["common_name"] = common_name
         row["accepted_name"] = found[1] if found else None
         row["is_tree"] = bool(found[2]) if found else None
         row["status"] = store.status(found[0], area) if found else "unknown"
-    shown = set(rows) if by_name else {key for r in out for key in r["gbif_keys"]}
-    rest = [n for k, n in counts.items() if k not in shown]
-    return out, dict(species=len(rest), records=sum(rest))
 
 
 @app.get("/api/v1/health")
@@ -151,10 +163,36 @@ async def species(
     limit: Annotated[int, Query(ge=1, le=60)] = 30,
     lang: Lang = "en",
 ):
-    """Species of a genus in an area, most recorded first, with the tile layers that draw them."""
+    """Species of a genus in an area, commonest first, with the tile layers that draw them.
+
+    `source` is "own" for genera in our own copy: `squares` counts squares of about 1 km where the species was found,
+    `surveyed` those confirmed by an official forest inventory, `records` the other sightings.
+    It is "live" for the rest: `records` are GBIF's, `inventory` the EU-Forest plots, and the two may overlap."""
     store, client = request.app.state.store, request.app.state.gbif
     genus, area = check_genus(store, genus), check_area(area)
     box = parse_bbox(bbox) if bbox else None
+    answer = dict(
+        genus=genus,
+        area=dict(code=area, name=AREAS[area]["name"], bbox=AREAS[area]["bbox"]),
+        checklist_note=AREAS[area].get("coarse"),
+    )
+    if export := store.export(genus, area):
+        squares = store.squares(genus, area, box)
+        rows, others = await own_rows(request, area, squares, limit, lang)
+        tiles = f"/api/v1/records/{{z}}/{{x}}/{{y}}.mvt?genus={genus}&area={area}&v={store.version}"
+        credit = dict(name=f"GBIF.org ({export['created']}) and its data publishers (CC0, CC BY)", url=f"https://doi.org/{export['doi']}", what="occurrence records")
+        return answer | dict(
+            source="own",
+            squares=sum(s[0] for s in squares.values()),
+            surveyed=sum(s[1] for s in squares.values()),
+            records=sum(s[2] for s in squares.values()),
+            species=rows,
+            others=others,
+            layers=dict(squares=dict(tiles=tiles, source_layer="records")),
+            attribution=[credit, *ATTRIBUTION],
+            sources=f"/api/v1/genera/{genus}/sources?area={area}",
+        )
+
     key = await client.match(genus, "GENUS")
     if key is None:
         raise HTTPException(404, f"GBIF has no exact match for genus {genus}")
@@ -162,37 +200,22 @@ async def species(
     where = list(in_area)
     if box:
         where += [("decimalLongitude", f"{box[0]},{box[2]}"), ("decimalLatitude", f"{box[1]},{box[3]}")]
-    export = store.export(genus, area)
-    if export:
-        counts = store.record_counts(genus, area, box)
-        total = sum(counts.values())
-        counts.pop("", None)
-        records = dict(tiles=f"/api/v1/records/{{z}}/{{x}}/{{y}}.mvt?genus={genus}&area={area}&v={export['key']}", source_layer="records", per="genus")
-        credit = dict(name=f"GBIF.org ({export['created']}) and its data publishers (CC0, CC BY)", url=f"https://doi.org/{export['doi']}", what="occurrence records")
-    else:
-        counts, total = await client.species_counts(key, where)
-        records = dict(tiles=gbif.tile_url(in_area), source_layer="occurrence", per="species")
-        credit = dict(name="GBIF.org and its data publishers (CC0, CC BY)", url=gbif.search_page(key, in_area), what="occurrence records")
+    counts, total = await client.species_counts(key, where)
     inventory = store.inventory_counts(genus, area, box)
-    rows, others = await merge(request, area, counts, inventory, limit, lang, by_name=bool(export))
-    return dict(
-        genus=genus,
+    rows, others = await merge(request, area, counts, inventory, limit, lang)
+    credit = dict(name="GBIF.org and its data publishers (CC0, CC BY)", url=gbif.search_page(key, in_area), what="occurrence records")
+    return answer | dict(
+        source="live",
         gbif_key=key,
-        area=dict(code=area, name=AREAS[area]["name"], bbox=AREAS[area]["bbox"]),
         records=total,
         inventory=sum(inventory.values()),
         species=rows,
         others=others,
-        checklist_note=AREAS[area].get("coarse"),
         layers=dict(
-            records=records,
+            records=dict(tiles=gbif.tile_url(in_area), source_layer="occurrence"),
             inventory=dict(tiles=f"/api/v1/inventory/{{z}}/{{x}}/{{y}}.mvt?genus={genus}&area={area}", source_layer="inventory"),
         ),
-        attribution=[
-            credit,
-            *ATTRIBUTION,
-        ],
-        sources=f"/api/v1/genera/{genus}/sources?area={area}" if export else None,
+        attribution=[credit, *ATTRIBUTION],
     )
 
 
@@ -220,10 +243,13 @@ async def near(
     """Species of a genus recorded around a point. `area` only decides the native status."""
     store, client = request.app.state.store, request.app.state.gbif
     genus, area = check_genus(store, genus), check_area(area)
+    if store.export(genus, area):
+        rows, others = await own_rows(request, area, store.squares_near(genus, lat, lon, radius_km), 15, lang)
+        return dict(genus=genus, lat=lat, lon=lon, radius_km=radius_km, source="own", species=rows, others=others)
     key = await client.match(genus, "GENUS")
     counts, total = await client.species_counts(key, [("geoDistance", f"{lat:.3f},{lon:.3f},{radius_km:g}km")]) if key else ({}, 0)
     rows, others = await merge(request, area, counts, store.inventory_near(genus, lat, lon, radius_km), 15, lang)
-    return dict(genus=genus, lat=lat, lon=lon, radius_km=radius_km, records=total, species=rows, others=others)
+    return dict(genus=genus, lat=lat, lon=lon, radius_km=radius_km, source="live", records=total, species=rows, others=others)
 
 
 def tile(request, draw, z, x, y, genus, area):
@@ -243,7 +269,7 @@ def inventory_tile(request: Request, z: int, x: int, y: int, genus: str, area: A
 
 @app.get("/api/v1/records/{z}/{x}/{y}.mvt")
 def records_tile(request: Request, z: int, x: int, y: int, genus: str, area: Area = "EUROPE"):
-    """Observations from our own copy, on a 1 km grid: layer `records`, properties `species` and `total`."""
+    """Our own copy: layer `records`, properties `species`, `kind` (survey, sighting, both) and `total` sightings."""
     if not request.app.state.store.export(genus, area):
         raise HTTPException(404, f"{genus} is not in our own copy for {area}")
     return tile(request, "records_tile", z, x, y, genus, area)

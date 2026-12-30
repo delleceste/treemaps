@@ -15,14 +15,16 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest -q
 ```
 
-*Quercus* comes from our own copy of the GBIF records (1 km detail, no live requests); other genera are read live. To load an export:
+*Quercus* comes from our own copy of the GBIF records (squares of about 1 km, no live requests); other genera are read live.
+To load an export, then restart the service:
 
 ```sh
-.venv/bin/python -m treemaps.import_gbif 0026064-261214114630708   # then restart the service
+.venv/bin/python -m treemaps.import_gbif 0026064-261214114630708
 ```
 
-To make a new export, log in at <https://www.gbif.org/occurrence/download/sql>, submit `docs/gbif-export.sql` with the genera you want
-(`genus IN ('Fagus', 'Acer')`), and use the download key from GBIF's email. Loading a genus again replaces it.
+To make a new export, log in at <https://www.gbif.org/occurrence/download/sql>, submit `docs/gbif-export/europe.sql` (all 228 tree genera
+of Europe), and use the download key from GBIF's email. `python -m treemaps.export_query WORLD some-folder` writes the six queries for the
+whole planet. Loading a genus again replaces it.
 
 To open it from a phone on the same network, add `--host 0.0.0.0` and browse to this computer's address.
 The "find me" button needs HTTPS there, because browsers allow location only on HTTPS or localhost.
@@ -39,13 +41,13 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/genera?area=IT` | tree genera in the area, with Italian and English names |
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |
 | `GET /api/v1/genera/{genus}/sources?area=IT` | every dataset to credit, for genera in our own copy |
-| `GET /api/v1/records/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | observations as vector tiles, for genera in our own copy |
+| `GET /api/v1/records/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | our own copy as vector tiles |
 | `GET /api/v1/near?genus=Quercus&lat=45.65&lon=13.78&radius_km=5` | species recorded around a point |
 | `GET /api/v1/inventory/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | forest plots as vector tiles |
 
 **Android:** the quickest app is a WebView (or Trusted Web Activity) on the page. A native one would use MapLibre Native with
-the same vector tiles, from `layers.records`. If `per` is `genus`, one tile holds all species (property `species`);
-if it is `species`, replace `{key}` in the URL with each of a species' `gbif_keys`.
+the same vector tiles. When `source` is `own`, `layers.squares` holds every species in one tile (properties `species`, `kind`, `total`).
+When it is `live`, `layers.records` needs `{key}` replaced with each of a species' `gbif_keys`, and `layers.inventory` holds the plots.
 
 ## Data
 
@@ -55,6 +57,19 @@ if it is `species`, replace `{key}` in the URL with each of a species' `gbif_key
 | [EU-Forest](https://doi.org/10.1038/sdata.2016.123) | 588,983 inventory records on a 1 km grid | CC0 |
 | [WCVP](https://doi.org/10.34885/egs6-cp24) v16, Kew | accepted names, synonyms, native areas, world-wide | CC BY |
 | [OpenFreeMap](https://openfreemap.org) | background map | OpenStreetMap, ODbL |
+
+### Which source is trusted
+
+Sources overlap: GBIF also contains national forest inventories, some of them several times (Portugal's four editions hold 408,182 oak records
+in only 36,577 species-squares). So in our own copy:
+
+- A species counts **once per square** of 0.01 degrees (about 1 km), however often it was reported. Counts are places, not trees or reports.
+- **Official forest inventories outrank everything else**: EU-Forest, and the GBIF datasets listed in `treemaps/surveys.py`. A square with an
+  inventory is drawn as surveyed (a ring); other sightings there add nothing, and show only when the surveys are switched off.
+- A different species in the same square is not a conflict: a square kilometre can hold several.
+
+`import_gbif` prints datasets that look like inventories but are not listed yet. Check each one before adding it. Compilations that mix an inventory
+with other sources stay with the sightings, such as Andalusia's REDIAM flora, which alone holds 40% of the European oak records.
 
 What to keep in mind when reading the map:
 
