@@ -425,7 +425,7 @@ def trees_slovakia(name, row):
 
 
 def estimated(classes):
-    """`read` and `trees` for maps made from satellite images, given [(name of the class, its species or None), ...] in the order of their numbers from 1 up."""
+    """`read` and `trees` for maps made from satellite images, given [(name of the class, its species ... or None), ...] in the order of their numbers from 1 up."""
     read = lambda row: (f"Dominant: {classes[row['class'] - 1][0]} (satellite estimate)", "")
     return read, lambda name, row: [species for species in classes[row["class"] - 1][1:] if species]
 
@@ -439,6 +439,12 @@ GERMANY = [("pine", "Pinus sylvestris"), ("spruce", "Picea abies"), ("Douglas fi
 # Douglas fir makes woods to speak of there.
 NRW = [("oak", None), ("beech", "Fagus sylvatica"), ("ash, maple and other hardwoods", None), ("birch, alder and other softwoods", None), ("poplar", None),
        ("pine", "Pinus sylvestris"), ("larch", None), ("spruce", "Picea abies"), ("Douglas fir", "Pseudotsuga menziesii")]
+
+# Sweden, by the Environmental Protection Agency. 70% or more of the crowns are of the tree named; "pine" also has the planted Pinus contorta, some 5% of the pine
+# forest in the national inventory, and the few larches. The low forest is that of the mountains, 2 to 5 metres high. "Noble" broadleaves are oak, beech, ash ...
+SWEDEN = [("pine", "Pinus sylvestris"), ("spruce", "Picea abies"), ("pine and spruce", "Pinus sylvestris", "Picea abies"), ("conifers and broadleaves", None),
+          ("birch, aspen, alder and other common broadleaves", None), ("oak, beech and other noble broadleaves", None),
+          ("common broadleaves with some oak, beech or other noble ones", None), ("low mountain forest", None)]
 
 # Thüringen: the forest service's abbreviations. No key was found on its pages; most are in that of Brandenburg's service (Betriebsanweisung zur Forsteinrichtung,
 # Heft 2, 2.8), the others are plain German names (BU Buche, EB Eberesche). Not named, as groups or unclear: AH, AHS, BI, EI, EIS, ER, HLA, KB, LA, LI, MB, PA, UL ...
@@ -560,4 +566,11 @@ SOURCES = dict(
         [("https://www.geoproxy.geoportal-th.de/download-service/opendata/forst/BAUMARTEN.zip", "thueringen-baumarten.zip")],
         25832, "ETRS.*32N", lambda row: (row["klartext"][0].upper() + row["klartext"][1:], ""),
         lambda name, row: [THUERINGEN[row["ba_kurz"]]] if row["ba_kurz"] in THUERINGEN else [], lambda row: float(row["area"]) / 1e4, "latin1", "DE"),
+    sweden=Source(
+        15, "Sweden", 2023, "NMD2023 v2.2, Naturvårdsverket, a satellite estimate of 2021 to 2023, joined to patches of half a hectare (CC0 1.0)",
+        "https://www.naturvardsverket.se/verktyg-och-tjanster/kartor-och-karttjanster/nationella-marktackedata",
+        [("https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2023/Basskikt_v2_x/NMD2023_basskikt_v2_2.zip", "sverige-nmd2023-v2_2.zip")],
+        # Forest on firm ground is 111 to 117, on wetland 121 to 127; 118 and 128 are clear-cuts.
+        3006, "", *estimated(SWEDEN), area="SE",
+        raster=Raster({ground + n: n for ground in (110, 120) for n in range(1, 8)} | {23: 8, 43: 8}, "NMD2023bas_v2_2.tif")),
 )

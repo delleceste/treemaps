@@ -4,6 +4,7 @@ Needs GDAL's command-line tools (tested with 3.13). Single pixels of such maps a
 pixels, and patches too small to be a wood go to the neighbour they touch most: a copse to the fields around it, a clearing to its wood.
 """
 
+import os
 import subprocess
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -21,7 +22,7 @@ class Raster:
 
 
 def run(*command):
-    done = subprocess.run([str(c) for c in command], capture_output=True, text=True)
+    done = subprocess.run([str(c) for c in command], capture_output=True, text=True, env=os.environ | {"GDAL_CACHEMAX": "800"})   # MB
     if done.returncode:
         raise RuntimeError(f"{command[0]} failed: {done.stderr.strip()[-500:]}")
 

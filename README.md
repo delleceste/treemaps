@@ -52,7 +52,7 @@ Without it, "Trees here" opens at the point you tapped last.
 The page opens where you left it: same genus, area, centre and zoom, and the same point if "Trees here" was on. This is remembered in the browser only,
 so each browser or phone has its own. A link to another genus or area starts with the whole area.
 
-The outlines of woods, for France, Spain, Slovakia, Germany and eight Italian regions, are optional. To load them, then restart the service (7.5 GB to download, then 35 minutes and 2.8 GB on disk; needs twice that space while loading, `bsdtar` for France, and GDAL's command-line tools for Germany, tested with version 3.13):
+The outlines of woods, for France, Spain, Slovakia, Germany, Sweden and eight Italian regions, are optional. To load them, then restart the service (9.7 GB to download, then 55 minutes and 5.2 GB on disk; needs twice that space while loading, `bsdtar` for France, and GDAL's command-line tools for Germany and Sweden, tested with version 3.13):
 
 ```sh
 .venv/bin/python -m treemaps.import_woods                  # every map
@@ -109,6 +109,7 @@ When it is `live`, `layers.records` needs `{key}` replaced with each of a specie
 | [Tree Species Germany](https://geoservice.dlr.de/web/datasets/treespecies_de_2022), German Aerospace Center (DLR) | outlines of woods by dominant tree, **estimated from satellite images** of 2022; for all states but the next two; cut along [state boundaries](https://gdz.bkg.bund.de) of the BKG, dl-de/by-2-0 | CC BY 4.0 |
 | [Baumartenklassifikation NRW](https://www.govdata.de/suche/daten/baumartenklassifikation-nrw0832b), Wald und Holz NRW, Nordrhein-Westfalen | the same, by the state's forest service, **estimated from satellite images** of 2022 and 2023 | dl-de/by-2-0 |
 | [Baumarten](https://www.govdata.de/suche/daten/baumarten), ThüringenForst, Thüringen | outlines of forest stands, most surveyed between 2009 and 2020, one main tree each | CC BY 4.0 |
+| [Nationella marktäckedata](https://www.naturvardsverket.se/verktyg-och-tjanster/kartor-och-karttjanster/nationella-marktackedata), NMD2023, Naturvårdsverket, Sweden | outlines of woods by dominant tree, **estimated from satellite images** of 2021 to 2023 | CC0 1.0 |
 | [OpenFreeMap](https://openfreemap.org) | background map | OpenStreetMap, ODbL |
 
 ### Which source is trusted
@@ -187,15 +188,16 @@ GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite`
 ### Woods
 
 - When a single species is on the map, the woods with it among their main trees are drawn as pale areas under the dots. "Trees here" names the wood the
-  point is in. Only France, Spain, Slovakia, Germany and the eight Italian regions listed above have them.
+  point is in. Only France, Spain, Slovakia, Germany, Sweden and the eight Italian regions listed above have them.
 - They show **main trees only**: a species scattered in other woods, such as *Fraxinus ornus*, is under-represented, and no area does not mean no tree.
 - The maps give forest types, not species. `treemaps/woods_sources.py` turns the types of each map into the trees they state, and leaves out what
   a name does not state: "querceto" alone is no species of oak, and "rovere e/o farnia" is neither. **A botanist should check those lists.**
 - Share of the mapped area whose type states a tree: Friuli Venezia Giulia 97%, Veneto 79%, Trentino 96%, Lombardia 86%, Piemonte 93%, Liguria 96%,
   Emilia-Romagna over 99%, Lazio 87%, France 19%, as its map names only pure stands, Spain and Slovakia over 99%. The import lists the largest types left out.
-- Germany's, except in Thüringen, are **estimates from satellite images, not a survey**; their type says so. `treemaps/raster_woods.py` joins the pixels to patches of half a
-  hectare or more, so small woods are missing. Where official stands could be compared, the main tree was right for 70% of the area: beech, pine and spruce mostly, Douglas
-  fir hardly ever, so it names no tree there. Groups, such as oak, birch and larch, name none either. Share naming a tree: 78%, Nordrhein-Westfalen 67%, Thüringen 95%.
+- Sweden's and Germany's, except in Thüringen, are **estimates from satellite images, not a survey**; their type says so. `treemaps/raster_woods.py` joins the pixels to patches of half a
+  hectare or more, so small woods are missing. Where official stands could be compared, in Thüringen, the main tree was right for 70% of the area: beech, pine and spruce mostly, Douglas
+  fir hardly ever, so it names no tree there. Groups, such as oak, birch and larch, name none either. In Sweden "pine" includes some planted
+  *Pinus contorta*, and the high mountains are blank. Share naming a tree: Germany 78%, Nordrhein-Westfalen 67%, Thüringen 95%, Sweden 75%.
 - The maps differ in age, scale and detail, so woods may change at a border where nothing changes on the ground.
 - Where two maps have the same wood, that of the source listed first in `woods_sources.py` stays, so none is counted twice.
 - To add a map, add a `Source` there. Its page must give a licence that allows any reuse with credit, and it must show the woods of today: maps of natural

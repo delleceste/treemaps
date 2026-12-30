@@ -724,7 +724,7 @@ def test_sources_are_told_apart():
     sources = woods_sources.SOURCES.values()
     files = [name for s in sources for _, name in s.files]
     assert len({s.number for s in sources}) == len({s.credit for s in sources}) == len(sources) and len(set(files)) == len(files)
-    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)", "(Licence Ouverte 2.0)", "(dl-de/by-2-0)")) for s in sources)
+    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)", "(Licence Ouverte 2.0)", "(dl-de/by-2-0)", "(CC0 1.0)")) for s in sources)
 
 
 def ring(west, south, east, north, clockwise=True):
@@ -932,6 +932,9 @@ def test_satellite_maps_say_so_and_name_no_groups():
     assert {kind for kind, trees in named(germany).items() if not trees} == {"Douglas fir, often mistaken for spruce", "larch", "oak", "birch", "other broadleaves"}
     assert named(nrw)["spruce"] == named(germany)["spruce"] == ["Picea abies"] and named(nrw)["oak"] == []
     assert germany.raster.classes[0] == 1 and 666 not in germany.raster.classes and nrw.raster.classes[9] == 8   # 666: canopy lost; 9: spruce
+    sweden = woods_sources.SOURCES["sweden"]
+    assert named(sweden)["pine and spruce"] == ["Pinus sylvestris", "Picea abies"] and [k for k, trees in named(sweden).items() if trees] == ["pine", "spruce", "pine and spruce"]
+    assert sweden.raster.classes[121] == 1 and sweden.raster.classes[23] == 8 and not {118, 128} & set(sweden.raster.classes)   # clear-cuts
     stand = dict(ba_kurz="TEI", klartext="Eiche > 120 Jahre", area=25000)
     assert (thueringen.read(stand)[0], thueringen.trees("x", stand), thueringen.hectares(stand)) == ("Eiche > 120 Jahre", ["Quercus petraea"], 2.5)
     assert thueringen.trees("x", dict(ba_kurz="EI")) == [] and all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) for name in woods_sources.THUERINGEN.values())
