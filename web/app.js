@@ -170,7 +170,10 @@ function renderList() {
 
 // ---- map -----------------------------------------------------------------
 
-const radius = scale => ['interpolate', ['linear'], ['zoom'], 3, 1.1 * scale, 6, 2 * scale, 10, 5 * scale, 14, 8 * scale];
+// `scale` is a number or an expression.
+const radius = scale => ['interpolate', ['linear'], ['zoom'], ...[[3, 1.1], [6, 2], [10, 5], [14, 8]].flatMap(([z, r]) => [z, ['*', r, scale]])];
+// GBIF sends one dot per cell, so a dot grows with the number of records in it: 1 -> 1x, 100 -> 2x, 10,000 -> 3x.
+const perCell = ['+', 1, ['*', 0.5, ['log10', ['max', 1, ['get', 'total']]]]];
 
 function syncMap() {
   const d = state.data;
@@ -188,7 +191,7 @@ function syncMap() {
       map.addSource(id, { type: 'vector', tiles: [d.layers.records.tiles.replace('{key}', key)], bounds: EUROPE, maxzoom: 14 });
       map.addLayer({
         id, source: id, 'source-layer': d.layers.records.source_layer, type: 'circle',
-        paint: { 'circle-radius': radius(1), 'circle-opacity': 0.75, 'circle-stroke-color': HALO, 'circle-stroke-width': ['step', ['zoom'], 0, 8, 1] },
+        paint: { 'circle-radius': radius(perCell), 'circle-opacity': 0.75, 'circle-stroke-color': HALO, 'circle-stroke-width': ['step', ['zoom'], 0, 8, 1] },
       });
     }
     map.setPaintProperty(id, 'circle-color', colour(s.name));

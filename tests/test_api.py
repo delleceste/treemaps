@@ -132,6 +132,27 @@ def test_tile_places_points_and_filters_by_country(client):
     assert client.get("/api/v1/inventory/2/9/0.mvt", params=dict(genus="Quercus")).status_code == 404
 
 
+def test_counts_and_map_use_only_open_licences(client, fake):
+    data, _ = species(client)
+    client.get("/api/v1/near", params=dict(genus="Quercus", lat=45.65, lon=13.80))
+    searches = [r.url.params for r in fake.requests if r.url.path.endswith("occurrence/search")]
+    assert len(searches) == 2
+    assert all(q.get_list("license") == ["CC0_1_0", "CC_BY_4_0"] for q in searches)
+
+    tiles = httpx.URL(data["layers"]["records"]["tiles"].format(z=5, x=17, y=11, key=1))
+    assert tiles.path == "/v2/map/occurrence/adhoc/5/17/11.mvt"  # density tiles ignore the licence
+    extra = {"genusKey", "limit", "facet", "facetLimit"}
+    assert {(k, v) for k, v in searches[0].multi_items() if k not in extra} == {
+        (k, v) for k, v in tiles.params.multi_items() if k not in {"taxonKey", "srs", "mode"}}
+    credit = httpx.URL(data["attribution"][0]["url"]).params
+    assert credit["country"] == "IT" and credit["taxon_key"] == "99" and credit.get_list("license") == ["CC0_1_0", "CC_BY_4_0"]
+
+
+def test_europe_map_is_limited_to_europe(client):
+    data, _ = species(client, area="EUROPE")
+    assert httpx.URL(data["layers"]["records"]["tiles"].format(z=0, x=0, y=0, key=1)).params["continent"] == "EUROPE"
+
+
 def test_responses_are_cached(client, fake):
     species(client)
     n = len(fake.requests)

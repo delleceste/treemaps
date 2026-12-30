@@ -39,19 +39,25 @@ the same vector tiles: take `layers.records.tiles` and replace `{key}` with each
 
 | Source | Used for | Licence |
 |---|---|---|
-| [GBIF](https://www.gbif.org) | observations: counts and map tiles, fetched live | per dataset: CC0, CC BY, **CC BY-NC** |
+| [GBIF](https://www.gbif.org) | observations: counts and map tiles, fetched live | only CC0 and CC BY records are used |
 | [EU-Forest](https://doi.org/10.1038/sdata.2016.123) | 588,983 inventory records on a 1 km grid | CC0 |
 | [WCVP](https://doi.org/10.34885/egs6-cp24) v16, Kew | accepted names, synonyms, native areas, world-wide | CC BY |
 | [OpenFreeMap](https://openfreemap.org) | background map | OpenStreetMap, ODbL |
 
 What to keep in mind when reading the map:
 
-- Observations show where people *looked*. In Italy, 61,000 of 86,000 oak records come from one project, Wikiplantbase #Italia.
+- Observations show where people *looked*. In Italy, 61,000 of 72,000 oak records come from one project, Wikiplantbase #Italia.
   An empty area is not an absence.
 - EU-Forest dates from 2017, covers forests only, and is uneven: 21,177 records in Italy, 117 in Greece, none in Serbia or Ukraine.
 - WCVP areas are botanical: all of former Yugoslavia is one unit, and so are the Baltic States. The API says so in `checklist_note`.
 - GBIF, WCVP and EU-Forest disagree on names. Synonyms are joined through WCVP; ambiguous ones are left as "unknown", not guessed.
-- Part of GBIF is CC BY-NC. A paid app would have to filter by licence or get permission.
+- Records that are not CC0 or CC BY are left out, so that the data allows commercial use. This removes 16% of the oak records in
+  Italy and in Europe, including all of iNaturalist, and more for some species (*Q. robur* in Italy: 2,042 → 669).
+- The licence filter works only on GBIF's `adhoc` tiles, which group points into cells: about 28×20 km up to zoom 6,
+  4×5 km up to zoom 9, about 1 km after that. **Do not switch to the finer `density` tiles: they ignore the filter without an error.**
+
+Before charging for an app: read [GBIF's terms](https://www.gbif.org/terms) on the live service (not checked), replace the live
+service with our own export (step 4 in the estimate), and check the licences of the common names, which GBIF collects from many checklists.
 
 GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite` (counts for a day, names for 90 days).
 

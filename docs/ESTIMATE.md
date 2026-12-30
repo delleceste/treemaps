@@ -11,7 +11,7 @@ Measured on 30 December 2026 unless marked as an estimate.
 | Georeferenced GBIF records in those genera | | | ≤ 149.9 million ² |
 | Forest-inventory records (EU-Forest) | 21,177 | 588,983 | none |
 
-¹ Includes introduced trees. ² An upper bound: it also counts the shrubs and herbs of those genera.
+¹ Includes introduced trees. ² An upper bound: it also counts the shrubs and herbs of those genera, and records with a non-commercial licence, which the app leaves out.
 
 The limit is knowledge, not computing. In a random sample of 246 tree species from the whole world:
 
@@ -22,7 +22,7 @@ The limit is knowledge, not computing. In a random sample of 246 tree species fr
 | 100 or more | 35% |
 | 1,000 or more | 8% |
 
-The median is 30 records. So about two species in five have too few points for a meaningful distribution map,
+The median is 30 records. These counts also include non-commercial records, so what the app can use is somewhat less. So about two species in five have too few points for a meaningful distribution map,
 whatever software is used. For those, only the native region from the checklist can be shown.
 
 ## What is already global
@@ -40,7 +40,7 @@ Effort is for one developer; it is a judgement, not a measurement.
 | 1. Europe | this version | done | any small server, under 1 GB of disk |
 | 2. World, same method | all countries in `areas.py`, search over 4,096 genera, native regions drawn as shaded polygons | 1–2 weeks | the same |
 | 3. More inventories | USA (FIA), then Canada, Australia, Brazil and others, one importer each | 1–2 weeks per country | tens of GB |
-| 4. Own copy of the GBIF tree records | filters by date, licence and quality; duplicates removed; no dependence on GBIF's limits | 3–6 weeks | about 10–50 GB |
+| 4. Own copy of the GBIF tree records | 1 km detail at every zoom; filters by date and quality; duplicates removed; no dependence on GBIF's limits | 3–6 weeks | about 10–50 GB |
 | 5. Modelled ranges | probability maps from climate and soil for the roughly 20,000 species with at least 100 records | 3–6 months, and a botanist to check them | a large machine for days to weeks |
 
 Steps 1 and 2 give nearly all of the breadth. Step 5 is a research project, and the first one whose maps could be *wrong* rather than just incomplete.

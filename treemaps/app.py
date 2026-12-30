@@ -21,7 +21,6 @@ from .store import Store
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 ATTRIBUTION = [
-    dict(name="GBIF.org", url="https://www.gbif.org/citation-guidelines", what="occurrence records"),
     dict(name="EU-Forest, Mauri et al. 2017 (CC0)", url="https://doi.org/10.1038/sdata.2016.123", what="forest inventory plots"),
     dict(name="WCVP v16, Royal Botanic Gardens, Kew (CC BY)", url="https://doi.org/10.34885/egs6-cp24", what="native ranges and names"),
 ]
@@ -152,7 +151,8 @@ async def species(
     key = await client.match(genus, "GENUS")
     if key is None:
         raise HTTPException(404, f"GBIF has no exact match for genus {genus}")
-    where = [("continent", "EUROPE")] if area == "EUROPE" else [("country", area)]
+    in_area = [("continent", "EUROPE")] if area == "EUROPE" else [("country", area)]
+    where = list(in_area)
     if box:
         where += [("decimalLongitude", f"{box[0]},{box[2]}"), ("decimalLatitude", f"{box[1]},{box[3]}")]
     counts, total = await client.species_counts(key, where)
@@ -168,10 +168,13 @@ async def species(
         others=others,
         checklist_note=AREAS[area].get("coarse"),
         layers=dict(
-            records=dict(tiles=gbif.tile_url(None if area == "EUROPE" else area), source_layer="occurrence"),
+            records=dict(tiles=gbif.tile_url(in_area), source_layer="occurrence"),
             inventory=dict(tiles=f"/api/v1/inventory/{{z}}/{{x}}/{{y}}.mvt?genus={genus}&area={area}", source_layer="inventory"),
         ),
-        attribution=ATTRIBUTION,
+        attribution=[
+            dict(name="GBIF.org and its data publishers (CC0, CC BY)", url=gbif.search_page(key, in_area), what="occurrence records"),
+            *ATTRIBUTION,
+        ],
     )
 
 

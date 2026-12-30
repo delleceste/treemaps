@@ -6,14 +6,18 @@ cached and identical requests in flight are shared.
 
 import asyncio
 import json
+import re
 import sqlite3
 import time
 from collections import Counter
+from urllib.parse import urlencode
 
 import httpx
 
 API = "https://api.gbif.org/v1/"
-TILES = "https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}.mvt"
+# "adhoc" tiles accept every search filter. The finer "density" tiles silently ignore
+# `license`, so they would put non-commercial records back on the map.
+TILES = "https://api.gbif.org/v2/map/occurrence/adhoc/{z}/{x}/{y}.mvt"
 DAY = 86400
 
 # Everything except fossils and living collections (botanic gardens): neither says
@@ -21,6 +25,13 @@ DAY = 86400
 BASIS = [
     "HUMAN_OBSERVATION", "MACHINE_OBSERVATION", "OBSERVATION", "OCCURRENCE",
     "PRESERVED_SPECIMEN", "MATERIAL_SAMPLE", "MATERIAL_CITATION",
+]
+# Only licences that allow commercial use. An allow-list, so unknown licences stay out too.
+LICENCES = ["CC0_1_0", "CC_BY_4_0"]
+# Shared by the counts and the map tiles: they must always describe the same records.
+FILTER = [
+    ("hasCoordinate", "true"), ("hasGeospatialIssue", "false"),
+    *[("basisOfRecord", b) for b in BASIS], *[("license", x) for x in LICENCES],
 ]
 LANGUAGES = {"it": "ita", "en": "eng", "de": "deu", "fr": "fra", "es": "spa"}
 
@@ -88,8 +99,7 @@ class Gbif:
         """{species key: number of records} of a genus, plus the total including records not named to species."""
         d = await self.get(
             "occurrence/search",
-            [("genusKey", genus_key), ("hasCoordinate", "true"), ("hasGeospatialIssue", "false"), ("limit", 0),
-             ("facet", "speciesKey"), ("facetLimit", 1000), *[("basisOfRecord", b) for b in BASIS], *where],
+            [("genusKey", genus_key), ("limit", 0), ("facet", "speciesKey"), ("facetLimit", 1000), *FILTER, *where],
         )
         facets = d.get("facets") or [{"counts": []}]
         return {int(c["name"]): c["count"] for c in facets[0]["counts"]}, d["count"]
@@ -108,7 +118,12 @@ class Gbif:
         return names.most_common(1)[0][0] if names else None
 
 
-def tile_url(country=None):
+def tile_url(where):
     """Tile URL template; the client fills {z} {x} {y} and {key}."""
-    query = "srs=EPSG:3857&taxonKey={key}" + "".join(f"&basisOfRecord={b}" for b in BASIS)
-    return f"{TILES}?{query}" + (f"&country={country}" if country else "")
+    return f"{TILES}?taxonKey={{key}}&" + urlencode([("srs", "EPSG:3857"), ("mode", "GEO_CENTROID"), *FILTER, *where])
+
+
+def search_page(genus_key, where):
+    """GBIF's own page for the same records. It lists the datasets, which CC BY asks us to credit."""
+    params = [("taxon_key", genus_key), *[(re.sub("([A-Z])", r"_\1", k).lower(), v) for k, v in [*FILTER, *where]]]
+    return "https://www.gbif.org/occurrence/search?" + urlencode(params)
