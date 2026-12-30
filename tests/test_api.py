@@ -19,7 +19,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from treemaps import app as service
-from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, licences, mvt, scatter, surveys, woods_sources
+from treemaps import areas as areas_of_the_world
+from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, licences, mvt, regions, scatter, surveys, woods_sources
 from treemaps import woods as woods_store
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
@@ -554,6 +555,41 @@ def test_a_country_elsewhere_is_loaded_beside_europe(own, tmp_path):
     assert [s["name"] for s in near["species"]] == ["Quercus libani"]
 
 
+def test_russia_is_in_europe_as_far_as_the_urals_and_in_an_export_of_its_own(own, tmp_path):
+    before = species(own, area="EUROPE")[0]["squares"]
+    row = lambda lat, lon, n, genus="Quercus": world_row(f"{genus} russica", lat, lon, n, genus=genus, countrycode="RU")
+    italy, west = world_row("Quercus ilex", 44.0, 11.0, 7), row(55.0, 37.0, 1)
+    # Europe's export holds the west, and a few places in Chukotka said to be in Europe.
+    use_own_copy(tmp_path, [italy, west, row(66.0, -175.0, 1), row(56.0, 38.0, 1, "Fagus")])
+    europe, _ = species(own, area="EUROPE")
+    oaks = europe["squares"]
+    assert sum(s["name"] == "Quercus russica" and s["squares"] == 1 for s in europe["species"]) == 1 and oaks < before + 2
+    assert species(own, area="RU")[0]["source"] == "live"   # the west alone would pass for the whole
+    whole = [west, row(66.0, -175.0, 1), row(56.0, 93.0, 5), row(43.0, 132.0, 5)]
+    for step in ("russia", "europe", "russia"):   # in any order, nothing is lost or counted twice
+        if step == "russia":
+            use_own_copy(tmp_path, whole, sql=export_query.query([], "RU"), key="0000003-3")
+        else:
+            result = use_own_copy(tmp_path, [italy, west, row(56.0, 38.0, 2, "Fagus")])
+            assert (result["records"], result["left_out"]) == (9, 1)   # Russia's own export has no Fagus here
+        (europe, _), (russia, _) = species(own, area="EUROPE"), species(own, area="RU")
+        assert europe["squares"] == oaks and (russia["source"], russia["squares"], russia["records"]) == ("own", 4, 12)
+    tile = lambda area, x, y: own.get(f"/api/v1/records/2/{x}/{y}.mvt?genus=Quercus&area={area}").status_code
+    assert (tile("EUROPE", 2, 1), tile("EUROPE", 3, 1), tile("RU", 2, 1), tile("RU", 3, 1), tile("RU", 0, 0)) == (200, 204, 200, 200, 200)
+    tree = own.get("/api/v1/tree", params=dict(name="Quercus russica", lat=43.0, lon=132.0)).json()
+    assert tree["area"] == dict(code="RU", name="Russia") and (tree["europe"], tree["countries"]) == (1, dict(RU=4))
+    assert trees(own, lat=43.0, lon=132.0)[0]["area"]["code"] == "RU"
+    assert {d["dataset"] for d in own.get("/api/v1/genera/Quercus/sources?area=RU").json()["datasets"]} == {"d1"}
+
+
+def test_russia_has_only_its_own_regions():
+    parts, names = regions.regions(), areas_of_the_world.AREAS["RU"]["l3"]
+    assert len(set(names)) == 21 and {"RUC", "NCS", "SAK"} < set(names) and not {"KRY", "BLT", "TCS", "UKR"} & set(names)
+    assert {c for c, r in parts.items() if r["part"] in ("Siberia", "Russian Far East")} < set(names)
+    places = dict(RUC=(55.75, 37.6), NCS=(43.5, 43.5), WSB=(55.0, 73.4), PRM=(43.8, 132.5), MAG=(66.0, -175.0))
+    assert {code: regions.region_at(lon, lat) for code, (lat, lon) in places.items()} == {code: code for code in places}
+
+
 def test_relatives_leave_out_the_tree_itself_and_say_where_they_are_native(client):
     d = client.get("/api/v1/genera/Quercus/relatives", params=dict(of="Quercus ilex", lang="it")).json()
     assert [s["name"] for s in d["species"]] == ["Quercus conferta", "Quercus libani", "Quercus trojana"]
@@ -910,7 +946,7 @@ def test_quebec_joins_the_species_of_the_main_storey(tmp_path):
         ("Peuplement mélangé à pruche du Canada", ["Tsuga canadensis", "Acer saccharum"], 5), ("Peuplement feuillu à érable rouge", ["Acer rubrum"], 6), ("Peuplement résineux", [], 8)]
     assert quebec.trees("x", dict(trees="SE:70,EP:30")) == ["Abies balsamea", "Picea glauca"]
     assert len(quebec.files) == 60 and not set(woods_sources.QUEBEC) & set(woods_sources.QUEBEC_GROUPS)
-    assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) for name, _ in woods_sources.QUEBEC.values())
+    assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) and "\n" not in french for name, french in woods_sources.QUEBEC.values())
     assert not [p for p in tmp_path.iterdir() if p.is_dir()]   # the unpacked map is gone
 
 
@@ -959,6 +995,26 @@ def test_neighbouring_stands_of_a_type_become_one_wood(tmp_path):
     with pytest.raises(ValueError, match="EPSG:3067"):
         list(import_woods.areas_of(dataclasses.replace(finland, epsg=25832), tmp_path))
     assert not [p for p in tmp_path.iterdir() if p.is_dir()]   # the unpacked file is gone
+
+
+def test_slovakia_joins_the_storeys_of_each_stand(tmp_path):
+    storeys = [("a", 30, "", "SM", 100, "", 0), ("a", 70, "", "BK", 90, "JD", 10), ("a", 0, "", "BO", 100, "", 0),   # the last: trees left over, without area
+               ("b", 5, "108", "JS", 60, "TB", 40), ("c", 5, "511", "JS", 60, "DS", 40), ("d", 5, "511", "", 0, "", 0)]
+    columns = ["IDPS", "VYM", "HSLT", *(f"{c}{i}" for i in range(1, 9) for c in ("DR", "ZS"))]
+    with zipfile.ZipFile(tmp_path / "sk-opis-2025.zip", "w") as z:
+        z.writestr("opis.csv", "\r\n".join(";".join(map(str, [*row, *[""] * (len(columns) - len(row))])) for row in [columns, *storeys]).encode("cp1250"))
+    header = struct.pack("<4xIHH20x", 5, 65, 2) + b"IDPS".ljust(11, b"\0") + b"C" + bytes(4) + b"\x01" + bytes(15) + b"\r"
+    with zipfile.ZipFile(tmp_path / "sk-jprl-2025.zip", "w") as z:
+        for ending, content in dict(prj=b'PROJCS["S-JTSK_Krovak_East_North"]', dbf=header + b" a b c d  ", shp=shapefile(*[[ring(0, 0, 100, 100)]] * 5)).items():
+            z.writestr(f"JPRL.{ending}", content)
+    slovakia = woods_sources.SOURCES["slovakia"]
+    rows = [row for row, _, _ in import_woods.areas_of(slovakia, tmp_path)]
+    assert rows[0]["trees"] == "BK:63,SM:30,JD:7"
+    assert [(slovakia.read(row) or [None])[0] for row in rows] == [
+        "Lesný porast, hlavná drevina buk lesný", *["Lesný porast, hlavná drevina jaseň štíhly"] * 2, None, None]   # d is bare, the last is no stand
+    assert [slovakia.trees("x", row) for row in rows[:3]] == [["Fagus sylvatica", "Picea abies"], [], ["Fraxinus excelsior", "Quercus robur"]]
+    assert not set(woods_sources.SLOVAKIA) & set(woods_sources.SLOVAKIA_GROUPS)
+    assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) and "\n" not in slovak for name, slovak in woods_sources.SLOVAKIA.values())
 
 
 @pytest.mark.skipif(not shutil.which("bsdtar"), reason="needs bsdtar")

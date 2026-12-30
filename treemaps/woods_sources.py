@@ -6,7 +6,9 @@ e/o abete rosso" may be either, so it gives neither.
 """
 
 import csv
+import io
 import re
+import zipfile
 from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -125,6 +127,7 @@ class Source:
     hectares: Callable | None = None     # attributes -> hectares; without it they are measured on the outline
     encoding: str = "utf-8"
     area: str = "IT"        # the country, as in areas.py
+    join: tuple | None = None            # for shapefiles whose trees are in a table of their own: (attribute, URL, name in data/, path -> {attribute: more attributes})
     query: str | None = None             # for GeoPackages with several tables: what to select, {sheet} being the end of the file's name
     joined: bool = False    # small neighbouring areas of one type become one wood: `query` gives their area and `square`, and those of a square are joined
 
@@ -329,11 +332,11 @@ Juglans nigra noyer noir; OA Ulmus americana orme d’Amérique; OO Ulmus rubra 
 virginiana ostryer de Virginie; PA Populus balsamifera peuplier baumier; PB Pinus strobus pin blanc; PC Pinus rigida pin rigide; PD Populus
 grandidentata peuplier à grandes dents; PG Pinus banksiana pin gris; PL Populus deltoides peuplier deltoïde; PR Pinus resinosa pin rouge; PS
 Pinus sylvestris pin sylvestre; PT Populus tremuloides peuplier faux-tremble; PU Tsuga canadensis pruche du Canada; SB Abies balsamea sapin
-baumier; TA Tilia americana tilleul d’Amérique; TO Thuja occidentalis thuya occidental""".split(";"))}
+baumier; TA Tilia americana tilleul d’Amérique; TO Thuja occidentalis thuya occidental""".replace("\n", " ").split(";"))}
 QUEBEC_GROUPS = dict(item.split(None, 1) for item in """
 CH chênes; EP épinettes; ER érables; FH feuillus de stations humides; FI feuillus intolérants à l’ombre; FN feuillus non commerciaux; FR
 frênes; FT feuillus tolérants à l’ombre; FX feuillus indéterminés; FZ feuillus reboisés; OR ormes; PE peupliers; PH peuplier hybride; PI
-pins; RX résineux indéterminés; RZ résineux reboisés; SE sapin baumier et épinette blanche""".split(";"))
+pins; RX résineux indéterminés; RZ résineux reboisés; SE sapin baumier et épinette blanche""".replace("\n", " ").split(";"))
 QUEBEC_COVER = dict(R="résineux", M="mélangé", F="feuillu")
 QUEBEC_SHEETS = """
 11M 11N 12E 12F 12K 12L 12M 12N 21E 21K 21L 21M 21N 21O 22A 22B 22C 22D 22E 22F 22G 22H 22I 22J 22K 22L 22M 22N 22O 22P 23B 23C 31A 31B 31F
@@ -411,6 +414,67 @@ def read_finland(row):
 
 def trees_finland(name, row):
     return list(dict.fromkeys(FINNISH[n] for n in name.lower().split(", ") if FINNISH[n]))
+
+
+# Slovakia: the codes of trees in forest management plans, table 3 of <https://khulag.tuzvo.sk/sites/default/files/ciselniky_pouzivane_pri_vyhotovovani_psl.pdf>.
+# DZ includes Quercus dalechampii and Q. polycarpa, of which there are hardly any records in Slovakia; DP includes Q. virgiliana.
+SLOVAKIA = {code: (f"{genus} {name}", slovak) for code, genus, name, slovak in (item.split(None, 3) for item in """
+SM Picea abies smrek obyčajný; SP Picea pungens smrek pichľavý; SO Picea omorika smrek omorikový; JD Abies alba jedľa biela; JO Abies
+grandis jedľa obrovská; BO Pinus sylvestris borovica lesná; BC Pinus nigra borovica čierna; BB Pinus uncinata borovica barinná; BS Pinus
+banksiana borovica Banksova; VJ Pinus strobus borovica hladká; KS Pinus mugo borovica horská (kosodrevina); DG Pseudotsuga menziesii
+duglaska tisolistá; LB Pinus cembra borovica limbová; SC Larix decidua smrekovec opadavý; SJ Larix kaempferi smrekovec japonský; TX Taxus
+baccata tis obyčajný; DL Quercus robur dub letný; DZ Quercus petraea dub zimný; DC Quercus rubra dub červený; DP Quercus pubescens dub
+plstnatý; DX Quercus palustris dub močiarny; DS Quercus robur dub letný slavónsky; CR Quercus cerris dub cerový; BK Fagus sylvatica buk
+lesný; HB Carpinus betulus hrab obyčajný; JH Acer pseudoplatanus javor horský; JM Acer platanoides javor mliečny; JP Acer campestre javor
+poľný; JT Acer tataricum javor tatársky; JJ Acer negundo javorovec jaseňolistý; JS Fraxinus excelsior jaseň štíhly; JA Fraxinus americana
+jaseň americký; JU Fraxinus angustifolia jaseň úzkolistý; JK Fraxinus ornus jaseň mannový; PJ Ailanthus altissima pajaseň žliazkatý; BH
+Ulmus glabra brest horský; BP Ulmus minor brest poľný; VZ Ulmus laevis brest väzový; AG Robinia pseudoacacia agát biely; BA Betula pubescens
+breza plstnatá; BR Betula pendula breza previsnutá; JL Alnus glutinosa jelša lepkavá; JX Alnus incana jelša sivá; JZ Alnus alnobetula jelša
+zelená; VB Salix alba vŕba biela; VF Salix fragilis vŕba krehká; LM Tilia cordata lipa malolistá; LV Tilia platyphyllos lipa veľkolistá; OS
+Populus tremula topoľ osikový; TC Populus nigra topoľ čierny; TI Populus canadensis topoľ I 214; TR Populus canadensis topoľ Robusta; TS
+Populus canadensis topoľ kanadský; CS Prunus avium čerešňa vtáčia; MH Prunus mahaleb čerešňa mahalebková; JB Sorbus aucuparia jarabina
+vtáčia; MK Aria edulis jarabina mukyňová; BX Aria torminalis jarabina brekyňová; OK Cormus domestica jarabina oskorušová; OC Juglans nigra
+orech čierny; OV Juglans regia orech vlašský; GJ Castanea sativa gaštan jedlý; GK Aesculus hippocastanum pagaštan konský; TP Prunus padus
+čremcha obyčajná; HR Pyrus pyraster hruška obyčajná; JN Malus sylvestris jabloň planá; BZ Sambucus nigra baza čierna; DR Cornus mas drieň
+obyčajný; HJ Crataegus monogyna hloh jednosemenný; HO Crataegus laevigata hloh obyčajný; GT Gleditsia triacanthos gledíčia trojtŕňová""".replace("\n", " ").split(";"))}
+# Codes of a genus, or of two species: TB is Populus alba or P. canescens.
+SLOVAKIA_GROUPS = dict(item.split(None, 1) for item in """
+JI javor introdukovaný; VK vŕba krovitá; VV vŕba hlavová; TB topoľ biely; PL platan; OH hikória, orechovec""".split(";"))
+
+
+def stands_slovakia(path):
+    """{stand: dict(trees="BK:65,HB:20", lowland=...)}, in % of the stand, its storeys added up. Trees left over from the former stand (storey 9) have no area."""
+    area, shares, lowland = defaultdict(float), defaultdict(lambda: defaultdict(float)), set()
+    with zipfile.ZipFile(path) as archive:
+        name, = archive.namelist()
+        for row in csv.DictReader(io.TextIOWrapper(archive.open(name), encoding="cp1250", newline=""), delimiter=";"):
+            stand, storey = row["IDPS"], float(row["VYM"] or 0)
+            area[stand] += storey
+            for i in range(1, 9):
+                if code := row[f"DR{i}"].strip():
+                    shares[stand][code] += storey * float(row[f"ZS{i}"] or 0)
+            if row["HSLT"].startswith("1"):   # the lowest of the eight belts of vegetation, that of oaks and floodplains
+                lowland.add(stand)
+    return {stand: dict(lowland=stand in lowland, trees=",".join(
+        f"{code}:{share / area[stand]:.0f}" for code, share in sorted(shares[stand].items(), key=lambda t: (-t[1], t[0])) if share)) for stand in area}
+
+
+def shares_slovakia(row):
+    return [(code, int(share)) for code, share in (item.split(":") for item in row["trees"].split(","))]
+
+
+def read_slovakia(row):
+    # Without a stand it is a forest road, a meadow, water, rock and the like; without trees the stand is bare for now.
+    if not row.get("trees"):
+        return None
+    code = shares_slovakia(row)[0][0]
+    return f"Lesný porast, hlavná drevina {SLOVAKIA[code][1] if code in SLOVAKIA else SLOVAKIA_GROUPS.get(code, code)}", ""
+
+
+def trees_slovakia(name, row):
+    """The species with a fifth of the stand or more. JS may include Fraxinus angustifolia, the ash of the floodplains, so it names no species in the lowlands."""
+    codes = [code for code, share in shares_slovakia(row) if share >= 20 and not (code == "JS" and row["lowland"])]
+    return list(dict.fromkeys(SLOVAKIA[code][0] for code in codes if code in SLOVAKIA))
 
 
 def by_name(trees):
@@ -495,4 +559,12 @@ SOURCES = dict(
         "https://www.metsakeskus.fi/fi/metsa-ja-luontotieto/rajapinnat-ja-paikkatietoaineistot/paikkatietoaineistot",
         [(f"https://avoin.metsakeskus.fi/aineistot/MV/Maakunta/MV_{quote(name)}.zip", f"finland-{name}.zip") for name in FINLAND_FILES],
         3067, "", read_finland, trees_finland, lambda row: row["area"], area="FI", query=FINLAND_STANDS, joined=True),
+    slovakia=Source(
+        19, "Slovakia", 2025, "Národné lesnícke centrum, JPRL a opis lesných porastov 2025 (CC BY 4.0)",
+        "https://data.slovensko.sk/datasety/2896fcca-3332-4d1a-a2bc-fd11c21ac538",
+        [("https://nlcskorg-my.sharepoint.com/:u:/g/personal/islhp_nlcsk_org/IQDbAIz7-cQgSrEUtbdugPOWAadqMYhnBlIy9nR5BmmREbw?e=4nkBW8&download=1",
+          "sk-jprl-2025.zip")],
+        5514, "S-JTSK_Krovak_East_North", read_slovakia, trees_slovakia, lambda row: float(row["plocha"]) / 1e4, "cp1250", "SK",
+        join=("idps", "https://nlcskorg-my.sharepoint.com/:u:/g/personal/islhp_nlcsk_org/IQCmrley4rfSSqFqZzoYy5JJAetmOsVs_B4toczL83ShJfg?e=67rNIK&download=1",
+              "sk-opis-2025.zip", stands_slovakia)),
 )

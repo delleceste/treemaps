@@ -50,6 +50,8 @@ So for a European country the work is usually step 2 only.
 3. **Describe it** as a `Source` in `treemaps/woods_sources.py`: a new `number`, `area` (country code), `region`, `credit` ending in the licence in brackets, `page`,
    `files`, `epsg`, `grid`, `read` and `trees`. Species names must be those GBIF uses. The importer reads shapefiles in zips and 7z archives, and GeoPackages, plain
    or in a zip; `query` joins the tables of a GeoPackage where the species are in one of their own. `joined` makes one wood of small neighbouring stands of a type.
+   or in a zip; `query` joins the tables of a GeoPackage where the species are in one of their own.
+   `join` does it for a shapefile with a separate table.
 4. **Load** with `python -m treemaps.import_woods NAME`. Other maps in the file stay. Give the number of woods, and the share of the wooded area with a species.
    For a large country load into a copy of `data/woods.sqlite` first. France took 11 minutes.
 5. **Check**: areas against the official hectares, random points against the original outlines, no gap or doubling at borders, tiles not much over 150 kB zipped (41 of Spain are, up to 354 kB: leaving out the smallest woods would hide up to a third of the area).
@@ -90,12 +92,14 @@ kill $(cat data/service.pid)
 | France | loaded | loaded, 1,679,640 woods. See below |
 | Spain | loaded | loaded, 911,270 woods. See below |
 | Finland | loaded | described and tried on five of 19 files, not loaded yet. See below |
+| Slovakia | loaded | loaded, 458,407 woods. See below |
 | Slovenia | loaded | Doubtful. See below |
 | Hungary | loaded | nothing loaded: the forest map may not be republished. The ministry's ecosystem map is CC BY 4.0 and names some species, but it is a raster and only the user can ask for it. See below |
 | Belarus | loaded | Nothing open. The official map of stands is paid for and may not be passed on. See below |
 | Bulgaria | loaded | Not loaded: the map is very good, but nothing allows its reuse yet. The user can ask the forest agency. See below |
 | Moldova | loaded, but only 815 squares | Not loaded: the official map has species for its 89,635 areas (bare ones have none), but the forest catalogue record says "Cu drept de autor". One letter may settle it. See below |
 | Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec described and tried on three of 60 sheets, not loaded yet. See below |
+| Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
 | Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
 | Other European countries | loaded | not looked at yet |
@@ -143,6 +147,20 @@ kill $(cat data/service.pid)
   But it names no licence, only "Lähde: Metsähallitus", and a [state catalogue](https://ckanfeo.ymparisto.fi/dataset/biotooppikuviot) forbids passing on a map of the same name.
   Ask Metsähallitus for the terms before loading it.
 - The multi-source inventory of Luke covers all of Finland, but is a raster.
+### Slovakia: forest stands (JPRL) of the Národné lesnícke centrum (NLC)
+
+- `python -m treemaps.import_woods slovakia`: two files, 436 MB, three minutes. The outlines are in one, the trees in another, a table of the storeys of each stand; `join` in the `Source` brings
+  them together by the number of the stand (`IDPS`). Both are of 2025; the plans they come from began between 2016 and 2025, and each lasts ten years.
+- CC BY 4.0, by the national catalogue's entries for [the outlines](https://data.slovensko.sk/datasety/2896fcca-3332-4d1a-a2bc-fd11c21ac538) and
+  [the description](https://data.slovensko.sk/datasety/9d34d917-a383-4aa1-845f-cbe4ae92529c). There is no sentence to quote: the entries set the fields for the work, the database and the
+  special right on databases to `http://publications.europa.eu/resource/authority/licence/CC_BY_4_0`. The catalogue answers questions at `https://data.slovensko.sk/api/sparql`.
+- The files are on NLC's SharePoint, open to all, but it sets a cookie first and gives a 403 without it. A new year has new addresses: take them from the catalogue. NLC's
+  [own page](https://web.nlcsk.org/datasety.html) stops at 2023 and states no licence.
+- Species with 20% of the stand or more, its storeys weighted by their area; codes from table 3 of the [code lists for forest plans](https://khulag.tuzvo.sk/sites/default/files/ciselniky_pouzivane_pri_vyhotovovani_psl.pdf).
+  TB is *Populus alba* or *P. canescens*, and names none. JS is *Fraxinus excelsior*, "a F. angustifolia": it names none in the lowest belt of vegetation, where the second grows.
+- Over 99% of the area names a species. Left out: 5,000 hectares of stands without trees, and forest roads, meadows, water and rock. Woods without a plan, such as those on farmland, are not in the map.
+- Checked: 2,873 points against the original read with GDAL, all with the same species; outlines within 0.2% of the stated hectares; 1.95 million hectares, as in the
+  [official report for 2020](https://www.enviroportal.sk/uploads/report/11205.pdf), with 35.9% beech and 21.0% spruce, there 34.6% and 21.8%. 22 tiles exceed 150 kB zipped, up to 341 kB.
 
 ### Slovenia: stands of the Forest Service (ZGS)
 
@@ -241,6 +259,26 @@ kill $(cat data/service.pid)
 - Neighbouring stands of the same type and trees are joined within squares of 4 km, as in Finland: on three sheets 243,007 stands became 85,146 woods.
 - Checked on sheet 31G: 147 random points against the original read with GDAL, all with the same species.
 
+### Russia (looked at on 30 December 2026)
+
+- **Observations.** Europe's export holds 231,341 squares of Russia, 133 genera, 443,793 records: all but 336 lie between 19 and 67° E, as GBIF's continent EUROPE ends at the Urals.
+  Of Russia's 4.74 million open plant records 1.90 million are in Asia, and not in our copy. So Russia is in `ELSEWHERE`, with a query of its own for the whole country and all plants.
+- `load` gives each genus of a country to one export only: Russia's own replaces the part from Europe's, and loading Europe's again skips what Russia's has.
+  `RUSSIA_IN_EUROPE` in `treemaps/areas.py` says how far east the map of Europe goes.
+- Checklist: five regions of European Russia, the North Caucasus, Siberia and the Far East. Kaliningrad is under the Baltic States (BLT) and Crimea under KRY, which is with Ukraine here,
+  as GBIF gives its records the country code UA.
+- After loading: much of Siberia and the Far East comes from dots on printed maps ("Flora of Siberia", "Vascular plants of the Soviet Far East") and from lists of
+  local floras, both placed vaguely. Three points that only mean "in Russia" are in `NOWHERE`.
+- **Woods, the official map:** the public forest map of the Federal Forestry Agency (Rosleskhoz), <https://pub.fgislk.gov.ru/map/>, part of the state system ФГИС ЛК. It has the stands
+  (лесотаксационные выделы); according to the authors of [a QGIS plugin](https://plugins.qgis.org/plugins/NL_FGISLK_Layers/) each comes with its main tree (`tree_species`). No licence is on the page, only "НСПД Ⓒ".
+  The [Forest Code, article 93.7](https://www.consultant.ru/document/cons_doc_LAW_64299/5080283e1d8b648c1c222a65193c6f54d3038470/), leaves the rights to the agency, and data from the register are given for a fee
+  to all but a list of bodies: "предоставляются за плату". The page also limits what can be asked at once. Not without a written permission from Rosleskhoz (Pyatnitskaya 59/19, Moscow).
+- The agency's own site, <https://rosleshoz.gov.ru/opendata/>, says "Материалы сайта публикуются по лицензии Creative Commons Attribution 4.0 International License", but that is another site, and its 38 open
+  datasets are tables, without maps.
+- **Research maps:** [Map of Russian forest for the year 2009](https://zenodo.org/records/6056054) (Schepaschenko and others, IIASA), CC BY 4.0, main tree on a grid of 150 m: a raster, modelled from
+  regional statistics and satellite images. The best candidate should the importer learn to read rasters.
+  [Land Resources of Russia](https://databasin.org/datasets/fcfd2ca292954b3eb91f7edc1118834f/) (IIASA, 2002, scale 1:1 million): "© 2002 Copyright", with acknowledgement asked for but no permission to reuse stated; the download
+  needs an account. The maps of the Space Research Institute (IKI): no download or licence found. Global Forest Watch: no dataset with Russian leases or species in its public list.
 ### Ukraine: stands of Ukrderzhlisproekt (looked at on 30 December 2026)
 
 No open map found that gives today's woods with their species. The right one exists, but not for the public:

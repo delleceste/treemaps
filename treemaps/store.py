@@ -15,8 +15,8 @@ from .regions import describe
 from .scatter import Scatter
 
 EXTENT = 4096
-TILE_FORMAT = 2  # raise when the content of the tiles changes
-LEAF_FORMAT = 4  # the same for the leaf tiles
+TILE_FORMAT = 3  # raise when the content of the tiles changes
+LEAF_FORMAT = 5  # the same for the leaf tiles
 LEAVES_FROM = 10  # zoom
 CELLS = 256  # points closer than 1/256 of a tile are drawn as one
 
@@ -152,10 +152,10 @@ class Store:
         return dict(key=rows[0][0], doi=rows[0][1], created=rows[0][2])
 
     @staticmethod
-    def _own_where(genus, area, bbox=None):
+    def _own_where(genus, area, bbox=None, lon="lon"):
         sql, args = "genus = ?", [genus]
         if area == "EUROPE":
-            sql += " AND " + inside(area)
+            sql += " AND " + inside(area, lon)
         else:
             sql += " AND country = ?"
             args.append(area)
@@ -246,7 +246,8 @@ class Store:
         """What our own copy and the checklist know of a species, and of its records in the 0.01° square around a point.
         None if neither has it."""
         genus = name.partition(" ")[0]
-        countries = self.rows("SELECT country, count(*), sum(surveyed > 0) FROM own.squares WHERE genus = ? AND species = ? GROUP BY country", (genus, name))
+        countries = self.rows(f"""SELECT country, count(*), sum(surveyed > 0), sum({inside('EUROPE')}) FROM own.squares
+                                  WHERE genus = ? AND species = ? GROUP BY country""", (genus, name))
         found = self.resolve(name)
         if not countries and not found:
             return None
@@ -258,7 +259,7 @@ class Store:
             name=name, genus=genus, accepted_name=about[0], family=about[1], lifeform=about[2],
             common_names={k: v for k, v in zip(("it", "en", "de", "fr", "es"), names[0]) if v} if names else {},
             here=dict(country=here[0][0], surveyed=any(r[1] for r in here), records=sum(r[2] for r in here)) if here else None,
-            countries={c: n for c, n, _ in sorted(countries, key=lambda r: (-r[1], r[0]))}, squares=sum(r[1] for r in countries),
+            europe=sum(r[3] for r in countries), countries={c: n for c, n, *_ in sorted(countries, key=lambda r: (-r[1], r[0]))}, squares=sum(r[1] for r in countries),
             surveyed=sum(r[2] for r in countries), native_in=describe(self.native_in(found[0])) if found else [])
 
     def common_names(self, names, lang):
@@ -277,7 +278,7 @@ class Store:
 
     def credits(self, genus, area):
         """Datasets behind the records, largest first."""
-        where, args = self._own_where(genus, area)
+        where, args = self._own_where(genus, area, lon=None)   # for Europe, all datasets of Russia
         rows = self.rows(
             f"""SELECT c.dataset, d.title, d.doi, group_concat(DISTINCT c.licence), max(c.survey), sum(c.n) FROM own.credits c
                 LEFT JOIN own.datasets d ON d.key = c.dataset WHERE {where} GROUP BY c.dataset ORDER BY 6 DESC, 1""", args)
@@ -288,7 +289,7 @@ class Store:
         """Vector tile, layer `records`. Properties: `species`; `kind`: "survey", "sighting", or "both" where an
         inventory and other sightings agree; `total`: sightings at the point, rounded down to 1, 10, 100…"""
         n, pad = 2**z, 1 / 64
-        where, args = self._own_where(genus, area)
+        where, args = self._own_where(genus, area, lon="mx * 360 - 180")   # `mx` is in the index
         rows = self.rows(
             f"""SELECT species, CASE WHEN NOT surveyed THEN 'sighting' WHEN n > 0 THEN 'both' ELSE 'survey' END kind,
                        CAST((mx*{n}-{x}+1)*{CELLS} AS INT) cx, CAST((my*{n}-{y}+1)*{CELLS} AS INT) cy, sum(n)

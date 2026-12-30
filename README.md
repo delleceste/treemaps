@@ -41,6 +41,10 @@ single squares hold hundreds of species. Four squares that only mean "somewhere 
 
 Canada can be chosen too, but until its export is loaded (`docs/gbif-export/ca.sql`) it is read live from GBIF.
 
+So can Russia (`docs/gbif-export/ru.sql`). Europe's export holds Russia only as far as the Urals: that part is on the map of Europe and in "Trees here", but the
+map of Russia needs the whole country. Once Russia's own export is loaded it takes the place of that part, and loading Europe's again leaves it alone. The map of
+Europe shows Russia as far as 67° E.
+
 To open it from a phone on the same network, add `--host 0.0.0.0` and browse to this computer's address.
 The "find me" button needs HTTPS there, because browsers allow location only on HTTPS or localhost.
 Without it, "Trees here" opens at the point you tapped last.
@@ -48,7 +52,7 @@ Without it, "Trees here" opens at the point you tapped last.
 The page opens where you left it: same genus, area, centre and zoom, and the same point if "Trees here" was on. This is remembered in the browser only,
 so each browser or phone has its own. A link to another genus or area starts with the whole area.
 
-The outlines of woods, for France, Spain, Finland and eight Italian regions, are optional. To load them, then restart the service (28 GB to download, 22 of them for Finland, then about 50 minutes and 4.5 GB on disk; needs twice that space while loading, 6 GB more for Finland's largest province, and `bsdtar` for France):
+The outlines of woods, for France, Spain, Slovakia, Finland and eight Italian regions, are optional. To load them, then restart the service (28 GB to download, 22 of them for Finland, then about an hour and 5 GB on disk; needs twice that space while loading, 6 GB more for Finland's largest province, and `bsdtar` for France):
 
 ```sh
 .venv/bin/python -m treemaps.import_woods                  # every map
@@ -65,7 +69,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 
 | Endpoint | Returns |
 |---|---|
-| `GET /api/v1/areas` | the world, Europe and its countries, China and Canada, with bounding boxes |
+| `GET /api/v1/areas` | the world, Europe and its countries, China, Canada and Russia, with bounding boxes |
 | `GET /api/v1/genera?area=IT` | tree genera in the area, with Italian and English names |
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |
 | `GET /api/v1/genera/{genus}/sources?area=IT` | every dataset to credit, for genera in our own copy |
@@ -102,6 +106,7 @@ When it is `live`, `layers.records` needs `{key}` replaced with each of a specie
 | [BD Forêt® V2](https://www.data.gouv.fr/datasets/bd-foret-r), IGN, France | outlines of woods, from aerial images of 2007 to 2018; names trees only for pure stands | Licence Ouverte 2.0 |
 | [Mapa Forestal de España 1:25,000](https://iepnb.gob.es/recursos/servicios-interoperables), MITECO, Spain | outlines of woods, regions dated 2011 to 2025, up to three main species each | CC BY 4.0 |
 | [Metsävarakuviot](https://www.metsakeskus.fi/fi/metsa-ja-luontotieto/rajapinnat-ja-paikkatietoaineistot/paikkatietoaineistot), Suomen metsäkeskus, Finland | outlines of woods, updated weekly, without most state forests; neighbouring stands of the same trees are joined | CC BY 4.0 |
+| [JPRL](https://data.slovensko.sk/datasety/2896fcca-3332-4d1a-a2bc-fd11c21ac538) and [description of stands](https://data.slovensko.sk/datasety/9d34d917-a383-4aa1-845f-cbe4ae92529c), Národné lesnícke centrum, Slovakia | outlines of forest stands, 2025, with the share of each species, from forest management plans of 2016 to 2025 | CC BY 4.0 |
 | [OpenFreeMap](https://openfreemap.org) | background map | OpenStreetMap, ODbL |
 
 ### Which source is trusted
@@ -180,12 +185,12 @@ GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite`
 ### Woods
 
 - When a single species is on the map, the woods with it among their main trees are drawn as pale areas under the dots. "Trees here" names the wood the
-  point is in. Only France, Spain, Finland and the eight Italian regions listed above have them.
+  point is in. Only France, Spain, Slovakia, Finland and the eight Italian regions listed above have them.
 - They show **main trees only**: a species scattered in other woods, such as *Fraxinus ornus*, is under-represented, and no area does not mean no tree.
 - The maps give forest types, not species. `treemaps/woods_sources.py` turns the types of each map into the trees they state, and leaves out what
   a name does not state: "querceto" alone is no species of oak, and "rovere e/o farnia" is neither. **A botanist should check those lists.**
 - Share of the mapped area whose type states a tree: Friuli Venezia Giulia 97%, Veneto 79%, Trentino 96%, Lombardia 86%, Piemonte 93%, Liguria 96%,
-  Emilia-Romagna over 99%, Lazio 87%, France 19%, as its map names only pure stands, Spain over 99%,
+  Emilia-Romagna over 99%, Lazio 87%, France 19%, as its map names only pure stands, Spain and Slovakia over 99%,
   Finland 98%. The import lists the largest types left out.
 - **Finland's map leaves out most state forests**, which are 35% of the forestry land and 69% of it in Lapland, and Åland. Its stands were mostly measured from the air, which tells
   broadleaved trees from pine and spruce but not from each other: the birches are named in few woods, though they are common.
