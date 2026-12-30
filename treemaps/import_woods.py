@@ -376,14 +376,15 @@ def reader(path):
     return Woods(path)
 
 
-def neighbours(db):
-    """[(wood, woods of the sources before its own that may overlap it), ...]"""
-    found = defaultdict(list)
-    for wood, other in db.execute(
-            """SELECT a.wood, b.wood FROM boxes a CROSS JOIN boxes b ON b.x0 <= a.x1 AND b.x1 >= a.x0 AND b.y0 <= a.y1 AND b.y1 >= a.y0
-               WHERE b.wood < a.wood / ?1 * ?1""", (BLOCK,)):
-        found[wood].append(other)
-    return list(found.items())
+def neighbours(db, numbers):
+    """[(wood, woods of the sources before its own that may overlap it), ...], where one of the two is of the sources just loaded: the others were compared before."""
+    found = defaultdict(set)
+    for number in numbers:
+        for wood, other in db.execute(
+                """SELECT a.wood, b.wood FROM boxes a CROSS JOIN boxes b ON b.x0 <= a.x1 AND b.x1 >= a.x0 AND b.y0 <= a.y1 AND b.y1 >= a.y0
+                   WHERE a.wood / ?1 = ?2 AND b.wood / ?1 <> ?2""", (BLOCK, number)):
+            found[max(wood, other)].add(min(wood, other))
+    return [(wood, sorted(others)) for wood, others in found.items()]
 
 
 def covered(path, job):
@@ -428,7 +429,7 @@ def load(path, sources, run=map):
             db.commit()
             print(source.region, {k: v for k, v in results[source.region].items() if k != "unknown"}, f"{time.time() - began:.0f} s", flush=True)
         # Where two maps have the same wood, that of the first source stays: Friuli's for Sappada, which left Veneto in 2017.
-        twice = [w for w in list(run(partial(covered, new), neighbours(db))) if w]
+        twice = [w for w in list(run(partial(covered, new), neighbours(db, [source.number for source, _ in sources]))) if w]
         db.execute("CREATE TEMP TABLE twice(wood INTEGER PRIMARY KEY)")
         db.executemany("INSERT INTO twice VALUES(?)", [(w,) for w in twice])
         for table, column in (("trees", "wood"), ("shapes", "wood"), ("boxes", "wood"), ("woods", "id")):
