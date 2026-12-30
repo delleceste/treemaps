@@ -25,6 +25,10 @@ LICENCES = {
               'dernière mise à jour de l’« Information » réutilisée. […] Cette mention de paternité ne doit ni conférer un caractère '
               'officiel à la « Réutilisation » de l’« Information », ni suggérer une quelconque reconnaissance ou caution par le « Concédant '
               '», ou par toute autre entité publique, du « Réutilisateur » ou de sa « Réutilisation ».'),
+    # What the publisher's metadata links to as "noConditionsApply", a value of the EU's code list for them.
+    "no conditions apply": dict(
+        url="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply", lang="en",
+        terms="No conditions apply to access and use."),
     "ODbL 1.0": dict(
         url="https://opendatacommons.org/licenses/odbl/summary/", lang="en",
         terms="You must attribute any public use of the database, or works produced from the database, in the manner specified in the ODbL."),

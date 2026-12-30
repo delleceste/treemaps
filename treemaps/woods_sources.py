@@ -492,6 +492,45 @@ CZECHIA_REGIONS = """Jihocesky Jihomoravsky Karlovarsky Kralovehradecky Libereck
 Zlinsky""".split()
 
 
+# Romania: habitats mapped for the management plans of protected areas, by code of the EU's Habitats Directive. The names are the official Romanian ones.
+# A tree is listed if the ministry's own name of the habitat has it, unless the national guide says that such a wood may be without (Ghid sintetic de
+# monitorizare, 2014, https://ibiol.ro/posmediu/pdf/Ghiduri/). It does not describe 91Z0. So none for 91M0, "pure or mixed" of three oaks, nor for 92A0 and 91E0, of willows, poplars or alders; beech
+# alone for 9150, which may have fir; and for 91Y0 the hornbeam, as its oaks differ. 92D0 is not here: thickets of tamarisk.
+ROMANIA = {code: (name, trees) for code, name, *trees in (item.strip().split(" | ") for item in """
+9110 | Păduri de fag de tip Luzulo-Fagetum | Fagus sylvatica;
+9130 | Păduri de fag de tip Asperulo-Fagetum | Fagus sylvatica;
+9150 | Păduri medio-europene de fag din Cephalanthero-Fagion | Fagus sylvatica;
+9160 | Păduri cu stejar pedunculat sau stejar subatlantic și medioeuropean și cu Carpinion betuli;
+9170 | Păduri de stejar cu carpen de tip Galio-Carpinetum | Quercus petraea | Carpinus betulus;
+9180 | Păduri din Tilio-Acerion pe versanți abrupți, grohotișuri și ravene | Acer pseudoplatanus | Fraxinus excelsior | Ulmus glabra;
+91AA | Vegetație forestieră ponto-sarmatică cu stejar pufos | Quercus pubescens;
+91D0 | Turbării cu vegetație forestieră;
+91E0 | Păduri aluviale cu Alnus glutinosa și Fraxinus excelsior (Alno-Padion, Alnion incanae, Salicion albae);
+91F0 | Păduri ripariene mixte cu Quercus robur, Ulmus laevis, Fraxinus excelsior sau Fraxinus angustifolia | Quercus robur;
+91H0 | Vegetație forestieră panonică cu Quercus pubescens | Quercus pubescens;
+91I0 | Vegetație de silvostepă eurosiberiană cu Quercus spp.;
+91K0 | Păduri ilirice de Fagus sylvatica (Aremonio-Fagion) | Fagus sylvatica;
+91L0 | Păduri ilirice de stejar cu carpen (Erythronio-Carpinion) | Quercus petraea;
+91M0 | Păduri balcano-panonice de cer și gorun;
+91Q0 | Păduri relictare cu Pinus sylvestris pe substrate calcaroase | Pinus sylvestris;
+91V0 | Păduri dacice de fag (Symphyto-Fagion) | Fagus sylvatica;
+91X0 | Păduri dobrogene de fag;
+91Y0 | Păduri dacice de stejar și carpen | Carpinus betulus;
+91Z0 | Păduri de tei argintiu specifice zonei Moesice | Tilia tomentosa;
+9260 | Păduri de Castanea sativa | Castanea sativa | Quercus petraea;
+92A0 | Zăvoaie cu Salix alba și Populus alba;
+9410 | Păduri acidofile de Picea abies din regiunea montană (Vaccinio-Piceetea) | Picea abies;
+9420 | Păduri de Larix decidua și/sau Pinus cembra din regiunea montană;
+9530 | Vegetație forestieră sub-mediteraneeană cu endemitul Pinus nigra ssp. banatica | Pinus nigra
+""".split(";"))}
+ROMANIA_AREAS = 37641   # with a code that starts with 9, as counted by the service
+
+
+def read_romania(row):
+    code = row["id_localid"]
+    return (ROMANIA[code][0], "") if code in ROMANIA else None
+
+
 def by_name(trees):
     """For the maps whose species follow from the type alone."""
     return lambda name, row: trees(name)
@@ -588,4 +627,11 @@ SOURCES = dict(
          for name in [*(f"{region}Kraj" for region in CZECHIA_REGIONS), "Praha", "Vysocina"]],
         5514, "Krovak_East_North", lambda row: (CZECHIA[row["kod"]][0], "") if row["kod"] in CZECHIA else None,
         lambda name, row: CZECHIA[row["kod"]][1], area="CZ", by_hand=True),
+    romania=Source(
+        21, "Romania", 2024, "Ministerul Mediului, Apelor și Pădurilor, România, habitats in the management plans of protected areas, 2024 (no conditions apply)",
+        "https://geoportal.gov.ro/metadata_manager_v2/rest/metadata/item/1686212590648r8144069666490401/html",
+        [("https://inspire.mmap.ro/server/rest/services/INSPIRE/HB_planManagement_view/MapServer/1/query?f=json&where=id_localid+LIKE+%279%25%27"
+          f"&outFields=objectid,id_localid&orderByFields=objectid&outSR=3035&geometryPrecision=1&resultRecordCount=1000&resultOffset={start}",
+          f"romania-habitate-{start:05}.json") for start in range(0, ROMANIA_AREAS, 1000)],
+        3035, "", read_romania, lambda name, row: ROMANIA[row["id_localid"]][1], area="RO"),
 )

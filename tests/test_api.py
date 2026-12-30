@@ -724,7 +724,7 @@ def test_sources_are_told_apart():
     sources = woods_sources.SOURCES.values()
     files = [name for s in sources for _, name in s.files]
     assert len({s.number for s in sources}) == len({s.credit for s in sources}) == len(sources) and len(set(files)) == len(files)
-    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)", "(Licence Ouverte 2.0)")) for s in sources)
+    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)", "(Licence Ouverte 2.0)", "(no conditions apply)")) for s in sources)
 
 
 def ring(west, south, east, north, clockwise=True):
@@ -923,6 +923,35 @@ def test_spain_names_up_to_three_species_and_no_groups():
     assert trees("24", "45", "0") == ["Pinus halepensis", "Quercus ilex"] and trees("245", "45", "20") == ["Quercus ilex"] and trees("57", "0", "0") == []
     assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z-]+", name) for name in woods_sources.SPAIN.values())
     assert len(spain.files) == sum(-(-n // 5000) for n in woods_sources.SPAIN_WOODS.values()) and sum(woods_sources.SPAIN_WOODS.values()) == 911383
+
+
+def test_romania_names_only_the_trees_of_every_wood_of_a_habitat(tmp_path):
+    romania = woods_sources.SOURCES["romania"]
+
+    def trees(code):
+        row = dict(id_localid=code)
+        return romania.read(row) and romania.trees(romania.read(row)[0], row)
+
+    assert trees("91V0") == ["Fagus sylvatica"] and trees("9170") == ["Quercus petraea", "Carpinus betulus"]
+    assert trees("91M0") == trees("92A0") == trees("9420") == [] and trees("92D0") is None   # one oak or another; willow or poplar; "și/sau"; shrubs
+    assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", t) for _, named in woods_sources.ROMANIA.values() for t in named)
+    assert romania.files[-1][1] == "romania-habitate-37000.json"
+
+    square = [[5400000, 2600000], [5400000, 2601000], [5401000, 2601000], [5401000, 2600000], [5400000, 2600000]]
+    page = dict(spatialReference=dict(wkid=3035), features=[
+        dict(attributes=dict(objectid=1, id_localid="9410"), geometry=dict(rings=[square])), dict(attributes=dict(objectid=2, id_localid="9410"))])
+
+    def load(**changes):
+        (tmp_path / "x.json").write_text(json.dumps(page | changes))
+        return import_woods.load(tmp_path / "woods.sqlite", [(romania, import_woods.areas_of(dataclasses.replace(romania, files=[("", "x.json")]), tmp_path))])
+
+    assert load() == dict(Romania=dict(woods=1, hectares=100, with_trees=1, hectares_with_trees=100, empty=1, unknown={}))
+    for wrong, changes in (("full", dict(exceededTransferLimit=True)), ("EPSG", dict(spatialReference=dict(wkid=4258)))):
+        with pytest.raises(ValueError, match=wrong):
+            load(**changes)
+    (tmp_path / "x.json").write_text('{"error": {"code": 500}}')
+    with pytest.raises(ValueError, match="no areas"):
+        list(import_woods.areas_of(dataclasses.replace(romania, files=[("", "x.json")]), tmp_path))
 
 
 def test_quebec_joins_the_species_of_the_main_storey(tmp_path):

@@ -104,6 +104,7 @@ kill $(cat data/service.pid)
 | Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
 | United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
 | Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
+| Romania | loaded | described and tried on the whole country: 36,195 woods, in some protected areas only. See below |
 | Other European countries | loaded | not looked at yet |
 
 ### France: BD Forêt V2, IGN
@@ -271,6 +272,25 @@ kill $(cat data/service.pid)
   trees, where spruce, fir and Scots pine are groups of one species. No licence found: its service has empty fields for the terms. The user could ask NLI for them, and for leave to reuse them commercially
   with credit, with the form on <https://nli.gov.cz/portfolio/poskytovani-dat/>. Its listed WMS services (site types, felling, health) name no species of today's stands.
 - Also CC BY 4.0 and behind the same login: the [habitat mapping](https://data.nature.cz/ds/21) itself, natural woods by habitat type, more detailed than KVES and updated in December 2026. It has no managed woods to speak of.
+### Romania: habitats in the management plans of protected areas, Ministry of Environment
+
+- `python -m treemaps.import_woods romania`: 38 pages, 54 MB, two minutes to download and six to load. The ministry's INSPIRE service `HB_planManagement_view` (version of April 2024)
+  gives polygons with a habitat code of the EU's directive. Only some protected areas: 1.06 million of the 7.04 million hectares of forest (national inventory, 2013-2018).
+  The service has nothing for Bucegi, Retezat, Semenic, Letea or Babadag.
+- Terms: the [record on geoportal.gov.ro](https://geoportal.gov.ro/metadata_manager_v2/rest/metadata/item/1686212590648r8144069666490401/html) links to the EU's "noConditionsApply": "No conditions
+  apply to access and use." The download service (WFS) says the same: "Fees: no conditions apply", "AccessConstraints: None". No credit is asked for; we give it. There is no page of terms with a named licence.
+- What names species: the ministry's names of the habitats, without the trees that such a wood may lack according to the national guide of 2014 (address in `woods_sources.py`). 90% of the area.
+  *Quercus robur* in the mixed riverside woods (91F0) and *Tilia tomentosa* (91Z0, not in the guide) rest on the name alone. The largest without:
+  91M0 (65,932 ha, "pure or mixed" Turkey, sessile or Hungarian oak) and 92A0 (19,581 ha, white willow or white or black poplar).
+- A second table has finer names for about 1,000 areas of 9130, 9110, 91M0 and others (such as beech with hornbeam); they are not used.
+- Not loaded: thickets of tamarisk (92D0), and heaths, scrub and mountain pine, whose codes do not start with 9.
+- Checked: all 37,641 areas there and different; outlines within 0.1% of the stated hectares for 98% of those over half a hectare; 781 of 792 random points with the
+  same type as in the original; the beech wood of Luncavița, the black pines of Domogled and the spruces of Ceahlău where they should be. 1,335 areas that come twice are loaded once. Others
+  still overlap in part, mostly with the same type: about 0.3% of the area. Not looked at in a browser.
+- Not usable: the "Forest Map of Romania" by ecosystem types of INCDS Marin Drăcea (1:100,000, images of 2000) and its map of lime and black locust woods have only a description on
+  geoportal.gov.ro, with "otherRestrictions" and no address of the data; ask INCDS. The national inventory (<https://roifn.ro/site/date-brute/>) gives sample plots by county since cycle IV, not
+  outlines; it asks to be cited, but names no licence, and the page ends with "Toate drepturile rezervate". geo-spatial.org lists no
+  forest map. data.gov.ro was closed for maintenance on 30 December 2026: look there again.
 
 ### Québec: Carte écoforestière à jour, MRNF
 
