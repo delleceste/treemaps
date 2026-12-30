@@ -15,20 +15,15 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import gbif
-from .areas import AREAS
+from .areas import AREAS, ELSEWHERE
 from .build_data import DATA
 from .densest import densest
 from .regions import describe as region_names, region_at, regions
+from .licences import ALWAYS, INVENTORY, OBSERVATIONS, credit, with_terms, wood_credit
 from .store import LEAF_FORMAT, LEAVES_FROM, Store
 from .woods import LEVELS, Woods
 
 WEB = Path(__file__).resolve().parent.parent / "web"
-ATTRIBUTION = [
-    dict(name="EU-Forest, Mauri et al. 2017 (CC0)", url="https://doi.org/10.1038/sdata.2016.123", what="forest inventory plots"),
-    dict(name="WCVP v16, Royal Botanic Gardens, Kew (CC BY)", url="https://doi.org/10.34885/egs6-cp24", what="native ranges and names"),
-    dict(name="WGSRPD, Biodiversity Information Standards, TDWG (CC BY)", url="https://www.tdwg.org/standards/wgsrpd/", what="outlines of the regions of those ranges"),
-]
-
 # Radii tried in turn around a point, until there are enough species, and the commonest is in enough squares to tell common
 # from rare. The data is in squares of about 1 km, so a smaller radius makes no sense.
 RADII, ENOUGH_SPECIES, ENOUGH_SQUARES = (2, 5, 10, 20), 10, 5
@@ -85,8 +80,13 @@ def leaf_layer(store, genus=None, area="EUROPE"):
     return dict(tiles=f"/api/v1/leaves/{{z}}/{{x}}/{{y}}.mvt?{where}v={LEAF_FORMAT}-{store.version}", source_layer="leaves", minzoom=LEAVES_FROM)
 
 
+def basics(area):
+    """What every view of an area draws on, besides the observations."""
+    return [INVENTORY, *ALWAYS] if AREAS[area]["region"] == "EUROPE" else ALWAYS
+
+
 def export_credit(export):
-    return dict(name=f"GBIF.org ({export['created']}) and its data publishers (CC0, CC BY)", url=f"https://doi.org/{export['doi']}", what="occurrence records")
+    return credit(f"GBIF.org ({export['created']}) and its data publishers", f"https://doi.org/{export['doi']}", changes="counted by squares of about 1 km", **OBSERVATIONS)
 
 
 async def merge(request, area, counts, inventory, limit, lang, include=None):
@@ -168,17 +168,13 @@ def add_woods(woods, answer):
         if found := woods.of(row["name"], answer["area"]["code"]):
             row["woods_ha"] = found[0]
             row["woods_in"] = sorted(source["region"] for source in found[1])
-            credits |= {source["credit"]: source["url"] for source in found[1]}
+            credits |= {source["credit"]: wood_credit(source["credit"], source["url"], source["region"]) for source in found[1]}
     if credits:
         answer["layers"]["woods"] = dict(
             tiles=f"/api/v1/woods/{{z}}/{{x}}/{{y}}.mvt?species={{species}}&v={woods.version}",
             source_layer="woods", minzoom=LEVELS[0], maxzoom=LEVELS[-1], regions=woods.regions(answer["area"]["code"]))
-        answer["attribution"] = answer["attribution"] + [woods_credit(name, url) for name, url in credits.items()]
+        answer |= with_terms(*answer["attribution"], *credits.values())
     return answer
-
-
-def woods_credit(name, url):
-    return dict(name=name, url=url, what="outlines of woods by forest type")
 
 
 @app.get("/api/v1/health")
@@ -227,7 +223,6 @@ async def species(
         squares = store.squares(genus, area, box)
         rows, others = await own_rows(request, area, squares, limit, lang, include)
         tiles = f"/api/v1/records/{{z}}/{{x}}/{{y}}.mvt?genus={genus}&area={area}&v={store.version}"
-        credit = export_credit(export)
         return add_woods(request.app.state.woods, answer | dict(
             source="own",
             squares=sum(s[0] for s in squares.values()),
@@ -236,7 +231,7 @@ async def species(
             species=rows,
             others=others,
             layers=dict(squares=dict(tiles=tiles, source_layer="records"), leaves=leaf_layer(store, genus, area)),
-            attribution=[credit, *ATTRIBUTION],
+            **with_terms(export_credit(export), *basics(area)),
             sources=f"/api/v1/genera/{genus}/sources?area={area}",
         ))
 
@@ -250,7 +245,7 @@ async def species(
     counts, total = await client.species_counts(key, where)
     inventory = store.inventory_counts(genus, area, box)
     rows, others = await merge(request, area, counts, inventory, limit, lang, include)
-    credit = dict(name="GBIF.org and its data publishers (CC0, CC BY)", url=gbif.search_page(key, in_area), what="occurrence records")
+    observations = credit("GBIF.org and its data publishers", gbif.search_page(key, in_area), **OBSERVATIONS)
     return add_woods(request.app.state.woods, answer | dict(
         source="live",
         gbif_key=key,
@@ -262,7 +257,7 @@ async def species(
             records=dict(tiles=gbif.tile_url(in_area), source_layer="occurrence"),
             inventory=dict(tiles=f"/api/v1/inventory/{{z}}/{{x}}/{{y}}.mvt?genus={genus}&area={area}", source_layer="inventory"),
         ),
-        attribution=[credit, *ATTRIBUTION],
+        **with_terms(observations, *basics(area)),
     ))
 
 
@@ -332,9 +327,9 @@ def trees(
     credits = [export_credit(e) for e in store.exports()]
     wood, wood_credits = request.app.state.woods.at(lat, lon), []
     if wood:
-        wood_credits = [woods_credit(wood["credit"], wood.pop("url"))]
+        wood_credits = [wood_credit(wood["credit"], wood.pop("url"), wood["region"])]
     return dict(lat=lat, lon=lon, radius_km=km, area=dict(code=area, name=AREAS[area]["name"]), checklist_note=AREAS[area].get("coarse"),
-                squares=squares, species=found, covers=store.covers(), wood=wood, layers=dict(leaves=leaf_layer(store)), attribution=[*credits, *ATTRIBUTION, *wood_credits])
+                squares=squares, species=found, covers=store.covers(), wood=wood, layers=dict(leaves=leaf_layer(store)), **with_terms(*credits, *basics(area), *wood_credits))
 
 
 @app.get("/api/v1/tree")
@@ -400,14 +395,14 @@ async def where_densest(request: Request, name: Annotated[str, Query(max_length=
     """The place in the world with most records of a species in and around it, within its native range if it has any there.
 
     Records tell where people looked as much as where trees grow. `region` names the place, `records` counts the whole world, and `area` is
-    the smallest of our areas (EUROPE, CN or WORLD) whose map shows the place."""
+    the smallest of our areas (EUROPE, a country elsewhere, or WORLD) whose map shows the place."""
     store, client = request.app.state.store, request.app.state.gbif
     key, known = await client.match(name, "SPECIES"), store.resolve(name)
     found = key and await densest(client, key, store.native_in(known[0]) if known else [])
     if not found:
         raise HTTPException(404, f"No open records of {name}")
     code, genus = region_at(*found["at"]), name.partition(" ")[0]
-    area = next((a for a in ("EUROPE", "CN") if code in AREAS[a]["l3"]), "WORLD")
+    area = next((a for a in ("EUROPE", *ELSEWHERE) if code in AREAS[a]["l3"]), "WORLD")
     if store.export(genus, area) and name not in store.squares(genus, area):
         area = "WORLD"
     return dict(name=name, genus=genus, region=regions()[code]["name"] if code else None, area=dict(code=area, name=AREAS[area]["name"])) | found

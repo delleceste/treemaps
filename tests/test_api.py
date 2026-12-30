@@ -17,7 +17,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from treemaps import app as service
-from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, mvt, scatter, surveys, woods_sources
+from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, licences, mvt, scatter, surveys, woods_sources
 from treemaps import woods as woods_store
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
@@ -467,6 +467,16 @@ def test_an_import_keeps_the_other_genera(own, tmp_path):
     db.close()
 
 
+def test_every_answer_credits_its_sources_and_quotes_their_terms(own):
+    for answer in (species(own)[0], species(own, area="CN")[0], trees(own)[0]):
+        used = {name for source in answer["attribution"] for name in source["licences"]}
+        assert used == {t["licence"] for t in answer["terms"]} and all(t["terms"] and t["url"].startswith("https://") for t in answer["terms"])
+        names = {source["short"] for source in answer["attribution"]}
+        assert {"GBIF", "WCVP Kew", "OpenStreetMap"} <= names and ("EU-Forest" in names) == (answer["area"]["code"] != "CN")
+    for source in woods_sources.SOURCES.values():
+        assert licences.with_terms(licences.wood_credit(source.credit, source.page, source.region))["terms"], source.region
+
+
 def test_own_copy_credits_every_dataset(own):
     d = own.get("/api/v1/genera/Quercus/sources?area=IT").json()
     assert d["export"]["doi"] == "10.15468/dl.test"
@@ -738,7 +748,9 @@ def test_the_wood_a_point_is_in(wooded):
     assert wood(11.055, 43.005)["type"] == "Lecceta con pino nero"
     assert wood(11.105, 43.005)["species"] == ["Fagus sylvatica", "Picea abies"]
     data, _ = trees(wooded, lat=43.005, lon=11.005)
-    assert data["attribution"][-1] == dict(name=FRIULI.credit, url=FRIULI.page, what="outlines of woods by forest type")
+    credit = data["attribution"][-1]
+    assert (credit["name"], credit["url"], credit["short"], credit["licences"]) == (FRIULI.credit, FRIULI.page, FRIULI.region, ["IODL 2.0"])
+    assert "IODL 2.0" in [t["licence"] for t in data["terms"]]
 
 
 def test_species_with_woods_say_so(wooded):

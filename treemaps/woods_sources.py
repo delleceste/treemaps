@@ -122,6 +122,7 @@ class Source:
     trees: Callable = certain            # (type, attributes) -> species, or just the type
     hectares: Callable | None = None     # attributes -> hectares; without it they are measured on the outline
     encoding: str = "utf-8"
+    area: str = "IT"        # the country, as in areas.py
 
 
 def tidy(text):

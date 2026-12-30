@@ -244,6 +244,15 @@ function statusText(s) {
   return [s.common_name, synonym, text].filter(Boolean).join(' · ');
 }
 
+// Whom the data in view comes from and on what terms: a line that always stays at the bottom of the panel, and all of it at the end of the list.
+function showCredits(d) {
+  const link = (text, href) => el('a', { href, target: '_blank', rel: 'noopener', textContent: text });
+  $('credits-line').replaceChildren(el('span', { textContent: `${d.area.name}: ${d.attribution.map(a => a.short).join(', ')}` }), el('u', { textContent: 'Credits and terms' }));
+  $('credits-area').textContent = d.area.name;
+  $('sources').replaceChildren(...d.attribution.map(a => el('li', {}, link(a.name, a.url), `: ${a.what}. ${a.licences.join(' or ')}.${a.changes ? ` Changed here: ${a.changes}.` : ''}`)));
+  $('terms').replaceChildren(...d.terms.flatMap(t => [el('dt', {}, link(t.licence, t.url)), el('dd', {}, el('q', { lang: t.lang, textContent: t.terms }))]));
+}
+
 function renderList() {
   const d = state.data;
   if (state.mode !== 'genus') return;
@@ -278,8 +287,7 @@ function renderList() {
   if (d.checklist_note) notes.push(`Native status is for ${d.checklist_note} as a whole.`);
   if (woodsNote(d)) notes.unshift(woodsNote(d));
   $('others').textContent = notes.join(' ');
-  $('sources').replaceChildren(...d.attribution.map(a =>
-    el('li', {}, el('a', { href: a.url, target: '_blank', rel: 'noopener', textContent: a.name }), `: ${a.what}`)));
+  showCredits(d);
 }
 
 // ---- map -----------------------------------------------------------------
@@ -711,8 +719,7 @@ function renderPlace() {
   if (!asList && listed.length > CLOUD) notes.push(`${fmt.format(listed.length - CLOUD)} rarer species are only in the list.`);
   if (d.checklist_note) notes.push(`Native status is for ${d.checklist_note} as a whole.`);
   $('place-note').textContent = notes.join(' ');
-  $('sources').replaceChildren(...d.attribution.map(a =>
-    el('li', {}, el('a', { href: a.url, target: '_blank', rel: 'noopener', textContent: a.name }), `: ${a.what}`)));
+  showCredits(d);
 }
 
 // The map of one species, still around the point, so that what the list counted can be seen.
@@ -894,6 +901,7 @@ new MutationObserver(() => {
 }).observe($('summary'), { childList: true, characterData: true, subtree: true });
 
 wide.onchange = window.onresize = () => { showHeight(); map.setPadding(framing()); };
+$('credits-line').onclick = () => $('credits').scrollIntoView({ behavior: 'smooth' });
 $('about-open').onclick = () => { $('about').showModal(); listDatasets(); };
 
 async function listDatasets() {

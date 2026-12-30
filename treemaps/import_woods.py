@@ -284,7 +284,7 @@ def start(new, path, numbers):
 
 def add(db, source, areas, run):
     """Add the woods of a source, and count them. `run` is map, or the like of a Pool."""
-    db.execute("INSERT INTO sources VALUES(?,?,?,?,?,?)", (source.number, source.credit, source.page, "IT", source.region, source.year))
+    db.execute("INSERT INTO sources VALUES(?,?,?,?,?,?)", (source.number, source.credit, source.page, source.area, source.region, source.year))
     count, kept = defaultdict(float), deque()
 
     def items():

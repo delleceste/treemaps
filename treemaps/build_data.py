@@ -47,7 +47,7 @@ def fetch(url, path):
     if not path.exists():
         print("downloading", path.name, flush=True)
         part = path.with_suffix(path.suffix + ".part")
-        with urllib.request.urlopen(url, timeout=60) as src, open(part, "wb") as dst:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "treemaps"}), timeout=60) as src, open(part, "wb") as dst:
             while chunk := src.read(1 << 20):
                 dst.write(chunk)
         part.rename(path)

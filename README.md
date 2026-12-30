@@ -47,6 +47,8 @@ The outlines of woods, for eight Italian regions, are optional. To load them, th
 
 A page can be linked directly: `/?genus=Pinus&area=EUROPE`.
 
+To add a country, follow [ADD_COUNTRY.md](ADD_COUNTRY.md).
+
 ## API
 
 Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Kotlin client) at `/openapi.json`.
