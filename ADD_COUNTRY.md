@@ -45,7 +45,8 @@ So for a European country the work is usually step 2 only.
 
 1. **Search**: the national forest service, the national geoportal and INSPIRE catalogue, the open-data portal, then regions if the country leaves forests to
    them. Wanted: polygons of today's woods with their species or forest type. Potential vegetation, or only "broadleaved / conifer", is of no use.
-   Maps made from satellite images may do if nothing official exists. They are rasters, which the importer cannot read yet.
+   Maps made from satellite images may do if nothing official exists. They are rasters: give the `Source` a `Raster`, which says which values are woods, and `treemaps/raster_woods.py`
+   makes outlines of them with GDAL's command-line tools. Compare the map with official stands wherever some exist, and let doubtful classes name no species.
 2. **Look at a sample** before anything large: one province, its fields, how many areas, how many of them name a species.
 3. **Describe it** as a `Source` in `treemaps/woods_sources.py`: a new `number`, `area` (country code), `region`, `credit` ending in the licence in brackets, `page`,
    `files`, `epsg`, `grid`, `read` and `trees`. Species names must be those GBIF uses. The importer reads shapefiles in zips and 7z archives, and GeoPackages, plain
@@ -98,6 +99,8 @@ kill $(cat data/service.pid)
 | Finland | loaded | described and tried on five of 19 files, not loaded yet. See below |
 | Slovakia | loaded | loaded, 458,407 woods. See below |
 | Norway | loaded | described and tried on the whole country, 1,804,297 woods, not in the live file yet. See below |
+| Germany | loaded | described and loaded in a trial: 1,813,488 woods, most from satellite images. See below |
+| Sweden | loaded | described and loaded in a trial: 4,313,507 woods from satellite images. See below |
 | Slovenia | loaded | Doubtful. See below |
 | Hungary | loaded | nothing loaded: the forest map may not be republished. The ministry's ecosystem map is CC BY 4.0 and names some species, but it is a raster and only the user can ask for it. See below |
 | Belarus | loaded | Nothing open. The official map of stands is paid for and may not be passed on. See below |
@@ -189,6 +192,37 @@ kill $(cat data/service.pid)
   hectares, against 3.4, 3.6 and 5.2 by the inventory of 2014 to 2018. 30 of 788 stored tiles are over 150 kB zipped, up to 265.
 - Not used: AR5, which is only for members of Norge digitalt, and forestry plans (skogbruksplan), which have to be asked for at Landbruksdirektoratet. Whether they name more
   species was not seen.
+### Germany: DLR's satellite map, and the maps of two states
+
+- `python -m treemaps.import_woods germany nrw thueringen`: 0.7 GB, 9 minutes, 0.8 GB on disk. Forests are a matter of the states, and only two have an open map with species of the woods
+  of **all** owners. Both outrank the national map, which is cut along the state boundaries (BKG, VG250), so no wood is there twice.
+- **Thüringen**: stands with their main tree, by ThüringenForst; CC BY 4.0 according to [GovData](https://www.govdata.de/suche/daten/baumarten). The date of each stand is mostly between 2009 and 2020, so spruce
+  that died since is still there. The abbreviations are explained in `THUERINGEN`; plain "Eiche", "Birke", "Lärche" name no species.
+- **Nordrhein-Westfalen**: a raster of 10 m by the state's forest service, dl-de/by-2-0. It states 95% accuracy in state forests.
+- **The rest**: [Tree Species Germany 2022](https://doi.org/10.15489/smh8w3j8i962) of the German Aerospace Center (DLR), a raster of 10 m. "The Tree Species Germany dataset is licensed under CC-BY-4.0."
+  Pine, spruce, fir and beech name a species, those of table 1 in [its paper](https://doi.org/10.1080/01431161.2025.2530236). Oak and birch are two species each, larch is not told apart from Japanese larch.
+- Cells of 30 m, patches from 0.5 ha: the wooded area shrinks by 9% (scattered pixels and small copses), but the main tree agrees with Thüringen's stands on 70% of the area, up from 61%. Right there:
+  spruce 81%, pine 79%, beech 70%, oak 49%, alder 21%, Douglas fir 5%. In Nordrhein-Westfalen 10% of "Douglas fir" is Douglas fir: hence no species for it, nor for alder. Fir could not be checked, as those states have hardly any.
+- Tried too: the [map of the FU Berlin](https://zenodo.org/records/15655451) (Koeltzow 2025, CC0). It agrees with Thüringen's stands on 66% of the area. It is more often right where it says beech
+  (85%) or Douglas fir (50%), but has no larch, birch or alder and no published paper was found, so the Aerospace Center's stays.
+- The states together have 9.5 million hectares on these maps, against 11.0 in the national inventory of 2022, which counts treeless forest land too.
+- **State forests only**, so not used: Saarland (stands of 2024, CC BY 4.0) and Baden-Württemberg. Nothing open with species was found for the other states. The Thünen Institute's map was offline
+  ("Wiederverfügbarkeit zu Ende Q1/2027"): worth a look then.
+
+### Sweden: Nationella marktäckedata 2023 (NMD), Naturvårdsverket
+
+- `python -m treemaps.import_woods sweden`: 2.2 GB, 21 minutes, 2.4 GB on disk, 6 GB of memory. A raster of 10 m from satellite images and laser scans; no open stand polygons with species were found,
+  but the forest agency's site could not be opened from here.
+- CC0, from the product description in the download: "Data som produceras inom samarbetet för Nationella marktäckedata tillgängliggörs med CC0 licens och är därmed fria att använda,
+  återanvända, distribuera och aggregera. Ange gärna ”NMD2023 v2.[x], Naturvårdsverket” som källa."
+- Pine and spruce are named where they have 70% of the crowns, both in "barrblandskog". "Tallskog" includes larch by definition, and the planted *Pinus contorta* counts as pine too: it has 458,000 of the 9.3 million
+  hectares of pine forest in the national inventory. Broadleaves name nothing. Clear-cuts and young forest (118, 128) are left out.
+- The producer calls pine and spruce good, better in the south, and mixed forest of low to acceptable accuracy. No independent stands were compared.
+- Joining the pixels to patches of 0.5 ha takes 10% off the wooded area. 23.7 million hectares become 21.2: pine 9.0 (inventory 8.9 without contorta), spruce 4.9 (5.7), both 2.1 (3.0). The
+  inventory's figures, for 2023, leave out protected areas.
+- **The high mountains are blank**, about 5 million hectares from Dalarna to Lapland: the edition has no data there, though mountain birch grows in the valleys (Abisko). The edition of 2018 covers them.
+- The map is dense, so 174 of its 1,090 stored tiles are over 150 kB zipped, the largest 371 kB.
+- Not used: the layers with the share of each tree (`NMD2023_Tradslag_v1_2.zip`, 10 GB) would tell beech from oak, and contorta from pine.
 
 ### Slovenia: stands of the Forest Service (ZGS)
 
@@ -208,7 +242,7 @@ kill $(cat data/service.pid)
   the same database. The page carries the CC BY 4.0 logo and link, and says: "A letölthető adatbázisok szabadon felhasználhatók, amennyiben a forrásra vonatkozó hivatkozásokat
   feltüntetik." The credit asked for: "Az adatbázis/elemzés az Ökoszisztéma-alaptérkép felhasználásával készült, Agrárminisztérium, 2019 (KEHOP-430-VEKOP-15-2016-00001)".
   Three things stand in the way:
-  - It is a raster (GeoTIFF, 20 m), which the importer cannot read. It would have to be turned into polygons first.
+  - It is a raster (GeoTIFF, 20 m); since Germany the importer can read those (`Raster`).
   - The download opens only after a questionnaire on the purpose of use, so the user has to fill it in. The file wanted is the fourth level of the forest classes ("Az Ökoszisztéma-alaptérkép
     erdőkategóriáinak mélyebb – 4. szintű – tematikus bontása"), with the map itself.
   - The help tab of the same page allows commercial use too, but on condition of "az eredeti művek módosítás nélküli továbbadása", passing the originals on unmodified. That contradicts
@@ -343,7 +377,7 @@ kill $(cat data/service.pid)
 - The agency's own site, <https://rosleshoz.gov.ru/opendata/>, says "Материалы сайта публикуются по лицензии Creative Commons Attribution 4.0 International License", but that is another site, and its 38 open
   datasets are tables, without maps.
 - **Research maps:** [Map of Russian forest for the year 2009](https://zenodo.org/records/6056054) (Schepaschenko and others, IIASA), CC BY 4.0, main tree on a grid of 150 m: a raster, modelled from
-  regional statistics and satellite images. The best candidate should the importer learn to read rasters.
+  regional statistics and satellite images. The best candidate, now that the importer can read rasters.
   [Land Resources of Russia](https://databasin.org/datasets/fcfd2ca292954b3eb91f7edc1118834f/) (IIASA, 2002, scale 1:1 million): "© 2002 Copyright", with acknowledgement asked for but no permission to reuse stated; the download
   needs an account. The maps of the Space Research Institute (IKI): no download or licence found. Global Forest Watch: no dataset with Russian leases or species in its public list.
 ### Ukraine: stands of Ukrderzhlisproekt (looked at on 30 December 2026)
@@ -374,7 +408,7 @@ The national geoportal is closed because of the war, the others give no reason. 
 - **Canada, woods**: the best. Polygons with species and shares: Québec (above), [British Columbia](https://catalogue.data.gov.bc.ca/dataset/2ebb35d8-c82f-4a17-9c96-612ac3532d55) (OGL-BC, 6.5 million polygons),
   [Ontario](https://www.arcgis.com/home/item.html?id=9de0dad6f1b3435eb46df8ee49f4ecfd) (OGL-Ontario). The last two are File Geodatabases: convert with `ogr2ogr`. New Brunswick, Yukon and Nova Scotia
   look good too, but the user has to read their licences first (pages with a check for humans).
-- **United States, woods**: national species maps are rasters only (TreeMap 2022, basal area by species; CC0), which the importer cannot read.
+- **United States, woods**: national species maps are rasters only (TreeMap 2022, basal area by species; CC0). The importer can read rasters now, if each value is one class.
 - **Inventory plots** need an importer of their own. Québec CC BY 4.0. US FIA is CC0, to be downloaded by the user, with plots moved by up to a mile and up to 20% of the private ones swapped:
   never show them as exact. Canada's MAGPlot is only good to 10 km.
 - **Mexico**: the INFyS inventory is good, but the only terms found allow personal use only. Not without a written answer from CONAFOR. INEGI's map names genera, not species.

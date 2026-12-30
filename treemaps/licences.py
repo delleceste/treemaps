@@ -35,6 +35,13 @@ LICENCES = {
     "no conditions apply": dict(
         url="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply", lang="en",
         terms="No conditions apply to access and use."),
+    "dl-de/by-2-0": dict(
+        url="https://www.govdata.de/dl-de/by-2-0", lang="de",
+        terms="(2) Bei der Nutzung ist sicherzustellen, dass folgende Angaben als Quellenvermerk enthalten sind: Bezeichnung des Bereitstellers nach dessen "
+              "Maßgabe, der Vermerk „Datenlizenz Deutschland – Namensnennung – Version 2.0\" oder „dl-de/by-2-0\" mit Verweis auf den Lizenztext unter "
+              "www.govdata.de/dl-de/by-2-0 sowie einen Verweis auf den Datensatz (URI). Dies gilt nur soweit die datenhaltende Stelle die Angaben 1. bis 3. "
+              "zum Quellenvermerk bereitstellt. (3) Veränderungen, Bearbeitungen, neue Gestaltungen oder sonstige Abwandlungen sind im Quellenvermerk mit "
+              "dem Hinweis zu versehen, dass die Daten geändert wurden."),
     "ODbL 1.0": dict(
         url="https://opendatacommons.org/licenses/odbl/summary/", lang="en",
         terms="You must attribute any public use of the database, or works produced from the database, in the manner specified in the ODbL."),
