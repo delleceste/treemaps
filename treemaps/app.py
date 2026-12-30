@@ -18,6 +18,7 @@ from . import gbif
 from .areas import AREAS
 from .build_data import DATA
 from .store import Store
+from .woods import LEVELS, Woods
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 ATTRIBUTION = [
@@ -36,6 +37,7 @@ Lang = Literal["it", "en", "de", "fr", "es"]
 @asynccontextmanager
 async def lifespan(app):
     app.state.store = Store(DATA / "trees.sqlite", DATA / "records.sqlite")
+    app.state.woods = Woods(DATA / "woods.sqlite")
     app.state.gbif = gbif.Gbif(DATA / "gbif-cache.sqlite")
     yield
     await app.state.gbif.close()
@@ -149,6 +151,25 @@ async def describe(request, rows, area, lang):
         row["status"] = store.status(found[0], area) if found else "unknown"
 
 
+def add_woods(woods, answer):
+    """Say which species have woods drawn in the area, where the tiles are, and whom to credit. Changes nothing without any."""
+    credits = {}
+    for row in answer["species"]:
+        if found := woods.of(row["name"], answer["area"]["code"]):
+            row["woods_ha"] = found[0]
+            credits[found[1]] = found[2]
+    if credits:
+        answer["layers"]["woods"] = dict(
+            tiles=f"/api/v1/woods/{{z}}/{{x}}/{{y}}.mvt?species={{species}}&v={woods.version}",
+            source_layer="woods", minzoom=LEVELS[0], maxzoom=LEVELS[-1])
+        answer["attribution"] = answer["attribution"] + [woods_credit(name, url) for name, url in credits.items()]
+    return answer
+
+
+def woods_credit(name, url):
+    return dict(name=name, url=url, what="outlines of woods by forest type")
+
+
 @app.get("/api/v1/health")
 def health(request: Request):
     return dict(ok=True, inventory_records=request.app.state.store.rows("SELECT count(*) FROM inventory")[0][0])
@@ -180,7 +201,8 @@ async def species(
 
     `source` is "own" for genera in our own copy: `squares` counts squares of about 1 km where the species was found,
     `surveyed` those confirmed by an official forest inventory, `records` the other sightings.
-    It is "live" for the rest: `records` are GBIF's, `inventory` the EU-Forest plots, and the two may overlap."""
+    It is "live" for the rest: `records` are GBIF's, `inventory` the EU-Forest plots, and the two may overlap.
+    `woods_ha`, where present, is the area of mapped woods with the species among the main trees; `layers.woods` draws them."""
     store, client = request.app.state.store, request.app.state.gbif
     genus, area = check_genus(store, genus), check_area(area)
     box = parse_bbox(bbox) if bbox else None
@@ -194,7 +216,7 @@ async def species(
         rows, others = await own_rows(request, area, squares, limit, lang, include)
         tiles = f"/api/v1/records/{{z}}/{{x}}/{{y}}.mvt?genus={genus}&area={area}&v={store.version}"
         credit = export_credit(export)
-        return answer | dict(
+        return add_woods(request.app.state.woods, answer | dict(
             source="own",
             squares=sum(s[0] for s in squares.values()),
             surveyed=sum(s[1] for s in squares.values()),
@@ -204,7 +226,7 @@ async def species(
             layers=dict(squares=dict(tiles=tiles, source_layer="records")),
             attribution=[credit, *ATTRIBUTION],
             sources=f"/api/v1/genera/{genus}/sources?area={area}",
-        )
+        ))
 
     key = await client.match(genus, "GENUS")
     if key is None:
@@ -217,7 +239,7 @@ async def species(
     inventory = store.inventory_counts(genus, area, box)
     rows, others = await merge(request, area, counts, inventory, limit, lang)
     credit = dict(name="GBIF.org and its data publishers (CC0, CC BY)", url=gbif.search_page(key, in_area), what="occurrence records")
-    return answer | dict(
+    return add_woods(request.app.state.woods, answer | dict(
         source="live",
         gbif_key=key,
         records=total,
@@ -229,7 +251,7 @@ async def species(
             inventory=dict(tiles=f"/api/v1/inventory/{{z}}/{{x}}/{{y}}.mvt?genus={genus}&area={area}", source_layer="inventory"),
         ),
         attribution=[credit, *ATTRIBUTION],
-    )
+    ))
 
 
 @app.get("/api/v1/genera/{genus}/sources")
@@ -276,7 +298,8 @@ def trees(
     """Every tree species recorded around a point, of any genus, from our own copy only.
 
     `share` is the part of the squares (about 1 km, with any tree on record) where the species was found. It tells common
-    from rare nearby, but it depends on where people looked: it is not the chance of meeting the tree."""
+    from rare nearby, but it depends on where people looked: it is not the chance of meeting the tree.
+    `wood` is the mapped wood the point itself is in, with the main trees its forest type states, or null."""
     store = request.app.state.store
     if not store.records_uri:
         raise HTTPException(503, "This needs our own copy of the records: see import_gbif in the README")
@@ -295,8 +318,11 @@ def trees(
             status=store.status(accepted[0], area) if accepted else "unknown",
         )
     credits = [export_credit(e) for e in store.exports()]
+    wood, wood_credits = request.app.state.woods.at(lat, lon), []
+    if wood:
+        wood_credits = [woods_credit(wood["credit"], wood.pop("url"))]
     return dict(lat=lat, lon=lon, radius_km=km, area=dict(code=area, name=AREAS[area]["name"]), checklist_note=AREAS[area].get("coarse"),
-                squares=squares, species=found, attribution=[*credits, *ATTRIBUTION])
+                squares=squares, species=found, wood=wood, attribution=[*credits, *ATTRIBUTION, *wood_credits])
 
 
 def tile(request, draw, z, x, y, genus, area):
@@ -329,6 +355,17 @@ class WebFiles(StaticFiles):
         response = super().file_response(*args, **kwargs)
         response.headers["Cache-Control"] = "no-cache"
         return response
+
+
+@app.get("/api/v1/woods/{z}/{x}/{y}.mvt")
+def woods_tile(request: Request, z: int, x: int, y: int, species: str):
+    """Outlines of the woods that have the species among their main trees: layer `woods`, property `type`. Zooms 7 to 13."""
+    woods = request.app.state.woods
+    if not (0 <= z <= 14 and 0 <= x < 2**z and 0 <= y < 2**z) or not woods.version:
+        raise HTTPException(404, "No such tile")
+    data = woods.tile(species, z, x, y)
+    return Response(data, 200 if data else 204, media_type="application/vnd.mapbox-vector-tile",
+                    headers={"Cache-Control": "public, max-age=86400"})
 
 
 app.mount("/", WebFiles(directory=WEB, html=True), name="web")

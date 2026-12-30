@@ -102,6 +102,7 @@ input:focus-visible + .swatch { outline: 2px solid var(--accent); outline-offset
 #cloud button { max-width: 100%; min-height: 32px; padding: 2px 0; border: 0; background: none; color: var(--c); line-height: 1.15; overflow-wrap: anywhere; cursor: pointer; }
 #cloud button:hover { text-decoration: underline; }
 .native { --c: var(--native); } .introduced { --c: var(--introduced); } .unlisted, .unknown { --c: var(--ink-2); }
+#wood { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--native); background: var(--hover); font-size: 14px; }
 #place-help, #place-note { color: var(--ink-2); font-size: 14px; }
 #place-help b { color: var(--c); font-weight: 600; }
 #place-list { margin: 0; padding: 0; list-style: none; }

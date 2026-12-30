@@ -4,15 +4,18 @@ import os
 import random
 import re
 import sqlite3
+import struct
 from functools import partial
 
 import httpx
 import mapbox_vector_tile
 import pytest
 from fastapi.testclient import TestClient
+from pyproj import Transformer
 
 from treemaps import app as service
-from treemaps import build_data, export_query, gbif, import_gbif, mvt, surveys
+from treemaps import build_data, export_query, gbif, import_gbif, import_woods, mvt, surveys
+from treemaps import woods as woods_store
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
 COUNTS = {1: 100, 2: 50, 3: 5, 4: 2, 5: 1}  # 5 is a doubtful homonym of 1
@@ -434,3 +437,106 @@ def test_browsers_check_for_new_versions_of_the_page(client):
         assert r.headers["cache-control"] == "no-cache"
         again = client.get(path, headers={"if-none-match": r.headers["etag"]})
         assert (again.status_code, again.headers["cache-control"]) == (304, "no-cache")
+
+
+@pytest.mark.parametrize("name, trees", [
+    ("Ostrio-querceto a scotano, var. a terebinto", ["Ostrya carpinifolia", "Quercus pubescens", "Cotinus coggygria", "Pistacia terebinthus"]),
+    ("Robinieto misto su castagneto dei suoli mesici", ["Robinia pseudoacacia"]),
+    ("Neocolonizzazione esalpica tendente alla faggeta submontana con ostria", []),
+    ("Lariceto in successione con pecceta", ["Larix decidua"]),
+    ("Frassineto palustre di frassino meridionale", ["Fraxinus angustifolia"]),
+    ("Carpino-frassineto maggiore dei terrazzi fluviali", ["Carpinus betulus", "Fraxinus excelsior"]),
+    ("Abieti-piceo-faggeto dei suoli mesici montano", ["Fagus sylvatica", "Picea abies", "Abies alba"]),
+    ("Pineta di pino nero montana con pino silvestre", ["Pinus nigra", "Pinus sylvestris"]),
+    ("Querco-carpineto planiziale", ["Carpinus betulus"]),
+])
+def test_trees_are_read_from_forest_types(name, trees):
+    assert import_woods.trees_of(name) == trees
+
+
+def ring(west, south, east, north, clockwise=True):
+    points = [(west, south), (west, north), (east, north), (east, south), (west, south)]
+    return points if clockwise else points[::-1]
+
+
+def shapefile(*shapes):
+    """The bytes of a .shp file with these polygons, each a list of rings."""
+    out = bytes(100)
+    for number, rings in enumerate(shapes, 1):
+        starts = [sum(map(len, rings[:i])) for i in range(len(rings))]
+        body = struct.pack("<i4d2i", 5, 0, 0, 0, 0, len(rings), sum(map(len, rings))) + struct.pack(f"<{len(rings)}i", *starts)
+        body += b"".join(struct.pack("<2d", *p) for r in rings for p in r)
+        out += struct.pack(">2i", number, len(body) // 2) + body
+    return out
+
+
+@pytest.fixture
+def wooded(own, tmp_path):
+    """Two woods: one of holm oak with a clearing and a second part, one of beech and spruce."""
+    rows = [dict(nome_tipo="Lecceta con pino nero", nome_cat="FORMAZIONI COSTIERE", area="30"),
+            dict(nome_tipo="Piceo-faggeto dei suoli xerici", nome_cat="PICEO-FAGGETI", area="12.4")]
+    shapes = import_woods.read_shapes(shapefile(
+        [ring(11.00, 43.00, 11.03, 43.03), ring(11.01, 43.01, 11.02, 43.02, clockwise=False), ring(11.05, 43.00, 11.06, 43.01)],
+        [ring(11.10, 43.00, 11.11, 43.01)]))
+    to_mercator = Transformer.from_crs(4326, 3857, always_xy=True).transform
+    result = import_woods.load(tmp_path / "woods.sqlite", rows, shapes, to_mercator)
+    assert result == dict(woods=2, trees=2, unknown={})
+    assert not (tmp_path / "woods.new").exists()
+    service.app.state.woods = woods_store.Woods(tmp_path / "woods.sqlite")
+    return own
+
+
+def test_the_wood_a_point_is_in(wooded):
+    def wood(lon, lat):
+        return trees(wooded, lat=lat, lon=lon)[0]["wood"]
+    assert wood(11.005, 43.005) == dict(type="Lecceta con pino nero", category="Formazioni costiere",
+                                        species=["Pinus nigra", "Quercus ilex"], credit=import_woods.CREDIT)
+    assert wood(11.015, 43.015) is None        # in the clearing
+    assert wood(11.04, 43.005) is None         # between the two parts
+    assert wood(11.055, 43.005)["type"] == "Lecceta con pino nero"
+    assert wood(11.105, 43.005)["species"] == ["Fagus sylvatica", "Picea abies"]
+    data, _ = trees(wooded, lat=43.005, lon=11.005)
+    assert data["attribution"][-1] == dict(name=import_woods.CREDIT, url=import_woods.PAGE, what="outlines of woods by forest type")
+
+
+def test_species_with_woods_say_so(wooded):
+    data, rows = species(wooded)
+    assert rows["Quercus ilex"]["woods_ha"] == 30 and "woods_ha" not in rows["Quercus conferta"]
+    assert data["attribution"][-1]["name"] == import_woods.CREDIT
+    assert "woods" in species(wooded, area="EUROPE")[0]["layers"]
+    assert "woods" not in species(wooded, area="ES")[0]["layers"]
+
+
+def test_wood_tiles_keep_clearings_and_parts(wooded):
+    layer = species(wooded)[0]["layers"]["woods"]
+    n = 2**11
+    mx, my = build_data.mercator(11.015, 43.015)
+    r = wooded.get(layer["tiles"].format(z=11, x=int(mx * n), y=int(my * n), species="Quercus ilex"))
+    assert r.status_code == 200
+    feature, = mapbox_vector_tile.decode(r.content, default_options=dict(y_coord_down=True))["woods"]["features"]
+    assert feature["properties"] == dict(type="Lecceta con pino nero") and feature["geometry"]["type"] == "MultiPolygon"
+    assert sorted(len(polygon) for polygon in feature["geometry"]["coordinates"]) == [1, 2]
+    outer, clearing = next(p for p in feature["geometry"]["coordinates"] if len(p) == 2)
+    x0, y0 = build_data.mercator(11.0, 43.03)
+    assert min(x for x, _ in outer) == pytest.approx((x0 * n - int(mx * n)) * 4096, abs=2)
+    assert min(y for _, y in outer) == pytest.approx((y0 * n - int(my * n)) * 4096, abs=2)
+    assert len(clearing) == 5
+    assert wooded.get(layer["tiles"].format(z=11, x=0, y=0, species="Quercus ilex")).status_code == 204
+    assert wooded.get(layer["tiles"].format(z=5, x=16, y=11, species="Quercus ilex")).status_code == 204
+    assert wooded.get(layer["tiles"].format(z=11, x=5000, y=0, species="Quercus ilex")).status_code == 404
+
+
+def test_a_wood_larger_than_the_tile_is_cut_to_it(wooded):
+    n = 2**13
+    mx, my = build_data.mercator(11.005, 43.005)
+    r = wooded.get(f"/api/v1/woods/13/{int(mx * n)}/{int(my * n)}.mvt", params=dict(species="Quercus ilex"))
+    feature, = mapbox_vector_tile.decode(r.content, default_options=dict(y_coord_down=True))["woods"]["features"]
+    polygons = feature["geometry"]["coordinates"] if feature["geometry"]["type"] == "MultiPolygon" else [feature["geometry"]["coordinates"]]
+    assert all(-64 <= v <= 4160 for p in polygons for line in p for point in line for v in point)
+
+
+def test_everything_works_without_woods(own):
+    data, rows = species(own)
+    assert "woods" not in data["layers"] and "woods_ha" not in rows["Quercus ilex"]
+    assert trees(own, radius_km=2)[0]["wood"] is None
+    assert own.get("/api/v1/woods/11/1086/750.mvt?species=Quercus ilex").status_code == 404

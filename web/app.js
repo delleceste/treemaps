@@ -202,6 +202,7 @@ function renderList() {
   const notes = [];
   if (d.others.species) notes.push(`${d.others.species} more species, with ${d.source === 'own' ? `${fmt.format(d.others.squares)} squares` : `${fmt.format(d.others.records)} observations`} in total, are not shown.`);
   if (d.checklist_note) notes.push(`Native status is for ${d.checklist_note} as a whole.`);
+  if (woodsNote(d)) notes.unshift(woodsNote(d));
   $('others').textContent = notes.join(' ');
   $('sources').replaceChildren(...d.attribution.map(a =>
     el('li', {}, el('a', { href: a.url, target: '_blank', rel: 'noopener', textContent: a.name }), `: ${a.what}`)));
@@ -236,6 +237,7 @@ function syncMap() {
   // In our own copy a square with an inventory is a ring; its other sightings show only when the inventories are off.
   syncPoints('own-surveys', own, surveys, names, 'circle-stroke-color', ring, ['survey', 'both']);
   syncPoints('own-sightings', own, sightings, names, 'circle-color', dot, surveys ? ['sighting'] : ['sighting', 'both']);
+  syncWoods(d?.layers.woods, shown, surveys);
   // Commonest first, so rarer species end up on top.
   for (const [id, [s, key]] of wanted) {
     if (!map.getSource(id)) {
@@ -248,6 +250,33 @@ function syncMap() {
     map.setPaintProperty(id, 'circle-color', colour(s.name));
     map.moveLayer(id);
   }
+}
+
+// Woods with the species among their main trees, as pale areas under the dots; only for a single species, as several would mix.
+function syncWoods(layer, shown, on) {
+  const s = on && layer && shown.length === 1 && shown[0].woods_ha ? shown[0] : null;
+  const url = s && location.origin + layer.tiles.replace('{species}', encodeURIComponent(s.name));
+  if (map.getSource('woods') && sourceUrls.woods !== url) {
+    map.removeLayer('woods-edge'); map.removeLayer('woods'); map.removeSource('woods');
+  }
+  if (!s) return;
+  if (!map.getSource('woods')) {
+    map.addSource('woods', { type: 'vector', tiles: [url], minzoom: layer.minzoom, maxzoom: layer.maxzoom,
+      attribution: '<a href="https://irdat.regione.fvg.it/consultatore-dati-ambientali-territoriali/detail/irdat/10191/direct">Regione FVG</a>' });
+    const names = map.getStyle().layers.find(l => l.type === 'symbol')?.id;   // place names stay readable on top
+    map.addLayer({ id: 'woods', source: 'woods', 'source-layer': layer.source_layer, type: 'fill', paint: { 'fill-opacity': 0.3 } }, names);
+    map.addLayer({ id: 'woods-edge', source: 'woods', 'source-layer': layer.source_layer, type: 'line',
+      paint: { 'line-opacity': 0.7, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0, 12, 0.8] } }, names);
+    sourceUrls.woods = url;
+  }
+  map.setPaintProperty('woods', 'fill-color', colour(s.name));
+  map.setPaintProperty('woods-edge', 'line-color', colour(s.name));
+}
+
+function woodsNote(d) {
+  const shown = d.species.filter(s => visible(s.name));
+  return shown.length === 1 && shown[0].woods_ha
+    ? `Pale areas are woods with ${shown[0].name} among the main trees: ${fmt.format(shown[0].woods_ha)} hectares, mapped only in Friuli Venezia Giulia.` : null;
 }
 
 // A layer whose tiles hold all species of the genus, told apart by the property `species`.
@@ -346,7 +375,7 @@ async function lookAround(lon, lat, { frame = false } = {}) {
   $('summary').textContent = 'Looking for trees…';
   message(null);
   try {
-    const query = new URLSearchParams({ lat: lat.toFixed(3), lon: lon.toFixed(3), lang });
+    const query = new URLSearchParams({ lat: lat.toFixed(4), lon: lon.toFixed(4), lang });
     if ($('radius').value) query.set('radius_km', $('radius').value);
     const place = await api(`trees?${query}`);
     if (mine !== placeRequest) return;
@@ -372,10 +401,18 @@ function framePlace() {
 
 const foundIn = (s, d) => `found in ${fmt.format(s.squares)} of ${fmt.format(d.squares)} squares${s.surveyed ? `, ${fmt.format(s.surveyed)} surveyed` : ''}`;
 
+// The mapped wood that the pin is in, if any.
+function renderWood(wood) {
+  $('wood').hidden = !wood;
+  if (wood) $('wood').replaceChildren('The pin is in a wood: ', el('b', { textContent: wood.type }),
+    ...(wood.species.length ? ['. Main trees: ', el('em', { textContent: wood.species.join(', ') })] : []));
+}
+
 function renderPlace() {
   const d = state.place, asList = $('as-list').checked;
   $('cloud').hidden = $('common-label').hidden = asList;   // the list always has both names
   $('place-list').hidden = !asList;
+  renderWood(d?.wood);
   if (!d) {
     $('summary').textContent = 'Trees here';
     for (const id of ['cloud', 'place-list', 'place-help', 'place-note']) $(id).replaceChildren();
