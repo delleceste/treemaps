@@ -100,10 +100,13 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
 
 ### Leaf icons
 
-- `web/leaves.json` holds 120 leaf shapes as SVG paths, a shape for each of the 228 genera, and one for 110 species whose leaf differs from
-  the rest of the genus. `treemaps/leaves.py` draws them: change a shape or the tables there, then run `python -m treemaps.leaves`.
-- They show the **kind** of leaf (lobed, toothed, feathered, needles in twos) and are drawn from general knowledge, not from a reference work.
-  They are no key for identifying a tree.
+- `web/leaves.json` holds 236 leaf shapes as SVG paths, a shape for each of the 228 genera, and one for 260 species, which make up 96% of the
+  squares in Italy and in Europe. `treemaps/leaves.py` says which tree has which shape, and `treemaps/leaf_shapes.py` draws them: change either, then
+  run `python -m treemaps.leaves`.
+- They show what sets a tree apart: the outline, margin and veins of the leaf, the number and length of needles, and often the fruit beside it. So a
+  hornbeam has a three-lobed bract, a hop-hornbeam a hop, a wild cherry two glands on the stalk, and the pedunculate oak an acorn on a long stalk.
+- They are schematic, drawn from general botanical knowledge and not from a reference work. They are **no key for identifying a tree**, and at 20 pixels
+  look-alikes such as elm and hazel differ little.
 - On the map, from zoom 10, one leaf stands for a species in a neighbourhood of about 250 pixels. Its area grows with the density: the part of the
   1 km squares around that have the species on record. The densest go first, no two touch, and rarer ones fill the gaps. This is worked out for each
   zoom (`treemaps/scatter.py`), so zooming in splits the large leaves and makes room for more species; names appear at 13.

@@ -15,7 +15,7 @@ from fastapi.testclient import TestClient
 from pyproj import Transformer
 
 from treemaps import app as service
-from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaves, mvt, scatter, surveys
+from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, mvt, scatter, surveys
 from treemaps import woods as woods_store
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
@@ -253,7 +253,7 @@ def test_leaves_are_drawn_within_their_square(own):
     address = trees(own, radius_km=2)[0]["layers"]["leaves"]["tiles"]
     found = leaf_tile(own, address, 12, 11.0, 44.0)
     assert set(found) == {"Quercus ilex", "Quercus conferta"}
-    assert found["Quercus ilex"][0]["leaf"] == "spiny-soft" and found["Quercus conferta"][0]["leaf"] == "oak-round"
+    assert found["Quercus ilex"][0]["leaf"] == "oak-holm" and found["Quercus conferta"][0]["leaf"] == "oak-hungarian"
     assert found["Quercus ilex"][0]["status"] == "native"
     south, north = build_data.mercator(11.0, 43.995)[1], build_data.mercator(11.0, 44.005)[1]
     points = [p for _, ps in found.values() for p in ps]
@@ -310,9 +310,32 @@ def test_every_genus_has_a_leaf():
     query = (leaves.OUT.parent.parent / "docs" / "gbif-export" / "europe.sql").read_text()
     exported = set(re.findall(r"'([A-Z][a-z]+)'", query.split("genus IN")[1]))
     assert exported == set(leaves.GENERA)
-    assert {*leaves.GENERA.values(), *leaves.SPECIES.values()} == set(leaves.SHAPES)
+    assert {*leaves.GENERA.values(), *leaves.SPECIES.values()} == set(leaf_shapes.SHAPES)
     assert json.loads(leaves.OUT.read_text()) == leaves.build()  # else run python -m treemaps.leaves
-    assert leaves.leaf_of("Quercus robur") == "oak-round" and leaves.leaf_of("Nonsense alba") is None
+    assert leaves.leaf_of("Quercus robur") == "oak-english" and leaves.leaf_of("Nonsense alba") is None
+
+
+def test_look_alikes_have_leaves_of_their_own():
+    for group in ("Larix decidua,Cedrus atlantica,Cedrus deodara,Picea abies,Abies alba,Taxus baccata,Pseudotsuga menziesii",
+                  "Prunus avium,Carpinus betulus,Castanea sativa,Fagus sylvatica,Ostrya carpinifolia,Ulmus minor,Corylus avellana,Betula pendula,Alnus glutinosa",
+                  "Quercus robur,Quercus petraea,Quercus pubescens,Quercus cerris,Quercus ilex,Quercus suber,Quercus coccifera,Quercus rubra"):
+        names = group.split(",")
+        assert len({leaves.leaf_of(name) for name in names}) == len(names)
+    listed = [f"{genus} {name}" for group in leaves.EXCEPTIONS.values() for genus, names in group.items() for name in names.split()]
+    assert len(listed) == len(set(listed)) and {name.split()[0] for name in listed} <= set(leaves.GENERA)
+
+
+def test_leaf_drawings_fill_their_square():
+    for name, path in leaves.build()["shapes"].items():
+        xs, ys = [], []
+        for part in path.split("M")[1:]:
+            numbers = [int(n) for n in re.findall(r"-?\d+", part)]
+            for values, start, steps in ((xs, numbers[0], numbers[2::2]), (ys, numbers[1], numbers[3::2])):
+                values.append(start)
+                for step in steps:
+                    values.append(values[-1] + step)
+        assert min(xs + ys) >= leaves.EDGE - 1 and max(xs + ys) <= leaves.BOX - leaves.EDGE + 1, name
+        assert max(max(xs) - min(xs), max(ys) - min(ys)) >= leaves.BOX - 2 * leaves.EDGE - 2, name
 
 
 def test_tile_writer_agrees_with_a_reference_decoder():
