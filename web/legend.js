@@ -65,11 +65,11 @@ export function bindLegend({ $, el, map, lang, context }) {
         if (active('woods')) entries.push(key('area', 'Woods with the selected species among the main trees', species[0]?.colour));
         if (leaves) entries.push(key('leaf', 'Leaf markers for recorded species'));
         if (records && source === 'live') notes.push('Observation dots group records within map cells.');
-      } else if (mode === 'place') {
-        if (nearby && active('place-line')) entries.push(key('ring', 'Nearby search radius', accent));
+      } else if (mode === 'place' || mode === 'view') {
+        if (mode === 'place' && nearby && active('place-line')) entries.push(key('ring', 'Nearby search radius', accent));
         if (leaves) {
           entries.push(key('leaf', 'Native', statusColours?.native));
-          if (!nativeOnly) entries.push(key('leaf', 'Introduced', statusColours?.introduced),
+          if (mode === 'view' || !nativeOnly) entries.push(key('leaf', 'Introduced', statusColours?.introduced),
             key('leaf', 'Other or unknown checklist status', grey));
         }
         if (coverageVisible) entries.push(

@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <link rel="stylesheet" href="species.css?v=2">
 <link rel="stylesheet" href="observations.css">
 <link rel="stylesheet" href="legend.css">
@@ -38,7 +38,13 @@
       <summary id="legend-title">Map legend</summary>
       <div id="legend-content"></div>
     </details>
+    <div id="by-view" hidden>
+      <p id="view-status" role="status"></p>
+      <ul id="view-list"></ul>
+      <button id="view-more" class="link" type="button" hidden>Show more trees</button>
+    </div>
     <div id="by-genus">
+    <button id="all-trees" class="link" type="button">All trees in view</button>
     <div class="chips">
       <label><input type="checkbox" id="show-records" checked> <i class="dot"></i> Observations</label>
       <label><input type="checkbox" id="show-inventory" checked> <i class="ring"></i> Forest surveys</label>
@@ -261,6 +267,6 @@
 </dialog>
 
 <noscript>This map needs JavaScript.</noscript>
-<script type="module" src="app.js?v=26"></script>
+<script type="module" src="app.js?v=27"></script>
 </body>
 </html>

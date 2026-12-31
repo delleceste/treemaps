@@ -1,3 +1,4 @@
+import { bindExplore } from './explore.js';
 import { bindLegend } from './legend.js';
 import { bindPlaceComparison } from './compare.js';
 import { bindObservations } from './observations.js';
@@ -60,7 +61,8 @@ const state = {
   hue: new Map(),      // species name -> index in HUES; kept while the species stays listed
   chosen: new Map(),   // species name -> on/off, when the user decided
   solo: null,
-  mode: 'genus',       // genus, place or forest
+  mode: 'genus',       // view, genus, place or forest
+  view: null,
   place: null,         // the last answer about a point
   square: null,
   pinned: false,       // the genus map was opened from that point, and still shows it
@@ -122,7 +124,7 @@ function framing() {
 function visibleBox() {
   const f = framing(), { clientWidth: w, clientHeight: h } = map.getContainer();
   const a = map.unproject([f.left, h - f.bottom]), b = map.unproject([w - f.right, f.top]);
-  const clamp = (v, m) => Math.max(-m, Math.min(m, v)).toFixed(2);
+  const clamp = (v, m) => Math.max(-m, Math.min(m, v)).toFixed(6);
   return [clamp(a.lng, 180), clamp(a.lat, 90), clamp(b.lng, 180), clamp(b.lat, 90)].join();
 }
 
@@ -195,8 +197,8 @@ const leafImage = () => ['step', drawn(['case', ['<', ['get', 'zoom'], 14], 2, 4
 // Leaves for one genus in the colours of its species, or for every tree around in those of the tag cloud. The server gives each a
 // size and a place where it touches no other (treemaps/scatter.py), so all are drawn, and place names give way to them, but for the main towns.
 function syncLeaves(shown) {
-  const place = state.mode === 'place';
-  const layer = leaves && (place ? state.place : state.data)?.layers?.leaves, wanted = layer && (place || (shown.length > 0 && $('show-records').checked));
+  const place = state.mode === 'place' || state.mode === 'view';
+  const layer = leaves && leafData()?.layers?.leaves, wanted = layer && (place || (shown.length > 0 && $('show-records').checked));
   const url = layer && location.origin + layer.tiles;
   if (map.getSource('leaves') && (!wanted || sourceUrls.leaves !== url)) { for (const id of ['leaves', 'leaf-names', 'towns']) if (map.getLayer(id)) map.removeLayer(id); map.removeSource('leaves'); }
   if (!wanted) return;
@@ -222,30 +224,34 @@ function syncLeaves(shown) {
   }
   const colours = place ? ['match', ['get', 'status'], ...Object.entries(STATUS_COLOURS).flat(), GREY]
     : ['match', ['get', 'species'], ...shown.flatMap(s => [s.name, colour(s.name)]), GREY];
-  const filter = !place ? ['in', ['get', 'species'], ['literal', shown.map(s => s.name)]] : $('native-only').checked ? ['==', ['get', 'status'], 'native'] : null;
+  const filter = !place ? ['in', ['get', 'species'], ['literal', shown.map(s => s.name)]] : state.mode === 'place' && $('native-only').checked ? ['==', ['get', 'status'], 'native'] : null;
   for (const id of ['leaf-names', 'leaves']) { map.setFilter(id, filter); map.moveLayer(id); }
   if (map.getLayer('towns')) map.moveLayer('towns');
   measureLeaves();
   map.setLayoutProperty('leaves', 'icon-image', ['concat', 'leaf|', ['get', 'leaf'], '|', colours, '|', ['to-string', leafImage()]]);
   map.setLayoutProperty('leaves', 'icon-size', byZoom(times => ['/', drawn(times), leafImage()]));
   map.setLayoutProperty('leaf-names', 'text-offset', byZoom(times => ['interpolate', ['linear'], drawn(['*', 2, times]), 20, ['literal', [1.2, 0]], 128, ['literal', [5.7, 0]]]));
-  const known = place && $('common').checked ? state.place.species.filter(s => s.common_name).flatMap(s => [s.name, s.common_name]) : [];
+  const known = place && $('common').checked ? leafData().species.filter(s => s.common_name).flatMap(s => [s.name, s.common_name]) : [];
   const name = known.length ? ['match', ['get', 'species'], ...known, ['get', 'species']] : ['get', 'species'];
   map.setLayoutProperty('leaf-names', 'text-field', name);
   map.setPaintProperty('leaf-names', 'text-color', colours);
 }
 
 // Further out than the first leaves the map says so: for good where there is nothing else to see, for a moment where the dots remain.
+function leafData() {
+  if (state.mode === 'view') return state.view;
+  return state.mode === 'place' ? state.place : state.data;
+}
 let hadLeaves = false;
 function noteLeaves() {
-  const place = state.mode === 'place', first = leaves && (place ? state.place : state.data)?.layers?.leaves?.minzoom;
+  const place = state.mode === 'place' || state.mode === 'view', first = leaves && leafData()?.layers?.leaves?.minzoom;
   const far = first != null && map.getZoom() < first;
   $('too-far').hidden = !(place && far);
   if (state.mode === 'genus' && far && hadLeaves && $('show-records').checked) hint('Zoom in to see the leaves', 4000);
   hadLeaves = first != null && !far;
 }
 map.on('zoom', noteLeaves);
-$('too-far').onclick = () => map.easeTo({ zoom: state.place.layers.leaves.minzoom + 0.5 });
+$('too-far').onclick = () => map.easeTo({ zoom: leafData().layers.leaves.minzoom + 0.5 });
 
 // The main towns, written over the leaves. The map places the names of the top layer first, so its own name of the same town then finds no room.
 function addTowns(minzoom) {
@@ -571,6 +577,7 @@ map.on('click', async e => {
   if (state.mode === 'forest') { forests.click(e); return; }
   const leaf = leafAt(e.point);
   if (leaf) { showTree(leaf); return; }
+  if (state.mode === 'view') return;
   if (state.mode === 'place') { if (!open) hint('Press and hold to move the area here'); return; }
   if (!state.data) return;
   const { lng, lat } = e.lngLat.wrap();
@@ -641,6 +648,7 @@ async function showTree({ name, size, at: [lon, lat], densest = null }) {
   only.onclick = () => {
     popup.remove();
     if (state.mode === 'place') showSpecies(near || { name, genus: d.genus, countries: [d.here?.country ?? 'EUROPE'] }, { frame: Boolean(near) });
+    else if (state.mode === 'view') focusTree(name);
     else { state.solo = name; mapAddress(name); renderList(); syncMap(); }
   };
   const plain = d.common_names[lang] ?? d.common_names.en, kind = [d.family, d.lifeform].filter(Boolean).join(', ');
@@ -716,7 +724,7 @@ function uncover(r) {
 
 // Only a view that goes with the genus and area shown: not while another country is loading.
 function keepView() {
-  if (state.data?.area.code !== state.area || state.data.genus !== state.genus) return;
+  if (state.mode === 'genus' && (state.data?.area.code !== state.area || state.data.genus !== state.genus)) return;
   const { lng, lat } = map.getCenter().wrap();
   remember('view', { genus: state.genus, area: state.area, lon: lng, lat, zoom: map.getZoom(), point: state.mode === 'place' ? point : null });
 }
@@ -726,7 +734,7 @@ let settle;
 map.on('moveend', () => {
   if (!$('in-view').checked || state.mode !== 'genus') return;
   clearTimeout(settle);
-  settle = setTimeout(load, 500);
+  settle = setTimeout(() => load({ solo: state.solo }), 500);
 });
 
 // ---- trees here ----------------------------------------------------------
@@ -788,12 +796,15 @@ if (matchMedia('(hover: hover)').matches) {
 
 function setMode(mode) {
   if (mode === state.mode) return;
+  clearTimeout(settle);
+  if (state.mode === 'view') explore.stop();
   if (state.mode === 'forest') forests.leave();
   state.mode = mode;
   for (const m of ['genus', 'place', 'forest']) {
-    $(`mode-${m}`).ariaPressed = String(m === mode);
+    $(`mode-${m}`).ariaPressed = String(m === mode || (mode === 'view' && m === 'genus'));
     $(`by-${m}`).hidden = m !== mode;
   }
+  $('by-view').hidden = mode !== 'view';
   if (mode !== 'genus' && sheet.compact) { setPanel({ compact: false }); map.easeTo({ padding: framing(), duration: 200 }); }
   message(null);
   hint(null);
@@ -1085,7 +1096,42 @@ for (const mode of ['genus', 'place', 'forest']) {
   });
 }
 $('mode-forest').onclick = () => { setMode('forest'); forests.enter(); };
-$('mode-genus').onclick = () => { setMode('genus'); if (state.data) renderList(); else load({ frame: true }); };
+function focusTree(name) {
+  const match = state.view?.species.find(tree => tree.name === name);
+  if (match?.country && state.areas.some(area => area.code === match.country)) {
+    state.area = $('area').value = match.country;
+    loadGenera();
+  }
+  $('show-records').checked = true;
+  choose(name.split(' ')[0], name, false);
+}
+
+const explore = bindExplore({
+  $, el, lang, fmt, leafIcon, bounds: visibleBox,
+  active: () => state.mode === 'view',
+  select: focusTree,
+  details: name => speciesDetails.open(name, { nearby: null }),
+  apply(data) {
+    state.view = data;
+    showCredits(data);
+    Promise.all([mapReady, leavesReady]).then(() => { if (state.mode === 'view') syncMap(); });
+  },
+});
+
+function allTrees() {
+  ++request;
+  $('panel').classList.remove('busy');
+  state.pinned = false;
+  state.solo = null;
+  input.value = '';
+  $('content').scrollTop = 0;
+  setMode('view');
+  history.replaceState(null, '', '?' + new URLSearchParams({ area: state.area }));
+  explore.refresh();
+}
+map.on('moveend', explore.refresh);
+map.on('resize', explore.refresh);
+$('mode-genus').onclick = $('all-trees').onclick = allTrees;
 $('mode-place').onclick = () => { setMode('place'); if (state.place) renderPlace(); else locate(false); };
 $('locate').onclick = () => locate();
 $('nearby-center').onclick = () => {
@@ -1335,7 +1381,8 @@ function searchChoice(pick) {
   if (pick) {
     const recent = recentTrees().filter(saved => saved.genus !== pick.genus || saved.species !== pick.species);
     remember('recent-tree-searches', [{ genus: pick.genus, species: pick.species }, ...recent].slice(0, 5));
-    choose(pick.genus, pick.species);
+    if (state.mode === 'view' && state.view?.species.some(s => s.name === pick.species)) focusTree(pick.species);
+    else choose(pick.genus, pick.species, state.mode !== 'view' || Boolean(pick.species));
   }
 }
 
@@ -1431,7 +1478,7 @@ function open(on) {
 function dismiss() {
   ++searchRevision;
   open(false);
-  input.value = state.solo || state.genus;
+  input.value = state.mode === 'view' ? '' : state.solo || state.genus;
   input.blur();
 }
 function choose(genus, solo = null, frame = true) {
@@ -1442,6 +1489,7 @@ function choose(genus, solo = null, frame = true) {
   ++searchRevision;
   open(false);
   if (solo) $('in-view').checked = false;
+  else if (state.mode === 'view' && !frame) $('in-view').checked = true;
   state.solo = null;
   input.value = solo || genus;
   input.blur();
@@ -1457,7 +1505,7 @@ input.oncompositionend = () => suggest();
 input.onblur = () => setTimeout(() => {
   if (document.activeElement !== input) {
     open(false);
-    input.value = state.solo || state.genus;
+    input.value = state.mode === 'view' ? '' : state.solo || state.genus;
     $('genus-close').hidden = true;
   }
 }, 150);
@@ -1502,7 +1550,8 @@ $('area').onchange = () => {
   $('in-view').checked = false;
   unpin();
   loadGenera();
-  if (state.mode === 'forest') {
+  if (state.mode === 'forest' || state.mode === 'view') {
+    if (state.mode === 'view') allTrees();
     map.fitBounds(state.areas.find(area => area.code === state.area).bbox, { padding: 18, duration: 600 });
     state.data = null; // Load this area when the genus mode is opened.
     return;
@@ -1579,12 +1628,17 @@ try {
   if (!state.areas.some(a => a.code === state.area)) { state.area = 'IT'; last = null; }
   $('area').value = state.area;
   loadGenera();
-  await load({ frame: !last, solo: initialSpecies });
-  input.value = state.solo || state.genus;
+  if (initialSpecies || params.has('genus')) {
+    await load({ frame: !last, solo: initialSpecies });
+  } else {
+    if (!last) map.fitBounds(state.areas.find(area => area.code === state.area).bbox, { duration: 0 });
+    allTrees();
+  }
+  input.value = state.mode === 'view' ? '' : state.solo || state.genus;
   if (params.get('details')) speciesDetails.open(params.get('details'));
   else if (startSimple) openSimple();
   else if (params.has('here')) { setMode('place'); locate(); }
-  else if (!initialSpecies && Array.isArray(last?.point) && last.point.every(Number.isFinite) && state.mode === 'genus') { setMode('place'); lookAround(...last.point); }
+  else if (!initialSpecies && Array.isArray(last?.point) && last.point.every(Number.isFinite) && !params.has('genus')) { setMode('place'); lookAround(...last.point); }
 } catch (e) {
   $('summary').textContent = 'Treemaps';
   message(`Cannot reach the server: ${e.message}`);

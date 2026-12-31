@@ -1,13 +1,16 @@
 # Treemaps
 
-Pick a tree **genus** and an area: every species of the genus appears on one map, each in its own colour,
+**Explore** lists recorded trees in the visible map as you pan and zoom. Larger views use coarser grid cells.
+Tap a species or search for a genus to focus the map. **All trees in view** clears the filter.
+
+A genus map colours each species separately,
 with observations (GBIF) next to forest-inventory plots (EU-Forest) and a check against Kew's plant checklist.
 
-Or turn it round: **Trees here** shows every tree species recorded around you, or around a point you tap, as a tag cloud or a list.
+**Nearby** uses a fixed search radius and shows every tree species recorded around you, or around a point you tap, as a tag cloud or a list.
 
 Each species has a **leaf icon**, beside its name and on the map, where more leaves appear as you zoom in.
 
-It covers Europe, country by country, and opens on *Quercus* in Italy. It is a web service with a JSON API
+It covers Europe, country by country, and opens on Italy. It is a web service with a JSON API
 and a mobile-friendly page that uses it, so an Android app can use either.
 
 ## Run
@@ -181,6 +184,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/genera/{genus}/sources?area=IT` | every dataset to credit, for genera in our own copy |
 | `GET /api/v1/records/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | our own copy as vector tiles |
 | `GET /api/v1/leaves/{z}/{x}/{y}.mvt` | one point per species and neighbourhood with its `size` and `room`, from zoom 5 (one genus: 8), for drawing leaves; add `genus=Quercus&area=IT` for one genus |
+| `GET /api/v1/view?bbox=11,43,12,44` | species ranked by occupied cells in the visible box, with grid step in hundredths of a degree |
 | `GET /api/v1/trees?lat=43.77&lon=11.25&lang=it` | every tree species around a point, of any genus; `radius_km` is chosen if left out |
 | `GET /api/v1/species/nearest?name=Quercus+ilex&lat=43.77&lon=11.25` | nearest recorded grid cells with counts, survey flags and distances in km |
 | `GET /api/v1/species/profile?name=Quercus+ilex&area=IT` | checklist-backed species details, synonyms, native range and mapped woods |
