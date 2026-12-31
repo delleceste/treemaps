@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The page's own colours (web/style.css), so that the system bars look like part of it. -->
+<resources>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#191919</color>
+    <color name="ink_2">#666666</color>
+    <color name="accent">#17703A</color>
+</resources>

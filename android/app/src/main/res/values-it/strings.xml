@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connecting">Connessione in corso…</string>
+    <string name="no_answer">Il server non risponde</string>
+    <string name="check_network">Controlla che il telefono sia sulla stessa rete del computer e che lì Treemaps sia in funzione.</string>
+    <string name="reason">%1$s\n(%2$s)</string>
+    <string name="answered_with">Il server ha risposto con l’errore %1$d</string>
+    <string name="not_treemaps">A questo indirizzo risponde qualcosa, ma non la pagina di Treemaps.</string>
+    <string name="not_trusted">Non connesso</string>
+    <string name="certificate_refused">Non hai accettato il certificato del server.</string>
+    <string name="page_stopped">La pagina si è interrotta</string>
+    <string name="page_stopped_detail">Android l’ha chiusa, spesso per liberare memoria.</string>
+    <string name="retry">Riprova</string>
+    <string name="change_server">Cambia server</string>
+
+    <string name="certificate_first_title">Ti fidi di questo server?</string>
+    <string name="certificate_first">%1$s usa un certificato non firmato da un’autorità riconosciuta, quindi il telefono non può sapere di chi è. È normale per un certificato fatto da te. Confronta la sua impronta SHA-256 con quella sul server:</string>
+    <string name="certificate_changed_title">⚠ Il certificato è cambiato</string>
+    <string name="certificate_changed">%1$s ora presenta un certificato diverso da quello che hai accettato. Se non l’hai rinnovato tu, qualcuno potrebbe fingersi il tuo server: non proseguire. Nuova impronta SHA-256:</string>
+    <string name="certificate_before">Quella che hai accettato:</string>
+    <string name="certificate_wrong_name">È stato fatto per un altro indirizzo.</string>
+    <string name="certificate_expired">È scaduto o non è ancora valido.</string>
+    <string name="trust">Mi fido</string>
+    <string name="trust_new">Mi fido del nuovo</string>
+    <string name="cancel">Annulla</string>
+
+    <string name="servers">Server</string>
+    <string name="servers_note">Tocca un indirizzo per aprirlo. Alberi salvati e osservazioni sul campo restano su questo telefono, separati per ogni indirizzo.</string>
+    <string name="default_server">Predefinito</string>
+    <string name="http_note">Senza https la pagina non può usare la tua posizione.</string>
+    <string name="add_server">Aggiungi server</string>
+    <string name="edit_server">Modifica server</string>
+    <string name="edit_note">Gli alberi e le osservazioni salvati con il vecchio indirizzo non passano al nuovo.</string>
+    <string name="edit">Modifica</string>
+    <string name="edit_what">Modifica %1$s</string>
+    <string name="remove">Rimuovi</string>
+    <string name="remove_what">Rimuovi %1$s</string>
+    <string name="remove_question">Rimuovere %1$s?</string>
+    <string name="remove_note">Gli alberi e le osservazioni salvati lì vengono nascosti, e tornano se aggiungi di nuovo lo stesso indirizzo.</string>
+    <string name="save">Salva</string>
+    <string name="host">Indirizzo IP o nome</string>
+    <string name="port">Porta</string>
+    <string name="error_host">Scrivi un indirizzo come 192.168.1.10 o un nome come dal.local, senza spazi né percorso.</string>
+    <string name="error_port">Scrivi un numero da 1 a 65535.</string>
+    <string name="error_known">Questo server è già nell’elenco.</string>
+
+    <string name="saved">Salvato</string>
+    <string name="not_saved">Non è stato possibile salvare il file</string>
+    <string name="no_download">Questo download non è possibile. Può servire aggiornare “Android System WebView”.</string>
+    <string name="no_app">Nessuna app può aprirlo</string>
+</resources>
