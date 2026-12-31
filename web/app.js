@@ -80,12 +80,53 @@ const map = new maplibregl.Map({
   dragRotate: false, pitchWithRotate: false, touchPitch: false,
 });
 map.touchZoomRotate.disableRotation();
-map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+map.addControl({
+  onAdd() {
+    const menu = el('details', { id: 'map-menu' });
+    const trigger = el('summary', { textContent: '⋮', ariaLabel: lang === 'it' ? 'Menu della mappa' : 'Map menu' });
+    const follow = el('button', { id: 'follow-me', type: 'button' });
+    const countries = el('details', {},
+      el('summary', { textContent: lang === 'it' ? 'Paese' : 'Country' }),
+      el('div', { id: 'country-options' }));
+    menu.append(trigger, el('div', { className: 'map-menu-panel' }, follow, countries));
+    countries.addEventListener('toggle', () => {
+      if (!countries.open) return;
+      for (const option of $('country-options').children) {
+        option.ariaCurrent = option.dataset.area === state.area ? 'true' : null;
+      }
+    });
+    function close() {
+      menu.open = false;
+      countries.open = false;
+    }
+    menu.addEventListener('toggle', () => { if (!menu.open) countries.open = false; });
+    follow.addEventListener('click', () => { close(); trigger.focus(); });
+    this.dismiss = event => { if (!menu.contains(event.target)) close(); };
+    document.addEventListener('pointerdown', this.dismiss);
+    menu.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      event.stopPropagation();
+      if (countries.open && countries.contains(event.target)) {
+        countries.open = false;
+        countries.querySelector('summary').focus();
+      } else {
+        close();
+        trigger.focus();
+      }
+    });
+    this.box = el('div', { className: 'maplibregl-ctrl' }, menu);
+    return this.box;
+  },
+  onRemove() {
+    document.removeEventListener('pointerdown', this.dismiss);
+    this.box.remove();
+  },
+}, 'top-right');
 map.addControl({
   onAdd() {
     const button = el('button', { id: 'find-me', type: 'button', title: 'Find my location', ariaLabel: 'Find my location', onclick: () => findMe() });
     button.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>';
-    return this.box = el('div', { className: 'maplibregl-ctrl maplibregl-ctrl-group' }, button, el('button', { id: 'follow-me', type: 'button', textContent: '➤' }));
+    return this.box = el('div', { className: 'maplibregl-ctrl maplibregl-ctrl-group' }, button);
   },
   onRemove() { this.box.remove(); },
 }, 'top-right');
@@ -719,7 +760,6 @@ async function visit(name) {
     state.genus = d.genus;
     state.area = d.area.code;
     state.pinned = false;   // the point tapped before is far away
-    $('area').value = state.area;
     $('in-view').checked = false;
     input.value = d.genus;
     $('content').scrollTop = 0;
@@ -1041,7 +1081,6 @@ async function showSpecies(s, { frame = true } = {}) {
   state.genus = s.genus;
   state.area = s.countries.every(c => c === d.area.code) ? d.area.code : 'EUROPE';   // near a border, show both sides
   state.pinned = true;
-  $('area').value = state.area;
   $('in-view').checked = false;
   input.value = s.genus;
   $('content').scrollTop = 0;
@@ -1119,7 +1158,7 @@ const forests = bindForests({
   syncMap: () => mapReady.then(syncMap),
   openSpecies(name, area) {
     if (state.areas.some(item => item.code === area)) {
-      state.area = $('area').value = area;
+      state.area = area;
       loadGenera();
     }
     $('show-inventory').checked = true;
@@ -1141,7 +1180,7 @@ $('mode-forest').onclick = () => { setMode('forest'); forests.enter(); };
 function focusTree(name) {
   const match = state.view?.species.find(tree => tree.name === name);
   if (match?.country && state.areas.some(area => area.code === match.country)) {
-    state.area = $('area').value = match.country;
+    state.area = match.country;
     loadGenera();
   }
   $('show-records').checked = true;
@@ -1193,7 +1232,7 @@ $('mode-genus').onclick = () => {
   const saved = previousExplore;
   if (!saved) return allTrees();
   if (state.area !== saved.area) {
-    state.area = $('area').value = saved.area;
+    state.area = saved.area;
     loadGenera();
   }
   state.genus = saved.genus;
@@ -1350,7 +1389,7 @@ function syncRecordedSquare() {
 
 async function showRecordedSquare({ name, genus, country, lat, lon }) {
   const area = state.areas.some(a => a.code === country) ? country : 'EUROPE';
-  state.area = $('area').value = area;
+  state.area = area;
   loadGenera();
   $('show-records').checked = $('show-inventory').checked = true;
   const bounds = [lon - 0.005, lat - 0.005, lon + 0.005, lat + 0.005];
@@ -1395,7 +1434,7 @@ const speciesDetails = bindSpecies({
   },
   showMap(name, genus, area) {
     if (state.areas.some(item => item.code === area)) {
-      state.area = $('area').value = area;
+      state.area = area;
       loadGenera();
     }
     choose(genus, name);
@@ -1429,7 +1468,7 @@ bindIdentification({
   openCandidate(name, area) {
     $('show-records').checked = $('show-inventory').checked = true;
     if (area) {
-      state.area = $('area').value = area;
+      state.area = area;
       loadGenera();
     }
     choose(name.split(' ')[0], name);
@@ -1456,9 +1495,7 @@ function searchOptions() {
 function searchChoice(pick) {
   if (pick?.area) {
     dismiss();
-    const area = $('area');
-    area.value = pick.area;
-    area.dispatchEvent(new Event('change'));
+    chooseArea(pick.area);
     return;
   }
   if (pick) {
@@ -1629,8 +1666,8 @@ async function loadGenera() {
   const genera = await api(`genera?area=${area}`).catch(() => []);
   if (state.area === area) state.genera = genera;
 }
-$('area').onchange = () => {
-  state.area = $('area').value;
+function chooseArea(area) {
+  state.area = area;
   state.square = null;
   $('in-view').checked = false;
   unpin();
@@ -1643,7 +1680,7 @@ $('area').onchange = () => {
   }
   setMode('genus');
   load({ frame: true, solo: state.solo });
-};
+}
 $('in-view').onchange = () => load();
 $('show-records').onchange = $('show-inventory').onchange = async () => { await mapReady; syncMap(); };
 
@@ -1682,9 +1719,16 @@ try {
   state.areas = await api('areas');
   const [world, europe, ...countries] = state.areas;
   countries.sort((a, b) => a.name.localeCompare(b.name));
-  $('area').replaceChildren(...[world, europe, ...countries].map(a => el('option', { value: a.code, textContent: a.name })));
+  $('country-options').replaceChildren(...[world, europe, ...countries].map(({ code, name }) => {
+    const button = el('button', { type: 'button', textContent: name, onclick: () => {
+      $('map-menu').open = false;
+      $('map-menu').querySelector('summary').focus();
+      chooseArea(code);
+    } });
+    button.dataset.area = code;
+    return button;
+  }));
   if (!state.areas.some(a => a.code === state.area)) { state.area = 'IT'; last = null; }
-  $('area').value = state.area;
   loadGenera();
   if (initialSpecies || params.has('genus')) {
     await load({ frame: !last, solo: initialSpecies });

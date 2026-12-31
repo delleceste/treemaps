@@ -26,7 +26,7 @@ header {
   position: fixed; z-index: 3; display: flex; gap: 8px;
   top: calc(8px + env(safe-area-inset-top)); left: 8px; right: 8px;
 }
-header input, header select, #photo-open {
+header input, #photo-open {
   height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px;
   background: var(--surface); box-shadow: 0 1px 4px #0003;
 }
@@ -81,7 +81,6 @@ header input, header select, #photo-open {
 .tree footer a { color: var(--accent); padding: 8px 0; }
 #find-me.busy svg { opacity: .35; }
 .me { width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: #1b64be; box-shadow: 0 0 4px #0008; }
-header select { max-width: 40%; }
 #suggestions {
   position: absolute; top: 48px; left: 0; min-width: 100%; width: min(360px, 100vw - 16px); max-height: 50dvh; overflow: auto; margin: 0; padding: 4px;
   list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 16px #0004;
@@ -327,8 +326,29 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
 #view-list .counts { color: var(--ink-2); }
 #view-status { color: var(--ink-2); font-size: .9rem; }
 
-#follow-me[aria-pressed=true] { background: #146342; color: white; }
-#follow-me { font-size: 20px; color: #333; }
+#map-menu { position: relative; z-index: 1; }
+#map-menu > summary {
+  display: grid; place-items: center; width: 36px; height: 36px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 6px; font-size: 24px;
+}
+#map-menu summary { cursor: pointer; }
+.map-menu-panel {
+  position: absolute; top: calc(100% + 4px); right: 0;
+  width: min(230px, calc(100vw - 24px)); max-height: 55dvh; overflow-y: auto;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; padding: 4px;
+}
+.map-menu-panel button, .map-menu-panel summary {
+  width: 100%; min-height: 44px; padding: 10px 12px; text-align: left;
+}
+.map-menu-panel button { border: 0; background: transparent; cursor: pointer; }
+#country-options { padding-left: 12px; }
+.map-menu-panel button:hover, .map-menu-panel button[aria-current=true],
+#follow-me[aria-pressed=true] { background: var(--hover); }
+@media (max-width: 799.9px) {
+  #map-menu > summary { width: 44px; height: 44px; }
+}
 #panel li:is(.map-selected, .solo) {
   background: color-mix(in srgb, var(--accent) 15%, transparent);
   box-shadow: inset 3px 0 var(--accent);

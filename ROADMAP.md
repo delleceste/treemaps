@@ -23,7 +23,7 @@
 | Leaf maps | Genus and single-species maps use available space for leaves. Large drawings show veins, shading and, where applicable, twigs and fruit. | Search for a genus, select one species and zoom in |
 | Map themes | Five styles and an automatic light or dark setting | Map theme → choose a style or Like the device |
 | Mobile map | Three list heights and linked selection | Drag the handle or tap a leaf. Explore restores your view after Nearby or Forests. |
-| Follow location | Foreground GPS on HTTPS | Tap ➤ to follow. Tap again or pan to stop. The crosshair locates once. |
+| Follow location | Foreground GPS on HTTPS | Choose Follow my location in the map menu. Toggle it again or pan to stop. The crosshair locates once. |
 | [Android app](android/README.md) | Server selection, location, camera, offline guide downloads and Back navigation | Long-press the app icon → Servers |
 
 The checklist now includes garden hybrids. The records importer groups recognised synonyms under one name.

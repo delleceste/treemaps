@@ -59,14 +59,14 @@ export function bindFollow({ map, button, marker, hint, it }) {
     if (watch !== undefined) navigator.geolocation.clearWatch(watch);
     watch = undefined;
     button.ariaPressed = 'false';
-    button.title = button.ariaLabel = it ? 'Segui la mia posizione' : 'Follow my location';
+    button.textContent = it ? 'Segui la mia posizione' : 'Follow my location';
   }
   stop();
   button.onclick = () => {
     if (watch !== undefined) return stop();
     if (!navigator.geolocation) return hint(it ? 'Posizione non disponibile. Usa HTTPS.' : 'Location unavailable. Use HTTPS.');
     button.ariaPressed = 'true';
-    button.title = button.ariaLabel = it ? 'Smetti di seguire la mia posizione' : 'Stop following';
+    button.textContent = it ? 'Smetti di seguire la mia posizione' : 'Stop following';
     hint(it ? 'Trascina la mappa per interrompere' : 'Following · drag the map to stop');
     let first = true;
     const id = navigator.geolocation.watchPosition(({ coords }) => {
