@@ -409,8 +409,19 @@ The national geoportal is closed because of the war, the others give no reason. 
 - **Canada, woods**: the best. Polygons with species and shares: Québec (above), [British Columbia](https://catalogue.data.gov.bc.ca/dataset/2ebb35d8-c82f-4a17-9c96-612ac3532d55) (OGL-BC, 6.5 million polygons),
   [Ontario](https://www.arcgis.com/home/item.html?id=9de0dad6f1b3435eb46df8ee49f4ecfd) (OGL-Ontario). The last two are File Geodatabases: convert with `ogr2ogr`. New Brunswick, Yukon and Nova Scotia
   look good too, but the user has to read their licences first (pages with a check for humans).
-- **United States, woods**: national species maps are rasters only (TreeMap 2022, basal area by species; CC0). The importer can read rasters now, if each value is one class.
-- **Inventory plots** need an importer of their own. Québec CC BY 4.0. US FIA is CC0, to be downloaded by the user, with plots moved by up to a mile and up to 20% of the private ones swapped:
+- **United States, woods** (looked at again on 31 December 2026): no national map with outlines, but there are official ones for parts of the country. None is loaded.
+  - **Michigan**, the best start: [stands of the state forests](https://www.arcgis.com/home/item.html?id=eb102ed1dbb84da1ae85989093027709), 159,537 areas, 4.0 million acres, open ground included. Terms: "This dataset is a public
+    record and, as more fully described below, there are no restrictions on the use, reproduction, or distribution of this dataset." `CoverType` has 176 codes: their names are in the MiFI manual, not yet read,
+    so it is not known how many name one species.
+  - **California**: the Forest Service's [Existing Vegetation, Region 5](https://catalog.data.gov/dataset/existing-vegetation-region-5-map-service) (CALVEG), polygons from images of 1998 to 2015. data.gov gives CC0 for it.
+    Its types are partly one species (Douglas fir), partly mixtures ("Mixed Conifer - Fir"). Fields and size not seen, as the server did not answer.
+  - **Minnesota**: [stands of the state forests](https://gisdata.mn.gov/dataset/biota-dnr-forest-inventory), 190,985 areas, of which 145,160 with 3.79 million acres name the main species in words. The best data, but no
+    terms were found with it, and the agency's general licences forbid passing data on or commercial display. Only with a written yes.
+  - **TreeMap 2022** (RDS-2025-0032, 4.5 GB, 30 m, lower 48 states): "can be used without additional permissions or fees". A model that puts the most similar inventory plot on each pixel: good for a region, not for one wood.
+  - Not seen: Washington (RS-FRIS), Wisconsin, and the Forest Service's other regions. Its web sites refuse automated requests (403), so the user would have to download from there.
+- **United States, counts** (31 December 2026): 14.7 million open plant records. Open share by genus: *Acer* 68%, *Quercus* 46%, *Carya* 37%, *Pinus* 26%, *Pseudotsuga* 21%. New York City's street trees are in it three times
+  (1995, 2005, 2015; 1.65 million records): keep only 2015.
+- **Inventory plots** need an importer of their own. Québec CC BY 4.0. US [FIA](https://catalog.data.gov/dataset/forest-inventory-and-analysis-database) is CC0 on data.gov, to be downloaded by the user, with plots moved by up to a mile and up to 20% of the private ones swapped:
   never show them as exact. Canada's MAGPlot is only good to 10 km.
 - **Mexico**: the INFyS inventory is good, but the only terms found allow personal use only. Not without a written answer from CONAFOR. INEGI's map names genera, not species.
 - **Leaves missing** for 281 genera of the US (the first 20 are three quarters of the gap), 566 of Mexico.
