@@ -1,0 +1,762 @@
+{
+ "genus": "Magnolia",
+ "note": "All leaves have smooth edges and leave a ring round the twig. The spring-flowering kinds are hard to tell apart by leaf alone, and gardens are full of hybrids between them: look at them in flower.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Chen & Nooteboom, Notes on Magnoliaceae III: The Magnoliaceae of China (1993)",
+   "url": "https://archive.org/stream/cbarchive_50773_notesonmagnoliaceaeiiimagnolia1993/notesonmagnoliaceaeiiimagnolia1993_djvu.txt"
+  },
+  {
+   "name": "Trees of North Carolina: Magnolia",
+   "url": "https://herbarium.ncsu.edu/tnc/magnolia.htm"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Magnolia × soulangeana",
+   "url": "https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Magnolia × loebneri",
+   "url": "https://plants.ces.ncsu.edu/plants/magnolia-x-loebneri/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Magnolia grandiflora",
+   "url": "https://plants.ces.ncsu.edu/plants/magnolia-grandiflora/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Magnolia kobus",
+   "url": "https://plants.ces.ncsu.edu/plants/magnolia-kobus/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Magnolia acuminata",
+   "url": "https://plants.ces.ncsu.edu/plants/magnolia-acuminata/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Magnolia denudata",
+   "url": "https://plants.ces.ncsu.edu/plants/magnolia-denudata/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Magnolia tripetala",
+   "url": "https://plants.ces.ncsu.edu/plants/magnolia-tripetala/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Magnolia sieboldii",
+   "url": "https://plants.ces.ncsu.edu/plants/magnolia-sieboldii/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Magnolia virginiana",
+   "url": "https://plants.ces.ncsu.edu/plants/magnolia-virginiana/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Magnolia macrophylla",
+   "url": "https://plants.ces.ncsu.edu/plants/magnolia-macrophylla/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Magnolia fraseri",
+   "url": "https://plants.ces.ncsu.edu/plants/magnolia-fraseri/"
+  }
+ ],
+ "species": {
+  "Magnolia × soulangeana": {
+   "shape": "Simple, widest above the middle, 8-15 cm, narrowed to the stalk",
+   "edge": "Smooth edge; short sudden point",
+   "stalk": null,
+   "detail": "Falls in autumn; dark green above, softly hairy below",
+   "fruit": "Cone-like, about 5 cm, knobbly; orange-red seeds",
+   "flower": "Large goblets before the leaves, April; white inside, flushed pink to purple outside, about 9 petals, the outer 3 often shorter",
+   "bark": "Smooth and grey",
+   "other": "The commonest garden magnolia; large shrub or small tree; silky flower buds",
+   "from": [
+    0,
+    4
+   ]
+  },
+  "Magnolia grandiflora": {
+   "shape": "Simple, elliptic to oblong, 12-25 cm, narrowed to the stalk",
+   "edge": "Smooth edge; tip blunt or with a short point",
+   "stalk": "About 2 cm, stout",
+   "detail": "Evergreen, thick and stiff, very glossy above; rusty felt below",
+   "fruit": "Egg-shaped, cone-like, 7-10 cm, with rusty felt; red seeds on threads",
+   "flower": "White cups 15-20 cm or more, strongly scented, from May through the summer",
+   "bark": "Brown to grey, smooth, later with close plates or scales",
+   "other": "Twigs and buds with rusty hairs; the only large evergreen magnolia common in Europe",
+   "from": [
+    0,
+    3,
+    6
+   ]
+  },
+  "Magnolia kobus": {
+   "shape": "Simple, widest above the middle, 6-10 cm (to 15), wedge-shaped towards the stalk",
+   "edge": "Smooth edge; short sudden point",
+   "stalk": "1-1.5 cm",
+   "detail": "Falls in autumn; light green below, hairy on the veins, later almost hairless",
+   "fruit": "Narrow, crooked, 10-12 cm; red seeds",
+   "flower": "White, about 10 cm, before the leaves, April; 6 (to 9) petals and 3 tiny narrow outer ones that soon fall",
+   "bark": "Silvery or brownish grey, rough, ridged on old trunks",
+   "other": "Bruised twigs smell strongly; silky flower buds",
+   "from": [
+    0,
+    7
+   ]
+  },
+  "Magnolia acuminata": {
+   "shape": "Simple, elliptic to egg-shaped, 10-25 cm, widest about the middle; base rounded or pointed",
+   "edge": "Smooth, often wavy edge; short point",
+   "stalk": "2.5-3.5 cm",
+   "detail": "Falls in autumn; light green and softly hairy below",
+   "fruit": "Cone-like, 5-8 cm, like a small cucumber, turning red",
+   "flower": "Greenish yellow, 6-8 cm high, with or after the leaves in May-June, easily overlooked",
+   "bark": "Dark grey-brown, furrowed",
+   "other": "A tall, pyramidal tree; yellow in autumn",
+   "from": [
+    0,
+    8
+   ]
+  },
+  "Magnolia denudata": {
+   "shape": "Simple, widest above the middle, 10-15 cm, narrowed to the stalk",
+   "edge": "Smooth edge; short sudden point",
+   "stalk": null,
+   "detail": "Falls in autumn; light green below, finely hairy, mostly on the veins",
+   "fruit": "Narrow, 8-12 cm, brownish; red seeds",
+   "flower": "Pure white goblets, 12-15 cm, before the leaves, March-April; 9 thick petals all alike",
+   "bark": null,
+   "other": "Young twigs and buds hairy",
+   "from": [
+    0,
+    9
+   ]
+  },
+  "Magnolia tripetala": {
+   "shape": "Simple, very large, 25-60 cm, widest above the middle, narrowed gradually to the stalk; crowded at the twig ends like an umbrella",
+   "edge": "Smooth edge; pointed tip",
+   "stalk": "1.5-3 cm",
+   "detail": "Falls in autumn; pale and hairy below, at least when young",
+   "fruit": "Cone-like, 7-10 cm, pink",
+   "flower": "White, 18-25 cm, unpleasant smell, May-June, after the leaves",
+   "bark": "Thin, smooth and grey",
+   "other": "Hairless twigs and buds",
+   "from": [
+    0,
+    10
+   ]
+  },
+  "Magnolia sieboldii": {
+   "shape": "Simple, broadly elliptic or widest above the middle, 6-15 cm long, 4-9 cm wide",
+   "edge": "Smooth edge; blunt point",
+   "stalk": "1-2 cm, silky when young",
+   "detail": "Falls in autumn; bluish white below with silky hairs along the veins; 6-10 pairs of side veins",
+   "fruit": "Egg-shaped, 3-6 cm, red",
+   "flower": "Nodding white cups, 7-10 cm, scented, with a crimson centre, on a slender stalk of 3-6 cm, May-July, after the leaves",
+   "bark": null,
+   "other": "Large shrub or small tree; young twigs with close-lying hairs",
+   "from": [
+    0,
+    11
+   ]
+  },
+  "Magnolia obovata": {
+   "shape": "Simple, very large, 20-40 cm, widest towards the tip, narrowed rather suddenly at the base; crowded at the twig ends",
+   "edge": "Smooth edge; blunt point",
+   "stalk": "2.5-4 cm",
+   "detail": "Falls in autumn; bluish white and finely hairy below",
+   "fruit": "Long and cone-like, 14-20 cm, bright red",
+   "flower": "Creamy white cups, 14-16 cm, scented, with a crimson centre, May-June, after the leaves",
+   "bark": null,
+   "other": "Purplish, hairless twigs and buds",
+   "from": [
+    0
+   ]
+  },
+  "Magnolia virginiana": {
+   "shape": "Simple, narrowly elliptic to oblong, 7-12 cm (to 20)",
+   "edge": "Smooth edge; tip pointed or blunt",
+   "stalk": "1-2 cm, slender",
+   "detail": "Kept through mild winters; glossy above, strongly bluish or silvery white below; scented when crushed",
+   "fruit": "Cone-like, 4-5 cm, dark red; red seeds on threads",
+   "flower": "White, almost round, 5-7 cm, 9-12 petals, sweetly scented, June-July, with the leaves",
+   "bark": "Thin, smooth, reddish brown to grey",
+   "other": "Often a shrub in Europe",
+   "from": [
+    0,
+    3,
+    12
+   ]
+  },
+  "Magnolia loebneri": {
+   "shape": "Simple, narrow, oblong or widest above the middle, to 15 cm long and 2.5-5 cm wide",
+   "edge": "Smooth edge; pointed tip",
+   "stalk": null,
+   "detail": "Falls in autumn; medium to dark green",
+   "fruit": "Cone-like, turning red in late summer",
+   "flower": "White or pink stars, 10-15 cm, before the leaves, March-April; about 12-15 narrow strap-like petals",
+   "bark": "Smooth and silvery grey",
+   "other": "Garden hybrid of Magnolia kobus and Magnolia stellata",
+   "from": [
+    0,
+    5
+   ]
+  },
+  "Magnolia macrophylla": {
+   "shape": "Simple, gigantic, 30-80 cm, widest above the middle; two ear-shaped lobes at the base beside the stalk",
+   "edge": "Smooth, wavy edge; blunt tip",
+   "stalk": "4-10 cm",
+   "detail": "Falls in autumn; silvery white and finely hairy below",
+   "fruit": "Nearly round, cone-like, hairy, 6-8 cm, rose-red",
+   "flower": "Creamy white cups, 25-30 cm, 6 petals purplish at the base, May-June",
+   "bark": "Thin, smooth, grey-brown",
+   "other": "Twigs and buds with silvery hairs",
+   "from": [
+    0,
+    3,
+    13
+   ]
+  },
+  "Magnolia salicifolia": {
+   "shape": "Simple, narrow, egg- to lance-shaped, 7-12 cm, widest below the middle",
+   "edge": "Smooth edge; long point",
+   "stalk": "1-2 cm, slender",
+   "detail": "Falls in autumn; thin; light green above, bluish white below; about 12 pairs of side veins",
+   "fruit": "Narrow, 4-7 cm",
+   "flower": "White, about 12 cm, before the leaves, April; 6 petals and 3 narrow outer ones half as long",
+   "bark": null,
+   "other": "Slender tree; hairless twigs smell of lemon or aniseed when bruised",
+   "from": [
+    0
+   ]
+  },
+  "Magnolia campbellii": {
+   "shape": "Simple, elliptic to egg-shaped, 10-23 cm (to 33), 4.5-14 cm wide; base rounded, often lopsided",
+   "edge": "Smooth edge; tip rounded or with a short point",
+   "stalk": "2-5 cm",
+   "detail": "Falls in autumn; pale green below, hairless or with scattered hairs; 7-13 pairs of side veins",
+   "fruit": "Hanging, narrow, 8-17 cm",
+   "flower": "Huge, 15-25 cm, pink to crimson or white, before the leaves, February-April; 12-16 petals, the inner ones closed over the centre",
+   "bark": null,
+   "other": "A tall tree of mild, wet gardens; yellowish silky buds",
+   "from": [
+    1,
+    2
+   ]
+  },
+  "Magnolia fraseri": {
+   "shape": "Simple, very large, 20-50 cm, widest above the middle; two ear-shaped lobes at the base beside the stalk; crowded at the twig ends",
+   "edge": "Smooth edge; pointed tip",
+   "stalk": "4-7 cm",
+   "detail": "Falls in autumn; hairless on both sides, paler below",
+   "fruit": "Cone-like, 8-12 cm, rose-red",
+   "flower": "Creamy white, 20-25 cm, scented, May-June",
+   "bark": "Smooth, grey-brown, scaly when old",
+   "other": "Hairless purplish twigs and buds",
+   "from": [
+    0,
+    3,
+    14
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Magnolia × soulangeana",
+   "b": "Magnolia denudata",
+   "differences": [
+    [
+     "flower",
+     "flushed pink to purple outside; the outer 3 petals often shorter",
+     "pure white; 9 petals all alike"
+    ]
+   ]
+  },
+  {
+   "a": "Magnolia × soulangeana",
+   "b": "Magnolia campbellii",
+   "differences": [
+    [
+     "shape",
+     "8-15 cm, widest above the middle",
+     "10-33 cm, widest about the middle, base often lopsided"
+    ],
+    [
+     "flower",
+     "about 9 petals, opening as a goblet",
+     "12-16 petals, 15-25 cm wide, the inner ones closed over the centre"
+    ],
+    [
+     "habit",
+     "large shrub or small tree",
+     "tall tree"
+    ]
+   ]
+  },
+  {
+   "a": "Magnolia × soulangeana",
+   "b": "Magnolia kobus",
+   "differences": [
+    [
+     "shape",
+     "8-15 cm, broad",
+     "mostly 6-10 cm, smaller"
+    ],
+    [
+     "detail",
+     "softly hairy below",
+     "hairy only on the veins, later almost hairless"
+    ],
+    [
+     "flower",
+     "large goblets, flushed pink outside",
+     "white, 6-9 thinner petals, soon wide open"
+    ]
+   ]
+  },
+  {
+   "a": "Magnolia kobus",
+   "b": "Magnolia loebneri",
+   "differences": [
+    [
+     "shape",
+     "widest above the middle, broad",
+     "narrower, 2.5-5 cm wide"
+    ],
+    [
+     "flower",
+     "6 (to 9) petals, and 3 tiny outer ones",
+     "about 12-15 narrow strap-like petals"
+    ]
+   ]
+  },
+  {
+   "a": "Magnolia kobus",
+   "b": "Magnolia salicifolia",
+   "differences": [
+    [
+     "shape",
+     "widest above the middle",
+     "narrow, widest below the middle"
+    ],
+    [
+     "edge",
+     "short sudden point",
+     "long point"
+    ],
+    [
+     "detail",
+     "light green below",
+     "bluish white below"
+    ],
+    [
+     "twig",
+     "strong resinous smell when bruised",
+     "smell of lemon or aniseed when bruised"
+    ]
+   ]
+  },
+  {
+   "a": "Magnolia kobus",
+   "b": "Magnolia denudata",
+   "differences": [
+    [
+     "shape",
+     "6-10 cm (to 15)",
+     "10-15 cm"
+    ],
+    [
+     "flower",
+     "6 (to 9) petals, and 3 tiny outer ones",
+     "9 thick petals all alike"
+    ]
+   ]
+  },
+  {
+   "a": "Magnolia tripetala",
+   "b": "Magnolia obovata",
+   "differences": [
+    [
+     "shape",
+     "narrowed gradually to the stalk",
+     "widest towards the tip, narrowed rather suddenly at the base"
+    ],
+    [
+     "edge",
+     "pointed tip",
+     "blunt point"
+    ],
+    [
+     "detail",
+     "pale green below",
+     "bluish white below"
+    ],
+    [
+     "fruit",
+     "7-10 cm, pink",
+     "14-20 cm, bright red"
+    ],
+    [
+     "flower",
+     "unpleasant smell",
+     "sweetly scented, crimson centre"
+    ]
+   ]
+  },
+  {
+   "a": "Magnolia macrophylla",
+   "b": "Magnolia fraseri",
+   "differences": [
+    [
+     "shape",
+     "30-80 cm",
+     "20-50 cm"
+    ],
+    [
+     "edge",
+     "blunt tip",
+     "pointed tip"
+    ],
+    [
+     "detail",
+     "silvery white and hairy below",
+     "hairless and green below"
+    ],
+    [
+     "fruit",
+     "nearly round, hairy",
+     "longer, hairless"
+    ],
+    [
+     "bud",
+     "silvery and hairy",
+     "hairless, purplish"
+    ]
+   ]
+  },
+  {
+   "a": "Magnolia tripetala",
+   "b": "Magnolia fraseri",
+   "differences": [
+    [
+     "shape",
+     "narrowed to the stalk, without ears",
+     "two ear-shaped lobes beside the stalk"
+    ],
+    [
+     "stalk",
+     "1.5-3 cm",
+     "4-7 cm"
+    ],
+    [
+     "detail",
+     "hairy below when young",
+     "hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Magnolia grandiflora",
+   "b": "Magnolia virginiana",
+   "differences": [
+    [
+     "shape",
+     "12-25 cm",
+     "7-12 cm (to 20)"
+    ],
+    [
+     "detail",
+     "thick and stiff, rusty felt below",
+     "thinner, silvery white below"
+    ],
+    [
+     "fruit",
+     "7-10 cm, with rusty felt",
+     "4-5 cm, dark red"
+    ],
+    [
+     "flower",
+     "15-20 cm or more",
+     "5-7 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Magnolia grandiflora",
+   "b": "Prunus laurocerasus",
+   "differences": [
+    [
+     "shape",
+     "12-25 cm",
+     "5-15 cm (to 25 in garden forms)"
+    ],
+    [
+     "stalk",
+     "about 2 cm",
+     "0.5-1 cm"
+    ],
+    [
+     "detail",
+     "rusty felt below",
+     "green below, with flat glands near the stalk; almond smell when crushed"
+    ],
+    [
+     "fruit",
+     "cone-like, 7-10 cm",
+     "small black cherries in upright spikes"
+    ],
+    [
+     "flower",
+     "single white cups, 15-20 cm or more",
+     "tiny, in upright spikes"
+    ],
+    [
+     "twig",
+     "ring round the twig at each leaf",
+     "no such ring"
+    ]
+   ]
+  },
+  {
+   "a": "Magnolia grandiflora",
+   "b": "Ficus macrophylla",
+   "differences": [
+    [
+     "stalk",
+     "about 2 cm",
+     "5-10 cm"
+    ],
+    [
+     "detail",
+     "rusty felt below; no milky sap",
+     "rusty scales below; milky sap when broken"
+    ],
+    [
+     "fruit",
+     "cone-like, 7-10 cm",
+     "round figs, 2-2.5 cm"
+    ],
+    [
+     "habit",
+     "ordinary trunk",
+     "huge trunk with buttresses"
+    ]
+   ]
+  },
+  {
+   "a": "Magnolia acuminata",
+   "b": "Magnolia tripetala",
+   "differences": [
+    [
+     "shape",
+     "10-25 cm, along the twig",
+     "25-60 cm, crowded at the twig ends"
+    ],
+    [
+     "fruit",
+     "5-8 cm",
+     "7-10 cm"
+    ],
+    [
+     "flower",
+     "greenish yellow, 6-8 cm high",
+     "white, 18-25 cm wide"
+    ],
+    [
+     "bark",
+     "furrowed",
+     "smooth and grey"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves evergreen, thick and stiff, with rusty felt below",
+    [
+     "Magnolia grandiflora"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves thinner, without rusty felt, falling in autumn or in a hard winter",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaf base with two ear-shaped lobes beside the stalk",
+    "3"
+   ],
+   [
+    "shape",
+    "Leaf base wedge-shaped or rounded, without ears",
+    "4"
+   ]
+  ],
+  "3": [
+   [
+    "detail",
+    "Underside silvery white and hairy; winter buds hairy",
+    [
+     "Magnolia macrophylla"
+    ]
+   ],
+   [
+    "detail",
+    "Underside green and hairless; winter buds hairless",
+    [
+     "Magnolia fraseri"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Leaves mostly over 25 cm, crowded at the twig ends like an umbrella",
+    "5"
+   ],
+   [
+    "shape",
+    "Leaves mostly under 25 cm, spread along the twig",
+    "6"
+   ]
+  ],
+  "5": [
+   [
+    "shape",
+    "Leaf narrowed gradually to the stalk, tip pointed; pale green below",
+    [
+     "Magnolia tripetala"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf widest near its blunt tip, narrowed rather suddenly at the base; bluish white below",
+    [
+     "Magnolia obovata"
+    ]
+   ]
+  ],
+  "6": [
+   [
+    "detail",
+    "Underside bluish or silvery white",
+    "7"
+   ],
+   [
+    "detail",
+    "Underside green or pale green",
+    "9"
+   ]
+  ],
+  "7": [
+   [
+    "shape",
+    "Leaf broad, 4-9 cm wide, with a blunt point; young stalk silky",
+    [
+     "Magnolia sieboldii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf narrow, several times longer than wide; stalk hairless",
+    "8"
+   ]
+  ],
+  "8": [
+   [
+    "detail",
+    "Leaf glossy above, widest about the middle; flowers in summer, with the leaves",
+    [
+     "Magnolia virginiana"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf thin and dull, widest below the middle, long-pointed; flowers in spring, before the leaves",
+    [
+     "Magnolia salicifolia"
+    ]
+   ]
+  ],
+  "9": [
+   [
+    "shape",
+    "Leaf widest about the middle or below it, base rounded, often over 15 cm long",
+    "10"
+   ],
+   [
+    "shape",
+    "Leaf clearly widest above the middle, narrowed to the stalk, seldom over 15 cm long",
+    "11"
+   ]
+  ],
+  "10": [
+   [
+    "flower",
+    "Flowers greenish yellow, 6-8 cm high, among the leaves in May-June",
+    [
+     "Magnolia acuminata"
+    ]
+   ],
+   [
+    "flower",
+    "Flowers pink, red or white, 15-25 cm wide, before the leaves in February-April",
+    [
+     "Magnolia campbellii"
+    ]
+   ]
+  ],
+  "11": [
+   [
+    "flower",
+    "Flowers white or pink, with thin petals that soon spread wide open, like a star",
+    "12"
+   ],
+   [
+    "flower",
+    "Flowers large goblets of about 9 broad, thick petals",
+    "13"
+   ]
+  ],
+  "12": [
+   [
+    "flower",
+    "6 (to 9) petals, and 3 tiny narrow ones outside them",
+    [
+     "Magnolia kobus"
+    ]
+   ],
+   [
+    "flower",
+    "About 12-15 narrow, strap-like petals",
+    [
+     "Magnolia loebneri"
+    ]
+   ]
+  ],
+  "13": [
+   [
+    "flower",
+    "Petals flushed pink to purple outside, at least near the base",
+    [
+     "Magnolia × soulangeana"
+    ]
+   ],
+   [
+    "flower",
+    "Petals pure white, all alike",
+    [
+     "Magnolia denudata"
+    ]
+   ]
+  ]
+ }
+}

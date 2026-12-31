@@ -1,0 +1,99 @@
+{
+ "genus": "Jacaranda",
+ "note": null,
+ "sources": [
+  {
+   "name": "Flora of New South Wales (PlantNET): Jacaranda mimosifolia",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Jacaranda~mimosifolia"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Jacaranda mimosifolia",
+   "url": "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/"
+  }
+ ],
+ "species": {
+  "Jacaranda mimosifolia": {
+   "shape": "Twice divided, like a fern, in facing pairs, 15-33 cm (more on young trees); 10-20 pairs of side parts with 12-24 pairs of tiny leaflets",
+   "edge": "Leaflets 3-12 mm long and 1-4 mm wide, smooth edge, pointed tip",
+   "stalk": "Leaflets without stalks",
+   "detail": "Each side part ends in a single, larger leaflet",
+   "fruit": "Flat, round, woody, red-brown disc, up to 8 cm, splitting in two; winged seeds",
+   "flower": "Blue-purple tubes with a whitish throat, 2-5 cm, in big bunches, in late spring on the almost bare tree",
+   "bark": "Rough, dark grey, with fine cracks along the trunk",
+   "other": "Only in frost-free places, mostly round the Mediterranean",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Jacaranda mimosifolia",
+   "b": "Albizia julibrissin",
+   "differences": [
+    [
+     "shape",
+     "leaves in facing pairs; side parts end in a single leaflet",
+     "leaves one by one; side parts end in a pair of leaflets"
+    ],
+    [
+     "edge",
+     "leaflets even-sided, midrib in the middle",
+     "leaflets lopsided, midrib close to one edge"
+    ],
+    [
+     "detail",
+     "leaflets stay open at night",
+     "leaflets fold up at night"
+    ],
+    [
+     "fruit",
+     "flat, round, woody disc",
+     "flat, papery, straw-coloured pod"
+    ],
+    [
+     "flower",
+     "blue-purple tubes, late spring",
+     "pink silky brushes, summer"
+    ],
+    [
+     "bark",
+     "rough, finely cracked",
+     "rather smooth"
+    ]
+   ]
+  },
+  {
+   "a": "Jacaranda mimosifolia",
+   "b": "Gleditsia triacanthos",
+   "differences": [
+    [
+     "shape",
+     "leaves in facing pairs, always twice divided",
+     "leaves one by one or in tufts, once or twice divided"
+    ],
+    [
+     "edge",
+     "leaflets with smooth edge, pointed",
+     "leaflets with tiny blunt teeth, blunt"
+    ],
+    [
+     "fruit",
+     "flat, round, woody disc",
+     "long, flat, twisted brown pod"
+    ],
+    [
+     "flower",
+     "large, blue-purple",
+     "tiny, greenish"
+    ],
+    [
+     "twig",
+     "no thorns",
+     "often with branched thorns"
+    ]
+   ]
+  }
+ ]
+}

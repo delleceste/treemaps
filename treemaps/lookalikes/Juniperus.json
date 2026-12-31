@@ -1,0 +1,1011 @@
+{
+  "genus": "Juniperus",
+  "note": "Young junipers of every kind have only needles: choose a twig from the upper part of a grown plant. Berries tell more than leaves, but only female plants bear them. J. oxycedrus and J. deltoides look nearly alike, and older records name both J. oxycedrus; in Italy both may occur.",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+      "url": "https://archive.org/details/treesshrubshardy01beanrich"
+    },
+    {
+      "name": "Adams 2014, Morphological comparison and key to Juniperus deltoides and J. oxycedrus, Phytologia 96",
+      "url": "https://archive.org/details/biostor-175866"
+    },
+    {
+      "name": "Adams 2004, Juniperus deltoides, a new species, Phytologia 86",
+      "url": "https://archive.org/details/biostor-131751"
+    }
+  ],
+  "species": {
+    "Juniperus communis": {
+      "shape": "Needles only, in whorls of three, about 1-1.5 cm (4-8 mm in the flat mountain form), standing out from the twig",
+      "edge": "Tapering from the base to a spiny point",
+      "stalk": "No stalk: jointed to the twig, does not run down it",
+      "detail": "One broad white band on the upper side, wider than the green edges, at most split near the base; green and keeled below",
+      "fruit": "Berry 5-6 mm, round or slightly longer, green, then blue-black with a waxy bloom; ripe in the 2nd or 3rd year; mostly 3 seeds",
+      "flower": "Male cones yellow, single between the needles",
+      "bark": "Red-brown, coming off in papery shreds",
+      "other": "Column, bush or, on high mountains, a flat mat",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Juniperus oxycedrus": {
+      "shape": "Needles only, in whorls of three, 1.2-2 cm long, 1-1.5 mm wide, spreading stiffly",
+      "edge": "Widest in the middle, narrower at the base, tapering to a long spine; very prickly",
+      "stalk": "No stalk: jointed to the twig, does not run down it",
+      "detail": "Two white bands above, sunk into the needle, with the green midrib standing up between them; green and keeled below",
+      "fruit": "Berry 6-12 mm, round, smooth, shining red-brown, with little or no bloom; ripe in the second year; mostly 3 seeds",
+      "flower": "Male cones small, single between the needles",
+      "bark": null,
+      "other": "Bush or small round-topped tree of the western Mediterranean",
+      "from": [
+        0,
+        1,
+        3
+      ]
+    },
+    "Juniperus deltoides": {
+      "shape": "Needles only, in whorls of three, like those of J. oxycedrus but on average shorter and broader",
+      "edge": "Base as wide as the middle or wider, so the needle is a long triangle; tapers to a spine",
+      "stalk": "No stalk: jointed to the twig, does not run down it",
+      "detail": "Two white bands above, level with the surface, so the upper side is flat or slightly hollow",
+      "fruit": "Berry round, dark red when ripe; tips of the scales stick out as small bumps, often with a pale bloom; mostly 3 seeds",
+      "flower": null,
+      "bark": null,
+      "other": "Bush or small, rather pyramidal tree from Italy eastwards",
+      "from": [
+        3,
+        4
+      ]
+    },
+    "Juniperus macrocarpa": {
+      "shape": "Needles only, in whorls of three, 1.8-2.5 cm long, about 2 mm wide, spreading",
+      "edge": "Tapering all the way from the base to a sharp point",
+      "stalk": "No stalk: jointed to the twig, does not run down it",
+      "detail": "Two white bands above with a green midrib between them",
+      "fruit": "Large berry 1.2-1.5 cm, round or narrowed at the base, blue-bloomy, then purple-brown",
+      "flower": null,
+      "bark": null,
+      "other": "Dense bush or small tree on dunes and sandy coasts of the Mediterranean",
+      "from": [
+        0,
+        1
+      ]
+    },
+    "Juniperus phoenicea": {
+      "shape": "Tiny scales about 1 mm, in pairs or threes, on round cord-like twigs; needles only on young plants or a few twigs",
+      "edge": "Blunt tips, pressed tightly to the twig",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Dark or bluish green; a furrow on the back; edge very finely toothed under a lens",
+      "fruit": "Round berry about 8 mm, shining yellow to red-brown, no bloom, dry and fibrous; 3-9 seeds; ripe in the second year",
+      "flower": "Male and female mostly on the same plant",
+      "bark": "Shreds in strips",
+      "other": "Bush or small pyramidal tree on dry rocky hills",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Juniperus turbinata": {
+      "shape": "Tiny scales about 1 mm, in pairs or threes, on round cord-like twigs, as in J. phoenicea",
+      "edge": "Blunt tips, pressed tightly to the twig",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "As in J. phoenicea; the leaves alone hardly tell them apart",
+      "fruit": "Berry egg- or top-shaped, yellowish to red-brown; seeds deeply furrowed",
+      "flower": null,
+      "bark": null,
+      "other": "Mostly on coasts and dunes of the Mediterranean",
+      "from": [
+        1,
+        2
+      ]
+    },
+    "Juniperus thurifera": {
+      "shape": "Tiny scales about 1.5 mm, always in pairs, on slender four-sided twigs that branch in one plane, as flat sprays; often some needles of 3-4 mm in pairs",
+      "edge": "Pointed, tips free",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Grey-green; a glandular pit or furrow on the back; needles white above with a green midrib",
+      "fruit": "Round berry about 8 mm, dark blue with a slight bloom; 2-4 seeds; ripe in the second year",
+      "flower": "Male and female on different trees",
+      "bark": null,
+      "other": "Real tree of dry plateaus in Spain, the French Alps and Corsica",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Juniperus brevifolia": {
+      "shape": "Needles only, in whorls of three, short, mostly under 1 cm, very dense",
+      "edge": "Rounded or short-pointed tip, hardly prickly",
+      "stalk": "No stalk: jointed to the twig, does not run down it",
+      "detail": "Two broad white bands above, divided by a narrow green midrib: the foliage looks silvery",
+      "fruit": "Round berry, dark red-brown; 3 seeds",
+      "flower": null,
+      "bark": null,
+      "other": "Wild only in the Azores",
+      "from": [
+        1
+      ]
+    },
+    "Juniperus virginiana": {
+      "shape": "Tiny scales about 1.5-2 mm in four rows on slender four-sided twigs; often also needles of 5-6 mm, mostly in pairs",
+      "edge": "Pointed, tips slightly free",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Green to grey-green, often bronze in winter; a gland on the back of the scale; needles white above",
+      "fruit": "Small berry 5-6 mm, round to egg-shaped, blue with bloom, ripe in its first autumn; 1-2 seeds",
+      "flower": "Male and female mostly on different trees",
+      "bark": "Red-brown, peeling in long loose strips",
+      "other": "Pyramid when young; the commonest tree juniper of parks",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Juniperus chinensis": {
+      "shape": "Usually both kinds on one plant: tiny scales about 1.5 mm in pairs, and prickly needles of about 8 mm, mostly in threes",
+      "edge": "Scales blunt, pressed to the twig; needles spiny",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Scales green with a paler edge; needles with 2 white bands above",
+      "fruit": "Berry 6-8 mm, round or top-shaped, brown under a thick whitish bloom; ripe in the second year; 2-3 seeds",
+      "flower": "Male cones yellow, many, in early spring",
+      "bark": null,
+      "other": "Many garden forms, from columns to low bushes",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Juniperus × pfitzeriana": {
+      "shape": "Mostly tiny scales, with some needles, on slender twigs with nodding tips",
+      "edge": "Scales more or less blunt",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Grey-green to blue-green; golden in many garden forms",
+      "fruit": null,
+      "flower": null,
+      "bark": null,
+      "other": "Hybrid of J. chinensis and J. sabina: a wide shrub, usually without a leading shoot, branches rising at an angle",
+      "from": [
+        0
+      ]
+    },
+    "Juniperus excelsa": {
+      "shape": "Tiny scales about 1 mm in pairs, on very slender twigs, less than 1 mm thick; needles of 5-6 mm rare on grown trees",
+      "edge": "Pointed, tips curved inwards, pressed to the twig",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Green to grey-green; a gland or furrow on the back",
+      "fruit": "Round berry about 8 mm, dark purple-brown with a blue bloom; 4-6 seeds",
+      "flower": null,
+      "bark": "Grey to brown, peeling in strips",
+      "other": "Narrow pyramidal tree of the southern Balkans and Turkey; a blue form with needles only is grown in gardens",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Juniperus foetidissima": {
+      "shape": "Scales in pairs on thick, clearly four-sided twigs",
+      "edge": "Pointed to long-pointed, only loosely pressed to the twig",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Foul smell when the twigs are crushed",
+      "fruit": "Round or oval berry 6-12 mm, dark brown to almost black, bloomy; 1-3 seeds",
+      "flower": null,
+      "bark": null,
+      "other": "Tree of the mountains of Greece, the southern Balkans and Turkey",
+      "from": [
+        0
+      ]
+    },
+    "Juniperus scopulorum": {
+      "shape": "Tiny scales in four rows, much like J. virginiana, but on stouter twigs",
+      "edge": "Pointed",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Often blue-grey, above all in garden forms; a clear glandular pit on the back",
+      "fruit": "Round berry about 6 mm or a little more, blue with bloom, ripe only in the second year; mostly 2 seeds",
+      "flower": "Male cones with about 6 stamens, half as many as J. virginiana",
+      "bark": null,
+      "other": "Often several stems from near the base; narrow blue columns in gardens",
+      "from": [
+        0,
+        1
+      ]
+    },
+    "Juniperus drupacea": {
+      "shape": "Needles only, in whorls of three, 1.5-2.5 cm long and 3-4 mm wide: the largest of all junipers",
+      "edge": "Stiff, sharply pointed, widest near the base",
+      "stalk": "No stalk: the base runs down the twig to the next whorl",
+      "detail": "Two white bands above, separated by a broad green midrib; green below",
+      "fruit": "Berry 2-2.5 cm, brown or bluish with bloom; the seeds are joined in one hard stone",
+      "flower": null,
+      "bark": null,
+      "other": "Narrow column in parks; wild in southern Greece and the Near East",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Juniperus rigida": {
+      "shape": "Needles only, in whorls of three, 1.2-2.5 cm long and only about 1 mm wide, on hanging twigs",
+      "edge": "Tapering from the middle to a very sharp, spiny point",
+      "stalk": "No stalk: jointed to the twig, does not run down it",
+      "detail": "Deep groove above with one narrow white band, not wider than the green edges; bright green and keeled below",
+      "fruit": "Berry 6-8 mm, round, brownish black with bloom, later slightly shining; 1-3 seeds; ripe in the second year",
+      "flower": null,
+      "bark": "Thin and scaly, furrowed on old trees",
+      "other": "Small, graceful tree",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Juniperus cedrus": {
+      "shape": "Needles only, in whorls of three, about 1-1.6 cm, dense, pointing forwards on slender three-sided hanging twigs",
+      "edge": "Narrow, pointed",
+      "stalk": "No stalk: jointed to the twig, does not run down it",
+      "detail": "Two white bands above, each about twice as wide as the green midrib between them; twigs bluish",
+      "fruit": "Round berry about 1 cm, red-brown with bloom",
+      "flower": null,
+      "bark": null,
+      "other": "Tree of the high mountains of the Canary Islands",
+      "from": [
+        1,
+        2
+      ]
+    },
+    "Juniperus recurva": {
+      "shape": "Needles only, in whorls of three, short, 3-6 mm, pointing forwards and overlapping so that they hide the twig",
+      "edge": "Sharp, horny point",
+      "stalk": "No stalk: the base runs down the twig",
+      "detail": "Dull grey-green outside with a groove, whitish inside; dead brown needles stay on the twigs",
+      "fruit": "Egg-shaped berry 8-10 mm, dark purple-brown, with a single seed; ripe in the second year",
+      "flower": "Male and female on the same tree",
+      "bark": "Brown to grey-brown, peeling in thin flakes or strips",
+      "other": "Weeping twigs, curved branches",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Juniperus communis",
+      "b": "Juniperus oxycedrus",
+      "differences": [
+        [
+          "edge",
+          "widest at the base",
+          "widest in the middle, narrower at the base; very prickly"
+        ],
+        [
+          "detail",
+          "one white band above",
+          "two white bands above, divided by a green midrib"
+        ],
+        [
+          "fruit",
+          "5-6 mm, blue-black with bloom",
+          "6-12 mm, shining red-brown"
+        ],
+        [
+          "place",
+          "all Europe, only on mountains in the south",
+          "dry hills of the Mediterranean"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus communis",
+      "b": "Juniperus deltoides",
+      "differences": [
+        [
+          "detail",
+          "one white band above",
+          "two white bands above, divided by a green midrib"
+        ],
+        [
+          "fruit",
+          "5-6 mm, blue-black with bloom",
+          "larger, dark red, with small bumps at the scale tips"
+        ],
+        [
+          "place",
+          "all Europe, only on mountains in the south",
+          "dry hills from Italy eastwards"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus oxycedrus",
+      "b": "Juniperus deltoides",
+      "differences": [
+        [
+          "shape",
+          "needles on average longer and narrower",
+          "needles on average shorter and broader"
+        ],
+        [
+          "edge",
+          "needle narrows towards its base",
+          "base as wide as the middle or wider"
+        ],
+        [
+          "detail",
+          "white bands sunk, midrib standing up",
+          "white bands level, upper side flat"
+        ],
+        [
+          "fruit",
+          "smooth, no bloom",
+          "small bumps at the scale tips, often with bloom"
+        ],
+        [
+          "habit",
+          "round-topped",
+          "more pyramidal"
+        ],
+        [
+          "place",
+          "west: Portugal, Spain, France, to western Italy",
+          "east: Italy, the Balkans, Turkey"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus oxycedrus",
+      "b": "Juniperus macrocarpa",
+      "differences": [
+        [
+          "shape",
+          "1.2-2 cm long, 1-1.5 mm wide",
+          "1.8-2.5 cm long, about 2 mm wide"
+        ],
+        [
+          "edge",
+          "widest in the middle",
+          "widest at the base"
+        ],
+        [
+          "fruit",
+          "6-12 mm, shining red-brown",
+          "1.2-1.5 cm, blue-bloomy, then purple-brown"
+        ],
+        [
+          "place",
+          "dry hills and woods",
+          "dunes and sandy coasts"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus deltoides",
+      "b": "Juniperus macrocarpa",
+      "differences": [
+        [
+          "shape",
+          "needles mostly under 2 cm",
+          "needles 1.8-2.5 cm, about 2 mm wide"
+        ],
+        [
+          "fruit",
+          "about 1 cm or less, dark red",
+          "1.2-1.5 cm, blue-bloomy, then purple-brown"
+        ],
+        [
+          "place",
+          "dry hills and woods",
+          "dunes and sandy coasts"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus phoenicea",
+      "b": "Juniperus turbinata",
+      "differences": [
+        [
+          "fruit",
+          "round, about 8 mm",
+          "egg- or top-shaped; seeds deeply furrowed"
+        ],
+        [
+          "place",
+          "rocky hills, also inland",
+          "mostly coasts and dunes"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus phoenicea",
+      "b": "Cupressus sempervirens",
+      "differences": [
+        [
+          "shape",
+          "scales in pairs or threes; often a few needles on young plants",
+          "scales always in pairs, four equal rows"
+        ],
+        [
+          "detail",
+          "strong juniper smell; edge finely toothed under a lens",
+          "smell of cypress resin"
+        ],
+        [
+          "fruit",
+          "fleshy, then fibrous berry about 8 mm, yellow to red-brown",
+          "woody cone 2-3 cm that opens in cracks"
+        ],
+        [
+          "habit",
+          "bush or small tree",
+          "tall tree, column or broad"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus phoenicea",
+      "b": "Juniperus thurifera",
+      "differences": [
+        [
+          "shape",
+          "round twigs, scales in pairs or threes",
+          "four-sided twigs in flat sprays, scales always in pairs"
+        ],
+        [
+          "edge",
+          "blunt, tight on the twig",
+          "pointed, tips free"
+        ],
+        [
+          "fruit",
+          "yellow to red-brown, 3-9 seeds",
+          "dark blue, 2-4 seeds"
+        ],
+        [
+          "habit",
+          "bush or small tree",
+          "real tree"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus virginiana",
+      "b": "Juniperus chinensis",
+      "differences": [
+        [
+          "edge",
+          "scales pointed, tips slightly free",
+          "scales blunt, pressed to the twig"
+        ],
+        [
+          "detail",
+          "needles mostly in pairs",
+          "needles mostly in threes"
+        ],
+        [
+          "fruit",
+          "5-6 mm, blue, ripe in the first autumn, 1-2 seeds",
+          "6-8 mm, brown under thick whitish bloom, second year, 2-3 seeds"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus virginiana",
+      "b": "Juniperus scopulorum",
+      "differences": [
+        [
+          "shape",
+          "slender twigs",
+          "stouter twigs"
+        ],
+        [
+          "fruit",
+          "5-6 mm, ripe in the first autumn",
+          "slightly larger, ripe in the second year"
+        ],
+        [
+          "habit",
+          "one trunk",
+          "often several stems from near the base"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus chinensis",
+      "b": "Juniperus × pfitzeriana",
+      "differences": [
+        [
+          "shape",
+          "scales and many prickly needles",
+          "mostly scales, twigs with nodding tips"
+        ],
+        [
+          "habit",
+          "tree, column or bush with a leading shoot",
+          "wide shrub without a leading shoot"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus thurifera",
+      "b": "Juniperus excelsa",
+      "differences": [
+        [
+          "shape",
+          "twigs branch in one plane, as flat sprays",
+          "twigs very slender, branching in all directions"
+        ],
+        [
+          "edge",
+          "tips free",
+          "tips curved inwards, pressed to the twig"
+        ],
+        [
+          "fruit",
+          "dark blue, 2-4 seeds",
+          "dark purple-brown with blue bloom, 4-6 seeds"
+        ],
+        [
+          "place",
+          "Spain, France, Corsica",
+          "southern Balkans, Turkey"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus excelsa",
+      "b": "Juniperus foetidissima",
+      "differences": [
+        [
+          "shape",
+          "very slender twigs, less than 1 mm",
+          "thick, clearly four-sided twigs"
+        ],
+        [
+          "edge",
+          "tips pressed to the twig",
+          "long tips, only loosely pressed"
+        ],
+        [
+          "detail",
+          "juniper smell",
+          "foul smell when crushed"
+        ],
+        [
+          "fruit",
+          "4-6 seeds",
+          "1-3 seeds"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus virginiana",
+      "b": "Juniperus excelsa",
+      "differences": [
+        [
+          "edge",
+          "tips slightly free",
+          "tips curved inwards, pressed to the twig"
+        ],
+        [
+          "fruit",
+          "5-6 mm, blue, 1-2 seeds",
+          "about 8 mm, dark purple-brown with bloom, 4-6 seeds"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus communis",
+      "b": "Juniperus rigida",
+      "differences": [
+        [
+          "shape",
+          "about 1-1.5 cm, up to 2 mm wide",
+          "1.2-2.5 cm, only about 1 mm wide"
+        ],
+        [
+          "edge",
+          "widest at the base",
+          "widest in the middle"
+        ],
+        [
+          "detail",
+          "shallow hollow with a white band wider than the green edges",
+          "deep groove with a white band not wider than the green edges"
+        ],
+        [
+          "habit",
+          "twigs upright or spreading",
+          "twigs hang"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus drupacea",
+      "b": "Juniperus macrocarpa",
+      "differences": [
+        [
+          "shape",
+          "needles 3-4 mm wide",
+          "needles about 2 mm wide"
+        ],
+        [
+          "stalk",
+          "base runs down the twig",
+          "jointed, does not run down the twig"
+        ],
+        [
+          "fruit",
+          "2-2.5 cm, seeds joined in one stone",
+          "1.2-1.5 cm, seeds separate"
+        ],
+        [
+          "habit",
+          "narrow column in parks",
+          "dense bush on the coast"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus communis",
+      "b": "Juniperus drupacea",
+      "differences": [
+        [
+          "shape",
+          "needles 1-2 mm wide",
+          "needles 3-4 mm wide"
+        ],
+        [
+          "stalk",
+          "jointed, does not run down the twig",
+          "base runs down the twig"
+        ],
+        [
+          "detail",
+          "one white band above",
+          "two white bands with a broad green midrib"
+        ],
+        [
+          "fruit",
+          "5-6 mm",
+          "2-2.5 cm"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus cedrus",
+      "b": "Juniperus oxycedrus",
+      "differences": [
+        [
+          "shape",
+          "dense, pointing forwards, on hanging twigs",
+          "spreading stiffly"
+        ],
+        [
+          "detail",
+          "white bands about twice as wide as the midrib",
+          "white bands narrower, only as wide as the green edges"
+        ],
+        [
+          "habit",
+          "can be a large tree",
+          "bush or small tree"
+        ],
+        [
+          "place",
+          "high mountains of the Canary Islands",
+          "western Mediterranean"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus brevifolia",
+      "b": "Juniperus communis",
+      "differences": [
+        [
+          "shape",
+          "mostly under 1 cm, very dense",
+          "about 1-1.5 cm"
+        ],
+        [
+          "edge",
+          "rounded or short tip, hardly prickly",
+          "long spiny point"
+        ],
+        [
+          "detail",
+          "two broad white bands above",
+          "one white band above"
+        ],
+        [
+          "fruit",
+          "dark red-brown",
+          "blue-black"
+        ],
+        [
+          "place",
+          "only the Azores, where it is the wild juniper",
+          "mainland Europe and other islands"
+        ]
+      ]
+    },
+    {
+      "a": "Juniperus recurva",
+      "b": "Juniperus rigida",
+      "differences": [
+        [
+          "shape",
+          "3-6 mm, pressed forwards, hiding the twig",
+          "1.2-2.5 cm, standing out"
+        ],
+        [
+          "detail",
+          "dull grey-green, brown dead needles stay",
+          "bright green, deeply grooved above"
+        ],
+        [
+          "fruit",
+          "egg-shaped, one seed",
+          "round, 1-3 seeds"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "shape",
+        "Grown plants have only needles, in whorls of three",
+        "2"
+      ],
+      [
+        "shape",
+        "Most twigs are covered with tiny scales, sometimes with a few needles too",
+        "9"
+      ]
+    ],
+    "2": [
+      [
+        "shape",
+        "Needles 3-6 mm, pointing forwards and overlapping so that they hide the hanging twig",
+        [
+          "Juniperus recurva"
+        ]
+      ],
+      [
+        "shape",
+        "Needles stand away from the twig, which can be seen between them",
+        "3"
+      ]
+    ],
+    "3": [
+      [
+        "detail",
+        "One white band on the upper side of the needle, at most split near the base",
+        "4"
+      ],
+      [
+        "detail",
+        "Two white bands on the upper side, divided by a green midrib",
+        "5"
+      ]
+    ],
+    "4": [
+      [
+        "detail",
+        "Upper side a shallow hollow; white band wider than the green edges",
+        [
+          "Juniperus communis"
+        ]
+      ],
+      [
+        "detail",
+        "Upper side a deep groove; needle about 1 mm wide, white band not wider than the green edges",
+        [
+          "Juniperus rigida"
+        ]
+      ]
+    ],
+    "5": [
+      [
+        "shape",
+        "Needles 3-4 mm wide, their bases running down the twig",
+        [
+          "Juniperus drupacea"
+        ]
+      ],
+      [
+        "shape",
+        "Needles at most about 2 mm wide, jointed at the base and not running down the twig",
+        "6"
+      ]
+    ],
+    "6": [
+      [
+        "shape",
+        "Needles short, mostly under 1 cm, with a rounded or short tip (Azores)",
+        [
+          "Juniperus brevifolia"
+        ]
+      ],
+      [
+        "shape",
+        "Needles mostly over 1 cm, with a sharp tip",
+        "7"
+      ]
+    ],
+    "7": [
+      [
+        "shape",
+        "Needles 1.8-2.5 cm long and about 2 mm wide; berries 1.2 cm or more, blue-bloomy to purple-brown; sandy coasts",
+        [
+          "Juniperus macrocarpa"
+        ]
+      ],
+      [
+        "shape",
+        "Needles mostly 1-2 cm long; berries at most about 1.2 cm, red to red-brown",
+        "8"
+      ]
+    ],
+    "8": [
+      [
+        "shape",
+        "Needles dense, pointing forwards on slender hanging twigs (mountains of the Canary Islands)",
+        [
+          "Juniperus cedrus"
+        ]
+      ],
+      [
+        "shape",
+        "Needles spreading stiffly from the twig",
+        "8b"
+      ]
+    ],
+    "8b": [
+      [
+        "edge",
+        "Needle narrower at its base than in the middle; white bands sunk, midrib standing up",
+        [
+          "Juniperus oxycedrus"
+        ]
+      ],
+      [
+        "edge",
+        "Needle as wide at its base as in the middle or wider; upper side flat",
+        [
+          "Juniperus deltoides"
+        ]
+      ]
+    ],
+    "9": [
+      [
+        "edge",
+        "Scales blunt, pressed tightly to the twig",
+        "10"
+      ],
+      [
+        "edge",
+        "Scales pointed",
+        "12"
+      ]
+    ],
+    "10": [
+      [
+        "detail",
+        "Hardly any needles on grown plants; ripe berries yellow to red-brown, without bloom",
+        "11"
+      ],
+      [
+        "detail",
+        "Usually prickly needles as well as scales; berries, if any, with a whitish or blue bloom",
+        "11b"
+      ]
+    ],
+    "11": [
+      [
+        "fruit",
+        "Berries round",
+        [
+          "Juniperus phoenicea"
+        ]
+      ],
+      [
+        "fruit",
+        "Berries egg- or top-shaped",
+        [
+          "Juniperus turbinata"
+        ]
+      ]
+    ],
+    "11b": [
+      [
+        "habit",
+        "Tree, column or bush with a leading shoot",
+        [
+          "Juniperus chinensis"
+        ]
+      ],
+      [
+        "habit",
+        "Wide shrub without a leading shoot; branches rise at an angle, tips nod",
+        [
+          "Juniperus × pfitzeriana"
+        ]
+      ]
+    ],
+    "12": [
+      [
+        "detail",
+        "Twigs thick and clearly four-sided, with a foul smell when crushed",
+        [
+          "Juniperus foetidissima"
+        ]
+      ],
+      [
+        "detail",
+        "Twigs slender, no foul smell",
+        "13"
+      ]
+    ],
+    "13": [
+      [
+        "shape",
+        "Twigs branch in one plane, as flat sprays; scales always in pairs, tips free",
+        [
+          "Juniperus thurifera"
+        ]
+      ],
+      [
+        "shape",
+        "Twigs branch in all directions",
+        "14"
+      ]
+    ],
+    "14": [
+      [
+        "fruit",
+        "Berries about 8 mm, dark purple-brown with bloom, with 4-6 seeds",
+        [
+          "Juniperus excelsa"
+        ]
+      ],
+      [
+        "fruit",
+        "Berries about 6 mm, blue with bloom, with 1-2 seeds",
+        "15"
+      ]
+    ],
+    "15": [
+      [
+        "fruit",
+        "Berries ripe in their first autumn, so all on the tree have the same age",
+        [
+          "Juniperus virginiana"
+        ]
+      ],
+      [
+        "fruit",
+        "Berries ripe in the second year, so green and blue ones hang together",
+        [
+          "Juniperus scopulorum"
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "genus": "Sequoia",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+      "url": "https://archive.org/details/treesshrubshardy02beanrich"
+    }
+  ],
+  "species": {
+    "Sequoia sempervirens": {
+      "shape": "Flat needles 6-18 mm in two rows on side twigs, longest in the middle of a year's growth; on leading and cone-bearing shoots short scales, about 6 mm, all round",
+      "edge": "Smooth edge, short abrupt point",
+      "stalk": "Very short, twisted; the base runs down the green twig",
+      "detail": "Dark green above, two white bands below",
+      "fruit": "Oval cone 2-2.5 cm at the end of a leafy twig, red-brown, 15-20 shield-like scales; ripe in the first year",
+      "flower": "Male cones tiny, about 1.5 mm",
+      "bark": "Red-brown, very thick, soft and fibrous, deeply furrowed",
+      "other": "Often a ring of shoots at the foot of the trunk, which sprouts again when cut",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Sequoia sempervirens",
+      "b": "Sequoiadendron giganteum",
+      "differences": [
+        [
+          "shape",
+          "flat needles in two rows on most twigs",
+          "short scale-like needles all round cord-like twigs"
+        ],
+        [
+          "detail",
+          "dark green, two white bands below",
+          "grey-green to blue-green; aniseed smell when crushed"
+        ],
+        [
+          "fruit",
+          "2-2.5 cm, 15-20 scales",
+          "5-8 cm, 25-40 scales, on the tree for years"
+        ],
+        [
+          "habit",
+          "shoots at the foot of the trunk",
+          "no shoots at the foot; very wide base, regular cone"
+        ]
+      ]
+    },
+    {
+      "a": "Sequoia sempervirens",
+      "b": "Taxus baccata",
+      "differences": [
+        [
+          "shape",
+          "6-18 mm, shorter towards both ends of a year's growth; scales on leading shoots",
+          "1-3 cm, all much alike"
+        ],
+        [
+          "edge",
+          "short abrupt point",
+          "tapering gradually to a soft point"
+        ],
+        [
+          "detail",
+          "two clear white bands below",
+          "pale green below, no white bands"
+        ],
+        [
+          "fruit",
+          "small woody cone",
+          "seed in a red fleshy cup"
+        ],
+        [
+          "bark",
+          "very thick, soft and spongy",
+          "thin, flaking, red-brown"
+        ]
+      ]
+    },
+    {
+      "a": "Sequoia sempervirens",
+      "b": "Abies alba",
+      "differences": [
+        [
+          "shape",
+          "6-18 mm; short scales on leading shoots",
+          "1.5-3 cm; needles also on leading shoots"
+        ],
+        [
+          "edge",
+          "short point",
+          "blunt, notched tip"
+        ],
+        [
+          "stalk",
+          "base runs down the green twig",
+          "base a round foot like a sucker, leaves a round scar"
+        ],
+        [
+          "fruit",
+          "2-2.5 cm, hanging",
+          "large upright cone that falls to pieces on the tree"
+        ],
+        [
+          "bark",
+          "red, thick, soft",
+          "grey, smooth, then cracked in small plates"
+        ]
+      ]
+    }
+  ]
+}

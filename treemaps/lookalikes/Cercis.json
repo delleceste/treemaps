@@ -1,0 +1,178 @@
+{
+ "genus": "Cercis",
+ "note": "The rounded or notched leaf tip gives the common Judas tree away. The other two are garden trees with a pointed tip.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Cercis siliquastrum",
+   "url": "https://plants.ces.ncsu.edu/plants/cercis-siliquastrum/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Cercis canadensis",
+   "url": "https://plants.ces.ncsu.edu/plants/cercis-canadensis/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Cercis chinensis",
+   "url": "https://plants.ces.ncsu.edu/plants/cercis-chinensis/"
+  }
+ ],
+ "species": {
+  "Cercis siliquastrum": {
+   "shape": "Simple, round with a deeply heart-shaped base, 7-12 cm; tip rounded or notched",
+   "edge": "Smooth edge",
+   "stalk": null,
+   "detail": "Hairless; main veins fan out from the stalk",
+   "fruit": "Flat, thin, purplish then brown pod, 7-11 cm, many together, staying on in winter",
+   "flower": "Rose-purple, pea-like, about 2 cm, 3-6 together on bare branches and on the trunk, March-May",
+   "bark": "Dark grey, furrowed",
+   "other": "Wild and planted round the Mediterranean",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Cercis canadensis": {
+   "shape": "Simple, broadly heart-shaped, 7-12 cm; tip short and pointed",
+   "edge": "Smooth edge",
+   "stalk": "Swollen just below the leaf blade",
+   "detail": "Thin, dull below, hairy or hairless; about 7 veins fan out from the stalk",
+   "fruit": "Flat, thin pod, 5-10 cm, green then brown",
+   "flower": "Pink, pea-like, only 1-1.2 cm, 4-8 together on bare branches, April-May",
+   "bark": "Dark brown to black; smooth, later narrow scaly plates",
+   "other": "Some garden forms have purple leaves; yellow in autumn",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Cercis chinensis": {
+   "shape": "Simple, round with a deeply heart-shaped base, 7-12 cm; tip pointed",
+   "edge": "Smooth edge with a very narrow, clear, see-through rim",
+   "stalk": null,
+   "detail": "Leathery and glossy; about 5 veins fan out from the stalk",
+   "fruit": "Flat, narrow pod, 7-12 cm",
+   "flower": "Rosy purple, pea-like, 1.5-1.8 cm, 5-8 together, crowded on bare branches, April-May",
+   "bark": null,
+   "other": "In gardens usually a shrub with many stems",
+   "from": [
+    0,
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Cercis siliquastrum",
+   "b": "Cercis canadensis",
+   "differences": [
+    [
+     "shape",
+     "tip rounded or notched",
+     "tip short and pointed"
+    ],
+    [
+     "detail",
+     "hairless, bluish green",
+     "thin, brighter green, sometimes hairy below"
+    ],
+    [
+     "fruit",
+     "7-11 cm",
+     "5-10 cm"
+    ],
+    [
+     "flower",
+     "about 2 cm, rose-purple",
+     "1-1.2 cm, pink"
+    ]
+   ]
+  },
+  {
+   "a": "Cercis siliquastrum",
+   "b": "Cercis chinensis",
+   "differences": [
+    [
+     "shape",
+     "tip rounded or notched",
+     "tip pointed"
+    ],
+    [
+     "edge",
+     "no clear rim",
+     "narrow see-through rim"
+    ],
+    [
+     "detail",
+     "dull",
+     "leathery and glossy"
+    ],
+    [
+     "habit",
+     "a small tree",
+     "usually a many-stemmed shrub"
+    ]
+   ]
+  },
+  {
+   "a": "Cercis canadensis",
+   "b": "Cercis chinensis",
+   "differences": [
+    [
+     "edge",
+     "no clear rim",
+     "narrow see-through rim"
+    ],
+    [
+     "detail",
+     "thin, dull below",
+     "leathery, glossy"
+    ],
+    [
+     "fruit",
+     "5-10 cm",
+     "7-12 cm"
+    ],
+    [
+     "flower",
+     "1-1.2 cm",
+     "1.5-1.8 cm"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaf tip rounded or notched",
+    [
+     "Cercis siliquastrum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf tip with a short point",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Leaf leathery and glossy, with a narrow see-through rim",
+    [
+     "Cercis chinensis"
+    ]
+   ],
+   [
+    "edge",
+    "Leaf thin and dull below, without a see-through rim",
+    [
+     "Cercis canadensis"
+    ]
+   ]
+  ]
+ }
+}

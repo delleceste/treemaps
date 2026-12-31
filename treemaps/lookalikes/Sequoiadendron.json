@@ -1,0 +1,35 @@
+{
+  "genus": "Sequoiadendron",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+      "url": "https://archive.org/details/treesshrubshardy02beanrich"
+    }
+  ],
+  "species": {
+    "Sequoiadendron giganteum": {
+      "shape": "Short, awl- to scale-like needles 3-6 mm, up to 12 mm on main shoots, set spirally all round a cord-like twig that they hide",
+      "edge": "Sharp point, always turned forwards",
+      "stalk": "No stalk: the broad base runs down the twig",
+      "detail": "Blue-green to grey-green; three-sided; aniseed smell when crushed",
+      "fruit": "Egg-shaped woody cone 5-8 cm, 25-40 shield-like scales, wrinkled and pitted; ripe in the second year, stays on the tree for years",
+      "flower": "Male cones 4-8 mm, at the ends of short twigs",
+      "bark": "Red-brown, very thick, fibrous and spongy, deeply furrowed",
+      "other": "Huge trunk, very wide at the base; branches sweep down and turn up at the ends",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "similar": []
+}

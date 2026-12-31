@@ -1,0 +1,562 @@
+{
+ "genus": "Ficus",
+ "note": "The common fig drops its leaves; the others are evergreen or nearly so, and grow only in the mildest places. Trees called Ficus retusa in Europe are nearly always Ficus microcarpa: true retusa is a tropical tree hardly grown here. All have milky sap and leave a ring on the twig.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Ficus carica",
+   "url": "https://plants.ces.ncsu.edu/plants/ficus-carica/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Ficus elastica",
+   "url": "https://plants.ces.ncsu.edu/plants/ficus-elastica/"
+  },
+  {
+   "name": "Little & Skolmen, Common Forest Trees of Hawaii: Ficus microcarpa",
+   "url": "https://www.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Ficus_microcarpa.pdf"
+  },
+  {
+   "name": "Flora of the Maltese Islands: Ficus microcarpa",
+   "url": "https://www.maltawildplants.com/MORA/Ficus_microcarpa.php"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Ficus benjamina",
+   "url": "https://plants.ces.ncsu.edu/plants/ficus-benjamina/"
+  },
+  {
+   "name": "Flora of New South Wales (PlantNET): Ficus macrophylla",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Ficus~macrophylla"
+  },
+  {
+   "name": "Flora of New South Wales (PlantNET): Ficus rubiginosa",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Ficus~rubiginosa"
+  },
+  {
+   "name": "Agroforestree Database: Ficus sycomorus",
+   "url": "https://apps.worldagroforestry.org/treedb/AFTPDFS/Ficus_sycomorus.PDF"
+  },
+  {
+   "name": "Agroforestree Database: Ficus benghalensis",
+   "url": "https://apps.worldagroforestry.org/treedb/AFTPDFS/Ficus_benghalensis.PDF"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Ficus benghalensis",
+   "url": "https://plants.ces.ncsu.edu/plants/ficus-benghalensis/"
+  },
+  {
+   "name": "Agroforestree Database: Ficus religiosa",
+   "url": "https://apps.worldagroforestry.org/treedb/AFTPDFS/Ficus_religiosa.PDF"
+  }
+ ],
+ "species": {
+  "Ficus carica": {
+   "shape": "Simple, lobed like a hand with 3-5 lobes (seldom unlobed), 10-25 cm, about as broad; base heart-shaped",
+   "edge": "Lobes blunt and rounded, often widest near the tip, with rounded bays and uneven blunt teeth",
+   "stalk": "2-5 cm",
+   "detail": "Rough like sandpaper on both sides from stiff hairs; milky sap",
+   "fruit": "The fig: single, pear-shaped, 5-10 cm, green to brown-violet, by the leaf stalks",
+   "flower": "Hidden inside the young fig",
+   "bark": "Smooth, silver-grey, bumpy with age",
+   "other": "Falls in autumn; often a many-stemmed shrub, on walls and rocks",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Ficus elastica": {
+   "shape": "Simple, unlobed, large, oval to oblong, up to 43 cm long and 15 cm wide; base rounded",
+   "edge": "Smooth edge; short sudden point",
+   "stalk": null,
+   "detail": "Evergreen, thick, stiff and glossy, paler below, with a strong raised midrib; hairless",
+   "fruit": "Oblong figs, about 1.2 cm, without stalks, in pairs, greenish yellow",
+   "flower": "Hidden inside the fig",
+   "bark": null,
+   "other": "New leaves wrapped in a long pink or purple sheath",
+   "from": [
+    2
+   ]
+  },
+  "Ficus microcarpa": {
+   "shape": "Simple, unlobed, small, oval to nearly diamond-shaped, 4-12 cm long and 1.5-5 cm wide; base wedge-shaped",
+   "edge": "Smooth edge; tip short, blunt or bluntly pointed",
+   "stalk": "0.5-1.5 cm",
+   "detail": "Evergreen, leathery, glossy dark green; hairless; one main side vein on each side from the base, the others faint",
+   "fruit": "Round figs, 8-10 mm, without stalks, by the leaves, green, then yellowish or pink to purple-black",
+   "flower": "Hidden inside the fig",
+   "bark": "Smooth and grey",
+   "other": "Very dense round crown; thin air roots hang from the branches; the usual street fig of the southern Mediterranean",
+   "from": [
+    3,
+    4
+   ]
+  },
+  "Ficus benjamina": {
+   "shape": "Simple, unlobed, oval, 5-13 cm; base rounded",
+   "edge": "Smooth, often wavy edge; long, thin, drawn-out tip",
+   "stalk": null,
+   "detail": "Evergreen, thin, glossy, hairless; 8-12 pairs of fine side veins; leaves hang down, folded along the midrib",
+   "fruit": "Round figs in pairs, green, then red and purple-black",
+   "flower": "Hidden inside the fig",
+   "bark": null,
+   "other": "Thin, drooping twigs",
+   "from": [
+    5
+   ]
+  },
+  "Ficus macrophylla": {
+   "shape": "Simple, unlobed, large, oval to oblong, 10-25 cm long and 7-10 cm wide",
+   "edge": "Smooth edge; blunt or shortly pointed",
+   "stalk": "5-10 cm, long",
+   "detail": "Evergreen, leathery; green and hairless above, rust-coloured below from tiny scales, less so with age",
+   "fruit": "Round figs, 2-2.5 cm, orange then purple with pale spots, on stalks of 1-2 cm",
+   "flower": "Hidden inside the fig",
+   "bark": null,
+   "other": "Huge trunk with wall-like buttresses; bud sheaths 3-10 cm",
+   "from": [
+    6
+   ]
+  },
+  "Ficus rubiginosa": {
+   "shape": "Simple, unlobed, oval, mostly 7-10 cm long and 5-6 cm wide (seldom to 20 × 10 cm)",
+   "edge": "Smooth edge; tip blunt",
+   "stalk": "1-3 cm",
+   "detail": "Evergreen, leathery; hairless above; usually rust-coloured and hairy below, but some trees have green, hairless leaves",
+   "fruit": "Round, warty figs, 1-2 cm, yellow then red, on stalks of 2-5 mm, usually in pairs",
+   "flower": "Hidden inside the fig",
+   "bark": null,
+   "other": "Young twigs with rusty hairs; bud sheaths 1.5-3 cm; often with buttresses",
+   "from": [
+    7
+   ]
+  },
+  "Ficus sycomorus": {
+   "shape": "Simple, unlobed, broadly oval, 3-13 cm (to 21); base more or less heart-shaped",
+   "edge": "Smooth or slightly wavy edge; tip rounded",
+   "stalk": "1-5 cm",
+   "detail": "Rough like sandpaper above; 5-7 pairs of yellowish side veins, the lowest from the base",
+   "fruit": "Figs to 3.5-5 cm, yellow-red to purple, by the leaves or crowded on leafless twigs on old branches and trunk",
+   "flower": "Hidden inside the fig",
+   "bark": "Grey-green, rather smooth, with grey scales and pale brown patches",
+   "other": "Broad crown; rare in Europe",
+   "from": [
+    8
+   ]
+  },
+  "Ficus benghalensis": {
+   "shape": "Simple, unlobed, broadly egg-shaped, 10-30 cm long and 7-20 cm wide; base heart-shaped",
+   "edge": "Smooth edge; tip blunt",
+   "stalk": "1.5-7 cm, thick, finely hairy",
+   "detail": "Evergreen, very leathery; smooth above, finely hairy below",
+   "fruit": "Round, slightly flat, hairy figs, 1.5-2 cm, orange to red, without stalks, in pairs",
+   "flower": "Hidden inside the fig",
+   "bark": "Smooth and brown",
+   "other": "Many air roots grow into extra trunks",
+   "from": [
+    9,
+    10
+   ]
+  },
+  "Ficus religiosa": {
+   "shape": "Simple, unlobed, heart-shaped, 10-18 cm long and 7.5-10 cm wide",
+   "edge": "Smooth edge; tip drawn out into a long thin tail",
+   "stalk": "7.5-10 cm, long and slender",
+   "detail": "Leathery, glossy, hairless; trembles in the wind; pink when young",
+   "fruit": "Small round figs with a flat top, to 1.5 cm, purple with red dots, without stalks, in pairs",
+   "flower": "Hidden inside the fig",
+   "bark": "Grey with brownish specks, smooth, coming off in rounded flakes",
+   "other": "No air roots from the branches",
+   "from": [
+    11
+   ]
+  },
+  "Ficus retusa": {
+   "shape": "As grown in Europe the same as Ficus microcarpa: simple, unlobed, small, oval, 4-12 cm; the true species has larger leaves",
+   "edge": "Smooth edge; tip short and blunt",
+   "stalk": "0.5-1.5 cm",
+   "detail": "Evergreen, leathery, glossy dark green, hairless",
+   "fruit": null,
+   "flower": "Hidden inside the fig",
+   "bark": null,
+   "other": "Name formerly used for Ficus microcarpa, and still used in nurseries",
+   "from": [
+    3,
+    4
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Ficus microcarpa",
+   "b": "Ficus benjamina",
+   "differences": [
+    [
+     "edge",
+     "edge flat; tip short and blunt",
+     "edge often wavy; long, thin, drawn-out tip"
+    ],
+    [
+     "detail",
+     "thick; side veins faint but for one pair from the base",
+     "thin; many fine side veins"
+    ],
+    [
+     "twig",
+     "stiff, not hanging",
+     "thin and drooping"
+    ],
+    [
+     "habit",
+     "dense round crown, many hanging air roots",
+     "weeping crown"
+    ]
+   ]
+  },
+  {
+   "a": "Ficus microcarpa",
+   "b": "Ficus rubiginosa",
+   "differences": [
+    [
+     "shape",
+     "1.5-5 cm wide",
+     "5-6 cm wide"
+    ],
+    [
+     "stalk",
+     "0.5-1.5 cm",
+     "1-3 cm"
+    ],
+    [
+     "detail",
+     "hairless and green below",
+     "usually rust-coloured and hairy below"
+    ],
+    [
+     "fruit",
+     "8-10 mm, smooth, without stalks",
+     "1-2 cm, warty, on stalks of 2-5 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Ficus macrophylla",
+   "b": "Ficus rubiginosa",
+   "differences": [
+    [
+     "shape",
+     "10-25 cm long",
+     "mostly 7-10 cm long"
+    ],
+    [
+     "stalk",
+     "5-10 cm",
+     "1-3 cm"
+    ],
+    [
+     "detail",
+     "rusty scales below",
+     "rusty hairs below"
+    ],
+    [
+     "fruit",
+     "2-2.5 cm, on stalks of 1-2 cm",
+     "1-2 cm, on stalks of 2-5 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Ficus macrophylla",
+   "b": "Ficus elastica",
+   "differences": [
+    [
+     "detail",
+     "rust-coloured below; side veins clear",
+     "green below; side veins fine, close and hard to see"
+    ],
+    [
+     "fruit",
+     "round, 2-2.5 cm, stalked",
+     "oblong, about 1.2 cm, without stalks"
+    ],
+    [
+     "bud",
+     "long, pale green to brownish sheath",
+     "long, pink or purple sheath"
+    ]
+   ]
+  },
+  {
+   "a": "Ficus macrophylla",
+   "b": "Ficus benghalensis",
+   "differences": [
+    [
+     "shape",
+     "base rounded",
+     "base heart-shaped"
+    ],
+    [
+     "stalk",
+     "5-10 cm, slender",
+     "1.5-7 cm, thick and hairy"
+    ],
+    [
+     "detail",
+     "rusty scales below",
+     "fine hairs below"
+    ],
+    [
+     "fruit",
+     "orange then purple, on stalks of 1-2 cm",
+     "orange to red, without stalks"
+    ]
+   ]
+  },
+  {
+   "a": "Ficus sycomorus",
+   "b": "Ficus benghalensis",
+   "differences": [
+    [
+     "shape",
+     "3-13 cm (to 21)",
+     "10-30 cm"
+    ],
+    [
+     "detail",
+     "rough above",
+     "smooth above, finely hairy below"
+    ],
+    [
+     "fruit",
+     "to 3.5-5 cm, also crowded on trunk and old branches",
+     "1.5-2 cm, only by the leaves"
+    ],
+    [
+     "habit",
+     "no extra trunks",
+     "many air roots that become trunks"
+    ]
+   ]
+  },
+  {
+   "a": "Ficus microcarpa",
+   "b": "Laurus nobilis",
+   "differences": [
+    [
+     "shape",
+     "oval to nearly diamond-shaped",
+     "narrower, lance-shaped"
+    ],
+    [
+     "edge",
+     "smooth and flat; tip blunt",
+     "often wavy; tip pointed"
+    ],
+    [
+     "detail",
+     "milky sap; no smell",
+     "no milky sap; spicy bay smell when crushed"
+    ],
+    [
+     "fruit",
+     "small figs",
+     "black, like small olives"
+    ],
+    [
+     "twig",
+     "ring round the twig at each leaf; hanging air roots",
+     "no ring, no air roots"
+    ]
+   ]
+  },
+  {
+   "a": "Ficus microcarpa",
+   "b": "Ligustrum lucidum",
+   "differences": [
+    [
+     "shape",
+     "leaves one by one, 4-12 cm",
+     "leaves in facing pairs, 8-15 cm"
+    ],
+    [
+     "edge",
+     "tip short and blunt",
+     "tip long and drawn out"
+    ],
+    [
+     "detail",
+     "milky sap",
+     "no milky sap"
+    ],
+    [
+     "fruit",
+     "small figs by the leaves",
+     "blue-black berries in big bunches"
+    ]
+   ]
+  },
+  {
+   "a": "Ficus carica",
+   "b": "Morus alba",
+   "differences": [
+    [
+     "edge",
+     "blunt, rounded lobes, few uneven blunt teeth",
+     "unlobed or unevenly lobed, coarse teeth all round"
+    ],
+    [
+     "detail",
+     "thick, rough on both sides",
+     "smooth, bright and thin"
+    ],
+    [
+     "fruit",
+     "a fig",
+     "like a small blackberry"
+    ],
+    [
+     "bark",
+     "smooth, silver-grey",
+     "furrowed"
+    ],
+    [
+     "twig",
+     "very thick",
+     "slender"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves lobed like a hand, rough, falling in autumn",
+    [
+     "Ficus carica"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves without lobes",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Leaf heart-shaped, the tip drawn out into a thin tail several cm long; long slender stalk",
+    [
+     "Ficus religiosa"
+    ]
+   ],
+   [
+    "edge",
+    "Leaf tip blunt, short, or with a point under about 2 cm",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "detail",
+    "Leaves rough like sandpaper above, broad, with a heart-shaped base",
+    [
+     "Ficus sycomorus"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves smooth above",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "detail",
+    "Leaves rust-coloured or finely hairy below, at least the young ones",
+    "5"
+   ],
+   [
+    "detail",
+    "Leaves green and hairless on both sides",
+    "7"
+   ]
+  ],
+  "5": [
+   [
+    "shape",
+    "Leaf very broad, with a heart-shaped base and a thick hairy stalk; air roots become trunks",
+    [
+     "Ficus benghalensis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf base rounded or narrowed; rust-coloured below",
+    "6"
+   ]
+  ],
+  "6": [
+   [
+    "stalk",
+    "Leaf stalk 5-10 cm; leaf mostly 10-25 cm long",
+    [
+     "Ficus macrophylla"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk 1-3 cm; leaf mostly 7-10 cm long",
+    [
+     "Ficus rubiginosa"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "shape",
+    "Leaves large, mostly over 15 cm long, thick and stiff; new leaves in a pink or purple sheath",
+    [
+     "Ficus elastica"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly under 13 cm long",
+    "8"
+   ]
+  ],
+  "8": [
+   [
+    "edge",
+    "Leaf tip long, thin and drawn out; twigs thin and drooping",
+    [
+     "Ficus benjamina"
+    ]
+   ],
+   [
+    "edge",
+    "Leaf tip short or blunt; twigs stiff",
+    "9"
+   ]
+  ],
+  "9": [
+   [
+    "stalk",
+    "Leaf stalk 0.5-1.5 cm; leaf under 5 cm wide; figs smooth, about 1 cm or less",
+    [
+     "Ficus microcarpa",
+     "Ficus retusa"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk mostly 1.5-3 cm; leaf 5-6 cm wide; figs warty, 1-2 cm",
+    [
+     "Ficus rubiginosa"
+    ]
+   ]
+  ]
+ }
+}

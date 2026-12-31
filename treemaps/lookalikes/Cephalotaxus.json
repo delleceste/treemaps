@@ -1,0 +1,236 @@
+{
+  "genus": "Cephalotaxus",
+  "note": "The map has the Japanese plum-yew under two spellings, harringtonia and harringtonii: they are the same tree.",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+      "url": "https://archive.org/details/treesshrubshardy01beanrich"
+    }
+  ],
+  "species": {
+    "Cephalotaxus harringtonii": {
+      "shape": "Flat needles 2-4.5 cm, straight, in two rows that rise as a narrow V above the twig; all round the twig in the upright form",
+      "edge": "Smooth edge, abruptly and finely pointed, not prickly",
+      "stalk": "Very short",
+      "detail": "Dark green above with a raised midrib, two broad grey bands below",
+      "fruit": "Olive-like, egg-shaped, 2.5-3 cm, green, then brown, on a stalk of 6-12 mm; one large seed inside",
+      "flower": "Male cones in pale yellow globes on short stalks along the underside of the twig, in spring",
+      "bark": "Grey, split into narrow strips",
+      "other": "Mostly a spreading shrub in gardens; side twigs often in opposite pairs",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Cephalotaxus harringtonia": {
+      "shape": "Flat needles 2-4.5 cm, straight, in two rows that rise as a narrow V above the twig; all round the twig in the upright form",
+      "edge": "Smooth edge, abruptly and finely pointed, not prickly",
+      "stalk": "Very short",
+      "detail": "Dark green above with a raised midrib, two broad grey bands below",
+      "fruit": "Olive-like, egg-shaped, 2.5-3 cm, green, then brown, on a stalk of 6-12 mm; one large seed inside",
+      "flower": "Male cones in pale yellow globes on short stalks along the underside of the twig, in spring",
+      "bark": "Grey, split into narrow strips",
+      "other": "Mostly a spreading shrub in gardens; side twigs often in opposite pairs",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Cephalotaxus fortunei": {
+      "shape": "Flat needles 5-8 cm, often slightly curved, in two nearly level rows",
+      "edge": "Smooth edge, tapering gradually to a fine point, not prickly",
+      "stalk": "Very short",
+      "detail": "Glossy green above, two broad pale bands below",
+      "fruit": "Olive-like, egg-shaped, about 2.5 cm, purple when ripe",
+      "flower": "Male cones in globes on short stalks",
+      "bark": "Red-brown, peeling in large flakes that leave pale marks",
+      "other": "Shrub or small tree with several stems and hanging branch ends",
+      "from": [
+        0,
+        1
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Cephalotaxus harringtonii",
+      "b": "Cephalotaxus fortunei",
+      "differences": [
+        [
+          "shape",
+          "2-4.5 cm, rising as a V",
+          "5-8 cm, nearly level"
+        ],
+        [
+          "edge",
+          "abruptly pointed",
+          "tapering gradually"
+        ],
+        [
+          "fruit",
+          "green, then brown",
+          "purple when ripe"
+        ],
+        [
+          "bark",
+          "grey, narrow strips",
+          "red-brown, large flakes"
+        ]
+      ]
+    },
+    {
+      "a": "Cephalotaxus harringtonia",
+      "b": "Cephalotaxus fortunei",
+      "differences": [
+        [
+          "shape",
+          "2-4.5 cm, rising as a V",
+          "5-8 cm, nearly level"
+        ],
+        [
+          "edge",
+          "abruptly pointed",
+          "tapering gradually"
+        ],
+        [
+          "fruit",
+          "green, then brown",
+          "purple when ripe"
+        ],
+        [
+          "bark",
+          "grey, narrow strips",
+          "red-brown, large flakes"
+        ]
+      ]
+    },
+    {
+      "a": "Cephalotaxus harringtonii",
+      "b": "Taxus baccata",
+      "differences": [
+        [
+          "shape",
+          "2-4.5 cm, rising as a V",
+          "1-3 cm, about 2 mm wide, in level rows"
+        ],
+        [
+          "detail",
+          "two broad grey bands below",
+          "pale green below, no clear bands"
+        ],
+        [
+          "fruit",
+          "olive-like, 2.5-3 cm, green to brown, closed",
+          "seed in an open red cup"
+        ],
+        [
+          "bark",
+          "grey, in narrow strips",
+          "red-brown, flaking"
+        ],
+        [
+          "twig",
+          "side twigs often in opposite pairs",
+          "side twigs set singly"
+        ]
+      ]
+    },
+    {
+      "a": "Cephalotaxus harringtonia",
+      "b": "Torreya nucifera",
+      "differences": [
+        [
+          "shape",
+          "2-4.5 cm, rising as a V",
+          "2-3 cm, stiff, in level rows"
+        ],
+        [
+          "edge",
+          "fine point, not prickly",
+          "spiny, prickly point"
+        ],
+        [
+          "detail",
+          "raised midrib above; bands broad",
+          "no raised midrib above; bands narrow and sunken; strong smell when crushed"
+        ],
+        [
+          "flower",
+          "male cones many together in globes",
+          "male cones single"
+        ]
+      ]
+    },
+    {
+      "a": "Cephalotaxus fortunei",
+      "b": "Podocarpus macrophyllus",
+      "differences": [
+        [
+          "shape",
+          "narrow needles in two flat rows",
+          "leaves all round the twig, up to about 1 cm wide"
+        ],
+        [
+          "detail",
+          "two broad pale bands below",
+          "evenly pale or yellowish green below"
+        ],
+        [
+          "fruit",
+          "olive-like, about 2.5 cm, purple",
+          "about 1 cm, on a swollen purple fleshy foot"
+        ]
+      ]
+    },
+    {
+      "a": "Cephalotaxus fortunei",
+      "b": "Cunninghamia lanceolata",
+      "differences": [
+        [
+          "edge",
+          "smooth edge, soft point",
+          "finely toothed edge, sharp prickly point"
+        ],
+        [
+          "stalk",
+          "very short, narrow",
+          "broad base running down the twig"
+        ],
+        [
+          "fruit",
+          "olive-like, fleshy",
+          "dry round cone 2.5-5 cm with pointed scales"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "shape",
+        "Needles 2-4.5 cm, abruptly pointed, rising as a V above the twig",
+        [
+          "Cephalotaxus harringtonii",
+          "Cephalotaxus harringtonia"
+        ]
+      ],
+      [
+        "shape",
+        "Needles 5-8 cm, tapering gradually, in nearly level rows",
+        [
+          "Cephalotaxus fortunei"
+        ]
+      ]
+    ]
+  }
+}

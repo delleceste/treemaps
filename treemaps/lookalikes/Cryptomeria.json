@@ -1,0 +1,114 @@
+{
+  "genus": "Cryptomeria",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+      "url": "https://archive.org/details/treesshrubshardy01beanrich"
+    }
+  ],
+  "species": {
+    "Cryptomeria japonica": {
+      "shape": "Awl-shaped needles, mostly 6-13 mm, set in spirals in five rows all round the twig and pointing forwards; in the garden form 'Elegans' soft, spreading, 1-2.5 cm",
+      "edge": "Fairly sharp tip, curved inwards; needle four-sided, flattened from the sides",
+      "stalk": "No stalk: the thick base runs down the twig",
+      "detail": "Bright or yellowish green, darker in winter, with fine pale lines on all sides; 'Elegans' turns red-bronze in winter",
+      "fruit": "Round, bristly brown cone 1.5-2.5 cm; 20-30 scales, each with 3-5 stiff teeth and a curved point; stays on the tree after the seeds fall",
+      "flower": "Male cones about 6 mm, in short spikes at the ends of the twigs",
+      "bark": "Red-brown, peeling in long narrow strips",
+      "other": "Branches turned up at the ends, foliage in tufts",
+      "from": [
+        0,
+        1
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Cryptomeria japonica",
+      "b": "Sequoiadendron giganteum",
+      "differences": [
+        [
+          "shape",
+          "awl-shaped needles 6-13 mm, in five clear rows, standing out",
+          "short scale-like needles 3-6 mm (to 12 on main shoots), hugging a cord-like twig"
+        ],
+        [
+          "edge",
+          "tip curved inwards",
+          "tip straight, sharp, prickly"
+        ],
+        [
+          "detail",
+          "bright or yellowish green",
+          "grey-green to blue-green; smells of aniseed when crushed"
+        ],
+        [
+          "fruit",
+          "round, bristly, 1.5-2.5 cm",
+          "egg-shaped, 5-8 cm, very woody, scales like diamonds"
+        ],
+        [
+          "bark",
+          "thin, peeling in long strips",
+          "very thick, soft and spongy to the fist"
+        ]
+      ]
+    },
+    {
+      "a": "Cryptomeria japonica",
+      "b": "Sequoia sempervirens",
+      "differences": [
+        [
+          "shape",
+          "awl-shaped needles all round the twig",
+          "flat needles in two rows, like a yew"
+        ],
+        [
+          "detail",
+          "fine pale lines on all sides",
+          "two white bands below"
+        ],
+        [
+          "fruit",
+          "round and bristly, 1.5-2.5 cm",
+          "oval, 2-2.5 cm, scales without teeth"
+        ],
+        [
+          "bark",
+          "thin, long strips",
+          "very thick, soft, deeply furrowed"
+        ]
+      ]
+    },
+    {
+      "a": "Cryptomeria japonica",
+      "b": "Araucaria araucana",
+      "differences": [
+        [
+          "shape",
+          "needles 6-13 mm, about 1 mm thick",
+          "hard, broad, overlapping leaves, 3-5 cm long"
+        ],
+        [
+          "edge",
+          "tip hardly prickly",
+          "very sharp, spiny tip"
+        ],
+        [
+          "fruit",
+          "1.5-2.5 cm, bristly",
+          "very large round cone, 10 cm or more, only on female trees"
+        ],
+        [
+          "bark",
+          "red-brown, in strips",
+          "grey, wrinkled like an elephant's skin"
+        ]
+      ]
+    }
+  ]
+}

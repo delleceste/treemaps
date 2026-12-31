@@ -1,0 +1,110 @@
+{
+  "genus": "Tetraclinis",
+  "sources": [
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    }
+  ],
+  "species": {
+    "Tetraclinis articulata": {
+      "shape": "Tiny scales in fours, the side ones larger and partly covering the middle ones; long bases joined to the twig; twigs flat, thin and jointed",
+      "edge": "Pointed, only the tip free",
+      "stalk": "No stalk: the scale runs far down the twig",
+      "detail": "Twigs look like a chain of long joints",
+      "fruit": "Round, almost square cone about 1-1.3 cm, bloomy, of only 4 thick woody scales, 2 blunt and 2 pointed; opens like a small cross",
+      "flower": null,
+      "bark": null,
+      "other": "Small tree of dry North African hills; wild in Europe only in Malta and near Cartagena in Spain",
+      "from": [
+        0
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Tetraclinis articulata",
+      "b": "Cupressus sempervirens",
+      "differences": [
+        [
+          "shape",
+          "jointed twigs, scales in fours with long joined bases",
+          "scales short, in four equal rows, no joints"
+        ],
+        [
+          "edge",
+          "pointed",
+          "blunt"
+        ],
+        [
+          "fruit",
+          "about 1-1.3 cm, 4 scales, bloomy",
+          "2-3 cm, 8-14 scales"
+        ],
+        [
+          "habit",
+          "small tree, often with several stems",
+          "tall tree, column or broad"
+        ]
+      ]
+    },
+    {
+      "a": "Tetraclinis articulata",
+      "b": "Juniperus phoenicea",
+      "differences": [
+        [
+          "shape",
+          "flat, jointed twigs",
+          "round, cord-like twigs without joints"
+        ],
+        [
+          "edge",
+          "pointed",
+          "blunt"
+        ],
+        [
+          "fruit",
+          "woody cone of 4 scales that opens like a cross",
+          "berry about 8 mm, yellow to red-brown, never opens"
+        ]
+      ]
+    },
+    {
+      "a": "Tetraclinis articulata",
+      "b": "Juniperus turbinata",
+      "differences": [
+        [
+          "shape",
+          "flat, jointed twigs",
+          "round, cord-like twigs without joints"
+        ],
+        [
+          "edge",
+          "pointed",
+          "blunt"
+        ],
+        [
+          "fruit",
+          "woody cone of 4 scales that opens like a cross",
+          "egg- or top-shaped berry that never opens"
+        ]
+      ]
+    },
+    {
+      "a": "Tetraclinis articulata",
+      "b": "Platycladus orientalis",
+      "differences": [
+        [
+          "shape",
+          "open sprays of long joints",
+          "dense upright sprays of small scales"
+        ],
+        [
+          "fruit",
+          "4 scales, round, no horns",
+          "mostly 6 scales, egg-shaped, hooked horns"
+        ]
+      ]
+    }
+  ]
+}

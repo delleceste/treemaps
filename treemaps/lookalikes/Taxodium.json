@@ -1,0 +1,62 @@
+{
+  "genus": "Taxodium",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+      "url": "https://archive.org/details/treesshrubshardy02beanrich"
+    }
+  ],
+  "species": {
+    "Taxodium distichum": {
+      "shape": "Soft flat needles 1-1.5 cm, set singly, in two rows on thin side twigs: the twig looks like a feather. A variety has awl-shaped needles pressed to upright twigs",
+      "edge": "Smooth edge, finely pointed tip",
+      "stalk": "Almost none",
+      "detail": "Yellowish green, paler below; needles fall in autumn together with the side twigs, after turning orange-brown; in leaf late in spring",
+      "fruit": "Round cone about 2.5 cm on a very short stalk, wrinkled shield-like scales; falls to pieces when ripe",
+      "flower": "Male cones in hanging chains 10-12 cm long, seen all winter",
+      "bark": "Light to red-brown, fibrous, in long strips; trunk swollen at the base",
+      "other": "Near water often woody 'knees' stand up from the roots",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Taxodium distichum",
+      "b": "Larix decidua",
+      "differences": [
+        [
+          "shape",
+          "needles in two flat rows on soft side twigs",
+          "needles in tufts of many on short woody knobs"
+        ],
+        [
+          "fruit",
+          "round, falls to pieces",
+          "egg-shaped, stays whole on the twig for years"
+        ],
+        [
+          "bark",
+          "fibrous, in long strips",
+          "thick scales"
+        ],
+        [
+          "place",
+          "planted by water",
+          "mountains, plantations, drier ground"
+        ]
+      ]
+    }
+  ]
+}

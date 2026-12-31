@@ -1,0 +1,291 @@
+{
+  "genus": "Taxus",
+  "note": "All yews are very close and some botanists see one species. In European woods a yew is T. baccata; the others are garden plants. Taxus media is the hybrid of T. baccata and T. cuspidata, known mostly from hedges, and often cannot be named with certainty.",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+      "url": "https://archive.org/details/treesshrubshardy02beanrich"
+    }
+  ],
+  "species": {
+    "Taxus baccata": {
+      "shape": "Flat soft needles 1-3 cm, about 2 mm wide, set spirally but twisted into two rows; all round the twig on upright shoots",
+      "edge": "Smooth edge, tapering gradually to a fine, soft point",
+      "stalk": "Very short, greenish; its base runs down the green twig",
+      "detail": "Dark glossy green above with a raised midrib, pale green below, no white bands, no resin smell",
+      "fruit": "No cone: one olive-brown seed, 6 mm, in a red fleshy cup open at the top, rarely yellow; only on female trees",
+      "flower": "Male cones small yellowish globes below the twigs, in early spring",
+      "bark": "Red-brown, thin, scaly and flaking; old trunks fluted",
+      "other": "Bud scales blunt; Irish yew is an upright column with needles all round",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Taxus cuspidata": {
+      "shape": "Flat needles 1.5-2.5 cm, 2-3 mm wide, straight or slightly curved, rising on both sides of the twig as a V",
+      "edge": "Smooth edge, narrowing abruptly to a short horny point",
+      "stalk": "Short but clear, yellowish",
+      "detail": "Dull dark green above with a strong midrib; two tawny-yellow bands below, about twice as wide as the green edge",
+      "fruit": "No cone: one seed in a red fleshy cup; borne freely on female plants",
+      "flower": null,
+      "bark": "Red-brown to grey-brown, lightly cracked",
+      "other": "Bud scales pointed and keeled; mostly a shrub in gardens",
+      "from": [
+        0,
+        1
+      ]
+    },
+    "Taxus media": {
+      "shape": "Flat needles like T. cuspidata, 2-3 mm wide, in two rows more level than in that species, or all round the twig in upright forms",
+      "edge": "Smooth edge, narrowing rather abruptly to a short point",
+      "stalk": "Short",
+      "detail": "Between its parents: T. baccata and T. cuspidata; older twigs olive-green, often reddish on the upper side",
+      "fruit": "No cone: one seed in a red fleshy cup",
+      "flower": null,
+      "bark": null,
+      "other": "Bud scales blunt, slightly keeled; common in hedges, often as narrow columns",
+      "from": [
+        0
+      ]
+    },
+    "Taxus brevifolia": {
+      "shape": "Flat needles 1-2 cm, 1.5-2 mm wide, in two clearly level rows",
+      "edge": "Smooth edge, narrowing abruptly to a sharp, bristle-like point",
+      "stalk": "Slender, yellow",
+      "detail": "Yellowish dark green above, slightly raised midrib; pale or slightly bluish bands below, wider than the green edge",
+      "fruit": "No cone: one seed, 2-4-angled, in a red fleshy cup",
+      "flower": null,
+      "bark": "Red-brown, thin",
+      "other": "Bud scales loose, yellowish, pointed; drooping twigs; very rare in Europe",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Taxus baccata",
+      "b": "Abies alba",
+      "differences": [
+        [
+          "shape",
+          "1-3 cm, soft",
+          "1.5-3 cm, firmer"
+        ],
+        [
+          "edge",
+          "tapering to a soft point",
+          "blunt, notched tip"
+        ],
+        [
+          "stalk",
+          "short stalk, base runs down the green twig",
+          "round foot like a sucker, leaves a round scar on a grey-brown twig"
+        ],
+        [
+          "detail",
+          "pale green below, no white bands; no resin smell",
+          "two clear white bands below; resin smell"
+        ],
+        [
+          "fruit",
+          "seed in a red cup",
+          "large upright cone that falls to pieces on the tree"
+        ],
+        [
+          "bark",
+          "red-brown, flaking",
+          "grey, smooth for long"
+        ]
+      ]
+    },
+    {
+      "a": "Taxus baccata",
+      "b": "Taxus media",
+      "differences": [
+        [
+          "shape",
+          "about 2 mm wide",
+          "2-3 mm wide"
+        ],
+        [
+          "edge",
+          "tapering gradually to the point",
+          "narrowing rather abruptly to the point"
+        ],
+        [
+          "detail",
+          "glossy above; twigs green",
+          "twigs olive, often reddish on the upper side"
+        ],
+        [
+          "bud",
+          "scales blunt, not keeled",
+          "scales blunt, slightly keeled"
+        ]
+      ]
+    },
+    {
+      "a": "Taxus baccata",
+      "b": "Taxus cuspidata",
+      "differences": [
+        [
+          "shape",
+          "in two rather level rows",
+          "rising as a V on both sides of the twig"
+        ],
+        [
+          "edge",
+          "tapering gradually",
+          "narrowing abruptly to a horny point"
+        ],
+        [
+          "stalk",
+          "greenish, very short",
+          "yellowish, clear"
+        ],
+        [
+          "detail",
+          "glossy above, pale green below",
+          "dull above, tawny-yellow bands below"
+        ],
+        [
+          "bud",
+          "scales blunt",
+          "scales pointed and keeled"
+        ]
+      ]
+    },
+    {
+      "a": "Taxus media",
+      "b": "Taxus cuspidata",
+      "differences": [
+        [
+          "shape",
+          "rows more level",
+          "needles rising as a V"
+        ],
+        [
+          "detail",
+          "older twigs olive-green",
+          "older twigs red-brown"
+        ],
+        [
+          "bud",
+          "scales blunt, slightly keeled",
+          "scales pointed, keeled"
+        ]
+      ]
+    },
+    {
+      "a": "Taxus baccata",
+      "b": "Cephalotaxus harringtonia",
+      "differences": [
+        [
+          "shape",
+          "1-3 cm, 2 mm wide, in level rows",
+          "2-4.5 cm, rising as a V"
+        ],
+        [
+          "detail",
+          "pale green below, no clear bands",
+          "two broad grey bands below"
+        ],
+        [
+          "fruit",
+          "seed in an open red cup",
+          "olive-like, 2.5-3 cm, green to brown, closed"
+        ],
+        [
+          "bark",
+          "red-brown, flaking",
+          "grey, in narrow strips"
+        ],
+        [
+          "twig",
+          "side twigs set singly",
+          "side twigs often in opposite pairs"
+        ]
+      ]
+    },
+    {
+      "a": "Taxus baccata",
+      "b": "Taxus brevifolia",
+      "differences": [
+        [
+          "edge",
+          "tapering gradually to a soft point",
+          "narrowing abruptly to a sharp point"
+        ],
+        [
+          "stalk",
+          "greenish",
+          "slender, yellow"
+        ],
+        [
+          "bud",
+          "scales blunt",
+          "scales loose, pointed, yellowish"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "edge",
+        "Needles taper gradually to a fine point",
+        [
+          "Taxus baccata"
+        ]
+      ],
+      [
+        "edge",
+        "Needles narrow abruptly to a short point",
+        "2"
+      ]
+    ],
+    "2": [
+      [
+        "shape",
+        "Needles rise on both sides of the twig as a V; tawny-yellow bands below",
+        [
+          "Taxus cuspidata"
+        ]
+      ],
+      [
+        "shape",
+        "Needles in two level rows, or all round upright twigs",
+        "3"
+      ]
+    ],
+    "3": [
+      [
+        "shape",
+        "Needles 2-3 mm wide, like a stout yew",
+        [
+          "Taxus media"
+        ]
+      ],
+      [
+        "shape",
+        "Needles 1.5-2 mm wide, at most 2 cm, on a slender yellow stalk",
+        [
+          "Taxus brevifolia"
+        ]
+      ]
+    ]
+  }
+}

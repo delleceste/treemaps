@@ -1,0 +1,150 @@
+{
+  "genus": "Platycladus",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+      "url": "https://archive.org/details/treesshrubshardy02beanrich"
+    }
+  ],
+  "species": {
+    "Platycladus orientalis": {
+      "shape": "Tiny scales about 2 mm in crossed pairs; twigs very slender, flat, in sprays standing on edge like the pages of a book",
+      "edge": "Blunt tips; on main shoots short and slightly spreading",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Same green on both faces, no white marks; a groove with a gland down the back; only a faint resin smell",
+      "fruit": "Egg-shaped cone 1.5-2.5 cm, blue-green and fleshy, then brown and woody; mostly 6 thick scales with a hooked horn; seeds without wings",
+      "flower": null,
+      "bark": "Thin, red-brown, coming off in papery scales",
+      "other": "Dense bush or small tree, often many stems from the base; golden forms common in gardens and cemeteries",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Platycladus orientalis",
+      "b": "Thuja occidentalis",
+      "differences": [
+        [
+          "shape",
+          "upright sprays standing on edge",
+          "sprays mostly level"
+        ],
+        [
+          "detail",
+          "same green on both faces; a groove down the scales; faint smell",
+          "paler below; raised round glands; strong tansy-like smell"
+        ],
+        [
+          "fruit",
+          "1.5-2.5 cm, blue-green, with hooked horns, thick scales",
+          "about 1 cm, yellow to brown, thin scales without horns"
+        ],
+        [
+          "bark",
+          "papery scales",
+          "narrow ridges peeling in small rolls"
+        ],
+        [
+          "habit",
+          "many stems from the base",
+          "mostly one trunk"
+        ]
+      ]
+    },
+    {
+      "a": "Platycladus orientalis",
+      "b": "Thuja plicata",
+      "differences": [
+        [
+          "shape",
+          "small scales, upright sprays on edge",
+          "larger scales, level sprays with hanging tips"
+        ],
+        [
+          "edge",
+          "blunt",
+          "long points on the main shoots"
+        ],
+        [
+          "detail",
+          "same green on both faces; faint smell",
+          "whitish marks below; strong fruity smell"
+        ],
+        [
+          "fruit",
+          "1.5-2.5 cm, blue-green, with hooked horns",
+          "about 1.2 cm, slim, thin scales"
+        ],
+        [
+          "habit",
+          "bush or small tree",
+          "very tall tree"
+        ]
+      ]
+    },
+    {
+      "a": "Platycladus orientalis",
+      "b": "Chamaecyparis lawsoniana",
+      "differences": [
+        [
+          "shape",
+          "upright sprays on edge; twigs very slender",
+          "level sprays (on edge in some columnar forms)"
+        ],
+        [
+          "edge",
+          "blunt",
+          "sharp or fairly sharp"
+        ],
+        [
+          "detail",
+          "same green on both faces",
+          "white streaks below"
+        ],
+        [
+          "fruit",
+          "egg-shaped, 1.5-2.5 cm, with hooked horns",
+          "round, about 8 mm"
+        ]
+      ]
+    },
+    {
+      "a": "Platycladus orientalis",
+      "b": "Cupressus sempervirens",
+      "differences": [
+        [
+          "shape",
+          "twigs flat, in upright flat sprays",
+          "twigs round or four-sided, branching in all directions"
+        ],
+        [
+          "fruit",
+          "egg-shaped, 1.5-2.5 cm, hooked horns, opens in the first autumn",
+          "round, 2-3 cm, 8-14 shield-like scales, stays closed for long"
+        ],
+        [
+          "bark",
+          "red-brown, papery scales",
+          "grey-brown, lightly furrowed"
+        ],
+        [
+          "habit",
+          "many stems, egg-shaped bush",
+          "one trunk, column or broad tree"
+        ]
+      ]
+    }
+  ]
+}

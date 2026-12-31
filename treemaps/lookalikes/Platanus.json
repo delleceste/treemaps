@@ -1,0 +1,306 @@
+{
+ "genus": "Platanus",
+ "note": "Platanus hispanica and Platanus acerifolia are two names for the same tree, the London plane, a hybrid of the other two species. It varies much and some old clones come close to the oriental plane: compare many leaves from the crown, not from shoots on the trunk.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Platanus × acerifolia",
+   "url": "https://plants.ces.ncsu.edu/plants/platanus-x-acerifolia/"
+  },
+  {
+   "name": "Flora Helvetica account of Platanus × hispanica (Info Flora, on Zenodo)",
+   "url": "https://zenodo.org/records/10923042"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Platanus occidentalis",
+   "url": "https://plants.ces.ncsu.edu/plants/platanus-occidentalis/"
+  }
+ ],
+ "species": {
+  "Platanus hispanica": {
+   "shape": "Simple, lobed like a hand, one by one on the twig; 3-5 main lobes, 12-25 cm wide; base cut straight or heart-shaped",
+   "edge": "Lobes broadly triangular and pointed, cut about a third of the way; the middle one about as long as broad; few or no teeth",
+   "stalk": "3-10 cm; its hollow base hides the bud",
+   "detail": "Brown felt when young, almost hairless later",
+   "fruit": "Bristly balls about 2.5 cm, usually 2 on each long hanging stalk (1-3), all winter",
+   "flower": "Tiny, in round heads, yellowish male and reddish female, in spring",
+   "bark": "Comes off in large flakes, leaving pale and darker patches",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Platanus orientalis": {
+   "shape": "Simple, lobed like a hand, one by one on the twig; 5-7 lobes, 10-20 cm wide; base wedge-shaped or cut straight",
+   "edge": "Lobes narrow and pointed, longer than broad, cut halfway to the stalk or deeper; coarse teeth or none",
+   "stalk": "3-8 cm; its hollow base hides the bud",
+   "detail": "Almost hairless when grown",
+   "fruit": "Bristly balls 2-2.5 cm, 3 or more (2-6) on each long hanging stalk",
+   "flower": "Tiny, in round heads, May",
+   "bark": "Comes off in large flakes; dull grey or greenish white",
+   "other": "Often a short, thick trunk and a very broad crown",
+   "from": [
+    0
+   ]
+  },
+  "Platanus occidentalis": {
+   "shape": "Simple, lobed like a hand, one by one on the twig; 3 (5) lobes, 10-22 cm wide, often broader than long; base cut straight or heart-shaped",
+   "edge": "Lobes shallow, much broader than long, with many coarse pointed teeth",
+   "stalk": "Its hollow base hides the bud",
+   "detail": "Below hairy along the veins even when grown",
+   "fruit": "Balls about 3 cm, rather smooth, usually only 1 on each long stalk",
+   "flower": "Tiny, in round heads, April-May",
+   "bark": "Creamy white above, coming off in small plates; dark brown and cracked at the foot of old trunks",
+   "other": "Rare in Europe, where it does not thrive; most trees under this name are London planes",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Platanus acerifolia": {
+   "shape": "Simple, lobed like a hand, one by one on the twig; 3-5 main lobes, 12-25 cm wide; base cut straight or heart-shaped",
+   "edge": "Lobes broadly triangular and pointed, cut about a third of the way; the middle one about as long as broad; few or no teeth",
+   "stalk": "3-10 cm; its hollow base hides the bud",
+   "detail": "Brown felt when young, almost hairless later",
+   "fruit": "Bristly balls about 2.5 cm, usually 2 on each long hanging stalk (1-3), all winter",
+   "flower": "Tiny, in round heads, yellowish male and reddish female, in spring",
+   "bark": "Comes off in large flakes, leaving pale and darker patches",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Platanus hispanica",
+   "b": "Platanus orientalis",
+   "differences": [
+    [
+     "shape",
+     "3-5 main lobes; base straight or heart-shaped",
+     "5-7 lobes; base often wedge-shaped"
+    ],
+    [
+     "edge",
+     "cut about a third of the way; middle lobe about as long as broad",
+     "cut halfway or deeper; middle lobe much longer than broad"
+    ],
+    [
+     "fruit",
+     "usually 2 balls on a stalk",
+     "3 or more balls on a stalk"
+    ],
+    [
+     "habit",
+     "tall, straight trunk",
+     "short, thick trunk, very broad crown"
+    ]
+   ]
+  },
+  {
+   "a": "Platanus hispanica",
+   "b": "Platanus occidentalis",
+   "differences": [
+    [
+     "edge",
+     "cut about a third of the way; few or no teeth",
+     "very shallow lobes, broader than long, with many coarse teeth"
+    ],
+    [
+     "detail",
+     "almost hairless when grown",
+     "stays hairy along the veins below"
+    ],
+    [
+     "fruit",
+     "bristly, usually 2 balls on a stalk",
+     "rather smooth, usually 1 ball on a stalk"
+    ],
+    [
+     "bark",
+     "large flakes down to the foot",
+     "small plates; dark and cracked at the foot of old trunks"
+    ]
+   ]
+  },
+  {
+   "a": "Platanus acerifolia",
+   "b": "Platanus orientalis",
+   "differences": [
+    [
+     "shape",
+     "3-5 main lobes; base straight or heart-shaped",
+     "5-7 lobes; base often wedge-shaped"
+    ],
+    [
+     "edge",
+     "cut about a third of the way; middle lobe about as long as broad",
+     "cut halfway or deeper; middle lobe much longer than broad"
+    ],
+    [
+     "fruit",
+     "usually 2 balls on a stalk",
+     "3 or more balls on a stalk"
+    ]
+   ]
+  },
+  {
+   "a": "Platanus acerifolia",
+   "b": "Platanus occidentalis",
+   "differences": [
+    [
+     "edge",
+     "cut about a third of the way; few or no teeth",
+     "very shallow lobes, broader than long, with many coarse teeth"
+    ],
+    [
+     "detail",
+     "almost hairless when grown",
+     "stays hairy along the veins below"
+    ],
+    [
+     "fruit",
+     "usually 2 bristly balls on a stalk",
+     "usually 1 rather smooth ball on a stalk"
+    ]
+   ]
+  },
+  {
+   "a": "Platanus hispanica",
+   "b": "Acer platanoides",
+   "differences": [
+    [
+     "shape",
+     "leaves one by one on the twig",
+     "leaves in facing pairs"
+    ],
+    [
+     "edge",
+     "lobes broadly triangular, few plain teeth",
+     "lobes and teeth drawn out into thread-like points"
+    ],
+    [
+     "stalk",
+     "hollow base covers the bud; no milky sap",
+     "does not hide the bud; milky sap when broken"
+    ],
+    [
+     "detail",
+     "brown felt when young",
+     "hairless but for tufts in the vein corners"
+    ],
+    [
+     "fruit",
+     "round hanging balls",
+     "winged pairs"
+    ],
+    [
+     "bark",
+     "comes off in flakes, leaving patches",
+     "shallow cracks, never flaking in patches"
+    ]
+   ]
+  },
+  {
+   "a": "Platanus hispanica",
+   "b": "Acer pseudoplatanus",
+   "differences": [
+    [
+     "shape",
+     "leaves one by one on the twig",
+     "leaves in facing pairs"
+    ],
+    [
+     "edge",
+     "few or no teeth",
+     "many coarse, rather blunt teeth close together"
+    ],
+    [
+     "stalk",
+     "hollow base covers the bud",
+     "does not hide the bud"
+    ],
+    [
+     "fruit",
+     "round hanging balls",
+     "winged pairs"
+    ],
+    [
+     "bark",
+     "flakes off young and old, leaving pale patches",
+     "grey, coming off in plates only when old"
+    ]
+   ]
+  },
+  {
+   "a": "Platanus hispanica",
+   "b": "Liquidambar styraciflua",
+   "differences": [
+    [
+     "edge",
+     "lobes broad, few or no teeth",
+     "star-like, 5-7 narrow pointed lobes with fine even teeth"
+    ],
+    [
+     "stalk",
+     "hollow base covers the bud",
+     "does not hide the bud"
+    ],
+    [
+     "detail",
+     "no scent",
+     "fragrant when crushed; tufts in the vein corners below"
+    ],
+    [
+     "fruit",
+     "bristly balls that fall to fluff",
+     "hard, woody, spiny balls"
+    ],
+    [
+     "bark",
+     "comes off in flakes",
+     "deeply furrowed; twigs often with corky wings"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "edge",
+    "Middle lobe clearly longer than broad; leaf cut halfway to the stalk or deeper",
+    [
+     "Platanus orientalis"
+    ]
+   ],
+   [
+    "edge",
+    "Middle lobe about as long as broad, or broader; leaf cut less than halfway",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Lobes cut about a third of the way, with few or no teeth; fruit balls usually 2 on a stalk",
+    [
+     "Platanus hispanica",
+     "Platanus acerifolia"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes very shallow, much broader than long, with many coarse teeth; fruit balls usually single",
+    [
+     "Platanus occidentalis"
+    ]
+   ]
+  ]
+ }
+}

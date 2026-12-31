@@ -1,0 +1,305 @@
+{
+  "genus": "Cupressus",
+  "note": "The narrow column of Italian gardens is a form of C. sempervirens; wild trees often have spreading branches. The cypresses of Asia are rare in Europe and hard to tell apart without cones.",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+      "url": "https://archive.org/details/treesshrubshardy01beanrich"
+    }
+  ],
+  "species": {
+    "Cupressus sempervirens": {
+      "shape": "Tiny scales in four equal rows, all alike; last twigs slender, scarcely 1 mm thick, round or four-sided, branching in all directions",
+      "edge": "Blunt tips, pressed tightly to the twig",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Dark dull green, no white marks; often a narrow furrow on the back, gland hard to see",
+      "fruit": "Woody cone 2-3 cm, round or oval, shining brown to grey, on a short curved stalk; 8-14 scales with a small point; stays on the tree for years",
+      "flower": "Male cones yellow, 4-5 mm",
+      "bark": "Grey-brown, thin, lightly furrowed",
+      "other": "A dense column, or broad with level branches",
+      "from": [
+        0,
+        1
+      ]
+    },
+    "Cupressus torulosa": {
+      "shape": "Tiny scales in four equal rows; last twigs four-sided, whip-like and curved, in flattish sprays that hang at the tips",
+      "edge": "Blunt tips, pressed to the twig",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Green; often a small pit on the back of the scale",
+      "fruit": "Round or oval cone, 1.3-2 cm, plum-tinged green, then dark brown, on a short curved stalk; 8-10 scales, hollow in the middle, with a small bent-back point",
+      "flower": null,
+      "bark": "Brown, peeling in long narrow strips",
+      "other": "Broad pyramid with hanging tips",
+      "from": [
+        1
+      ]
+    },
+    "Cupressus funebris": {
+      "shape": "Tiny scales of two kinds: side pairs folded, middle pairs flat; last twigs flattened, in flat hanging sprays. Young trees: soft needles in whorls of 3-4",
+      "edge": "Finely pointed; tips of the side pairs free",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Grey-green or sage green on both sides, no white marks",
+      "fruit": "Small round cone, 8-13 mm, dark brown, on a slender stalk; about 8 scales, each with a small point and only 3-5 seeds",
+      "flower": null,
+      "bark": "Smooth, brown",
+      "other": "Upright trunk with weeping twigs",
+      "from": [
+        1,
+        2
+      ]
+    },
+    "Cupressus cashmeriana": {
+      "shape": "Small scales, 1-3 mm, half-way to needles; last twigs flattened, in long flat sprays that hang straight down",
+      "edge": "Pointed, tips free and spreading",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Strikingly blue-white, sometimes with a shimmer",
+      "fruit": "Round cone about 1.3 cm, yellow-green with bloom, then dark brown; about 10 scales, hollow in the middle, with a three-sided hooked point",
+      "flower": null,
+      "bark": null,
+      "other": "Weeping curtains of blue foliage; only in the mildest places, such as the Italian lakes",
+      "from": [
+        1,
+        2
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Cupressus sempervirens",
+      "b": "Hesperocyparis macrocarpa",
+      "differences": [
+        [
+          "shape",
+          "twigs scarcely 1 mm thick",
+          "twigs stouter, 1-1.5 mm thick"
+        ],
+        [
+          "edge",
+          "blunt, tight on the twig, not swollen",
+          "blunt, slightly swollen towards the tip"
+        ],
+        [
+          "detail",
+          "dull dark green; no lemon smell",
+          "bright or dark green, many golden forms; lemon smell when rubbed"
+        ],
+        [
+          "fruit",
+          "2-3 cm, scales with a thin small point",
+          "2.5-3.5 cm, scales with a thick ridge in the middle"
+        ],
+        [
+          "bark",
+          "thin, grey-brown, lightly furrowed",
+          "thick, scaly ridges, red-brown, whitening with age"
+        ]
+      ]
+    },
+    {
+      "a": "Cupressus sempervirens",
+      "b": "Hesperocyparis arizonica",
+      "differences": [
+        [
+          "shape",
+          "twigs slender, scarcely 1 mm",
+          "twigs rather stout"
+        ],
+        [
+          "edge",
+          "blunt tips",
+          "sharp tips"
+        ],
+        [
+          "detail",
+          "dark green, no resin drops",
+          "blue-grey, often with a white fleck of resin on each scale"
+        ],
+        [
+          "fruit",
+          "shining brown to grey, 8-14 scales",
+          "bloomy, 6-8 scales with strong pointed bosses"
+        ],
+        [
+          "bark",
+          "thin, grey-brown, lightly furrowed",
+          "red-brown, coming off in long shreds or strips"
+        ]
+      ]
+    },
+    {
+      "a": "Cupressus sempervirens",
+      "b": "Hesperocyparis lusitanica",
+      "differences": [
+        [
+          "edge",
+          "blunt tips, tight on the twig",
+          "long, sharp tips, free at the end"
+        ],
+        [
+          "detail",
+          "dull dark green",
+          "grey-green to blue-green; twigs hang"
+        ],
+        [
+          "fruit",
+          "2-3 cm, brown, scales with a small point",
+          "about 1.2 cm, blue-white when young, scales with a hooked point"
+        ],
+        [
+          "bark",
+          "grey-brown, lightly furrowed",
+          "red-brown, with long cracks"
+        ]
+      ]
+    },
+    {
+      "a": "Cupressus sempervirens",
+      "b": "Cupressus torulosa",
+      "differences": [
+        [
+          "shape",
+          "twigs branch in all directions",
+          "twigs curved and whip-like, in flattish sprays"
+        ],
+        [
+          "fruit",
+          "2-3 cm",
+          "1.3-2 cm, scales hollow in the middle"
+        ],
+        [
+          "bark",
+          "grey-brown, thin, lightly furrowed",
+          "brown, peeling in long strips"
+        ],
+        [
+          "habit",
+          "column, or broad with stiff tips",
+          "broad pyramid, tips hanging"
+        ]
+      ]
+    },
+    {
+      "a": "Cupressus torulosa",
+      "b": "Cupressus cashmeriana",
+      "differences": [
+        [
+          "shape",
+          "last twigs four-sided",
+          "last twigs flattened, hanging straight down"
+        ],
+        [
+          "edge",
+          "blunt, pressed to the twig",
+          "pointed, tips spreading"
+        ],
+        [
+          "detail",
+          "green",
+          "blue-white"
+        ]
+      ]
+    },
+    {
+      "a": "Cupressus funebris",
+      "b": "Cupressus cashmeriana",
+      "differences": [
+        [
+          "shape",
+          "side and middle scales differ",
+          "scales half-way to needles"
+        ],
+        [
+          "detail",
+          "grey-green",
+          "blue-white"
+        ],
+        [
+          "fruit",
+          "8 scales with 3-5 seeds each",
+          "about 10 scales with about 10 seeds each, hooked points"
+        ]
+      ]
+    },
+    {
+      "a": "Cupressus funebris",
+      "b": "Chamaecyparis lawsoniana",
+      "differences": [
+        [
+          "shape",
+          "flat sprays that hang straight down",
+          "flat sprays that spread level, only the tips droop"
+        ],
+        [
+          "detail",
+          "grey-green, no white marks below",
+          "faint white streaks below"
+        ],
+        [
+          "fruit",
+          "8-13 mm, each scale with a tiny point; stalk slender",
+          "about 8 mm, each scale with a thin bent-back point"
+        ],
+        [
+          "bark",
+          "smooth, brown",
+          "red-brown, thick scaly ridges"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "shape",
+        "Twigs round or four-sided and branching in all directions",
+        [
+          "Cupressus sempervirens"
+        ]
+      ],
+      [
+        "shape",
+        "Twigs branching in one plane, as flat, mostly hanging sprays",
+        "2"
+      ]
+    ],
+    "2": [
+      [
+        "edge",
+        "Scales blunt, pressed to whip-like, four-sided twigs",
+        [
+          "Cupressus torulosa"
+        ]
+      ],
+      [
+        "edge",
+        "Scales pointed, with free tips; last twigs flattened",
+        "3"
+      ]
+    ],
+    "3": [
+      [
+        "detail",
+        "Foliage strikingly blue-white",
+        [
+          "Cupressus cashmeriana"
+        ]
+      ],
+      [
+        "detail",
+        "Foliage grey-green or sage green",
+        [
+          "Cupressus funebris"
+        ]
+      ]
+    ]
+  }
+}

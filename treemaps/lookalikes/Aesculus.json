@@ -1,0 +1,587 @@
+{
+ "genus": "Aesculus",
+ "note": "Common and red horse chestnut are easy. The American buckeyes cross freely in gardens, and many trees sold as one of them are hybrids: look for flowers in May and June and for fruit in September before settling on a name.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Trees of North Carolina: Aesculus",
+   "url": "https://herbarium.ncsu.edu/tnc/aesculus.htm"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Aesculus flava",
+   "url": "https://plants.ces.ncsu.edu/plants/aesculus-flava/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Aesculus pavia",
+   "url": "https://plants.ces.ncsu.edu/plants/aesculus-pavia/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Aesculus × carnea",
+   "url": "https://plants.ces.ncsu.edu/plants/aesculus-x-carnea/"
+  },
+  {
+   "name": "University of Vermont, Plant Identification: Aesculus hippocastanum",
+   "url": "https://www.uvm.edu/~jshane/plant-id/angiosperms/hippocastanaceae/A.hippocastanum.bark.html"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Aesculus glabra",
+   "url": "https://plants.ces.ncsu.edu/plants/aesculus-glabra/"
+  }
+ ],
+ "species": {
+  "Aesculus hippocastanum": {
+   "shape": "Compound, like a hand: 5-7 (usually 7) leaflets from one point, in facing pairs on the twig; leaflets widest near the tip, 10-25 cm",
+   "edge": "Blunt, uneven teeth, large and small together; tip short and sudden",
+   "stalk": "Leaflets without stalks of their own; long main stalk",
+   "detail": "Green below, with rusty wool near the base when young",
+   "fruit": "Round green husk, about 6 cm, with sharp spines; 1 or 2 big shiny brown seeds with a pale scar",
+   "flower": "White with a yellow or red mark, about 2 cm, usually 5 petals, in big upright spikes, May-June",
+   "bark": "Scaly on old trunks",
+   "other": "Big dark winter buds, very sticky; horseshoe-like leaf scars",
+   "from": [
+    0,
+    2,
+    6
+   ]
+  },
+  "Aesculus carnea": {
+   "shape": "Compound, like a hand: usually 5 leaflets (to 7) from one point, in facing pairs; leaflets widest near the tip, 8-15 cm",
+   "edge": "Blunt, uneven teeth, large and small together; tip short",
+   "stalk": "Leaflets without stalks, or with very short ones",
+   "detail": "Dark green, firm and somewhat glossy above, almost hairless below",
+   "fruit": "Nearly round husk, 3-4 cm, with only a few small prickles",
+   "flower": "Pink to deep red, in upright spikes 12-20 cm, May-June",
+   "bark": "Grey-brown, smooth for years, then small cracks and rounded plates",
+   "other": "Buds only slightly sticky; a hybrid of the common horse chestnut and the red buckeye",
+   "from": [
+    0,
+    5
+   ]
+  },
+  "Aesculus indica": {
+   "shape": "Compound, like a hand: usually 7 leaflets (6-9) from one point, in facing pairs; leaflets long and narrow, 15-25 (30) cm",
+   "edge": "Fine, sharp, even teeth; tip pointed",
+   "stalk": "Each leaflet on a short stalk",
+   "detail": "Hairless on both sides, shiny dark green above",
+   "fruit": "Pear-shaped husk, 5-7.5 cm, rough but without spines",
+   "flower": "White marked yellow and red, flushed pink, about 2.5 cm, 4 petals, in slender spikes to 30-40 cm; stamens stick out",
+   "bark": "Peels in long strips on old trunks",
+   "other": "Sticky buds; flowers later than the common horse chestnut, about June-July",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Aesculus flava": {
+   "shape": "Compound, like a hand: 5 leaflets (to 7) from one point, in facing pairs; leaflets narrow to oblong, 10-15 cm",
+   "edge": "Fine, sharp teeth; tip long and pointed",
+   "stalk": "Each leaflet on a short stalk",
+   "detail": "Dark green above; yellowish green and hairy below when young, later almost hairless",
+   "fruit": "Smooth round husk, 5-8 cm, usually with 2 seeds",
+   "flower": "Yellow, about 3 cm, 4 very unequal petals, in spikes 10-15 cm; stamens hidden inside",
+   "bark": "Smooth and light grey-brown, later large flat scales and plates",
+   "other": "Buds not sticky; yellow or orange in autumn; a tall tree",
+   "from": [
+    0,
+    2,
+    3
+   ]
+  },
+  "Aesculus pavia": {
+   "shape": "Compound, like a hand: 5 leaflets (seldom 7) from one point, in facing pairs; leaflets narrow to oblong, 8-14 (20) cm",
+   "edge": "Uneven, often double teeth; tip pointed",
+   "stalk": "Each leaflet on a short stalk",
+   "detail": "Dark green above, hairless or slightly hairy below",
+   "fruit": "Smooth, light tan husk, 3-6 cm, round or pear-shaped, 1-3 seeds",
+   "flower": "Bright red narrow tubes that hardly open, 2.5-4 cm, in loose spikes 10-25 cm",
+   "bark": "Smooth and blotched grey-brown, scaly when old",
+   "other": "Buds not sticky; a shrub or small tree, seldom over 6 m",
+   "from": [
+    0,
+    2,
+    4
+   ]
+  },
+  "Aesculus glabra": {
+   "shape": "Compound, like a hand: 5 leaflets (to 7) from one point, in facing pairs; leaflets elliptic, 8-12 (15) cm",
+   "edge": "Fine, sharp teeth; tip pointed",
+   "stalk": "Each leaflet on a short stalk",
+   "detail": "Hairy below when young, almost hairless later",
+   "fruit": "Husk 3-5 cm with short prickles, 1-3 seeds",
+   "flower": "Pale greenish yellow, 2-3 cm, 4 nearly equal petals, in spikes 10-15 cm; stamens stick out clearly",
+   "bark": "Rough and much cracked",
+   "other": "Buds not sticky; broken twigs smell unpleasant; yellow in autumn; usually a small tree",
+   "from": [
+    0,
+    1,
+    2,
+    7
+   ]
+  },
+  "Aesculus × neglecta": {
+   "shape": "Compound, like a hand: 5 leaflets from one point, in facing pairs; leaflets oblong, 10-16 cm",
+   "edge": "Very fine teeth, mostly even; tip long and pointed",
+   "stalk": "Each leaflet on a stalk of 3-8 mm",
+   "detail": "Light yellowish green below, hairless but for tufts in the vein corners",
+   "fruit": "Smooth round husk, 2.5-3 cm, usually with 1 seed",
+   "flower": "Pale yellow veined with red, sometimes red, 4 very unequal petals, in spikes 10-15 cm",
+   "bark": null,
+   "other": "Buds not sticky; young leaves of a well-known garden form come out pink",
+   "from": [
+    0
+   ]
+  },
+  "Aesculus turbinata": {
+   "shape": "Compound, like a hand: 5-7 leaflets from one point, in facing pairs; leaflets very large, 20-35 cm, widest near the tip",
+   "edge": "Low, rounded, nearly even teeth; tip pointed",
+   "stalk": "Leaflets without stalks of their own; long main stalk",
+   "detail": "Bluish green below, with tufts in the vein corners or hairs along the veins",
+   "fruit": "Pear-shaped husk, about 5 cm, warty and without spines; seed with a large pale scar",
+   "flower": "Yellowish white with a red spot, about 1.5 cm, in spikes 15-25 cm, June",
+   "bark": null,
+   "other": "Sticky buds; the largest leaves of all horse chestnuts",
+   "from": [
+    0
+   ]
+  },
+  "Aesculus chinensis": {
+   "shape": "Compound, like a hand: 5-7 (usually 7) leaflets from one point, in facing pairs; leaflets narrow oblong, 13-20 cm",
+   "edge": "Shallow, even teeth; tip fine and pointed",
+   "stalk": "Each leaflet on a short stalk",
+   "detail": "Hairless below but for a few hairs on the veins",
+   "fruit": "Nearly round husk, flattened on top, about 5 cm, rough but without spines; thick wall",
+   "flower": "White, about 1 cm, 4 petals, in slender spikes 20-35 cm",
+   "bark": null,
+   "other": "Sticky buds; rare in Europe",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Aesculus × mutabilis": {
+   "shape": "Compound, like a hand: 5 leaflets from one point, in facing pairs; leaflets elliptic to oblong",
+   "edge": null,
+   "stalk": null,
+   "detail": "Pale and softly hairy below",
+   "fruit": "No prickles",
+   "flower": "Red and yellow, or all bright red, in spikes 12-20 cm",
+   "bark": null,
+   "other": "A garden hybrid of buckeyes, usually a shrub or small tree",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Aesculus hippocastanum",
+   "b": "Aesculus carnea",
+   "differences": [
+    [
+     "shape",
+     "usually 7 leaflets, 10-25 cm",
+     "usually 5 leaflets, 8-15 cm"
+    ],
+    [
+     "detail",
+     "mid-green, softer, rusty wool near the base when young",
+     "darker, firmer, somewhat glossy"
+    ],
+    [
+     "fruit",
+     "husk about 6 cm with sharp spines",
+     "husk 3-4 cm with a few small prickles"
+    ],
+    [
+     "flower",
+     "white with yellow or red marks",
+     "pink to deep red"
+    ],
+    [
+     "bud",
+     "very sticky",
+     "only slightly sticky"
+    ]
+   ]
+  },
+  {
+   "a": "Aesculus hippocastanum",
+   "b": "Aesculus turbinata",
+   "differences": [
+    [
+     "shape",
+     "leaflets 10-25 cm",
+     "leaflets 20-35 cm"
+    ],
+    [
+     "edge",
+     "uneven teeth, large and small together",
+     "low, rounded, nearly even teeth"
+    ],
+    [
+     "detail",
+     "green below",
+     "bluish green below"
+    ],
+    [
+     "fruit",
+     "husk with sharp spines",
+     "pear-shaped, warty husk without spines"
+    ],
+    [
+     "flower",
+     "about 2 cm, May",
+     "about 1.5 cm, yellowish, June"
+    ]
+   ]
+  },
+  {
+   "a": "Aesculus hippocastanum",
+   "b": "Aesculus indica",
+   "differences": [
+    [
+     "shape",
+     "leaflets widest near the tip, with a sudden point",
+     "leaflets long and narrow, tapering at both ends"
+    ],
+    [
+     "edge",
+     "blunt, uneven teeth",
+     "fine, sharp, even teeth"
+    ],
+    [
+     "stalk",
+     "leaflets without stalks of their own",
+     "each leaflet on a short stalk"
+    ],
+    [
+     "detail",
+     "rusty wool below when young",
+     "hairless on both sides, shiny"
+    ],
+    [
+     "fruit",
+     "round, with sharp spines",
+     "pear-shaped, rough, without spines"
+    ],
+    [
+     "flower",
+     "usually 5 petals, May",
+     "4 petals flushed pink, about June-July"
+    ],
+    [
+     "bark",
+     "scaly",
+     "peels in long strips when old"
+    ]
+   ]
+  },
+  {
+   "a": "Aesculus hippocastanum",
+   "b": "Aesculus flava",
+   "differences": [
+    [
+     "shape",
+     "usually 7 leaflets, widest near the tip",
+     "usually 5 leaflets, narrower"
+    ],
+    [
+     "edge",
+     "blunt, uneven teeth",
+     "fine, sharp teeth"
+    ],
+    [
+     "stalk",
+     "leaflets without stalks of their own",
+     "each leaflet on a short stalk"
+    ],
+    [
+     "fruit",
+     "husk with sharp spines",
+     "smooth husk"
+    ],
+    [
+     "flower",
+     "white, wide open",
+     "yellow, narrow, hardly opening"
+    ],
+    [
+     "bud",
+     "very sticky",
+     "not sticky"
+    ]
+   ]
+  },
+  {
+   "a": "Aesculus carnea",
+   "b": "Aesculus pavia",
+   "differences": [
+    [
+     "edge",
+     "blunt, uneven teeth",
+     "sharper teeth"
+    ],
+    [
+     "stalk",
+     "leaflets almost without stalks",
+     "each leaflet clearly stalked"
+    ],
+    [
+     "fruit",
+     "a few small prickles",
+     "smooth"
+    ],
+    [
+     "flower",
+     "pink to red, opening wide",
+     "bright red narrow tubes, hardly opening"
+    ],
+    [
+     "bud",
+     "slightly sticky",
+     "not sticky"
+    ],
+    [
+     "habit",
+     "a round-headed tree to 15 m or more",
+     "a shrub or small tree"
+    ]
+   ]
+  },
+  {
+   "a": "Aesculus flava",
+   "b": "Aesculus glabra",
+   "differences": [
+    [
+     "fruit",
+     "smooth husk, 5-8 cm",
+     "prickly husk, 3-5 cm"
+    ],
+    [
+     "flower",
+     "yellow; petals very unequal and longer than the stamens",
+     "greenish yellow; petals nearly equal, stamens stick out"
+    ],
+    [
+     "bark",
+     "rather smooth, later large flat plates",
+     "rough and much cracked"
+    ]
+   ]
+  },
+  {
+   "a": "Aesculus flava",
+   "b": "Aesculus × neglecta",
+   "differences": [
+    [
+     "fruit",
+     "husk 5-8 cm, usually 2 seeds",
+     "husk 2.5-3 cm, usually 1 seed"
+    ],
+    [
+     "flower",
+     "yellow; flower stalks with sticky-tipped hairs",
+     "pale yellow veined with red; flower stalks without them"
+    ],
+    [
+     "habit",
+     "a tall tree",
+     "a small tree or shrub"
+    ]
+   ]
+  },
+  {
+   "a": "Aesculus pavia",
+   "b": "Aesculus × mutabilis",
+   "differences": [
+    [
+     "detail",
+     "hairless or nearly so below",
+     "pale and softly hairy below"
+    ],
+    [
+     "flower",
+     "bright red",
+     "red and yellow, or red"
+    ]
+   ]
+  },
+  {
+   "a": "Aesculus indica",
+   "b": "Aesculus chinensis",
+   "differences": [
+    [
+     "shape",
+     "leaflets 15-25 (30) cm",
+     "leaflets 13-20 cm"
+    ],
+    [
+     "edge",
+     "fine, sharp teeth",
+     "shallow teeth"
+    ],
+    [
+     "fruit",
+     "pear-shaped husk, 5-7.5 cm",
+     "nearly round husk with a flattened top, about 5 cm"
+    ],
+    [
+     "flower",
+     "about 2.5 cm, marked yellow and red",
+     "about 1 cm, white"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "stalk",
+    "Leaflets stand right on the end of the main stalk, without stalks of their own",
+    "2"
+   ],
+   [
+    "stalk",
+    "Each leaflet has a short stalk of its own, from about 2 mm to over 1 cm",
+    "4"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Leaflets with low, rounded, nearly even teeth; 20-35 cm long, bluish green below",
+    [
+     "Aesculus turbinata"
+    ]
+   ],
+   [
+    "edge",
+    "Leaflets with uneven teeth, large and small together; up to 25 cm long, green below",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Most leaves with 7 leaflets; the largest leaflets 10-25 cm, mid-green",
+    [
+     "Aesculus hippocastanum"
+    ]
+   ],
+   [
+    "shape",
+    "Most leaves with 5 leaflets; the largest leaflets 8-15 cm, dark and somewhat glossy",
+    [
+     "Aesculus carnea"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Most leaves with 7 leaflets or more; sticky winter buds",
+    "5"
+   ],
+   [
+    "shape",
+    "Most leaves with 5 leaflets",
+    "6"
+   ]
+  ],
+  "5": [
+   [
+    "flower",
+    "Flowers about 2.5 cm, white with yellow and red marks and a pink flush; fruit pear-shaped",
+    [
+     "Aesculus indica"
+    ]
+   ],
+   [
+    "flower",
+    "Flowers about 1 cm, white; fruit nearly round with a flattened top",
+    [
+     "Aesculus chinensis"
+    ]
+   ]
+  ],
+  "6": [
+   [
+    "fruit",
+    "Husk of the fruit with short prickles",
+    "7"
+   ],
+   [
+    "fruit",
+    "Husk of the fruit smooth",
+    "8"
+   ]
+  ],
+  "7": [
+   [
+    "edge",
+    "Leaflets widest near the tip, with blunt, uneven teeth; flowers pink or red",
+    [
+     "Aesculus carnea"
+    ]
+   ],
+   [
+    "edge",
+    "Leaflets widest near the middle, with fine, sharp teeth; flowers greenish yellow",
+    [
+     "Aesculus glabra"
+    ]
+   ]
+  ],
+  "8": [
+   [
+    "flower",
+    "Flowers yellow, at most veined or tinged with red",
+    "9"
+   ],
+   [
+    "flower",
+    "Flowers red, or red and yellow together",
+    "10"
+   ]
+  ],
+  "9": [
+   [
+    "fruit",
+    "Fruit 5-8 cm across, usually with 2 seeds; a tall tree",
+    [
+     "Aesculus flava"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit 2.5-4 cm across, usually with 1 seed; a small tree or shrub",
+    [
+     "Aesculus × neglecta"
+    ]
+   ]
+  ],
+  "10": [
+   [
+    "detail",
+    "Leaflets hairless below, or with a few hairs",
+    [
+     "Aesculus pavia"
+    ]
+   ],
+   [
+    "detail",
+    "Leaflets pale and softly hairy below",
+    [
+     "Aesculus × mutabilis"
+    ]
+   ]
+  ]
+ }
+}

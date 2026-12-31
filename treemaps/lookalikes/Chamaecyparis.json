@@ -1,0 +1,338 @@
+{
+  "genus": "Chamaecyparis",
+  "note": "Around 80 garden forms of Lawson cypress alone: blue, golden, columnar, dwarf. Forms with soft needles or thread-like twigs belong mostly to Ch. pisifera. Look for the small round cones and at the underside of the twigs. Leyland cypress, the common hedge tree, has no white marks below and larger cones, up to 2 cm.",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+      "url": "https://archive.org/details/treesshrubshardy01beanrich"
+    }
+  ],
+  "species": {
+    "Chamaecyparis lawsoniana": {
+      "shape": "Tiny scales in four rows, side pairs clearly longer than the flat middle pairs; twigs flat, in fern-like sprays that lie level",
+      "edge": "Sharp or fairly sharp tips, pressed to the twig",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Green to blue-grey; white streaks below, often faint; mostly a small gland on the middle scales",
+      "fruit": "Round cone about 8 mm, bloomy, then red-brown; 8 scales, each with a thin bent-back point; ripe in the first year",
+      "flower": "Male cones pink to crimson, striking in spring",
+      "bark": "Red-brown, spongy, in thick rounded scaly ridges",
+      "other": "The leading shoot nods; branches down to the ground",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Chamaecyparis pisifera": {
+      "shape": "Tiny scales in four rows, side and middle pairs of almost the same size; twigs flat, in level sprays. Garden forms: soft needles 3-6 mm, or long hanging threads",
+      "edge": "Long, sharp tips that stand slightly away from the twig",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Shining dark green above, white lines or patches below; gland hard to see",
+      "fruit": "Round cone about 6 mm, dark brown; 10-12 scales, hollowed, with a tiny point",
+      "flower": null,
+      "bark": "Red-brown, fairly smooth, peeling in long thin strips",
+      "other": "Narrow, loose tree that soon loses its lower branches",
+      "from": [
+        0,
+        1
+      ]
+    },
+    "Chamaecyparis obtusa": {
+      "shape": "Tiny scales in four rows, side pairs clearly larger than the middle pairs; twigs flat, in level sprays",
+      "edge": "Blunt, thick tips, tight against the twig",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Glossy dark green above, clear white lines below, often Y-shaped; no gland",
+      "fruit": "Round cone 8-10 mm, orange-brown; 8 scales, rarely 10, hollowed, with a small point",
+      "flower": null,
+      "bark": "Red-brown, fairly smooth, peeling in thin strips",
+      "other": "Slow; in gardens often a dwarf with shell-like sprays",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Chamaecyparis thyoides": {
+      "shape": "Tiny scales in four rows, side and middle pairs about the same size; slender, slightly flattened twigs in short, irregular fan-shaped sprays",
+      "edge": "Sharp tips, those of the side pairs often standing away",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Dull bluish or light green on both faces, no white marks below; clear gland on the back of most scales",
+      "fruit": "Round cone about 6 mm, blue-purple and bloomy, then red-brown; scales with a sharp, often bent-back point",
+      "flower": "Male cones dark brown, tiny",
+      "bark": "Red-brown, in flat connected ridges, often twisted round the trunk",
+      "other": "A tree of wet ground; narrow, spire-like",
+      "from": [
+        0,
+        1
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Chamaecyparis lawsoniana",
+      "b": "Thuja plicata",
+      "differences": [
+        [
+          "shape",
+          "scales about 2 mm on side twigs, fine sprays",
+          "broader, larger scales and coarser, smoother twigs"
+        ],
+        [
+          "edge",
+          "short sharp tips",
+          "long points on the main shoots, running along the shoot"
+        ],
+        [
+          "detail",
+          "thin white streaks below; small glands",
+          "broad whitish patches below; glossy above; strong fruity smell"
+        ],
+        [
+          "fruit",
+          "round, about 8 mm, 8 shield-like scales",
+          "slim, about 1.2 cm, 10-12 thin overlapping scales, in upright clusters"
+        ],
+        [
+          "flower",
+          "male cones crimson",
+          "male cones tiny, not crimson"
+        ],
+        [
+          "bark",
+          "rounded scaly ridges",
+          "fibrous ridges, coming off in small plates"
+        ],
+        [
+          "habit",
+          "leading shoot nods",
+          "leading shoot upright"
+        ]
+      ]
+    },
+    {
+      "a": "Chamaecyparis lawsoniana",
+      "b": "Thuja occidentalis",
+      "differences": [
+        [
+          "shape",
+          "fine, fern-like sprays; twigs narrow",
+          "coarser sprays; twigs broader and very flat"
+        ],
+        [
+          "detail",
+          "white streaks below; glands small",
+          "plain pale green below; raised round glands; tansy-like smell"
+        ],
+        [
+          "fruit",
+          "round, 8 shield-like scales",
+          "oblong, about 1 cm, 8-10 thin overlapping scales"
+        ],
+        [
+          "bark",
+          "thick rounded ridges",
+          "thin, narrow ridges"
+        ],
+        [
+          "habit",
+          "leading shoot nods",
+          "leading shoot upright, foliage often thin and brownish in winter"
+        ]
+      ]
+    },
+    {
+      "a": "Chamaecyparis lawsoniana",
+      "b": "Chamaecyparis pisifera",
+      "differences": [
+        [
+          "shape",
+          "side scales much longer than the middle ones",
+          "side and middle scales almost the same size"
+        ],
+        [
+          "edge",
+          "tips pressed to the twig",
+          "long tips stand slightly away, a little rough to the touch"
+        ],
+        [
+          "detail",
+          "white streaks below, often faint",
+          "clear white patches below"
+        ],
+        [
+          "fruit",
+          "about 8 mm, 8 scales with bent-back points",
+          "about 6 mm, 10-12 hollowed scales with a tiny point"
+        ],
+        [
+          "bark",
+          "thick scaly ridges",
+          "fairly smooth, peeling in thin strips"
+        ]
+      ]
+    },
+    {
+      "a": "Chamaecyparis lawsoniana",
+      "b": "Chamaecyparis obtusa",
+      "differences": [
+        [
+          "edge",
+          "sharp or fairly sharp tips",
+          "blunt, thick tips"
+        ],
+        [
+          "detail",
+          "faint white streaks below; small glands",
+          "clear white Y-shaped lines below; no glands; very glossy above"
+        ],
+        [
+          "fruit",
+          "bloomy, then red-brown, points bent back",
+          "orange-brown, scales hollowed with a small point"
+        ],
+        [
+          "bark",
+          "thick scaly ridges",
+          "fairly smooth, peeling in thin strips"
+        ]
+      ]
+    },
+    {
+      "a": "Chamaecyparis obtusa",
+      "b": "Chamaecyparis pisifera",
+      "differences": [
+        [
+          "shape",
+          "side scales much larger than the middle ones",
+          "side and middle scales almost the same size"
+        ],
+        [
+          "edge",
+          "blunt tips, tight on the twig",
+          "long sharp tips, standing slightly away"
+        ],
+        [
+          "detail",
+          "white Y-shaped lines below",
+          "white patches below"
+        ],
+        [
+          "fruit",
+          "8-10 mm, orange-brown, 8 scales",
+          "about 6 mm, dark brown, 10-12 scales"
+        ]
+      ]
+    },
+    {
+      "a": "Chamaecyparis lawsoniana",
+      "b": "Cupressus sempervirens",
+      "differences": [
+        [
+          "shape",
+          "twigs flat, in level fern-like sprays (on edge in some columnar forms)",
+          "twigs round or four-sided, branching in all directions"
+        ],
+        [
+          "edge",
+          "sharp tips",
+          "blunt tips"
+        ],
+        [
+          "detail",
+          "side scales longer than the middle ones; white streaks below",
+          "all scales alike; no white marks"
+        ],
+        [
+          "fruit",
+          "round, about 8 mm",
+          "2-3 cm, woody, on the tree for years"
+        ],
+        [
+          "bark",
+          "red-brown, thick ridges",
+          "grey-brown, thin, lightly furrowed"
+        ]
+      ]
+    },
+    {
+      "a": "Chamaecyparis thyoides",
+      "b": "Chamaecyparis pisifera",
+      "differences": [
+        [
+          "shape",
+          "slender twigs in short irregular sprays",
+          "flat twigs in level sprays"
+        ],
+        [
+          "detail",
+          "no white marks below; clear gland on the scales",
+          "white patches below; gland hard to see"
+        ],
+        [
+          "fruit",
+          "blue-purple with bloom, scales with sharp points",
+          "dark brown, hollowed scales with a tiny point"
+        ],
+        [
+          "bark",
+          "flat connected ridges",
+          "fairly smooth, peeling in thin strips"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "shape",
+        "Side scales clearly longer than the flat middle scales of the twig",
+        "2"
+      ],
+      [
+        "shape",
+        "Side and middle scales of almost the same size",
+        "3"
+      ]
+    ],
+    "2": [
+      [
+        "edge",
+        "Tips of the scales sharp or fairly sharp",
+        [
+          "Chamaecyparis lawsoniana"
+        ]
+      ],
+      [
+        "edge",
+        "Tips of the scales blunt and thick; clear white lines on the underside",
+        [
+          "Chamaecyparis obtusa"
+        ]
+      ]
+    ],
+    "3": [
+      [
+        "detail",
+        "Underside of the twigs with white lines or patches",
+        [
+          "Chamaecyparis pisifera"
+        ]
+      ],
+      [
+        "detail",
+        "Underside of the twigs green like the upper side; a clear gland on the back of the scales",
+        [
+          "Chamaecyparis thyoides"
+        ]
+      ]
+    ]
+  }
+}

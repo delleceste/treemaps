@@ -1,0 +1,125 @@
+{
+ "genus": "Liriodendron",
+ "note": "No other tree has a leaf that looks cut off at the tip. The two species also cross in gardens; hybrids are in between.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Liriodendron tulipifera",
+   "url": "https://plants.ces.ncsu.edu/plants/liriodendron-tulipifera/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Liriodendron chinense",
+   "url": "https://plants.ces.ncsu.edu/plants/liriodendron-chinense/"
+  }
+ ],
+ "species": {
+  "Liriodendron tulipifera": {
+   "shape": "Simple, saddle-shaped, looking cut off at the tip, 7-15 cm long and about as wide; base rounded or straight",
+   "edge": "One pointed lobe on each side of the wide tip and 1-2 (4) pointed lobes on each side below; shallow waist; no teeth",
+   "stalk": "5-10 cm, slender",
+   "detail": "Pale green below, hairless",
+   "fruit": "Upright, cone-like, 6-8 cm, falling apart into winged seeds with pointed tips",
+   "flower": "Like a tulip, 4-5 cm, greenish white or yellow with an orange band, May-June",
+   "bark": "Smooth and grey-green, later grey-brown with flat ridges and pale furrows in a diamond pattern",
+   "other": "Flat buds like a duck's bill; clear yellow in autumn",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Liriodendron chinense": {
+   "shape": "Simple, saddle-shaped, looking cut off at the tip; base rounded or straight",
+   "edge": "One lobe on each side of the tip and usually only one pointed lobe on each side below; narrow waist, cut halfway to the midrib or more; no teeth",
+   "stalk": null,
+   "detail": "Bluish white below",
+   "fruit": "Upright, cone-like, 7-9 cm, falling apart into winged seeds with blunt tips",
+   "flower": "Cup-shaped, petals 3-4 cm, green outside and yellow inside, without an orange band",
+   "bark": null,
+   "other": "Grey twigs; yellow in autumn",
+   "from": [
+    0,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Liriodendron tulipifera",
+   "b": "Liriodendron chinense",
+   "differences": [
+    [
+     "edge",
+     "shallow waist; often 2 lobes on each side below the tip",
+     "waist cut halfway to the midrib or more; usually 1 lobe on each side"
+    ],
+    [
+     "detail",
+     "pale green below",
+     "bluish white below"
+    ],
+    [
+     "fruit",
+     "winged seeds with pointed tips",
+     "winged seeds with blunt tips"
+    ],
+    [
+     "flower",
+     "petals 4-5 cm, with an orange band",
+     "petals 3-4 cm, green outside, yellow inside"
+    ],
+    [
+     "twig",
+     "brown",
+     "grey"
+    ]
+   ]
+  },
+  {
+   "a": "Liriodendron tulipifera",
+   "b": "Platanus hispanica",
+   "differences": [
+    [
+     "shape",
+     "tip looks cut off",
+     "tip is a pointed lobe"
+    ],
+    [
+     "stalk",
+     "does not hide the bud",
+     "hollow base covers the bud"
+    ],
+    [
+     "fruit",
+     "upright, cone-like",
+     "round hanging balls"
+    ],
+    [
+     "bark",
+     "furrowed when old",
+     "comes off in large flakes"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "edge",
+    "Sides of the leaf cut less than halfway to the midrib; pale green below",
+    [
+     "Liriodendron tulipifera"
+    ]
+   ],
+   [
+    "edge",
+    "Sides of the leaf cut halfway to the midrib or deeper; bluish white below",
+    [
+     "Liriodendron chinense"
+    ]
+   ]
+  ]
+ }
+}

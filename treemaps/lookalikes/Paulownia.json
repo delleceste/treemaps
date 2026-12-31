@@ -1,0 +1,84 @@
+{
+ "genus": "Paulownia",
+ "note": "Only this species is common in Europe. Other species and hybrids are now planted for timber and look very much alike.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Paulownia tomentosa",
+   "url": "https://plants.ces.ncsu.edu/plants/paulownia-tomentosa/"
+  }
+ ],
+ "species": {
+  "Paulownia tomentosa": {
+   "shape": "Simple, heart- to egg-shaped, 12-25 cm (to 50 or more on strong shoots), in facing pairs",
+   "edge": "Smooth edge, or shallowly three-cornered; young plants also toothed",
+   "stalk": "8-20 cm, hairy",
+   "detail": "Velvety above, thick soft felt below",
+   "fruit": "Upright bunches of egg-shaped, pointed, woody capsules, 3-4 cm, sticky and green, then brown; stay on in winter",
+   "flower": "Pale violet bells, 5-6 cm, with darker spots and yellow stripes, scented, in upright bunches 20-30 cm, April-May, before the leaves",
+   "bark": "Grey-brown, thin, rather smooth with shallow cracks",
+   "other": "Brown, furry flower buds stand upright all winter",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Paulownia tomentosa",
+   "b": "Catalpa ovata",
+   "differences": [
+    [
+     "shape",
+     "seldom cornered, in facing pairs",
+     "often with 3-5 shallow lobes, in pairs or threes"
+    ],
+    [
+     "detail",
+     "velvety above, felt below",
+     "dull above, almost hairless below"
+    ],
+    [
+     "fruit",
+     "woody capsules, 3-4 cm, in upright bunches",
+     "thin hanging pods, 20-40 cm"
+    ],
+    [
+     "flower",
+     "pale violet, 5-6 cm, before the leaves",
+     "yellowish, about 2 cm, in summer"
+    ]
+   ]
+  },
+  {
+   "a": "Paulownia tomentosa",
+   "b": "Jacaranda mimosifolia",
+   "differences": [
+    [
+     "shape",
+     "simple, large, heart-shaped",
+     "twice divided, like a fern"
+    ],
+    [
+     "fruit",
+     "egg-shaped, pointed capsules in upright bunches",
+     "flat, round, woody discs"
+    ],
+    [
+     "flower",
+     "pale violet, spotted and striped inside, in stiff upright bunches",
+     "blue-purple with a whitish throat, in loose bunches"
+    ],
+    [
+     "bark",
+     "shallow cracks",
+     "rough, with fine cracks along the trunk"
+    ]
+   ]
+  }
+ ]
+}

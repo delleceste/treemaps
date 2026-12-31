@@ -1,0 +1,380 @@
+{
+  "genus": "Hesperocyparis",
+  "note": "Blue park trees called Arizona cypress are mostly the smooth-barked H. glabra, which many books treat as a variety of H. arizonica: many records of the two are mixed up. The other species from California are very rare in Europe; cones and resin glands are needed to name them.",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+      "url": "https://archive.org/details/treesshrubshardy01beanrich"
+    }
+  ],
+  "species": {
+    "Hesperocyparis macrocarpa": {
+      "shape": "Tiny scales in four rows, all alike; last twigs 1-1.5 mm thick, round or slightly four-sided, branching in all directions",
+      "edge": "Blunt, slightly swollen tips, pressed to the twig",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Bright or dark green, golden in many hedges; no clear gland; lemon smell when rubbed",
+      "fruit": "Woody cone 2.5-3.5 cm, round or oval, shining brown, on a short stout stalk; 8-14 scales, each with a ridge in the middle",
+      "flower": "Male cones yellow, about 4 mm",
+      "bark": "Red-brown, thick, in broad scaly ridges; nearly white on old exposed trunks",
+      "other": "Common near the sea; pyramid when young, flat-topped like a cedar when old",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Hesperocyparis arizonica": {
+      "shape": "Tiny scales in four rows, all alike; last twigs rather stout, four-sided, branching in all directions",
+      "edge": "Sharp, short points; scale keeled",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Blue-grey to grey-green; resin gland faint or missing in the type; unpleasant smell when rubbed",
+      "fruit": "Round cone about 2-2.5 cm, bloomy; 6-8 scales, each with a strong pointed boss",
+      "flower": null,
+      "bark": "Rough, cracked, coming off in long shreds or strips",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Hesperocyparis glabra": {
+      "shape": "Tiny scales in four rows, all alike; last twigs rather stout, four-sided, branching in all directions",
+      "edge": "Sharp, short points; scale thick and keeled",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Blue-grey, sometimes nearly silver; a clear gland on the back of each scale, often with a white fleck of resin",
+      "fruit": "Round or broadly oval cone 2.5-3 cm; 6-8 flat scales with a short point",
+      "flower": null,
+      "bark": "Smooth, red-brown to purplish, coming off in large thin flakes",
+      "other": "The usual blue 'Arizona cypress' of parks and gardens",
+      "from": [
+        0,
+        1
+      ]
+    },
+    "Hesperocyparis lusitanica": {
+      "shape": "Tiny scales in four rows, all alike; last twigs four-sided, branching in all directions, usually hanging",
+      "edge": "Long, drawn-out, sharp tips, free from the twig",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Grey-green to blue-green; mostly no gland, no strong smell",
+      "fruit": "Small round cone about 1.2 cm, blue-white when young, then brown; 6-8 scales with a strong hooked point",
+      "flower": null,
+      "bark": "Red-brown, with long cracks",
+      "other": "Wide-spreading tree with drooping twigs; planted for timber in Portugal",
+      "from": [
+        1,
+        2
+      ]
+    },
+    "Hesperocyparis goveniana": {
+      "shape": "Tiny scales in four rows, all alike; last twigs very slender, four-sided, branching in all directions",
+      "edge": "Fairly sharp to sharp tips, pressed to the twig",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Dark green, sweet-smelling when bruised; gland faint or missing",
+      "fruit": "Round cone 1.3-2 cm, shining brown, on the tree for years; 6-10 scales with a short rounded point",
+      "flower": "Male cones yellow",
+      "bark": "Dark red-brown, in narrow scaly ridges",
+      "other": "Often only a shrub or small tree",
+      "from": [
+        1,
+        2
+      ]
+    },
+    "Hesperocyparis macnabiana": {
+      "shape": "Tiny scales, about 1 mm, in four rows; last twigs slender, slightly flattened",
+      "edge": "Blunt or rounded; back of the scale swollen",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Green to grey-green, fragrant; a clear pit with resin on the back of each scale",
+      "fruit": "Round cone 2-2.5 cm, bloomy, then red- to grey-brown; 6-8 scales, the upper ones with thick incurved horns",
+      "flower": null,
+      "bark": "Thin, grey to red-brown, scaly, slightly furrowed",
+      "other": "Shrub or small bushy tree",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Hesperocyparis bakeri": {
+      "shape": "Tiny scales in four rows, keeled; last twigs slender, four-sided",
+      "edge": "Blunt or only shortly pointed",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Dark or bright green; a clear resin gland on the back of each scale",
+      "fruit": "Round grey cone 1.5-2 cm; mostly 6 scales, each with a short straight point",
+      "flower": null,
+      "bark": "Thin, reddish, coming off in thin plates",
+      "other": "The hardiest of the group",
+      "from": [
+        0
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Hesperocyparis arizonica",
+      "b": "Hesperocyparis glabra",
+      "differences": [
+        [
+          "detail",
+          "resin glands faint or missing; unpleasant smell",
+          "clear gland on each scale, often with a white fleck; no foul smell"
+        ],
+        [
+          "fruit",
+          "2-2.5 cm, scales with a strong boss",
+          "2.5-3 cm, scales flat with a short point"
+        ],
+        [
+          "bark",
+          "rough, cracked, in long shreds",
+          "smooth, red-brown to purplish, in large thin flakes"
+        ]
+      ]
+    },
+    {
+      "a": "Hesperocyparis macrocarpa",
+      "b": "Hesperocyparis arizonica",
+      "differences": [
+        [
+          "edge",
+          "blunt, slightly swollen tips",
+          "sharp tips"
+        ],
+        [
+          "detail",
+          "green or golden; lemon smell",
+          "blue-grey; unpleasant smell"
+        ],
+        [
+          "fruit",
+          "2.5-3.5 cm, 8-14 scales with a ridge",
+          "2-2.5 cm, bloomy, 6-8 scales with a strong boss"
+        ],
+        [
+          "bark",
+          "thick scaly ridges",
+          "long shreds or strips"
+        ]
+      ]
+    },
+    {
+      "a": "Hesperocyparis macrocarpa",
+      "b": "Hesperocyparis lusitanica",
+      "differences": [
+        [
+          "edge",
+          "blunt, slightly swollen tips",
+          "long, sharp, free tips"
+        ],
+        [
+          "detail",
+          "green or golden; lemon smell",
+          "grey-green to blue-green, no strong smell"
+        ],
+        [
+          "fruit",
+          "2.5-3.5 cm, shining brown",
+          "about 1.2 cm, blue-white when young, hooked points"
+        ],
+        [
+          "habit",
+          "twigs rise or spread",
+          "twigs hang"
+        ]
+      ]
+    },
+    {
+      "a": "Hesperocyparis arizonica",
+      "b": "Hesperocyparis lusitanica",
+      "differences": [
+        [
+          "shape",
+          "last twigs stout, spreading stiffly",
+          "last twigs thinner, usually hanging"
+        ],
+        [
+          "edge",
+          "short sharp points",
+          "long, drawn-out, free points"
+        ],
+        [
+          "detail",
+          "blue-grey, unpleasant smell",
+          "grey-green, no strong smell"
+        ],
+        [
+          "fruit",
+          "2-2.5 cm",
+          "about 1.2 cm, points hooked"
+        ]
+      ]
+    },
+    {
+      "a": "Hesperocyparis macrocarpa",
+      "b": "Hesperocyparis goveniana",
+      "differences": [
+        [
+          "edge",
+          "blunt, slightly swollen tips",
+          "fairly sharp to sharp tips, not swollen"
+        ],
+        [
+          "fruit",
+          "2.5-3.5 cm, 8-14 scales",
+          "1.3-2 cm, 6-10 scales"
+        ],
+        [
+          "habit",
+          "large broad tree",
+          "shrub or small tree"
+        ]
+      ]
+    },
+    {
+      "a": "Hesperocyparis glabra",
+      "b": "Hesperocyparis bakeri",
+      "differences": [
+        [
+          "edge",
+          "sharp points",
+          "blunt or only shortly pointed"
+        ],
+        [
+          "detail",
+          "blue-grey",
+          "green"
+        ],
+        [
+          "fruit",
+          "2.5-3 cm, 6-8 scales",
+          "1.5-2 cm, grey, mostly 6 scales"
+        ]
+      ]
+    },
+    {
+      "a": "Hesperocyparis macnabiana",
+      "b": "Hesperocyparis bakeri",
+      "differences": [
+        [
+          "shape",
+          "last twigs slightly flattened",
+          "last twigs four-sided"
+        ],
+        [
+          "fruit",
+          "2-2.5 cm, upper scales with thick incurved horns",
+          "1.5-2 cm, scales with a short straight point"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "detail",
+        "A clear resin gland on the back of each scale, often with a white fleck or drop of resin",
+        "2"
+      ],
+      [
+        "detail",
+        "No clear resin gland on the scales",
+        "4"
+      ]
+    ],
+    "2": [
+      [
+        "edge",
+        "Scales sharply pointed; foliage blue-grey",
+        "3"
+      ],
+      [
+        "edge",
+        "Scales blunt or only shortly pointed; foliage mostly green",
+        "7"
+      ]
+    ],
+    "3": [
+      [
+        "bark",
+        "Smooth red-brown or purplish bark that comes off in large thin flakes",
+        [
+          "Hesperocyparis glabra"
+        ]
+      ],
+      [
+        "bark",
+        "Rough, cracked bark that comes off in long shreds",
+        [
+          "Hesperocyparis arizonica"
+        ]
+      ]
+    ],
+    "4": [
+      [
+        "edge",
+        "Scales blunt and slightly swollen at the tip",
+        [
+          "Hesperocyparis macrocarpa"
+        ]
+      ],
+      [
+        "edge",
+        "Scales sharply or fairly sharply pointed, not swollen",
+        "5"
+      ]
+    ],
+    "5": [
+      [
+        "edge",
+        "Tips long and drawn out, standing free of hanging twigs",
+        [
+          "Hesperocyparis lusitanica"
+        ]
+      ],
+      [
+        "edge",
+        "Tips short, pressed to stiff or slender spreading twigs",
+        "6"
+      ]
+    ],
+    "6": [
+      [
+        "detail",
+        "Foliage blue-grey",
+        [
+          "Hesperocyparis arizonica"
+        ]
+      ],
+      [
+        "detail",
+        "Foliage dark green, sweet-smelling",
+        [
+          "Hesperocyparis goveniana"
+        ]
+      ]
+    ],
+    "7": [
+      [
+        "fruit",
+        "Upper cone scales with thick, incurved horns",
+        [
+          "Hesperocyparis macnabiana"
+        ]
+      ],
+      [
+        "fruit",
+        "Cone scales with a short straight point",
+        [
+          "Hesperocyparis bakeri"
+        ]
+      ]
+    ]
+  }
+}

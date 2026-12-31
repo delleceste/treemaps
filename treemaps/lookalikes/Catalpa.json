@@ -1,0 +1,341 @@
+{
+ "genus": "Catalpa",
+ "note": "Big heart-shaped leaves in pairs or threes and long thin pods that hang all winter mark the genus. The hybrid Catalpa erubescens varies between its parents, bignonioides and ovata.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Trees of North Carolina: Catalpa",
+   "url": "https://herbarium.ncsu.edu/tnc/catalpa.htm"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Catalpa bignonioides",
+   "url": "https://plants.ces.ncsu.edu/plants/catalpa-bignonioides/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Catalpa ovata",
+   "url": "https://plants.ces.ncsu.edu/plants/catalpa-ovata/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Catalpa speciosa",
+   "url": "https://plants.ces.ncsu.edu/plants/catalpa-speciosa/"
+  }
+ ],
+ "species": {
+  "Catalpa bignonioides": {
+   "shape": "Simple, broadly heart- or egg-shaped, 10-25 cm, in pairs or threes; seldom with a small lobe on each side",
+   "edge": "Smooth edge; short sudden point",
+   "stalk": "8-16 cm",
+   "detail": "Light green, softly hairy below; unpleasant smell when crushed",
+   "fruit": "Hanging pod, 20-40 cm long and only 6-10 mm thick, thin-walled",
+   "flower": "White, 4-5 cm, with 2 yellow stripes and many purple spots, in big upright bunches, June-July",
+   "bark": "Light brown, in thin scales",
+   "other": "Broad, rounded crown",
+   "from": [
+    0,
+    2,
+    3
+   ]
+  },
+  "Catalpa ovata": {
+   "shape": "Simple, broadly egg-shaped, 10-25 cm, about as wide as long, in pairs or threes; often with 3-5 shallow lobes",
+   "edge": "Smooth edge; lobes and tip with a short sudden point",
+   "stalk": "6-14 cm",
+   "detail": "Dull green above; below hairy on the veins or almost hairless",
+   "fruit": "Hanging pod, 20-40 cm long and about 8 mm thick",
+   "flower": "Dull yellowish white, only about 2 cm, with orange stripes and dark violet spots, in bunches 10-25 cm",
+   "bark": "Grey-brown, ridged and cracked",
+   "from": [
+    0,
+    4
+   ]
+  },
+  "Catalpa speciosa": {
+   "shape": "Simple, egg-shaped, longer than wide, 15-30 cm, in pairs or threes; base straight or heart-shaped",
+   "edge": "Smooth edge; long drawn-out point",
+   "stalk": "10-15 cm",
+   "detail": "Densely and softly hairy below; no smell when crushed",
+   "fruit": "Hanging pod, 20-55 cm long and 10-15 mm thick, thick-walled",
+   "flower": "White, about 6 cm, with yellow stripes and few faint purple spots; lowest lobe notched; bunches with fewer flowers, June",
+   "bark": "Red-brown to pale grey, thick scales and shallow cracks",
+   "other": "Taller and narrower than the common catalpa",
+   "from": [
+    0,
+    2,
+    5
+   ]
+  },
+  "Catalpa erubescens": {
+   "shape": "Simple, broadly egg-shaped, large, in pairs or threes; often with shallow lobes",
+   "edge": "Smooth edge; sudden point",
+   "stalk": null,
+   "detail": "Often purplish when unfolding; usually more hairy below than in ovata",
+   "fruit": "Hanging, long, thin pod",
+   "flower": "White with yellow and purple marks, as in bignonioides but smaller",
+   "bark": null,
+   "other": "Garden hybrid of bignonioides and ovata; one form has blackish purple young leaves",
+   "from": [
+    0
+   ]
+  },
+  "Catalpa bungei": {
+   "shape": "Simple, triangular to egg-shaped, 5-19 cm, base straight or wedge-shaped",
+   "edge": "Smooth edge, often with one or a few large pointed teeth near the base; long point",
+   "stalk": "2-8 cm",
+   "detail": "Quite hairless below, darker green above",
+   "fruit": "Hanging pod, 25-35 cm",
+   "flower": "White or pink with purple spots, 3-4 cm, only 3-12 together",
+   "bark": null,
+   "other": "Rare in Europe; small, grafted ball-headed trees sold under this name are a form of bignonioides",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Catalpa bignonioides",
+   "b": "Paulownia tomentosa",
+   "differences": [
+    [
+     "edge",
+     "short sudden point; grown leaves without teeth",
+     "longer point; young plants with small teeth or shallow corners"
+    ],
+    [
+     "detail",
+     "light green, softly hairy below; unpleasant smell when crushed",
+     "velvety on both sides, thick grey felt below"
+    ],
+    [
+     "fruit",
+     "thin hanging pods, 20-40 cm",
+     "egg-shaped, pointed, woody capsules, 3-4 cm, in upright bunches"
+    ],
+    [
+     "flower",
+     "white, June-July, after the leaves",
+     "pale violet, April-May, before the leaves"
+    ],
+    [
+     "bark",
+     "thin scales",
+     "rather smooth, with shallow cracks"
+    ]
+   ]
+  },
+  {
+   "a": "Catalpa bignonioides",
+   "b": "Catalpa speciosa",
+   "differences": [
+    [
+     "shape",
+     "about as wide as long",
+     "longer than wide"
+    ],
+    [
+     "edge",
+     "short sudden point",
+     "long drawn-out point"
+    ],
+    [
+     "detail",
+     "unpleasant smell when crushed",
+     "no smell"
+    ],
+    [
+     "fruit",
+     "pod 6-10 mm thick, thin-walled",
+     "pod 10-15 mm thick, thick-walled"
+    ],
+    [
+     "flower",
+     "4-5 cm, many purple spots, in full bunches",
+     "about 6 cm, few faint spots, fewer together"
+    ],
+    [
+     "bark",
+     "thin scales",
+     "thick scales"
+    ]
+   ]
+  },
+  {
+   "a": "Catalpa bignonioides",
+   "b": "Catalpa ovata",
+   "differences": [
+    [
+     "shape",
+     "seldom lobed",
+     "often with 3-5 shallow lobes"
+    ],
+    [
+     "detail",
+     "softly hairy below",
+     "almost hairless below, but for the veins"
+    ],
+    [
+     "flower",
+     "white, 4-5 cm",
+     "dull yellowish white, about 2 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Catalpa bignonioides",
+   "b": "Catalpa erubescens",
+   "differences": [
+    [
+     "shape",
+     "seldom lobed",
+     "often with shallow lobes"
+    ],
+    [
+     "detail",
+     "young leaves green",
+     "young leaves often purplish"
+    ],
+    [
+     "flower",
+     "4-5 cm",
+     "smaller"
+    ]
+   ]
+  },
+  {
+   "a": "Catalpa ovata",
+   "b": "Catalpa erubescens",
+   "differences": [
+    [
+     "detail",
+     "young leaves green",
+     "young leaves often purplish; more hairy below"
+    ],
+    [
+     "flower",
+     "dull yellowish, about 2 cm",
+     "white with yellow and purple marks"
+    ]
+   ]
+  },
+  {
+   "a": "Catalpa bignonioides",
+   "b": "Catalpa bungei",
+   "differences": [
+    [
+     "shape",
+     "10-25 cm, base heart-shaped or straight",
+     "5-19 cm, base straight or wedge-shaped"
+    ],
+    [
+     "edge",
+     "no teeth",
+     "often a few large teeth near the base"
+    ],
+    [
+     "stalk",
+     "8-16 cm",
+     "2-8 cm"
+    ],
+    [
+     "detail",
+     "softly hairy below",
+     "quite hairless"
+    ],
+    [
+     "flower",
+     "many in a big bunch",
+     "3-12 together"
+    ]
+   ]
+  },
+  {
+   "a": "Catalpa speciosa",
+   "b": "Paulownia tomentosa",
+   "differences": [
+    [
+     "detail",
+     "soft down below, smooth above",
+     "velvety on both sides"
+    ],
+    [
+     "fruit",
+     "hanging pods, 20-55 cm",
+     "woody capsules, 3-4 cm, in upright bunches"
+    ],
+    [
+     "flower",
+     "white, June",
+     "pale violet, April-May, before the leaves"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Many leaves with 3-5 shallow, short-pointed lobes",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaves without lobes, or a few with a small tooth or lobe near the base",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "flower",
+    "Flowers dull yellowish, about 2 cm; young leaves green",
+    [
+     "Catalpa ovata"
+    ]
+   ],
+   [
+    "flower",
+    "Flowers white with yellow and purple marks; young leaves often purplish",
+    [
+     "Catalpa erubescens"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "detail",
+    "Grown leaves quite hairless below, often with a few large teeth near the base",
+    [
+     "Catalpa bungei"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves softly hairy below, without teeth",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "detail",
+    "Leaves smell unpleasant when crushed; tip short and sudden",
+    [
+     "Catalpa bignonioides"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves without smell when crushed; tip long and drawn out",
+    [
+     "Catalpa speciosa"
+    ]
+   ]
+  ]
+ }
+}

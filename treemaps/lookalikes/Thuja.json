@@ -1,0 +1,268 @@
+{
+  "genus": "Thuja",
+  "note": "T. plicata and T. occidentalis are planted everywhere, the latter mostly as hedges; golden and dwarf forms can defeat this guide. The white marks below, the glands and the smell are best seen on fresh twigs. Some twigs of T. plicata stay green below: look at several.",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+      "url": "https://archive.org/details/treesshrubshardy02beanrich"
+    }
+  ],
+  "species": {
+    "Thuja plicata": {
+      "shape": "Scales in crossed pairs, about 3 mm on side twigs, to 6 mm on main shoots; side pairs folded over the flat ones; twigs flat, level, tips hanging",
+      "edge": "Long point on main shoots, lying along the shoot; short sharp point on side twigs",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Glossy bright to dark green above, whitish marks below; glands missing or hard to see; strong, pleasant smell",
+      "fruit": "Slim oblong cone about 1.2 cm, upright and green, then bent down and brown; 10-12 thin scales with a small point near the tip",
+      "flower": null,
+      "bark": "Cinnamon-red, fibrous, in scaly ridges; base of the trunk widened",
+      "other": "Fast, tall tree with an upright top and sweeping branches",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Thuja occidentalis": {
+      "shape": "Scales in crossed pairs, about 2-3 mm on side twigs, larger on main shoots; twigs flat, in mostly level sprays",
+      "edge": "Long point on main shoots; short or blunt point on side twigs",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Dull yellowish or dark green above, plain pale green below without white marks; round raised glands, very clear on main shoots; tansy-like smell",
+      "fruit": "Oblong cone about 1 cm, upright and yellowish, then hanging and brown; 8-10 thin scales",
+      "flower": null,
+      "bark": "Red-brown to orange-brown, in narrow ridges peeling in small rolls",
+      "other": "Short branches turned up at the ends; often brownish in winter; the usual hedge thuja",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Thuja standishii": {
+      "shape": "Scales in crossed pairs, side pairs folded over the flat ones; twigs thick, hardly flattened, coarse, with drooping tips",
+      "edge": "Blunt, thickened, bent inwards; on main shoots a short thick point standing out",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Yellowish green above, grey-white triangles on the lower half of the scales below; no gland; little smell, or like eucalyptus",
+      "fruit": "Egg-shaped cone 8-10 mm, brown; 10-12 scales, the middle 2 pairs fertile",
+      "flower": null,
+      "bark": "Red-brown with grey patches, thin, peeling in papery rolls or scales",
+      "other": "Open, broad tree with branches curving up",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Thuja koraiensis": {
+      "shape": "Scales in crossed pairs, triangular to diamond-shaped; twigs very flat",
+      "edge": "Blunt or bluntly pointed; on main shoots a short point standing out",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Bright green above, strikingly white below, scales grooved; a gland on the scales",
+      "fruit": "Oval cone about 8 mm, light brown; 8 scales",
+      "flower": null,
+      "bark": "Thin, scaly, dark brown",
+      "other": "Mostly a low spreading shrub, rarely a slender small tree",
+      "from": [
+        0,
+        1
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Thuja plicata",
+      "b": "Thuja occidentalis",
+      "differences": [
+        [
+          "shape",
+          "twigs broad and smooth; main shoots almost round",
+          "main shoots flattened"
+        ],
+        [
+          "detail",
+          "glossy above, whitish marks below; glands hard to see; fruity smell",
+          "dull above, plain pale green below; raised round glands; tansy-like smell"
+        ],
+        [
+          "fruit",
+          "about 1.2 cm, 10-12 scales, mostly 6 with seeds",
+          "about 1 cm, 8-10 scales, mostly 4 with seeds"
+        ],
+        [
+          "bark",
+          "broad scaly ridges",
+          "narrow ridges peeling in small rolls"
+        ],
+        [
+          "habit",
+          "tall, dense, vigorous",
+          "small, often thin, brownish in winter"
+        ]
+      ]
+    },
+    {
+      "a": "Thuja plicata",
+      "b": "Thuja standishii",
+      "differences": [
+        [
+          "shape",
+          "twigs fine and clearly flat",
+          "twigs thick and coarse, hardly flattened"
+        ],
+        [
+          "edge",
+          "sharp points, long and lying along the main shoots",
+          "blunt, thick; short points standing out from the main shoots"
+        ],
+        [
+          "detail",
+          "glossy; strong fruity smell",
+          "yellowish green, whiter below; little smell, or like eucalyptus"
+        ],
+        [
+          "habit",
+          "dense, narrow",
+          "open, broad"
+        ]
+      ]
+    },
+    {
+      "a": "Thuja occidentalis",
+      "b": "Thuja koraiensis",
+      "differences": [
+        [
+          "edge",
+          "long points on the main shoots",
+          "short points standing out from the main shoots"
+        ],
+        [
+          "detail",
+          "plain pale green below",
+          "strikingly white below"
+        ],
+        [
+          "habit",
+          "tree or hedge",
+          "mostly a low spreading shrub"
+        ]
+      ]
+    },
+    {
+      "a": "Thuja koraiensis",
+      "b": "Thujopsis dolabrata",
+      "differences": [
+        [
+          "shape",
+          "twigs flat and fine",
+          "twigs very broad, 5-6 mm, like a lizard's skin"
+        ],
+        [
+          "detail",
+          "white below; a gland on the scales",
+          "large, sharply edged white patches below; no gland"
+        ],
+        [
+          "fruit",
+          "about 8 mm, thin scales",
+          "1.2-1.5 cm, broad, thick woody scales with a horn"
+        ]
+      ]
+    },
+    {
+      "a": "Thuja standishii",
+      "b": "Thujopsis dolabrata",
+      "differences": [
+        [
+          "shape",
+          "twigs coarse but much narrower",
+          "twigs very broad, 5-6 mm"
+        ],
+        [
+          "detail",
+          "yellowish green above, small grey-white triangles below",
+          "dark glossy green above, large bright white patches below"
+        ],
+        [
+          "fruit",
+          "8-10 mm, thin scales",
+          "1.2-1.5 cm, thick woody scales with a horn"
+        ]
+      ]
+    },
+    {
+      "a": "Thuja plicata",
+      "b": "Thujopsis dolabrata",
+      "differences": [
+        [
+          "shape",
+          "twigs flat, much narrower",
+          "twigs very broad, 5-6 mm, scales hard, like a lizard's skin"
+        ],
+        [
+          "detail",
+          "thin whitish marks below",
+          "large bright white patches below"
+        ],
+        [
+          "fruit",
+          "slim, about 1.2 cm, thin scales",
+          "broad, 1.2-1.5 cm, thick woody scales with a horn"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "detail",
+        "Underside of the twigs plain pale green, without white marks; clear raised glands on the main shoots",
+        [
+          "Thuja occidentalis"
+        ]
+      ],
+      [
+        "detail",
+        "Underside of most twigs with whitish marks",
+        "2"
+      ]
+    ],
+    "2": [
+      [
+        "edge",
+        "Scales of the main shoots end in a long point that lies along the shoot; strong fruity smell",
+        [
+          "Thuja plicata"
+        ]
+      ],
+      [
+        "edge",
+        "Scales of the main shoots end in a short point that stands out",
+        "3"
+      ]
+    ],
+    "3": [
+      [
+        "detail",
+        "Twigs thick, hardly flattened; no gland on the scales",
+        [
+          "Thuja standishii"
+        ]
+      ],
+      [
+        "detail",
+        "Twigs very flat, strikingly white below; a gland on the scales",
+        [
+          "Thuja koraiensis"
+        ]
+      ]
+    ]
+  }
+}

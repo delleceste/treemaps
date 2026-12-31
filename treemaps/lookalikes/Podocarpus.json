@@ -1,0 +1,173 @@
+{
+  "genus": "Podocarpus",
+  "note": "The genus has about a hundred species that differ in buds and fine details of the leaf. In Europe they are garden plants of mild places. P. macrophyllus is the usual one; the willow-leaved P. salignus from Chile is planted too. Records of P. neriifolius may be P. macrophyllus.",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+      "url": "https://archive.org/details/treesshrubshardy02beanrich"
+    }
+  ],
+  "species": {
+    "Podocarpus macrophyllus": {
+      "shape": "Simple, narrow, strap-like, 7-10 cm (4-7 cm in the variety maki, up to 18 on strong shoots), up to about 1 cm wide, set densely in spirals",
+      "edge": "Smooth edge, tip abruptly pointed or blunt",
+      "stalk": "Very short: the leaf narrows into it",
+      "detail": "Thick and leathery, dark glossy green above, paler or yellowish green below; midrib raised on both sides",
+      "fruit": "Oval green or purplish seed about 1 cm, on a swollen purple fleshy foot",
+      "flower": "Male cones like small catkins, about 3 cm, in bundles",
+      "bark": "Grey, thin, shredding, shallowly cracked",
+      "other": "Dense upright bush or small tree, often clipped",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Podocarpus neriifolius": {
+      "shape": "Simple, narrow, strap-like, 10-18 cm, longer on young trees, about 1-2 cm wide, like an oleander leaf",
+      "edge": "Smooth edge, tapering to a point",
+      "stalk": "Short",
+      "detail": "Thick and leathery, dark glossy green above, paler below; midrib raised on both sides",
+      "fruit": "Round seed about 1.3 cm, on a swollen fleshy foot",
+      "flower": "Male cones 2.5-5 cm, several together, without stalks",
+      "bark": "Thin, fibrous, grey-brown",
+      "other": "Tropical tree, in Europe hardly outside greenhouses and the mildest gardens",
+      "from": [
+        1
+      ]
+    },
+    "Podocarpus totara": {
+      "shape": "Simple, narrow, needle-like, about 1.3-2.5 cm long and 3-4 mm wide on grown trees, scattered or in two rows",
+      "edge": "Smooth edge, stiff, sharp, prickly tip",
+      "stalk": "Very short",
+      "detail": "Stiff and leathery, dull or brownish green",
+      "fruit": "Round seed on a swollen crimson fleshy foot",
+      "flower": "Male cones 1-2 cm, single or in twos and threes",
+      "bark": "Dark brown, fibrous, furrowed, in long strips",
+      "other": "Tree from New Zealand, in very mild gardens",
+      "from": [
+        1
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Podocarpus macrophyllus",
+      "b": "Podocarpus neriifolius",
+      "differences": [
+        [
+          "shape",
+          "mostly 7-10 cm or less, crowded",
+          "10-18 cm, less crowded"
+        ],
+        [
+          "edge",
+          "tip abruptly pointed or blunt",
+          "tapering to the tip"
+        ],
+        [
+          "fruit",
+          "seed oval, about 1 cm",
+          "seed round, about 1.3 cm"
+        ],
+        [
+          "habit",
+          "bush, common in mild gardens",
+          "tree, very rare in Europe"
+        ]
+      ]
+    },
+    {
+      "a": "Podocarpus totara",
+      "b": "Taxus baccata",
+      "differences": [
+        [
+          "shape",
+          "stiff, 3-4 mm wide, scattered or in two rows",
+          "soft, about 2 mm wide, in two rows"
+        ],
+        [
+          "edge",
+          "sharp, prickly tip",
+          "soft point"
+        ],
+        [
+          "fruit",
+          "seed sits on top of a crimson fleshy foot",
+          "seed sits inside a red cup"
+        ],
+        [
+          "bark",
+          "dark brown, stringy",
+          "red-brown, flaking"
+        ]
+      ]
+    },
+    {
+      "a": "Podocarpus macrophyllus",
+      "b": "Taxus baccata",
+      "differences": [
+        [
+          "shape",
+          "7-10 cm (4-7 in the variety maki), about 1 cm wide, all round the twig",
+          "1-3 cm, about 2 mm wide, in two rows"
+        ],
+        [
+          "detail",
+          "thick and leathery",
+          "thin and soft"
+        ],
+        [
+          "fruit",
+          "seed sits on top of a purple fleshy foot",
+          "seed sits inside a red cup"
+        ],
+        [
+          "bark",
+          "grey, shredding",
+          "red-brown, flaking"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "shape",
+        "Leaves needle-like, under 3 cm long, 3-4 mm wide, with a prickly tip",
+        [
+          "Podocarpus totara"
+        ]
+      ],
+      [
+        "shape",
+        "Leaves strap-like, 4 cm or longer, about 1 cm wide",
+        "2"
+      ]
+    ],
+    "2": [
+      [
+        "shape",
+        "Leaves mostly up to 10 cm, crowded; tip abruptly pointed or blunt",
+        [
+          "Podocarpus macrophyllus"
+        ]
+      ],
+      [
+        "shape",
+        "Leaves 10-18 cm, tapering gradually to the tip",
+        [
+          "Podocarpus neriifolius"
+        ]
+      ]
+    ]
+  }
+}

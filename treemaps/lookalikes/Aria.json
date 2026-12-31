@@ -1,0 +1,3834 @@
+{
+ "genus": "Aria",
+ "note": "Whitebeams breed true from seed without crossing, so many hills and gorges have a species of their own. Most trees you meet are common whitebeam, wild service tree or planted broad-leaved whitebeam. The others can often be named only by where they grow, or by a specialist. Look at grown leaves of short side shoots and at ripe fruit. Older books call them all Sorbus.",
+ "sources": [
+  {
+   "name": "Lepší et al. 2015, Sorbus subgenus Aria in the Czech Republic (Preslia 87)",
+   "url": "https://preslia.cz/article/pdf?id=96"
+  },
+  {
+   "name": "Lepší et al. 2009, Sorbus bohemica, albensis and portae-bohemicae (Preslia 81)",
+   "url": "https://preslia.cz/article/pdf?id=253"
+  },
+  {
+   "name": "Velebil et al. 2022, Sorbus in the Malé Karpaty (Preslia 94)",
+   "url": "https://preslia.cz/article/pdf?id=11541"
+  },
+  {
+   "name": "Vít et al. 2012, Sorbus eximia and its relatives (Preslia 84)",
+   "url": "https://preslia.cz/article/pdf?id=170"
+  },
+  {
+   "name": "Sennikov & Kurtto 2017, checklist of Sorbus in the wide sense in Europe",
+   "url": "https://helda.helsinki.fi/server/api/core/bitstreams/0d99a1d0-c1ab-4bf7-b47f-83a61102a52d/content"
+  },
+  {
+   "name": "Kovanda 1992, Sorbus in Květena České republiky 3",
+   "url": "https://files.ibot.cas.cz/cevs/images/taxa/kvetena_cr/Sorbus.pdf"
+  },
+  {
+   "name": "Hammel & Haynold 2015, Sorbus seyboldiana and its relatives",
+   "url": "https://ojs-jh-gfn.ub.uni-stuttgart.de/index.php/jahreshefte/article/download/95/93/335"
+  },
+  {
+   "name": "Meyer, Sorbus-Vielfalt in Bayern (LWF Wissen 67)",
+   "url": "https://lfl.bayern.de/mam/cms04/biodiversitaet/dateien/w67-sorbus-vielfalt.pdf"
+  },
+  {
+   "name": "Aas 2024, Mehlbeere & Co. (LWF Wissen 88)",
+   "url": "https://lfl.bayern.de/mam/cms04/waldbesitz-forstpolitik/bilder/w88_artikel_aas_2_web.pdf"
+  },
+  {
+   "name": "Aas 2024, Die Mehlbeere (LWF Wissen 88)",
+   "url": "https://lfl.bayern.de/mam/cms04/waldbesitz-forstpolitik/bilder/w88_artikel_aas_1_web.pdf"
+  },
+  {
+   "name": "Gabrielian 1961, Sorbus in Turkey",
+   "url": "https://journals.rbge.org.uk/notes/article/download/2599/2419/12587"
+  },
+  {
+   "name": "LfU Merkblatt 35, Sorbus of the Bavarian Alps",
+   "url": "https://www.lfu.bayern.de/natur/artenhilfsprogramme/merkblaetter_botanik/doc/35lfumerkblatt_sorbus.pdf"
+  },
+  {
+   "name": "Rehder 1940, Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Warburg 1957, Some new names in the British flora (Watsonia 4)",
+   "url": "https://archive.org/details/watsonia419571961bota"
+  },
+  {
+   "name": "Sell 1989, The Sorbus latifolia group in Britain (Watsonia 17)",
+   "url": "https://archive.org/details/watsonia1741989bota"
+  },
+  {
+   "name": "Rich & Houston 2004, Sorbus wilmottiana (Watsonia 25)",
+   "url": "https://archive.org/details/watsonia2520042005bota"
+  },
+  {
+   "name": "Watsonia 26 (2006-2007), Sorbus whiteana",
+   "url": "https://archive.org/details/watsonia2620062007bota"
+  },
+  {
+   "name": "Watsonia 27 (2008-2009), new British Sorbus",
+   "url": "https://archive.org/details/watsonia2720082009bota"
+  },
+  {
+   "name": "World Checklist of Vascular Plants, Kew",
+   "url": "https://sftp.kew.org/pub/data-repositories/WCVP/"
+  }
+ ],
+ "species": {
+  "Aria edulis": {
+   "shape": "Simple, oval to broadly oval, sometimes almost round, about 6-13 cm, mostly 1.5-2 times as long as wide, thin",
+   "edge": "Irregular single or double pointed teeth, sometimes deep; at most faint lobes",
+   "stalk": "0.7-2 cm, felted",
+   "detail": "Dense white or greenish-white felt below; mostly 10-13 pairs of side veins",
+   "fruit": "Oval to round, usually a little longer than wide, about 1-1.5 cm, orange-red to red, small scattered dots",
+   "flower": "White, spreading petals 7-8 mm, in flat clusters",
+   "bark": "Grey, smooth for a long time, with diamond-shaped pores; fissured or scaly only when old",
+   "other": "Very variable from tree to tree. Buds green, partly white-felted",
+   "from": [
+    0,
+    2,
+    5,
+    9,
+    12
+   ]
+  },
+  "Aria torminalis": {
+   "shape": "Simple, broadly ovate, 5-10 cm, cut into 3-5 pairs of pointed, three-cornered lobes; the lowest pair deepest and spreading",
+   "edge": "Small sharp teeth on the lobes",
+   "stalk": "Long and thin, about 2-4 cm or more",
+   "detail": "Green on both sides; hairless or nearly so below when grown; 4-7 pairs of side veins",
+   "fruit": "Oval, 1-1.5 cm, brown, dull, covered with pale dots; loses its dried calyx",
+   "flower": "White, in loose clusters; petals about 4 mm",
+   "bark": "Dark grey, breaking into scales on old trunks",
+   "other": "Buds round, blunt, green, hairless. Leaves turn red in autumn",
+   "from": [
+    5,
+    10,
+    12
+   ]
+  },
+  "Aria chamaemespilus": {
+   "shape": "Simple, oval to oblong, 3-7 cm, pointed, wedge-shaped base",
+   "edge": "Small single sharp teeth, no lobes",
+   "stalk": "Short, 4-10 mm",
+   "detail": "Green below, hairless or with a few loose hairs; 4-9 pairs of side veins",
+   "fruit": "Small, oval, red, with few dots",
+   "flower": "Pink, petals upright, in small dense clusters",
+   "bark": null,
+   "other": "Shrub to about 3 m, of the dwarf-pine and tree-line zone",
+   "from": [
+    4,
+    11,
+    12
+   ]
+  },
+  "Aria rupicola": {
+   "shape": "Simple, oval to obovate, narrow, tip blunt, base a long wedge without teeth",
+   "edge": "Mostly single teeth, bent towards the leaf tip",
+   "stalk": null,
+   "detail": "White felt below; rather few side veins",
+   "fruit": "Red, clearly wider than long, about 12 × 13.5 mm, many small dots",
+   "flower": null,
+   "bark": null,
+   "other": "Shrub or small tree of rocks",
+   "from": [
+    13,
+    17
+   ]
+  },
+  "Aria latifolia": {
+   "shape": "Simple, broadly ovate, 8-11.5 cm, only 1.1-1.3 times as long as wide, base broadly rounded; broad three-cornered pointed lobes, cut to a quarter of the way to the midrib",
+   "edge": "Double, with long-pointed teeth at the ends of the main veins",
+   "stalk": "1.5-3 cm, more or less felted",
+   "detail": "Even, not very dense greyish felt below; 7-9 pairs of side veins",
+   "fruit": "Round, 14-17 mm, yellowish-orange to deep orange, mostly with rather large dots",
+   "flower": "White, petals 6-10 mm",
+   "bark": "Greyish-brown, rough, with shallow fissures",
+   "other": "Tree to 20 m, often planted",
+   "from": [
+    12,
+    14
+   ]
+  },
+  "Aria obtusifolia": {
+   "shape": "Simple, broadly obovate, with a blunt tip; broader than in rock whitebeam",
+   "edge": null,
+   "stalk": null,
+   "detail": "Whitish felt below, as in rock whitebeam",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Norway and south-western Sweden; also known as Sorbus norvegica",
+   "from": [
+    4,
+    18
+   ]
+  },
+  "Aria collina": {
+   "shape": "Simple, broadly oval to almost round, 8-12 cm, 1.3-1.4 times as long as wide; tip blunt, rounded or cut off",
+   "edge": "Regular, shallow, single or double teeth; edge flat",
+   "stalk": "16-20 mm",
+   "detail": "Firm; greenish-grey felt below; 9-11 pairs of side veins",
+   "fruit": "Dark red, 11-12 × 12.5-13.5 mm, a little wider than long",
+   "flower": null,
+   "bark": null,
+   "other": "Tree to 18 m; replaces common whitebeam in much of the Franconian Alb",
+   "from": [
+    0,
+    2,
+    9
+   ]
+  },
+  "Aria croceocarpa": {
+   "shape": "Simple, large and broad, ovate, 7.5-15 cm, base rounded",
+   "edge": "Hardly lobed or with very shallow lobes; broad, blunt-tipped teeth",
+   "stalk": "1.5-3.5 cm",
+   "detail": "Greyish felt below; 9-11 pairs of side veins",
+   "fruit": "Orange, 11-22 mm long, with many dots",
+   "flower": null,
+   "bark": "Rough, with shallow fissures",
+   "other": "Planted and gone wild in Britain",
+   "from": [
+    14
+   ]
+  },
+  "Aria decipiens": {
+   "shape": "Simple, ovate to oval or diamond-shaped, between whitebeam and wild service tree: lobes cut from 1/7 to over 1/4 of the way to the midrib",
+   "edge": "Lobes pointed, with small fine teeth",
+   "stalk": null,
+   "detail": "Greyish or greenish felt below, thinner than in whitebeam",
+   "fruit": "Yellowish, brownish-orange to brown, with a few small to medium dots",
+   "flower": null,
+   "bark": null,
+   "other": "Name for the crosses of whitebeam and wild service tree; they vary from tree to tree and grow near both",
+   "from": [
+    4,
+    8,
+    14
+   ]
+  },
+  "Aria graeca": {
+   "shape": "Simple, broadly oval, slightly diamond-shaped or obovate, 5-9 cm, short-pointed; base a long wedge",
+   "edge": "Double, rather sharp teeth, 20-35 a side, none in the lowest third",
+   "stalk": null,
+   "detail": "Dense white felt below; 7-9 (6-11) pairs of side veins",
+   "fruit": "Bright red, dotted only at the base",
+   "flower": null,
+   "bark": null,
+   "other": "South-eastern Europe; many records from Central Europe are probably other local whitebeams",
+   "from": [
+    4,
+    10,
+    12
+   ]
+  },
+  "Aria danubialis": {
+   "shape": "Simple, almost round or like a rounded diamond, 7-9 cm, 1.2-1.3 times as long as wide; tip broadly pointed",
+   "edge": "Wavy edge with coarse, often deep double teeth",
+   "stalk": "13-16 mm",
+   "detail": "Firm, dark green; even greenish-grey felt below; 7-10 pairs of side veins",
+   "fruit": "Dark red, 11-12.5 × 12.5-14 mm, always wider than long, few dots",
+   "flower": "White, petals about 8 mm",
+   "bark": "Grey, fissured at the foot",
+   "other": "Shrub or tree to 10 m, on warm rocky slopes",
+   "from": [
+    0,
+    9
+   ]
+  },
+  "Aria devoniensis": {
+   "shape": "Simple, ovate, 7-12 cm, 1.3-1.6 times as long as wide, pointed, base rounded",
+   "edge": "Very shallow, broad, pointed lobes, or only double teeth; the teeth at the main veins stand out",
+   "stalk": "1-3 cm",
+   "detail": "Greenish-grey felt below; 7-9 pairs of side veins",
+   "fruit": "Round, 10-15 mm, brownish-orange, then brown, with many dots",
+   "flower": "White, petals about 7 mm",
+   "bark": null,
+   "other": "Tree with a dense crown; Devon, Cornwall and south-eastern Ireland",
+   "from": [
+    13,
+    14
+   ]
+  },
+  "Aria badensis": {
+   "shape": "Simple, broad, clearly lobed; lobes spreading and pointed",
+   "edge": null,
+   "stalk": null,
+   "detail": "Felt below much less grey than in Aria seyboldiana",
+   "fruit": "Rather small, garnet-red",
+   "flower": null,
+   "bark": null,
+   "other": "Main and Tauber country, Germany",
+   "from": [
+    6,
+    8
+   ]
+  },
+  "Aria porrigentiformis": {
+   "shape": "Simple, obovate, 6-9.5 cm, 1.3-1.7 times as long as wide, tip blunt or short-pointed; base a wedge, toothless in its lowest quarter or third",
+   "edge": "Double, triangular pointed teeth; the main ones much longer",
+   "stalk": "0.8-2 cm",
+   "detail": "Rather shiny above; thin greenish-white felt below; 8-10 pairs of side veins",
+   "fruit": "Crimson, round or wider than long, rather few dots, large towards the base",
+   "flower": "White, petals 5-6 mm; anthers pink",
+   "bark": null,
+   "other": "Shrub or small tree; Wales and south-western England",
+   "from": [
+    13,
+    17
+   ]
+  },
+  "Aria franconica": {
+   "shape": "Simple, about 7-9 cm, lobed; lobes hardly rounded",
+   "edge": null,
+   "stalk": "10-15 mm",
+   "detail": "Felt below",
+   "fruit": "Orange; its stalks hairless",
+   "flower": null,
+   "bark": null,
+   "other": "Wiesent and Pegnitz valleys, Franconian Alb",
+   "from": [
+    5,
+    6,
+    8
+   ]
+  },
+  "Aria × ambigua": {
+   "shape": "Simple, oval, like dwarf whitebeam",
+   "edge": "Finely single- to double-toothed, no lobes",
+   "stalk": null,
+   "detail": "Whitish to greenish felt below; 4-8 pairs of side veins",
+   "fruit": "Reddish, with few small dots",
+   "flower": "Pinkish",
+   "bark": null,
+   "other": "Small shrub, a cross of whitebeam and dwarf whitebeam; scattered in high mountains near both",
+   "from": [
+    4,
+    11
+   ]
+  },
+  "Aria hibernica": {
+   "shape": "Simple, oval to obovate, 8-10 cm, 1.2-1.5 times as long as wide, tip rounded, base a short broad wedge",
+   "edge": "Double, triangular teeth, no lobes; toothless in the lowest fifth",
+   "stalk": "1-2 cm",
+   "detail": "Not shiny above; thin greyish-green to white felt below; 9-11 pairs of side veins",
+   "fruit": "Pinkish-red, about 15 mm, a little wider than long, few dots, mostly at the base",
+   "flower": "White, petals 4-5 mm; anthers tinged pink",
+   "bark": null,
+   "other": "Small slender tree; only in Ireland",
+   "from": [
+    13
+   ]
+  },
+  "Aria lancastriensis": {
+   "shape": "Simple, obovate, 8-11 cm, 1.5-1.8 times as long as wide, tip blunt, base a wedge",
+   "edge": "Straight triangular teeth, all of about the same size",
+   "stalk": "1-2 cm",
+   "detail": "Rather dense greyish-white felt below; 8-10 pairs of side veins",
+   "fruit": "Crimson, round or wider than long; large dots towards the base",
+   "flower": null,
+   "bark": null,
+   "other": "Shrub; limestone around Morecambe Bay, England",
+   "from": [
+    13
+   ]
+  },
+  "Aria eminens": {
+   "shape": "Simple, almost round, 7-10 cm, 1.1-1.3 times as long as wide, base broad",
+   "edge": "Fine, regular double teeth, no lobes",
+   "stalk": "1-2 cm",
+   "detail": "Bright green above; greenish-white felt below; 10-11 pairs of side veins",
+   "fruit": "Scarlet, large, to 2 cm, about as long as wide, dots mostly at the base",
+   "flower": "White, petals about 5 mm; anthers tinged pink",
+   "bark": null,
+   "other": "Small tree; Avon Gorge, Mendips and lower Wye Valley",
+   "from": [
+    13,
+    17
+   ]
+  },
+  "Aria fischeri": {
+   "shape": "Simple, lobed; lobes less rounded than in Aria seyboldiana",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": "Roundish",
+   "flower": null,
+   "bark": null,
+   "other": "Southern and eastern rim of the Ries, Bavaria",
+   "from": [
+    6,
+    8
+   ]
+  },
+  "Aria herbipolitana": {
+   "shape": "Simple, broadly oval, lobed; leaves of long shoots clearly larger than those of short shoots",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Würzburg, Main and Tauber country, Germany",
+   "from": [
+    6,
+    8
+   ]
+  },
+  "Aria dubronensis": {
+   "shape": null,
+   "edge": null,
+   "stalk": null,
+   "detail": "Known only as a close relative of common whitebeam and hill whitebeam; how it differs was not found",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "A whitebeam of the common whitebeam group, only in the Tauber area, Germany. No free description found",
+   "from": [
+    8,
+    9
+   ]
+  },
+  "Aria semiincisa": {
+   "shape": "Simple, lobed; one of the whitebeams between common whitebeam and wild service tree",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Only in the Buda Hills, Hungary",
+   "from": [
+    4,
+    18
+   ]
+  },
+  "Aria subfusca": {
+   "shape": "Simple, obovate",
+   "edge": "Small double teeth",
+   "stalk": null,
+   "detail": "Hairless to thinly greyish-hairy below, not white",
+   "fruit": "Loses its dried calyx",
+   "flower": "Anthers red",
+   "bark": null,
+   "other": "Caucasus and north-eastern Turkey",
+   "from": [
+    10,
+    18
+   ]
+  },
+  "Aria pannonica": {
+   "shape": "Simple, rather long, slightly obovate, with a short pointed tip and a narrow wedge-shaped base",
+   "edge": "Tiny lobes towards the tip",
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "North-western Hungary; thought to stand between common and Greek whitebeam",
+   "from": [
+    4,
+    18
+   ]
+  },
+  "Aria subcuneata": {
+   "shape": "Simple, narrow, oval to narrowly ovate, narrowed to the base",
+   "edge": "Shallow lobes in the upper two thirds",
+   "stalk": null,
+   "detail": "Greenish-white felt below when young, greyer later",
+   "fruit": "Brownish-orange to brown",
+   "flower": null,
+   "bark": null,
+   "other": "Slender tree to 8 m with an open crown; coast of west Somerset and north Devon",
+   "from": [
+    14
+   ]
+  },
+  "Aria taurica": {
+   "shape": "Simple, small, obovate, with a regularly rounded tip",
+   "edge": null,
+   "stalk": null,
+   "detail": "Very few side veins",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Crimea and north-western Caucasus",
+   "from": [
+    4,
+    18
+   ]
+  },
+  "Aria bohemica": {
+   "shape": "Simple, oval, 7-8.5 cm, base a wedge; regular, shallow lobes with long-pointed tips, cut 4-6 mm",
+   "edge": null,
+   "stalk": "16-19 mm",
+   "detail": "Yellowish to greyish-green felt below; 8-9 pairs of side veins",
+   "fruit": "Orange-red, glossy, about 10 × 11.5 mm, densely dotted",
+   "flower": null,
+   "bark": "Grey, fissured at the foot",
+   "other": "České středohoří hills, Czechia",
+   "from": [
+    1
+   ]
+  },
+  "Aria sudetica": {
+   "shape": "Simple, obovate to oval, 6-8 cm",
+   "edge": "Irregular teeth, none at the base; no lobes",
+   "stalk": "15-18 mm",
+   "detail": "Felt below; 7-9 pairs of side veins",
+   "fruit": "Red, shiny, 10-13 mm, few dots",
+   "flower": "Pinkish-red, petals upright, 5-6 mm",
+   "bark": "Grey-brown, smooth",
+   "other": "Shrub, 0.3-1.5 m; only high in the Krkonoše mountains",
+   "from": [
+    5
+   ]
+  },
+  "Aria leptophylla": {
+   "shape": "Simple, mostly obovate, 9-12 cm, 1.5-1.7 times as long as wide, thin; base a wedge, with straight sides",
+   "edge": "Coarse double teeth; those at the tip and at the main veins much longer than the rest",
+   "stalk": null,
+   "detail": "Thin greyish-green felt below; about 11 pairs of side veins",
+   "fruit": "Scarlet, 15-20 mm, longer than wide, rather few dots",
+   "flower": "White, petals 6-7 mm",
+   "bark": null,
+   "other": "Shrub on shady cliffs of the Brecon Beacons, Wales",
+   "from": [
+    13
+   ]
+  },
+  "Aria umbellata": {
+   "shape": "Simple, small, almost round or fan-shaped, 3.5-6 cm, blunt; short, round, coarsely toothed lobes above the middle",
+   "edge": null,
+   "stalk": "Usually 1 cm or less",
+   "detail": "Felt below; only 5-6 pairs of side veins",
+   "fruit": "Flattened: wider than long",
+   "flower": null,
+   "bark": null,
+   "other": "South-eastern Europe to the Caucasus",
+   "from": [
+    4,
+    12,
+    18
+   ]
+  },
+  "Aria vexans": {
+   "shape": "Simple, obovate, narrow, 8-10 cm, 1.5-1.9 times as long as wide, tip rounded, base a long wedge without teeth",
+   "edge": "Double, rather coarse teeth, often bent towards the tip; those at the main veins no larger than the rest",
+   "stalk": "1-2 cm",
+   "detail": "Yellowish-green above; dense whitish felt below; 8-9 pairs of side veins",
+   "fruit": "Scarlet, to 2 cm, longer than wide, few dots",
+   "flower": "White, petals about 6 mm",
+   "bark": null,
+   "other": "Coast of north Devon and west Somerset, not on limestone",
+   "from": [
+    13
+   ]
+  },
+  "Aria puellarum": {
+   "shape": "Simple, lobed",
+   "edge": "The short side of each lobe is straight, like a stair",
+   "stalk": null,
+   "detail": null,
+   "fruit": "Almost round",
+   "flower": null,
+   "bark": null,
+   "other": "North of Würzburg, Germany",
+   "from": [
+    6,
+    8
+   ]
+  },
+  "Aria margaretae": {
+   "shape": "Simple, obovate, narrower than in Aria porrigentiformis",
+   "edge": "Double teeth",
+   "stalk": null,
+   "detail": null,
+   "fruit": "Dark red, much wider than long",
+   "flower": null,
+   "bark": null,
+   "other": "Coast of north Devon and west Somerset",
+   "from": [
+    17
+   ]
+  },
+  "Aria mergenthaleriana": {
+   "shape": "Simple, with pointed lobes, like the other crosses of whitebeam and wild service tree",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Lower Vils and Naab valleys, Bavaria",
+   "from": [
+    7,
+    8
+   ]
+  },
+  "Aria ratisbonensis": {
+   "shape": "Simple, with pointed lobes, like the other crosses of whitebeam and wild service tree",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Lower Naab valley and Regensburg, Bavaria",
+   "from": [
+    7,
+    8
+   ]
+  },
+  "Aria hoppeana": {
+   "shape": "Simple, lobed",
+   "edge": "Lobes and teeth stepped",
+   "stalk": null,
+   "detail": null,
+   "fruit": "Smaller than in Aria seyboldiana",
+   "flower": null,
+   "bark": null,
+   "other": "Lower Naab valley near Kallmünz, Bavaria",
+   "from": [
+    6,
+    8
+   ]
+  },
+  "Aria adeana": {
+   "shape": "Simple, with pointed lobes; very like Aria franconica and Aria cordigastensis",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Northern Franconian Alb, east of Weismain",
+   "from": [
+    7,
+    8
+   ]
+  },
+  "Aria perlonga": {
+   "shape": "Simple, clearly long, lance-shaped, lobed, thin",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Main valley north-west of Würzburg, Germany",
+   "from": [
+    6,
+    8
+   ]
+  },
+  "Aria moenofranconica": {
+   "shape": "Simple, broad like a hazel leaf, lobed, large, rather thin",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": "Yellow-brown to leather-brown",
+   "flower": null,
+   "bark": null,
+   "other": "Main and Tauber country, Germany",
+   "from": [
+    6,
+    8
+   ]
+  },
+  "Aria cambrensis": {
+   "shape": "Simple, obovate, 6-11 cm, 1.3-1.6 times as long as wide",
+   "edge": "Double teeth",
+   "stalk": null,
+   "detail": "9-12 pairs of side veins",
+   "fruit": "Red, 10.5-12.5 × 11.5-13 mm, almost round",
+   "flower": null,
+   "bark": "Greyish-brown",
+   "other": "Only Cwm Clydach, Wales",
+   "from": [
+    17,
+    18
+   ]
+  },
+  "Aria bristoliensis": {
+   "shape": "Simple, more or less obovate, base a broad wedge; shallow lobes, mainly above the middle",
+   "edge": null,
+   "stalk": null,
+   "detail": "Glossy; when young almost see-through against the sun, like beech; greyish felt below",
+   "fruit": "Yellow or orange",
+   "flower": null,
+   "bark": null,
+   "other": "Only the Avon Gorge, England",
+   "from": [
+    14
+   ]
+  },
+  "Aria petraea": {
+   "shape": "Simple, almost round or like a rounded diamond, 8-9 cm, 1.2 times as long as wide, blunt",
+   "edge": "Fine, sharp and deep teeth, double or triple",
+   "stalk": "Short, 11-12 mm",
+   "detail": "Greenish-grey felt below; about 10 pairs of side veins",
+   "fruit": "Red, 13.5-14.5 × 14.5-15 mm, as wide as long or wider, few dots",
+   "flower": null,
+   "bark": null,
+   "other": "Only the Malé Karpaty hills, Slovakia",
+   "from": [
+    2
+   ]
+  },
+  "Aria whiteana": {
+   "shape": "Simple, obovate, 9-13.5 cm, base a wedge, no lobes",
+   "edge": null,
+   "stalk": "0.9-2 cm",
+   "detail": "Greenish felt below",
+   "fruit": "Red, 10-13.5 × 10-13 mm, usually longer than wide",
+   "flower": null,
+   "bark": null,
+   "other": "Avon Gorge and Wye Valley",
+   "from": [
+    16
+   ]
+  },
+  "Aria eystettensis": {
+   "shape": "Simple, lobed; lobes less rounded than in Aria seyboldiana; leaves of long and short shoots very different in size",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": "Rather small",
+   "flower": null,
+   "bark": null,
+   "other": "Around Eichstätt, Bavaria",
+   "from": [
+    6,
+    8
+   ]
+  },
+  "Aria haesitans": {
+   "shape": "Simple, with pointed lobes, like the other crosses of whitebeam and wild service tree",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Main valley near Thüngersheim, Germany",
+   "from": [
+    7,
+    8
+   ]
+  },
+  "Aria schnizleiniana": {
+   "shape": "Simple, with pointed lobes, like the other crosses of whitebeam and wild service tree",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Hartenfels near Neukirchen, Upper Palatinate, Bavaria",
+   "from": [
+    7,
+    8
+   ]
+  },
+  "Aria slavnicensis": {
+   "shape": null,
+   "edge": null,
+   "stalk": null,
+   "detail": "Thought to come from whitebeam and rowan; no free description found",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Only around Mount Slavnik, Slovenia, at about 1000 m; how it differs from Aria istriaca was not found",
+   "from": [
+    4
+   ]
+  },
+  "Aria stenophylla": {
+   "shape": "Simple, narrow, 7-11.5 cm, base a long narrow wedge",
+   "edge": "Deep double teeth",
+   "stalk": null,
+   "detail": "7-10 pairs of side veins",
+   "fruit": "Red, 11.5-13.5 × 12-14 mm, a little wider than long",
+   "flower": null,
+   "bark": null,
+   "other": "Only the Llanthony valley, Wales",
+   "from": [
+    17,
+    18
+   ]
+  },
+  "Aria thaiszii": {
+   "shape": null,
+   "edge": null,
+   "stalk": null,
+   "detail": "A whitebeam of the common whitebeam group; no free description found",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Southern Slovakia and eastern Hungary",
+   "from": [
+    4,
+    18
+   ]
+  },
+  "Aria wilmottiana": {
+   "shape": "Simple, diamond-shaped to oval, 1.6-2.1 times as long as wide, widest near the middle",
+   "edge": "Fine teeth on 5-8 very shallow lobes, cut 1/9 of the way to the midrib",
+   "stalk": null,
+   "detail": "White felt below; about 8-10 pairs of side veins",
+   "fruit": "Red, about 12-13 mm, usually longer than wide, a medium number of dots",
+   "flower": null,
+   "bark": null,
+   "other": "Only the Avon Gorge, England",
+   "from": [
+    15,
+    16
+   ]
+  },
+  "Aria colchica": {
+   "shape": "Simple, much like Aria subfusca, with which some lists join it",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Caucasus. No description of its own found",
+   "from": [
+    18
+   ]
+  },
+  "Aria latisedes": {
+   "shape": "Simple, with pointed lobes, like the other crosses of whitebeam and wild service tree",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Main valley near Karlstadt, Germany",
+   "from": [
+    8
+   ]
+  },
+  "Aria admonitor": {
+   "shape": "Simple, broad, ovate, base rounded",
+   "edge": "Sharp lobes, a little deeper than in Devon whitebeam",
+   "stalk": null,
+   "detail": "Greyish felt below; glossier above than Devon whitebeam",
+   "fruit": "Large, brownish",
+   "flower": null,
+   "bark": null,
+   "other": "Tree with a dense crown; only around Watersmeet, north Devon",
+   "from": [
+    17
+   ]
+  },
+  "Aria cordigastensis": {
+   "shape": "Simple, with pointed lobes; very like Aria franconica and Aria adeana",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Kordigast hill near Weismain, Bavaria",
+   "from": [
+    7,
+    8
+   ]
+  },
+  "Aria remensis": {
+   "shape": "Simple, lobed, close to broad-leaved whitebeam; how it differs was not found",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Marne (near Reims), France, and Luxembourg; sometimes counted as a form of Aria latifolia",
+   "from": [
+    4,
+    18
+   ]
+  },
+  "Aria saxicola": {
+   "shape": "Simple, narrowly obovate, 7-11 cm, 1.5-1.85 times as long as wide, usually long-pointed, base a wedge",
+   "edge": "Toothed, with or without shallow blunt lobes in the upper part",
+   "stalk": "9-17 mm",
+   "detail": "Greyish-green felt below; 7-11 pairs of side veins",
+   "fruit": "Red, small, round, 9-11 mm",
+   "flower": null,
+   "bark": null,
+   "other": "Wye Valley around Symonds Yat",
+   "from": [
+    17
+   ]
+  },
+  "Aria meyeri": {
+   "shape": "Simple, hardly lobed",
+   "edge": "Toothed like a hornbeam leaf",
+   "stalk": null,
+   "detail": "Felt below less grey than in Aria seyboldiana",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Near Külsheim, Germany",
+   "from": [
+    6,
+    18
+   ]
+  },
+  "Aria seyboldiana": {
+   "shape": "Simple, broadly oval, 7.5-9 cm, leathery; the first five lobes distinct and strikingly rounded; tip blunt with a small point",
+   "edge": null,
+   "stalk": "14-19 mm, woolly, pale green",
+   "detail": "Lasting grey felt below; 8-9 pairs of side veins",
+   "fruit": "Orange-brown to reddish, 12-13 × 11-12 mm",
+   "flower": "16-18 mm across",
+   "bark": "Grey-brown, breaking in patches",
+   "other": "Tauber area, Germany",
+   "from": [
+    6
+   ]
+  },
+  "Aria albensis": {
+   "shape": "Simple, ovate to broadly oval, 7.5-8.5 cm, usually hollow like a shallow bowl, base mostly rounded",
+   "edge": "Irregular double teeth, rarely shallow lobes",
+   "stalk": "16-19 mm",
+   "detail": "11-12 pairs of side veins",
+   "fruit": "Orange-red, 13-15 × 14-15 mm, few dots",
+   "flower": null,
+   "bark": null,
+   "other": "Tree to 13 m; České středohoří hills, Czechia",
+   "from": [
+    1
+   ]
+  },
+  "Aria carolipolitana": {
+   "shape": "Simple, with pointed lobes, like the other crosses of whitebeam and wild service tree",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Main and Tauber country (Karlstadt), Germany",
+   "from": [
+    8
+   ]
+  },
+  "Aria eminentiformis": {
+   "shape": "Simple, broadly obovate to blunt diamond, 1-1.3 times as long as wide; base a broad wedge",
+   "edge": "Neat, regular single teeth with long points",
+   "stalk": null,
+   "detail": null,
+   "fruit": "Red, broad",
+   "flower": null,
+   "bark": null,
+   "other": "Lower Wye Valley, most on the Great Doward",
+   "from": [
+    17
+   ]
+  },
+  "Aria leighensis": {
+   "shape": "Simple, obovate, 7-10.5 cm; often one leaf of a shoot looks cut off at the tip",
+   "edge": "Toothed, with small, blunt, shallow lobes",
+   "stalk": "8-16 mm",
+   "detail": null,
+   "fruit": "Red, round, 10-12 mm",
+   "flower": null,
+   "bark": null,
+   "other": "Only Leigh Woods, Avon Gorge, England",
+   "from": [
+    17,
+    18
+   ]
+  },
+  "Aria meierottii": {
+   "shape": "Simple, lobed; lobes less rounded than in Aria seyboldiana",
+   "edge": "Finely jagged",
+   "stalk": null,
+   "detail": null,
+   "fruit": "Roundish, red",
+   "flower": null,
+   "bark": null,
+   "other": "Wellheim dry valley, Bavaria",
+   "from": [
+    6,
+    8
+   ]
+  },
+  "Aria stirtoniana": {
+   "shape": "Simple, ovate to oval, 6-11 cm, widest at or below the middle",
+   "edge": "Toothed, no clear lobes",
+   "stalk": null,
+   "detail": "White felt below; 9-12 pairs of side veins",
+   "fruit": "Dark red, 11-15 × 11-13 mm, longer than wide",
+   "flower": null,
+   "bark": null,
+   "other": "Only on the cliffs of Craig Breidden, Wales",
+   "from": [
+    17
+   ]
+  },
+  "Aria arvonicola": {
+   "shape": null,
+   "edge": null,
+   "stalk": null,
+   "detail": "A whitebeam of the British whitebeam group, related to round-leaved and Irish whitebeam",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Menai Strait, north Wales; not described in the sources opened",
+   "from": [
+    17,
+    18
+   ]
+  },
+  "Aria cheddarensis": {
+   "shape": "Simple, oval like an eye, 9-12 cm",
+   "edge": "Neat, fine, forward-pointing teeth on shallow lobes",
+   "stalk": "13-24 mm",
+   "detail": "Greenish felt below, not white",
+   "fruit": "Red, round, 10.5-13.5 mm",
+   "flower": null,
+   "bark": null,
+   "other": "Only Cheddar Gorge, England",
+   "from": [
+    17
+   ]
+  },
+  "Aria eminentoides": {
+   "shape": "Simple, broadly oval to roundish, 8-11 cm",
+   "edge": "Coarse teeth, 2-3 mm, or weak lobes",
+   "stalk": "10-19 mm",
+   "detail": null,
+   "fruit": "Red, large, 12-14.5 mm, about as long as wide",
+   "flower": null,
+   "bark": null,
+   "other": "Only Cheddar Gorge, England",
+   "from": [
+    17
+   ]
+  },
+  "Aria griseotormaria": {
+   "shape": "Simple, with pointed lobes, like the other crosses of whitebeam and wild service tree",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Both sides of the Main near Würzburg, and the Tauber area, Germany",
+   "from": [
+    8
+   ]
+  },
+  "Aria istriaca": {
+   "shape": null,
+   "edge": null,
+   "stalk": null,
+   "detail": "Thought to come from whitebeam and rowan; no free description found",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Around Mount Slavnik, Slovenia, at about 1000 m; how it differs from Aria slavnicensis was not found",
+   "from": [
+    4
+   ]
+  },
+  "Aria richii": {
+   "shape": null,
+   "edge": null,
+   "stalk": null,
+   "detail": "A whitebeam of the British whitebeam group; how it differs was not found",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Only in north Somerset, England; no free description found",
+   "from": [
+    18
+   ]
+  },
+  "Aria zuzanae": {
+   "shape": "Simple, small, no lobes",
+   "edge": "Finely single- to double-toothed",
+   "stalk": null,
+   "detail": "Whitish felt below; 4-8 pairs of side veins",
+   "fruit": "Reddish, with few small dots",
+   "flower": "Pinkish",
+   "bark": null,
+   "other": "Small shrub; only Skalná Alpa in the Veľká Fatra, Slovakia, at 1450 m",
+   "from": [
+    4
+   ]
+  },
+  "Aria haljamovae": {
+   "shape": "Simple, small, no lobes",
+   "edge": "Finely single- to double-toothed",
+   "stalk": null,
+   "detail": "Whitish felt below; 4-8 pairs of side veins",
+   "fruit": "Reddish, with few small dots",
+   "flower": "Pinkish",
+   "bark": null,
+   "other": "Small shrub; only Mount Salatín in the Nízke Tatry, Slovakia, at 1630 m",
+   "from": [
+    4
+   ]
+  },
+  "Aria parviloba": {
+   "shape": "Simple, broadly oval to oval, 7-12 cm, base a wedge",
+   "edge": "Shallow but clear, sharp lobes in the upper part",
+   "stalk": "10-18 mm",
+   "detail": "Greyish-green felt below",
+   "fruit": "Red, small, 9-13 × 11-14 mm, a little wider than long",
+   "flower": null,
+   "bark": null,
+   "other": "Only Coldwell Rocks, Wye Valley, England",
+   "from": [
+    17
+   ]
+  },
+  "Aria rhodanthera": {
+   "shape": "Simple, diamond-shaped, lobed, more deeply cut than in Aria bohemica",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Only Chlumská hora hill near Manětín, Czechia",
+   "from": [
+    1,
+    3,
+    4
+   ]
+  },
+  "Aria rupicoloides": {
+   "shape": "Simple, narrow, obovate, pointed, 7-12 cm, 1.6-1.8 times as long as wide",
+   "edge": "Weak double teeth",
+   "stalk": "10-21 mm",
+   "detail": "Dark green and wrinkled above; greyish-green to greenish-white felt below",
+   "fruit": "Red, large, 11-14 × 13-17 mm, wider than long",
+   "flower": null,
+   "bark": null,
+   "other": "Only Cheddar Gorge, England",
+   "from": [
+    17
+   ]
+  },
+  "Aria schuwerkiorum": {
+   "shape": "Simple, with pointed lobes, like the other crosses of whitebeam and wild service tree",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Near Greding, southern Franconian Alb, Bavaria",
+   "from": [
+    7,
+    8
+   ]
+  },
+  "Aria stankovii": {
+   "shape": null,
+   "edge": null,
+   "stalk": null,
+   "detail": "A whitebeam of the common whitebeam group; no free description found",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Crimea, Turkey and Caucasus",
+   "from": [
+    4,
+    18
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Aria edulis",
+   "b": "Aria torminalis",
+   "differences": [
+    [
+     "shape",
+     "oval, only toothed or with faint lobes",
+     "broadly ovate, cut into 3-5 pairs of pointed lobes, the lowest pair spreading"
+    ],
+    [
+     "stalk",
+     "0.7-2 cm, felted",
+     "long and thin, about 2-4 cm"
+    ],
+    [
+     "detail",
+     "dense white felt below; 10-13 pairs of side veins",
+     "green and nearly hairless below; 4-7 pairs"
+    ],
+    [
+     "fruit",
+     "red, with small scattered dots",
+     "brown, dull, covered with pale dots"
+    ],
+    [
+     "bark",
+     "grey, smooth for a long time",
+     "dark grey, breaking into scales on old trunks"
+    ],
+    [
+     "bud",
+     "partly white-felted",
+     "round, blunt, green, hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Aria edulis",
+   "b": "Hedlundia intermedia",
+   "differences": [
+    [
+     "shape",
+     "oval, only toothed or with faint lobes",
+     "oval, clearly lobed, the lobes short, broad and rounded, deepest in the lower half"
+    ],
+    [
+     "detail",
+     "white felt below; 10-13 pairs of side veins",
+     "yellowish-grey to greyish-white felt below; 6-9 pairs"
+    ],
+    [
+     "fruit",
+     "red, mostly 1-1.5 cm, a little longer than wide",
+     "orange-red, about 1.2-1.5 cm, oval"
+    ]
+   ]
+  },
+  {
+   "a": "Aria edulis",
+   "b": "Hedlundia mougeotii",
+   "differences": [
+    [
+     "shape",
+     "oval, only toothed or with faint lobes",
+     "oval, with short, shallow, regular lobes"
+    ],
+    [
+     "detail",
+     "white felt below",
+     "greyish-white felt below; 8-12 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "1-1.5 cm",
+     "smaller, about 8 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Aria edulis",
+   "b": "Aria decipiens",
+   "differences": [
+    [
+     "shape",
+     "only toothed or with faint lobes",
+     "clear pointed lobes, cut 1/7 to over 1/4 of the way to the midrib"
+    ],
+    [
+     "detail",
+     "dense white felt below",
+     "thinner, greyish or greenish felt below"
+    ],
+    [
+     "fruit",
+     "red",
+     "yellowish, brownish-orange to brown"
+    ]
+   ]
+  },
+  {
+   "a": "Aria edulis",
+   "b": "Aria latifolia",
+   "differences": [
+    [
+     "shape",
+     "oval, longer than wide, no clear lobes",
+     "almost as wide as long, with broad pointed lobes, base broadly rounded"
+    ],
+    [
+     "detail",
+     "white felt below; 10-13 pairs of side veins",
+     "greyish felt below; 7-9 pairs"
+    ],
+    [
+     "fruit",
+     "red, small dots",
+     "yellowish-orange to deep orange, large dots"
+    ],
+    [
+     "bark",
+     "grey, smooth for a long time",
+     "greyish-brown, rough, with shallow fissures"
+    ]
+   ]
+  },
+  {
+   "a": "Aria edulis",
+   "b": "Aria rupicola",
+   "differences": [
+    [
+     "shape",
+     "oval, widest near the middle",
+     "narrow, widest above the middle, with a long wedge-shaped base"
+    ],
+    [
+     "edge",
+     "irregular single or double teeth, starting low down",
+     "mostly single teeth bent towards the tip, none near the base"
+    ],
+    [
+     "detail",
+     "mostly 10-13 pairs of side veins",
+     "fewer pairs"
+    ],
+    [
+     "fruit",
+     "usually a little longer than wide",
+     "clearly wider than long"
+    ]
+   ]
+  },
+  {
+   "a": "Aria edulis",
+   "b": "Aria collina",
+   "differences": [
+    [
+     "shape",
+     "thin, mostly 1.5-2 times as long as wide, usually pointed",
+     "firm, 1.3-1.4 times as long as wide, tip blunt, rounded or cut off"
+    ],
+    [
+     "edge",
+     "irregular teeth, sometimes deep",
+     "regular, shallow teeth"
+    ],
+    [
+     "detail",
+     "often 11-13 pairs of side veins",
+     "9-11 pairs"
+    ],
+    [
+     "fruit",
+     "oval, a little longer than wide",
+     "roundish, a little wider than long"
+    ]
+   ]
+  },
+  {
+   "a": "Aria edulis",
+   "b": "Aria danubialis",
+   "differences": [
+    [
+     "shape",
+     "thin, oval, about 6-13 cm",
+     "firm, small, 7-9 cm, almost round to diamond-shaped"
+    ],
+    [
+     "edge",
+     "irregular single or double teeth",
+     "coarse, often deep double teeth on a wavy edge"
+    ],
+    [
+     "detail",
+     "often 11-13 pairs of side veins",
+     "7-10 pairs"
+    ],
+    [
+     "fruit",
+     "usually longer than wide, orange-red to red",
+     "always wider than long, dark red"
+    ]
+   ]
+  },
+  {
+   "a": "Aria edulis",
+   "b": "Aria graeca",
+   "differences": [
+    [
+     "shape",
+     "oval, base a short wedge or rounded",
+     "broader, often obovate, with a long wedge-shaped base"
+    ],
+    [
+     "edge",
+     "teeth start near the base",
+     "no teeth in the lowest third; sharp double teeth above"
+    ],
+    [
+     "detail",
+     "mostly 10-13 pairs of side veins",
+     "mostly 7-9 pairs"
+    ]
+   ]
+  },
+  {
+   "a": "Aria edulis",
+   "b": "Aria × ambigua",
+   "differences": [
+    [
+     "shape",
+     "about 6-13 cm",
+     "smaller, more like dwarf whitebeam"
+    ],
+    [
+     "detail",
+     "mostly 10-13 pairs of side veins",
+     "4-8 pairs"
+    ],
+    [
+     "flower",
+     "white, petals spreading",
+     "pinkish"
+    ],
+    [
+     "habit",
+     "tree or large shrub",
+     "small shrub of high mountains"
+    ]
+   ]
+  },
+  {
+   "a": "Aria edulis",
+   "b": "Aria croceocarpa",
+   "differences": [
+    [
+     "shape",
+     "oval, base mostly a wedge",
+     "large, broad, ovate, with a rounded base"
+    ],
+    [
+     "edge",
+     "irregular pointed teeth",
+     "broad, blunt-tipped teeth, sometimes on very shallow lobes"
+    ],
+    [
+     "detail",
+     "white felt below",
+     "greyish felt below; 9-11 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "red, small dots",
+     "orange, many dots"
+    ]
+   ]
+  },
+  {
+   "a": "Aria torminalis",
+   "b": "Aria decipiens",
+   "differences": [
+    [
+     "shape",
+     "lobed deeply, the lowest pair of lobes deepest and spreading",
+     "lobed less deeply, the lobes becoming smaller towards the tip"
+    ],
+    [
+     "detail",
+     "green and nearly hairless below",
+     "greyish or greenish felt below"
+    ],
+    [
+     "fruit",
+     "brown, covered with dots",
+     "yellowish, brownish-orange to brown, fewer dots"
+    ]
+   ]
+  },
+  {
+   "a": "Aria torminalis",
+   "b": "Aria latifolia",
+   "differences": [
+    [
+     "shape",
+     "deep lobes, the lowest pair often halfway to the midrib",
+     "broad lobes, cut at most a quarter of the way"
+    ],
+    [
+     "stalk",
+     "thin, hairless, about 2-4 cm",
+     "1.5-3 cm, more or less felted"
+    ],
+    [
+     "detail",
+     "green and nearly hairless below; 4-7 pairs of side veins",
+     "greyish felt below; 7-9 pairs"
+    ],
+    [
+     "fruit",
+     "oval, brown",
+     "round, yellowish-orange to deep orange"
+    ],
+    [
+     "bud",
+     "green, hairless",
+     "olive-brown or green with brown margins, hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Aria torminalis",
+   "b": "Acer campestre",
+   "differences": [
+    [
+     "shape",
+     "side veins leave the midrib one after the other, like a feather",
+     "main veins spread like fingers from the end of the stalk"
+    ],
+    [
+     "edge",
+     "lobes pointed, with small sharp teeth",
+     "lobes blunt, with a few large blunt teeth"
+    ],
+    [
+     "fruit",
+     "small brown berry-like fruit",
+     "two winged keys, spread in a straight line"
+    ],
+    [
+     "twig",
+     "leaves and buds one by one, alternate",
+     "leaves and buds in opposite pairs"
+    ]
+   ]
+  },
+  {
+   "a": "Aria torminalis",
+   "b": "Acer pseudoplatanus",
+   "differences": [
+    [
+     "shape",
+     "side veins leave the midrib one after the other, like a feather",
+     "main veins spread like fingers from the end of the stalk"
+    ],
+    [
+     "edge",
+     "small sharp teeth",
+     "coarse blunt teeth"
+    ],
+    [
+     "fruit",
+     "small brown berry-like fruit",
+     "two winged keys, at an angle"
+    ],
+    [
+     "twig",
+     "leaves and buds one by one, alternate",
+     "leaves and buds in opposite pairs"
+    ]
+   ]
+  },
+  {
+   "a": "Aria chamaemespilus",
+   "b": "Aria × ambigua",
+   "differences": [
+    [
+     "edge",
+     "small single teeth",
+     "single to double teeth"
+    ],
+    [
+     "detail",
+     "green below, hairless or with a few loose hairs",
+     "whitish to greenish felt below"
+    ],
+    [
+     "flower",
+     "pink, petals upright",
+     "paler, pinkish"
+    ]
+   ]
+  },
+  {
+   "a": "Aria chamaemespilus",
+   "b": "Aria sudetica",
+   "differences": [
+    [
+     "shape",
+     "3-7 cm, widest near the middle",
+     "6-8 cm, often widest above the middle"
+    ],
+    [
+     "stalk",
+     "4-10 mm",
+     "15-18 mm"
+    ],
+    [
+     "detail",
+     "green below, hairless or nearly so",
+     "felt below"
+    ],
+    [
+     "place",
+     "high mountains of central and southern Europe",
+     "only high in the Krkonoše, Czechia and Poland"
+    ]
+   ]
+  },
+  {
+   "a": "Aria × ambigua",
+   "b": "Aria sudetica",
+   "differences": [
+    [
+     "detail",
+     "4-8 pairs of side veins",
+     "7-9 pairs"
+    ],
+    [
+     "habit",
+     "single crosses near both parents",
+     "many alike together"
+    ],
+    [
+     "place",
+     "Alps, Carpathians, Pyrenees",
+     "only high in the Krkonoše"
+    ]
+   ]
+  },
+  {
+   "a": "Aria haljamovae",
+   "b": "Aria zuzanae",
+   "differences": [
+    [
+     "place",
+     "Mount Salatín, Nízke Tatry, at 1630 m",
+     "Skalná Alpa, Veľká Fatra, at 1450 m"
+    ]
+   ]
+  },
+  {
+   "a": "Aria × ambigua",
+   "b": "Aria haljamovae",
+   "differences": [
+    [
+     "place",
+     "scattered in high mountains, near both parents",
+     "only Mount Salatín, Nízke Tatry, Slovakia"
+    ]
+   ]
+  },
+  {
+   "a": "Aria latifolia",
+   "b": "Aria decipiens",
+   "differences": [
+    [
+     "shape",
+     "1.1-1.3 times as long as wide, base broadly rounded, much the same on every tree",
+     "longer, oval or diamond-shaped, different on every tree"
+    ],
+    [
+     "edge",
+     "long-pointed teeth at the ends of the main veins",
+     "small, fine teeth"
+    ],
+    [
+     "fruit",
+     "yellowish-orange to deep orange, large dots",
+     "often browner, with small to medium dots"
+    ]
+   ]
+  },
+  {
+   "a": "Aria latifolia",
+   "b": "Aria croceocarpa",
+   "differences": [
+    [
+     "shape",
+     "smaller, 8-11.5 cm, with clear pointed lobes",
+     "larger, 7.5-15 cm, hardly lobed"
+    ],
+    [
+     "edge",
+     "teeth long-pointed",
+     "teeth broad, with blunt tips"
+    ],
+    [
+     "detail",
+     "7-9 pairs of side veins",
+     "9-11 pairs"
+    ],
+    [
+     "fruit",
+     "fewer, larger dots",
+     "many dots"
+    ]
+   ]
+  },
+  {
+   "a": "Aria latifolia",
+   "b": "Aria devoniensis",
+   "differences": [
+    [
+     "shape",
+     "1.1-1.3 times as long as wide",
+     "longer, 1.3-1.6 times as long as wide"
+    ],
+    [
+     "edge",
+     "clear lobes, up to a quarter of the way to the midrib",
+     "very shallow lobes or only double teeth"
+    ],
+    [
+     "fruit",
+     "yellowish-orange to deep orange, 14-17 mm",
+     "brownish-orange, then brown, 10-15 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Aria latifolia",
+   "b": "Aria remensis",
+   "differences": [
+    [
+     "place",
+     "planted, and wild around Fontainebleau; no other difference was found described",
+     "Marne near Reims, and Luxembourg"
+    ]
+   ]
+  },
+  {
+   "a": "Aria latifolia",
+   "b": "Hedlundia intermedia",
+   "differences": [
+    [
+     "shape",
+     "almost as wide as long; lobes pointed; base broadly rounded",
+     "clearly longer than wide; lobes rounded; base a wedge"
+    ],
+    [
+     "detail",
+     "greyish felt below; 7-9 pairs of side veins",
+     "yellowish-grey to greyish-white felt below; 6-9 pairs"
+    ],
+    [
+     "fruit",
+     "round, yellowish-orange to deep orange, large dots",
+     "oval, orange-red, few small dots"
+    ]
+   ]
+  },
+  {
+   "a": "Aria croceocarpa",
+   "b": "Aria devoniensis",
+   "differences": [
+    [
+     "edge",
+     "even less lobed; teeth broad, with blunt tips",
+     "shallow pointed lobes; teeth at the main veins pointed"
+    ],
+    [
+     "detail",
+     "9-11 pairs of side veins",
+     "7-9 pairs"
+    ],
+    [
+     "fruit",
+     "orange",
+     "brownish-orange, then brown"
+    ]
+   ]
+  },
+  {
+   "a": "Aria devoniensis",
+   "b": "Aria subcuneata",
+   "differences": [
+    [
+     "shape",
+     "broad, base rounded",
+     "narrow, narrowed to the base"
+    ],
+    [
+     "detail",
+     "greenish-grey below",
+     "whiter below when young"
+    ],
+    [
+     "fruit",
+     "usually larger and browner",
+     "usually smaller, brownish-orange"
+    ],
+    [
+     "habit",
+     "dense crown, hardly any sky seen through it",
+     "open crown, much sky seen through it"
+    ]
+   ]
+  },
+  {
+   "a": "Aria devoniensis",
+   "b": "Aria admonitor",
+   "differences": [
+    [
+     "edge",
+     "very shallow lobes or only double teeth",
+     "sharp lobes, a little deeper"
+    ],
+    [
+     "detail",
+     "dull above",
+     "glossier above"
+    ],
+    [
+     "place",
+     "Devon, Cornwall, south-eastern Ireland, but not the East Lyn valley",
+     "only around Watersmeet in the East Lyn valley"
+    ]
+   ]
+  },
+  {
+   "a": "Aria admonitor",
+   "b": "Aria subcuneata",
+   "differences": [
+    [
+     "shape",
+     "broad, base rounded",
+     "narrow, narrowed to the base"
+    ],
+    [
+     "habit",
+     "dense crown",
+     "open crown"
+    ]
+   ]
+  },
+  {
+   "a": "Aria bristoliensis",
+   "b": "Aria devoniensis",
+   "differences": [
+    [
+     "shape",
+     "widest above the middle, base a broad wedge; lobes mainly in the upper half",
+     "widest below the middle, base rounded"
+    ],
+    [
+     "fruit",
+     "yellow or orange",
+     "brownish-orange, then brown"
+    ],
+    [
+     "place",
+     "only the Avon Gorge",
+     "Devon, Cornwall and south-eastern Ireland"
+    ]
+   ]
+  },
+  {
+   "a": "Aria bristoliensis",
+   "b": "Aria latifolia",
+   "differences": [
+    [
+     "shape",
+     "obovate, base a broad wedge; shallow lobes above the middle",
+     "broadly ovate, base rounded; lowest lobes often spreading"
+    ],
+    [
+     "detail",
+     "glossy, almost see-through when young",
+     "dark green, not see-through"
+    ]
+   ]
+  },
+  {
+   "a": "Aria rupicola",
+   "b": "Aria obtusifolia",
+   "differences": [
+    [
+     "shape",
+     "narrow",
+     "broader, more broadly obovate"
+    ]
+   ]
+  },
+  {
+   "a": "Aria rupicola",
+   "b": "Aria lancastriensis",
+   "differences": [
+    [
+     "edge",
+     "teeth bent towards the tip",
+     "teeth straight, triangular"
+    ],
+    [
+     "detail",
+     "fewer side veins",
+     "8-10 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "many small dots",
+     "fewer dots, some of them larger"
+    ]
+   ]
+  },
+  {
+   "a": "Aria rupicola",
+   "b": "Aria porrigentiformis",
+   "differences": [
+    [
+     "shape",
+     "narrow, tip blunt",
+     "broader, 1.3-1.7 times as long as wide, tip often short-pointed"
+    ],
+    [
+     "edge",
+     "mostly single teeth, bent towards the tip",
+     "clearly double teeth, straight, the main ones much longer"
+    ]
+   ]
+  },
+  {
+   "a": "Aria rupicola",
+   "b": "Aria vexans",
+   "differences": [
+    [
+     "edge",
+     "mostly single teeth",
+     "double, rather coarse teeth"
+    ],
+    [
+     "detail",
+     "less yellowish above",
+     "yellowish-green above"
+    ],
+    [
+     "fruit",
+     "wider than long",
+     "longer than wide"
+    ]
+   ]
+  },
+  {
+   "a": "Aria rupicola",
+   "b": "Aria rupicoloides",
+   "differences": [
+    [
+     "shape",
+     "tip blunt",
+     "tip pointed"
+    ],
+    [
+     "edge",
+     "mostly single teeth, bent towards the tip",
+     "weakly double teeth"
+    ],
+    [
+     "detail",
+     "white below",
+     "greyish-green to greenish-white below"
+    ],
+    [
+     "fruit",
+     "about 13.5 mm wide",
+     "larger, 13-17 mm wide"
+    ]
+   ]
+  },
+  {
+   "a": "Aria vexans",
+   "b": "Aria margaretae",
+   "differences": [
+    [
+     "fruit",
+     "scarlet, longer than wide",
+     "darker red, much wider than long"
+    ]
+   ]
+  },
+  {
+   "a": "Aria margaretae",
+   "b": "Aria porrigentiformis",
+   "differences": [
+    [
+     "shape",
+     "narrower",
+     "broader"
+    ]
+   ]
+  },
+  {
+   "a": "Aria lancastriensis",
+   "b": "Aria porrigentiformis",
+   "differences": [
+    [
+     "edge",
+     "teeth all of about the same size",
+     "main teeth much longer than the rest"
+    ],
+    [
+     "detail",
+     "rather dense greyish-white felt below",
+     "thin greenish-white felt below; shinier above"
+    ],
+    [
+     "place",
+     "around Morecambe Bay",
+     "Wales and south-western England"
+    ]
+   ]
+  },
+  {
+   "a": "Aria hibernica",
+   "b": "Aria porrigentiformis",
+   "differences": [
+    [
+     "shape",
+     "tip rounded, base a short broad wedge",
+     "tip blunt or short-pointed, base a long wedge"
+    ],
+    [
+     "detail",
+     "not shiny above",
+     "rather shiny above"
+    ],
+    [
+     "place",
+     "only Ireland",
+     "Wales and south-western England"
+    ]
+   ]
+  },
+  {
+   "a": "Aria hibernica",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "shape",
+     "oval to obovate, tip rounded",
+     "mostly oval, often pointed"
+    ],
+    [
+     "detail",
+     "thin greyish-green to white felt below",
+     "dense white felt below"
+    ],
+    [
+     "fruit",
+     "a little wider than long",
+     "usually a little longer than wide"
+    ]
+   ]
+  },
+  {
+   "a": "Aria eminens",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "shape",
+     "almost round, 1.1-1.3 times as long as wide",
+     "mostly 1.5-2 times as long as wide"
+    ],
+    [
+     "edge",
+     "fine, regular double teeth",
+     "irregular teeth"
+    ],
+    [
+     "detail",
+     "greenish-white felt below",
+     "white felt below"
+    ]
+   ]
+  },
+  {
+   "a": "Aria eminens",
+   "b": "Aria eminentiformis",
+   "differences": [
+    [
+     "shape",
+     "almost round, base rounded",
+     "blunt diamond, base a broad wedge"
+    ],
+    [
+     "edge",
+     "fine double teeth",
+     "neat single teeth with long points"
+    ]
+   ]
+  },
+  {
+   "a": "Aria eminens",
+   "b": "Aria eminentoides",
+   "differences": [
+    [
+     "edge",
+     "fine, regular teeth",
+     "large, coarse teeth or weak lobes"
+    ]
+   ]
+  },
+  {
+   "a": "Aria cheddarensis",
+   "b": "Aria eminentoides",
+   "differences": [
+    [
+     "shape",
+     "oval like an eye",
+     "broadly oval to roundish"
+    ],
+    [
+     "edge",
+     "fine, neat teeth",
+     "large, coarse teeth or weak lobes"
+    ]
+   ]
+  },
+  {
+   "a": "Aria cheddarensis",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "edge",
+     "neat, regular teeth",
+     "irregular teeth"
+    ],
+    [
+     "detail",
+     "greenish below",
+     "white below"
+    ],
+    [
+     "fruit",
+     "round",
+     "usually longer than wide"
+    ]
+   ]
+  },
+  {
+   "a": "Aria wilmottiana",
+   "b": "Aria whiteana",
+   "differences": [
+    [
+     "shape",
+     "oval to diamond-shaped, faintly lobed",
+     "obovate, not lobed"
+    ],
+    [
+     "detail",
+     "white below",
+     "greenish below"
+    ]
+   ]
+  },
+  {
+   "a": "Aria wilmottiana",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "shape",
+     "narrower, diamond-shaped, with faint lobes",
+     "mostly broader, oval"
+    ],
+    [
+     "detail",
+     "usually fewer side veins, about 8-10 pairs",
+     "mostly 10-13 pairs"
+    ]
+   ]
+  },
+  {
+   "a": "Aria whiteana",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "shape",
+     "widest above the middle, base a wedge",
+     "widest near or below the middle, base rounded to a broad wedge"
+    ],
+    [
+     "detail",
+     "greenish below",
+     "white below"
+    ]
+   ]
+  },
+  {
+   "a": "Aria wilmottiana",
+   "b": "Aria leighensis",
+   "differences": [
+    [
+     "shape",
+     "widest near the middle",
+     "widest above the middle; often one leaf of a shoot cut off at the tip"
+    ],
+    [
+     "fruit",
+     "usually longer than wide",
+     "round"
+    ]
+   ]
+  },
+  {
+   "a": "Aria saxicola",
+   "b": "Aria porrigentiformis",
+   "differences": [
+    [
+     "shape",
+     "narrow, usually long-pointed",
+     "broader, tip blunt or short-pointed"
+    ],
+    [
+     "fruit",
+     "small, round",
+     "wider than long"
+    ]
+   ]
+  },
+  {
+   "a": "Aria saxicola",
+   "b": "Aria parviloba",
+   "differences": [
+    [
+     "shape",
+     "narrow, widest above the middle",
+     "broad, oval, widest near the middle"
+    ],
+    [
+     "edge",
+     "lobes blunt or none",
+     "lobes shallow but sharp"
+    ]
+   ]
+  },
+  {
+   "a": "Aria leptophylla",
+   "b": "Aria stirtoniana",
+   "differences": [
+    [
+     "shape",
+     "widest above the middle",
+     "widest at or below the middle"
+    ],
+    [
+     "detail",
+     "thin greyish-green felt below",
+     "white felt below"
+    ]
+   ]
+  },
+  {
+   "a": "Aria leptophylla",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "edge",
+     "teeth at the tip and at the main veins much longer than the rest",
+     "main teeth only a little longer than the rest"
+    ],
+    [
+     "detail",
+     "thin greyish-green felt below",
+     "dense white felt below"
+    ],
+    [
+     "fruit",
+     "15-20 mm",
+     "mostly 10-15 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Aria cambrensis",
+   "b": "Aria stenophylla",
+   "differences": [
+    [
+     "shape",
+     "broader, base a wider wedge",
+     "narrower, base a long narrow wedge"
+    ],
+    [
+     "edge",
+     "double teeth",
+     "deeper double teeth"
+    ]
+   ]
+  },
+  {
+   "a": "Aria leptophylla",
+   "b": "Aria stenophylla",
+   "differences": [
+    [
+     "detail",
+     "about 11 pairs of side veins",
+     "7-10 pairs"
+    ],
+    [
+     "fruit",
+     "longer than wide",
+     "a little wider than long"
+    ]
+   ]
+  },
+  {
+   "a": "Aria danubialis",
+   "b": "Aria collina",
+   "differences": [
+    [
+     "shape",
+     "7-9 cm, 1.2-1.3 times as long as wide, tip broadly pointed",
+     "8-12 cm, 1.3-1.4 times as long as wide, tip blunt, rounded or cut off"
+    ],
+    [
+     "edge",
+     "wavy, with coarse, often deep double teeth",
+     "flat, with regular shallow teeth"
+    ],
+    [
+     "stalk",
+     "13-16 mm",
+     "16-20 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Aria danubialis",
+   "b": "Aria petraea",
+   "differences": [
+    [
+     "edge",
+     "coarse double teeth",
+     "fine, sharp, deep teeth, double or triple"
+    ],
+    [
+     "stalk",
+     "13-16 mm",
+     "11-12 mm"
+    ],
+    [
+     "fruit",
+     "dark red, 11-12.5 mm long",
+     "red, larger, 13.5-14.5 mm long"
+    ]
+   ]
+  },
+  {
+   "a": "Aria collina",
+   "b": "Aria petraea",
+   "differences": [
+    [
+     "edge",
+     "regular, shallow teeth",
+     "fine, sharp and deep teeth"
+    ],
+    [
+     "stalk",
+     "16-20 mm",
+     "11-12 mm"
+    ],
+    [
+     "fruit",
+     "11-12 mm long, dark red",
+     "13.5-14.5 mm long, red"
+    ]
+   ]
+  },
+  {
+   "a": "Aria danubialis",
+   "b": "Aria graeca",
+   "differences": [
+    [
+     "shape",
+     "almost round, base short",
+     "obovate or diamond-shaped, base a long wedge"
+    ],
+    [
+     "detail",
+     "greenish-grey felt below",
+     "dense white felt below"
+    ]
+   ]
+  },
+  {
+   "a": "Aria graeca",
+   "b": "Aria umbellata",
+   "differences": [
+    [
+     "shape",
+     "5-9 cm, hardly lobed",
+     "3.5-6 cm, fan-shaped, with short round lobes above the middle"
+    ],
+    [
+     "detail",
+     "mostly 7-9 pairs of side veins",
+     "5-6 pairs"
+    ]
+   ]
+  },
+  {
+   "a": "Aria graeca",
+   "b": "Aria taurica",
+   "differences": [
+    [
+     "shape",
+     "tip triangular",
+     "smaller, tip regularly rounded"
+    ]
+   ]
+  },
+  {
+   "a": "Aria bohemica",
+   "b": "Aria albensis",
+   "differences": [
+    [
+     "shape",
+     "oval, flat, base a wedge",
+     "ovate, hollow like a shallow bowl, base mostly rounded"
+    ],
+    [
+     "edge",
+     "regular shallow lobes with long points",
+     "irregular double teeth, rarely lobes"
+    ],
+    [
+     "detail",
+     "8-9 pairs of side veins",
+     "11-12 pairs"
+    ],
+    [
+     "fruit",
+     "about 11.5 mm wide, densely dotted",
+     "14-15 mm wide, few dots"
+    ]
+   ]
+  },
+  {
+   "a": "Aria bohemica",
+   "b": "Aria rhodanthera",
+   "differences": [
+    [
+     "shape",
+     "oval, shallow lobes",
+     "diamond-shaped, more deeply cut"
+    ],
+    [
+     "place",
+     "České středohoří hills",
+     "only Chlumská hora near Manětín"
+    ]
+   ]
+  },
+  {
+   "a": "Aria albensis",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "shape",
+     "hollow like a shallow bowl, base mostly rounded",
+     "flat, base mostly a wedge"
+    ],
+    [
+     "fruit",
+     "about as wide as long, orange-red",
+     "usually longer than wide, red"
+    ]
+   ]
+  },
+  {
+   "a": "Aria seyboldiana",
+   "b": "Aria badensis",
+   "differences": [
+    [
+     "edge",
+     "lobes strikingly rounded",
+     "lobes spreading and pointed"
+    ],
+    [
+     "detail",
+     "lasting grey felt below",
+     "much less grey below"
+    ],
+    [
+     "fruit",
+     "orange-brown to reddish",
+     "smaller, garnet-red"
+    ]
+   ]
+  },
+  {
+   "a": "Aria seyboldiana",
+   "b": "Aria meyeri",
+   "differences": [
+    [
+     "edge",
+     "distinct rounded lobes",
+     "hardly lobed, toothed like a hornbeam leaf"
+    ],
+    [
+     "detail",
+     "lasting grey felt below",
+     "less grey below"
+    ]
+   ]
+  },
+  {
+   "a": "Aria seyboldiana",
+   "b": "Aria moenofranconica",
+   "differences": [
+    [
+     "shape",
+     "7.5-9 cm, leathery",
+     "larger, thinner, broad like a hazel leaf"
+    ],
+    [
+     "fruit",
+     "orange-brown to reddish",
+     "yellow-brown to leather-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Aria seyboldiana",
+   "b": "Aria herbipolitana",
+   "differences": [
+    [
+     "shape",
+     "lobes strikingly rounded; tip blunt with a small point",
+     "leaves of long shoots clearly larger than those of short shoots"
+    ]
+   ]
+  },
+  {
+   "a": "Aria franconica",
+   "b": "Aria seyboldiana",
+   "differences": [
+    [
+     "shape",
+     "lobes hardly rounded",
+     "lobes strikingly rounded"
+    ],
+    [
+     "stalk",
+     "10-15 mm",
+     "14-19 mm"
+    ],
+    [
+     "fruit",
+     "orange",
+     "orange-brown to reddish"
+    ]
+   ]
+  },
+  {
+   "a": "Aria franconica",
+   "b": "Aria cordigastensis",
+   "differences": [
+    [
+     "place",
+     "Wiesent and Pegnitz valleys; the leaves hardly differ",
+     "Kordigast hill near Weismain"
+    ]
+   ]
+  },
+  {
+   "a": "Aria franconica",
+   "b": "Aria adeana",
+   "differences": [
+    [
+     "place",
+     "Wiesent and Pegnitz valleys; the leaves hardly differ",
+     "east of Weismain"
+    ]
+   ]
+  },
+  {
+   "a": "Aria eystettensis",
+   "b": "Aria meierottii",
+   "differences": [
+    [
+     "edge",
+     "not finely jagged",
+     "finely jagged"
+    ],
+    [
+     "place",
+     "around Eichstätt",
+     "Wellheim dry valley"
+    ]
+   ]
+  },
+  {
+   "a": "Aria subfusca",
+   "b": "Aria graeca",
+   "differences": [
+    [
+     "detail",
+     "hairless to thinly greyish-hairy below",
+     "dense white felt below"
+    ],
+    [
+     "fruit",
+     "loses its dried calyx",
+     "keeps its dried calyx"
+    ]
+   ]
+  },
+  {
+   "a": "Aria slavnicensis",
+   "b": "Aria istriaca",
+   "differences": [
+    [
+     "place",
+     "around Mount Slavnik; no difference was found described",
+     "around Mount Slavnik too"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves with clear lobes: the edge is cut into points or rounded parts that each carry several teeth",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaves only toothed, or with lobes so faint that you have to look for them",
+    "40"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Grown leaves green below, hairless or nearly so, on a long thin stalk of about 2-4 cm",
+    [
+     "Aria torminalis"
+    ]
+   ],
+   [
+    "detail",
+    "Grown leaves grey, whitish or greenish below, with a lasting felt",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaves small, 3.5-6 cm, almost round or fan-shaped, cut only above the middle into short round lobes; south-eastern Europe",
+    [
+     "Aria umbellata"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly longer than 6 cm, not fan-shaped",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "place",
+    "In Britain or Ireland",
+    "5"
+   ],
+   [
+    "place",
+    "Elsewhere in Europe",
+    "18"
+   ]
+  ],
+  "5": [
+   [
+    "fruit",
+    "Ripe fruit yellow, orange or brown",
+    "6"
+   ],
+   [
+    "fruit",
+    "Ripe fruit red",
+    "13"
+   ]
+  ],
+  "6": [
+   [
+    "shape",
+    "Leaf base rounded",
+    "9"
+   ],
+   [
+    "shape",
+    "Leaf base wedge-shaped, narrowed to the stalk",
+    "7"
+   ]
+  ],
+  "7": [
+   [
+    "shape",
+    "Leaf widest above the middle, glossy, lobed mainly in its upper half; only the Avon Gorge",
+    [
+     "Aria bristoliensis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf widest at or below the middle",
+    "8"
+   ]
+  ],
+  "8": [
+   [
+    "place",
+    "Coast of west Somerset and north Devon; slender tree with an open crown",
+    [
+     "Aria subcuneata"
+    ]
+   ],
+   [
+    "place",
+    "Elsewhere, mostly near both whitebeam and wild service tree",
+    [
+     "Aria decipiens"
+    ]
+   ]
+  ],
+  "9": [
+   [
+    "place",
+    "Around Watersmeet, in the East Lyn valley, north Devon",
+    [
+     "Aria admonitor"
+    ]
+   ],
+   [
+    "place",
+    "Elsewhere",
+    "10"
+   ]
+  ],
+  "10": [
+   [
+    "edge",
+    "Hardly lobed, with broad, blunt-tipped teeth; 9-11 pairs of side veins; fruit orange",
+    [
+     "Aria croceocarpa"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes shallow but clear, with pointed teeth; 7-9 pairs of side veins",
+    "11"
+   ]
+  ],
+  "11": [
+   [
+    "shape",
+    "Leaf 1.1-1.3 times as long as wide; fruit yellowish-orange to deep orange, 14-17 mm, with rather large dots",
+    [
+     "Aria latifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf longer; fruit brownish-orange to brown",
+    "12"
+   ]
+  ],
+  "12": [
+   [
+    "edge",
+    "Lobes very shallow, sometimes only double teeth; Devon, Cornwall, south-eastern Ireland",
+    [
+     "Aria devoniensis"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes cut from 1/7 to over 1/4 of the way to the midrib, with small fine teeth",
+    [
+     "Aria decipiens"
+    ]
+   ]
+  ],
+  "13": [
+   [
+    "place",
+    "Avon Gorge and Leigh Woods near Bristol",
+    "14"
+   ],
+   [
+    "place",
+    "Cheddar Gorge or the Wye Valley",
+    "15"
+   ]
+  ],
+  "14": [
+   [
+    "shape",
+    "Leaf oval to diamond-shaped, widest near the middle, white below",
+    [
+     "Aria wilmottiana"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf widest above the middle, with small blunt lobes; often one leaf of a shoot cut off at the tip",
+    [
+     "Aria leighensis"
+    ]
+   ]
+  ],
+  "15": [
+   [
+    "place",
+    "Cheddar Gorge",
+    "16"
+   ],
+   [
+    "place",
+    "Wye Valley",
+    "17"
+   ]
+  ],
+  "16": [
+   [
+    "edge",
+    "Fine, neat teeth; leaf oval like an eye",
+    [
+     "Aria cheddarensis"
+    ]
+   ],
+   [
+    "edge",
+    "Large, coarse teeth; leaf broad, almost round",
+    [
+     "Aria eminentoides"
+    ]
+   ]
+  ],
+  "17": [
+   [
+    "shape",
+    "Leaf broad, oval, with sharp shallow lobes in the upper part",
+    [
+     "Aria parviloba"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf narrow, widest above the middle, usually long-pointed; lobes blunt",
+    [
+     "Aria saxicola"
+    ]
+   ]
+  ],
+  "18": [
+   [
+    "place",
+    "Wild on the limestone hills of northern Bavaria and the Tauber valley (Franconia)",
+    "26"
+   ],
+   [
+    "place",
+    "Elsewhere, or planted",
+    "19"
+   ]
+  ],
+  "19": [
+   [
+    "place",
+    "Wild in Czechia, Hungary or Slovenia",
+    "22"
+   ],
+   [
+    "place",
+    "France, Germany and other countries, or planted",
+    "20"
+   ]
+  ],
+  "20": [
+   [
+    "shape",
+    "Leaf almost as wide as long, base broadly rounded; fruit yellowish-orange to deep orange, with large dots",
+    "21"
+   ],
+   [
+    "shape",
+    "Leaf longer, between whitebeam and wild service tree and different on every tree",
+    [
+     "Aria decipiens"
+    ]
+   ]
+  ],
+  "21": [
+   [
+    "place",
+    "Wild near Reims (Marne) or in Luxembourg",
+    [
+     "Aria remensis"
+    ]
+   ],
+   [
+    "place",
+    "Elsewhere, or planted",
+    [
+     "Aria latifolia"
+    ]
+   ]
+  ],
+  "22": [
+   [
+    "place",
+    "Czechia",
+    "23"
+   ],
+   [
+    "place",
+    "Hungary or Slovenia",
+    "24"
+   ]
+  ],
+  "23": [
+   [
+    "place",
+    "Chlumská hora hill near Manětín, western Bohemia",
+    [
+     "Aria rhodanthera"
+    ]
+   ],
+   [
+    "place",
+    "Elsewhere in Czechia",
+    "25"
+   ]
+  ],
+  "24": [
+   [
+    "place",
+    "Mount Slavnik in Slovenia, at about 1000 m: only a specialist can go on",
+    [
+     "Aria istriaca",
+     "Aria slavnicensis"
+    ]
+   ],
+   [
+    "place",
+    "Hungary, or elsewhere in Slovenia: in the Buda Hills it may be the local Aria semi-incisa",
+    [
+     "Aria decipiens",
+     "Aria semiincisa"
+    ]
+   ]
+  ],
+  "25": [
+   [
+    "edge",
+    "Regular shallow lobes with long points; fruit orange-red; České středohoří hills",
+    [
+     "Aria bohemica"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes different on every tree; fruit yellowish to brown",
+    [
+     "Aria decipiens"
+    ]
+   ]
+  ],
+  "26": [
+   [
+    "place",
+    "Valleys of the Main and Tauber, around Würzburg and Karlstadt",
+    "27"
+   ],
+   [
+    "place",
+    "Franconian Alb, from Weismain to Regensburg and the Ries",
+    "32"
+   ]
+  ],
+  "27": [
+   [
+    "shape",
+    "Leaf clearly long, lance-shaped, thin",
+    [
+     "Aria perlonga"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf broadly oval, ovate or almost as wide as long",
+    "28"
+   ]
+  ],
+  "28": [
+   [
+    "edge",
+    "Lobes strikingly rounded; leaf leathery, with lasting grey felt below",
+    [
+     "Aria seyboldiana"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes more or less pointed, or hardly there",
+    "29"
+   ]
+  ],
+  "29": [
+   [
+    "edge",
+    "Hardly lobed, toothed like a hornbeam leaf; near Külsheim",
+    [
+     "Aria meyeri"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes clear",
+    "30"
+   ]
+  ],
+  "30": [
+   [
+    "edge",
+    "The short side of each lobe is straight, like a stair; north of Würzburg",
+    [
+     "Aria puellarum"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes not stepped",
+    "31"
+   ]
+  ],
+  "31": [
+   [
+    "fruit",
+    "Fruit small, garnet-red; lobes pointed and spreading",
+    [
+     "Aria badensis"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit yellowish, orange or brown, or of another shape: only a specialist can go on",
+    [
+     "Aria carolipolitana",
+     "Aria decipiens",
+     "Aria griseotormaria",
+     "Aria haesitans",
+     "Aria herbipolitana",
+     "Aria latisedes",
+     "Aria moenofranconica"
+    ]
+   ]
+  ],
+  "32": [
+   [
+    "place",
+    "Northern part: Weismain, Wiesent and Pegnitz valleys",
+    "33"
+   ],
+   [
+    "place",
+    "Southern and eastern part: Naab, Regensburg, Altmühl, Ries",
+    "34"
+   ]
+  ],
+  "33": [
+   [
+    "place",
+    "Around Weismain (Kordigast, Kleinziegenfeld valley): only a specialist can tell the two",
+    [
+     "Aria adeana",
+     "Aria cordigastensis"
+    ]
+   ],
+   [
+    "place",
+    "Wiesent and Pegnitz valleys: mostly Aria franconica, or a chance cross with fruit of another colour",
+    [
+     "Aria decipiens",
+     "Aria franconica"
+    ]
+   ]
+  ],
+  "34": [
+   [
+    "place",
+    "East: Naab and Vils valleys, Regensburg, Upper Palatinate",
+    "35"
+   ],
+   [
+    "place",
+    "West: Greding, Eichstätt, Wellheim, Ries",
+    "37"
+   ]
+  ],
+  "35": [
+   [
+    "place",
+    "Hartenfels near Neukirchen, Upper Palatinate",
+    [
+     "Aria schnizleiniana"
+    ]
+   ],
+   [
+    "place",
+    "Vils and Naab valleys, down to Regensburg",
+    "36"
+   ]
+  ],
+  "36": [
+   [
+    "edge",
+    "Lobes and teeth stepped; near Kallmünz",
+    [
+     "Aria hoppeana"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes and teeth not stepped: only a specialist can go on",
+    [
+     "Aria mergenthaleriana",
+     "Aria ratisbonensis"
+    ]
+   ]
+  ],
+  "37": [
+   [
+    "place",
+    "Southern and eastern rim of the Ries",
+    [
+     "Aria fischeri"
+    ]
+   ],
+   [
+    "place",
+    "Altmühl country: Greding, Eichstätt, Wellheim",
+    "38"
+   ]
+  ],
+  "38": [
+   [
+    "edge",
+    "Leaf finely jagged; Wellheim dry valley",
+    [
+     "Aria meierottii"
+    ]
+   ],
+   [
+    "edge",
+    "Leaf not finely jagged",
+    "39"
+   ]
+  ],
+  "39": [
+   [
+    "place",
+    "Around Eichstätt",
+    [
+     "Aria eystettensis"
+    ]
+   ],
+   [
+    "place",
+    "Around Greding",
+    [
+     "Aria schuwerkiorum"
+    ]
+   ]
+  ],
+  "40": [
+   [
+    "flower",
+    "Small shrub of high mountains, to about 3 m; petals pink or pinkish; leaves mostly 3-8 cm",
+    "41"
+   ],
+   [
+    "flower",
+    "Tree or larger shrub; petals white",
+    "45"
+   ]
+  ],
+  "41": [
+   [
+    "detail",
+    "Leaf green below, hairless or with a few loose hairs",
+    [
+     "Aria chamaemespilus"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf with whitish or greenish felt below",
+    "42"
+   ]
+  ],
+  "42": [
+   [
+    "place",
+    "Krkonoše (Giant Mountains), Czechia and Poland",
+    [
+     "Aria sudetica"
+    ]
+   ],
+   [
+    "place",
+    "Other mountains",
+    "43"
+   ]
+  ],
+  "43": [
+   [
+    "place",
+    "Slovakia: Mount Salatín (Nízke Tatry) or Skalná Alpa (Veľká Fatra)",
+    "44"
+   ],
+   [
+    "place",
+    "Alps, Pyrenees, other mountains: single crosses near both parents",
+    [
+     "Aria × ambigua"
+    ]
+   ]
+  ],
+  "44": [
+   [
+    "place",
+    "Mount Salatín, Nízke Tatry",
+    [
+     "Aria haljamovae"
+    ]
+   ],
+   [
+    "place",
+    "Skalná Alpa, Veľká Fatra",
+    [
+     "Aria zuzanae"
+    ]
+   ]
+  ],
+  "45": [
+   [
+    "place",
+    "In Britain or Ireland",
+    "59"
+   ],
+   [
+    "place",
+    "Elsewhere in Europe",
+    "46"
+   ]
+  ],
+  "46": [
+   [
+    "detail",
+    "Leaf mostly with 10-13 pairs of side veins, thin, longer than wide; fruit usually longer than wide or round",
+    "47"
+   ],
+   [
+    "detail",
+    "Leaf mostly with 10 pairs or fewer, firm; fruit often wider than long",
+    "48"
+   ]
+  ],
+  "47": [
+   [
+    "shape",
+    "Leaf hollow like a shallow bowl, base rounded; fruit orange-red; only the České středohoří hills, Czechia",
+    [
+     "Aria albensis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf flat; everywhere, wild and planted",
+    [
+     "Aria edulis"
+    ]
+   ]
+  ],
+  "48": [
+   [
+    "place",
+    "Norway, Sweden, Denmark or the Baltic countries",
+    "49"
+   ],
+   [
+    "place",
+    "Central, southern or eastern Europe",
+    "50"
+   ]
+  ],
+  "49": [
+   [
+    "shape",
+    "Leaf narrow, tip blunt, base a long wedge",
+    [
+     "Aria rupicola"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf clearly broader; Norway and south-western Sweden",
+    [
+     "Aria obtusifolia"
+    ]
+   ]
+  ],
+  "50": [
+   [
+    "place",
+    "Crimea, Caucasus or north-eastern Turkey",
+    "51"
+   ],
+   [
+    "place",
+    "Central or south-eastern Europe",
+    "53"
+   ]
+  ],
+  "51": [
+   [
+    "detail",
+    "Leaf below hairless or with thin greyish hairs: only a specialist can tell the two",
+    [
+     "Aria colchica",
+     "Aria subfusca"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf below with dense felt",
+    "52"
+   ]
+  ],
+  "52": [
+   [
+    "shape",
+    "Leaf small, obovate, tip regularly rounded, very few side veins",
+    [
+     "Aria taurica"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf with a pointed tip, or cut into short round lobes above the middle",
+    [
+     "Aria graeca",
+     "Aria stankovii",
+     "Aria umbellata"
+    ]
+   ]
+  ],
+  "53": [
+   [
+    "shape",
+    "Leaf base a long wedge, without teeth in the lowest third",
+    "54"
+   ],
+   [
+    "shape",
+    "Leaf base short, rounded or a broad wedge; leaf often almost round",
+    "55"
+   ]
+  ],
+  "54": [
+   [
+    "shape",
+    "Leaf rather long, with tiny lobes towards the tip; north-western Hungary",
+    [
+     "Aria pannonica"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf broad, with sharp double teeth",
+    [
+     "Aria graeca"
+    ]
+   ]
+  ],
+  "55": [
+   [
+    "place",
+    "Tauber valley, Germany",
+    [
+     "Aria dubronensis"
+    ]
+   ],
+   [
+    "place",
+    "Elsewhere",
+    "56"
+   ]
+  ],
+  "56": [
+   [
+    "place",
+    "Mount Slavnik in Slovenia: only a specialist can go on",
+    [
+     "Aria istriaca",
+     "Aria slavnicensis"
+    ]
+   ],
+   [
+    "place",
+    "Elsewhere",
+    "57"
+   ]
+  ],
+  "57": [
+   [
+    "edge",
+    "Regular, shallow teeth; tip of the leaf blunt, rounded or cut off; stalk 16-20 mm",
+    [
+     "Aria collina"
+    ]
+   ],
+   [
+    "edge",
+    "Deep or coarse double teeth; stalk 9-16 mm",
+    "58"
+   ]
+  ],
+  "58": [
+   [
+    "edge",
+    "Teeth fine, sharp, double or triple; stalk only 11-12 mm; Malé Karpaty, Slovakia",
+    [
+     "Aria petraea"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth coarse, edge wavy; stalk 13-16 mm. In southern Slovakia and eastern Hungary it may be Aria thaiszii",
+    [
+     "Aria danubialis",
+     "Aria thaiszii"
+    ]
+   ]
+  ],
+  "59": [
+   [
+    "fruit",
+    "Ripe fruit orange; leaf large and broad, with a rounded base",
+    [
+     "Aria croceocarpa"
+    ]
+   ],
+   [
+    "fruit",
+    "Ripe fruit red",
+    "60"
+   ]
+  ],
+  "60": [
+   [
+    "place",
+    "Ireland",
+    "61"
+   ],
+   [
+    "place",
+    "Great Britain",
+    "63"
+   ]
+  ],
+  "61": [
+   [
+    "shape",
+    "Leaf narrow, about twice as long as wide, base a long wedge without teeth",
+    [
+     "Aria rupicola"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf broader",
+    "62"
+   ]
+  ],
+  "62": [
+   [
+    "fruit",
+    "Fruit a little wider than long; leaf tip rounded",
+    [
+     "Aria hibernica"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit usually a little longer than wide; leaf white below",
+    [
+     "Aria edulis"
+    ]
+   ]
+  ],
+  "63": [
+   [
+    "fruit",
+    "Fruit usually longer than wide",
+    "64"
+   ],
+   [
+    "fruit",
+    "Fruit round or wider than long",
+    "69"
+   ]
+  ],
+  "64": [
+   [
+    "shape",
+    "Leaf widest above the middle, base a wedge",
+    "65"
+   ],
+   [
+    "shape",
+    "Leaf widest near or below the middle",
+    "67"
+   ]
+  ],
+  "65": [
+   [
+    "edge",
+    "Teeth at the tip and at the main veins much longer than the rest; shady cliffs of the Brecon Beacons",
+    [
+     "Aria leptophylla"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth not so unequal",
+    "66"
+   ]
+  ],
+  "66": [
+   [
+    "detail",
+    "Leaf greenish below; Avon Gorge and Wye Valley",
+    [
+     "Aria whiteana"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf whitish below; coast of north Devon and west Somerset",
+    [
+     "Aria vexans"
+    ]
+   ]
+  ],
+  "67": [
+   [
+    "shape",
+    "Leaf like a narrow diamond, with faint lobes; only the Avon Gorge",
+    [
+     "Aria wilmottiana"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf oval to ovate",
+    "68"
+   ]
+  ],
+  "68": [
+   [
+    "place",
+    "Cliffs of Craig Breidden, mid Wales",
+    [
+     "Aria edulis",
+     "Aria stirtoniana"
+    ]
+   ],
+   [
+    "place",
+    "Elsewhere",
+    [
+     "Aria edulis"
+    ]
+   ]
+  ],
+  "69": [
+   [
+    "shape",
+    "Leaf broad, up to about 1.4 times as long as wide",
+    "70"
+   ],
+   [
+    "shape",
+    "Leaf narrower, 1.5 times as long as wide or more",
+    "78"
+   ]
+  ],
+  "70": [
+   [
+    "place",
+    "Menai Strait, north Wales",
+    [
+     "Aria arvonicola"
+    ]
+   ],
+   [
+    "place",
+    "Elsewhere",
+    "71"
+   ]
+  ],
+  "71": [
+   [
+    "place",
+    "Cheddar Gorge",
+    "72"
+   ],
+   [
+    "place",
+    "Elsewhere",
+    "74"
+   ]
+  ],
+  "72": [
+   [
+    "edge",
+    "Large, coarse teeth, 2-3 mm, or weak lobes",
+    [
+     "Aria eminentoides"
+    ]
+   ],
+   [
+    "edge",
+    "Fine, neat teeth",
+    "73"
+   ]
+  ],
+  "73": [
+   [
+    "shape",
+    "Leaf oval like an eye",
+    [
+     "Aria cheddarensis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf almost round",
+    [
+     "Aria eminens"
+    ]
+   ]
+  ],
+  "74": [
+   [
+    "edge",
+    "Shallow, sharp lobes in the upper part of the leaf; Coldwell Rocks, Wye Valley",
+    [
+     "Aria parviloba"
+    ]
+   ],
+   [
+    "edge",
+    "No lobes",
+    "75"
+   ]
+  ],
+  "75": [
+   [
+    "shape",
+    "Leaf almost round, base rounded",
+    [
+     "Aria eminens"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf obovate or like a blunt diamond, base a wedge",
+    "76"
+   ]
+  ],
+  "76": [
+   [
+    "edge",
+    "Neat single teeth with long points; Wye Valley",
+    [
+     "Aria eminentiformis"
+    ]
+   ],
+   [
+    "edge",
+    "Double teeth",
+    "77"
+   ]
+  ],
+  "77": [
+   [
+    "place",
+    "Cwm Clydach, south Wales",
+    [
+     "Aria cambrensis"
+    ]
+   ],
+   [
+    "place",
+    "Elsewhere in Wales and south-western England",
+    [
+     "Aria porrigentiformis"
+    ]
+   ]
+  ],
+  "78": [
+   [
+    "edge",
+    "Teeth mostly single, all of about the same size",
+    "79"
+   ],
+   [
+    "edge",
+    "Teeth double, or a few faint lobes",
+    "80"
+   ]
+  ],
+  "79": [
+   [
+    "edge",
+    "Teeth bent towards the leaf tip; many places, mostly in the north and west",
+    [
+     "Aria rupicola"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth straight; only around Morecambe Bay",
+    [
+     "Aria lancastriensis"
+    ]
+   ]
+  ],
+  "80": [
+   [
+    "place",
+    "South-western England, from Bristol to Devon",
+    "81"
+   ],
+   [
+    "place",
+    "Wales or the Wye Valley",
+    "85"
+   ]
+  ],
+  "81": [
+   [
+    "place",
+    "Coast of north Devon and west Somerset",
+    "82"
+   ],
+   [
+    "place",
+    "Bristol, Avon Gorge, Mendips",
+    "83"
+   ]
+  ],
+  "82": [
+   [
+    "shape",
+    "Leaf narrow; fruit dark red, much wider than long",
+    [
+     "Aria margaretae"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf broader",
+    [
+     "Aria porrigentiformis"
+    ]
+   ]
+  ],
+  "83": [
+   [
+    "shape",
+    "Leaf narrow, pointed, greyish-green below; fruit 13-17 mm wide; only Cheddar Gorge",
+    [
+     "Aria rupicoloides"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf blunt, or pointed but broader",
+    "84"
+   ]
+  ],
+  "84": [
+   [
+    "edge",
+    "A few small blunt lobes; often one leaf of a shoot cut off at the tip; Leigh Woods",
+    [
+     "Aria leighensis"
+    ]
+   ],
+   [
+    "edge",
+    "No lobes: only a specialist can go on",
+    [
+     "Aria porrigentiformis",
+     "Aria richii"
+    ]
+   ]
+  ],
+  "85": [
+   [
+    "place",
+    "Wye Valley",
+    "86"
+   ],
+   [
+    "place",
+    "South Wales: Brecon Beacons and Llanthony valley",
+    "87"
+   ]
+  ],
+  "86": [
+   [
+    "shape",
+    "Leaf usually long-pointed; fruit small, round, 9-11 mm",
+    [
+     "Aria saxicola"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf blunt or short-pointed; fruit wider than long",
+    [
+     "Aria porrigentiformis"
+    ]
+   ]
+  ],
+  "87": [
+   [
+    "shape",
+    "Leaf base a long narrow wedge, teeth deep; Llanthony valley",
+    [
+     "Aria stenophylla"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf base a wider wedge: only a specialist can tell the two",
+    [
+     "Aria cambrensis",
+     "Aria porrigentiformis"
+    ]
+   ]
+  ]
+ }
+}

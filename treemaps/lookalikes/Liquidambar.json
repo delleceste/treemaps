@@ -1,0 +1,204 @@
+{
+ "genus": "Liquidambar",
+ "note": "Star-shaped leaves with fine teeth, set one by one on the twig, with a sweet smell when crushed, are the mark of the genus. Maples have theirs in facing pairs.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Liquidambar styraciflua",
+   "url": "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Liquidambar formosana",
+   "url": "https://plants.ces.ncsu.edu/plants/liquidambar-formosana/"
+  }
+ ],
+ "species": {
+  "Liquidambar styraciflua": {
+   "shape": "Simple, star-shaped, one by one on the twig; 5-7 lobes, 10-18 cm wide; base more or less heart-shaped",
+   "edge": "Lobes long-triangular and pointed, deeply cut, with fine even teeth",
+   "stalk": "6-12 cm, slender",
+   "detail": "Dark and glossy above; tufts of hair in the main vein corners below; fragrant when crushed",
+   "fruit": "Hard, woody, hanging ball, about 3 cm, with beak-like spikes; stays on in winter",
+   "flower": "Yellow-green, tiny, in round heads, April-May",
+   "bark": "Deeply and irregularly furrowed",
+   "other": "Twigs often with corky ridges or wings; yellow, red and purple in autumn",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Liquidambar orientalis": {
+   "shape": "Simple, star-shaped, one by one on the twig; usually 5 lobes, small, 4-9 cm wide; base cut straight",
+   "edge": "Lobes oblong, cut half to two-thirds of the way, themselves cut into small lobes; very fine blunt teeth",
+   "stalk": "2.5-5 cm",
+   "detail": "Quite hairless on both sides, also in the vein corners",
+   "fruit": "Woody, spiky ball, about 2.5 cm",
+   "flower": "Greenish, in round heads, with the young leaves",
+   "bark": "Thick, broken into small squarish plates",
+   "other": "Slow and bushy; native to south-west Turkey and Rhodes",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Liquidambar formosana": {
+   "shape": "Simple, one by one on the twig; 3 lobes, the middle one largest, 8-15 cm wide; base heart-shaped or cut straight",
+   "edge": "Lobes broad, ending in a long point, with fine teeth",
+   "stalk": null,
+   "detail": "Hairless or hairy on the veins below",
+   "fruit": "Ball 3-4 cm, softer and bristly, with thin spikes and long bristles; stays on in winter",
+   "flower": "Tiny, in round heads, April-May",
+   "bark": "Smooth and grey, later cracked and browner",
+   "other": "Twigs without the corky wings of the American tree",
+   "from": [
+    0,
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Liquidambar styraciflua",
+   "b": "Liquidambar orientalis",
+   "differences": [
+    [
+     "shape",
+     "10-18 cm wide",
+     "only 4-9 cm wide"
+    ],
+    [
+     "edge",
+     "lobes with fine teeth but not cut again",
+     "lobes themselves cut into small lobes"
+    ],
+    [
+     "stalk",
+     "6-12 cm",
+     "2.5-5 cm"
+    ],
+    [
+     "detail",
+     "tufts of hair in the vein corners below",
+     "quite hairless"
+    ],
+    [
+     "fruit",
+     "about 3 cm",
+     "about 2.5 cm"
+    ],
+    [
+     "bark",
+     "deep furrows; twigs often corky",
+     "small squarish plates"
+    ]
+   ]
+  },
+  {
+   "a": "Liquidambar styraciflua",
+   "b": "Liquidambar formosana",
+   "differences": [
+    [
+     "shape",
+     "5-7 lobes",
+     "3 lobes"
+    ],
+    [
+     "fruit",
+     "hard, with thick beaks",
+     "softer, bristly, with thin spikes"
+    ],
+    [
+     "twig",
+     "often with corky wings",
+     "without corky wings"
+    ]
+   ]
+  },
+  {
+   "a": "Liquidambar formosana",
+   "b": "Acer buergerianum",
+   "differences": [
+    [
+     "shape",
+     "leaves one by one on the twig, 8-15 cm wide",
+     "leaves in facing pairs, much smaller"
+    ],
+    [
+     "edge",
+     "fine teeth all round",
+     "smooth edge, or a few teeth"
+    ],
+    [
+     "fruit",
+     "bristly ball",
+     "winged pairs"
+    ]
+   ]
+  },
+  {
+   "a": "Liquidambar orientalis",
+   "b": "Acer campestre",
+   "differences": [
+    [
+     "shape",
+     "leaves one by one on the twig",
+     "leaves in facing pairs"
+    ],
+    [
+     "edge",
+     "lobes cut into small lobes, with very fine teeth",
+     "lobes blunt, with smooth or wavy edges"
+    ],
+    [
+     "stalk",
+     "no milky sap",
+     "milky sap when broken"
+    ],
+    [
+     "fruit",
+     "spiky woody ball",
+     "winged pairs"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves with 3 lobes",
+    [
+     "Liquidambar formosana"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves with 5-7 lobes, like a star",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Lobes with fine even teeth but not cut again; leaf 10-18 cm wide",
+    [
+     "Liquidambar styraciflua"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes themselves cut into small lobes; leaf 4-9 cm wide",
+    [
+     "Liquidambar orientalis"
+    ]
+   ]
+  ]
+ }
+}

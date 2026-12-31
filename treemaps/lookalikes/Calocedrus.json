@@ -1,0 +1,155 @@
+{
+  "genus": "Calocedrus",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+      "url": "https://archive.org/details/treesshrubshardy02beanrich"
+    }
+  ],
+  "species": {
+    "Calocedrus decurrens": {
+      "shape": "Scales in groups of four, all ending at the same level, about 3 mm on side twigs, longer on main shoots; twigs flat, in sprays often turned on edge",
+      "edge": "Narrow, sharply pointed; only the tip is free",
+      "stalk": "No stalk: the scale runs down the twig and is joined to it",
+      "detail": "Same bright or dark glossy green on both faces, no white marks; twigs look jointed, segments longer than wide; strong resin smell",
+      "fruit": "Slim hanging cone 2-2.5 cm, yellow- to red-brown, 6 scales: a tiny bent-back lowest pair, a long middle pair, the top pair joined",
+      "flower": null,
+      "bark": "Cinnamon-red, deeply furrowed into irregular scaly ridges",
+      "other": "In parks usually a strikingly narrow, stiff column",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Calocedrus decurrens",
+      "b": "Thuja plicata",
+      "differences": [
+        [
+          "shape",
+          "four scales end at the same level, so the twig looks jointed; sprays often on edge",
+          "pairs of scales end at different levels; sprays lie flat and droop"
+        ],
+        [
+          "edge",
+          "sharp tip free, the rest joined far down the twig",
+          "long point on main shoots, short point on side twigs"
+        ],
+        [
+          "detail",
+          "same green on both faces",
+          "whitish marks on the lower face"
+        ],
+        [
+          "fruit",
+          "2-2.5 cm, looks like it has only 3 parts; hangs",
+          "about 1.2 cm, 10-12 thin scales"
+        ],
+        [
+          "habit",
+          "stiff narrow column, short branches",
+          "broader cone, branch ends hanging"
+        ]
+      ]
+    },
+    {
+      "a": "Calocedrus decurrens",
+      "b": "Chamaecyparis lawsoniana",
+      "differences": [
+        [
+          "shape",
+          "four scales end at the same level; segments longer than wide",
+          "middle scales much shorter than side scales; fern-like flat sprays"
+        ],
+        [
+          "detail",
+          "same glossy green on both faces",
+          "faint white streaks below"
+        ],
+        [
+          "fruit",
+          "slim hanging cone 2-2.5 cm of 6 scales",
+          "round cone about 8 mm of 8 shield-like scales"
+        ],
+        [
+          "bark",
+          "cinnamon-red, deep irregular ridges",
+          "red-brown, rounded scaly ridges"
+        ],
+        [
+          "habit",
+          "top of the tree stiff and upright",
+          "leading shoot nods"
+        ]
+      ]
+    },
+    {
+      "a": "Calocedrus decurrens",
+      "b": "Platycladus orientalis",
+      "differences": [
+        [
+          "shape",
+          "scales about 3 mm and more, four at the same level",
+          "scales smaller, about 2 mm, in crossed pairs; twigs very slender"
+        ],
+        [
+          "edge",
+          "narrow, sharp tip",
+          "blunt tip"
+        ],
+        [
+          "detail",
+          "no groove on the scales; strong resin smell",
+          "a groove with a gland down the back of the scale; faint smell"
+        ],
+        [
+          "fruit",
+          "slim, smooth, hanging, brown, 6 scales",
+          "egg-shaped, blue-green and fleshy at first, with hooked horns"
+        ],
+        [
+          "habit",
+          "tall column with one trunk",
+          "bush or small tree, often many stems from the base"
+        ]
+      ]
+    },
+    {
+      "a": "Calocedrus decurrens",
+      "b": "Thuja occidentalis",
+      "differences": [
+        [
+          "shape",
+          "four scales end at the same level; segments longer than wide",
+          "scales in crossed pairs, short"
+        ],
+        [
+          "detail",
+          "glossy, same green on both faces; glands hard to see",
+          "dull, paler green below; raised round glands easy to see; tansy-like smell"
+        ],
+        [
+          "fruit",
+          "2-2.5 cm, 6 scales",
+          "about 1 cm, 8-10 thin scales"
+        ],
+        [
+          "bark",
+          "thick, deeply furrowed, cinnamon-red",
+          "thin narrow ridges peeling in small rolls"
+        ]
+      ]
+    }
+  ]
+}

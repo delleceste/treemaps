@@ -1,0 +1,99 @@
+{
+  "genus": "Callitropsis",
+  "note": "The common Leyland cypress of hedges is a cross between this tree and the Monterey cypress; its foliage is much like this tree's, its cones are larger, up to 2 cm.",
+  "sources": [
+    {
+      "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+      "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+    },
+    {
+      "name": "Dallimore & Jackson, A Handbook of Coniferae (1923)",
+      "url": "https://archive.org/details/handbookofconife00dall"
+    },
+    {
+      "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+      "url": "https://archive.org/details/treesshrubshardy01beanrich"
+    }
+  ],
+  "species": {
+    "Callitropsis nootkatensis": {
+      "shape": "Tiny scales in four rows, all of about the same size, pressed to the twig; last twigs stout, almost four-sided, in flattish drooping sprays",
+      "edge": "Sharp tips; on strong shoots the tips stand away",
+      "stalk": "No stalk: the scale lies on the twig",
+      "detail": "Dull dark green on both sides, no white marks below; usually no gland; unpleasant smell when rubbed",
+      "fruit": "Round cone about 1 cm, bloomy, then dark red-brown; only 4-6 scales, each with an upright pointed boss; ripe in the second year",
+      "flower": "Male cones bright yellow",
+      "bark": "Grey-brown, irregularly cracked, coming off in large thin scales",
+      "other": "Narrow pyramid with twigs that hang like curtains, above all in the weeping garden form",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Callitropsis nootkatensis",
+      "b": "Chamaecyparis lawsoniana",
+      "differences": [
+        [
+          "shape",
+          "all scales about the same size; twigs almost four-sided",
+          "side scales much longer than the flat middle ones; twigs flattened"
+        ],
+        [
+          "detail",
+          "no white marks below, usually no gland; unpleasant smell",
+          "faint white streaks below, often a small gland on the middle scales"
+        ],
+        [
+          "fruit",
+          "4-6 scales with upright points; ripe in the second year",
+          "8 scales with thin bent-back points; ripe in the first year"
+        ],
+        [
+          "flower",
+          "male cones yellow",
+          "male cones crimson"
+        ],
+        [
+          "bark",
+          "grey-brown, coming off in large thin scales",
+          "red-brown, in thick rounded scaly ridges"
+        ],
+        [
+          "habit",
+          "twigs hang down from the branches",
+          "sprays spread flat, only the tips droop"
+        ]
+      ]
+    },
+    {
+      "a": "Callitropsis nootkatensis",
+      "b": "Thuja plicata",
+      "differences": [
+        [
+          "shape",
+          "scales all about the same size; twigs almost four-sided",
+          "side scales longer, folded over the flat middle ones; twigs clearly flat"
+        ],
+        [
+          "detail",
+          "dull green on both sides, unpleasant smell",
+          "glossy above, whitish marks below; pleasant fruity or resinous smell"
+        ],
+        [
+          "fruit",
+          "round cone about 1 cm, 4-6 scales with a boss in the middle",
+          "slim oblong cone about 1.2 cm, 10-12 thin overlapping scales"
+        ],
+        [
+          "bark",
+          "grey-brown, large thin scales",
+          "cinnamon-red, in fibrous ridges"
+        ]
+      ]
+    }
+  ]
+}

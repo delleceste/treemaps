@@ -1,0 +1,105 @@
+{
+ "genus": "Sassafras",
+ "note": "Leaves of three shapes on one tree and a spicy smell settle it.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Sassafras albidum",
+   "url": "https://plants.ces.ncsu.edu/plants/sassafras-albidum/"
+  }
+ ],
+ "species": {
+  "Sassafras albidum": {
+   "shape": "Simple, one by one, 8-15 cm; three shapes on one tree: oval, mitten-like with one side lobe, or three-lobed; wedge-shaped base",
+   "edge": "Smooth edge; lobes blunt, pointing forward",
+   "stalk": "1.5-3 cm",
+   "detail": "Bright green above, bluish white below; 3 main veins from the base; spicy smell when crushed",
+   "fruit": "Oval, blue-black, about 1 cm, on a bright red club-shaped stalk",
+   "flower": "Yellow, about 7 mm, in small bunches 3-5 cm, April-May, before the leaves; male and female on separate trees",
+   "bark": "Red-brown, deeply furrowed, scented",
+   "other": "Smooth green young twigs; orange and red in autumn",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Sassafras albidum",
+   "b": "Morus alba",
+   "differences": [
+    [
+     "edge",
+     "smooth edge, blunt lobes",
+     "coarse teeth all round"
+    ],
+    [
+     "detail",
+     "bluish white below; spicy smell; no milky sap",
+     "green below; no smell; milky sap when broken"
+    ],
+    [
+     "fruit",
+     "blue-black, on a red stalk",
+     "like a small blackberry"
+    ],
+    [
+     "twig",
+     "green",
+     "grey-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Sassafras albidum",
+   "b": "Ficus carica",
+   "differences": [
+    [
+     "shape",
+     "at most 3 lobes; wedge-shaped base",
+     "3-5 lobes; heart-shaped base"
+    ],
+    [
+     "detail",
+     "smooth; spicy smell; no milky sap",
+     "rough like sandpaper; milky sap when broken"
+    ],
+    [
+     "fruit",
+     "small, blue-black, on a red stalk",
+     "a fig"
+    ],
+    [
+     "bark",
+     "deeply furrowed",
+     "smooth and grey"
+    ]
+   ]
+  },
+  {
+   "a": "Sassafras albidum",
+   "b": "Liriodendron tulipifera",
+   "differences": [
+    [
+     "shape",
+     "rounded middle lobe; wedge-shaped base",
+     "tip looks cut off; rounded or straight base"
+    ],
+    [
+     "detail",
+     "bluish white below, 3 main veins from the base",
+     "pale green below, one midrib"
+    ],
+    [
+     "fruit",
+     "blue-black berry-like, on a red stalk",
+     "upright, cone-like"
+    ]
+   ]
+  }
+ ]
+}

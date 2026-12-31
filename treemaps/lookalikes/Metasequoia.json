@@ -1,0 +1,119 @@
+{
+  "genus": "Metasequoia",
+  "sources": [
+    {
+      "name": "Virginia Tech Dendrology: Metasequoia glyptostroboides",
+      "url": "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=98"
+    },
+    {
+      "name": "North Carolina Extension Gardener Plant Toolbox: Metasequoia glyptostroboides",
+      "url": "https://plants.ces.ncsu.edu/plants/metasequoia-glyptostroboides/"
+    }
+  ],
+  "species": {
+    "Metasequoia glyptostroboides": {
+      "shape": "Soft flat needles up to about 2.5 cm, in opposite pairs, in two rows on short side twigs that are also in opposite pairs: the twig looks like a feather",
+      "edge": "Smooth edge, short blunt or barely pointed tip",
+      "stalk": "Almost none",
+      "detail": "Fresh green; needles fall in autumn together with the small side twigs, after turning copper-brown",
+      "fruit": "Round to short-cylindrical cone 1.3-2.5 cm, hanging on a long stalk; scales in crossed pairs, like pursed lips",
+      "flower": "Male cones in long hanging clusters, before the leaves",
+      "bark": "Red-brown, fibrous, peeling in strips; trunk often deeply fluted",
+      "other": "Buds in opposite pairs; straight narrow cone of a tree, much planted in parks",
+      "from": [
+        0,
+        1
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Metasequoia glyptostroboides",
+      "b": "Taxodium distichum",
+      "differences": [
+        [
+          "shape",
+          "needles and side twigs in opposite pairs; needles up to about 2.5 cm",
+          "needles and side twigs alternate; needles 1-1.5 cm"
+        ],
+        [
+          "edge",
+          "tip short, blunt or barely pointed",
+          "tip finely pointed"
+        ],
+        [
+          "fruit",
+          "1.3-2.5 cm, on a long stalk, stays whole",
+          "about 2.5 cm, nearly without a stalk, falls to pieces when ripe"
+        ],
+        [
+          "bark",
+          "trunk often deeply fluted, with armpit-like hollows under the branches",
+          "trunk swollen at the base, sometimes with 'knees' from the roots near water"
+        ],
+        [
+          "bud",
+          "in opposite pairs",
+          "alternate"
+        ],
+        [
+          "habit",
+          "in leaf early in spring",
+          "in leaf late in spring"
+        ]
+      ]
+    },
+    {
+      "a": "Metasequoia glyptostroboides",
+      "b": "Sequoia sempervirens",
+      "differences": [
+        [
+          "shape",
+          "needles in opposite pairs, soft",
+          "needles set spirally, twisted into two rows, firm"
+        ],
+        [
+          "detail",
+          "light green, no white bands; falls in autumn",
+          "dark green, two white bands below; evergreen"
+        ],
+        [
+          "fruit",
+          "on a long stalk",
+          "at the end of a leafy twig"
+        ],
+        [
+          "bark",
+          "fibrous strips, trunk fluted",
+          "very thick, soft and spongy"
+        ]
+      ]
+    },
+    {
+      "a": "Metasequoia glyptostroboides",
+      "b": "Larix decidua",
+      "differences": [
+        [
+          "shape",
+          "needles in two flat rows on soft side twigs",
+          "needles in tufts of many on short woody knobs"
+        ],
+        [
+          "fruit",
+          "round, on a long stalk",
+          "egg-shaped, upright, sitting on the twig for years"
+        ],
+        [
+          "bark",
+          "red-brown, in strips",
+          "grey to red-brown, in thick scales"
+        ],
+        [
+          "twig",
+          "bare winter twigs smooth, with buds in opposite pairs",
+          "bare winter twigs with rows of short knobs"
+        ]
+      ]
+    }
+  ]
+}

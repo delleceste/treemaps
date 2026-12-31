@@ -1,0 +1,146 @@
+{
+ "genus": "Koelreuteria",
+ "note": "Some garden forms of Koelreuteria paniculata also have leaves divided twice; look then at the teeth and the tip of the fruit.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Koelreuteria paniculata",
+   "url": "https://plants.ces.ncsu.edu/plants/koelreuteria-paniculata/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Koelreuteria bipinnata",
+   "url": "https://plants.ces.ncsu.edu/plants/koelreuteria-bipinnata/"
+  }
+ ],
+ "species": {
+  "Koelreuteria paniculata": {
+   "shape": "Compound, one by one, 15-45 cm; 7-15 leaflets in two rows, egg-shaped, 3-10 cm; partly divided twice",
+   "edge": "Coarse, uneven, rather blunt teeth; lower leaflets often cut deeply into lobes",
+   "stalk": null,
+   "detail": "Hairless above, hairy on the veins below or almost hairless",
+   "fruit": "Papery, three-sided lantern, 4-6 cm, tapering to a point, green, then yellow and light brown; black round seeds",
+   "flower": "Yellow, about 1 cm, red in the centre, in big loose upright bunches to 35 cm, July-August",
+   "bark": "Grey-brown, flat ridges with reddish-brown shallow furrows",
+   "other": "Yellow in autumn",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Koelreuteria bipinnata": {
+   "shape": "Compound, divided twice, one by one, about 50 cm; leaflets egg-shaped, 4-10 cm",
+   "edge": "Even, fine teeth; leaflets not cut into lobes",
+   "stalk": null,
+   "detail": null,
+   "fruit": "Papery, three-sided lantern, pink to rose-red, blunt or rounded at the tip",
+   "flower": "Yellow, small, red at the base, in bunches 30-60 cm, August-September",
+   "bark": null,
+   "other": "Clear yellow in autumn; needs a mild climate",
+   "from": [
+    0,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Koelreuteria paniculata",
+   "b": "Koelreuteria bipinnata",
+   "differences": [
+    [
+     "shape",
+     "divided once, or partly twice",
+     "fully divided twice"
+    ],
+    [
+     "edge",
+     "coarse, uneven teeth; lower leaflets cut into lobes",
+     "fine, even teeth; no lobes"
+    ],
+    [
+     "fruit",
+     "green, then light brown, tapering to a point",
+     "pink to rose-red, with a rounded tip"
+    ],
+    [
+     "flower",
+     "July-August",
+     "August-September"
+    ]
+   ]
+  },
+  {
+   "a": "Koelreuteria paniculata",
+   "b": "Melia azedarach",
+   "differences": [
+    [
+     "shape",
+     "divided once, or partly twice",
+     "divided twice or three times; leaflets smaller"
+    ],
+    [
+     "fruit",
+     "papery lantern",
+     "smooth yellow ball like a cherry, hanging on bare twigs in winter"
+    ],
+    [
+     "flower",
+     "yellow, summer",
+     "lilac, scented, spring"
+    ]
+   ]
+  },
+  {
+   "a": "Koelreuteria paniculata",
+   "b": "Ailanthus altissima",
+   "differences": [
+    [
+     "shape",
+     "7-15 leaflets, to 45 cm",
+     "13-25 or more long, narrow leaflets, often over 50 cm"
+    ],
+    [
+     "edge",
+     "coarse, uneven teeth or lobes all along",
+     "smooth but for 1-4 blunt teeth at the base, each with a gland"
+    ],
+    [
+     "detail",
+     "no strong smell",
+     "bad smell when crushed"
+    ],
+    [
+     "fruit",
+     "papery lantern",
+     "bunches of narrow winged seeds"
+    ],
+    [
+     "bark",
+     "ridged and furrowed",
+     "smooth, with pale lines"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "edge",
+    "Leaflets with coarse, uneven teeth, the lower ones often cut into lobes",
+    [
+     "Koelreuteria paniculata"
+    ]
+   ],
+   [
+    "edge",
+    "Leaflets with fine, even teeth, never cut into lobes; leaf fully divided twice",
+    [
+     "Koelreuteria bipinnata"
+    ]
+   ]
+  ]
+ }
+}
