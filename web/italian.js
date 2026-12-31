@@ -1,4 +1,7 @@
 const labels = {
+  'Record observation': 'Registra osservazione',
+  'The dashed outline shows the recording grid cell. The tree’s exact location is unknown.':
+    'Il tratteggio delimita la cella della segnalazione. La posizione esatta dell’albero è sconosciuta.',
   'Recent trees': 'Alberi cercati di recente',
   'Places': 'Luoghi',
   'Searching trees…': 'Ricerca degli alberi…',
@@ -68,6 +71,10 @@ const labels = {
   'Leaf shapes': 'Forme delle foglie',
   'Cloud': 'Nuvola',
   'Main trees of mapped woods': 'Specie principali dei boschi cartografati',
+  'Nearby field guide': 'Guida agli alberi in zona',
+  'Download offline guide': 'Scarica la guida offline',
+  'Downloaded': 'Scaricata il',
+  'Sources and terms': 'Fonti e condizioni d’uso',
   'tree species': 'specie arboree',
   'Native status applies to this whole region': 'Lo stato di autoctonia vale per l’intera regione',
   'No trees match these filters.': 'Nessun albero corrisponde a questi filtri.',

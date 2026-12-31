@@ -91,6 +91,17 @@ The main navigation opens **Explore**, **Nearby**, **Forests**, **Identify** and
 to see its checklist names, range, local records when available, and mapped woodland evidence. Copy the species link
 or save the species on this device to find it under **Saved**.
 
+## Plan a walk and record a sighting
+
+Open a species profile to find the nearest recorded squares to the current map centre. The search uses the local
+occurrence database, includes matching scientific synonyms and looks within 100 km by default. Choose a result to
+see its grid cell outlined on the map. Distances are measured to cell centres and individual trees may be anywhere
+within the recorded area.
+
+Use **Record observation** in a profile or **Saved → Add observation** to keep a dated note. Adding the map centre
+is optional. You can edit or remove your entries under **Saved**. These entries are stored in the browser on this
+device and are separate from the public occurrence data. Clearing site data removes them.
+
 ## Search and discover trees
 
 Search by genus, family, scientific species name, synonym, available common name or supported map area. Search handles accents, partial words and many one-letter typos. Species search uses the global checklist,
@@ -103,6 +114,8 @@ native status, or trees identified as main species in mapped woods.
 
 The list shows recorded squares and the estimated share of the search area where mapped woods name the species as a
 main tree. Open a species' map by selecting its name, or choose **Details** for its field guide entry.
+Use **Download offline guide** to save those results, leaf illustrations, and sources as one HTML file.
+Open the file in a browser to read and search the guide without a connection.
 The primary controls use Italian when the browser prefers Italian.
 
 ## Explore forests
@@ -156,6 +169,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/records/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | our own copy as vector tiles |
 | `GET /api/v1/leaves/{z}/{x}/{y}.mvt` | one point per species and neighbourhood with its `size` and `room`, from zoom 5 (one genus: 8), for drawing leaves; add `genus=Quercus&area=IT` for one genus |
 | `GET /api/v1/trees?lat=43.77&lon=11.25&lang=it` | every tree species around a point, of any genus; `radius_km` is chosen if left out |
+| `GET /api/v1/species/nearest?name=Quercus+ilex&lat=43.77&lon=11.25` | nearest recorded grid cells with counts, survey flags and distances in km |
 | `GET /api/v1/species/profile?name=Quercus+ilex&area=IT` | checklist-backed species details, synonyms, native range and mapped woods |
 | `GET /api/v1/tree?name=Quercus ilex&lat=45.65&lon=13.78` | one species: names, family, squares per country, and its records in the square around a point |
 | `GET /api/v1/genera/{genus}/relatives?of=Larix decidua` | the tree species of a genus in the whole world, most recorded first, and where each is native |

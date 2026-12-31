@@ -28,14 +28,66 @@ const it = {
   'Squares with records': 'Quadrati con segnalazioni',
   'Share of sampled area in woods naming the species': 'Quota dell’area campionata in boschi che indicano la specie',
   'Sources and links': 'Fonti e collegamenti',
+  'Recorded squares near the map centre': 'Quadrati con segnalazioni vicino al centro della mappa',
+  'Search radius (km)': 'Raggio di ricerca (km)',
+  'Find nearest records': 'Cerca le segnalazioni più vicine',
+  'Distances are measured to the centres of mapped squares, about 1 km across.': 'Le distanze sono misurate fino al centro dei quadrati cartografati, larghi circa 1 km.',
+  'Looking for recorded squares…': 'Ricerca dei quadrati con segnalazioni…',
+  'No recorded squares within this radius.': 'Nessun quadrato con segnalazioni entro questo raggio.',
+  'Forest survey': 'Rilievo forestale',
+  'Observations': 'Osservazioni',
+  'Local records could not be searched.': 'Impossibile consultare le segnalazioni locali.',
 };
 
 export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, nearby, showMap,
-  isSaved = () => false, toggleSaved }) {
+  origin, showSquare, observe, isSaved = () => false, toggleSaved }) {
   const dialog = $('species-profile');
   const label = text => lang === 'it' ? it[text] ?? tr(text) : tr(text);
   let profile, current, generation = 0, afterClose;
   const status = text => { $('species-profile-status').textContent = text; };
+
+  function nearestPanel(name) {
+    if (!origin || !showSquare) return null;
+    const mine = generation;
+    const distance = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
+    const radius = el('select', {}, ...[25, 100, 250].map(km => el('option', {
+      value: String(km), textContent: km, selected: km === 100,
+    })));
+    const message = el('p', { role: 'status' });
+    const results = el('ol', { className: 'species-squares' });
+    const find = el('button', { type: 'button', textContent: label('Find nearest records'), onclick: async () => {
+      find.disabled = radius.disabled = true;
+      results.replaceChildren();
+      message.textContent = label('Looking for recorded squares…');
+      try {
+        const [lon, lat] = origin();
+        const { squares } = await api('species/nearest?' + new URLSearchParams({ name, lat, lon, radius_km: radius.value }));
+        if (mine !== generation || !dialog.open) return;
+        message.textContent = squares.length ? '' : label('No recorded squares within this radius.');
+        results.replaceChildren(...squares.map(square => el('li', {}, el('button', {
+          type: 'button',
+          onclick() {
+            afterClose = null;
+            dialog.close();
+            showSquare(square);
+          },
+        }, el('strong', { textContent: `${distance.format(square.distance_km)} km` }),
+        el('span', { textContent: [square.surveyed && label('Forest survey'),
+          square.records && `${label('Observations')} ${fmt.format(square.records)}`].filter(Boolean).join(' · ') }),
+        el('small', { textContent: `${square.lat.toFixed(2)}, ${square.lon.toFixed(2)}` })))));
+      } catch {
+        if (mine === generation && dialog.open) message.textContent = label('Local records could not be searched.');
+      } finally {
+        find.disabled = radius.disabled = false;
+      }
+    } });
+    radius.onchange = () => { results.replaceChildren(); message.textContent = ''; };
+    return el('section', { className: 'species-nearest' },
+      el('h3', { textContent: label('Recorded squares near the map centre') }),
+      el('p', { textContent: label('Distances are measured to the centres of mapped squares, about 1 km across.') }),
+      el('div', { className: 'species-radius' }, el('label', {}, label('Search radius (km)'), ' ', radius), find),
+      message, results);
+  }
 
   function showFacts(p, local) {
     const pairs = [
@@ -65,6 +117,7 @@ export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, nea
       p.mapped_woods ? section('Mapped woods', el('p', { textContent:
         `${fmt.format(p.mapped_woods.hectares)} ${label('hectares of mapped woods where this species is among the main trees')} · ${listNames.format(p.mapped_woods.regions)}`,
       })) : null,
+      nearestPanel(p.name),
       el('details', {}, el('summary', { textContent: label('Sources and links') }),
         el('ul', {}, ...p.attribution.map(s => el('li', {}, link(s.name, s.url))),
           el('li', {}, link('GBIF', 'https://www.gbif.org/species/search?q=' + encodeURIComponent(p.name))),
@@ -118,7 +171,11 @@ export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, nea
       showFacts(result, local);
       status('');
     } catch {
-      if (mine === generation && dialog.open) status(label('No checklist profile is available for this name.'));
+      if (mine === generation && dialog.open) {
+        status(label('No checklist profile is available for this name.'));
+        const panel = nearestPanel(current.name);
+        if (panel) $('species-profile-content').replaceChildren(panel);
+      }
     } finally {
       if (mine === generation && dialog.open) $('species-save').disabled = false;
     }
@@ -137,6 +194,7 @@ export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, nea
     showMap(name, genus, profileArea);
   };
   $('species-save').onclick = () => { toggleSaved?.(current); updateSave(); };
+  if (observe && $('species-observe')) $('species-observe').onclick = () => observe(current);
   $('species-share').onclick = async () => {
     const url = new URL(location.pathname, location.origin);
     url.search = new URLSearchParams({ area: profile?.area.code ?? area(), details: current.name });

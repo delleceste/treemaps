@@ -464,10 +464,7 @@ def species_profile(
     genus, family, lifeform = store.rows(
         "SELECT genus, family, lifeform FROM species WHERE id = ?", (species_id,)
     )[0]
-    synonyms = [alias for alias, in store.rows(
-        "SELECT DISTINCT name FROM names WHERE species_id = ? AND NOT accepted ORDER BY name",
-        (species_id,),
-    ) if alias != accepted]
+    synonyms = [alias for alias in store.synonyms(species_id) if alias != accepted]
     introduced = [code for code, in store.rows(
         "SELECT DISTINCT area FROM range WHERE species_id = ? AND introduced = 1 ORDER BY area",
         (species_id,),
@@ -493,6 +490,24 @@ def species_profile(
                 native_in=region_names(store.native_in(species_id)), introduced_in=region_names(introduced),
                 mapped_woods=mapped_woods,
                 **with_terms(*sources))
+
+
+@app.get("/api/v1/species/nearest")
+def nearest_species(
+    request: Request,
+    name: Annotated[str, Query(min_length=1, max_length=100)],
+    lat: Annotated[float, Query(ge=-90, le=90)],
+    lon: Annotated[float, Query(ge=-180, le=180)],
+    radius_km: Annotated[int, Query(ge=1, le=250)] = 100,
+    limit: Annotated[int, Query(ge=1, le=10)] = 5,
+):
+    """Nearest squares in the local occurrence and inventory database, within the requested radius."""
+    store = request.app.state.store
+    if not store.records_uri:
+        raise HTTPException(503, "This requires a local copy of occurrence records.")
+    if not (name := " ".join(name.split())):
+        raise HTTPException(422, "A species name is required.")
+    return dict(radius_km=radius_km, squares=store.nearest_squares(name, lat, lon, radius_km, limit))
 
 
 @app.get("/api/v1/tree")

@@ -20,3 +20,15 @@
 #species-profile-content dd { margin: 0; }
 #species-profile-content details { margin-top: 12px; }
 #species-profile-content summary { cursor: pointer; color: var(--accent); }
+.species-radius { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.species-nearest :is(button, select) {
+  min-height: 44px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface);
+}
+.species-nearest button { cursor: pointer; }
+.species-nearest [role="status"]:empty, .species-squares:empty { display: none; }
+.species-squares { display: grid; gap: 6px; list-style: none; padding: 0; }
+.species-squares button {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 8px; text-align: left; width: 100%;
+}
+.species-squares small { grid-column: 2; color: var(--ink-2); }
