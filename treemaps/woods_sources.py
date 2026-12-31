@@ -121,7 +121,7 @@ class Source:
     year: int | None        # of the map, where its page says it
     credit: str
     page: str               # where the map and its licence are described
-    files: list             # (URL, name in data/)
+    files: list             # (URL, name in data/maps/)
     epsg: int
     grid: str               # what a .prj file must contain: other coordinates would put the woods elsewhere
     read: Callable          # attributes (with lower-case names) -> (type, category), or None to leave the area out
@@ -129,7 +129,7 @@ class Source:
     hectares: Callable | None = None     # attributes -> hectares; without it they are measured on the outline
     encoding: str = "utf-8"
     area: str = "IT"        # the country, as in areas.py
-    join: tuple | None = None            # for shapefiles whose trees are in a table of their own: (attribute, URL, name in data/, path -> {attribute: more attributes})
+    join: tuple | None = None            # for shapefiles whose trees are in a table of their own: (attribute, URL, name in data/maps/, path -> {attribute: more attributes})
     query: str | None = None             # for GeoPackages with several tables: what to select, {sheet} being the end of the file's name
     sql: str = ""           # for files that Python cannot read: what ogr2ogr takes from them, before it joins neighbours that are alike
     joined: bool = False    # small neighbouring areas of one type become one wood: `query` gives their area and `square`, and those of a square are joined
@@ -184,20 +184,10 @@ def trees_lombardia(name):
     return certain(name) if mixed is None else mixed
 
 
-# Veneto's map has 18 broad categories. Where one joins two kinds of wood, only the trees that both have are listed.
-VENETO = {
-    "Orno-ostrieti e ostrio-querceti": ["Ostrya carpinifolia"],
-    "Faggete": ["Fagus sylvatica"],
-    "Peccete": ["Picea abies"],
-    "Lariceti e larici-cembreti": ["Larix decidua"],
-    "Mughete": ["Pinus mugo"],
-    "Abieteti": ["Abies alba"],
-    "Pinete di pino silvestre": ["Pinus sylvestris"],
-    "Piceo-faggeti": ["Fagus sylvatica", "Picea abies"],
-    "Aceri-frassineti e aceri-tiglieti": ["Acer pseudoplatanus"],
-    "Querco-carpineti e carpineti": ["Carpinus betulus"],
-    "Betuleti": ["Betula pendula"],
-}
+def read_veneto(row):
+    # Planted conifers have their own name in another column, as in "Pecceta su faggeta submontana tipica".
+    kind = row["specifiche"] if row["tipo"] == "Formazione antropogena di conifere" and row["specifiche"] else row["tipo"]
+    return kind, row["categoria"]
 
 
 def read_liguria(row):
@@ -605,11 +595,13 @@ FVG = Source(
 SOURCES = dict(
     friuli=FVG,
     veneto=Source(
-        2, "Veneto", 2005, "Regione del Veneto, Carta forestale regionale (IODL 2.0)",
+        2, "Veneto", 2005, "Regione del Veneto, U.O. Foreste, Selvicoltura ed Economia montana, Carta forestale regionale, types (IODL 2.0)",
         "https://www.regione.veneto.it/web/agricoltura-e-foreste/ricerca-forestale-e-cartografia",
-        [("https://sharing.regione.veneto.it/index.php/s/xJTnxeP5q4d4A8f/download", "veneto-carta-forestale.zip")],
-        3003, "Monte_Mario_Italy_1", lambda row: (row["categoria"], row["categoria"]),
-        by_name(lambda name: VENETO.get(name, [])), lambda row: float(row["sup_ha"])),
+        # Woods, and open ones with a cover of 10 to 30%. The download on the page itself has only 18 broad categories.
+        [("https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&srsName=EPSG:3003&outputFormat=SHAPE-ZIP"
+          f"&format_options=charset:UTF-8&typeNames=rv:{layer}", name)
+         for layer, name in (("c0605011_categforestali_c", "veneto-tipi-forestali.zip"), ("c0605021_categforestalici", "veneto-bosco-rado.zip"))],
+        3003, "Monte Mario / Italy zone 1", read_veneto, by_name(certain), lambda row: float(row["sup_ha"] or 0)),
     trentino=Source(
         3, "Trentino", 2021, "Provincia autonoma di Trento, Tipi forestali integrati (CC BY 4.0)",
         "https://geodati.gov.it/resource/id/p_TN:920383ad-092c-4f8f-8f8a-1c9db904b36f",

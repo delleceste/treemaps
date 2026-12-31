@@ -51,6 +51,8 @@ BLOCK = 10_000_000  # numbers for the woods of each source
 BATCH = 20_000  # areas handed out at once: a Pool would otherwise read a whole country into memory
 HALF = 20037508.342789244  # half the width of the world in EPSG:3857
 
+MAPS = DATA / "maps"   # the downloaded files; may be deleted once loaded
+
 
 # ---- shapefile ----
 
@@ -562,13 +564,13 @@ def load(path, sources, run=map):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("maps", nargs="*", metavar="map", help=f"one or more of: {', '.join(SOURCES)} (default: all whose files can be had)")
-    names = parser.parse_args().maps or [n for n, source in SOURCES.items() if not to_download(source, DATA)]
+    names = parser.parse_args().maps or [n for n, source in SOURCES.items() if not to_download(source, MAPS)]
     if wrong := [n for n in names if n not in SOURCES]:
         parser.error(f"unknown map: {', '.join(wrong)}")
-    DATA.mkdir(exist_ok=True)
+    MAPS.mkdir(parents=True, exist_ok=True)
     path = DATA / "woods.sqlite"
     with Pool(min(8, os.cpu_count() or 1)) as pool:
-        results = load(path, [(SOURCES[n], areas_of(SOURCES[n], DATA)) for n in names], partial(pool.imap, chunksize=100))
+        results = load(path, [(SOURCES[n], areas_of(SOURCES[n], MAPS)) for n in names], partial(pool.imap, chunksize=100))
     print(f"{path.stat().st_size >> 20} MiB")
     for region, r in results.items():
         print(f"\n{region}: {r.get('hectares_with_trees', 0)} of {r['hectares']} hectares have trees; the largest types without, in hectares:")

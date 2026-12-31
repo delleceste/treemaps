@@ -79,6 +79,7 @@ of a genus with similar leaves (`ELSEWHERE` there, as done for China: a genus wi
 
 - Work in a git worktree with a link to `data/`, and serve it on another port. The main folder's `web/` is live the moment it changes.
 - Run `python -m pytest -q`, and look at the page in a real browser at phone and desktop width: the genus map, "Trees here", a leaf's card, the credits.
+- Run `python -m treemaps.data_sources`, which lists the new downloads in `docs/DATA_SOURCES.md`; put a new GBIF export in its `EXPORTS` first.
 - Commit, merge into `main`, push. Do not commit `data/`. Then restart the service, as Python changes and new data need it:
 
 ```sh
@@ -92,7 +93,7 @@ kill $(cat data/service.pid)
 
 | Country | Observations | Woods |
 |---|---|---|
-| Italy | loaded | 8 regions loaded, see `woods_sources.py`. Two doubts to settle before a public release: a 2006 file inside Veneto's download forbids passing it on, though the Region's page says IODL 2.0; for Emilia-Romagna only the site's general notes say CC BY 4.0. Missing: Alto Adige (potential vegetation only), Valle d'Aosta (CC BY 4.0, but needs SPID: ask the user), Abruzzo (reportedly non-commercial), Puglia, Basilicata, Sicilia (no licence stated), Toscana (coarse, conflicting licences), Sardegna (partial), Marche, Umbria, Molise, Campania, Calabria (nothing found in a brief search) |
+| Italy | loaded | 8 regions loaded, see `woods_sources.py`. Veneto has its detailed map of types from the Region's map service since 31 December 2026; the page of the maps, updated on 14 October 2026, puts them all under IODL 2.0, with the office to be credited (a 2006 PDF in the old download still forbade passing it on). One doubt to settle before a public release: for Emilia-Romagna only the site's general notes say CC BY 4.0. Missing: Alto Adige (potential vegetation only), Valle d'Aosta (CC BY 4.0, but needs SPID: ask the user), Abruzzo (reportedly non-commercial), Puglia, Basilicata, Sicilia (no licence stated), Toscana (coarse, conflicting licences), Sardegna (partial), Marche, Umbria, Molise, Campania, Calabria (nothing found in a brief search) |
 | China | loaded: 774,897 records of 1,050 genera, key `0026638-261214114630708`. Mostly specimens, piled on the middles of counties and mountains; 208 genera given leaves | no open map found in a first search |
 | France | loaded | loaded, 1,679,640 woods. See below |
 | Spain | loaded | loaded, 911,270 woods. See below |
@@ -313,7 +314,7 @@ kill $(cat data/service.pid)
   from iNaturalist, and 2,101 open ones without coordinates, mostly herbarium sheets and seed-bank lists. No forest inventory was seen among the largest data sets.
 ### Czechia: Konsolidovaná vrstva ekosystémů 2025 (KVES), AOPK ČR
 
-- **To load it**: make an account at <https://idm.nature.cz/idm/#/registration>, open <https://data.nature.cz/ds/145>, "stáhnout data", tab "Kraje", put the 14 zips in `data/`, then
+- **To load it**: make an account at <https://idm.nature.cz/idm/#/registration>, open <https://data.nature.cz/ds/145>, "stáhnout data", tab "Kraje", put the 14 zips in `data/maps/`, then
   `python -m treemaps.import_woods czechia`. The site calls the map open data, but each file leads to a login. Its viewing service (`gis.nature.cz`) could be asked for the same
   areas; that would go around the login, so only class totals and 12 small samples were read there.
 - CC BY 4.0, from that page: "Tato datová sada poskytovaná Agenturou ochrany přírody a krajiny České republiky podléhá licenci Creative Commons Uveďte původ 4.0 Mezinárodní.

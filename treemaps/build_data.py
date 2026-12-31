@@ -51,6 +51,9 @@ def fetch(url, path):
         with browser.open(urllib.request.Request(url, headers={"User-Agent": "treemaps"}), timeout=60) as src, open(part, "wb") as dst:
             while chunk := src.read(1 << 20):
                 dst.write(chunk)
+            length = src.headers.get("Content-Length")
+            if length and not src.headers.get("Content-Encoding") and dst.tell() != int(length):   # a broken connection ends like a whole file
+                raise OSError(f"{path.name}: only {dst.tell()} of {length} bytes came")
         part.rename(path)
     return path
 

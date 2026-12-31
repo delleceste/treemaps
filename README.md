@@ -26,6 +26,9 @@ To load an export, then restart the service (about 4 minutes, 2 GB of memory and
 .venv/bin/python -m treemaps.import_gbif 0026188-261214114630708
 ```
 
+**All downloads are listed in [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)**, with their addresses, checksums and the GBIF queries. To free space, delete `data/maps/`
+and `data/gbif-exports/`: the app does not use them, and `python -m treemaps.data_sources --fetch` gets them back.
+
 To make a new export, log in at <https://www.gbif.org/occurrence/download/sql>, submit `docs/gbif-export/europe.sql` (all 228 tree genera
 of Europe), and use the download key from GBIF's email. `python -m treemaps.export_query WORLD some-folder` writes the six queries for the
 whole planet. Loading a genus again replaces it, within Europe or within the other country that the export is about.
@@ -71,7 +74,7 @@ so each browser or phone has its own. A link to another genus or area starts wit
 
 The outlines of woods, for France, Spain, Slovakia, Finland, Norway, Sweden, Germany, Québec, eight Italian regions and some protected areas of Romania, are optional. To load them, then restart the service (43 GB to download, 22 of them for Finland and 12 for Québec, then about two hours and 10 GB on disk; needs twice that space while loading, 6 GB more for Finland's largest province, `bsdtar` for France, and GDAL's command-line tools for Germany and Sweden, tested with version 3.13).
 Norway adds 4.4 GB to download, 45 minutes, and 1 GB on disk. Its maps are in Esri's format, so it needs `ogr2ogr` from GDAL, built with SpatiaLite. What that
-makes of them stays in `data/`, 4.7 GB, and may be deleted afterwards:
+makes of them stays with the downloads in `data/maps/`, which may all be deleted afterwards:
 
 ```sh
 .venv/bin/python -m treemaps.import_woods                  # every map
@@ -115,7 +118,7 @@ When it is `live`, `layers.records` needs `{key}` replaced with each of a specie
 | [WCVP](https://doi.org/10.34885/egs6-cp24) v16, Kew | accepted names, synonyms, native areas, world-wide | CC BY |
 | [WGSRPD](https://github.com/tdwg/wgsrpd), TDWG | rough outlines of the regions in which WCVP states native ranges (`treemaps/regions.json`) | CC BY 4.0 according to [tdwg.org](https://www.tdwg.org/standards/wgsrpd/) |
 | [Forest types](https://irdat.regione.fvg.it/consultatore-dati-ambientali-territoriali/detail/irdat/10191/direct), Friuli Venezia Giulia | outlines of woods, undated | IODL 2.0 |
-| [Regional forest map](https://www.regione.veneto.it/web/agricoltura-e-foreste/ricerca-forestale-e-cartografia), Veneto | outlines of woods, 2005, only groups of forest types | IODL 2.0 |
+| [Regional forest map](https://www.regione.veneto.it/web/agricoltura-e-foreste/ricerca-forestale-e-cartografia), Veneto | outlines of woods, 2005, by detailed forest type, open woods included; from the Region's [map service](https://idt2.regione.veneto.it/condizioni_utilizzo_geoportale/) | IODL 2.0 |
 | [Forest types](https://geodati.gov.it/resource/id/p_TN:920383ad-092c-4f8f-8f8a-1c9db904b36f), Trentino | outlines of woods, 2021 | CC BY 4.0 |
 | [Forest map](https://geodati.gov.it/resource/id/r_lombar:7ceabf1c-28b2-4c0b-b4ba-4be3d17afa33), Lombardia | outlines of woods, 2025 | CC BY 4.0 |
 | [Regional forest map](https://geodati.gov.it/resource/id/r_piemon:130b499f-3e2d-4388-8cf0-66892cd7ee25), Piemonte | outlines of woods, 2025 | CC BY 4.0 |
@@ -215,7 +218,7 @@ GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite`
 - They show **main trees only**: a species scattered in other woods, such as *Fraxinus ornus*, is under-represented, and no area does not mean no tree.
 - The maps give forest types, not species. `treemaps/woods_sources.py` turns the types of each map into the trees they state, and leaves out what
   a name does not state: "querceto" alone is no species of oak, and "rovere e/o farnia" is neither. **A botanist should check those lists.**
-- Share of the mapped area whose type states a tree: Friuli Venezia Giulia 97%, Veneto 79%, Trentino 96%, Lombardia 86%, Piemonte 93%, Liguria 96%,
+- Share of the mapped area whose type states a tree: Friuli Venezia Giulia 97%, Veneto 95%, Trentino 96%, Lombardia 86%, Piemonte 93%, Liguria 96%,
   Emilia-Romagna over 99%, Lazio 87%, France 19%, as its map names only pure stands, Spain and Slovakia over 99%,
   Finland 98%, Norway 61%, as broadleaved woods have no species, Romania 90%, Québec 81%, where young stands often have only groups such as "résineux". The import lists the largest types left out.
 - **Finland's map leaves out most state forests**, which are 35% of the forestry land and 69% of it in Lapland, and Åland. Its stands were mostly measured from the air, which tells

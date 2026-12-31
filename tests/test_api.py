@@ -20,7 +20,7 @@ from fastapi.testclient import TestClient
 
 from treemaps import app as service
 from treemaps import areas as areas_of_the_world
-from treemaps import build_data, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, licences, mvt, raster_woods, regions, scatter, surveys, woods_sources
+from treemaps import build_data, data_sources, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, licences, mvt, raster_woods, regions, scatter, surveys, woods_sources
 from treemaps import woods as woods_store
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
@@ -697,8 +697,10 @@ def test_trees_are_read_from_forest_types(name, trees):
     ("trentino", dict(tipi_descr="faggeta con carpino nero"), ["Fagus sylvatica", "Ostrya carpinifolia"]),   # carPINO NERO is no pine
     ("trentino", dict(tipi_descr="pineta con faggio o specie nobili"), []),
     ("trentino", dict(tipi_descr="querceto di rovere (o cerro)"), ["Quercus petraea"]),
-    ("veneto", dict(categoria="Lariceti e larici-cembreti"), ["Larix decidua"]),
-    ("veneto", dict(categoria="Castagneti e rovereti"), []),
+    ("veneto", dict(categoria="Formazioni antropogene", tipo="Robinieto", specifiche=""), ["Robinia pseudoacacia"]),
+    ("veneto", dict(categoria="Formazioni antropogene", tipo="Formazione antropogena di conifere", specifiche="Pecceta su faggeta submontana tipica"), ["Picea abies"]),
+    ("veneto", dict(categoria="Alnete", tipo="Alneta di ontano nero e/o bianco", specifiche=""), []),   # either alder
+    ("veneto", dict(categoria="Mughete", tipo="Mugheta microterma", specifiche="non bosco"), ["Pinus mugo"]),
     ("piemonte", dict(ca_1="LC", tf_1="LC51X", vp_1=None), ["Larix decidua", "Pinus cembra"]),
     ("piemonte", dict(ca_1="LC", tf_1="LC51E", vp_1=None), ["Larix decidua"]),   # "var. a larice": nearly only larch
     ("piemonte", dict(ca_1="LC", tf_1="LC51B", vp_1="K"), ["Picea abies", "Larix decidua", "Pinus cembra"]),
@@ -764,7 +766,7 @@ def friuli():
 def veneto():
     """A beech wood, the same again as from the file of the next province, and one that Friuli's map has too."""
     beech, border = ring(11.20, 43.00, 11.21, 43.01), ring(11.101, 43.00, 11.111, 43.01)
-    return areas([dict(categoria="Faggete", sup_ha=ha) for ha in ("80", "80", "81")], [beech], [beech], [border])
+    return areas([dict(categoria="Faggete", tipo="Faggeta submontana tipica", specifiche="", sup_ha=ha) for ha in ("80", "80", "81")], [beech], [beech], [border])
 
 
 @pytest.fixture
@@ -891,7 +893,7 @@ def test_maps_are_read_from_geopackages_and_nested_zips(tmp_path):
     header = struct.pack("<4xIHH20x", 1, 65, 11) + b"CATEGORIA\0\0C" + bytes(4) + b"\x0a" + bytes(15) + b"\r"
     inner = io.BytesIO()
     with zipfile.ZipFile(inner, "w") as z:
-        for ending, content in dict(prj=b'PROJCS["Monte_Mario_Italy_1"]', dbf=header + b" Faggete   ", shp=shapefile([outer])).items():
+        for ending, content in dict(prj=b'PROJCS["Monte Mario / Italy zone 1"]', dbf=header + b" Faggete   ", shp=shapefile([outer])).items():
             z.writestr(f"bl.{ending}", content)
     with zipfile.ZipFile(tmp_path / "map.zip", "w") as z:
         z.writestr("maps/BL.zip", inner.getvalue())
@@ -1156,3 +1158,30 @@ def test_health_names_the_https_port(client, monkeypatch):
     assert client.get("/api/v1/health").json()["https_port"] is None
     monkeypatch.setenv("TREEMAPS_HTTPS_PORT", "8443")
     assert client.get("/api/v1/health").json()["https_port"] == 8443
+
+
+def test_the_list_of_downloads_is_complete():
+    text = data_sources.LIST.read_text()
+    missing = [path.name for _, url, path in data_sources.files() if f"`{path.name}`" not in text or f"<{url}>" not in text]
+    assert not missing, "run python -m treemaps.data_sources"
+    assert all((data_sources.DOCS / "gbif-export" / f"{name}.sql").read_text().strip("\n") in text for name in data_sources.EXPORTS)
+    assert {p.stem for p in (data_sources.DOCS / "gbif-export").glob("*.sql")} == set(data_sources.EXPORTS)
+
+
+def test_checksum_ignores_when_a_zip_was_packed(tmp_path):
+    def packed(name, year, letter=b"a"):
+        with zipfile.ZipFile(tmp_path / name, "w") as archive:
+            archive.writestr(zipfile.ZipInfo("woods.dbf", (year, 1, 1, 0, 0, 0)), bytes([3, year - 1900, 1, 1]) + letter)
+        return data_sources.checksum(tmp_path / name)
+    assert packed("a.zip", 2025) == packed("b.zip", 2026) != packed("c.zip", 2026, b"b")
+
+
+def test_the_list_remembers_deleted_files(tmp_path, monkeypatch):
+    path = tmp_path / "map.zip"
+    item = ("somewhere", "https://example.org/map.zip", path)
+    path.write_bytes(b"trees")
+    row = data_sources.described(item, {})
+    (tmp_path / "list.md").write_text(row + "\n")
+    monkeypatch.setattr(data_sources, "LIST", tmp_path / "list.md")
+    path.unlink()
+    assert data_sources.described(item, data_sources.listed()) == row
