@@ -1,0 +1,255 @@
+{
+ "genus": "Cedrus",
+ "note": "Cedars are very close to each other; some botanists see one species in several regions. Cedrus deodara is easy by its hanging tips. Cedrus atlantica and Cedrus libani can only be told apart by several signs together, best the size of ripe cones; colour alone deceives, as both have blue forms.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Dallimore & Jackson, A Handbook of Coniferae including Ginkgoaceae, 3rd edition",
+   "url": "https://archive.org/details/dli.ernet.449196"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Cedrus deodara",
+   "url": "https://conifersociety.org/conifers/cedrus-deodara/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Cedrus atlantica",
+   "url": "https://conifersociety.org/conifers/cedrus-atlantica/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Cedrus libani",
+   "url": "https://conifersociety.org/conifers/cedrus-libani/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Cedrus brevifolia",
+   "url": "https://conifersociety.org/conifers/cedrus-brevifolia/"
+  }
+ ],
+ "species": {
+  "Cedrus deodara": {
+   "shape": "Evergreen needles in tufts of about 30, 2.5-5 cm: the longest of the cedars; three- or four-sided",
+   "edge": "Tip sharp-pointed",
+   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
+   "detail": "Dark or bluish green, sometimes silvery",
+   "fruit": "Upright barrel-shaped cone 7-10 cm long and 5-6 cm wide, top rounded; bluish, then red-brown; falls apart on the tree",
+   "flower": "Upright yellowish catkins in autumn",
+   "bark": "Grey-brown, in irregular oblong scales",
+   "other": "Leading shoot and branch tips hang down; new shoots densely hairy",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Cedrus atlantica": {
+   "shape": "Evergreen needles in tufts of 19-28, usually under 2.5 cm; three- or four-sided, stiff",
+   "edge": "Tip pointed",
+   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
+   "detail": "Blue-green, silvery blue or green; the blue form 'Glauca' is planted very often",
+   "fruit": "Upright cone 5-7.5 cm long and about 4 cm wide, top flat or hollow; shiny light brown; falls apart on the tree",
+   "flower": "Upright yellowish catkins in autumn",
+   "bark": "Grey and smooth, later dark, cracked and scaly",
+   "other": "Branches rise; tips stiff, not hanging; new shoots with short hairs",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Cedrus libani": {
+   "shape": "Evergreen needles in tufts of 30-40, 1.5-3.5 cm, mostly 2.5-3; three- or four-sided, stiff",
+   "edge": "Tip pointed",
+   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
+   "detail": "Usually dark green, sometimes bluish",
+   "fruit": "Upright cone 8-10 cm long and 4-6 cm wide, top flat or slightly hollow; brown, resinous; falls apart on the tree",
+   "flower": "Upright yellowish catkins in autumn",
+   "bark": "Dark grey, cracked",
+   "other": "Old trees have wide, flat, table-like branches; new shoots hairless or slightly hairy",
+   "from": [
+    0,
+    1,
+    4
+   ]
+  },
+  "Cedrus brevifolia": {
+   "shape": "Evergreen needles in tufts, only 5-12 mm, thick",
+   "edge": "Tip pointed",
+   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
+   "detail": "Blue-green",
+   "fruit": "Upright cone about 7 cm long and 4 cm wide, with a small knob in the hollow top; falls apart on the tree",
+   "flower": "Upright yellowish catkins in autumn",
+   "bark": null,
+   "other": "Slow-growing; old crowns flat like an umbrella",
+   "from": [
+    0,
+    1,
+    5
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Cedrus atlantica",
+   "b": "Cedrus libani",
+   "differences": [
+    [
+     "shape",
+     "usually under 2.5 cm, 19-28 in a tuft",
+     "mostly 2.5-3 cm, 30-40 in a tuft"
+    ],
+    [
+     "detail",
+     "often blue-green or silvery",
+     "usually dark green"
+    ],
+    [
+     "fruit",
+     "5-7.5 cm long, about 4 cm wide",
+     "8-10 cm long, 4-6 cm wide"
+    ],
+    [
+     "twig",
+     "new shoots with short hairs",
+     "new shoots hairless or slightly hairy"
+    ],
+    [
+     "habit",
+     "branches rise",
+     "old branches flat, like tables"
+    ]
+   ]
+  },
+  {
+   "a": "Cedrus atlantica",
+   "b": "Cedrus deodara",
+   "differences": [
+    [
+     "shape",
+     "usually under 2.5 cm",
+     "2.5-5 cm"
+    ],
+    [
+     "fruit",
+     "5-7.5 cm long, about 4 cm wide, top flat or hollow",
+     "7-10 cm long, 5-6 cm wide, top rounded"
+    ],
+    [
+     "habit",
+     "tips of tree and branches stiff",
+     "tips of tree and branches hang"
+    ]
+   ]
+  },
+  {
+   "a": "Cedrus deodara",
+   "b": "Cedrus libani",
+   "differences": [
+    [
+     "shape",
+     "2.5-5 cm",
+     "mostly 2.5-3 cm"
+    ],
+    [
+     "detail",
+     "dark or bluish green",
+     "usually dark green"
+    ],
+    [
+     "fruit",
+     "top rounded",
+     "top flat or slightly hollow"
+    ],
+    [
+     "habit",
+     "tips of tree and branches hang",
+     "branches wide and flat, tips not hanging"
+    ]
+   ]
+  },
+  {
+   "a": "Cedrus libani",
+   "b": "Cedrus brevifolia",
+   "differences": [
+    [
+     "shape",
+     "mostly 2.5-3 cm",
+     "only 5-12 mm"
+    ],
+    [
+     "detail",
+     "usually dark green",
+     "blue-green"
+    ],
+    [
+     "fruit",
+     "8-10 cm",
+     "about 7 cm, with a small knob in the hollow top"
+    ]
+   ]
+  },
+  {
+   "a": "Cedrus atlantica",
+   "b": "Cedrus brevifolia",
+   "differences": [
+    [
+     "shape",
+     "mostly 1.5-2.5 cm",
+     "only 5-12 mm"
+    ],
+    [
+     "fruit",
+     "top flat or hollow",
+     "small knob in the hollow top"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Needles only 5-12 mm",
+    [
+     "Cedrus brevifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Needles mostly longer than 1.5 cm",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Many needles 3-5 cm; tips of the tree and of the branches hang down",
+    [
+     "Cedrus deodara"
+    ]
+   ],
+   [
+    "shape",
+    "Needles at most about 3 cm; tips of the branches stiff, not hanging",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "fruit",
+    "Cone 5-7.5 cm long, about 4 cm wide; needles mostly under 2.5 cm, often bluish",
+    [
+     "Cedrus atlantica"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone 8-10 cm long, 4-6 cm wide; needles mostly 2.5-3 cm, usually dark green",
+    [
+     "Cedrus libani"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,642 @@
+{
+ "genus": "Larix",
+ "note": "Larches are told apart by their cones, which stay on the twigs for years: look at the edge of the scales. Compare several ripe cones. In plantations Larix decidua, Larix kaempferi and their hybrid cross again and again, so some trees fit none. Larix marschlinsii and Larix eurolepis are, for most authors, two names of the same hybrid.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Dallimore & Jackson, A Handbook of Coniferae including Ginkgoaceae, 3rd edition",
+   "url": "https://archive.org/details/dli.ernet.449196"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Larix decidua",
+   "url": "https://conifersociety.org/conifers/larix-decidua/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Larix kaempferi",
+   "url": "https://conifersociety.org/conifers/larix-kaempferi/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Larix × marschlinsii",
+   "url": "https://conifersociety.org/conifers/larix-marschlinsii/"
+  },
+  {
+   "name": "Virginia Tech Dendrology: Dunkeld larch",
+   "url": "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=925"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Larix sibirica",
+   "url": "https://conifersociety.org/conifers/larix-sibirica/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Larix gmelinii",
+   "url": "https://conifersociety.org/conifers/larix-gmelinii/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Larix × czekanowskii",
+   "url": "https://conifersociety.org/conifers/larix-czekanowskii/"
+  }
+ ],
+ "species": {
+  "Larix decidua": {
+   "shape": "Soft flat needles in tufts of 30-40, falling in autumn; 2-4 cm long, narrow",
+   "edge": "Tip blunt or short-pointed",
+   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
+   "detail": "Fresh light green, no clear white bands below; yellow in autumn",
+   "fruit": "Upright cone 2-4 cm, egg-shaped, longer than wide; 40-60 scales, straight or curved in, never rolled back; tips of bracts may show",
+   "flower": "Young female cones bright red to purple, rarely white; in early spring",
+   "bark": "Greyish and smooth at first; later brown, thick, deeply cracked",
+   "other": "New shoots straw-yellow, hairless, without bloom",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Larix kaempferi": {
+   "shape": "Soft flat needles in tufts of 20-40 or more, falling in autumn; 1.5-3.5 cm long, rather broad",
+   "edge": "Tip mostly blunt",
+   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
+   "detail": "Blue-green to grey-green; two clear whitish bands below; yellow in autumn",
+   "fruit": "Upright cone 1.5-3.5 cm, almost as wide as long; scale edges strongly rolled back, so that it looks like a small rose",
+   "flower": "Young female cones greenish with pink edges; bracts bent back",
+   "bark": "Reddish on young trees, later brown, peeling in narrow strips that leave red scars",
+   "other": "New shoots reddish brown with a waxy bloom, hairless or hairy",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Larix marschlinsii": {
+   "shape": "Soft flat needles in tufts, falling in autumn; 2.5-3.5 cm or a little more, broader than in Larix decidua",
+   "edge": "Tip pointed or blunt",
+   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
+   "detail": "Green to blue-green with a light bloom; two greyish bands below",
+   "fruit": "Upright cone 2.5-4 cm, longer than wide; scale edges turned outward, but less than in Larix kaempferi",
+   "flower": "Young female cones pink, their bracts bent back",
+   "bark": "Grey and scaly when young, later furrowed",
+   "other": "Hybrid larch, Larix decidua × kaempferi, much planted; most authors call Larix eurolepis the same tree. Shoots yellowish, slight bloom",
+   "from": [
+    0,
+    1,
+    4,
+    5
+   ]
+  },
+  "Larix eurolepis": {
+   "shape": "Soft flat needles in tufts, falling in autumn; 2.5-3.5 cm or a little more, broader than in Larix decidua",
+   "edge": "Tip pointed or blunt",
+   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
+   "detail": "Green to blue-green with a light bloom; two greyish bands below",
+   "fruit": "Upright cone 2.5-4 cm, longer than wide; scale edges turned outward, but less than in Larix kaempferi",
+   "flower": "Young female cones pink, their bracts bent back",
+   "bark": "Grey and scaly when young, later furrowed",
+   "other": "Hybrid larch, Larix decidua × kaempferi; most authors take it as the same as Larix marschlinsii. Shoots yellowish, with a slight bloom",
+   "from": [
+    0,
+    1,
+    4,
+    5
+   ]
+  },
+  "Larix sibirica": {
+   "shape": "Soft flat needles in tufts, falling in autumn; 2-5 cm long, very slender",
+   "edge": "Tip sharp-pointed",
+   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
+   "detail": "Light green, no clear white bands; opens about ten days before Larix decidua",
+   "fruit": "Upright cone 2-5 cm, egg-shaped; about 30 scales, as long as wide, velvety outside, slightly curved in; bracts hidden",
+   "flower": "Young female cones usually green, sometimes whitish or brownish",
+   "bark": "Like Larix decidua",
+   "other": "New shoots yellowish grey, usually hairy",
+   "from": [
+    0,
+    1,
+    6
+   ]
+  },
+  "Larix gmelinii": {
+   "shape": "Soft flat needles in tufts, falling in autumn; 2-3 cm long",
+   "edge": "Tip blunt, or with a short blunt point",
+   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
+   "detail": "Bright green, no clear white bands",
+   "fruit": "Upright cone 1-2.5 cm, egg-shaped, opening wide; about 20 thin hairless scales, cut off or notched at the tip",
+   "flower": "Young female cones pale pink or green",
+   "bark": "Smooth and red-brown when young, then darker, scaly and cracked",
+   "other": "New shoots yellowish or reddish, usually hairy. Very variable, with several varieties",
+   "from": [
+    0,
+    1,
+    7
+   ]
+  },
+  "Larix laricina": {
+   "shape": "Soft narrow needles in tufts, falling in autumn; 2.5-3.5 cm long",
+   "edge": "Tip blunt",
+   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
+   "detail": "Light, slightly bluish green; three-sided",
+   "fruit": "Upright cone only 1.5-2 cm, almost round; just 12-15 hairless scales, curved in",
+   "flower": "Young female cones with bracts edged red, green in the middle",
+   "bark": "Reddish brown, in thin scales",
+   "other": "New shoots reddish yellow, hairless, usually with a bluish bloom",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Larix × czekanowskii": {
+   "shape": "Soft needles in tufts, falling in autumn, much like those of its parents Larix sibirica and Larix gmelinii",
+   "edge": null,
+   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
+   "detail": null,
+   "fruit": "Upright cone about 3 cm; scales a little reddish and hairy outside, bending outward when ripe",
+   "flower": null,
+   "bark": null,
+   "other": "Natural hybrid of Larix sibirica and Larix gmelinii",
+   "from": [
+    8
+   ]
+  },
+  "Larix occidentalis": {
+   "shape": "Stiffish needles in tufts of 14-40, falling in autumn; 2.5-5 cm long, three-sided",
+   "edge": "Tip sharp-pointed",
+   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
+   "detail": "Pale green, rounded above, keeled below",
+   "fruit": "Upright cone 2.5-4 cm; narrow pointed bracts stick out well beyond the scales",
+   "flower": "Young female cones with brown or pinkish bracts with a long green midrib",
+   "bark": "Dark grey-brown and thin; on old trees cinnamon-red, very thick, deeply furrowed",
+   "other": "New shoots orange-brown, hairy at first",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Larix decidua",
+   "b": "Larix kaempferi",
+   "differences": [
+    [
+     "shape",
+     "needles narrow",
+     "needles broader"
+    ],
+    [
+     "detail",
+     "fresh light green, no clear bands below",
+     "blue-green, two clear whitish bands below"
+    ],
+    [
+     "fruit",
+     "longer than wide; scales straight or curved in",
+     "almost as wide as long; scale edges rolled back like a small rose"
+    ],
+    [
+     "flower",
+     "young female cones red to purple",
+     "young female cones greenish with pink edges"
+    ],
+    [
+     "bark",
+     "brown, deeply cracked",
+     "peels in narrow strips, red scars below"
+    ],
+    [
+     "twig",
+     "straw-yellow, no bloom",
+     "reddish brown with a waxy bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Larix decidua",
+   "b": "Larix marschlinsii",
+   "differences": [
+    [
+     "shape",
+     "needles narrow",
+     "needles broader, often longer"
+    ],
+    [
+     "detail",
+     "fresh light green",
+     "green to blue-green, two greyish bands below"
+    ],
+    [
+     "fruit",
+     "scales straight or curved in",
+     "scale edges turned a little outward"
+    ],
+    [
+     "twig",
+     "straw-yellow, no bloom",
+     "yellowish, slight bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Larix kaempferi",
+   "b": "Larix marschlinsii",
+   "differences": [
+    [
+     "detail",
+     "blue-green, two clear whitish bands below",
+     "green to blue-green, bands weaker"
+    ],
+    [
+     "fruit",
+     "almost as wide as long; scale edges strongly rolled back",
+     "longer than wide; scale edges only a little turned out"
+    ],
+    [
+     "twig",
+     "reddish brown, thick waxy bloom",
+     "yellowish, slight bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Larix decidua",
+   "b": "Larix eurolepis",
+   "differences": [
+    [
+     "shape",
+     "needles narrow",
+     "needles broader, often longer"
+    ],
+    [
+     "detail",
+     "fresh light green",
+     "green to blue-green, two greyish bands below"
+    ],
+    [
+     "fruit",
+     "scales straight or curved in",
+     "scale edges turned a little outward"
+    ],
+    [
+     "twig",
+     "straw-yellow, no bloom",
+     "yellowish, slight bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Larix kaempferi",
+   "b": "Larix eurolepis",
+   "differences": [
+    [
+     "detail",
+     "blue-green, two clear whitish bands below",
+     "green to blue-green, bands weaker"
+    ],
+    [
+     "fruit",
+     "almost as wide as long; scale edges strongly rolled back",
+     "longer than wide; scale edges only a little turned out"
+    ],
+    [
+     "twig",
+     "reddish brown, thick waxy bloom",
+     "yellowish, slight bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Larix decidua",
+   "b": "Larix sibirica",
+   "differences": [
+    [
+     "shape",
+     "2-4 cm",
+     "2-5 cm, more slender"
+    ],
+    [
+     "edge",
+     "blunt or short-pointed",
+     "sharp-pointed"
+    ],
+    [
+     "fruit",
+     "40-60 scales; tips of bracts may show",
+     "about 30 scales, velvety outside; bracts hidden"
+    ],
+    [
+     "flower",
+     "young female cones red to purple",
+     "young female cones usually green"
+    ],
+    [
+     "twig",
+     "hairless",
+     "usually hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Larix sibirica",
+   "b": "Larix × czekanowskii",
+   "differences": [
+    [
+     "fruit",
+     "scales slightly curved in, velvety",
+     "scales bend outward, only a little hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Larix gmelinii",
+   "b": "Larix × czekanowskii",
+   "differences": [
+    [
+     "fruit",
+     "1-2.5 cm; scales hairless",
+     "about 3 cm; scales a little hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Larix sibirica",
+   "b": "Larix gmelinii",
+   "differences": [
+    [
+     "shape",
+     "2-5 cm",
+     "2-3 cm"
+    ],
+    [
+     "edge",
+     "sharp-pointed",
+     "blunt"
+    ],
+    [
+     "fruit",
+     "2-5 cm; scales velvety, curved in",
+     "1-2.5 cm; scales hairless, spreading, notched"
+    ]
+   ]
+  },
+  {
+   "a": "Larix gmelinii",
+   "b": "Larix laricina",
+   "differences": [
+    [
+     "fruit",
+     "about 20 scales, cut off or notched, spreading",
+     "1.5-2 cm; 12-15 rounded scales, curved in"
+    ],
+    [
+     "twig",
+     "usually hairy",
+     "hairless with a bluish bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Larix decidua",
+   "b": "Larix laricina",
+   "differences": [
+    [
+     "detail",
+     "fresh light green",
+     "slightly bluish green"
+    ],
+    [
+     "fruit",
+     "2-4 cm, 40-60 scales",
+     "1.5-2 cm, almost round, 12-15 scales"
+    ],
+    [
+     "twig",
+     "straw-yellow, no bloom",
+     "reddish yellow with a bluish bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Larix decidua",
+   "b": "Larix occidentalis",
+   "differences": [
+    [
+     "fruit",
+     "bracts hidden or just showing",
+     "long narrow bracts stick out between the scales"
+    ],
+    [
+     "bark",
+     "brown, deeply cracked",
+     "cinnamon-red, very thick on old trees"
+    ]
+   ]
+  },
+  {
+   "a": "Larix decidua",
+   "b": "Cedrus libani",
+   "differences": [
+    [
+     "shape",
+     "needles soft, falling in autumn",
+     "needles stiff, green all winter"
+    ],
+    [
+     "fruit",
+     "2-4 cm, stays whole on the twig for years",
+     "8-10 cm, barrel-shaped, falls apart on the tree"
+    ]
+   ]
+  },
+  {
+   "a": "Larix kaempferi",
+   "b": "Cedrus atlantica",
+   "differences": [
+    [
+     "shape",
+     "needles soft, flat, falling in autumn",
+     "needles stiff, three- or four-sided, green all winter"
+    ],
+    [
+     "edge",
+     "blunt",
+     "pointed, prickly"
+    ],
+    [
+     "fruit",
+     "1.5-3.5 cm, like a small rose, stays for years",
+     "5-7.5 cm, barrel-shaped, falls apart on the tree"
+    ]
+   ]
+  },
+  {
+   "a": "Larix decidua",
+   "b": "Pseudolarix amabilis",
+   "differences": [
+    [
+     "shape",
+     "needles 2-4 cm, up to 1 mm wide",
+     "needles 3-7 cm, 2.5-3.5 mm wide"
+    ],
+    [
+     "fruit",
+     "2-4 cm, stays whole for years",
+     "6-7.5 cm, thick pointed scales, falls apart when ripe"
+    ]
+   ]
+  },
+  {
+   "a": "Larix decidua",
+   "b": "Taxodium distichum",
+   "differences": [
+    [
+     "shape",
+     "needles in tufts on short spurs",
+     "needles in two flat rows, like a feather"
+    ],
+    [
+     "detail",
+     "needles fall one by one",
+     "needles fall together with their small twig"
+    ],
+    [
+     "fruit",
+     "egg-shaped, thin scales",
+     "round ball about 2.5 cm, thick shield-like scales"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Needles blue-green or grey-green, with whitish or greyish bands below",
+    "2"
+   ],
+   [
+    "detail",
+    "Needles plain light or bright green, without clear bands below",
+    "4"
+   ]
+  ],
+  "2": [
+   [
+    "fruit",
+    "Cone at most 2 cm, almost round, with only 12-15 scales curved inward",
+    [
+     "Larix laricina"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone mostly 2-4 cm, with many scales whose edges turn outward",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "fruit",
+    "Cone almost as wide as long, like a small rose: scale edges strongly rolled back; shoots reddish brown with a waxy bloom",
+    [
+     "Larix kaempferi"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone longer than wide, scale edges only a little turned out; shoots yellowish",
+    [
+     "Larix marschlinsii",
+     "Larix eurolepis"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "fruit",
+    "Long narrow pointed bracts stick out between the cone scales",
+    [
+     "Larix occidentalis"
+    ]
+   ],
+   [
+    "fruit",
+    "No long bracts between the cone scales, at most short tips",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "fruit",
+    "Cone at most 2.5 cm, with 12-25 hairless scales",
+    "6"
+   ],
+   [
+    "fruit",
+    "Cone mostly 2.5-4 cm, or with 30 scales and more",
+    "7"
+   ]
+  ],
+  "6": [
+   [
+    "fruit",
+    "Cone 1.5-2 cm, with 12-15 rounded scales curved inward; shoots hairless with a bluish bloom",
+    [
+     "Larix laricina"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone with about 20 spreading scales, cut off or notched at the tip; shoots usually hairy",
+    [
+     "Larix gmelinii"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "fruit",
+    "Ripe cone scales bend outward at the tip",
+    "8"
+   ],
+   [
+    "fruit",
+    "Ripe cone scales straight or curved inward",
+    "9"
+   ]
+  ],
+  "8": [
+   [
+    "fruit",
+    "Cone scales plain brown; shoots yellowish with a slight bloom",
+    [
+     "Larix marschlinsii",
+     "Larix eurolepis"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone scales a little reddish and hairy outside; a larch of Siberian origin",
+    [
+     "Larix × czekanowskii"
+    ]
+   ]
+  ],
+  "9": [
+   [
+    "fruit",
+    "Cone with about 30 velvety scales, bracts hidden; shoots usually hairy; needles sharp-pointed",
+    [
+     "Larix sibirica"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone with 40-60 scales, bract tips often visible; shoots hairless, straw-yellow; needles mostly blunt",
+    [
+     "Larix decidua"
+    ]
+   ]
+  ]
+ }
+}

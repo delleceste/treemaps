@@ -1,0 +1,31 @@
+{
+ "genus": "Ginkgo",
+ "note": "Nothing else has such a leaf: there is no tree to confuse it with in summer. Bare in winter, its short spurs recall a larch, but it has no cones.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Dallimore & Jackson, A Handbook of Coniferae including Ginkgoaceae, 3rd edition",
+   "url": "https://archive.org/details/dli.ernet.449196"
+  }
+ ],
+ "species": {
+  "Ginkgo biloba": {
+   "shape": "Simple, fan-shaped, 5-8 cm wide, up to 15-20 cm on young trees; in clusters of 3-5 on short spurs, single on long shoots",
+   "edge": "Upper edge wavy or notched, often split into two lobes; the sides smooth",
+   "stalk": "Up to 7.5 cm, slender",
+   "detail": "No midrib: fine veins fork and run side by side to the edge; golden yellow in autumn",
+   "fruit": "Like a small yellowish plum, about 2.5 cm, on a long stalk; the flesh stinks when it falls; a hard nut inside",
+   "flower": "Male catkins hang from the spurs in early spring; female flowers in pairs or threes on long stalks, on other trees",
+   "bark": "Greyish, deeply furrowed on old trees",
+   "other": "Young trees narrow with few branches. Only female trees bear fruit",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": []
+}

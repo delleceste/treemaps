@@ -1,0 +1,1599 @@
+{
+ "genus": "Picea",
+ "note": "Test a needle first: roll it between two fingers. Flat needles slide, four-sided ones roll. Then look for cones on the ground: length and edge of the scales. Shade and age change needles much, and planted spruces of the same group cross; in northern Europe Picea abies and Picea obovata blend into each other. Bare twigs of every spruce are rough with pegs.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Dallimore & Jackson, A Handbook of Coniferae including Ginkgoaceae, 3rd edition",
+   "url": "https://archive.org/details/dli.ernet.449196"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Picea abies",
+   "url": "https://conifersociety.org/conifers/picea-abies/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Picea sitchensis",
+   "url": "https://conifersociety.org/conifers/picea-sitchensis/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Picea pungens",
+   "url": "https://conifersociety.org/conifers/picea-pungens/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Picea glauca",
+   "url": "https://conifersociety.org/conifers/picea-glauca/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Picea × lutzii",
+   "url": "https://conifersociety.org/conifers/picea-lutzii/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Picea omorika",
+   "url": "https://conifersociety.org/conifers/picea-omorika/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Picea × fennica",
+   "url": "https://conifersociety.org/conifers/picea-fennica/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Picea orientalis",
+   "url": "https://conifersociety.org/conifers/picea-orientalis/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Picea mariana",
+   "url": "https://conifersociety.org/conifers/picea-mariana/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Picea breweriana",
+   "url": "https://conifersociety.org/conifers/picea-breweriana/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Picea rubens",
+   "url": "https://conifersociety.org/conifers/picea-rubens/"
+  },
+  {
+   "name": "American Conifer Society, Conifer Database: Picea morrisonicola",
+   "url": "https://conifersociety.org/conifers/picea-morrisonicola/"
+  }
+ ],
+ "species": {
+  "Picea abies": {
+   "shape": "Single needles, four-sided, 1-2.5 cm; above the twig they overlap and point forward, below they part to both sides",
+   "edge": "Tip blunt to pointed, horny; hardly pricks",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Same dark, often shiny green on all four sides, with only faint pale lines",
+   "fruit": "Hanging cone 9-17 cm, the longest of the common spruces; scales thin, narrowed to a cut-off or toothed tip; falls whole",
+   "flower": "Male purplish red; young female cones green or reddish to violet",
+   "bark": "Thin; reddish brown, in small thin scales",
+   "other": "Twigs orange-brown to reddish, hairless or nearly so, often hanging; buds without resin",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Picea sitchensis": {
+   "shape": "Single needles, flat, 1.5-2.5 cm, standing out all round the twig, stiff",
+   "edge": "Tip a hard, sharp spine that really hurts",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Two sides quite different: bright green on one, two broad silvery-white bands on the other",
+   "fruit": "Hanging cone 5-10 cm, pale straw to light orange-brown; scales thin as paper, longer than wide, with a wavy, jagged tip",
+   "flower": null,
+   "bark": "Grey, then dark purplish or red-brown, in thin loose scales",
+   "other": "Twigs hairless, pale buff to yellowish; old trunks widen at the foot",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Picea pungens": {
+   "shape": "Single needles, four-sided, 1.6-3 cm, stout and stiff, curved, standing out all round the twig",
+   "edge": "Tip a sharp spine; very prickly",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Blue-green to silvery white, sometimes dull green; the same colour on all four sides",
+   "fruit": "Hanging cone 5-12 cm, pale shiny straw-brown; scales thin, bendy, narrowed to a jagged, wavy tip",
+   "flower": "Male red; young female cones pale green or red",
+   "bark": "Brownish grey, thick, deeply furrowed and scaly on old trunks",
+   "other": "Twigs stout, hairless, yellow- to orange-brown; bud scales bent back at the tip",
+   "from": [
+    0,
+    1,
+    4
+   ]
+  },
+  "Picea laxa": {
+   "shape": "Single needles, four-sided, 0.8-2 cm, slightly curved, crowded on the upper side of the twig",
+   "edge": "Tip pointed or bluntish, horny; not very prickly",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Pale blue-green on all sides; crushed needles smell unpleasant, like mice",
+   "fruit": "Hanging cone 2.5-7 cm, slim, pale brown; scales few, thin and bendy, with a rounded, smooth edge",
+   "flower": "Young female cones green or reddish",
+   "bark": "Grey-brown, thin, scaly",
+   "other": "Also called Picea glauca. Twigs slender, usually hairless, greyish to pale brown; bud blunt",
+   "from": [
+    0,
+    1,
+    5
+   ]
+  },
+  "Picea obovata": {
+   "shape": "Single needles, four-sided, 1-1.8 cm; above the twig they point forward, below they part",
+   "edge": "Tip pointed or somewhat blunt",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Deep green, much the same on all four sides",
+   "fruit": "Hanging cone 6-10 cm, shiny brown; scales thin, fan-shaped, with a rounded edge, smooth or finely toothed",
+   "flower": "Young female cones purple",
+   "bark": null,
+   "other": "Twigs brown with tiny hairs. Grades into Picea abies through Picea × fennica",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Picea × lutzii": {
+   "shape": "Single needles, slightly flat but still a little four-sided, standing round the twig",
+   "edge": "Tip sharp, but less painful than in Picea sitchensis",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Clearer white lines on one face, fewer on the two outer faces: between its parents",
+   "fruit": "Hanging cone 3-7 cm, like a shorter Sitka cone with more rounded scales",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of Picea laxa and Picea sitchensis; any mixture of the two can occur",
+   "from": [
+    6
+   ]
+  },
+  "Picea omorika": {
+   "shape": "Single needles, flat, 0.8-2 cm long and about 2 mm wide; above the twig they overlap and point forward, below they part",
+   "edge": "Tip blunt with a tiny point; does not prick",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Two sides quite different: shiny dark green on one, two broad white bands on the other",
+   "fruit": "Hanging cone 3-6 cm, egg-shaped, blue-black to violet when young, then shiny cinnamon-brown; scales stiff, almost round",
+   "flower": "Male light red; young female cones violet",
+   "bark": "Thin, red-brown, coming off in plates",
+   "other": "Very narrow spire: short branches that droop and turn up at the end; twigs brown and hairy",
+   "from": [
+    0,
+    1,
+    7
+   ]
+  },
+  "Picea × fennica": {
+   "shape": "Single needles, four-sided, much like those of its parents Picea abies and Picea obovata",
+   "edge": null,
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Dark green, much the same on all four sides",
+   "fruit": "Hanging cone small, as in Picea obovata; scales rounded with a finely toothed edge, or nearer in shape to those of Picea abies",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of Picea abies and Picea obovata, the common spruce of Finland and northern Russia; the forms blend into each other",
+   "from": [
+    0,
+    1,
+    8
+   ]
+  },
+  "Picea orientalis": {
+   "shape": "Single needles, four-sided, only 6-10 mm, thick, straight, crowded and lying close to the twig above",
+   "edge": "Tip blunt or rounded; does not prick at all",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Very dark, very shiny green, hardly any white to be seen",
+   "fruit": "Hanging cone 6-10 cm, slim, tapering at both ends, violet when young, then brown; scales rounded, smooth-edged",
+   "flower": "Male deep red; young female cones purple",
+   "bark": "Brown, coming off in small thin scales",
+   "other": "Twigs slender, pale brown, thickly covered with short hairs; dense crown",
+   "from": [
+    0,
+    1,
+    9
+   ]
+  },
+  "Picea mariana": {
+   "shape": "Single needles, four-sided, 0.6-1.8 cm, stiff, crowded",
+   "edge": "Tip bluntish, horny; hardly pricks",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Dull blue-green, with whitish lines on all sides, more of them on the upper two",
+   "fruit": "Hanging cone only 2-3.5 cm, egg-shaped, dark purple, then dull grey-brown; scales stiff, finely toothed; stays on the tree for years",
+   "flower": "Young female cones deep purple",
+   "bark": "Reddish to grey-brown, thin, scaly",
+   "other": "Twigs brown with dense short hairs; narrow, often untidy crown",
+   "from": [
+    0,
+    1,
+    10
+   ]
+  },
+  "Picea engelmannii": {
+   "shape": "Single needles, four-sided, 1.5-2.5 cm, slender, bendy, pointing forward",
+   "edge": "Pointed, but the needles bend and feel soft",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Blue-green to grey-green on all sides; crushed needles smell unpleasant",
+   "fruit": "Hanging cone 3.5-7.5 cm, light brown; scales thin, bendy, longer than wide, with a jagged, wavy tip",
+   "flower": "Young female cones green tinged with red",
+   "bark": "Reddish, thin, scaly, resinous",
+   "other": "Twigs pale yellowish with tiny hairs; narrow spire-like crown",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Picea × albertiana": {
+   "shape": "Single needles, four-sided, curved, more or less all round the twig, denser above",
+   "edge": "Tip short and pointed",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough, taller than in Picea laxa",
+   "detail": "Blue-green, with pale lines on all four sides",
+   "fruit": "Hanging cone 2.5-6 cm, shiny brown, shorter and with stiffer scales than in Picea laxa; edge rounded, smooth or wavy",
+   "flower": null,
+   "bark": "Furrowed and grey at the foot, whiter and in squarish plates higher up",
+   "other": "Hybrid of Picea laxa and Picea engelmannii. The dense dwarf cone 'Conica' of gardens belongs here",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Picea breweriana": {
+   "shape": "Single needles, flat, 2-3 cm, standing out all round the hanging twigs",
+   "edge": "Tip blunt; does not prick",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Two sides quite different: shiny dark green on one, white bands on the other",
+   "fruit": "Hanging cone 6-12 cm, narrowed at both ends, purple, then orange-brown; scales rounded, smooth-edged, bent back at last",
+   "flower": "Male brown; young female cones dark red-purple",
+   "bark": "Grey to brown, flaky",
+   "other": "Twigs hang like curtains, thin as whips, often 2 m long; trees under 10-20 years do not hang yet",
+   "from": [
+    0,
+    1,
+    11
+   ]
+  },
+  "Picea jezoensis": {
+   "shape": "Single needles, flat, thin, 1-2 cm; above the twig crowded and overlapping, below parted to both sides",
+   "edge": "Tip a short point; does not prick much",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Two sides quite different: dark green on one, two broad silvery-white bands on the other",
+   "fruit": "Hanging cone 4-7.5 cm, light brown; scales thin, narrow, longer than wide, with a jagged edge",
+   "flower": "Young female cones crimson",
+   "bark": "Grey, in round scales; deeply cracked on old trees",
+   "other": "Twigs hairless and shiny, yellowish to red-brown; buds resinous",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Picea polita": {
+   "shape": "Single needles, four-sided, 1.5-2 cm, very thick and stiff, curved like a sickle, standing out all round the twig",
+   "edge": "Tip a hard spine; very prickly",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Shiny dark green on all sides",
+   "fruit": "Hanging cone 8-10 cm, brown; scales broad and rounded, edge unevenly toothed",
+   "flower": "Young female cones yellowish green",
+   "bark": "Grey, rough, in small irregular flakes",
+   "other": "Twigs stout, hairless, pale yellow to yellow-brown; old bud scales stay as a dark sheath at the foot of each shoot",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Picea smithiana": {
+   "shape": "Single needles, four-sided, thin, curved, 2-4 cm, among the longest of all spruces, all round the twig",
+   "edge": "Tapering to a fine point",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Bright to dark green, the same on all four sides",
+   "fruit": "Hanging cone 10-18 cm, shiny brown; scales broad, rounded, smooth-edged",
+   "flower": "Young female cones bright green",
+   "bark": "Brownish grey, shallow furrows, rounded or squarish scales",
+   "other": "Twigs hang; they are hairless, shiny, grey to pale brown",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Picea alcoquiana": {
+   "shape": "Single needles, four-sided, slightly flat, 1-2 cm, stiff, pointing forward above the twig, parted below",
+   "edge": "Tip a short sharp point",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Dark green; two of the four sides have clear white bands, the other two only faint ones",
+   "fruit": "Hanging cone 6-12 cm, purple, then brown; scales rounded or slightly narrowed, finely toothed",
+   "flower": "Young female cones reddish purple",
+   "bark": "Grey to grey-brown, in thin flakes",
+   "other": "Side twigs hairless, main shoots hairy",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Picea asperata": {
+   "shape": "Single needles, four-sided, 1-1.8 cm, stiff, often curved, standing out all round the twig",
+   "edge": "Tip pointed and prickly",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": null,
+   "fruit": "Hanging cone 8-12 cm, fawn-grey, then chestnut-brown; scales rounded, smooth-edged",
+   "flower": null,
+   "bark": "Grey-brown, rough, peeling in thin irregular flakes",
+   "other": "Twigs pale yellowish brown, deeply grooved, hairless or hairy. Looks like Picea abies at a distance",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Picea koyamae": {
+   "shape": "Single needles, four-sided, slightly flat, 8-12 mm, crowded, stout",
+   "edge": "Tip pointed or blunt",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Dark green, often with a bluish bloom; two sides have clear white bands, the other two faint ones",
+   "fruit": "Hanging cone 4-10 cm, pale brown; scales broad, rounded, very firm, finely toothed",
+   "flower": "Young female cones pale green",
+   "bark": "Grey-brown, in papery flakes",
+   "other": "Twigs red-brown with a slight bloom, almost hairless on the main shoots; buds resinous",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Picea rubens": {
+   "shape": "Single needles, four-sided, 1-1.5 cm, slender, curved and twisted, crowded on the upper side of the twig",
+   "edge": "Tip short-pointed",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Shiny yellowish to dark green, not bluish",
+   "fruit": "Hanging cone 3-5 cm, shiny red-brown; scales stiff, rounded, smooth or finely toothed; falls soon after ripening",
+   "flower": "Young female cones green or purplish green",
+   "bark": "Red-brown, scaly",
+   "other": "Twigs brown and hairy; narrow crown",
+   "from": [
+    0,
+    1,
+    12
+   ]
+  },
+  "Picea glehnii": {
+   "shape": "Single needles, four-sided, slightly flat, 6-12 mm, slender, crowded",
+   "edge": "Tip blunt, or pointed on young trees",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Deep green; two sides have clear white bands, the other two only broken lines",
+   "fruit": "Hanging cone 5-8 cm, violet, then shiny brown; scales almost round, smooth or finely toothed",
+   "flower": "Young female cones violet, rarely green",
+   "bark": "Red- to chocolate-brown, in thin flakes: unlike other spruces",
+   "other": "Twigs red-brown, densely short-haired, often only in the grooves",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Picea likiangensis": {
+   "shape": "Single needles, somewhat flat, four-sided, 0.8-1.5 cm; above the twig they overlap, below they part",
+   "edge": "Tip pointed or blunt",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Two white bands on one side; the other green with one or a few broken white lines",
+   "fruit": "Hanging cone 5-8 cm; scales thin, bendy, longer than wide, with a wavy, jagged edge",
+   "flower": null,
+   "bark": "Grey, thick, deeply furrowed",
+   "other": "Twigs pale yellow to orange- or red-brown, usually more or less hairy",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Picea brachytyla": {
+   "shape": "Single needles, flat, 1-2.4 cm long and 1-1.5 mm wide, overlapping above the twig, parted below",
+   "edge": "Tip bluntish, or with a sharp horny point",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Two sides quite different: green on one, two broad blue-white bands on the other",
+   "fruit": "Hanging cone 6-12 cm, dull brown; scales broad, rounded, smooth-edged, or narrowed and wavy",
+   "flower": "Young female cones greenish, tinged purple",
+   "bark": "Pale grey-brown and smooth, later dark and deeply cracked",
+   "other": "Twigs hang; they are yellow to orange-brown, hairless or slightly hairy",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Picea morrisonicola": {
+   "shape": "Single needles, four-sided, 1-1.5 cm",
+   "edge": "Tip pointed",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": null,
+   "fruit": "Hanging cone 5-7 cm, purplish; scales rounded, smooth-edged",
+   "flower": null,
+   "bark": "Grey-brown, scaly, flaking",
+   "other": "Twigs hairless, brown or yellowish brown",
+   "from": [
+    1,
+    13
+   ]
+  },
+  "Picea schrenkiana": {
+   "shape": "Single needles, bluntly four-sided, 2-3.5 cm, stiff, dense, pointing forward above the twig",
+   "edge": "Tapering to a sharp point",
+   "stalk": "On a small woody peg that stays on the twig and makes bare twigs rough",
+   "detail": "Dull to shiny dark green, the same on all sides",
+   "fruit": "Hanging cone 7-10 cm, dark shiny brown; scales closely overlapping, rounded, smooth or wavy at the edge",
+   "flower": null,
+   "bark": null,
+   "other": "Twigs hang; they are grey, hairless or with a few hairs; often a very narrow crown",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Picea abies",
+   "b": "Abies alba",
+   "differences": [
+    [
+     "shape",
+     "four-sided; rolls between the fingers",
+     "flat, 1.5-3 cm; does not roll"
+    ],
+    [
+     "edge",
+     "tip pointed or bluntly horny, one point",
+     "tip rounded with a small notch"
+    ],
+    [
+     "stalk",
+     "sits on a woody peg: bare twigs are rough as a rasp",
+     "base like a small round sucker: bare twigs are smooth"
+    ],
+    [
+     "detail",
+     "the same green on all sides",
+     "dark green above, two white bands below"
+    ],
+    [
+     "fruit",
+     "cone hangs and falls whole",
+     "cone stands upright and falls apart on the tree, so no whole cone lies below"
+    ],
+    [
+     "bark",
+     "reddish brown, small scales",
+     "greyish and smooth for long"
+    ]
+   ]
+  },
+  {
+   "a": "Picea abies",
+   "b": "Picea sitchensis",
+   "differences": [
+    [
+     "shape",
+     "four-sided; rolls between the fingers",
+     "flat; does not roll"
+    ],
+    [
+     "edge",
+     "tip blunt to pointed, hardly pricks",
+     "tip a hard spine that hurts"
+    ],
+    [
+     "detail",
+     "the same green on all sides",
+     "green on one side, two silvery-white bands on the other"
+    ],
+    [
+     "fruit",
+     "9-17 cm; scales firm, narrowed to a cut-off tip",
+     "5-10 cm; scales papery, wavy and jagged"
+    ],
+    [
+     "bark",
+     "reddish brown, small scales",
+     "grey to purplish brown, loose thin plates"
+    ],
+    [
+     "twig",
+     "orange-brown to reddish",
+     "pale buff to yellowish"
+    ]
+   ]
+  },
+  {
+   "a": "Picea abies",
+   "b": "Picea obovata",
+   "differences": [
+    [
+     "shape",
+     "1-2.5 cm",
+     "1-1.8 cm"
+    ],
+    [
+     "fruit",
+     "9-17 cm; scales narrowed to a cut-off or toothed tip",
+     "6-10 cm; scales evenly rounded"
+    ],
+    [
+     "twig",
+     "hairless or nearly so",
+     "with tiny hairs"
+    ]
+   ]
+  },
+  {
+   "a": "Picea abies",
+   "b": "Picea orientalis",
+   "differences": [
+    [
+     "shape",
+     "1-2.5 cm",
+     "only 6-10 mm, lying close to the twig"
+    ],
+    [
+     "edge",
+     "blunt to pointed",
+     "always blunt or rounded"
+    ],
+    [
+     "detail",
+     "dark green, often shiny",
+     "very dark, very shiny green"
+    ],
+    [
+     "fruit",
+     "9-17 cm; scales cut off or toothed at the tip",
+     "6-10 cm, slim; scales rounded, smooth-edged"
+    ],
+    [
+     "twig",
+     "hairless or nearly so",
+     "densely short-haired"
+    ]
+   ]
+  },
+  {
+   "a": "Picea abies",
+   "b": "Picea omorika",
+   "differences": [
+    [
+     "shape",
+     "four-sided; rolls between the fingers",
+     "flat; does not roll"
+    ],
+    [
+     "detail",
+     "the same green on all sides",
+     "dark green on one side, two broad white bands on the other"
+    ],
+    [
+     "fruit",
+     "9-17 cm, long cylinder",
+     "3-6 cm, egg-shaped"
+    ],
+    [
+     "habit",
+     "broad cone",
+     "very narrow spire"
+    ]
+   ]
+  },
+  {
+   "a": "Picea abies",
+   "b": "Picea pungens",
+   "differences": [
+    [
+     "shape",
+     "1-2.5 cm, mostly pointing forward",
+     "1.6-3 cm, stout, standing out all round the twig"
+    ],
+    [
+     "edge",
+     "hardly pricks",
+     "sharp spine, very prickly"
+    ],
+    [
+     "detail",
+     "dark green",
+     "blue-green to silvery, rarely dull green"
+    ],
+    [
+     "fruit",
+     "9-17 cm; scales firm",
+     "5-12 cm, straw-coloured; scales bendy, wavy and jagged"
+    ]
+   ]
+  },
+  {
+   "a": "Picea abies",
+   "b": "Picea × fennica",
+   "differences": [
+    [
+     "fruit",
+     "9-17 cm; scales narrowed to a cut-off or toothed tip",
+     "small, as in Picea obovata; scales more rounded, finely toothed"
+    ]
+   ]
+  },
+  {
+   "a": "Picea abies",
+   "b": "Pseudotsuga menziesii",
+   "differences": [
+    [
+     "shape",
+     "four-sided; rolls between the fingers",
+     "flat, soft; does not roll"
+    ],
+    [
+     "edge",
+     "blunt to pointed, stiff",
+     "blunt or pointed, soft"
+    ],
+    [
+     "stalk",
+     "on a woody peg: bare twigs are rough",
+     "narrow short stalk: bare twigs are almost smooth"
+    ],
+    [
+     "fruit",
+     "9-17 cm, nothing sticks out between the scales",
+     "three-pointed tongues stick out between the scales"
+    ],
+    [
+     "bark",
+     "small thin scales",
+     "thick and corky, deeply cracked when old"
+    ]
+   ]
+  },
+  {
+   "a": "Picea abies",
+   "b": "Picea asperata",
+   "differences": [
+    [
+     "shape",
+     "1-2.5 cm, parted below the twig",
+     "1-1.8 cm, standing out all round the twig"
+    ],
+    [
+     "edge",
+     "hardly pricks",
+     "stiff and prickly"
+    ],
+    [
+     "fruit",
+     "9-17 cm; scales cut off or toothed",
+     "8-12 cm, fawn-grey at first; scales rounded, smooth-edged"
+    ],
+    [
+     "bark",
+     "small thin scales",
+     "peels in thin irregular flakes"
+    ]
+   ]
+  },
+  {
+   "a": "Picea obovata",
+   "b": "Picea × fennica",
+   "differences": [
+    [
+     "fruit",
+     "scales rounded, edge usually smooth",
+     "scales rounded and finely toothed, or nearer in shape to Picea abies"
+    ]
+   ]
+  },
+  {
+   "a": "Picea sitchensis",
+   "b": "Picea × lutzii",
+   "differences": [
+    [
+     "shape",
+     "clearly flat",
+     "only slightly flat, still a little four-sided"
+    ],
+    [
+     "edge",
+     "a spine that hurts",
+     "sharp, but less painful"
+    ],
+    [
+     "detail",
+     "bright green side almost without white lines",
+     "some white lines on the green side too"
+    ],
+    [
+     "fruit",
+     "5-10 cm; scales longer than wide",
+     "3-7 cm; scales more rounded"
+    ]
+   ]
+  },
+  {
+   "a": "Picea sitchensis",
+   "b": "Picea jezoensis",
+   "differences": [
+    [
+     "shape",
+     "1.5-2.5 cm, standing out all round the twig",
+     "1-2 cm, overlapping above the twig, parted below"
+    ],
+    [
+     "edge",
+     "a hard spine that hurts",
+     "a short point that hardly pricks"
+    ],
+    [
+     "fruit",
+     "5-10 cm",
+     "4-7.5 cm, crimson when young"
+    ]
+   ]
+  },
+  {
+   "a": "Picea sitchensis",
+   "b": "Picea omorika",
+   "differences": [
+    [
+     "shape",
+     "1.5-2.5 cm, standing out all round the twig",
+     "0.8-2 cm, overlapping above the twig, parted below"
+    ],
+    [
+     "edge",
+     "a hard spine that hurts",
+     "blunt with a tiny point"
+    ],
+    [
+     "fruit",
+     "5-10 cm, pale; scales papery, jagged",
+     "3-6 cm, egg-shaped, shiny brown; scales stiff, almost round"
+    ],
+    [
+     "twig",
+     "hairless",
+     "hairy"
+    ],
+    [
+     "habit",
+     "broad, open cone",
+     "very narrow spire"
+    ]
+   ]
+  },
+  {
+   "a": "Picea sitchensis",
+   "b": "Picea pungens",
+   "differences": [
+    [
+     "shape",
+     "flat; does not roll between the fingers",
+     "four-sided; rolls between the fingers"
+    ],
+    [
+     "detail",
+     "green on one side, silvery bands on the other",
+     "the same blue-green or silvery colour on all sides"
+    ],
+    [
+     "fruit",
+     "scales papery, falls soon after ripening",
+     "scales thin but tough, often on the tree until the next autumn"
+    ],
+    [
+     "bark",
+     "thin loose scales",
+     "thick and deeply furrowed when old"
+    ]
+   ]
+  },
+  {
+   "a": "Picea sitchensis",
+   "b": "Pseudotsuga menziesii",
+   "differences": [
+    [
+     "edge",
+     "a hard spine that hurts",
+     "soft, does not prick"
+    ],
+    [
+     "stalk",
+     "on a woody peg: bare twigs are rough",
+     "narrow short stalk: bare twigs are almost smooth"
+    ],
+    [
+     "fruit",
+     "nothing sticks out between the papery scales",
+     "three-pointed tongues stick out between the scales"
+    ],
+    [
+     "bark",
+     "thin loose scales",
+     "thick and corky, deeply cracked when old"
+    ]
+   ]
+  },
+  {
+   "a": "Picea pungens",
+   "b": "Abies concolor",
+   "differences": [
+    [
+     "shape",
+     "four-sided, stiff; rolls between the fingers",
+     "flat, bendy; does not roll"
+    ],
+    [
+     "edge",
+     "sharp spine, very prickly",
+     "blunt, does not prick"
+    ],
+    [
+     "stalk",
+     "on a woody peg: bare twigs are rough",
+     "base like a small round sucker: bare twigs are smooth"
+    ],
+    [
+     "fruit",
+     "hangs and falls whole",
+     "stands upright and falls apart on the tree"
+    ]
+   ]
+  },
+  {
+   "a": "Picea pungens",
+   "b": "Picea engelmannii",
+   "differences": [
+    [
+     "shape",
+     "stout and stiff, standing out all round the twig",
+     "slender and bendy, pointing forward"
+    ],
+    [
+     "edge",
+     "very prickly",
+     "feels soft"
+    ],
+    [
+     "fruit",
+     "5-12 cm",
+     "3.5-7.5 cm"
+    ],
+    [
+     "twig",
+     "hairless, stout",
+     "with tiny hairs"
+    ]
+   ]
+  },
+  {
+   "a": "Picea pungens",
+   "b": "Picea laxa",
+   "differences": [
+    [
+     "shape",
+     "1.6-3 cm, stout",
+     "0.8-2 cm, slender"
+    ],
+    [
+     "edge",
+     "sharp spine, very prickly",
+     "not very prickly"
+    ],
+    [
+     "fruit",
+     "5-12 cm; scales narrowed to a wavy, jagged tip",
+     "2.5-7 cm; scales rounded, smooth-edged"
+    ]
+   ]
+  },
+  {
+   "a": "Picea pungens",
+   "b": "Picea polita",
+   "differences": [
+    [
+     "shape",
+     "1.6-3 cm",
+     "1.5-2 cm, very thick, sickle-shaped"
+    ],
+    [
+     "detail",
+     "blue-green to silvery, rarely dull green",
+     "shiny dark green"
+    ],
+    [
+     "fruit",
+     "scales thin, bendy, narrowed",
+     "scales broad and rounded, edge toothed"
+    ]
+   ]
+  },
+  {
+   "a": "Picea laxa",
+   "b": "Picea engelmannii",
+   "differences": [
+    [
+     "shape",
+     "0.8-2 cm",
+     "1.5-2.5 cm, bendy and soft"
+    ],
+    [
+     "fruit",
+     "scales rounded, smooth-edged",
+     "scales longer than wide, jagged at the tip"
+    ],
+    [
+     "twig",
+     "usually hairless",
+     "with tiny hairs"
+    ]
+   ]
+  },
+  {
+   "a": "Picea laxa",
+   "b": "Picea × albertiana",
+   "differences": [
+    [
+     "stalk",
+     "pegs of the needles low",
+     "pegs of the needles taller"
+    ],
+    [
+     "fruit",
+     "scales thin and bendy",
+     "cone shorter, scales stiffer"
+    ]
+   ]
+  },
+  {
+   "a": "Picea laxa",
+   "b": "Picea mariana",
+   "differences": [
+    [
+     "shape",
+     "0.8-2 cm",
+     "0.6-1.8 cm"
+    ],
+    [
+     "detail",
+     "pale blue-green; smells unpleasant when crushed",
+     "dull, darker blue-green"
+    ],
+    [
+     "fruit",
+     "2.5-7 cm, slim, pale; scales bendy; soon falls",
+     "2-3.5 cm, egg-shaped; scales stiff; stays for years"
+    ],
+    [
+     "twig",
+     "usually hairless",
+     "densely short-haired"
+    ]
+   ]
+  },
+  {
+   "a": "Picea laxa",
+   "b": "Picea × lutzii",
+   "differences": [
+    [
+     "shape",
+     "four-sided",
+     "slightly flat"
+    ],
+    [
+     "edge",
+     "not very prickly",
+     "sharp"
+    ],
+    [
+     "detail",
+     "much the same colour on all sides",
+     "whiter on one face"
+    ],
+    [
+     "fruit",
+     "scales rounded, smooth-edged",
+     "scales a little jagged, more like Picea sitchensis"
+    ]
+   ]
+  },
+  {
+   "a": "Picea omorika",
+   "b": "Picea jezoensis",
+   "differences": [
+    [
+     "edge",
+     "blunt with a tiny point",
+     "short-pointed"
+    ],
+    [
+     "fruit",
+     "egg-shaped; scales stiff, almost round",
+     "cylindrical; scales thin, narrow, jagged"
+    ],
+    [
+     "twig",
+     "brown and hairy",
+     "yellowish to red-brown, hairless, shiny"
+    ],
+    [
+     "habit",
+     "very narrow spire",
+     "broader cone"
+    ]
+   ]
+  },
+  {
+   "a": "Picea omorika",
+   "b": "Picea breweriana",
+   "differences": [
+    [
+     "shape",
+     "0.8-2 cm, parted below the twig",
+     "2-3 cm, standing out all round the twig"
+    ],
+    [
+     "fruit",
+     "3-6 cm, egg-shaped",
+     "6-12 cm, narrowed at both ends"
+    ],
+    [
+     "habit",
+     "narrow spire, side twigs short",
+     "twigs hang like long curtains, but not yet on young trees"
+    ]
+   ]
+  },
+  {
+   "a": "Picea omorika",
+   "b": "Picea brachytyla",
+   "differences": [
+    [
+     "shape",
+     "about 2 mm wide",
+     "1-1.5 mm wide"
+    ],
+    [
+     "fruit",
+     "3-6 cm, egg-shaped",
+     "6-12 cm, cylindrical"
+    ],
+    [
+     "habit",
+     "narrow spire with short branches",
+     "long spreading branches, hanging twigs"
+    ]
+   ]
+  },
+  {
+   "a": "Picea jezoensis",
+   "b": "Picea brachytyla",
+   "differences": [
+    [
+     "fruit",
+     "4-7.5 cm; scales narrow, jagged",
+     "6-12 cm; scales mostly broad, rounded"
+    ],
+    [
+     "habit",
+     "twigs do not hang",
+     "twigs hang"
+    ]
+   ]
+  },
+  {
+   "a": "Picea orientalis",
+   "b": "Picea glehnii",
+   "differences": [
+    [
+     "detail",
+     "very shiny green on all sides",
+     "two sides with clear white bands"
+    ],
+    [
+     "fruit",
+     "6-10 cm, slim",
+     "5-8 cm"
+    ],
+    [
+     "bark",
+     "brown, small scales",
+     "red- to chocolate-brown, thin flakes"
+    ]
+   ]
+  },
+  {
+   "a": "Picea mariana",
+   "b": "Picea rubens",
+   "differences": [
+    [
+     "detail",
+     "dull blue-green",
+     "shiny yellowish to dark green"
+    ],
+    [
+     "fruit",
+     "2-3.5 cm, dull grey-brown; stays for years",
+     "3-5 cm, shiny red-brown; falls soon"
+    ]
+   ]
+  },
+  {
+   "a": "Picea abies",
+   "b": "Picea rubens",
+   "differences": [
+    [
+     "shape",
+     "1-2.5 cm",
+     "1-1.5 cm, curved and twisted"
+    ],
+    [
+     "fruit",
+     "9-17 cm",
+     "3-5 cm"
+    ],
+    [
+     "twig",
+     "hairless or nearly so",
+     "hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Picea smithiana",
+   "b": "Picea schrenkiana",
+   "differences": [
+    [
+     "shape",
+     "2-4 cm, thin and curved",
+     "2-3.5 cm, stiff and denser"
+    ],
+    [
+     "fruit",
+     "10-18 cm",
+     "7-10 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Picea smithiana",
+   "b": "Picea breweriana",
+   "differences": [
+    [
+     "shape",
+     "four-sided; rolls between the fingers",
+     "flat; does not roll"
+    ],
+    [
+     "edge",
+     "fine sharp point",
+     "blunt"
+    ],
+    [
+     "detail",
+     "the same green on all sides",
+     "green on one side, white bands on the other"
+    ],
+    [
+     "fruit",
+     "10-18 cm",
+     "6-12 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Picea alcoquiana",
+   "b": "Picea koyamae",
+   "differences": [
+    [
+     "shape",
+     "1-2 cm",
+     "8-12 mm"
+    ],
+    [
+     "fruit",
+     "purple when young",
+     "pale green when young"
+    ]
+   ]
+  },
+  {
+   "a": "Picea glehnii",
+   "b": "Picea koyamae",
+   "differences": [
+    [
+     "fruit",
+     "5-8 cm, violet when young",
+     "4-10 cm, pale green when young"
+    ],
+    [
+     "bark",
+     "red- to chocolate-brown",
+     "grey-brown"
+    ],
+    [
+     "twig",
+     "densely short-haired",
+     "almost hairless on the main shoots"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Needles flat: they do not roll between the fingers; one side green, the other with two clear white or silvery bands",
+    "2"
+   ],
+   [
+    "shape",
+    "Needles four-sided, or nearly: they roll between the fingers; no side is plain green against a white one",
+    "8"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Tip of the needle a hard, sharp point that hurts",
+    "3"
+   ],
+   [
+    "edge",
+    "Tip of the needle blunt or with a short point that hardly pricks",
+    "4"
+   ]
+  ],
+  "3": [
+   [
+    "detail",
+    "Green side of the needle without white lines, or with a trace; needles clearly flat; cones 5-10 cm",
+    [
+     "Picea sitchensis"
+    ]
+   ],
+   [
+    "detail",
+    "Some white lines on the green side too; needles only slightly flat; cones 3-7 cm",
+    [
+     "Picea × lutzii"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Needles 2-3 cm, standing out all round the twig; twigs of older trees hang like long curtains",
+    [
+     "Picea breweriana"
+    ]
+   ],
+   [
+    "shape",
+    "Needles mostly under 2 cm, parted to both sides below the twig",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Green side of the needle with one or a few broken white lines",
+    [
+     "Picea likiangensis"
+    ]
+   ],
+   [
+    "detail",
+    "Green side of the needle plain green",
+    "6"
+   ]
+  ],
+  "6": [
+   [
+    "fruit",
+    "Cone egg-shaped, 3-6 cm, with stiff, almost round scales; twigs hairy; crown a very narrow spire",
+    [
+     "Picea omorika"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone cylindrical, 4-12 cm; twigs hairless or almost so; crown broader",
+    "7"
+   ]
+  ],
+  "7": [
+   [
+    "fruit",
+    "Cone 4-7.5 cm; scales thin, narrow, jagged at the edge",
+    [
+     "Picea jezoensis"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone 6-12 cm; scales mostly broad and rounded; twigs hang",
+    [
+     "Picea brachytyla"
+    ]
+   ]
+  ],
+  "8": [
+   [
+    "edge",
+    "Needles stiff with a sharp tip that hurts, standing out all round the twig",
+    "9"
+   ],
+   [
+    "edge",
+    "Needles blunt or pointed, but they hardly prick, or they bend",
+    "13"
+   ]
+  ],
+  "9": [
+   [
+    "shape",
+    "Needles mostly 2-3.5 cm",
+    "10"
+   ],
+   [
+    "shape",
+    "Needles 1-2 cm",
+    "11"
+   ]
+  ],
+  "10": [
+   [
+    "detail",
+    "Needles stout, usually bluish or silvery; twigs stout, yellow- to orange-brown",
+    [
+     "Picea pungens"
+    ]
+   ],
+   [
+    "detail",
+    "Needles dark green, dense; twigs grey and hanging",
+    [
+     "Picea schrenkiana"
+    ]
+   ]
+  ],
+  "11": [
+   [
+    "shape",
+    "Needles very thick, curved like a sickle, shiny dark green; edge of the cone scales toothed",
+    [
+     "Picea polita"
+    ]
+   ],
+   [
+    "shape",
+    "Needles slimmer, straight or a little curved; if there are cones, their scales have a smooth edge",
+    "12"
+   ]
+  ],
+  "12": [
+   [
+    "detail",
+    "Needles four-sided, with much the same colour on all sides; cones 8-12 cm",
+    [
+     "Picea asperata"
+    ]
+   ],
+   [
+    "detail",
+    "Needles slightly flat, whiter on one face; cones 3-7 cm",
+    [
+     "Picea × lutzii"
+    ]
+   ]
+  ],
+  "13": [
+   [
+    "shape",
+    "Needles long and slender, mostly 2-4 cm; twigs hang and are greyish",
+    "14"
+   ],
+   [
+    "shape",
+    "Needles mostly 1-2.5 cm",
+    "15"
+   ]
+  ],
+  "14": [
+   [
+    "fruit",
+    "Cone 10-18 cm; needles thin and curved",
+    [
+     "Picea smithiana"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone 7-10 cm; needles stiff and dense",
+    [
+     "Picea schrenkiana"
+    ]
+   ]
+  ],
+  "15": [
+   [
+    "shape",
+    "Needles very short, mostly 6-12 mm",
+    "16"
+   ],
+   [
+    "shape",
+    "Needles mostly longer than 12 mm",
+    "20"
+   ]
+  ],
+  "16": [
+   [
+    "detail",
+    "Needles very shiny dark green on all sides, blunt, lying close to the twig",
+    [
+     "Picea orientalis"
+    ]
+   ],
+   [
+    "detail",
+    "Needles with clear white lines or bands on at least two sides",
+    "17"
+   ]
+  ],
+  "17": [
+   [
+    "fruit",
+    "Cone egg-shaped, 2-3.5 cm, stays on the tree for years; needles dull blue-green",
+    [
+     "Picea mariana"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone cylindrical, 2.5-10 cm, falls sooner",
+    "18"
+   ]
+  ],
+  "18": [
+   [
+    "detail",
+    "Needles pale blue-green, much the same on all sides; crushed they smell unpleasant",
+    [
+     "Picea laxa",
+     "Picea × albertiana"
+    ]
+   ],
+   [
+    "detail",
+    "Needles dark green, two sides clearly whiter than the other two",
+    "19"
+   ]
+  ],
+  "19": [
+   [
+    "bark",
+    "Bark red- to chocolate-brown in thin flakes; twigs densely short-haired, at least in the grooves",
+    [
+     "Picea glehnii"
+    ]
+   ],
+   [
+    "bark",
+    "Bark grey-brown in papery flakes; main shoots almost hairless",
+    [
+     "Picea koyamae"
+    ]
+   ]
+  ],
+  "20": [
+   [
+    "detail",
+    "Needles bluish or grey-green; crushed they often smell unpleasant",
+    "21"
+   ],
+   [
+    "detail",
+    "Needles plain green, or green with white bands on two sides; not bluish",
+    "23"
+   ]
+  ],
+  "21": [
+   [
+    "fruit",
+    "Cone egg-shaped, 2-3.5 cm, stays on the tree for years; scales stiff",
+    [
+     "Picea mariana"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone longer and slimmer, 2.5-7.5 cm; scales thin",
+    "22"
+   ]
+  ],
+  "22": [
+   [
+    "fruit",
+    "Cone scales longer than wide, with a jagged, wavy tip; needles soft and bendy",
+    [
+     "Picea engelmannii"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone scales rounded, with a smooth or slightly wavy edge",
+    [
+     "Picea laxa",
+     "Picea × albertiana"
+    ]
+   ]
+  ],
+  "23": [
+   [
+    "detail",
+    "Two of the four sides of the needle clearly whiter than the other two",
+    "24"
+   ],
+   [
+    "detail",
+    "All four sides of the needle much the same green",
+    "25"
+   ]
+  ],
+  "24": [
+   [
+    "fruit",
+    "Cone scales firm, rounded, almost even at the edge; cone 6-12 cm",
+    [
+     "Picea alcoquiana"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone scales thin and bendy, wavy and jagged at the edge; cone 5-8 cm",
+    [
+     "Picea likiangensis"
+    ]
+   ]
+  ],
+  "25": [
+   [
+    "fruit",
+    "Cone 9-17 cm; scales narrowed to a cut-off or toothed tip",
+    [
+     "Picea abies"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone at most 10 cm; scales rounded",
+    "26"
+   ]
+  ],
+  "26": [
+   [
+    "fruit",
+    "Cone 3-5 cm; needles curved and twisted, shiny yellowish to dark green",
+    [
+     "Picea rubens"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone 5-10 cm",
+    "27"
+   ]
+  ],
+  "27": [
+   [
+    "twig",
+    "Twigs with tiny hairs",
+    [
+     "Picea obovata",
+     "Picea × fennica"
+    ]
+   ],
+   [
+    "twig",
+    "Twigs hairless",
+    [
+     "Picea morrisonicola"
+    ]
+   ]
+  ]
+ }
+}

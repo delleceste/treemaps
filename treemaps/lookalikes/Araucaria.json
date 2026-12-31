@@ -1,0 +1,333 @@
+{
+ "genus": "Araucaria",
+ "note": "Leaves differ much between young and old trees and between low and high branches: compare twigs of the same age. Only Araucaria araucana is common north of the Alps; the others grow outdoors only where frost is light. Araucaria heterophylla and Araucaria columnaris are often sold under each other's name.",
+ "sources": [
+  {
+   "name": "Dallimore & Jackson, A Handbook of Coniferae including Ginkgoaceae, 3rd edition",
+   "url": "https://archive.org/details/dli.ernet.449196"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Araucaria, with key",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=gn&name=Araucaria"
+  }
+ ],
+ "species": {
+  "Araucaria araucana": {
+   "shape": "Broad, flat, lance- to egg-shaped scales 2.5-5 cm, spirally set and overlapping all round so that they hide the branch",
+   "edge": "Smooth, thickened edge; tip a sharp spine",
+   "stalk": "No stalk: the broad base clasps the branch",
+   "detail": "Very stiff, shiny dark green on both sides; stay on branches and even the trunk for 10-15 years",
+   "fruit": "Round cone 10-18 cm, brown; long bent-back points on the scales; falls apart when ripe; seeds 2.5-4 cm",
+   "flower": "Male catkins upright, 8-12 cm long; usually male and female trees",
+   "bark": "Thick, resinous, with ring-like folds",
+   "other": "Branches in regular rings around the trunk. The only one that stands hard frost",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Araucaria heterophylla": {
+   "shape": "Two kinds: soft, curved, needle-like leaves on young and side twigs; dense, broad, overlapping scales on old ones",
+   "edge": "Tip of the scales curved in, horny",
+   "stalk": "No stalk: the base runs down the twig",
+   "detail": "Bright green; young twigs soft to the hand, in flat, regular sprays",
+   "fruit": "Cone 8-10 cm, often wider than long, with flat triangular points",
+   "flower": null,
+   "bark": "Peels in thin flakes",
+   "other": "Open, very regular pyramid with flat tiers of branches; common in pots and in Mediterranean seaside towns",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Araucaria cunninghamii": {
+   "shape": "Two kinds: straight, spreading, needle- to lance-shaped leaves on young and side twigs; short, crowded, curved scales on old ones",
+   "edge": "Smooth edge; tip sharp",
+   "stalk": "No stalk: the base runs down the twig",
+   "detail": "Green or bluish; keeled",
+   "fruit": "Cone egg-shaped, about 10 cm long and 8 cm wide, with stiff bent-back points",
+   "flower": "Male catkins 5-7.5 cm long",
+   "bark": "Rough, in horizontal hoops, peeling in thin layers",
+   "other": "Twigs crowded in dense tufts at the ends of long branches",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Araucaria columnaris": {
+   "shape": "Two kinds: small triangular pointed leaves on young twigs; broad scales on old ones, closely overlapping",
+   "edge": "Tip of the scales curved in",
+   "stalk": "No stalk: the base runs down the twig",
+   "detail": "The old twigs look like neatly plaited cords",
+   "fruit": "Cone oval, up to 15 cm long and 11 cm wide, with thin stiff points on the scales",
+   "flower": "Male catkins 2.5-6 cm long",
+   "bark": "Peels in thin papery strips",
+   "other": "Very narrow, column-like crown; twigs long, slender, whip-like",
+   "from": [
+    0
+   ]
+  },
+  "Araucaria bidwillii": {
+   "shape": "Flat, lance-shaped leaves up to 5 cm on side twigs, loosely set; shorter, denser, curved ones high in the crown and on cone twigs",
+   "edge": "Smooth edge; tip a long, stiff, sharp point",
+   "stalk": "No stalk",
+   "detail": "Dark green, stiff, but less rigid than in Araucaria araucana",
+   "fruit": "Huge oval cone, up to 30 cm long and 23 cm wide and some kilograms heavy; seeds 5-6 cm",
+   "flower": "Male catkins up to 15-18 cm long",
+   "bark": "Thick, resinous, peeling in thin layers",
+   "other": "Side twigs long and hanging. Heavy falling cones are dangerous",
+   "from": [
+    0
+   ]
+  },
+  "Araucaria angustifolia": {
+   "shape": "Flat, lance-shaped leaves 4-6 cm long, loosely set, sometimes as if in pairs; shorter and denser on cone twigs",
+   "edge": "Smooth edge; tip long and sharp",
+   "stalk": "No stalk",
+   "detail": "Green or bluish, leathery, softer than in Araucaria araucana",
+   "fruit": "Cone wider than long, about 13 cm high and 17 cm wide, with stiff bent-back points; seeds up to 5 cm",
+   "flower": "Male catkins 7.5-10 cm long",
+   "bark": null,
+   "other": "Old trees have a bare trunk and a flat crown like a candelabra, with leaves in tufts at the branch ends",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Araucaria araucana",
+   "b": "Araucaria bidwillii",
+   "differences": [
+    [
+     "shape",
+     "broad, densely overlapping, hiding the branch",
+     "narrower and loosely set on side twigs"
+    ],
+    [
+     "detail",
+     "very rigid; all leaves much alike",
+     "less rigid; leaves of different lengths on one tree"
+    ],
+    [
+     "fruit",
+     "10-18 cm",
+     "up to 30 cm long, very heavy"
+    ],
+    [
+     "habit",
+     "side twigs few, thick as ropes",
+     "side twigs long and hanging"
+    ]
+   ]
+  },
+  {
+   "a": "Araucaria araucana",
+   "b": "Araucaria angustifolia",
+   "differences": [
+    [
+     "shape",
+     "broad, densely overlapping, hiding the branch",
+     "narrower, loosely set, sometimes as if in pairs"
+    ],
+    [
+     "detail",
+     "very rigid, shiny dark green",
+     "softer, green or bluish"
+    ],
+    [
+     "fruit",
+     "about as wide as long",
+     "wider than long"
+    ],
+    [
+     "habit",
+     "branches down to the ground for long",
+     "old trees flat-topped like a candelabra"
+    ]
+   ]
+  },
+  {
+   "a": "Araucaria bidwillii",
+   "b": "Araucaria angustifolia",
+   "differences": [
+    [
+     "shape",
+     "up to 5 cm",
+     "4-6 cm, sometimes as if in pairs"
+    ],
+    [
+     "fruit",
+     "up to 30 cm long, longer than wide",
+     "about 13 cm high and 17 cm wide"
+    ],
+    [
+     "habit",
+     "side twigs long and hanging",
+     "twigs in tufts at the branch ends, flat top"
+    ]
+   ]
+  },
+  {
+   "a": "Araucaria heterophylla",
+   "b": "Araucaria columnaris",
+   "differences": [
+    [
+     "shape",
+     "leaves coarser",
+     "leaves smaller and denser"
+    ],
+    [
+     "detail",
+     "twigs soft and feathery",
+     "old twigs like plaited cords"
+    ],
+    [
+     "fruit",
+     "8-10 cm, often wider than long",
+     "up to 15 cm, longer than wide"
+    ],
+    [
+     "bark",
+     "peels in thin flakes",
+     "peels in papery strips"
+    ],
+    [
+     "habit",
+     "open regular pyramid with flat tiers",
+     "narrow column"
+    ]
+   ]
+  },
+  {
+   "a": "Araucaria heterophylla",
+   "b": "Araucaria cunninghamii",
+   "differences": [
+    [
+     "shape",
+     "young leaves soft and curved in",
+     "young leaves straight and spreading"
+    ],
+    [
+     "edge",
+     "tip hardly pricks",
+     "tip sharp"
+    ],
+    [
+     "fruit",
+     "often wider than long",
+     "egg-shaped, about 10 cm long"
+    ],
+    [
+     "bark",
+     "peels in thin flakes",
+     "rough horizontal hoops"
+    ],
+    [
+     "habit",
+     "twigs in flat, regular sprays",
+     "twigs in tufts at the branch ends"
+    ]
+   ]
+  },
+  {
+   "a": "Araucaria araucana",
+   "b": "Araucaria heterophylla",
+   "differences": [
+    [
+     "shape",
+     "broad flat scales 2.5-5 cm",
+     "small needles or scales, about 1 cm"
+    ],
+    [
+     "edge",
+     "tip a sharp spine",
+     "soft"
+    ],
+    [
+     "fruit",
+     "round, 10-18 cm",
+     "8-10 cm, often wider than long"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves broad and flat, lance- to egg-shaped, mostly 2.5-6 cm",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaves small, needle- or scale-like, under 2 cm",
+    "4"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves all alike, very stiff, overlapping all round so that they hide the branch",
+    [
+     "Araucaria araucana"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves of side twigs narrower, loosely set, so that the twig can be seen",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "fruit",
+    "Cone very large, up to 30 cm, longer than wide; side twigs long and hanging",
+    [
+     "Araucaria bidwillii"
+    ]
+   ],
+   [
+    "fruit",
+    "Cone about 13 cm high and 17 cm wide; twigs in tufts at the branch ends, old trees flat-topped",
+    [
+     "Araucaria angustifolia"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Leaves of young twigs straight, spreading and sharp; twigs in tufts at the branch ends; bark in horizontal hoops",
+    [
+     "Araucaria cunninghamii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves curved inward; twigs in regular sprays or like cords; bark without clear hoops",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Twigs soft and feathery; crown an open, regular pyramid with flat tiers",
+    [
+     "Araucaria heterophylla"
+    ]
+   ],
+   [
+    "detail",
+    "Older twigs like neatly plaited cords; crown a narrow column",
+    [
+     "Araucaria columnaris"
+    ]
+   ]
+  ]
+ }
+}
