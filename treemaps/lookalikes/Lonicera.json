@@ -1,0 +1,352 @@
+{
+ "genus": "Lonicera",
+ "note": "Shrub honeysuckles have smooth-edged leaves in opposite pairs and two-lipped flowers in pairs, followed by paired berries. Old twigs of L. maackii, L. tatarica, L. xylosteum and L. korolkowii are hollow, and bark peels in fibres. Garden hybrids are common.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy02bean"
+  },
+  {
+   "name": "EcuRed: Lonicera arborea",
+   "url": "https://www.ecured.cu/Lonicera_arborea"
+  }
+ ],
+ "species": {
+  "Lonicera maackii": {
+   "shape": "Simple, oval to lance-shaped, 4-8 cm, with a long, slender tip, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "3-5 mm, downy",
+   "detail": "Dark green; hairs mostly on the veins on both sides; tapers into the stalk",
+   "fruit": "Round, dark red, in pairs on very short stalks, September-October",
+   "flower": "White, then yellowish, fragrant, up to 2 cm, in dense rows on top of the branches, May-June",
+   "bark": null,
+   "other": "Tall, wide shrub up to 5 m, keeps its leaves until late in autumn",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Lonicera arborea": {
+   "shape": "Simple, oval, mostly pointed, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "2.5-5 mm (rarely up to 8)",
+   "detail": "Upper side hairless when grown, paler and hairy below; small flaps of skin in the vein corners",
+   "fruit": null,
+   "flower": "In pairs, almost without a common stalk",
+   "bark": "Fibrous, greyish, peels easily",
+   "other": "Shrub or small tree of 3-5 m; young branches hollow; mountains of southern Spain and north-west Africa",
+   "from": [
+    2
+   ]
+  },
+  "Lonicera korolkowii": {
+   "shape": "Simple, oval, only 1-2.5 cm, short point, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "3-6 mm",
+   "detail": "Bluish green, usually finely downy on both sides",
+   "fruit": "Bright red, in pairs",
+   "flower": "Pink, rarely white, about 1.5 cm, in pairs on stalks of 1-2.5 cm, May-June",
+   "bark": null,
+   "other": "Spreading shrub up to 4 m with downy twigs",
+   "from": [
+    0
+   ]
+  },
+  "Lonicera ferdinandi": {
+   "shape": "Simple, oval to lance-shaped, 3-5.5 cm (up to 7), drawn-out tip, in opposite pairs",
+   "edge": "Smooth, fringed with hairs",
+   "stalk": "Short",
+   "detail": "Dark green, almost hairless above, stiff hairs along the veins below; base round",
+   "fruit": "Bright red berries in pairs, wrapped in a hairy husk that splits",
+   "flower": "Yellowish, 1.5-2 cm, often bristly outside, with two leaf-like bracts of 1 cm, May-June",
+   "bark": null,
+   "other": "Bristly twigs; strong shoots have discs between the leaf stalks",
+   "from": [
+    0
+   ]
+  },
+  "Lonicera xylosteum": {
+   "shape": "Simple, broadly oval, 3-6 cm, short point, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "3-8 mm",
+   "detail": "Dull or greyish green, soft hairs below, often also above",
+   "fruit": "Round, dark red, glassy, in pairs on a stalk of 1-2 cm",
+   "flower": "Whitish to pale yellow, about 1 cm, downy, in pairs, May-June",
+   "bark": null,
+   "other": "Shrub up to 3 m, common in woods; twigs hollow",
+   "from": [
+    0
+   ]
+  },
+  "Lonicera tatarica": {
+   "shape": "Simple, oval to lance-shaped, 3-6 cm, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "2-6 mm",
+   "detail": "Hairless on both sides; bluish green below; base round or slightly heart-shaped",
+   "fruit": "Round, red (yellow in some garden forms), in pairs",
+   "flower": "Pink to white, 1.5-2 cm, in pairs on thin stalks of 1.5-2 cm, May-June",
+   "bark": "Grey",
+   "other": "Shrub up to 3 m, twigs hairless",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Lonicera xylosteum",
+   "b": "Cornus sanguinea",
+   "differences": [
+    [
+     "shape",
+     "short point, 3-6 cm",
+     "drawn-out tip, 4-8 cm"
+    ],
+    [
+     "detail",
+     "veins weak, joining before the edge",
+     "3-5 pairs of strong veins that curve to the tip"
+    ],
+    [
+     "fruit",
+     "dark red, in pairs",
+     "black, in heads"
+    ],
+    [
+     "flower",
+     "two-lipped, in pairs",
+     "white, four petals, in flat heads"
+    ],
+    [
+     "twig",
+     "hollow, greyish",
+     "full, dark red on the sunny side"
+    ]
+   ]
+  },
+  {
+   "a": "Lonicera arborea",
+   "b": "Lonicera xylosteum",
+   "differences": [
+    [
+     "detail",
+     "upper side hairless when grown",
+     "often downy above too"
+    ],
+    [
+     "flower",
+     "pairs almost without a common stalk",
+     "pairs on a stalk of 1-2 cm"
+    ],
+    [
+     "habit",
+     "may grow into a small tree of 3-5 m",
+     "shrub up to 3 m"
+    ],
+    [
+     "place",
+     "high mountains of southern Spain and north-west Africa",
+     "most of Europe"
+    ]
+   ]
+  },
+  {
+   "a": "Lonicera maackii",
+   "b": "Lonicera xylosteum",
+   "differences": [
+    [
+     "shape",
+     "long, slender tip",
+     "short point"
+    ],
+    [
+     "stalk",
+     "3-5 mm",
+     "3-8 mm"
+    ],
+    [
+     "fruit",
+     "almost without a common stalk",
+     "on a common stalk of 1-2 cm"
+    ],
+    [
+     "flower",
+     "up to 2 cm, in rows on top of the branches",
+     "about 1 cm, here and there"
+    ]
+   ]
+  },
+  {
+   "a": "Lonicera maackii",
+   "b": "Lonicera tatarica",
+   "differences": [
+    [
+     "shape",
+     "long, slender tip, tapered base",
+     "shorter point, base round or slightly heart-shaped"
+    ],
+    [
+     "detail",
+     "hairs on the veins",
+     "hairless"
+    ],
+    [
+     "fruit",
+     "almost without a common stalk",
+     "on a common stalk of 1.5-2 cm"
+    ],
+    [
+     "flower",
+     "white, then yellowish",
+     "pink to white, not turning yellow"
+    ]
+   ]
+  },
+  {
+   "a": "Lonicera xylosteum",
+   "b": "Lonicera tatarica",
+   "differences": [
+    [
+     "detail",
+     "soft hairs below",
+     "hairless"
+    ],
+    [
+     "fruit",
+     "dark red",
+     "red to orange-red"
+    ],
+    [
+     "flower",
+     "whitish, about 1 cm",
+     "pink to white, 1.5-2 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Lonicera korolkowii",
+   "b": "Lonicera tatarica",
+   "differences": [
+    [
+     "shape",
+     "1-2.5 cm",
+     "3-6 cm"
+    ],
+    [
+     "detail",
+     "bluish green, finely downy",
+     "dark green above, hairless"
+    ],
+    [
+     "twig",
+     "downy",
+     "hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Lonicera maackii",
+   "b": "Lonicera ferdinandi",
+   "differences": [
+    [
+     "edge",
+     "no fringe of stiff hairs",
+     "fringed with hairs"
+    ],
+    [
+     "detail",
+     "tapers into the stalk",
+     "base round"
+    ],
+    [
+     "fruit",
+     "free berries",
+     "berries wrapped in a hairy husk"
+    ],
+    [
+     "twig",
+     "short soft hairs",
+     "stiff bristles"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaf with a long drawn-out tip",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaf blunt or with a short point",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Edge fringed with hairs; twigs bristly; base of the leaf round",
+    [
+     "Lonicera ferdinandi"
+    ]
+   ],
+   [
+    "edge",
+    "No fringe of stiff hairs; twigs softly downy; leaf tapers into the stalk",
+    [
+     "Lonicera maackii"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaf only 1-2.5 cm, bluish green",
+    [
+     "Lonicera korolkowii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf mostly 3 cm or more",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "detail",
+    "Leaf hairless on both sides; base round or slightly heart-shaped",
+    [
+     "Lonicera tatarica"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf hairy below",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "flower",
+    "Flowers and berries in pairs on a stalk of 1-2 cm",
+    [
+     "Lonicera xylosteum"
+    ]
+   ],
+   [
+    "flower",
+    "Flower pairs almost without a stalk; mountains of southern Spain and north-west Africa",
+    [
+     "Lonicera arborea"
+    ]
+   ]
+  ]
+ }
+}

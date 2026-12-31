@@ -1,0 +1,362 @@
+{
+ "genus": "Rhamnus",
+ "note": "The leaf veins that bend towards the tip and the tight clusters of small black berries mark the genus. R. cathartica is the common one; R. alaternus is the only common evergreen. Frangula alnus, often called a buckthorn too, has straight veins and no teeth.",
+ "sources": [
+  {
+   "name": "Flora Iberica 9 (2015): Rhamnus cathartica",
+   "url": "https://zenodo.org/records/21520352"
+  },
+  {
+   "name": "Flora Iberica 9 (2015): Rhamnus alaternus",
+   "url": "https://zenodo.org/records/21520602"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy02bean"
+  },
+  {
+   "name": "Pérez de Paz and others 1992, El género Rhamnus en las Islas Canarias (Studia Botanica 10)",
+   "url": "https://revistas.usal.es/historico/index.php/0211-9714/article/download/5415/5453/18465"
+  },
+  {
+   "name": "Flora Europaea 2: Rhamnus persicifolius (Plazi)",
+   "url": "https://tb.plazi.org/GgServer/xml/03B0402CFECAE263FF1FF6C7D999F654"
+  }
+ ],
+ "species": {
+  "Rhamnus cathartica": {
+   "shape": "Simple, broadly oval to almost round, 3-7 cm (rarely 12), short point, falls in autumn",
+   "edge": "Fine, low, rounded teeth all round",
+   "stalk": "0.5-3 cm (rarely 4), thin",
+   "detail": "Only 2-4 (rarely 5) pairs of side veins, bending strongly to the tip; shiny green above, dull below",
+   "fruit": "Round, 5-8 mm, black, 3-4 stones, in tight clusters",
+   "flower": "Tiny, yellowish green, four-parted, May-June",
+   "bark": "Dark violet-brown to greyish, smooth",
+   "other": "Leaves in almost opposite pairs; many twigs end in a thorn",
+   "from": [
+    0,
+    2,
+    3
+   ]
+  },
+  "Rhamnus alaternus": {
+   "shape": "Simple, oval to lance-shaped, mostly 2-5 cm (up to 8), leathery, evergreen",
+   "edge": "Thin, pale, see-through rim with few or many small teeth pointing forward, or none",
+   "stalk": "2-10 mm",
+   "detail": "3-5 pairs of side veins bending to the tip, the lowest pair strongest; often tiny hair-filled pits in the vein corners",
+   "fruit": "Round, 4-6 mm, red, then black, 2-4 stones",
+   "flower": "Tiny, yellowish green, five-parted, without showy petals, in short clusters, January-April",
+   "bark": "Light brown to greyish, smooth or slightly rough",
+   "other": "Leaves one at a time; no thorns",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Rhamnus spathulifolia": {
+   "shape": "Simple, lance-shaped, often widest above the middle, 1.5-5 cm, falls in autumn",
+   "edge": "Fine or low, spaced teeth",
+   "stalk": "2-10 mm",
+   "detail": "Tapers slowly into the stalk; downy when young, later nearly hairless",
+   "fruit": "Black, on stalks of 4-10 mm",
+   "flower": "Tiny, May-June",
+   "bark": null,
+   "other": "Leaves one at a time; twigs often end in a thorn",
+   "from": [
+    2
+   ]
+  },
+  "Rhamnus glandulosa": {
+   "shape": "Simple, narrow oval, pointed, 5-9 cm, leathery, evergreen",
+   "edge": "Low, wavy, saw-like teeth",
+   "stalk": "Under half as long as the blade, reddish brown, slightly downy",
+   "detail": "3-5 pairs of side veins; often small swollen glands in the vein corners of the lower half of the leaf",
+   "fruit": "Round, 5-8 mm, reddish, purple on the sunny side",
+   "flower": "Tiny, greenish yellow, five-parted, in upright downy clusters, mostly in winter",
+   "bark": "Brown, slightly rough, finely cracked lengthwise",
+   "other": "Laurel forests of the Canary Islands and Madeira; tree of 4-10 m",
+   "from": [
+    4
+   ]
+  },
+  "Rhamnus persicifolia": {
+   "shape": "Simple, elliptic to lance-shaped, falls in autumn",
+   "edge": "Teeth between rounded and saw-like",
+   "stalk": "Very long",
+   "detail": "Downy below",
+   "fruit": "Reddish when ripe",
+   "flower": null,
+   "bark": null,
+   "other": "Small tree of mountain streams, only in Sardinia",
+   "from": [
+    5
+   ]
+  },
+  "Rhamnus virgata": {
+   "shape": "Simple, narrow oval to lance-shaped, 4-8 cm, usually with a blunt drawn-out tip",
+   "edge": "Fine, uneven teeth",
+   "stalk": "4-10 mm",
+   "detail": "Slightly downy on both sides",
+   "fruit": "Bluish black",
+   "flower": null,
+   "bark": null,
+   "other": "From the north-western Himalaya; young twigs downy",
+   "from": [
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Rhamnus cathartica",
+   "b": "Frangula alnus",
+   "differences": [
+    [
+     "edge",
+     "fine, rounded teeth",
+     "smooth"
+    ],
+    [
+     "detail",
+     "2-4 pairs of side veins, bending to the tip",
+     "7-11 pairs of straight, parallel side veins"
+    ],
+    [
+     "fruit",
+     "black, 3-4 stones, many together",
+     "green, red, then black, 2-3 stones, few together"
+    ],
+    [
+     "flower",
+     "four-parted",
+     "five-parted"
+    ],
+    [
+     "twig",
+     "often ending in a thorn; leaves almost opposite",
+     "no thorns; leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Rhamnus cathartica",
+   "b": "Prunus mahaleb",
+   "differences": [
+    [
+     "detail",
+     "side veins bend strongly to the tip; no smell",
+     "side veins join before the edge; leaf and bark smell of almond or coumarin"
+    ],
+    [
+     "fruit",
+     "3-4 small stones",
+     "one stone"
+    ],
+    [
+     "flower",
+     "tiny, greenish",
+     "white, fragrant, in short clusters"
+    ],
+    [
+     "twig",
+     "often ending in a thorn; leaves almost opposite",
+     "no thorns; leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Rhamnus cathartica",
+   "b": "Rhamnus persicifolia",
+   "differences": [
+    [
+     "shape",
+     "broadly oval to almost round",
+     "elliptic to lance-shaped"
+    ],
+    [
+     "detail",
+     "mostly hairless below",
+     "downy below"
+    ],
+    [
+     "fruit",
+     "black",
+     "reddish"
+    ],
+    [
+     "place",
+     "most of Europe",
+     "only in Sardinia, along mountain streams"
+    ]
+   ]
+  },
+  {
+   "a": "Rhamnus cathartica",
+   "b": "Rhamnus spathulifolia",
+   "differences": [
+    [
+     "shape",
+     "broadly oval",
+     "lance-shaped, 1.5-5 cm"
+    ],
+    [
+     "stalk",
+     "0.5-3 cm",
+     "2-10 mm"
+    ],
+    [
+     "twig",
+     "leaves almost opposite",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Rhamnus cathartica",
+   "b": "Rhamnus virgata",
+   "differences": [
+    [
+     "shape",
+     "broadly oval",
+     "narrow, 4-8 cm, with a blunt drawn-out tip"
+    ],
+    [
+     "stalk",
+     "0.5-3 cm",
+     "4-10 mm"
+    ],
+    [
+     "detail",
+     "mostly hairless below",
+     "slightly downy on both sides"
+    ]
+   ]
+  },
+  {
+   "a": "Rhamnus alaternus",
+   "b": "Quercus ilex",
+   "differences": [
+    [
+     "shape",
+     "mostly 2-5 cm",
+     "mostly 4-12 cm"
+    ],
+    [
+     "detail",
+     "green below, 3-5 pairs of side veins",
+     "grey or white felt below; 7-14 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "small red to black berry",
+     "acorn"
+    ]
+   ]
+  },
+  {
+   "a": "Rhamnus alaternus",
+   "b": "Rhamnus glandulosa",
+   "differences": [
+    [
+     "shape",
+     "mostly 2-5 cm",
+     "5-9 cm, pointed"
+    ],
+    [
+     "edge",
+     "pale see-through rim",
+     "wavy, saw-like teeth"
+    ],
+    [
+     "detail",
+     "at most hair-filled pits in the vein corners",
+     "often swollen glands in the vein corners"
+    ],
+    [
+     "fruit",
+     "4-6 mm",
+     "5-8 mm"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leathery leaves that stay on in winter",
+    "2"
+   ],
+   [
+    "shape",
+    "Soft leaves that fall in autumn",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Thin, pale, see-through rim, with small teeth or none; leaf mostly 2-5 cm",
+    [
+     "Rhamnus alaternus"
+    ]
+   ],
+   [
+    "edge",
+    "Wavy, saw-like teeth all along; leaf 5-9 cm, often with swollen glands in the vein corners",
+    [
+     "Rhamnus glandulosa"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaf broad: oval to almost round",
+    [
+     "Rhamnus cathartica"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf narrow: lance-shaped or narrow oval",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Leaf 1.5-5 cm, often widest above the middle, tapering slowly into the stalk",
+    [
+     "Rhamnus spathulifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf mostly longer, widest near the middle",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "stalk",
+    "Stalk very long; leaf downy below (Sardinia)",
+    [
+     "Rhamnus persicifolia"
+    ]
+   ],
+   [
+    "stalk",
+    "Stalk 4-10 mm; leaf slightly downy on both sides",
+    [
+     "Rhamnus virgata"
+    ]
+   ]
+  ]
+ }
+}

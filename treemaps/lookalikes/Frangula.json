@@ -1,0 +1,216 @@
+{
+ "genus": "Frangula",
+ "note": "Smooth or nearly smooth leaves with many straight, parallel side veins, and winter buds without scales, just folded brown downy leaves. They were long counted as Rhamnus.",
+ "sources": [
+  {
+   "name": "Flora Iberica 9 (2015): Frangula alnus",
+   "url": "https://zenodo.org/records/21520492"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy02bean"
+  }
+ ],
+ "species": {
+  "Frangula alnus": {
+   "shape": "Simple, oval, widest at or above the middle, 3-7 cm (up to 14), blunt or with a short point",
+   "edge": "Smooth, sometimes slightly wavy",
+   "stalk": "0.5-2 cm",
+   "detail": "7-11 pairs of almost straight, parallel side veins; glossy green above, paler and almost hairless below",
+   "fruit": "Round, 5-10 mm, green, red, then dark purple, often all at once; 2-3 stones",
+   "flower": "Tiny, greenish white, five-parted, 2-10 together in the leaf corners, May-July",
+   "bark": "Light brown to greyish, almost smooth, with many pale dots",
+   "other": "Leaves one at a time; no thorns",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Frangula azorica": {
+   "shape": "Simple, oval to oblong, 10-18 cm, up to 7-8 cm wide",
+   "edge": "Smooth",
+   "stalk": "Up to about 3 cm",
+   "detail": "10-16 pairs of parallel side veins; downy below",
+   "fruit": "Red, then black",
+   "flower": "Small; flower stalks and cup downy",
+   "bark": null,
+   "other": "Grows wild in the Azores",
+   "from": [
+    1,
+    2
+   ]
+  },
+  "Frangula purshiana": {
+   "shape": "Simple, oval to oblong, 5-15 cm, blunt or short-pointed",
+   "edge": "Fine, spaced teeth, sometimes hardly visible",
+   "stalk": "1-2 cm",
+   "detail": "10-15 pairs of parallel side veins; base round; paler and downy or almost hairless below",
+   "fruit": "8 mm, purplish black, 2-3 stones",
+   "flower": "Tiny, greenish, in small downy umbels on a stalk, May-June",
+   "bark": null,
+   "other": "Tree up to 15 m, from western North America",
+   "from": [
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Frangula alnus",
+   "b": "Alnus glutinosa",
+   "differences": [
+    [
+     "shape",
+     "oval, short point or blunt",
+     "almost round, blunt or notched at the tip"
+    ],
+    [
+     "edge",
+     "smooth",
+     "uneven teeth"
+    ],
+    [
+     "detail",
+     "7-11 pairs of side veins; no sticky feel",
+     "5-8 pairs of side veins; young leaves sticky"
+    ],
+    [
+     "fruit",
+     "red to black berries",
+     "small woody cones"
+    ]
+   ]
+  },
+  {
+   "a": "Frangula alnus",
+   "b": "Prunus padus",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "fine, sharp teeth"
+    ],
+    [
+     "stalk",
+     "no glands",
+     "1-2 small glands near the blade"
+    ],
+    [
+     "fruit",
+     "a few in the leaf corners, 2-3 stones",
+     "black, in long hanging clusters, one stone"
+    ],
+    [
+     "flower",
+     "tiny, greenish",
+     "white, fragrant, in long clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Frangula alnus",
+   "b": "Frangula azorica",
+   "differences": [
+    [
+     "shape",
+     "3-7 cm, rarely over 10",
+     "10-18 cm"
+    ],
+    [
+     "detail",
+     "7-11 pairs of side veins; almost hairless below",
+     "10-16 pairs of side veins; downy below"
+    ],
+    [
+     "flower",
+     "flower stalks hairless",
+     "flower stalks downy"
+    ]
+   ]
+  },
+  {
+   "a": "Frangula alnus",
+   "b": "Frangula purshiana",
+   "differences": [
+    [
+     "shape",
+     "3-7 cm",
+     "5-15 cm"
+    ],
+    [
+     "edge",
+     "smooth",
+     "fine, spaced teeth, sometimes faint"
+    ],
+    [
+     "detail",
+     "7-11 pairs of side veins",
+     "10-15 pairs of side veins"
+    ],
+    [
+     "flower",
+     "clusters without a common stalk",
+     "umbels on a common stalk"
+    ]
+   ]
+  },
+  {
+   "a": "Frangula azorica",
+   "b": "Frangula purshiana",
+   "differences": [
+    [
+     "shape",
+     "10-18 cm",
+     "5-15 cm"
+    ],
+    [
+     "edge",
+     "smooth",
+     "fine, spaced teeth, sometimes faint"
+    ],
+    [
+     "place",
+     "wild in the Azores",
+     "planted, from western North America"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaf usually 3-7 cm, with 7-11 pairs of side veins",
+    [
+     "Frangula alnus"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf mostly over 7 cm, with 10-16 pairs of side veins",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Edge smooth; leaf 10-18 cm, downy below",
+    [
+     "Frangula azorica"
+    ]
+   ],
+   [
+    "edge",
+    "Edge with fine, spaced teeth, sometimes faint; leaf 5-15 cm",
+    [
+     "Frangula purshiana"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "genus": "Weigela",
+ "note": "The weigelas of gardens and parks are mostly hybrids of several species, so a name found here is only an approximation.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Weigela hortensis": {
+   "shape": "Simple, oval to oblong, 5-10 cm, drawn-out tip, in opposite pairs",
+   "edge": "Fine teeth",
+   "stalk": "2-5 mm",
+   "detail": "Dense greyish down or felt below; upper side almost hairless later",
+   "fruit": "Dry, narrow, hairless capsule that splits in two",
+   "flower": "Carmine pink (or white), funnel that is narrow at the base; usually 3 on a downy stalk, May-June",
+   "bark": null,
+   "other": "Young twigs hairy",
+   "from": [
+    0
+   ]
+  },
+  "Weigela japonica": {
+   "shape": "Simple, oval to oblong, 5-10 cm, drawn-out tip, in opposite pairs",
+   "edge": "Saw-like teeth",
+   "stalk": "2-5 mm",
+   "detail": "Hairs below mainly on the veins; slightly downy above",
+   "fruit": "Dry, narrow, hairless capsule that splits in two",
+   "flower": "Whitish, then carmine, 2.5-3 cm, widening evenly like a funnel, usually 3 on a stalk, May-June",
+   "bark": null,
+   "other": "Young twigs hairless or with two rows of hairs",
+   "from": [
+    0
+   ]
+  },
+  "Weigela coraeensis": {
+   "shape": "Simple, broadly oval, 8-12 cm, abrupt tip, in opposite pairs",
+   "edge": "Low, rather blunt teeth",
+   "stalk": "0.5-1 cm",
+   "detail": "Shiny above; hairless, or with few hairs on the veins below",
+   "fruit": "Dry, narrow, hairless capsule that splits in two",
+   "flower": "Whitish or pale pink, then carmine, suddenly narrowed below the middle, May-June",
+   "bark": null,
+   "other": "Stout, hairless twigs; up to 5 m",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Weigela hortensis",
+   "b": "Weigela japonica",
+   "differences": [
+    [
+     "edge",
+     "fine teeth",
+     "coarser, saw-like teeth"
+    ],
+    [
+     "detail",
+     "greyish felt all over below",
+     "hairs mainly on the veins below"
+    ],
+    [
+     "flower",
+     "carmine from the start (or white)",
+     "whitish at first, then carmine"
+    ]
+   ]
+  },
+  {
+   "a": "Weigela japonica",
+   "b": "Weigela coraeensis",
+   "differences": [
+    [
+     "shape",
+     "5-10 cm",
+     "8-12 cm, broader"
+    ],
+    [
+     "stalk",
+     "2-5 mm",
+     "0.5-1 cm"
+    ],
+    [
+     "detail",
+     "hairs on the veins below, not shiny",
+     "almost hairless, shiny above"
+    ],
+    [
+     "flower",
+     "widens evenly",
+     "suddenly narrowed below the middle"
+    ]
+   ]
+  },
+  {
+   "a": "Weigela hortensis",
+   "b": "Weigela coraeensis",
+   "differences": [
+    [
+     "stalk",
+     "2-5 mm",
+     "0.5-1 cm"
+    ],
+    [
+     "detail",
+     "greyish felt below",
+     "almost hairless, shiny above"
+    ],
+    [
+     "twig",
+     "hairy",
+     "stout, hairless"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaf almost hairless, shiny above, 8-12 cm; twigs hairless",
+    [
+     "Weigela coraeensis"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf clearly hairy below, at least on the veins; 5-10 cm",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Underside covered with greyish down or felt",
+    [
+     "Weigela hortensis"
+    ]
+   ],
+   [
+    "detail",
+    "Hairs below mainly on the veins",
+    [
+     "Weigela japonica"
+    ]
+   ]
+  ]
+ }
+}

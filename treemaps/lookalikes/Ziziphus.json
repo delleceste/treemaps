@@ -1,0 +1,150 @@
+{
+ "genus": "Ziziphus",
+ "note": "Three veins from the leaf base and paired spines, one straight and one hooked, are shared with Paliurus; its flat winged fruit tells it apart at once. Garden jujubes may have few or no spines.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy02bean"
+  },
+  {
+   "name": "Flora Iberica 9 (2015): Ziziphus lotus",
+   "url": "https://zenodo.org/records/21519632"
+  },
+  {
+   "name": "Flora Iberica 9 (2015): key to the genera of Rhamnaceae",
+   "url": "https://zenodo.org/records/21519628"
+  },
+  {
+   "name": "Global Invasive Species Database: Ziziphus mauritiana",
+   "url": "https://www.iucngisd.org/gisd/pdf.php?sc=214"
+  }
+ ],
+ "species": {
+  "Ziziphus jujuba": {
+   "shape": "Simple, long oval to lance-shaped, 2-6 cm, one at a time in two rows",
+   "edge": "Low, blunt teeth",
+   "stalk": "1-5 mm",
+   "detail": "3 veins from the slightly lopsided base; firm, shiny, hairless below or downy only on the veins",
+   "fruit": "Fleshy, oval, 1.5-2.5 cm (larger in orchards), dark red to almost black, one stone",
+   "flower": "Tiny, yellowish, 2-3 together in the leaf corners",
+   "bark": null,
+   "other": "Hairless twigs; paired spines, one straight and up to 3 cm, one curved; fine shoots look like feathered leaves",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Ziziphus mauritiana": {
+   "shape": "Simple, oval, 2.5-6 cm long and 2-4 cm wide, one at a time, evergreen or bare for a short time",
+   "edge": "Very fine teeth",
+   "stalk": "Short, downy",
+   "detail": "3 sunken veins from the base; very glossy above; dense, silky, whitish or brownish hair below",
+   "fruit": "Fleshy, 1.2-2.5 cm in wild trees, up to 6 cm in orchards; green, yellow, then orange or red-brown",
+   "flower": "Tiny, yellow, 2-3 together in the leaf corners",
+   "bark": null,
+   "other": "Downy zigzag twigs, with short spines or none; only in warm places",
+   "from": [
+    0,
+    4
+   ]
+  },
+  "Ziziphus lotus": {
+   "shape": "Simple, oval, 1-2.4 cm, one at a time",
+   "edge": "Low, blunt teeth",
+   "stalk": "1-3 mm",
+   "detail": "3 veins from the base, which is cut straight; firm, slightly shiny, hairless",
+   "fruit": "Round, about 1 cm, red-brown",
+   "flower": "Tiny, yellowish, few together in the leaf corners, May-July",
+   "bark": "Whitish to grey",
+   "other": "Dense, tangled, rounded shrub of 1-3 m; paired spines, one straight, 7-14 mm, one short and curved",
+   "from": [
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Ziziphus jujuba",
+   "b": "Ziziphus mauritiana",
+   "differences": [
+    [
+     "edge",
+     "low, blunt teeth",
+     "very fine teeth"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "downy"
+    ],
+    [
+     "detail",
+     "green below, hairless or nearly so",
+     "dense whitish or brownish hair below"
+    ],
+    [
+     "twig",
+     "hairless",
+     "downy"
+    ]
+   ]
+  },
+  {
+   "a": "Ziziphus jujuba",
+   "b": "Ziziphus lotus",
+   "differences": [
+    [
+     "shape",
+     "2-6 cm",
+     "1-2.4 cm"
+    ],
+    [
+     "fruit",
+     "oval, 1.5-2.5 cm or more",
+     "round, about 1 cm"
+    ],
+    [
+     "habit",
+     "small tree",
+     "tangled shrub of 1-3 m"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Dense whitish or brownish hair on the underside of the leaf",
+    [
+     "Ziziphus mauritiana"
+    ]
+   ],
+   [
+    "detail",
+    "Underside green, hairless or downy only on the veins",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaf mostly 2-6 cm; fruit oval, 1.5 cm or more; small tree",
+    [
+     "Ziziphus jujuba"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf at most 2.4 cm; fruit round, about 1 cm; tangled shrub",
+    [
+     "Ziziphus lotus"
+    ]
+   ]
+  ]
+ }
+}

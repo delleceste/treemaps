@@ -1,0 +1,120 @@
+{
+ "genus": "Paliurus",
+ "note": null,
+ "sources": [
+  {
+   "name": "Flora Iberica 9 (2015): Paliurus spina-christi",
+   "url": "https://zenodo.org/records/21519637"
+  },
+  {
+   "name": "Flora Iberica 9 (2015): key to the genera of Rhamnaceae",
+   "url": "https://zenodo.org/records/21519628"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy02bean"
+  }
+ ],
+ "species": {
+  "Paliurus spina-christi": {
+   "shape": "Simple, broadly oval, 2-4 cm long, 1.5-3 cm wide, one at a time in two rows",
+   "edge": "Low, blunt teeth, or almost smooth",
+   "stalk": "4-13 mm: the blade is about 4-5 times as long",
+   "detail": "3 strong veins from the base; base often lopsided; shiny above, paler below",
+   "fruit": "A dry disc 2-3 cm wide with a wavy wing all round, like a wide-brimmed hat; yellowish brown, hangs on in winter",
+   "flower": "Tiny, greenish yellow, very many, in small umbels, May-August",
+   "bark": "Greyish to dark brown",
+   "other": "Zigzag twigs with paired spines at each leaf: one straight, 7-11 mm, one short and hooked; young twigs downy",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Paliurus spina-christi",
+   "b": "Ziziphus jujuba",
+   "differences": [
+    [
+     "shape",
+     "2-4 cm, broadly oval",
+     "2-6 cm, longer than broad"
+    ],
+    [
+     "stalk",
+     "4-13 mm",
+     "1-5 mm"
+    ],
+    [
+     "fruit",
+     "dry, winged disc like a hat",
+     "fleshy, dark red, like an olive"
+    ],
+    [
+     "twig",
+     "young twigs downy",
+     "twigs hairless; fine leafy shoots look like feathered leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Paliurus spina-christi",
+   "b": "Ziziphus lotus",
+   "differences": [
+    [
+     "shape",
+     "2-4 cm",
+     "1-2.4 cm"
+    ],
+    [
+     "stalk",
+     "4-13 mm",
+     "1-3 mm"
+    ],
+    [
+     "fruit",
+     "dry, winged disc like a hat",
+     "round, about 1 cm, red-brown, fleshy"
+    ],
+    [
+     "twig",
+     "young twigs downy",
+     "twigs hairless, whitish grey"
+    ]
+   ]
+  },
+  {
+   "a": "Paliurus spina-christi",
+   "b": "Celtis australis",
+   "differences": [
+    [
+     "shape",
+     "2-4 cm, blunt or short point",
+     "5-13 cm, long thin tip"
+    ],
+    [
+     "edge",
+     "low, blunt teeth or none",
+     "sharp teeth"
+    ],
+    [
+     "fruit",
+     "dry, winged disc",
+     "round berry on a long stalk"
+    ],
+    [
+     "twig",
+     "paired spines",
+     "no spines"
+    ]
+   ]
+  }
+ ]
+}

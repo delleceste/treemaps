@@ -1,0 +1,146 @@
+{
+ "genus": "Philadelphus",
+ "note": "Most mock oranges in parks are hybrids, and even specialists name them with doubt. Look at the bark of last year's twigs, the hairs under the leaf and on the flower cup, and the scent. Many plants called P. pubescens may be hybrids of it.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Philadelphus pubescens": {
+   "shape": "Simple, oval, 4-10 cm, drawn-out tip, in opposite pairs",
+   "edge": "Few, widely spaced teeth, rarely almost none",
+   "stalk": "Short",
+   "detail": "3-5 strong veins from near the base; dark green and almost hairless above, dense greyish hair below",
+   "fruit": "Dry capsule that opens in 4 parts",
+   "flower": "White, scentless, 3-4 cm, four petals, 5-9 in a cluster; flower cup downy, June-July",
+   "bark": "Last year's twigs light grey, not peeling",
+   "from": [
+    0
+   ]
+  },
+  "Philadelphus subcanus": {
+   "shape": "Simple, long oval, 4-8 cm (12 on strong shoots), drawn-out tip, in opposite pairs",
+   "edge": "Fine teeth pointing forward",
+   "stalk": "Short",
+   "detail": "3-5 strong veins from near the base; almost hairless above, bristly hairs below, mostly on the veins",
+   "fruit": "Dry capsule that opens in 4 parts",
+   "flower": "White, 2.5-3 cm, four petals, 5-9 in a cluster; flower cup densely downy, June",
+   "bark": "Twigs light or dark brown, peeling",
+   "other": "From China",
+   "from": [
+    0
+   ]
+  },
+  "Philadelphus coronarius": {
+   "shape": "Simple, oval, 4-8 cm, drawn-out tip, in opposite pairs",
+   "edge": "Spaced, small teeth",
+   "stalk": "Short",
+   "detail": "3-5 strong veins from near the base; hairless but for tufts in the vein corners below",
+   "fruit": "Dry capsule that opens in 4 parts",
+   "flower": "Creamy white, very fragrant, 2.5-3.5 cm, four petals, 5-7 in a cluster; flower cup usually hairless, June",
+   "bark": "Twigs chestnut-brown, peeling",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Philadelphus coronarius",
+   "b": "Philadelphus pubescens",
+   "differences": [
+    [
+     "detail",
+     "hairless below but for tufts in the vein corners",
+     "dense greyish hair below"
+    ],
+    [
+     "flower",
+     "very fragrant; flower cup usually hairless",
+     "scentless; flower cup downy"
+    ],
+    [
+     "bark",
+     "twigs chestnut-brown, peeling",
+     "twigs light grey, not peeling"
+    ]
+   ]
+  },
+  {
+   "a": "Philadelphus pubescens",
+   "b": "Philadelphus subcanus",
+   "differences": [
+    [
+     "edge",
+     "few, widely spaced teeth",
+     "fine teeth pointing forward"
+    ],
+    [
+     "detail",
+     "dense greyish hair all over below",
+     "bristly hairs below, mostly on the veins"
+    ],
+    [
+     "bark",
+     "twigs light grey, not peeling",
+     "twigs brown, peeling"
+    ]
+   ]
+  },
+  {
+   "a": "Philadelphus coronarius",
+   "b": "Philadelphus subcanus",
+   "differences": [
+    [
+     "edge",
+     "spaced teeth",
+     "fine teeth pointing forward"
+    ],
+    [
+     "detail",
+     "only tufts in the vein corners below",
+     "bristly hairs on the veins below"
+    ],
+    [
+     "flower",
+     "flower cup usually hairless",
+     "flower cup densely downy"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaf hairless below but for tufts in the vein corners",
+    [
+     "Philadelphus coronarius"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf hairy below",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Few, widely spaced teeth; dense greyish hair below; last year's twigs light grey, not peeling",
+    [
+     "Philadelphus pubescens"
+    ]
+   ],
+   [
+    "edge",
+    "Fine teeth pointing forward; hairs mostly on the veins; twigs brown, peeling",
+    [
+     "Philadelphus subcanus"
+    ]
+   ]
+  ]
+ }
+}

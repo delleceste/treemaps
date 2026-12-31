@@ -1,0 +1,100 @@
+{
+ "genus": "Alangium",
+ "note": null,
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Alangium platanifolium": {
+   "shape": "Simple, 3-5 (rarely 7) lobes at the front, almost round in outline, 10-20 cm, one at a time on the twig",
+   "edge": "Lobes smooth-edged, each with a long drawn-out tip",
+   "stalk": "2-7 cm",
+   "detail": "Veins fan out from the base, which is slightly heart-shaped to broadly wedge-shaped; thin, a few hairs below",
+   "fruit": "Oval, 6-8 mm, with the remains of the flower on top",
+   "flower": "1-4 hanging, white, fragrant flowers of 2.5-3 cm; about 6 narrow petals that roll back, June-July",
+   "bark": null,
+   "other": "In gardens usually a shrub",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Alangium platanifolium",
+   "b": "Platanus hispanica",
+   "differences": [
+    [
+     "edge",
+     "lobes without teeth, long thin tip",
+     "lobes with a few coarse teeth"
+    ],
+    [
+     "fruit",
+     "oval berry under 1 cm",
+     "hanging bristly balls"
+    ],
+    [
+     "flower",
+     "white, with petals that roll back",
+     "tiny, in balls"
+    ],
+    [
+     "bark",
+     "does not flake in plates",
+     "flakes off in large pale plates"
+    ]
+   ]
+  },
+  {
+   "a": "Alangium platanifolium",
+   "b": "Kalopanax septemlobus",
+   "differences": [
+    [
+     "shape",
+     "mostly 3-5 lobes",
+     "5-7 lobes"
+    ],
+    [
+     "edge",
+     "smooth",
+     "fine teeth all round"
+    ],
+    [
+     "fruit",
+     "single or few oval berries",
+     "tiny black berries in large heads"
+    ],
+    [
+     "twig",
+     "no spines",
+     "stout spines"
+    ]
+   ]
+  },
+  {
+   "a": "Alangium platanifolium",
+   "b": "Acer pseudoplatanus",
+   "differences": [
+    [
+     "edge",
+     "lobes smooth, long thin tip",
+     "lobes with coarse teeth"
+    ],
+    [
+     "fruit",
+     "oval berry",
+     "winged pairs"
+    ],
+    [
+     "twig",
+     "leaves one at a time",
+     "leaves in opposite pairs"
+    ]
+   ]
+  }
+ ]
+}

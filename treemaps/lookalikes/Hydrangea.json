@@ -1,0 +1,195 @@
+{
+ "genus": "Hydrangea",
+ "note": "Garden forms often have only large sterile flowers, so look at the leaves and at the outline of the flower head, cone or flat, before anything else.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Hydrangea paniculata": {
+   "shape": "Simple, oval, 5-12 cm, drawn-out tip, in opposite pairs or in threes",
+   "edge": "Saw-like teeth",
+   "stalk": null,
+   "detail": "Base round or wedge-shaped; almost hairless above, stiff hairs below, mostly on the veins",
+   "fruit": "Tiny dry capsule",
+   "flower": "White cones of 15-25 cm (30 in gardens), turning pinkish, August-September",
+   "bark": null,
+   "other": "Shrub or small tree up to 10 m; stout downy twigs",
+   "from": [
+    0
+   ]
+  },
+  "Hydrangea arborescens": {
+   "shape": "Simple, broadly oval, 6-20 cm, pointed, in opposite pairs",
+   "edge": "Saw-like teeth",
+   "stalk": "2-6 cm",
+   "detail": "Base round or heart-shaped; thin, green and almost hairless on both sides",
+   "fruit": "Tiny dry capsule, cut off flat at the top, with 10 ribs",
+   "flower": "White, in flat heads of 5-15 cm with few large flowers, or in balls in gardens, June-July",
+   "bark": null,
+   "other": "Shrub of 1-3 m",
+   "from": [
+    0
+   ]
+  },
+  "Hydrangea aspera": {
+   "shape": "Simple, long oval to lance-shaped, in opposite pairs",
+   "edge": "Fine teeth that end in a fringe of points",
+   "stalk": "1-2.5 cm, hairy",
+   "detail": "Greyish white below with dense, rough, velvety hair; upper side with stiff hairs",
+   "fruit": "Tiny dry capsule, cut off flat at the top",
+   "flower": "Flat heads; the outer flowers large, the inner ones small",
+   "bark": null,
+   "other": "Twigs densely hairy; very variable",
+   "from": [
+    0
+   ]
+  },
+  "Hydrangea heteromalla": {
+   "shape": "Simple, oval, 10-20 cm, drawn-out tip, in opposite pairs",
+   "edge": "Fine teeth, each with a bristle",
+   "stalk": "2-6 cm, deeply grooved, usually red",
+   "detail": "Dark green and almost hairless above, whitish felt below; tapers into the stalk",
+   "fruit": "Tiny dry capsule, egg-shaped",
+   "flower": "White, in flat heads of 15-20 cm, the outer flowers large, June-July",
+   "bark": "Two-year-old twigs olive-brown, not peeling",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Hydrangea paniculata",
+   "b": "Hydrangea arborescens",
+   "differences": [
+    [
+     "shape",
+     "5-12 cm, sometimes three at a joint",
+     "6-20 cm, always in pairs"
+    ],
+    [
+     "detail",
+     "base not heart-shaped; stiff hairs below",
+     "base often heart-shaped; almost hairless"
+    ],
+    [
+     "flower",
+     "white cones, August-September",
+     "flat heads or balls, June-July"
+    ]
+   ]
+  },
+  {
+   "a": "Hydrangea aspera",
+   "b": "Hydrangea heteromalla",
+   "differences": [
+    [
+     "stalk",
+     "1-2.5 cm, hairy",
+     "2-6 cm, deeply grooved, usually red"
+    ],
+    [
+     "detail",
+     "rough, velvety hair below; stiff hairs above",
+     "smooth whitish felt below; almost hairless above"
+    ],
+    [
+     "fruit",
+     "cut off flat at the top",
+     "egg-shaped"
+    ]
+   ]
+  },
+  {
+   "a": "Hydrangea heteromalla",
+   "b": "Hydrangea paniculata",
+   "differences": [
+    [
+     "shape",
+     "10-20 cm",
+     "5-12 cm"
+    ],
+    [
+     "detail",
+     "whitish felt below",
+     "green below, stiff hairs on the veins"
+    ],
+    [
+     "flower",
+     "flat heads, June-July",
+     "cones, August-September"
+    ]
+   ]
+  },
+  {
+   "a": "Hydrangea arborescens",
+   "b": "Hydrangea aspera",
+   "differences": [
+    [
+     "shape",
+     "broadly oval",
+     "long oval to lance-shaped"
+    ],
+    [
+     "stalk",
+     "2-6 cm",
+     "1-2.5 cm, hairy"
+    ],
+    [
+     "detail",
+     "green, almost hairless below",
+     "greyish white, velvety below"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Underside green, hairless or with some stiff hairs on the veins",
+    "2"
+   ],
+   [
+    "detail",
+    "Underside greyish or whitish with dense hair",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Base round or heart-shaped, leaf almost hairless; flowers in flat heads or balls",
+    [
+     "Hydrangea arborescens"
+    ]
+   ],
+   [
+    "detail",
+    "Base round or wedge-shaped, stiff hairs on the veins below; flowers in cones",
+    [
+     "Hydrangea paniculata"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "stalk",
+    "Stalk 2-6 cm, deeply grooved, usually red; smooth whitish felt below",
+    [
+     "Hydrangea heteromalla"
+    ]
+   ],
+   [
+    "stalk",
+    "Stalk 1-2.5 cm, hairy; rough, velvety hair below",
+    [
+     "Hydrangea aspera"
+    ]
+   ]
+  ]
+ }
+}

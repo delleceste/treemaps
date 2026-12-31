@@ -1,0 +1,797 @@
+{
+ "genus": "Cornus",
+ "note": "All dogwoods have smooth-edged leaves with side veins that bend towards the tip. Tear a leaf gently across: fine white threads hold the halves together. The shrubs with white or blue berries (C. alba, C. sericea, C. obliqua, C. racemosa, C. foemina) are hard to tell apart without fruit and cross in gardens.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy01bean"
+  }
+ ],
+ "species": {
+  "Cornus sanguinea": {
+   "shape": "Simple, broadly oval, 4-8 cm, short drawn-out tip, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "0.6-1.5 cm",
+   "detail": "3-5 pairs of side veins that curve to the tip; soft hairs that stand off below; green on both sides, deep red in autumn",
+   "fruit": "Round, 6 mm, purple-black, in heads",
+   "flower": "Dull white with a heavy smell, in flat heads 4-5 cm wide, May-June",
+   "bark": null,
+   "other": "Young twigs dark red on the sunny side",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Cornus mas": {
+   "shape": "Simple, oval, 4-10 cm, slender tip, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "0.5-1 cm",
+   "detail": "3-5 pairs of side veins that curve to the tip; hairs all lie flat; green on both sides, shiny above, stays green late in autumn",
+   "fruit": "Oblong like a small olive, 1.2-1.5 cm, bright red, August",
+   "flower": "Yellow, in small round clusters on bare twigs, February-April",
+   "bark": "Dark brown, scaly",
+   "other": "Young twigs greenish",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Cornus kousa": {
+   "shape": "Simple, oval, 5-9 cm, drawn-out tip, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "4-6 mm",
+   "detail": "Blue-grey below, with large tufts of brown hair in the vein corners (weak or missing in the Chinese form)",
+   "fruit": "Fused into one round, pinkish red ball 1.5-2.5 cm wide, like a raspberry on a long stalk",
+   "flower": "4 white, pointed, petal-like bracts of 2.5-6 cm round a small green head, June",
+   "bark": null,
+   "other": "Flowers after the leaves are out",
+   "from": [
+    0
+   ]
+  },
+  "Cornus florida": {
+   "shape": "Simple, oval, 8-15 cm, abrupt tip, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "0.5-1.5 cm",
+   "detail": "6-7 pairs of side veins; whitish below, with hairs only on the veins; red in autumn",
+   "fruit": "Separate oval red berries of 1 cm, a few together",
+   "flower": "4 white or pink bracts of 4-5 cm, notched at the end, in May",
+   "bark": null,
+   "other": "Flower buds visible all winter, wrapped in their bracts",
+   "from": [
+    0
+   ]
+  },
+  "Cornus controversa": {
+   "shape": "Simple, broadly oval, 7-12 cm, abrupt tip, one at a time, crowded at the ends of the twigs",
+   "edge": "Smooth",
+   "stalk": "Long",
+   "detail": "6-9 pairs of side veins; base usually round; blue-grey below with few flat hairs",
+   "fruit": "Round, 6 mm, blue-black",
+   "flower": "White, in flat heads 6-12 cm wide, May",
+   "bark": null,
+   "other": "Tree up to 20 m, branches in flat tiers",
+   "from": [
+    0
+   ]
+  },
+  "Cornus racemosa": {
+   "shape": "Simple, narrow oval, 4-10 cm, long drawn-out tip, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "0.8-1.5 cm",
+   "detail": "Wedge-shaped base; blue-grey below, almost smooth",
+   "fruit": "White, 4-5 mm, on red stalks",
+   "flower": "White, in loose, domed clusters 3-6 cm wide, June-July",
+   "bark": "Older twigs grey",
+   "from": [
+    0
+   ]
+  },
+  "Cornus nuttallii": {
+   "shape": "Simple, oval, 8-12 cm, short tip, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "0.6-1.5 cm",
+   "detail": "5-6 pairs of side veins; blue-grey below, with flat hairs",
+   "fruit": "Separate oval, bright red or orange berries of 1 cm, packed in a head",
+   "flower": "4-6 (usually 6) white bracts of 5-8 cm, mostly pointed and not notched, in May",
+   "bark": null,
+   "other": "Flower buds not wrapped in winter; tree up to 25 m",
+   "from": [
+    0
+   ]
+  },
+  "Cornus alternifolia": {
+   "shape": "Simple, oval, 6-12 cm, drawn-out tip, one at a time, crowded at the ends of the twigs",
+   "edge": "Smooth",
+   "stalk": "2-5 cm, thin",
+   "detail": "5-6 pairs of side veins; base usually wedge-shaped; bluish below",
+   "fruit": "Round, 6-8 mm, blue-black with a bloom, on red stalks",
+   "flower": "White, in heads 4-6 cm wide, May-June",
+   "bark": null,
+   "other": "Shrub or small tree up to 8 m, branches in flat tiers",
+   "from": [
+    0
+   ]
+  },
+  "Cornus capitata": {
+   "shape": "Simple, narrow oval, 5-12 cm, tapered at both ends, in opposite pairs, leathery, evergreen or nearly so",
+   "edge": "Smooth",
+   "stalk": "Short",
+   "detail": "Dull grey-green, both sides densely covered with tiny flat hairs",
+   "fruit": "Fused into one fleshy, strawberry-like, crimson ball 2.5-4 cm wide",
+   "flower": "4-6 sulphur-yellow bracts of 4-5 cm round a small head",
+   "bark": null,
+   "other": "Only in mild, damp gardens",
+   "from": [
+    1
+   ]
+  },
+  "Cornus rugosa": {
+   "shape": "Simple, almost round to broadly oval, 5-12 cm, short tip, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "1-1.5 cm",
+   "detail": "6-8 pairs of side veins; pale and densely woolly below",
+   "fruit": "Light blue or greenish white, 5-6 mm",
+   "flower": "White, in dense heads 5-7 cm wide, May-June",
+   "bark": null,
+   "other": "Young twigs green with purple spots",
+   "from": [
+    0
+   ]
+  },
+  "Cornus foemina": {
+   "shape": "Simple, oval to narrow oval, 3-7 cm, drawn-out tip, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "0.5-1 cm",
+   "detail": "Wedge-shaped base; green on both sides, tiny flat hairs",
+   "fruit": "Pale blue, 5-6 mm",
+   "flower": "White with light blue anthers, in domed clusters 3-6 cm wide, May-June",
+   "bark": null,
+   "other": "Purple-brown twigs",
+   "from": [
+    0
+   ]
+  },
+  "Cornus officinalis": {
+   "shape": "Simple, oval, 5-12 cm, drawn-out tip, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "0.6-1.5 cm",
+   "detail": "6-7 pairs of side veins; large tufts of rusty hair in the vein corners below",
+   "fruit": "Oblong, about 1.5 cm, bright red",
+   "flower": "Yellow, in small clusters on bare twigs, March-April",
+   "bark": "Light brown, flaking",
+   "from": [
+    0
+   ]
+  },
+  "Cornus obliqua": {
+   "shape": "Simple, narrow oval, 5-8 cm, drawn-out tip, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "0.8-1.5 cm",
+   "detail": "Wedge-shaped base; whitish below, greyish or brownish hairs on the veins",
+   "fruit": "Blue, or partly white",
+   "flower": "Yellowish white, in flat heads 4-5 cm wide, June",
+   "bark": null,
+   "other": "Purple to yellowish red twigs with brown pith",
+   "from": [
+    0
+   ]
+  },
+  "Cornus alba": {
+   "shape": "Simple, oval, 4-8 cm, short point, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "1-2.5 cm",
+   "detail": "5-6 pairs of side veins; wrinkled and often puckered above, blue-grey below; base round",
+   "fruit": "White or slightly bluish, with a flattened stone pointed at both ends",
+   "flower": "Yellowish white, in heads 3.5-5 cm wide, May-June",
+   "bark": null,
+   "other": "Blood-red twigs, bright in winter; stems mostly upright",
+   "from": [
+    0
+   ]
+  },
+  "Cornus sericea": {
+   "shape": "Simple, oval to long oval, 6-12 cm, long drawn-out tip, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "1-2.5 cm",
+   "detail": "About 5 pairs of side veins; dark green above, blue-grey below; base round",
+   "fruit": "White, round, 5 mm, with a stone as broad as high",
+   "flower": "Dull white, in heads 3-5 cm wide, May-June",
+   "bark": null,
+   "other": "Dark red (or yellow) twigs; low stems lie down, root and form thickets",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Cornus sanguinea",
+   "b": "Cornus mas",
+   "differences": [
+    [
+     "detail",
+     "dull; soft hairs stand off below; turns red early",
+     "shiny above; hairs all lie flat; stays green late"
+    ],
+    [
+     "fruit",
+     "round, black, 6 mm, in heads",
+     "oblong, bright red, 1.2-1.5 cm"
+    ],
+    [
+     "flower",
+     "white, in flat heads after the leaves",
+     "yellow, on bare twigs in late winter"
+    ],
+    [
+     "twig",
+     "dark red on the sunny side",
+     "greenish to brown"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus sanguinea",
+   "b": "Cornus sericea",
+   "differences": [
+    [
+     "stalk",
+     "0.6-1.5 cm",
+     "1-2.5 cm"
+    ],
+    [
+     "detail",
+     "green below, 3-5 pairs of side veins",
+     "blue-grey below, about 5 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "black",
+     "white"
+    ],
+    [
+     "twig",
+     "dark red only on the sunny side",
+     "red (or yellow) all round"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus sanguinea",
+   "b": "Cornus alba",
+   "differences": [
+    [
+     "detail",
+     "green below, dull above",
+     "blue-grey below, wrinkled above"
+    ],
+    [
+     "fruit",
+     "black",
+     "white"
+    ],
+    [
+     "twig",
+     "dark red only on the sunny side",
+     "blood-red all round in winter"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus sanguinea",
+   "b": "Rhamnus cathartica",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "fine, rounded teeth"
+    ],
+    [
+     "detail",
+     "torn halves hang together by fine threads",
+     "no threads when torn"
+    ],
+    [
+     "fruit",
+     "black, in flat heads",
+     "black, in tight clusters on the twig"
+    ],
+    [
+     "flower",
+     "white, in flat heads",
+     "tiny, greenish"
+    ],
+    [
+     "twig",
+     "no thorns",
+     "often ending in a thorn"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus sanguinea",
+   "b": "Frangula alnus",
+   "differences": [
+    [
+     "detail",
+     "3-5 pairs of side veins, curving to the tip",
+     "7-11 pairs of straight, parallel side veins"
+    ],
+    [
+     "fruit",
+     "black, in flat heads",
+     "green, red, then black, a few in the leaf corners"
+    ],
+    [
+     "flower",
+     "white, in flat heads",
+     "tiny, greenish, in the leaf corners"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus mas",
+   "b": "Cornus officinalis",
+   "differences": [
+    [
+     "detail",
+     "3-5 pairs of side veins; no large tufts below",
+     "6-7 pairs of side veins; large rusty tufts in the vein corners"
+    ],
+    [
+     "flower",
+     "stalks as long as the bracts at the base",
+     "stalks up to twice as long as the bracts"
+    ],
+    [
+     "bark",
+     "dark brown, scaly",
+     "light brown, flaking"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus alba",
+   "b": "Cornus sericea",
+   "differences": [
+    [
+     "shape",
+     "4-8 cm, short point",
+     "6-12 cm, long drawn-out tip"
+    ],
+    [
+     "detail",
+     "wrinkled, often puckered above",
+     "rather flat above"
+    ],
+    [
+     "fruit",
+     "stone pointed at both ends",
+     "stone round, as broad as high"
+    ],
+    [
+     "habit",
+     "upright stems",
+     "low stems root and spread"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus kousa",
+   "b": "Cornus florida",
+   "differences": [
+    [
+     "stalk",
+     "4-6 mm",
+     "0.5-1.5 cm"
+    ],
+    [
+     "detail",
+     "brown tufts of hair in the vein corners",
+     "hairs only on the veins"
+    ],
+    [
+     "fruit",
+     "one ball like a raspberry",
+     "a few separate oval berries"
+    ],
+    [
+     "flower",
+     "bracts pointed, in June, after the leaves",
+     "bracts notched, in May, with or before the leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus florida",
+   "b": "Cornus nuttallii",
+   "differences": [
+    [
+     "detail",
+     "6-7 pairs of side veins",
+     "5-6 pairs of side veins"
+    ],
+    [
+     "flower",
+     "4 bracts of 4-5 cm, notched",
+     "usually 6 bracts of 5-8 cm, not notched"
+    ],
+    [
+     "bud",
+     "flower buds wrapped in bracts all winter",
+     "flower buds not wrapped"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus kousa",
+   "b": "Cornus capitata",
+   "differences": [
+    [
+     "shape",
+     "soft, falls in autumn",
+     "leathery, evergreen or nearly so"
+    ],
+    [
+     "detail",
+     "dark green above, brown tufts below",
+     "grey-green, flat hairs on both sides"
+    ],
+    [
+     "fruit",
+     "1.5-2.5 cm wide",
+     "2.5-4 cm wide"
+    ],
+    [
+     "flower",
+     "white bracts, pointed",
+     "pale yellow bracts"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus kousa",
+   "b": "Cornus nuttallii",
+   "differences": [
+    [
+     "stalk",
+     "4-6 mm",
+     "0.6-1.5 cm"
+    ],
+    [
+     "detail",
+     "brown tufts in the vein corners",
+     "flat hairs, no tufts"
+    ],
+    [
+     "fruit",
+     "berries fused into one ball",
+     "separate berries packed in a head"
+    ],
+    [
+     "flower",
+     "4 bracts of 2.5-6 cm",
+     "usually 6 bracts of 5-8 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus alternifolia",
+   "b": "Cornus controversa",
+   "differences": [
+    [
+     "shape",
+     "base usually wedge-shaped",
+     "base usually round"
+    ],
+    [
+     "detail",
+     "5-6 pairs of side veins",
+     "6-9 pairs of side veins"
+    ],
+    [
+     "flower",
+     "heads 4-6 cm wide",
+     "heads 6-12 cm wide"
+    ],
+    [
+     "habit",
+     "shrub or small tree up to 8 m",
+     "tree up to 20 m"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus racemosa",
+   "b": "Cornus foemina",
+   "differences": [
+    [
+     "detail",
+     "blue-grey below",
+     "green below"
+    ],
+    [
+     "fruit",
+     "white, on red stalks",
+     "pale blue"
+    ],
+    [
+     "twig",
+     "older twigs grey",
+     "purple-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus racemosa",
+   "b": "Cornus obliqua",
+   "differences": [
+    [
+     "detail",
+     "almost smooth below",
+     "hairs on the veins below"
+    ],
+    [
+     "fruit",
+     "white, on red stalks",
+     "blue, or partly white"
+    ],
+    [
+     "twig",
+     "older twigs grey",
+     "purple to yellowish red"
+    ]
+   ]
+  },
+  {
+   "a": "Cornus rugosa",
+   "b": "Cornus sericea",
+   "differences": [
+    [
+     "shape",
+     "almost round, short tip",
+     "longer, with a drawn-out tip"
+    ],
+    [
+     "detail",
+     "6-8 pairs of side veins; woolly below",
+     "about 5 pairs of side veins; not woolly"
+    ],
+    [
+     "fruit",
+     "light blue",
+     "white"
+    ],
+    [
+     "twig",
+     "green with purple spots",
+     "dark red or yellow"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves one at a time, crowded at the ends of the twigs",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaves in opposite pairs",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Base usually wedge-shaped; 5-6 pairs of side veins",
+    [
+     "Cornus alternifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Base usually round; 6-9 pairs of side veins",
+    [
+     "Cornus controversa"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leathery grey-green leaves that stay on in winter, flat hairs on both sides",
+    [
+     "Cornus capitata"
+    ]
+   ],
+   [
+    "shape",
+    "Soft leaves that fall in autumn",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "detail",
+    "Underside whitish or blue-grey",
+    "5"
+   ],
+   [
+    "detail",
+    "Underside green, at most a little paler",
+    "12"
+   ]
+  ],
+  "5": [
+   [
+    "flower",
+    "A small head with 4-6 large white or pink bracts, like petals; fruit red",
+    "6"
+   ],
+   [
+    "flower",
+    "Many small white flowers without large bracts; berries white or blue",
+    "8"
+   ]
+  ],
+  "6": [
+   [
+    "fruit",
+    "Fruits fused into one ball like a raspberry; bracts pointed; leaf stalk 4-6 mm",
+    [
+     "Cornus kousa"
+    ]
+   ],
+   [
+    "fruit",
+    "Separate oval red berries; leaf stalk mostly longer than 6 mm",
+    "7"
+   ]
+  ],
+  "7": [
+   [
+    "flower",
+    "4 bracts, notched at the end",
+    [
+     "Cornus florida"
+    ]
+   ],
+   [
+    "flower",
+    "Usually 6 bracts, not notched",
+    [
+     "Cornus nuttallii"
+    ]
+   ]
+  ],
+  "8": [
+   [
+    "detail",
+    "Leaf almost round, woolly below, 6-8 pairs of side veins",
+    [
+     "Cornus rugosa"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf longer than wide, not woolly below",
+    "9"
+   ]
+  ],
+  "9": [
+   [
+    "shape",
+    "Narrow leaf, tapered into the stalk",
+    "10"
+   ],
+   [
+    "shape",
+    "Broad leaf, base round",
+    "11"
+   ]
+  ],
+  "10": [
+   [
+    "detail",
+    "Greyish or brownish hairs on the veins below; berries blue, twigs purplish",
+    [
+     "Cornus obliqua"
+    ]
+   ],
+   [
+    "detail",
+    "Almost smooth below; berries white on red stalks, older twigs grey",
+    [
+     "Cornus racemosa"
+    ]
+   ]
+  ],
+  "11": [
+   [
+    "shape",
+    "Leaf 4-8 cm with a short point, wrinkled above",
+    [
+     "Cornus alba"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf 6-12 cm with a long drawn-out tip, not puckered",
+    [
+     "Cornus sericea"
+    ]
+   ]
+  ],
+  "12": [
+   [
+    "detail",
+    "Large tufts of rusty hair in the vein corners below; 6-7 pairs of side veins",
+    [
+     "Cornus officinalis"
+    ]
+   ],
+   [
+    "detail",
+    "No rusty tufts; 3-5 pairs of side veins",
+    "13"
+   ]
+  ],
+  "13": [
+   [
+    "detail",
+    "Soft hairs that stand off the underside",
+    [
+     "Cornus sanguinea"
+    ]
+   ],
+   [
+    "detail",
+    "Hairs few or all lying flat",
+    "14"
+   ]
+  ],
+  "14": [
+   [
+    "fruit",
+    "Oblong red fruit of 1.2-1.5 cm; yellow flowers on bare twigs",
+    [
+     "Cornus mas"
+    ]
+   ],
+   [
+    "fruit",
+    "Round berries of 5-6 mm in heads; white flowers",
+    "15"
+   ]
+  ],
+  "15": [
+   [
+    "fruit",
+    "Berries black",
+    [
+     "Cornus sanguinea"
+    ]
+   ],
+   [
+    "fruit",
+    "Berries pale blue",
+    [
+     "Cornus foemina"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,1287 @@
+{
+ "genus": "Viburnum",
+ "note": "Leaves always stand in opposite pairs. Wild in most of Europe are only V. lantana, V. opulus and, in the south, V. tinus; the rest are planted. Garden hybrids lie between their parents and often cannot be named without flowers. Records of V. nervosum in Europe may be mistakes for V. grandiflorum, which once carried that name.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy02bean"
+  },
+  {
+   "name": "Moura et al. 2015, A taxonomic reassessment of Viburnum in the Azores (Phytotaxa 210)",
+   "url": "https://hal.archives-ouvertes.fr/hal-01455976"
+  },
+  {
+   "name": "New York Metropolitan Flora: key to Viburnum",
+   "url": "https://nymf.bbg.org/genus/70"
+  },
+  {
+   "name": "NC State Extension Plant Toolbox: Viburnum × bodnantense",
+   "url": "https://plants.ces.ncsu.edu/plants/viburnum-x-bodnantense/"
+  },
+  {
+   "name": "NC State Extension Plant Toolbox: Viburnum × carlcephalum",
+   "url": "https://plants.ces.ncsu.edu/plants/viburnum-x-carlcephalum/"
+  },
+  {
+   "name": "NC State Extension Plant Toolbox: Viburnum odoratissimum",
+   "url": "https://plants.ces.ncsu.edu/plants/viburnum-odoratissimum/"
+  },
+  {
+   "name": "NC State Extension Plant Toolbox: Viburnum nudum",
+   "url": "https://plants.ces.ncsu.edu/plants/viburnum-nudum/"
+  }
+ ],
+ "species": {
+  "Viburnum lantana": {
+   "shape": "Simple, broadly oval, 5-12 cm, soft and thick, falls in autumn",
+   "edge": "Fine, even, close-set teeth all round; tip pointed or blunt",
+   "stalk": "1-3 cm, rough with pale scurfy hairs",
+   "detail": "Grey felt of star-shaped hairs below; wrinkled above; base heart-shaped or round; straight side veins run into the teeth",
+   "fruit": "Flattened oval berries about 8 mm, red, then black, both colours in one head",
+   "flower": "Creamy white, all alike and small, in flat heads 6-10 cm wide, May-June",
+   "bark": null,
+   "other": "Winter buds without scales: tiny folded, felted leaves",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Viburnum tinus": {
+   "shape": "Simple, narrow oval, 4-10 cm, leathery, evergreen, tapered at both ends",
+   "edge": "Smooth",
+   "stalk": "0.7-2 cm, often a little hairy",
+   "detail": "Dark glossy green above, paler below with small tufts of hair in the lower vein corners",
+   "fruit": "Egg-shaped, about 6 mm, metallic dark blue",
+   "flower": "White, pink in bud, in flat heads 5-10 cm wide, in winter and spring",
+   "bark": null,
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Viburnum rhytidophyllum": {
+   "shape": "Simple, long and narrow oval, 7-18 cm, leathery, evergreen",
+   "edge": "Smooth or with hardly visible teeth",
+   "stalk": "1-3 cm, stout, felted",
+   "detail": "Deeply wrinkled and shiny dark green above; thick grey or yellowish felt of star-shaped hairs below",
+   "fruit": "Oval berries about 8 mm, red, then shiny black",
+   "flower": "Yellowish white, in felted heads 10-20 cm wide, May-June; the buds stand naked all winter",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Viburnum treleasei": {
+   "shape": "Simple, oval to almost round, 3-10 cm long and 2.5-6 cm wide, rather leathery, evergreen",
+   "edge": "Smooth, rolled under",
+   "stalk": "0.5-4 cm",
+   "detail": "Bright green with a blistered surface; base mostly heart-shaped or with small ears; tufts of hair in the vein corners below",
+   "fruit": "Almost round, metallic blue",
+   "flower": "White, striped pink or red outside, in heads 4.5-7 cm wide, November-June",
+   "bark": null,
+   "other": "Grows wild only in the Azores",
+   "from": [
+    2
+   ]
+  },
+  "Viburnum bodnantense": {
+   "shape": "Simple, oval, 5-10 cm, falls in autumn",
+   "edge": "Sharp triangular teeth",
+   "stalk": "Purplish red, 1-2 cm",
+   "detail": "Bronze when young, then deep green with sunken side veins, 5-8 pairs",
+   "fruit": "Red, then black; seldom formed",
+   "flower": "Strongly scented pink tubes in dense clusters on bare twigs, from late autumn to spring",
+   "bark": null,
+   "other": "Hybrid of V. farreri and V. grandiflorum; described partly from its parents",
+   "from": [
+    0,
+    4
+   ]
+  },
+  "Viburnum farreri": {
+   "shape": "Simple, oval, 4-7 cm, falls in autumn",
+   "edge": "Sharp triangular teeth",
+   "stalk": "1-1.5 cm, purplish",
+   "detail": "5-6 pairs of side veins, sunken above; almost hairless when grown",
+   "fruit": null,
+   "flower": "Scented, white from pink buds, tube 8 mm long, in clusters of 3-5 cm before the leaves",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Viburnum davidi": {
+   "shape": "Simple, oval, 5-14 cm, leathery, evergreen",
+   "edge": "Smooth, or a few vague teeth above the middle",
+   "stalk": "0.6-2.5 cm",
+   "detail": "Three deep, parallel veins run from the base to the tip; hairless but for tufts in the vein corners below",
+   "fruit": "Egg-shaped, about 6 mm, bright blue",
+   "flower": "Dull white, in dense heads 5-8 cm wide, June",
+   "bark": null,
+   "other": "Low dense bush, about 1 m high",
+   "from": [
+    0
+   ]
+  },
+  "Viburnum lentago": {
+   "shape": "Simple, oval, 5-10 cm, with a drawn-out tip, falls in autumn",
+   "edge": "Fine, sharp, close-set teeth",
+   "stalk": "1-2.5 cm, with narrow wavy wings",
+   "detail": "Light green, almost hairless; side veins curve and join before the edge",
+   "fruit": "Oval, 1.2-1.5 cm, blue-black with a bloom",
+   "flower": "White, in heads 6-12 cm wide that sit on the twig without a stalk, May-June",
+   "bark": null,
+   "other": "Grey winter buds with a long point",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Viburnum burkwoodii": {
+   "shape": "Simple, oval, small, half evergreen",
+   "edge": "Shallow or hardly any teeth",
+   "stalk": null,
+   "detail": "Shiny green and hairless above, felted below, with brown veins",
+   "fruit": null,
+   "flower": "Very fragrant, white from pink buds, in round heads about 6 cm wide, in spring",
+   "bark": null,
+   "other": "Hybrid of V. carlesii and V. utile",
+   "from": [
+    0
+   ]
+  },
+  "Viburnum rhytidophylloides": {
+   "shape": "Simple, oval, 8-20 cm, half evergreen; broader than in V. rhytidophyllum",
+   "edge": "Very fine teeth",
+   "stalk": "Felted",
+   "detail": "Leathery and wrinkled, but less than in V. rhytidophyllum; felted below",
+   "fruit": null,
+   "flower": "Creamy white, in stout flat heads",
+   "bark": null,
+   "other": "Hybrid of V. lantana and V. rhytidophyllum",
+   "from": [
+    0
+   ]
+  },
+  "Viburnum carlcephalum": {
+   "shape": "Simple, broadly oval, 8-13 cm, falls in autumn",
+   "edge": "Uneven small teeth",
+   "stalk": null,
+   "detail": "Dark green above, star-shaped hairs below; often reddish in autumn",
+   "fruit": "Red, then black",
+   "flower": "Fragrant, white from pink buds, tubular, in balls 12-15 cm wide, April-May",
+   "bark": null,
+   "from": [
+    5
+   ]
+  },
+  "Viburnum dentatum": {
+   "shape": "Simple, round to oval, 3-10 cm, falls in autumn",
+   "edge": "Coarse, sharp teeth all round",
+   "stalk": "1-2.5 cm",
+   "detail": "6-10 pairs of straight side veins, each ending in a tooth; base round or slightly heart-shaped",
+   "fruit": "Almost round, 6 mm, blue-black",
+   "flower": "White, in stalked flat heads 5-10 cm wide, May-July",
+   "bark": null,
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Viburnum nervosum": {
+   "shape": "Simple, broadly oval, large, falls in autumn",
+   "edge": "Fine teeth",
+   "stalk": null,
+   "detail": "Base heart-shaped or round; strong veins, with scurfy star-shaped hairs along them below",
+   "fruit": "Red, then blackish",
+   "flower": "White, all alike, no large outer flowers",
+   "bark": null,
+   "other": "From the Himalaya and western China",
+   "from": [
+    0
+   ]
+  },
+  "Viburnum prunifolium": {
+   "shape": "Simple, broadly oval, 3-8 cm, blunt or with a short point, falls in autumn",
+   "edge": "Fine, sharp teeth",
+   "stalk": "0.8-1.6 cm, no wings or very narrow, even ones",
+   "detail": "Dark green, almost hairless; side veins curve and join before the edge",
+   "fruit": "Oval to round, 0.8-1.2 cm, blue-black with a bloom",
+   "flower": "Pure white, in heads 5-10 cm wide that sit on the twig without a stalk, April-May",
+   "bark": null,
+   "other": "Stiff, spreading twigs",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Viburnum betulifolium": {
+   "shape": "Simple, oval to diamond-shaped, 3-8 cm, falls in autumn",
+   "edge": "Coarse teeth, but none at the wedge-shaped base",
+   "stalk": "1-1.5 cm, thin",
+   "detail": "Only 4-5 pairs of side veins; tufts of hair in their corners below",
+   "fruit": "Almost round, about 6 mm, bright red, in large heads",
+   "flower": "White, in loose heads 6-10 cm wide, June-July",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Viburnum burejaeticum": {
+   "shape": "Simple, oval, 4-10 cm, pointed or blunt, falls in autumn",
+   "edge": "Shallow, wavy teeth",
+   "stalk": "3-8 mm, scurfy",
+   "detail": "Few star-shaped hairs below, mostly on the veins, later almost none; side veins join before the edge",
+   "fruit": "Oval, 1 cm, blue-black",
+   "flower": "White, in dense heads 4-5 cm wide, May",
+   "bark": "Second-year twigs light grey and hairless",
+   "from": [
+    0
+   ]
+  },
+  "Viburnum macrocephalum": {
+   "shape": "Simple, oval, 5-10 cm, falls late or stays partly green",
+   "edge": "Small teeth",
+   "stalk": "0.8-2 cm",
+   "detail": "Dark green and nearly hairless above, star-shaped hairs below; base round",
+   "fruit": null,
+   "flower": "White, flat, up to 3 cm wide, all sterile, in balls 8-15 cm wide, May-June",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Viburnum odoratissimum": {
+   "shape": "Simple, oval, widest at or above the middle, 8-20 cm, leathery, evergreen",
+   "edge": "Smooth, or a few vague teeth near the tip",
+   "stalk": "Stout, over 1 cm",
+   "detail": "Glossy green; hairless but for tufts in the vein corners below; side veins split up before the edge",
+   "fruit": "Red, finally black",
+   "flower": "Pure white, fragrant, in cone-shaped clusters 8-15 cm high",
+   "bark": "Warty twigs",
+   "from": [
+    1,
+    6
+   ]
+  },
+  "Viburnum sieboldii": {
+   "shape": "Simple, oval, widest at or above the middle, 6-12 cm, falls in autumn",
+   "edge": "Coarse, rather blunt teeth; none on the lowest quarter",
+   "stalk": "0.8-1.5 cm",
+   "detail": "Shiny dark green, 7-10 pairs of strong side veins; smells bad when crushed; long wedge-shaped base",
+   "fruit": "Oval, 1 cm, pink, then blue-black",
+   "flower": "Creamy white, in broad clusters 7-10 cm high, May-June",
+   "bark": null,
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Viburnum cassinoides": {
+   "shape": "Simple, oval to oblong, 3-10 cm, falls in autumn",
+   "edge": "Vague, low teeth",
+   "stalk": "Short",
+   "detail": "Dull green, nearly hairless; side veins curve and join before the edge",
+   "fruit": "Blue-black",
+   "flower": "White, in heads that are longer than their stalk, June-July",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Viburnum nudum": {
+   "shape": "Simple, oval, 5-12 cm, falls in autumn",
+   "edge": "Smooth or almost so, slightly rolled under",
+   "stalk": null,
+   "detail": "Glossy dark green, hairless above when grown; side veins curve and join before the edge",
+   "fruit": "Almost round, about 8 mm, blue-black",
+   "flower": "Creamy white, in heads 6-12 cm wide on a stalk as long as the head, or longer",
+   "bark": null,
+   "from": [
+    0,
+    3,
+    7
+   ]
+  },
+  "Viburnum opulus": {
+   "shape": "Simple, 3-lobed (rarely 4-5), maple-like, 5-12 cm, often as wide as long",
+   "edge": "Pointed lobes with coarse, uneven teeth",
+   "stalk": "1-2.5 cm, with round cup-like glands near the blade and two thread-like stipules at the foot",
+   "detail": "Base cut straight; dark green, hairless above, more or less downy below",
+   "fruit": "Round, about 8 mm, shining red",
+   "flower": "White flat heads ringed by large sterile flowers, May-June; a white ball in the garden snowball",
+   "bark": "Light grey, thin, rather smooth",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Viburnum lantana",
+   "b": "Viburnum rhytidophyllum",
+   "differences": [
+    [
+     "shape",
+     "broad oval, 5-12 cm, soft, falls in autumn",
+     "long and narrow, 7-18 cm, leathery, evergreen"
+    ],
+    [
+     "edge",
+     "fine teeth all round",
+     "almost smooth"
+    ],
+    [
+     "detail",
+     "dull and slightly wrinkled above",
+     "shiny and deeply wrinkled above"
+    ],
+    [
+     "flower",
+     "buds appear in spring",
+     "buds stand ready all winter in large felted heads"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum lantana",
+   "b": "Viburnum rhytidophylloides",
+   "differences": [
+    [
+     "shape",
+     "5-12 cm, soft, falls in autumn",
+     "8-20 cm, leathery, many hang on through winter"
+    ],
+    [
+     "detail",
+     "dull green above",
+     "dark, more deeply wrinkled above"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum rhytidophyllum",
+   "b": "Viburnum rhytidophylloides",
+   "differences": [
+    [
+     "shape",
+     "narrow, evergreen",
+     "broader, keeps only part of its leaves in winter"
+    ],
+    [
+     "edge",
+     "almost smooth",
+     "very fine teeth"
+    ],
+    [
+     "detail",
+     "shiny, very deeply wrinkled",
+     "less wrinkled"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum lantana",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "edge",
+     "fine, even teeth",
+     "uneven, often double teeth"
+    ],
+    [
+     "detail",
+     "leaf grey-green below, rough felt",
+     "leaf white below, smooth felt"
+    ],
+    [
+     "fruit",
+     "flattened berry, red, then black",
+     "round, orange-red to red, like a small apple"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum lantana",
+   "b": "Viburnum carlcephalum",
+   "differences": [
+    [
+     "edge",
+     "fine, close, even teeth",
+     "uneven teeth"
+    ],
+    [
+     "flower",
+     "small, open, in flat heads",
+     "tubular, fragrant, in balls 12-15 cm wide"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum lantana",
+   "b": "Viburnum burejaeticum",
+   "differences": [
+    [
+     "stalk",
+     "1-3 cm",
+     "3-8 mm"
+    ],
+    [
+     "detail",
+     "dense grey felt below; veins run into the teeth",
+     "few hairs below, mostly on the veins, which join before the edge"
+    ],
+    [
+     "bark",
+     "young twigs scurfy",
+     "second-year twigs light grey and smooth"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum lantana",
+   "b": "Cornus sanguinea",
+   "differences": [
+    [
+     "edge",
+     "fine teeth",
+     "smooth"
+    ],
+    [
+     "detail",
+     "grey felt below, rough to touch",
+     "green below, 3-5 pairs of veins that curve to the tip"
+    ],
+    [
+     "fruit",
+     "oval, red, then black",
+     "round, black"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum tinus",
+   "b": "Viburnum treleasei",
+   "differences": [
+    [
+     "shape",
+     "narrow oval, tapered at both ends",
+     "broad, oval to almost round"
+    ],
+    [
+     "edge",
+     "flat",
+     "rolled under"
+    ],
+    [
+     "detail",
+     "dark, almost flat; wedge-shaped base",
+     "bright green, blistered; base mostly heart-shaped"
+    ],
+    [
+     "place",
+     "Mediterranean and gardens",
+     "wild only in the Azores"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum tinus",
+   "b": "Rhamnus alaternus",
+   "differences": [
+    [
+     "shape",
+     "4-10 cm",
+     "usually 2-5 cm"
+    ],
+    [
+     "edge",
+     "always smooth",
+     "pale see-through rim, often with small teeth"
+    ],
+    [
+     "fruit",
+     "metallic blue, in flat heads",
+     "red, then black, in small clusters along the twig"
+    ],
+    [
+     "flower",
+     "white or pink, in flat heads",
+     "tiny, yellowish green"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum tinus",
+   "b": "Phillyrea latifolia",
+   "differences": [
+    [
+     "edge",
+     "always smooth",
+     "often with fine sharp teeth"
+    ],
+    [
+     "detail",
+     "4-10 cm; tufts of hair in the vein corners below",
+     "smaller, stiff; hairless below"
+    ],
+    [
+     "fruit",
+     "metallic blue, in flat heads",
+     "black, in small clusters along the twig"
+    ],
+    [
+     "flower",
+     "white or pink heads 5-10 cm wide",
+     "tiny, greenish, in the leaf corners"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum tinus",
+   "b": "Laurus nobilis",
+   "differences": [
+    [
+     "edge",
+     "flat",
+     "often wavy"
+    ],
+    [
+     "detail",
+     "no spicy smell",
+     "strong spicy smell when crushed"
+    ],
+    [
+     "fruit",
+     "metallic blue, in flat heads",
+     "shiny black, 1-1.5 cm, few together"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum tinus",
+   "b": "Arbutus unedo",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "sharp teeth"
+    ],
+    [
+     "fruit",
+     "small, metallic blue",
+     "red, warty ball 1.5-2 cm wide"
+    ],
+    [
+     "flower",
+     "open, in flat heads",
+     "hanging, bell-shaped"
+    ],
+    [
+     "bark",
+     "greyish brown, not flaking",
+     "red-brown, flaking in strips"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum tinus",
+   "b": "Viburnum davidi",
+   "differences": [
+    [
+     "shape",
+     "4-10 cm, narrow oval",
+     "5-14 cm, broader oval"
+    ],
+    [
+     "detail",
+     "one main vein with weak side veins",
+     "three deep parallel veins from base to tip"
+    ],
+    [
+     "habit",
+     "shrub of 2-3 m or more",
+     "low cushion, about 1 m"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum tinus",
+   "b": "Viburnum burkwoodii",
+   "differences": [
+    [
+     "detail",
+     "smooth below but for tufts in the vein corners",
+     "felted below, with brown veins"
+    ],
+    [
+     "fruit",
+     "metallic blue",
+     "red, then black"
+    ],
+    [
+     "flower",
+     "open, hardly scented, from winter on",
+     "tubular, strongly scented, in round heads in spring"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum treleasei",
+   "b": "Laurus azorica",
+   "differences": [
+    [
+     "shape",
+     "broad, up to 10 cm",
+     "usually longer"
+    ],
+    [
+     "detail",
+     "blistered above, base heart-shaped; no spicy smell",
+     "flat, base not heart-shaped; spicy smell when crushed"
+    ],
+    [
+     "fruit",
+     "metallic blue, in heads",
+     "black, larger, few together"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum opulus",
+   "b": "Acer campestre",
+   "differences": [
+    [
+     "edge",
+     "coarse, sharp teeth",
+     "lobes blunt, without sharp teeth"
+    ],
+    [
+     "stalk",
+     "cup-like glands near the blade; no milky sap",
+     "no glands; milky sap"
+    ],
+    [
+     "fruit",
+     "round red berries",
+     "winged pairs"
+    ],
+    [
+     "flower",
+     "white flat heads with large outer flowers",
+     "small, yellowish green"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum opulus",
+   "b": "Acer pseudoplatanus",
+   "differences": [
+    [
+     "shape",
+     "mostly 3 lobes, 5-12 cm",
+     "5 lobes, 10-20 cm"
+    ],
+    [
+     "stalk",
+     "1-2.5 cm, with cup-like glands",
+     "long, without glands"
+    ],
+    [
+     "fruit",
+     "round red berries",
+     "winged pairs"
+    ],
+    [
+     "flower",
+     "white flat heads with large outer flowers",
+     "yellow-green, in hanging clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum opulus",
+   "b": "Aria torminalis",
+   "differences": [
+    [
+     "shape",
+     "3 lobes, veins fan out from the base",
+     "3-5 pairs of lobes along the midrib"
+    ],
+    [
+     "stalk",
+     "cup-like glands near the blade",
+     "no glands"
+    ],
+    [
+     "fruit",
+     "red, juicy",
+     "brown, dotted"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum opulus",
+   "b": "Viburnum macrocephalum",
+   "differences": [
+    [
+     "shape",
+     "3-lobed",
+     "oval, not lobed"
+    ],
+    [
+     "flower",
+     "in the garden snowball, balls 5-6 cm wide",
+     "balls 8-15 cm wide"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum carlcephalum",
+   "b": "Viburnum macrocephalum",
+   "differences": [
+    [
+     "edge",
+     "uneven teeth",
+     "small, regular teeth"
+    ],
+    [
+     "flower",
+     "fragrant, tubular, pink in bud",
+     "scentless, flat, up to 3 cm wide, all sterile"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum farreri",
+   "b": "Viburnum bodnantense",
+   "differences": [
+    [
+     "shape",
+     "4-7 cm",
+     "often larger, to 10 cm"
+    ],
+    [
+     "detail",
+     "5-6 pairs of side veins",
+     "up to 8 pairs of side veins"
+    ],
+    [
+     "flower",
+     "white, pink only in bud; cluster almost hairless",
+     "clearly pink, in denser clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum lentago",
+   "b": "Viburnum prunifolium",
+   "differences": [
+    [
+     "shape",
+     "long drawn-out tip",
+     "blunt or short point"
+    ],
+    [
+     "stalk",
+     "wavy wings",
+     "no wings, or narrow, even ones"
+    ],
+    [
+     "fruit",
+     "1.2-1.5 cm",
+     "0.8-1.2 cm"
+    ],
+    [
+     "bud",
+     "long-pointed, grey",
+     "short, reddish and downy"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum nudum",
+   "b": "Viburnum cassinoides",
+   "differences": [
+    [
+     "edge",
+     "smooth or almost so",
+     "vague low teeth"
+    ],
+    [
+     "detail",
+     "glossy",
+     "dull"
+    ],
+    [
+     "flower",
+     "stalk of the head as long as the head, or longer",
+     "stalk shorter than the head"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum lentago",
+   "b": "Viburnum nudum",
+   "differences": [
+    [
+     "edge",
+     "fine, sharp teeth",
+     "smooth or almost so"
+    ],
+    [
+     "stalk",
+     "wavy wings",
+     "no wings"
+    ],
+    [
+     "fruit",
+     "1.2-1.5 cm",
+     "about 8 mm"
+    ],
+    [
+     "flower",
+     "head without a stalk",
+     "head on a long stalk"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum dentatum",
+   "b": "Viburnum betulifolium",
+   "differences": [
+    [
+     "shape",
+     "round to oval, base round or slightly heart-shaped",
+     "often diamond-shaped, wedge-shaped base"
+    ],
+    [
+     "detail",
+     "6-10 pairs of side veins",
+     "4-5 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "blue-black",
+     "bright red"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum dentatum",
+   "b": "Viburnum sieboldii",
+   "differences": [
+    [
+     "edge",
+     "sharp teeth down to the base",
+     "blunter teeth, none on the lowest quarter"
+    ],
+    [
+     "detail",
+     "no strong smell",
+     "smells bad when crushed; longer, shiny"
+    ],
+    [
+     "fruit",
+     "6 mm, blue-black",
+     "1 cm, pink, then blue-black"
+    ],
+    [
+     "flower",
+     "flat heads",
+     "broad cone-like clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum odoratissimum",
+   "b": "Prunus laurocerasus",
+   "differences": [
+    [
+     "detail",
+     "tufts of hair in the vein corners below; no glands",
+     "hairless; flat round glands near the stalk below; smells of bitter almond"
+    ],
+    [
+     "flower",
+     "in broad cones",
+     "in narrow upright spikes"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Viburnum odoratissimum",
+   "b": "Viburnum tinus",
+   "differences": [
+    [
+     "shape",
+     "8-20 cm",
+     "4-10 cm"
+    ],
+    [
+     "fruit",
+     "red, finally black",
+     "metallic blue"
+    ],
+    [
+     "flower",
+     "in cone-shaped clusters",
+     "in flat heads"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaf with 3 (rarely 5) lobes, like a maple",
+    [
+     "Viburnum opulus"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf not lobed",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leathery leaves that stay on in winter, all or many of them",
+    "3"
+   ],
+   [
+    "shape",
+    "Soft leaves that fall in autumn",
+    "8"
+   ]
+  ],
+  "3": [
+   [
+    "detail",
+    "Underside covered with a felt of star-shaped hairs",
+    "4"
+   ],
+   [
+    "detail",
+    "Underside green, smooth but for tufts or a few hairs on the veins",
+    "6"
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Leaf mostly over 8 cm long, dark and wrinkled",
+    "5"
+   ],
+   [
+    "shape",
+    "Leaf mostly under 8 cm long, flat and shiny above",
+    [
+     "Viburnum burkwoodii"
+    ]
+   ]
+  ],
+  "5": [
+   [
+    "shape",
+    "Long, narrow leaf, deeply wrinkled and shiny, edge almost smooth",
+    [
+     "Viburnum rhytidophyllum"
+    ]
+   ],
+   [
+    "shape",
+    "Broad oval leaf, less wrinkled, with very fine teeth; part of the leaves falls in winter",
+    [
+     "Viburnum rhytidophylloides"
+    ]
+   ]
+  ],
+  "6": [
+   [
+    "detail",
+    "Three deep, almost parallel veins from the base to the tip",
+    [
+     "Viburnum davidi"
+    ]
+   ],
+   [
+    "detail",
+    "One main vein with side veins",
+    "7"
+   ]
+  ],
+  "7": [
+   [
+    "shape",
+    "Leaf mostly over 10 cm long; flowers in cones, fruit red, then black",
+    [
+     "Viburnum odoratissimum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf at most 10 cm long; flowers in flat heads, fruit metallic blue",
+    "7b"
+   ]
+  ],
+  "7b": [
+   [
+    "detail",
+    "Leaf narrow oval, tapered at the base, flat, dark green",
+    [
+     "Viburnum tinus"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf broad, blistered above, base mostly heart-shaped (Azores)",
+    [
+     "Viburnum treleasei"
+    ]
+   ]
+  ],
+  "8": [
+   [
+    "stalk",
+    "Leaf stalk purplish red; side veins sunken above; scented flowers on bare twigs in winter",
+    "9"
+   ],
+   [
+    "stalk",
+    "Leaf stalk green, brownish or scurfy; flowers with the leaves, in spring or summer",
+    "10"
+   ]
+  ],
+  "9": [
+   [
+    "flower",
+    "Flowers white, pink in bud; leaf 4-7 cm with 5-6 pairs of side veins",
+    [
+     "Viburnum farreri"
+    ]
+   ],
+   [
+    "flower",
+    "Flowers clearly pink, in dense clusters; leaf often larger, with up to 8 pairs of side veins",
+    [
+     "Viburnum bodnantense"
+    ]
+   ]
+  ],
+  "10": [
+   [
+    "edge",
+    "Coarse teeth, 2 mm deep or more",
+    "11"
+   ],
+   [
+    "edge",
+    "Fine or shallow teeth, or none",
+    "13"
+   ]
+  ],
+  "11": [
+   [
+    "edge",
+    "No teeth on the lowest quarter of the long wedge-shaped base; 7-10 pairs of side veins; crushed leaf smells bad",
+    [
+     "Viburnum sieboldii"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth begin near the base, or only 4-5 pairs of side veins; no bad smell",
+    "12"
+   ]
+  ],
+  "12": [
+   [
+    "detail",
+    "6-10 pairs of side veins; base round or slightly heart-shaped; fruit blue-black",
+    [
+     "Viburnum dentatum"
+    ]
+   ],
+   [
+    "detail",
+    "4-5 pairs of side veins; base wedge-shaped; fruit red",
+    [
+     "Viburnum betulifolium"
+    ]
+   ]
+  ],
+  "13": [
+   [
+    "detail",
+    "Star-shaped, scurfy hairs on the underside, at least on its veins",
+    "14"
+   ],
+   [
+    "detail",
+    "No star-shaped hairs on the grown leaf",
+    "19"
+   ]
+  ],
+  "14": [
+   [
+    "shape",
+    "Large, dark, leathery, wrinkled leaf, 8-20 cm",
+    [
+     "Viburnum rhytidophylloides"
+    ]
+   ],
+   [
+    "shape",
+    "Soft or papery leaf",
+    "15"
+   ]
+  ],
+  "15": [
+   [
+    "detail",
+    "Hairs cover the whole underside",
+    "16"
+   ],
+   [
+    "detail",
+    "Hairs mostly along the veins, the rest nearly bare",
+    "18"
+   ]
+  ],
+  "16": [
+   [
+    "edge",
+    "Fine, even, close-set teeth; grey felt below; flowers in flat heads",
+    [
+     "Viburnum lantana"
+    ]
+   ],
+   [
+    "edge",
+    "Uneven or shallow teeth; flowers in large balls",
+    "17"
+   ]
+  ],
+  "17": [
+   [
+    "flower",
+    "Fragrant, tubular flowers, pink in bud",
+    [
+     "Viburnum carlcephalum"
+    ]
+   ],
+   [
+    "flower",
+    "Scentless, flat, sterile flowers up to 3 cm wide",
+    [
+     "Viburnum macrocephalum"
+    ]
+   ]
+  ],
+  "18": [
+   [
+    "detail",
+    "Large leaf, base often heart-shaped, side veins running into the teeth",
+    [
+     "Viburnum nervosum"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf 4-10 cm on a stalk under 1 cm, side veins joining before the edge",
+    [
+     "Viburnum burejaeticum"
+    ]
+   ]
+  ],
+  "19": [
+   [
+    "edge",
+    "Fine, sharp teeth all round",
+    "20"
+   ],
+   [
+    "edge",
+    "Smooth edge, or only vague low teeth",
+    "21"
+   ]
+  ],
+  "20": [
+   [
+    "stalk",
+    "Leaf stalk with wavy wings; leaf with a long drawn-out tip",
+    [
+     "Viburnum lentago"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk not winged, or with narrow, even wings; leaf blunt or with a short point",
+    [
+     "Viburnum prunifolium"
+    ]
+   ]
+  ],
+  "21": [
+   [
+    "detail",
+    "Leaf glossy, edge smooth; flower head on a stalk as long as itself, or longer",
+    [
+     "Viburnum nudum"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf dull, with vague teeth; stalk of the flower head shorter than the head",
+    [
+     "Viburnum cassinoides"
+    ]
+   ]
+  ]
+ }
+}
