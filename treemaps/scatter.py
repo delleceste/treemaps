@@ -8,7 +8,7 @@ The method is a Poisson-disc scatter with discs of different sizes, measured in 
   the neighbours of earlier rounds, so each tile can be drawn alone, and a leaf stays where it is when the map is moved.
 - Where the species around are few, leaves are first tried further apart.
 - A map of one genus has few species, so most of it would stay empty and show only dots. There a second round puts leaves on more of the squares with a
-  dot, the densest first, whatever species they are of, but AGAIN from every other leaf. The leaves of the first round stay where they are.
+  dot, starting with those farthest from the leaves already placed. Density breaks ties. The leaves of the first round stay where they are.
 - Only then is the free space around each leaf measured: its `room` is how large it may be drawn with no two touching, even if all are drawn so.
 """
 
@@ -163,24 +163,28 @@ class Scatter:
             return []
         first = [leaf for dy in (-1, 0, 1) for dx in (-1, 0, 1) for leaf in self.cell(z, cx + dx, cy + dy, what)]
         placed = first + [leaf for dx, dy in earlier(cx, cy) for leaf in self.more(z, cx + dx, cy + dy, what)]
-        x0, y0, reach = cx * CELL, cy * CELL, LARGE + GAP
-        close = [leaf[:3] for leaf in placed if x0 - reach < leaf[0] < x0 + CELL + reach and y0 - reach < leaf[1] < y0 + CELL + reach]
+        x0, y0 = cx * CELL, cy * CELL
         ranked, shrink, _, _ = self.ranked(z, cx, cy, what)
         room = FILL * CELL**2 - sum(leaf[2]**2 for leaf in self.cell(z, cx, cy, what))
         spots = sorted(((density, name, i, j) for spots, name in ranked for density, i, j in spots),
-                       key=lambda s: (-s[0], crc32(f"{s[1]}{s[2]},{s[3]}".encode())))
+                       key=lambda s: (-s[0], crc32(f"{s[1]}{s[2]},{s[3]}".encode()), s[1:]))
         mine, step, drawn = [], self.step(z), {(leaf[3], leaf[5]) for leaf in placed}
+        candidates = []
         for density, name, i, j in spots:
-            if room <= 0:
-                break
             if (name, (i, j)) in drawn:
                 continue
-            size = max(SMALL, LARGE * math.sqrt(density) * shrink)
             x, y = pixels(middle(i, step), middle(j, step), z)
-            if x0 <= x < x0 + CELL and y0 <= y < y0 + CELL and all(math.dist((x, y), (px, py)) >= max(AGAIN, (size + s) / 2 + GAP) for px, py, s in close):
-                mine.append((x, y, round(size), name, here[name][i, j], (i, j)))
-                close.append(mine[-1][:3])
-                room -= size**2
+            if x0 <= x < x0 + CELL and y0 <= y < y0 + CELL:
+                size = max(SMALL, round(LARGE * math.sqrt(density) * shrink))
+                candidates.append((math.inf, (x, y, size, name, here[name][i, j], (i, j))))
+
+        for leaf in placed:
+            candidates = with_clearance(candidates, leaf)
+        while candidates and room > 0:
+            _, leaf = max(candidates, key=lambda candidate: candidate[0])
+            mine.append(leaf)
+            room -= leaf[2]**2
+            candidates = with_clearance(candidates, leaf)
         return mine
 
     def leaves(self, z, cx, cy, what):
@@ -202,6 +206,18 @@ class Scatter:
             return [((px / TILE) - x, (py / TILE) - y, size, room, name, country)
                     for cy in (2 * y, 2 * y + 1) for cx in (2 * x, 2 * x + 1)
                     for (px, py, size, name, country, _), room in zip(self.leaves(z, cx, cy, what), self.rooms(z, cx, cy, what))]
+
+
+def with_clearance(candidates, leaf):
+    """Update each candidate's nearest squared distance and discard any that are too close."""
+    px, py, size, *_ = leaf
+    remaining = []
+    for nearest, candidate in candidates:
+        x, y, other_size, *_ = candidate
+        distance = (x - px)**2 + (y - py)**2
+        if distance >= max(AGAIN, (size + other_size) / 2 + GAP)**2:
+            remaining.append((min(nearest, distance), candidate))
+    return remaining
 
 
 def earlier(cx, cy):

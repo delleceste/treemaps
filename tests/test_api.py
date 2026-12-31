@@ -496,11 +496,29 @@ def test_the_map_of_one_genus_fills_its_space_with_leaves(z):
     first = [leaf for c in around for leaf in found.cell(z, *c, what)]
     every = [leaf for c in around for leaf in found.leaves(z, *c, what)]
     assert set(first) < set(every) and len({(leaf[3], leaf[5]) for leaf in every}) == len(every)   # more leaves, never two of a species in a square
+    recorded = set(rows)
+    for px, py, _, name, country, (i, j) in every:
+        assert (name, country, i / 100, j / 100) in recorded
+        lon, lat = scatter.degrees(px, py, z)
+        assert (round(lon * 100), round(lat * 100)) == (i, j)
+    for px, py, _, _, _, (i, j) in set(every) - set(first):
+        assert (px, py) == scatter.pixels(i / 100, j / 100, z)
     for k, a in enumerate(every):
         assert all(math.dist(a[:2], b[:2]) >= (a[2] + b[2]) / 2 for b in every[:k])
     assert not any(found.more(z, *c, (None, "IT")) for c in around)   # the map of all trees has enough species
     again = scatter.Scatter(found.load)
     assert again.tile(z, x + 1, y + 1, *what) == found.tile(z, x + 1, y + 1, *what)
+
+
+def test_genus_fill_prefers_open_space_over_denser_squares():
+    rows = [("Quercus robur", "IT", lon, 0) for lon in (0.01, 0.02, 0.03, 0.04, 0.05, 0.08)]
+    found = scatter.Scatter(lambda step, w, s, e, n, *_: [r for r in rows if w <= r[2] <= e and s <= r[3] <= n])
+    z = 11
+    cx = cy = 2**z
+    what = ("Quercus", "IT")
+
+    assert [leaf[5] for leaf in found.cell(z, cx, cy, what)] == [(4, 0)]
+    assert [leaf[5] for leaf in found.more(z, cx, cy, what)] == [(8, 0), (1, 0)]
 
 
 def test_one_species_has_leaves_also_where_others_grow(own):
@@ -1470,7 +1488,8 @@ def oaks(own, tmp_path, monkeypatch):
 
 def test_similar_trees_near_first(oaks):
     d = oaks.get("/api/v1/similar", params=dict(name="Quercus ilex", lat=43.0, lon=11.0, lang="it")).json()
-    assert [(o["name"], o["where"], o["checked"]) for o in d["others"]] == [("Quercus frainetto", "near", True), ("Quercus libani", "elsewhere", False)]
+    assert [(o["name"], o["where"], o["checked"]) for o in d["others"]] == [
+        ("Quercus frainetto", "near", True), ("Quercus libani", "elsewhere", False), ("Quercus trojana", "planted", True)]
     assert d["others"][0]["differences"] == [["shape", "not lobed", "lobed"]]   # written the other way round in the file
     assert d["place"] == "Italy" and d["this"]["shape"] == "not lobed" and d["sources"] == OAKS["sources"]
     assert [(c["text"], c["next"]) for c in d["keys"]["near"]["choices"]] == [("Lobed", dict(species=["Quercus frainetto"])), ("Not lobed", dict(species=["Quercus ilex"]))]
@@ -1513,6 +1532,10 @@ def test_similar_trees_where_countries_share_a_region_of_the_checklist(client, t
     d = client.get("/api/v1/similar", params=dict(name="Quercus ilex", lat=45.81, lon=14.51)).json()
     assert d["place"] == "Slovenia" and d["recorded"] is True and d["keys"]["near"] is None
     assert [c["next"] for c in d["keys"]["planted"]["choices"]] == [dict(species=["Quercus ilex"]), dict(species=["Quercus trojana"])]
+    # Even without a direct comparison, a planted result needs its description in the shortlist.
+    trojana = next(o for o in d["others"] if o["name"] == "Quercus trojana")
+    assert trojana["where"] == "planted" and trojana["differences"] is None
+    assert trojana["shape"] == "toothed" and trojana["checked"] and d["sources"] == OAKS["sources"]
     away = client.get("/api/v1/similar", params=dict(name="Quercus ilex", lat=40.0, lon=-80.0)).json()
     assert not away["recorded"] and away["place"] not in ("Europe", "Slovenia") and {o["where"] for o in away["others"]} == {"elsewhere"}
     similar.genus_file.cache_clear()

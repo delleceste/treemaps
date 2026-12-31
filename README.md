@@ -20,6 +20,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m treemaps.build_data        # downloads 120 MB, builds data/trees.sqlite (130 MB)
 .venv/bin/uvicorn treemaps.app:app --port 8000 # http://localhost:8000
 .venv/bin/python -m pytest -q
+node --test tests/test_clues.mjs              # identification logic, Node.js 22.7+
 ```
 
 The tree genera of Europe come from our own copy of the GBIF records (squares of about 1 km, no live requests); any other genus is read live.
@@ -103,11 +104,27 @@ or save the species on this device to find it under **Saved**.
 The card of a leaf on the map and the species **Details** show photos from GBIF, fetched when the page is opened: only
 photos that are themselves under CC0 or CC BY, each with its author and licence, those taken from May to October first.
 
-**Similar trees** compares a species with those it can be confused with, leaf first, then fruit, flower and bark: first
-the trees on record within 20 km, then planted ones. **Step by step** is a key with only the species expected there. The
-texts are in [treemaps/lookalikes](treemaps/lookalikes), one file per genus, and are still in English only; format,
-sources and gaps are in [docs/LOOKALIKES.md](docs/LOOKALIKES.md). They were written with the aid of AI and no botanist
-has checked them yet.
+**Similar trees** shows trees recorded within 20 km first and lets you include planted trees.
+Under **Compare → What can you see?**, choose leaves on the tree, fallen leaves, buds, twigs, bark, fruit or cones,
+or flowers. Matching clues move to the top of each comparison. All clues remain available year-round.
+For example, compare the edges and veins of fallen beech and hornbeam leaves, then check the buds on the tree.
+The leaf may have come from a neighbouring tree.
+
+**Step by step** narrows the species of the same genus expected there. Choose **I can’t tell** to keep both
+possibilities open. Later questions can narrow one group at a time. Open **Possible species** to see the shortlist
+so far, or tap an earlier answer to change it.
+
+The descriptions in [treemaps/lookalikes](treemaps/lookalikes) are in English only. See
+[docs/LOOKALIKES.md](docs/LOOKALIKES.md) for the format, sources and gaps. They were written with the aid of AI
+and no botanist has checked them yet.
+
+## Regional flowering calendar
+
+For points in and around Friuli Venezia Giulia, open **Nearby → Flowering** to see published flowering periods
+for matching trees in the filtered list. The first ten species have [source links](web/flowering.js) to the
+University of Trieste’s regional flora. Tap a month range to open the species entry.
+**Details** and **Similar trees** also show these regional reference dates wherever you browse.
+Elevation and weather can shift flowering. A missing entry means we have no calendar data for that species.
 
 ## Plan a walk and record a sighting
 

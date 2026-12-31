@@ -606,7 +606,7 @@ def similar_trees(
 ):
     """How to tell a species from similar ones, those that occur around the point first.
 
-    `others` are the species easily confused with it, and the rest of its genus around there. `where` says how relevant each is: "near", on record
+    `others` are the species easily confused with it, and the rest of its genus in either key, including planted trees. `where` says how relevant each is: "near", on record
     within 20 km (in so many `squares`); "planted", introduced or not listed in the country, but on record in it, so possible in parks and gardens; "country", native and on record in it,
     but not near; "elsewhere". Where we have no copy of the records (`recorded` is false), native trees count as "near" and introduced ones as "planted". `differences` are [part, how the species is, how the other is], or null where nothing singles the two out: compare their
     descriptions: `shape`, `edge`, `stalk` and `detail` of the leaf, `fruit`, `flower`, `bark`. `checked` tells whether a source was read for a description.
@@ -644,7 +644,7 @@ def similar_trees(
                     **{part: described.get(part) if described else None for part in (*similar.MAIN, "other")})
 
     rows = {other: about(other) for other in {*pairs, *file.get("species", {})} if other != name}
-    others = [row | dict(differences=pairs.get(other)) for other, row in rows.items() if other in pairs or row["where"] == "near"]
+    others = [row | dict(differences=pairs.get(other)) for other, row in rows.items() if other in pairs or row["where"] in ("near", "planted")]
     order, rank = ["near", "planted", "country", "elsewhere"], {other: i for i, other in enumerate(pairs)}
     others.sort(key=lambda r: (r["name"] not in pairs, order.index(r["where"]), rank.get(r["name"], 0), -r["squares"], r["name"]))
     common = store.common_names([name, *(r["name"] for r in others)], lang)

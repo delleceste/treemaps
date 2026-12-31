@@ -12,7 +12,8 @@
 | Species profiles | Checklist, range, local records, mapped woods and favourites | Details → Save species or Copy link |
 | Reference photos | Credited GBIF photos with links to the original records | Tap a map leaf or open Details → tap a photo to enlarge it |
 | Similar trees | Side-by-side differences, with nearby records first and an option to include planted trees | Details → Similar trees → Compare |
-| Identification keys | Two choices at each step, narrowed to local species of the same genus | Similar trees → Step by step |
+| Visible clues | Put leaves on the tree, fallen leaves, buds, twigs, bark, fruit or cones, or flowers first in comparisons | Similar trees → Compare → What can you see? |
+| Identification keys | Keep both possibilities open when a clue is missing. The shortlist includes descriptions for planted trees too. | Similar trees → Step by step → I can’t tell |
 | Nearest records | Distance to grid centres | Details → Find nearest records |
 | Offline guide | Standalone HTML with sources | Nearby → Download offline guide |
 | Personal observations | Browser-local notes and optional coordinates | Saved → Add observation |
@@ -32,20 +33,17 @@ See the [data catalogue](docs/DATA_SOURCES.md) for downloads, checksums and GBIF
 ## Next steps for identification
 
 1. **Keep the chosen location.** When opening Similar trees through Details from a photo result, a Nearby search or a map leaf, use the original point even if the map has moved. Show which place the comparison uses.
-2. **Show every result of the key.** Include the description and source information for each species the planted-tree key can return, even when it has no direct comparison with the starting tree.
-3. **Let people choose what they can see.** In Compare, bring the relevant differences to the top for leaves on the tree, fallen leaves, buds, twigs, bark, fruit or flowers. In Step by step, offer “I can’t tell” and keep both possibilities open. If the remaining clues are insufficient, show the shortlist.
-4. **Take comparisons offline.** Include identification clues and their sources in the downloaded guide, starting with pairs of species in the local list.
+2. **Take comparisons offline.** Include identification clues and their sources in the downloaded guide, starting with pairs of species in the local list.
 
 The [lookalike descriptions](docs/LOOKALIKES.md) still need botanical review and Italian translation. Coverage gaps include China and rare European records.
 
 ## Seasonal information
 
-A fallen leaf can help identify a species. In a mixed wood it may have come from a neighbouring tree. For example, after comparing
-[beech and hornbeam](treemaps/lookalikes/Fagus.json) by leaf edge, show how to check the buds on the tree itself.
-Keep leaf comparisons available all year.
+Leaf comparisons are available all year. **Fallen leaves** puts the leaf edge first and suggests a check on the tree
+itself, such as the buds of [beech and hornbeam](treemaps/lookalikes/Fagus.json).
 
-A calendar would help someone decide **when to return** to see a distinguishing flower or fruit. Add approximate local time windows
-only where regional sources support them. The current [GBIF exports](docs/gbif-export/europe.sql) lack the month and the stage of flowering or fruiting.
+The [flowering calendar](web/flowering.js) starts with ten species from the University of Trieste’s regional flora.
+Extend it to more species, regions and fruiting periods where published sources support them. The current [GBIF exports](docs/gbif-export/europe.sql) lack the month and the stage of flowering or fruiting.
 
 ## Walk planning
 

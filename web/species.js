@@ -1,3 +1,4 @@
+import { floweringNote } from './flowering.js';
 import { api } from './api.js';
 
 const it = {
@@ -105,6 +106,7 @@ export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, nea
     $('species-profile-content').replaceChildren(...[
       similar ? el('button', { type: 'button', className: 'similar-open', textContent: tr('Similar trees'), onclick: () => similar(p.name) }) : '',
       pictures ? pictures(p.name) : '',
+      floweringNote(el, lang, p.name),
       facts(pairs),
       p.synonyms.length ? el('details', {}, el('summary', { textContent: label('Also known as') }),
         el('p', { textContent: listNames.format(p.synonyms) })) : null,

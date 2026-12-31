@@ -7,6 +7,9 @@
 #similar header .leaf { width: 44px; height: 44px; margin: 0; }
 #similar header button { width: 44px; padding: 0; }
 #similar .switch { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; }
+#similar-observation { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 12px 0 4px; font-size: 15px; font-weight: 600; }
+#similar-sight { flex: 1; min-height: 42px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 16px; font-weight: 400; cursor: pointer; }
+#similar .fallen-note { margin: 6px 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--hover); font-size: 14px; }
 #similar h3 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 16px; font-weight: 400; } #similar h3 em { font-weight: 600; } #similar h3 .leaf { width: 26px; height: 26px; }
 #similar h4 { margin: 18px 0 4px; font-size: 15px; }
 #similar .where { margin: 2px 0 6px; color: var(--c); font-size: 13px; }
@@ -18,11 +21,15 @@
 #similar table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15px; }
 #similar thead td { width: 66px; } #similar thead th { font-size: 13px; font-weight: 600; font-style: italic; text-align: left; }
 #similar td, #similar th { padding: 5px 8px 5px 0; vertical-align: top; overflow-wrap: break-word; } #similar tbody tr { border-top: 1px solid var(--line); }
+#similar dt.visible-clue, #similar tbody th.visible-clue, #similar .cross-check th { color: var(--accent); font-weight: 600; }
+#similar caption { margin: 6px 0; color: var(--ink-2); font-size: 14px; text-align: left; }
 #similar summary { min-height: 36px; padding: 7px 0; color: var(--accent); cursor: pointer; }
 #similar .sources { margin-top: 16px; font-size: 13px; } #similar .sources a { overflow-wrap: anywhere; }
 #similar .choices { display: grid; gap: 10px; margin: 12px 0; }
 #similar .choices button, #similar .trail button { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--hover); text-align: left; cursor: pointer; }
 #similar .choices button:hover { border-color: var(--accent); } #similar .choices b { display: block; color: var(--ink-2); font-size: 13px; font-weight: 400; }
+#similar .choices .unsure { grid-column: 1 / -1; padding: 10px; background: var(--surface); color: var(--accent); text-align: center; }
+#similar-current { scroll-margin-top: 100px; }
 #similar .trail { margin: 8px 0; padding-left: 22px; font-size: 14px; } #similar .trail button { min-height: 36px; padding: 4px 8px; border: 0; background: none; } #similar .trail b { color: var(--ink-2); font-weight: 400; }
 #similar .verdict { margin: 16px 0 0; font-weight: 600; }
 @media (min-width: 800px) { #similar { height: auto; max-height: 88dvh; border-radius: 12px; } }
@@ -39,3 +46,8 @@
 #picture { width: fit-content; max-width: min(1000px, 100vw); max-height: 100dvh; padding: 10px; }
 #picture img { display: block; max-width: 100%; max-height: calc(100dvh - 170px); min-width: 200px; min-height: 120px; margin: 0 auto; }
 #picture p { margin: 8px 0; font-size: 14px; } #picture div { display: flex; gap: 8px; } #picture button { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--hover); cursor: pointer; } #picture button:disabled { opacity: .4; }
+
+.flowering { margin: 8px 0; font-size: 14px; }
+.flowering a, .flowering summary { color: var(--accent); }
+.flowering summary { cursor: pointer; padding: 6px 0; }
+.flowering p { margin: 6px 0; }

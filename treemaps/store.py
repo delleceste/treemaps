@@ -18,7 +18,7 @@ from .scatter import STEPS, Scatter, middle, number
 EXTENT = 4096
 TILE_FORMAT = 3  # raise when the content of the tiles changes
 LEAF_FORMAT = 7  # the same for the leaf tiles
-GENUS_LEAF_FORMAT = 2   # the same for those of one genus alone, which are not in wide.sqlite
+GENUS_LEAF_FORMAT = 3   # the same for those of one genus alone, which are not in wide.sqlite
 LEAVES_FROM = 10  # zoom, for the 1 km squares; from the larger ones of wide.sqlite:
 LEAVES_FROM_WIDE = 5
 GENUS_LEAVES_FROM = 8   # further out they would hide the dots, which show where a genus grows
