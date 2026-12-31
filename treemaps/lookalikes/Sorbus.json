@@ -1,0 +1,842 @@
+{
+ "genus": "Sorbus",
+ "note": "Rowans: leaflets of equal size along a central stalk. Buds, fruit colour and the number of leaflets decide among the planted kinds, which also cross. Sorbus latifolia is not a rowan but a broad-leaved whitebeam that Kew now calls Aria latifolia. The two Gotland species, atrata and faohraei, need a specialist.",
+ "sources": [
+  {
+   "name": "Flora Europaea, vol. 2: Sorbus (key and species accounts, on Plazi)",
+   "url": "https://tb.plazi.org/GgServer/html/03B0402CFF94E332FDE8F1D6DD99FB65"
+  },
+  {
+   "name": "Rehder: Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Grundt & Salvesen, NIBIO: Rogn (Sorbus aucuparia)",
+   "url": "https://www.nibio.no/tema/skog/skoggenetiske-ressurser/bestemmelsesn%C3%B8kkel-for-sorbus/rogn"
+  },
+  {
+   "name": "Go Botany (Native Plant Trust): key to Sorbus",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/sorbus/"
+  },
+  {
+   "name": "Wikipedia (de): Vogelbeere",
+   "url": "https://de.wikipedia.org/wiki/Vogelbeere"
+  },
+  {
+   "name": "Wikipedia: Sorbus commixta",
+   "url": "https://en.wikipedia.org/wiki/Sorbus_commixta"
+  },
+  {
+   "name": "Wikipedia: Sorbus americana",
+   "url": "https://en.wikipedia.org/wiki/Sorbus_americana"
+  },
+  {
+   "name": "Wikipedia: Sorbus decora",
+   "url": "https://en.wikipedia.org/wiki/Sorbus_decora"
+  },
+  {
+   "name": "Wikipedia: Sorbus cashmiriana",
+   "url": "https://en.wikipedia.org/wiki/Sorbus_cashmiriana"
+  },
+  {
+   "name": "Wikipedia: Sorbus hupehensis",
+   "url": "https://en.wikipedia.org/wiki/Sorbus_hupehensis"
+  },
+  {
+   "name": "Wikipedia: Sorbus sargentiana",
+   "url": "https://en.wikipedia.org/wiki/Sorbus_sargentiana"
+  },
+  {
+   "name": "Wikipedia: Sorbus vilmorinii",
+   "url": "https://en.wikipedia.org/wiki/Sorbus_vilmorinii"
+  },
+  {
+   "name": "Wikipedia: Aria latifolia",
+   "url": "https://en.wikipedia.org/wiki/Sorbus_latifolia"
+  },
+  {
+   "name": "RHS: Sorbus glabriuscula",
+   "url": "https://www.rhs.org.uk/plants/238571/sorbus-glabriuscula/details"
+  },
+  {
+   "name": "RHS: Sorbus scalaris",
+   "url": "https://www.rhs.org.uk/plants/17596/sorbus-scalaris-koehne/details"
+  },
+  {
+   "name": "Levin et al. 2018: origins of intermediate species between Sorbus aucuparia and S. hybrida (abstract)",
+   "url": "https://lup.lub.lu.se/record/5733a4cb-fdbe-4348-91d7-b55847e85ed5"
+  }
+ ],
+ "species": {
+  "Sorbus aucuparia": {
+   "shape": "Feather-like, 9-19 leaflets of equal size, each narrow, 2.5-6 cm long, short-pointed or blunt",
+   "edge": "Sharp teeth, usually none in the lowest third of the leaflet",
+   "stalk": "3-5 cm, often reddish",
+   "detail": "Dull green above, greyer and thinly hairy below; leaflet base lopsided; toothed flaps at the stalk's foot last on young shoots",
+   "fruit": "Almost round, 6-10 mm, orange-red to scarlet, without dots, usually 4 chambers",
+   "flower": "White, 8-12 mm wide, 200-300 in a broad flat cluster",
+   "bark": "Smooth, shiny grey with cross-wise pores; finely cracked only when old",
+   "other": "Buds dark violet with white felt, not sticky",
+   "from": [
+    0,
+    2,
+    1,
+    4
+   ]
+  },
+  "Sorbus atrata": {
+   "shape": "Between rowan and Hedlundia hybrida: free leaflets at the base and a larger end part",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Known only from Gotland, Sweden; a separate self-repeating form, described in 2018",
+   "from": [
+    15
+   ]
+  },
+  "Sorbus glabriuscula": {
+   "shape": "Feather-like, 11-17 leaflets of equal size, large leaf",
+   "edge": null,
+   "stalk": null,
+   "detail": "Blue-green; turns bright red in autumn",
+   "fruit": "White, sometimes tinged pink, hanging into winter",
+   "flower": "White",
+   "bark": null,
+   "other": "Small park tree with upright branches, long sold as Sorbus hupehensis",
+   "from": [
+    13
+   ]
+  },
+  "Sorbus koehneana": {
+   "shape": "Feather-like, 17-25 small leaflets, each 1.5-3.5 cm long, pointed",
+   "edge": "Sharp teeth almost down to the leaflet's base",
+   "stalk": null,
+   "detail": "Greyish green below; central stalk with narrow wings",
+   "fruit": "Almost round, 6-7 mm, white, on red stalks",
+   "flower": "White, about 10 mm wide, brown stamens, in clusters 4-8 cm wide",
+   "bark": null,
+   "other": "Shrub up to about 3 m",
+   "from": [
+    1
+   ]
+  },
+  "Sorbus commixta": {
+   "shape": "Feather-like, 11-17 leaflets of equal size, each 2.5-8 cm long, drawn out into a long tip",
+   "edge": "Sharp, sometimes double teeth ending in a fine bristle-like point",
+   "stalk": null,
+   "detail": "Hairless; slightly blue-grey below; purple to red in autumn",
+   "fruit": "Round, 6-8 mm, bright orange to red",
+   "flower": "White, 6-10 mm wide, in rather loose hairless clusters",
+   "bark": "Brownish to silvery grey",
+   "other": "Buds hairless and sticky",
+   "from": [
+    1,
+    5
+   ]
+  },
+  "Sorbus americana": {
+   "shape": "Feather-like, 11-17 leaflets of equal size, each narrow, 4-10 cm long, 3-5 times as long as wide, long-pointed",
+   "edge": "Sharp teeth",
+   "stalk": "Slender, grooved, green or red",
+   "detail": "Light to yellowish green above, paler below, soon hairless; yellow in autumn",
+   "fruit": "Round, only 4-6 mm, bright red, in dense clusters",
+   "flower": "White, 5-6 mm wide, in dense hairless clusters 7-14 cm wide",
+   "bark": null,
+   "other": "Buds sticky, almost hairless",
+   "from": [
+    1,
+    3,
+    6
+   ]
+  },
+  "Sorbus decora": {
+   "shape": "Feather-like, 11-17 leaflets of equal size, each 3-8 cm long, 2-3.5 times as long as wide, blunt or with a short tip",
+   "edge": "Teeth more or less spreading",
+   "stalk": null,
+   "detail": "Dark green and hairless above, pale below",
+   "fruit": "Almost round, 7-10 mm, bright red",
+   "flower": "White, 8-10 mm wide, in rather loose clusters 5-10 cm wide",
+   "bark": null,
+   "other": "Buds shiny and sticky, with hairs at the scale edges",
+   "from": [
+    1,
+    3,
+    7
+   ]
+  },
+  "Sorbus faohraei": {
+   "shape": "Between rowan and Hedlundia hybrida: free leaflets at the base and a larger end part",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Known only from Gotland, Sweden; a separate self-repeating form, described in 2018",
+   "from": [
+    15
+   ]
+  },
+  "Sorbus cashmiriana": {
+   "shape": "Feather-like, 15-21 leaflets of equal size, each 3-5.5 cm long",
+   "edge": "Toothed",
+   "stalk": "Reddish",
+   "detail": "Dark green above, lighter below",
+   "fruit": "White to pinkish white, large, 12-15 mm, staying long after the leaves",
+   "flower": "Very pale pink, 7-10 mm wide",
+   "bark": "Smooth, grey or reddish grey",
+   "other": "Small short-lived garden tree of 6-8 m",
+   "from": [
+    8
+   ]
+  },
+  "Sorbus pohuashanensis": {
+   "shape": "Feather-like, 11-15 leaflets of equal size, each 2.5-6 cm long, pointed",
+   "edge": "Teeth usually from below the middle of the leaflet",
+   "stalk": null,
+   "detail": "Hairy and slightly blue-grey below; big toothed leafy flaps stay below the flower cluster",
+   "fruit": "Almost round, 6-8 mm, red",
+   "flower": "White, in woolly clusters 10-12 cm wide",
+   "bark": null,
+   "other": "Buds with white woolly hairs; young twigs hairy",
+   "from": [
+    1
+   ]
+  },
+  "Sorbus vilmorinii": {
+   "shape": "Feather-like and ferny, 19-25 small leaflets, each 1.5-2.5 cm long",
+   "edge": "Toothed from below the middle, or only near the tip",
+   "stalk": null,
+   "detail": "Greyish green below; central stalk slightly winged; purple in autumn",
+   "fruit": "Round, about 8 mm, deep rose-red, fading to pale pink",
+   "flower": "White, 6 mm wide, in loose clusters 5-10 cm wide",
+   "bark": null,
+   "other": "Shrub or small tree up to 6 m with spreading branches; buds with rusty hairs",
+   "from": [
+    1,
+    11
+   ]
+  },
+  "Sorbus hupehensis": {
+   "shape": "Feather-like, 9-17 leaflets of equal size, each 2-5 cm long, pointed or bluntish",
+   "edge": "Teeth usually missing in the lowest third",
+   "stalk": null,
+   "detail": "Green above, paler below; orange or red in autumn",
+   "fruit": "5-8 mm, bright pink, tipped by the old calyx",
+   "flower": "White, 5-7 mm wide, in clusters 6-10 cm wide",
+   "bark": "Grey-brown to purplish brown",
+   "other": "Buds hairless. White-fruited trees under this name are usually S. glabriuscula",
+   "from": [
+    1,
+    9
+   ]
+  },
+  "Sorbus latifolia": {
+   "shape": "Simple, lobed, broadly egg-shaped, often nearly as wide as long, 5-10 cm",
+   "edge": "Short, broad, triangular, sharply toothed lobes",
+   "stalk": null,
+   "detail": "Greyish or whitish felt below; 5-8 pairs of side veins; base usually rounded",
+   "fruit": "Round, 10-12 mm, dull orange- to brownish red, with large pale dots",
+   "flower": "White, 10-15 mm wide",
+   "bark": "Smooth and grey, cracked at the foot of old trees",
+   "other": "Tree up to about 16-20 m, native to France; Kew calls it Aria latifolia",
+   "from": [
+    0,
+    1,
+    12
+   ]
+  },
+  "Sorbus sargentiana": {
+   "shape": "Feather-like and very large, 20-35 cm; only 7-11 leaflets, each 5-14 cm long and 3.5-5 cm wide",
+   "edge": "Fine teeth",
+   "stalk": null,
+   "detail": "Dark green with sunken veins above, felted or blue-grey below; leafy flaps about 1 cm wide stay at the stalk's foot",
+   "fruit": "Round, about 6 mm, scarlet",
+   "flower": "White, 5-7 mm wide, 200-500 in a very large cluster",
+   "bark": "Dark grey",
+   "other": "Very stout twigs; big dark red sticky buds like a horse chestnut's",
+   "from": [
+    1,
+    10
+   ]
+  },
+  "Sorbus scalaris": {
+   "shape": "Feather-like, 23-33 narrow leaflets close together like a ladder, each 2-3 cm long",
+   "edge": "Toothed only above the middle, or almost untoothed",
+   "stalk": null,
+   "detail": "Dark glossy green; large flaps stay at the stalk's foot; red and purple-bronze in autumn",
+   "fruit": "Small, 5-6 mm, bright red",
+   "flower": "Creamy white, in dense hairy clusters 12-14 cm wide",
+   "bark": null,
+   "other": "Shrub or small tree with spreading branches",
+   "from": [
+    1,
+    14
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Sorbus aucuparia",
+   "b": "Sorbus commixta",
+   "differences": [
+    [
+     "shape",
+     "leaflets short-pointed or blunt",
+     "leaflets drawn out into a long tip"
+    ],
+    [
+     "edge",
+     "plain teeth, none in the lowest third",
+     "teeth end in a fine bristle-like point"
+    ],
+    [
+     "detail",
+     "dull, thinly hairy below",
+     "hairless on both sides"
+    ],
+    [
+     "bud",
+     "white-felted, not sticky",
+     "hairless, sticky"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus aucuparia",
+   "b": "Sorbus americana",
+   "differences": [
+    [
+     "shape",
+     "leaflets 2.5-6 cm, short-pointed or blunt",
+     "leaflets 4-10 cm, long-pointed, 3-5 times as long as wide"
+    ],
+    [
+     "detail",
+     "dull green, thinly hairy below",
+     "light green, soon hairless"
+    ],
+    [
+     "fruit",
+     "6-10 mm",
+     "only 4-6 mm, very dense clusters"
+    ],
+    [
+     "bud",
+     "white-felted, not sticky",
+     "sticky, almost hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus aucuparia",
+   "b": "Sorbus decora",
+   "differences": [
+    [
+     "detail",
+     "dull green, thinly hairy below",
+     "dark green, soon hairless above"
+    ],
+    [
+     "flower",
+     "dense hairy clusters",
+     "looser clusters"
+    ],
+    [
+     "bud",
+     "white-felted, not sticky",
+     "shiny and sticky"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus aucuparia",
+   "b": "Sorbus pohuashanensis",
+   "differences": [
+    [
+     "detail",
+     "no big flaps below the flower cluster",
+     "big toothed leafy flaps stay below the flower cluster"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus aucuparia",
+   "b": "Sorbus atrata",
+   "differences": [
+    [
+     "shape",
+     "all leaflets of equal size",
+     "end part larger than the other leaflets"
+    ],
+    [
+     "place",
+     "almost everywhere",
+     "only on Gotland, Sweden"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus aucuparia",
+   "b": "Sorbus faohraei",
+   "differences": [
+    [
+     "shape",
+     "all leaflets of equal size",
+     "end part larger than the other leaflets"
+    ],
+    [
+     "place",
+     "almost everywhere",
+     "only on Gotland, Sweden"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus aucuparia",
+   "b": "Sorbus sargentiana",
+   "differences": [
+    [
+     "shape",
+     "9-19 leaflets of 2.5-6 cm",
+     "7-11 leaflets of 5-14 cm"
+    ],
+    [
+     "twig",
+     "slender",
+     "very stout"
+    ],
+    [
+     "bud",
+     "white-felted, not sticky",
+     "big, dark red, sticky"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus americana",
+   "b": "Sorbus decora",
+   "differences": [
+    [
+     "shape",
+     "leaflets long-pointed, 3-5 times as long as wide",
+     "leaflets blunt or short-pointed, 2-3.5 times as long as wide"
+    ],
+    [
+     "detail",
+     "light green",
+     "dark green"
+    ],
+    [
+     "fruit",
+     "4-6 mm",
+     "7-10 mm"
+    ],
+    [
+     "flower",
+     "5-6 mm wide",
+     "8-10 mm wide"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus americana",
+   "b": "Sorbus commixta",
+   "differences": [
+    [
+     "shape",
+     "leaflets 4-10 cm",
+     "leaflets 2.5-8 cm"
+    ],
+    [
+     "edge",
+     "sharp teeth",
+     "teeth ending in a fine bristle-like point"
+    ],
+    [
+     "detail",
+     "yellow in autumn",
+     "purple to red in autumn"
+    ],
+    [
+     "fruit",
+     "4-6 mm, in dense clusters",
+     "6-8 mm, in looser clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus glabriuscula",
+   "b": "Sorbus hupehensis",
+   "differences": [
+    [
+     "detail",
+     "blue-green",
+     "green, paler below"
+    ],
+    [
+     "fruit",
+     "white, sometimes tinged pink",
+     "bright pink"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus glabriuscula",
+   "b": "Sorbus cashmiriana",
+   "differences": [
+    [
+     "shape",
+     "11-17 leaflets",
+     "15-21 leaflets"
+    ],
+    [
+     "detail",
+     "blue-green",
+     "dark green"
+    ],
+    [
+     "flower",
+     "white",
+     "very pale pink"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus koehneana",
+   "b": "Sorbus cashmiriana",
+   "differences": [
+    [
+     "shape",
+     "17-25 leaflets of 1.5-3.5 cm",
+     "15-21 leaflets of 3-5.5 cm"
+    ],
+    [
+     "fruit",
+     "white, 6-7 mm",
+     "white to pinkish, 12-15 mm"
+    ],
+    [
+     "flower",
+     "white",
+     "very pale pink"
+    ],
+    [
+     "habit",
+     "shrub up to about 3 m",
+     "small tree of 6-8 m"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus koehneana",
+   "b": "Sorbus vilmorinii",
+   "differences": [
+    [
+     "shape",
+     "leaflets 1.5-3.5 cm",
+     "leaflets 1.5-2.5 cm"
+    ],
+    [
+     "edge",
+     "toothed almost to the base",
+     "toothed from below the middle or only near the tip"
+    ],
+    [
+     "fruit",
+     "white",
+     "rose-red, fading to pale pink"
+    ],
+    [
+     "flower",
+     "about 10 mm wide",
+     "about 6 mm wide"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus vilmorinii",
+   "b": "Sorbus scalaris",
+   "differences": [
+    [
+     "shape",
+     "19-25 leaflets",
+     "23-33 leaflets close together"
+    ],
+    [
+     "detail",
+     "small narrow flaps at the stalk's foot, soon gone",
+     "large flaps at the stalk's foot that stay; glossy dark green"
+    ],
+    [
+     "fruit",
+     "rose-red, fading to pink",
+     "bright red"
+    ],
+    [
+     "flower",
+     "loose clusters 5-10 cm wide",
+     "dense clusters 12-14 cm wide"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus latifolia",
+   "b": "Hedlundia intermedia",
+   "differences": [
+    [
+     "shape",
+     "often nearly as wide as long, base rounded",
+     "about one and a half times as long as wide, base wedge-shaped"
+    ],
+    [
+     "edge",
+     "pointed triangular lobes",
+     "rounded lobes"
+    ],
+    [
+     "detail",
+     "5-8 pairs of side veins",
+     "6-9 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "round, dull brownish red, large pale dots",
+     "oval, orange-red to red, few dots"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus latifolia",
+   "b": "Aria torminalis",
+   "differences": [
+    [
+     "edge",
+     "short lobes",
+     "long pointed lobes, the lowest cut about halfway to the midrib and spreading"
+    ],
+    [
+     "detail",
+     "greyish felt below all summer",
+     "green on both sides, soon almost hairless"
+    ],
+    [
+     "fruit",
+     "round, brownish red",
+     "longer than wide, brown"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbus latifolia",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "edge",
+     "short triangular lobes",
+     "sharp double teeth, no clear lobes"
+    ],
+    [
+     "detail",
+     "greyish felt; 5-8 pairs of side veins",
+     "bright white felt; 8-12 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "dull brownish red, large pale dots",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaf in one piece, broad and lobed",
+    [
+     "Sorbus latifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf divided into many leaflets, at least at the base",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "End leaflet clearly larger than the others and lobed",
+    [
+     "Sorbus atrata",
+     "Sorbus faohraei"
+    ]
+   ],
+   [
+    "shape",
+    "All leaflets about the same size",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Mostly 17 to 33 leaflets, each hardly longer than 3.5 cm",
+    "4"
+   ],
+   [
+    "shape",
+    "7 to 21 leaflets, the larger ones 4 cm or longer, or no more than 17 of them",
+    "6"
+   ]
+  ],
+  "4": [
+   [
+    "edge",
+    "Leaflets toothed almost down to their base; fruit white",
+    [
+     "Sorbus koehneana"
+    ]
+   ],
+   [
+    "edge",
+    "Leaflets toothed only in the upper part; fruit red or pink",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Leaflets dark glossy green; large flaps stay at the foot of the leaf stalk; fruit bright red",
+    [
+     "Sorbus scalaris"
+    ]
+   ],
+   [
+    "detail",
+    "Leaflets greyish green below; flaps at the stalk's foot small and soon gone; fruit rose-red, then pink",
+    [
+     "Sorbus vilmorinii"
+    ]
+   ]
+  ],
+  "6": [
+   [
+    "shape",
+    "Only 7-11 very large leaflets, up to 14 cm long and 3.5-5 cm wide; twigs very stout",
+    [
+     "Sorbus sargentiana"
+    ]
+   ],
+   [
+    "shape",
+    "More, or smaller, leaflets not over 3 cm wide",
+    "7"
+   ]
+  ],
+  "7": [
+   [
+    "fruit",
+    "Fruit white or pink",
+    "8"
+   ],
+   [
+    "fruit",
+    "Fruit red or orange, rarely yellow",
+    "10"
+   ]
+  ],
+  "8": [
+   [
+    "fruit",
+    "Fruit 12-15 mm; flowers very pale pink; 15-21 leaflets",
+    [
+     "Sorbus cashmiriana"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit 8 mm or less; flowers white; up to 17 leaflets",
+    "9"
+   ]
+  ],
+  "9": [
+   [
+    "fruit",
+    "Fruit white, at most tinged pink; leaflets blue-green",
+    [
+     "Sorbus glabriuscula"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit bright pink; leaflets green",
+    [
+     "Sorbus hupehensis"
+    ]
+   ]
+  ],
+  "10": [
+   [
+    "shape",
+    "Leaflets drawn out into a long slender tip",
+    "11"
+   ],
+   [
+    "shape",
+    "Leaflets blunt or with a short tip",
+    "12"
+   ]
+  ],
+  "11": [
+   [
+    "edge",
+    "Teeth end in a fine bristle-like point; fruit 6-8 mm in loose clusters",
+    [
+     "Sorbus commixta"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth sharp, without a bristle; fruit 4-6 mm in dense clusters",
+    [
+     "Sorbus americana"
+    ]
+   ]
+  ],
+  "12": [
+   [
+    "detail",
+    "Big toothed leafy flaps stay below the flower or fruit cluster; buds white and woolly",
+    [
+     "Sorbus pohuashanensis"
+    ]
+   ],
+   [
+    "detail",
+    "No big flaps below the flower or fruit cluster",
+    "13"
+   ]
+  ],
+  "13": [
+   [
+    "bud",
+    "Buds shiny and sticky, almost hairless",
+    [
+     "Sorbus decora"
+    ]
+   ],
+   [
+    "bud",
+    "Buds dark with white felt, not sticky",
+    [
+     "Sorbus aucuparia"
+    ]
+   ]
+  ]
+ }
+}

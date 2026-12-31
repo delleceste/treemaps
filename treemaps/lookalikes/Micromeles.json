@@ -1,0 +1,178 @@
+{
+ "genus": "Micromeles",
+ "note": "Asian whitebeams of parks and collections. The two Himalayan ones are close and were often sold under each other's name; nearly all planted Tibetan whitebeams are the large round-leaved 'John Mitchell'.",
+ "sources": [
+  {
+   "name": "Rehder: Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean: Trees and Shrubs Hardy in the British Isles, vol. 2 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy02bean"
+  },
+  {
+   "name": "Wikipedia: Micromeles thibetica",
+   "url": "https://en.wikipedia.org/wiki/Sorbus_thibetica"
+  },
+  {
+   "name": "RHS: Sorbus 'John Mitchell'",
+   "url": "https://www.rhs.org.uk/plants/225616/sorbus-john-mitchell/details"
+  }
+ ],
+ "species": {
+  "Micromeles alnifolia": {
+   "shape": "Simple, not lobed, egg-shaped with a short tip, 4-10 cm long, base rounded",
+   "edge": "Uneven double teeth",
+   "stalk": null,
+   "detail": "Thin, bright green on both sides, soon hairless below; 6-12 pairs of straight parallel side veins; orange and scarlet in autumn",
+   "fruit": "Round to oval, about 8 mm, red or red and yellow, without a calyx at the tip",
+   "flower": "White, about 1 cm wide, 6-10 in a loose cluster",
+   "bark": null,
+   "other": "Tree up to 12-20 m with a dense round head",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Micromeles vestita": {
+   "shape": "Simple, not lobed, oval, drawn out into a tip, 7-16 cm long",
+   "edge": "Double teeth",
+   "stalk": null,
+   "detail": "Dense white felt below",
+   "fruit": "Almost round, about 2 cm, reddish",
+   "flower": "In clusters 8-10 cm wide, usually 5 styles",
+   "bark": null,
+   "other": "Himalayan tree, also sold as Sorbus cuspidata",
+   "from": [
+    0
+   ]
+  },
+  "Micromeles thibetica": {
+   "shape": "Simple, not lobed; in the usual garden form broad and nearly round, up to 15 cm long",
+   "edge": null,
+   "stalk": null,
+   "detail": "White-hairy when young, later glossy green above; white hairs below",
+   "fruit": "Brown",
+   "flower": "Creamy white",
+   "bark": null,
+   "other": "Seen in Europe almost only as 'John Mitchell', a compact medium-sized tree",
+   "from": [
+    2,
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Micromeles alnifolia",
+   "b": "Carpinus betulus",
+   "differences": [
+    [
+     "detail",
+     "smooth; soon hairless",
+     "folded along the veins, a little rough; hairs in the vein corners below"
+    ],
+    [
+     "fruit",
+     "berry-like, red",
+     "small nuts on three-lobed leafy wings, in hanging bunches"
+    ],
+    [
+     "flower",
+     "white, with petals",
+     "hanging catkins"
+    ],
+    [
+     "bark",
+     "not fluted",
+     "smooth, grey, trunk fluted like muscles"
+    ]
+   ]
+  },
+  {
+   "a": "Micromeles vestita",
+   "b": "Micromeles thibetica",
+   "differences": [
+    [
+     "shape",
+     "oval, drawn out into a tip",
+     "broad, nearly round"
+    ],
+    [
+     "fruit",
+     "reddish, about 2 cm",
+     "brown"
+    ]
+   ]
+  },
+  {
+   "a": "Micromeles thibetica",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "shape",
+     "nearly round, up to 15 cm",
+     "oval, 5-12 cm"
+    ],
+    [
+     "fruit",
+     "brown",
+     "red, about 12 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Micromeles vestita",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "shape",
+     "7-16 cm, drawn out into a tip",
+     "5-12 cm, blunt or short-pointed"
+    ],
+    [
+     "fruit",
+     "about 2 cm, reddish",
+     "about 12 mm, orange-red to scarlet"
+    ],
+    [
+     "flower",
+     "usually 5 styles",
+     "usually 2 styles"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaf green on both sides, soon hairless below",
+    [
+     "Micromeles alnifolia"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf white-felted below all summer",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaf oval, drawn out into a tip",
+    [
+     "Micromeles vestita"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf broad, nearly round, with a blunt or very short tip",
+    [
+     "Micromeles thibetica"
+    ]
+   ]
+  ]
+ }
+}

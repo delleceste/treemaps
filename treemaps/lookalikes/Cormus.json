@@ -1,0 +1,140 @@
+{
+ "genus": "Cormus",
+ "note": "From a distance it passes for a rowan. The bark and the big, short, sticky green buds settle it all year round, the pear- or apple-like fruit in autumn.",
+ "sources": [
+  {
+   "name": "Flora Europaea, vol. 2: Sorbus (key and species accounts, on Plazi)",
+   "url": "https://tb.plazi.org/GgServer/html/03B0402CFF94E332FDE8F1D6DD99FB65"
+  },
+  {
+   "name": "Rehder: Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean: Trees and Shrubs Hardy in the British Isles, vol. 2 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy02bean"
+  },
+  {
+   "name": "Wikipedia (de): Speierling",
+   "url": "https://de.wikipedia.org/wiki/Speierling"
+  },
+  {
+   "name": "Hess, Landolt & Hirzel: Flora der Schweiz: Sorbus domestica (on Plazi)",
+   "url": "https://tb.plazi.org/GgServer/html/C7815113041829627882896C6EFBDE7A"
+  }
+ ],
+ "species": {
+  "Cormus domestica": {
+   "shape": "Feather-like, 13-21 leaflets of equal size, each narrow, 3-6 cm long and 1-1.5 cm wide",
+   "edge": "Slender sharp teeth in the upper half or two thirds, smooth-edged towards the base",
+   "stalk": "3-5 cm",
+   "detail": "Leaflet base evenly rounded; woolly below when young, almost hairless later",
+   "fruit": "Like a small pear or apple, 1.5-4 cm, greenish yellow to brown, red on the sunny side",
+   "flower": "White to pinkish, 16-18 mm wide, 5 styles, in rounded clusters of 35-75",
+   "bark": "Dark grey-brown, rough, breaking into small scales early, like a pear tree's",
+   "other": "Buds blunt, shiny green, sticky, almost hairless",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Cormus domestica",
+   "b": "Sorbus aucuparia",
+   "differences": [
+    [
+     "edge",
+     "lowest third to half of the leaflet without teeth",
+     "teeth usually reach further down"
+    ],
+    [
+     "detail",
+     "leaflet base even",
+     "leaflet base usually lopsided"
+    ],
+    [
+     "fruit",
+     "like a small pear or apple, 1.5-4 cm, greenish or brownish",
+     "berry-like, 6-10 mm, orange-red to scarlet"
+    ],
+    [
+     "flower",
+     "16-18 mm wide, 5 styles, 35-75 together",
+     "8-12 mm wide, 3-4 styles, 200-300 together"
+    ],
+    [
+     "bark",
+     "rough, breaking into small scales",
+     "smooth, shiny grey"
+    ],
+    [
+     "bud",
+     "shiny green, sticky, almost hairless",
+     "dark violet with white felt, not sticky"
+    ]
+   ]
+  },
+  {
+   "a": "Cormus domestica",
+   "b": "Fraxinus ornus",
+   "differences": [
+    [
+     "shape",
+     "13-21 leaflets; leaves set singly along the twig",
+     "5-9 stalked leaflets; leaves opposite each other"
+    ],
+    [
+     "edge",
+     "sharp teeth in the upper part",
+     "small, shallow teeth"
+    ],
+    [
+     "fruit",
+     "like a small pear or apple",
+     "dry, with a narrow wing"
+    ],
+    [
+     "bark",
+     "rough and scaly",
+     "smooth and grey"
+    ],
+    [
+     "bud",
+     "green, sticky",
+     "grey to brownish, felted"
+    ]
+   ]
+  },
+  {
+   "a": "Cormus domestica",
+   "b": "Fraxinus excelsior",
+   "differences": [
+    [
+     "shape",
+     "13-21 leaflets; leaves set singly along the twig",
+     "mostly 9-13 leaflets; leaves opposite each other"
+    ],
+    [
+     "fruit",
+     "like a small pear or apple",
+     "dry, with a narrow wing, in hanging bunches"
+    ],
+    [
+     "bark",
+     "scaly like a pear tree's",
+     "smooth, later a net of ridges"
+    ],
+    [
+     "bud",
+     "green, sticky",
+     "black"
+    ]
+   ]
+  }
+ ]
+}

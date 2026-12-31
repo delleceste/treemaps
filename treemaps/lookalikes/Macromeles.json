@@ -1,0 +1,94 @@
+{
+ "genus": "Macromeles",
+ "sources": [
+  {
+   "name": "Bean: Trees and Shrubs Hardy in the British Isles, vol. 2 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy02bean"
+  },
+  {
+   "name": "Wikipedia: Macromeles tschonoskii",
+   "url": "https://en.wikipedia.org/wiki/Macromeles_tschonoskii"
+  }
+ ],
+ "species": {
+  "Macromeles tschonoskii": {
+   "shape": "Simple, not lobed, broadly egg-shaped to round with a pointed tip, 5-12 cm long, base rounded",
+   "edge": "Uneven teeth",
+   "stalk": "Up to 2.5 cm, downy",
+   "detail": "Loose down above when young, later smooth and glossy; grey felt below that stays; 6-10 pairs of parallel side veins; yellow, orange, purple and scarlet in autumn",
+   "fruit": "Round, about 2.5 cm, brownish yellow flushed with purple or red, upright on a stalk 2.5-4 cm long, tipped by the old calyx",
+   "flower": "White, first tinged pink, 2.5-3 cm wide, 4-6 together, calyx white and woolly",
+   "bark": null,
+   "other": "Narrow, column-shaped tree up to 9-12 m, planted along streets",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Macromeles tschonoskii",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "detail",
+     "grey felt below",
+     "bright white felt below"
+    ],
+    [
+     "fruit",
+     "about 2.5 cm, brownish yellow, few together",
+     "about 12 mm, red, in broad clusters"
+    ],
+    [
+     "flower",
+     "2.5-3 cm wide, 4-6 together",
+     "about 1.5 cm wide, many in a flat cluster"
+    ]
+   ]
+  },
+  {
+   "a": "Macromeles tschonoskii",
+   "b": "Pyrus calleryana",
+   "differences": [
+    [
+     "edge",
+     "uneven sharp teeth",
+     "small, even, rounded teeth"
+    ],
+    [
+     "detail",
+     "grey felt below",
+     "hairless and glossy on both sides"
+    ],
+    [
+     "fruit",
+     "about 2.5 cm, brownish yellow flushed red",
+     "about 1 cm, brown with pale dots"
+    ],
+    [
+     "flower",
+     "4-6 together, tinged pink at first",
+     "many together, white, before or with the leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Macromeles tschonoskii",
+   "b": "Pyrus communis",
+   "differences": [
+    [
+     "edge",
+     "uneven teeth",
+     "tiny blunt teeth, or almost none"
+    ],
+    [
+     "detail",
+     "grey felt below",
+     "hairless and glossy when grown"
+    ]
+   ]
+  }
+ ]
+}

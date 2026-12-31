@@ -1,0 +1,1825 @@
+{
+ "genus": "Hedlundia",
+ "note": "These trees arose from crosses of whitebeams with rowan and mostly set seed without pollination, so every tree of a species looks alike. Many live in one valley or on one hill, where the place tells more than the leaf. Compare leaves from the middle of short side twigs, not from strong shoots. Endings with several names need a specialist.",
+ "sources": [
+  {
+   "name": "Flora Europaea, vol. 2: Sorbus (key and species accounts, on Plazi)",
+   "url": "https://tb.plazi.org/GgServer/html/03B0402CFF94E332FDE8F1D6DD99FB65"
+  },
+  {
+   "name": "Grundt & Salvesen, NIBIO: key to Sorbus in Norway (with its species pages)",
+   "url": "https://www.nibio.no/tema/skog/skoggenetiske-ressurser/bestemmelsesn%C3%B8kkel-for-sorbus"
+  },
+  {
+   "name": "Velebil et al. 2025: Sorbus oravica, a new endemic from Slovakia (on Plazi)",
+   "url": "https://tb.plazi.org/GgServer/html/DC6687DA2A0AFB0EFF3C7F34FA4FFA5E"
+  },
+  {
+   "name": "Sennikov & Kurtto 2017: A phylogenetic checklist of Sorbus s.l. in Europe",
+   "url": "http://hdl.handle.net/10138/230914"
+  },
+  {
+   "name": "Rehder: Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Beğen & Eminağaoğlu 2025: Revalidation of Hedlundia caucasica, with a key to the species of Türkiye",
+   "url": "https://doi.org/10.3329/bjb.v54i2.82314"
+  },
+  {
+   "name": "Bayerisches Landesamt für Umwelt: Merkblatt 35, Mehlbeeren & Ebereschen der Alpen",
+   "url": "https://www.lfu.bayern.de/natur/artenhilfsprogramme/merkblaetter_botanik/doc/35lfumerkblatt_sorbus.pdf"
+  },
+  {
+   "name": "Meyer: Sorbus-Vielfalt in Bayern, LWF Wissen 67",
+   "url": "https://www.lwf.bayern.de/mam/cms04/biodiversitaet/dateien/w67-sorbus-vielfalt.pdf"
+  },
+  {
+   "name": "Aas: Mehlbeere & Co., LWF Wissen 88",
+   "url": "https://www.lwf.bayern.de/mam/cms04/waldbesitz-forstpolitik/bilder/w88_artikel_aas_2_web.pdf"
+  },
+  {
+   "name": "Bestimmungshilfe für holzige Pflanzen in Deutschland (KeyToNature)",
+   "url": "https://dryades.units.it/home/pdf/GERMANYholzigepflanzen.pdf"
+  },
+  {
+   "name": "Gabriel Hemery: Hedlundia pseudofennica",
+   "url": "https://gabrielhemery.com/knowledge/species/hedlundia-pseudofennica/"
+  },
+  {
+   "name": "Woodland Trust: Arran whitebeam",
+   "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/arran-whitebeam/"
+  },
+  {
+   "name": "Royal Botanic Garden Edinburgh: Hedlundia in a spin",
+   "url": "https://stories.rbge.org.uk/archives/37679"
+  },
+  {
+   "name": "Wikipedia (de): Vogesen-Mehlbeere",
+   "url": "https://de.wikipedia.org/wiki/Vogesen-Mehlbeere"
+  },
+  {
+   "name": "Wikipedia (de): Österreichische Mehlbeere",
+   "url": "https://de.wikipedia.org/wiki/%C3%96sterreichische_Mehlbeere"
+  },
+  {
+   "name": "Wikipedia (de): Hersbrucker Mehlbeere",
+   "url": "https://de.wikipedia.org/wiki/Hersbrucker_Mehlbeere"
+  },
+  {
+   "name": "Wikipedia (de): Dörrs Zwerg-Mehlbeere",
+   "url": "https://de.wikipedia.org/wiki/D%C3%B6rrs_Zwerg-Mehlbeere"
+  },
+  {
+   "name": "Wikipedia (de): Mehlbeeren (list of species and hybrids)",
+   "url": "https://de.wikipedia.org/wiki/Mehlbeeren"
+  },
+  {
+   "name": "Wikipedia: Hedlundia intermedia",
+   "url": "https://en.wikipedia.org/wiki/Hedlundia_intermedia"
+  },
+  {
+   "name": "Wikipedia: Hedlundia hybrida",
+   "url": "https://en.wikipedia.org/wiki/Hedlundia_hybrida"
+  },
+  {
+   "name": "Wikipedia: Hedlundia mougeotii",
+   "url": "https://en.wikipedia.org/wiki/Hedlundia_mougeotii"
+  },
+  {
+   "name": "Wikipedia: Hedlundia anglica",
+   "url": "https://en.wikipedia.org/wiki/Hedlundia_anglica"
+  },
+  {
+   "name": "Wikipedia: Hedlundia leyana",
+   "url": "https://en.wikipedia.org/wiki/Hedlundia_leyana"
+  },
+  {
+   "name": "Wikipedia: Hedlundia minima",
+   "url": "https://en.wikipedia.org/wiki/Hedlundia_minima"
+  },
+  {
+   "name": "Wikipedia (fr): Hedlundia legrei",
+   "url": "https://fr.wikipedia.org/wiki/Hedlundia_legrei"
+  }
+ ],
+ "species": {
+  "Hedlundia intermedia": {
+   "shape": "Simple, lobed, oval to egg-shaped, 7-12 cm long, about one and a half times as long as wide",
+   "edge": "4-7 rounded to triangular lobes a side, mostly cut less than a quarter of the way to the midrib, coarsely and sharply toothed",
+   "stalk": "1.5-2 cm",
+   "detail": "Thick, stiff, glossy olive green above; yellowish to brownish-grey felt below; 6-9 pairs of side veins",
+   "fruit": "Oval, 12-15 mm long and 9-11 mm wide, clearly longer than wide, orange-red to red, few pale dots",
+   "flower": "White, 15-17 mm wide, cream stamens, in clusters 8-12 cm wide",
+   "bark": "Grey and smooth, with few cracks",
+   "other": "Stout street and park tree with a domed crown. Never has free leaflets",
+   "from": [
+    1,
+    0,
+    4,
+    2,
+    18
+   ]
+  },
+  "Hedlundia hybrida": {
+   "shape": "Divided only at the base: 1-3 pairs of free leaflets, then one large lobed end part at least half as long as the leaf; 7.5-10.5 cm",
+   "edge": "Coarsely toothed; lobes of the end part get shallower towards the blunt tip",
+   "stalk": "1.5-3 cm, felted when young",
+   "detail": "Lowest pair of leaflets is the largest and stands 5-10 mm apart from the next; rather leathery; greyish felt below; 8-10 pairs of side veins",
+   "fruit": "Round, 10-12 mm, deep red, few small faint dots",
+   "flower": "White, larger than a rowan's, about 1-2 cm wide, cream or reddish stamens",
+   "bark": "Grey",
+   "from": [
+    1,
+    0,
+    4,
+    19
+   ]
+  },
+  "Hedlundia mougeotii": {
+   "shape": "Simple, shallowly lobed, narrowly oval, 6-10 cm long and 3.5-5.5 cm wide, nearly twice as long as wide",
+   "edge": "7-12 small, rounded, forward-pointing lobes a side, not overlapping, cut about a quarter of the way to the midrib",
+   "stalk": "1-1.5 cm",
+   "detail": "Very glossy dark green above; whitish-grey felt below; 8-12 pairs of close side veins; wedge-shaped base",
+   "fruit": "Almost round, 10-13 mm, bright red, only few small dots",
+   "flower": "White, petals 5-7 mm, cream stamens",
+   "bark": "Grey",
+   "other": "Small tree or many-stemmed shrub with upright branches",
+   "from": [
+    0,
+    1,
+    4,
+    13,
+    20
+   ]
+  },
+  "Hedlundia meinichii": {
+   "shape": "Feather-like: 4-6 (rarely 3) pairs of free leaflets and a larger, lobed end leaflet shorter than half the leaf",
+   "edge": "Coarsely toothed; end leaflet with 1-2 or more lobes, shallower towards the tip",
+   "stalk": null,
+   "detail": "Rather leathery, greyish felt below; upper leaflets run down along the stalk; the small leaves at the stalk's foot are narrow and drop early",
+   "fruit": "Round to slightly oval, up to 12 mm, scarlet, without dots; usually 3 chambers",
+   "flower": "White, a little larger than a rowan's; stamens cream, pink or red",
+   "bark": null,
+   "other": "Small tree, often with two or three trunks",
+   "from": [
+    1,
+    0
+   ]
+  },
+  "Hedlundia austriaca": {
+   "shape": "Simple, lobed, broadly oval to almost round, 8-13 cm long and 7-9 cm wide, 1.3-1.5 times as long as wide",
+   "edge": "Coarse toothed lobes with sharp teeth, partly overlapping, cut up to about a third of the way to the midrib; shallower towards the tip",
+   "stalk": null,
+   "detail": "Glossy above; whitish-grey felt below; 8-11 pairs of side veins; leaf not leathery; broad wedge-shaped base",
+   "fruit": "Round, 10-13 mm, clear red, with many large pale dots",
+   "flower": "White, May to June",
+   "bark": null,
+   "from": [
+    0,
+    14,
+    1
+   ]
+  },
+  "Hedlundia subsimilis": {
+   "shape": "Simple, shallowly lobed, broadly oval, widest at or just above the middle, 7-10 cm long and 4-7 cm wide, blunt",
+   "edge": "Rounded lobes with fine, sharp teeth, cut less than a quarter of the way to the midrib",
+   "stalk": null,
+   "detail": "Stiff and firm; pale felt below, yellowish white, later greyish white; 9-11 pairs of clear, close side veins",
+   "fruit": "Round to slightly egg-shaped, 9-11 mm long, 8-9 mm wide, tipped by the old calyx, dark red, glossy, clear pale dots",
+   "flower": "White, 14-16 mm wide, reddish stamens",
+   "bark": null,
+   "from": [
+    1,
+    3
+   ]
+  },
+  "Hedlundia subpinnata": {
+   "shape": "Simple, deeply lobed, oval, 6-9 cm long and 3-6 cm wide, blunt; only rarely one free leaflet at the base",
+   "edge": "Broad rounded lobes with narrow gaps, cut a third to half of the way to the midrib",
+   "stalk": "Pale, not reddish",
+   "detail": "Glossy above; 8-9 pairs of fairly clear side veins; broad wedge-shaped base",
+   "fruit": "Slightly longer than wide, orange-red",
+   "flower": "White, 10-12 mm wide, cream stamens",
+   "bark": null,
+   "other": "Small tree, seldom above 6-7 m",
+   "from": [
+    1
+   ]
+  },
+  "Hedlundia anglica": {
+   "shape": "Simple, lobed, broader than in most related species; no leaflets",
+   "edge": "Lobes cut up to a third of the way to the midrib",
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Small tree or shrub, often with several stems; very close to H. mougeotii, but with slightly broader leaves",
+   "from": [
+    21,
+    20
+   ]
+  },
+  "Hedlundia teodori": {
+   "shape": "Feather-like at the base with several pairs of free leaflets, and a larger, lobed end leaflet; very like H. meinichii",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Wild only on Gotland, Sweden; elsewhere the name was mostly given to H. meinichii or other hybrids",
+   "from": [
+    1,
+    3,
+    0
+   ]
+  },
+  "Hedlundia subarranensis": {
+   "shape": "Simple, lobed, oval and pointed, 8.5-10.5 cm long and 5-6 cm wide; seldom 1-2 free leaflets at the base",
+   "edge": "Pointed lobes with coarse, sharp teeth and wide gaps, cut a quarter to two fifths of the way to the midrib",
+   "stalk": "Pale, not reddish",
+   "detail": "7-8 pairs of very prominent side veins, clear on both sides; wedge-shaped base",
+   "fruit": "Round, orange-red",
+   "flower": "White, 14-15 mm wide, small cream stamens",
+   "bark": null,
+   "other": "Small tree, seldom above 6-7 m",
+   "from": [
+    1
+   ]
+  },
+  "Hedlundia pseudothuringiaca": {
+   "shape": "Simple, lobed, oval, 8-10 cm long and 5-8 cm wide",
+   "edge": "4-5 slanting lobes a side, about 1.5 cm long, moderately toothed; seldom one cut to the midrib",
+   "stalk": "1.5-2 cm, stout, slightly hairy",
+   "detail": "Glossy above, woolly below and staying so; 9-10 pairs of side veins",
+   "fruit": "Round like a small apple, 9-11 mm, red, with very few tiny dots",
+   "flower": "White, 11-13 mm wide, 40-45 in a cluster 4.5-5 cm wide",
+   "bark": null,
+   "other": "Small to medium tree or shrub",
+   "from": [
+    15,
+    8
+   ]
+  },
+  "Hedlundia arranensis": {
+   "shape": "Simple and deeply lobed; free leaflets at the base only rarely",
+   "edge": "Lowest lobes cut more than halfway to the midrib",
+   "stalk": null,
+   "detail": "Uneven grey-white felt below",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Slender small tree up to 7.5 m, often a stunted shrub; only on the Isle of Arran",
+   "from": [
+    4,
+    11,
+    10,
+    3
+   ]
+  },
+  "Hedlundia oravica": {
+   "shape": "Simple, lobed, broadly oval with a pointed tip, 10-10.5 cm long and 7-8 cm wide, 1.3-1.4 times as long as wide",
+   "edge": "Blunt lobes, each ending in one big pointed tooth, cut about 8-10 mm deep; 7-9 teeth between two lobe tips",
+   "stalk": "1.7-2.1 cm, felted",
+   "detail": "Leathery, slightly glossy; even greyish-green felt below; 10-11 pairs of side veins",
+   "fruit": "Slightly oval to round, 13-14 mm long, dark red, dull, few dots",
+   "flower": "White, 1.5-2 cm wide; stamens in two pinks, pale with a darker side",
+   "bark": "Grey to dark grey, smooth into old age",
+   "other": "Large shrub or tree with several trunks, up to 12 m",
+   "from": [
+    2
+   ]
+  },
+  "Hedlundia lancifolia": {
+   "shape": "Narrow, 8-12 cm long and 3-6 cm wide, up to three times as long as wide, pointed; often 1-2 free leaflets at the base",
+   "edge": "Pointed, finely toothed lobes with wide triangular gaps, mostly cut more than halfway to the midrib",
+   "stalk": "Often reddish, like the lower midrib",
+   "detail": "8-10 pairs of side veins; narrow wedge-shaped base",
+   "fruit": "Longer than wide, orange-red",
+   "flower": "White, up to 15 mm wide, reddish stamens; calyx felted",
+   "bark": null,
+   "other": "Buds felted; small tree, seldom above 6-7 m",
+   "from": [
+    1
+   ]
+  },
+  "Hedlundia lippertiana": {
+   "shape": "Probably simple and lobed, as in related trees of Bavaria",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Described only lately from Bavaria; no description could be read. Such trees were probably once called H. austriaca",
+   "from": []
+  },
+  "Hedlundia armeniaca": {
+   "shape": "Simple, lobed, pointed, wedge-shaped at the base, 8.5-12 cm long and 6-8 cm wide",
+   "edge": "5-7 lobes, crowded towards the tip, with sharp teeth that point outwards",
+   "stalk": "1.8-2 cm, hairless",
+   "detail": "Thin like paper; hairless below when grown, unlike its relatives",
+   "fruit": "Red and fleshy",
+   "flower": null,
+   "bark": null,
+   "from": [
+    5
+   ]
+  },
+  "Hedlundia liljeforsii": {
+   "shape": "Half-way between its parents, rowan and Swedish whitebeam: some free leaflets at the base and a lobed end part",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "A hybrid of Sorbus aucuparia and Hedlundia intermedia, to be expected where both grow",
+   "from": [
+    3
+   ]
+  },
+  "Hedlundia hazslinszkyana": {
+   "shape": "Simple, lobed, broadly egg-shaped, up to 13 cm long; on flowering twigs clearly widest in the lower third",
+   "edge": "Regular, rounded lobes with less pointed teeth than in H. oravica",
+   "stalk": null,
+   "detail": "Leathery; whitish-grey felt below; 9-13, mostly 10-11 pairs of side veins",
+   "fruit": "Almost round, often longer than wide, red",
+   "flower": "White; stamens ivory or yellow, not two-coloured",
+   "bark": null,
+   "from": [
+    0,
+    2,
+    3
+   ]
+  },
+  "Hedlundia neglecta": {
+   "shape": "Simple, deeply lobed, oval, rather blunt, 9-10 cm long and 4.5-6 cm wide, nearly twice as long as wide",
+   "edge": "Rounded lobes with small teeth and narrow gaps, cut a third to three fifths of the way to the midrib",
+   "stalk": "Pale, not reddish",
+   "detail": "8-9 pairs of side veins; broad wedge-shaped base",
+   "fruit": "Slightly longer than wide, orange-red",
+   "flower": "White, 10-12 mm wide, stamens usually reddish",
+   "bark": null,
+   "other": "Small tree, seldom above 6-7 m",
+   "from": [
+    1
+   ]
+  },
+  "Hedlundia leyana": {
+   "shape": "Simple, deeply lobed, broadly oval, widest at the middle, about 6.5 cm long and 4.5 cm wide, 1.2-1.65 times as long as wide",
+   "edge": "Toothed lobes, the deepest cut up to three quarters of the way to the midrib",
+   "stalk": null,
+   "detail": "7-10 pairs of side veins",
+   "fruit": "Wider than long, blood red, few small scattered dots",
+   "flower": null,
+   "bark": null,
+   "other": "Shrub or small tree; only in the Brecon Beacons, Wales",
+   "from": [
+    22,
+    3
+   ]
+  },
+  "Hedlundia sognensis": {
+   "shape": "Simple, lobed, oval, 7.5-10 cm long and 3.5-5 cm wide, about twice as long as wide; rarely a free leaflet",
+   "edge": "Rounded to pointed lobes, cut a third to two thirds of the way to the midrib",
+   "stalk": "Clearly red, like the main veins",
+   "detail": "8-10 pairs of side veins; base broadly wedge-shaped to nearly straight",
+   "fruit": "Round, deep red",
+   "flower": "White, 10-12 mm wide, clearly reddish stamens; calyx almost hairless",
+   "bark": null,
+   "other": "Buds almost hairless; dense small tree of 5-6 m",
+   "from": [
+    1
+   ]
+  },
+  "Hedlundia minima": {
+   "shape": "Simple, shallowly lobed, narrowly oval, 6-8 cm long, about twice as long as wide, pointed at both ends",
+   "edge": "Lobes cut a fifth to a third of the way to the midrib",
+   "stalk": null,
+   "detail": "Thin, even grey felt below; 7-10, mostly 8-9 pairs of side veins",
+   "fruit": "Almost round, only 6-8 mm, scarlet, few small dots",
+   "flower": "White, petals only 4 mm",
+   "bark": null,
+   "other": "Slender shrub up to 3 m; only near Crickhowell, Wales",
+   "from": [
+    0,
+    23
+   ]
+  },
+  "Hedlundia hostii": {
+   "shape": "Simple, oval, often widest above the middle",
+   "edge": "Sharply toothed, not clearly lobed",
+   "stalk": null,
+   "detail": "Loosely felted below",
+   "fruit": "Round to egg-shaped",
+   "flower": "Whitish pink, in clusters up to 6 cm wide",
+   "bark": null,
+   "other": "Mountain shrub up to 4 m, a hybrid of H. mougeotii and Aria chamaemespilus",
+   "from": [
+    4
+   ]
+  },
+  "Hedlundia pseudofennica": {
+   "shape": "Divided only at the base: 1-5 free leaflets, then a lobed end part; broadly oval, 5-9 cm",
+   "edge": "Rounded lobes in the upper half, cut ever deeper towards the base; the free leaflets are often pinched at their foot",
+   "stalk": "0.9-2.1 cm",
+   "detail": "Slightly glossy dark green above, grey-white down below, partly lost with age",
+   "fruit": "Round, 8-12 mm, slightly longer than wide, red",
+   "flower": "White, 11-14 mm wide, in domed clusters about 8 cm wide",
+   "bark": "Grey, smooth, later with scaly ridges",
+   "other": "Small bushy tree of 3-4 m; only on the Isle of Arran",
+   "from": [
+    10,
+    24,
+    3
+   ]
+  },
+  "Hedlundia doerriana": {
+   "shape": "Simple, oval to round egg-shaped",
+   "edge": "Irregularly double-toothed to weakly lobed",
+   "stalk": null,
+   "detail": "Grey felt below",
+   "fruit": "Small, round to slightly oval, orange-red to scarlet",
+   "flower": "Pale pink, petals rather upright, in dense clusters",
+   "bark": null,
+   "other": "Low, densely branched mountain shrub of 1-4 m; only in the Allgäu and next to it in Austria",
+   "from": [
+    16,
+    7,
+    3
+   ]
+  },
+  "Hedlundia pulchra": {
+   "shape": "Simple and lobed, in outline a little like an oak leaf; never divided into leaflets",
+   "edge": "Lobes grow larger towards the leaf base",
+   "stalk": null,
+   "detail": "Greenish-silver felt below, thinner than on common whitebeam",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Only in the Franconian Switzerland around Gößweinstein, Bavaria",
+   "from": [
+    8,
+    6
+   ]
+  },
+  "Hedlundia cuneifolia": {
+   "shape": "Simple, shallowly lobed, much like H. anglica",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Known only from North Wales; hardly told from H. anglica by eye",
+   "from": []
+  },
+  "Hedlundia legrei": {
+   "shape": "Divided only at the base: mostly 2 (1-3) pairs of free leaflets, then a lobed end part; 7-12 cm long, about 1.6 times as long as wide",
+   "edge": "Rather narrow lobes, shallower towards the tip, with small sharp teeth set apart",
+   "stalk": "1-2.5 cm",
+   "detail": "Lowest leaflets stand 2-9 mm apart from the rest; dark green, hardly glossy above; pale greenish-grey felt below; 8-12 pairs of side veins",
+   "fruit": "Round, 10-12 mm, red to dark red, without dots",
+   "flower": "White, petals 5-7 mm, cream stamens",
+   "bark": "Smooth",
+   "other": "Up to 10-12 m; only around the Montagne de Lure, southern France",
+   "from": [
+    24,
+    3
+   ]
+  },
+  "Hedlundia kuznetzovii": {
+   "shape": "Simple, not lobed or only very shallowly",
+   "edge": "Toothed all round",
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Caucasus and north-eastern Türkiye",
+   "from": [
+    5
+   ]
+  },
+  "Hedlundia hornadensis": {
+   "shape": "Simple, lobed, broadly oval to egg-shaped",
+   "edge": "Blunt lobes, cut about 10 mm deep, not overlapping",
+   "stalk": null,
+   "detail": "Stiff; base wedge-shaped, narrower than in H. hazslinszkyana and H. oravica; 9-11 pairs of side veins",
+   "fruit": "Longer than wide, 11-13.5 mm long",
+   "flower": null,
+   "bark": null,
+   "other": "Only in eastern Slovakia, in the Hornád hills north of Košice",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Hedlundia montisalpae": {
+   "shape": "Simple, not divided into leaflets",
+   "edge": "Double-toothed, at most with very small blunt lobes",
+   "stalk": null,
+   "detail": "4-8 pairs of side veins",
+   "fruit": "Reddish, few small dots",
+   "flower": "Pinkish",
+   "bark": null,
+   "other": "Mountain shrub among dwarf pine, only in the Veľká Fatra, Slovakia; described here by the marks common to its group of Aria chamaemespilus hybrids",
+   "from": [
+    3
+   ]
+  },
+  "Hedlundia pseudomeinichii": {
+   "shape": "Feather-like at the base with several pairs of free leaflets and a larger, lobed end part; very like H. meinichii",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Only a few trees in Glen Catacol, Isle of Arran; a cross of H. pseudofennica with rowan",
+   "from": [
+    1,
+    12,
+    3
+   ]
+  },
+  "Hedlundia semipinnata": {
+   "shape": "Simple, deeply lobed; no free leaflets on flowering twigs",
+   "edge": "Lobes cut about two fifths of the way to the midrib",
+   "stalk": null,
+   "detail": "Greyish felt below",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Only in Romania, around Turda. Long called Sorbus dacica",
+   "from": [
+    0,
+    9,
+    3
+   ]
+  },
+  "Hedlundia tauricola": {
+   "shape": "Simple, not divided into leaflets",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Known from the Crimea; no description could be read",
+   "from": []
+  },
+  "Hedlundia gauckleri": {
+   "shape": "Simple and lobed, in outline a little like an oak leaf; never divided into leaflets",
+   "edge": "Lobes grow larger towards the leaf base",
+   "stalk": null,
+   "detail": "Greenish-silver felt below, thinner than on common whitebeam",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Only in the Franconian Alb east of Nuremberg",
+   "from": [
+    8,
+    6
+   ]
+  },
+  "Hedlundia margittaiana": {
+   "shape": "Simple, blunt",
+   "edge": "Finely double-toothed, only very slightly lobed",
+   "stalk": null,
+   "detail": "Thin grey felt below; 4-8 pairs of side veins",
+   "fruit": "Reddish, few small dots",
+   "flower": "Pinkish",
+   "bark": null,
+   "other": "Only in the Krivánska Fatra, Slovakia, among dwarf pine; a hybrid with Aria chamaemespilus",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Hedlundia harziana": {
+   "shape": "Simple and lobed, in outline a little like an oak leaf; never divided into leaflets",
+   "edge": "Lobes grow larger towards the leaf base",
+   "stalk": null,
+   "detail": "Greenish-silver felt below, thinner than on common whitebeam",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Only in the Bärental near Weismain, northern Franconian Alb",
+   "from": [
+    8,
+    6
+   ]
+  },
+  "Hedlundia hohenesteri": {
+   "shape": "Simple and lobed, in outline a little like an oak leaf; never divided into leaflets",
+   "edge": "Lobes grow larger towards the leaf base",
+   "stalk": null,
+   "detail": "Greenish-silver felt below, thinner than on common whitebeam",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Only in the edge of the Franconian Alb east of Forchheim",
+   "from": [
+    8,
+    6
+   ]
+  },
+  "Hedlundia scepusiensis": {
+   "shape": "Simple, deeply lobed, small, 6-7.5 cm long and 3-4.5 cm wide, oval to egg-shaped",
+   "edge": "Long narrow lobes, cut 12-16 mm deep, more than halfway to the midrib",
+   "stalk": null,
+   "detail": "Greenish-grey felt below; 7-9 pairs of side veins",
+   "fruit": "Longer than wide to round, 9-11 mm, blood red",
+   "flower": null,
+   "bark": null,
+   "other": "Only in eastern Slovakia, on limestone rocks near Kojšov",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Hedlundia roopiana": {
+   "shape": "Divided at the base: 1-4 pairs of free leaflets or lobes cut to the midrib; 5-12 cm",
+   "edge": "Upper part toothed and more shallowly lobed",
+   "stalk": null,
+   "detail": "Greyish woolly below",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Eastern Türkiye, Caucasus and Crimea",
+   "from": [
+    5,
+    3
+   ]
+  },
+  "Hedlundia schinzii": {
+   "shape": "Simple, not divided into leaflets",
+   "edge": "Double-toothed, at most with very small blunt lobes",
+   "stalk": null,
+   "detail": "4-8 pairs of side veins",
+   "fruit": "Reddish, few small dots",
+   "flower": "Pinkish",
+   "bark": null,
+   "other": "Mountain shrub of the Allgäu, a hybrid of H. mougeotii and Aria chamaemespilus, as is H. hostii; described by the marks common to that group",
+   "from": [
+    3,
+    7,
+    17
+   ]
+  },
+  "Hedlundia schwarziana": {
+   "shape": "Simple and lobed, in outline a little like an oak leaf; never divided into leaflets",
+   "edge": "Lobes grow larger towards the leaf base",
+   "stalk": null,
+   "detail": "Greenish-silver felt below, thinner than on common whitebeam",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Only in the Franconian Alb in the Upper Palatinate",
+   "from": [
+    8,
+    7,
+    6
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Hedlundia intermedia",
+   "b": "Hedlundia mougeotii",
+   "differences": [
+    [
+     "shape",
+     "7-12 cm, about one and a half times as long as wide",
+     "6-10 cm, narrower, nearly twice as long as wide"
+    ],
+    [
+     "edge",
+     "4-7 broad lobes a side that spread outwards",
+     "7-12 small lobes a side that point forward"
+    ],
+    [
+     "detail",
+     "yellowish to brownish-grey felt below, 6-9 pairs of side veins",
+     "whitish felt below, 8-12 pairs of close side veins; glossier above"
+    ],
+    [
+     "fruit",
+     "oval, 12-15 mm long, orange-red to red",
+     "round, 10-13 mm, bright red"
+    ],
+    [
+     "flower",
+     "15-17 mm wide",
+     "smaller, petals 5-7 mm"
+    ],
+    [
+     "habit",
+     "stout single trunk, domed crown",
+     "upright branches, often several stems"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia intermedia",
+   "b": "Hedlundia austriaca",
+   "differences": [
+    [
+     "shape",
+     "about one and a half times as long as wide",
+     "broader, often nearly round"
+    ],
+    [
+     "edge",
+     "lobes side by side, cut less than a quarter of the way",
+     "coarse, sharp-toothed lobes that partly overlap"
+    ],
+    [
+     "detail",
+     "yellowish to brownish-grey felt below, 6-9 pairs of side veins",
+     "whitish-grey felt below, 8-11 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "oval, orange-red to red, few dots",
+     "round, clear red, many large pale dots"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia intermedia",
+   "b": "Hedlundia hybrida",
+   "differences": [
+    [
+     "shape",
+     "only lobed, never with free leaflets",
+     "1-3 pairs of free leaflets at the base, then a lobed end part"
+    ],
+    [
+     "edge",
+     "mostly cut less than a quarter of the way to the midrib",
+     "lowest cuts go right to the midrib"
+    ],
+    [
+     "fruit",
+     "oval, 12-15 mm long, orange-red to red",
+     "round, 10-12 mm, deep red"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia intermedia",
+   "b": "Hedlundia subsimilis",
+   "differences": [
+    [
+     "edge",
+     "coarsely toothed lobes",
+     "rounded lobes with fine, sharp teeth"
+    ],
+    [
+     "detail",
+     "brownish-grey felt below, 6-9 pairs of side veins",
+     "greyish-white felt below, 9-11 pairs of close side veins"
+    ],
+    [
+     "fruit",
+     "oval, 12-15 mm long, orange-red to red",
+     "almost round, 9-11 mm, glossy dark red"
+    ],
+    [
+     "flower",
+     "cream stamens",
+     "reddish stamens"
+    ],
+    [
+     "place",
+     "planted and run wild almost everywhere",
+     "wild only in the far south of Norway"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia intermedia",
+   "b": "Hedlundia subpinnata",
+   "differences": [
+    [
+     "shape",
+     "7-12 cm, broad",
+     "6-9 cm, blunt"
+    ],
+    [
+     "edge",
+     "lobes mostly cut less than a quarter of the way",
+     "lobes cut a third to half of the way, with narrow gaps"
+    ],
+    [
+     "detail",
+     "brownish-grey felt below",
+     "light greyish felt below"
+    ],
+    [
+     "flower",
+     "15-17 mm wide",
+     "10-12 mm wide"
+    ],
+    [
+     "habit",
+     "stout tree of 10-20 m",
+     "seldom above 6-7 m"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia intermedia",
+   "b": "Aria torminalis",
+   "differences": [
+    [
+     "edge",
+     "rounded to triangular lobes, cut less than a quarter of the way",
+     "3-5 pairs of large pointed lobes, the lowest cut about halfway and spreading"
+    ],
+    [
+     "detail",
+     "thick, with grey felt below all summer",
+     "green on both sides, soon almost hairless below"
+    ],
+    [
+     "fruit",
+     "orange-red to red",
+     "brown with pale dots"
+    ],
+    [
+     "bark",
+     "grey and smooth",
+     "dark, cracking into small scales"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia hybrida",
+   "b": "Arsorbus thuringiaca",
+   "differences": [
+    [
+     "shape",
+     "7.5-10.5 cm; end part broad",
+     "longer, 10-15 cm, narrowly oval; end part long, hardly lobed at the tip"
+    ],
+    [
+     "edge",
+     "coarse teeth; clear lobes up to near the tip",
+     "shorter, broader, blunter teeth; lobes fade towards the tip"
+    ],
+    [
+     "detail",
+     "lowest leaflets 5-10 mm apart from the next; 8-10 pairs of side veins",
+     "leaflets close together; 9-12 pairs of side veins"
+    ],
+    [
+     "habit",
+     "broad crown with age",
+     "often sold as a narrow, upright tree"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia hybrida",
+   "b": "Hedlundia meinichii",
+   "differences": [
+    [
+     "shape",
+     "1-3 pairs of free leaflets; end part at least half the leaf",
+     "4-6 pairs of free leaflets; end part shorter than half the leaf"
+    ],
+    [
+     "detail",
+     "lowest leaflets the largest and set apart",
+     "leaflets regular, the upper ones run down the stalk"
+    ],
+    [
+     "fruit",
+     "with few faint dots",
+     "scarlet, without dots"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia hybrida",
+   "b": "Hedlundia pseudofennica",
+   "differences": [
+    [
+     "shape",
+     "7.5-10.5 cm, 1-3 clear pairs of leaflets",
+     "5-9 cm, 1-5 leaflets, often not in clean pairs"
+    ],
+    [
+     "detail",
+     "lowest leaflets stand 5-10 mm apart from the next",
+     "free leaflets often pinched at the foot"
+    ],
+    [
+     "fruit",
+     "round",
+     "slightly longer than wide"
+    ],
+    [
+     "place",
+     "Scandinavia, planted elsewhere",
+     "wild only on the Isle of Arran"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia hybrida",
+   "b": "Hedlundia legrei",
+   "differences": [
+    [
+     "edge",
+     "coarse teeth, broad lobes",
+     "small sharp teeth, narrower lobes"
+    ],
+    [
+     "detail",
+     "whitish-grey felt below",
+     "slightly greener felt below"
+    ],
+    [
+     "fruit",
+     "few faint dots",
+     "no dots"
+    ],
+    [
+     "place",
+     "Scandinavia, planted elsewhere",
+     "only around the Montagne de Lure in France"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia meinichii",
+   "b": "Sorbus aucuparia",
+   "differences": [
+    [
+     "shape",
+     "4-6 pairs of leaflets and a clearly larger, lobed end leaflet",
+     "5-8 pairs of leaflets, the end one of the same size"
+    ],
+    [
+     "detail",
+     "leathery, grey felt below; leaflets at the stalk's foot narrow, soon gone",
+     "soft, only thinly hairy below; those leaflets broad, toothed, lasting"
+    ],
+    [
+     "fruit",
+     "up to 12 mm, usually 3 chambers",
+     "mostly 6-10 mm, usually 4 chambers"
+    ],
+    [
+     "flower",
+     "stamens cream, pink or red",
+     "stamens cream"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia mougeotii",
+   "b": "Hedlundia austriaca",
+   "differences": [
+    [
+     "shape",
+     "narrow, 3.5-5.5 cm wide, nearly twice as long as wide",
+     "broad, 7-9 cm wide, 1.3-1.5 times as long as wide"
+    ],
+    [
+     "edge",
+     "small rounded lobes that do not overlap",
+     "coarse toothed lobes, partly overlapping"
+    ],
+    [
+     "fruit",
+     "few small dots",
+     "many large pale dots"
+    ],
+    [
+     "place",
+     "western Alps, Jura, Vosges, Pyrenees; planted",
+     "eastern Alps, Carpathians, Balkans; planted"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia mougeotii",
+   "b": "Hedlundia subsimilis",
+   "differences": [
+    [
+     "shape",
+     "nearly twice as long as wide",
+     "broader, 1.3-1.8 times as long as wide"
+    ],
+    [
+     "edge",
+     "small lobes, hardly overlapping",
+     "deeper lobes, overlapping on strong shoots"
+    ],
+    [
+     "detail",
+     "very glossy above",
+     "stiff, glossy to rather dull above"
+    ],
+    [
+     "fruit",
+     "round, almost without dots",
+     "tipped by the old calyx, clear pale dots"
+    ],
+    [
+     "flower",
+     "cream stamens",
+     "reddish stamens"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia mougeotii",
+   "b": "Hedlundia anglica",
+   "differences": [
+    [
+     "shape",
+     "3.5-5.5 cm wide",
+     "slightly broader leaf"
+    ],
+    [
+     "edge",
+     "cut about a quarter of the way to the midrib",
+     "cut up to a third of the way to the midrib"
+    ],
+    [
+     "place",
+     "mountains of the continent; planted in towns",
+     "wild on cliffs in Wales, western England and Ireland"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia austriaca",
+   "b": "Hedlundia hazslinszkyana",
+   "differences": [
+    [
+     "shape",
+     "widest near the middle",
+     "leaves of flowering twigs widest in the lower third"
+    ],
+    [
+     "detail",
+     "not leathery",
+     "leathery"
+    ],
+    [
+     "place",
+     "eastern Alps to the Balkans",
+     "Slovakia and north-eastern Hungary"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia hazslinszkyana",
+   "b": "Hedlundia oravica",
+   "differences": [
+    [
+     "shape",
+     "leaves of flowering twigs widest in the lower third",
+     "widest near the middle, pointed"
+    ],
+    [
+     "edge",
+     "regular rounded lobes, less pointed teeth",
+     "each lobe ends in one big pointed tooth"
+    ],
+    [
+     "detail",
+     "whitish-grey felt below",
+     "greyish-green felt below"
+    ],
+    [
+     "flower",
+     "ivory or yellow stamens",
+     "stamens in two shades of pink"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia hornadensis",
+   "b": "Hedlundia hazslinszkyana",
+   "differences": [
+    [
+     "shape",
+     "leaf base about a right angle",
+     "leaf base a broad wedge"
+    ],
+    [
+     "place",
+     "Hornád hills, eastern Slovakia",
+     "Slovak Karst and north-eastern Hungary"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia arranensis",
+   "b": "Hedlundia pseudofennica",
+   "differences": [
+    [
+     "shape",
+     "lobed only, free leaflets very rare",
+     "1-5 free leaflets at the base"
+    ],
+    [
+     "edge",
+     "lowest lobes cut more than halfway to the midrib",
+     "lowest cuts reach the midrib"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia pseudofennica",
+   "b": "Hedlundia pseudomeinichii",
+   "differences": [
+    [
+     "shape",
+     "mostly lobed, 1-5 free leaflets at the base",
+     "closer to rowan: more of the leaf divided into free leaflets"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia minima",
+   "b": "Hedlundia leyana",
+   "differences": [
+    [
+     "shape",
+     "6-8 cm, narrow, about twice as long as wide, pointed at both ends",
+     "about 6.5 cm, broad, 1.2-1.65 times as long as wide"
+    ],
+    [
+     "edge",
+     "cut a fifth to a third of the way to the midrib",
+     "cut much deeper, up to three quarters of the way"
+    ],
+    [
+     "fruit",
+     "almost round, 6-8 mm, scarlet",
+     "wider than long, blood red"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia anglica",
+   "b": "Hedlundia cuneifolia",
+   "differences": [
+    [
+     "shape",
+     "broad leaf with a broad base",
+     "leaf narrowed towards the base"
+    ],
+    [
+     "detail",
+     "broad wedge at the base",
+     "narrow wedge at the base"
+    ],
+    [
+     "place",
+     "south-west England, Wales, south-west Ireland",
+     "only near Llangollen, North Wales"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia subarranensis",
+   "b": "Hedlundia neglecta",
+   "differences": [
+    [
+     "shape",
+     "pointed",
+     "rather blunt"
+    ],
+    [
+     "edge",
+     "pointed lobes, coarse sharp teeth, wide gaps, cut up to two fifths",
+     "rounded lobes, small teeth, narrow gaps, cut up to three fifths"
+    ],
+    [
+     "fruit",
+     "round",
+     "slightly longer than wide"
+    ],
+    [
+     "flower",
+     "14-15 mm wide, cream stamens",
+     "10-12 mm wide, usually reddish stamens"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia lancifolia",
+   "b": "Hedlundia sognensis",
+   "differences": [
+    [
+     "shape",
+     "2.5-3 times as long as wide, narrow base",
+     "about twice as long as wide, broad base"
+    ],
+    [
+     "edge",
+     "pointed lobes, mostly cut more than halfway",
+     "rounded to pointed lobes, less deep"
+    ],
+    [
+     "fruit",
+     "longer than wide, orange-red",
+     "round, deep red"
+    ],
+    [
+     "bud",
+     "felted",
+     "almost hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia lancifolia",
+   "b": "Hedlundia neglecta",
+   "differences": [
+    [
+     "shape",
+     "2.5-3 times as long as wide, pointed",
+     "nearly twice as long as wide, rather blunt"
+    ],
+    [
+     "edge",
+     "pointed lobes with wide triangular gaps",
+     "rounded lobes with narrow gaps"
+    ],
+    [
+     "stalk",
+     "often reddish",
+     "pale"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia sognensis",
+   "b": "Hedlundia subarranensis",
+   "differences": [
+    [
+     "shape",
+     "about twice as long as wide",
+     "about 1.7 times as long as wide"
+    ],
+    [
+     "stalk",
+     "red, like the main veins",
+     "pale, like the main veins"
+    ],
+    [
+     "fruit",
+     "deep red",
+     "orange-red"
+    ],
+    [
+     "flower",
+     "10-12 mm wide, reddish stamens",
+     "14-15 mm wide, cream stamens"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia armeniaca",
+   "b": "Hedlundia kuznetzovii",
+   "differences": [
+    [
+     "shape",
+     "clearly lobed",
+     "not lobed or only very shallowly"
+    ],
+    [
+     "edge",
+     "5-7 lobes with sharp teeth",
+     "only toothed"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia doerriana",
+   "b": "Aria chamaemespilus",
+   "differences": [
+    [
+     "edge",
+     "irregular double teeth, sometimes weak lobes",
+     "simple small teeth"
+    ],
+    [
+     "detail",
+     "grey felt below",
+     "usually hairless below"
+    ],
+    [
+     "flower",
+     "pale pink",
+     "deeper pink, petals upright"
+    ]
+   ]
+  },
+  {
+   "a": "Hedlundia hostii",
+   "b": "Aria chamaemespilus",
+   "differences": [
+    [
+     "detail",
+     "loosely felted below",
+     "usually hairless below"
+    ],
+    [
+     "flower",
+     "whitish pink",
+     "pink, petals upright"
+    ],
+    [
+     "habit",
+     "shrub up to 4 m",
+     "shrub up to 2-3 m"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Base of the leaf divided into free leaflets, on most leaves one pair or more",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaf in one piece, toothed or lobed; at most a stray small leaflet on a few leaves",
+    "8"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Three to six pairs of free leaflets; the lobed end part is shorter than half the leaf",
+    "3"
+   ],
+   [
+    "shape",
+    "One to three pairs of free leaflets, or lobes cut to the midrib; the end part makes up half the leaf or more",
+    "4"
+   ]
+  ],
+  "3": [
+   [
+    "place",
+    "Wild on the Isle of Arran, Scotland",
+    [
+     "Hedlundia pseudomeinichii"
+    ]
+   ],
+   [
+    "place",
+    "Anywhere else: Scandinavia, or a planted tree",
+    [
+     "Hedlundia meinichii",
+     "Hedlundia teodori",
+     "Hedlundia liljeforsii"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Leaf narrow, more than twice as long as wide, with pointed lobes and wide triangular gaps",
+    [
+     "Hedlundia lancifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf less than twice as long as wide",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Lowest leaflets clearly set apart from the rest by 2-10 mm of bare midrib",
+    "6"
+   ],
+   [
+    "detail",
+    "Lowest leaflets close to the rest, or pinched at their foot",
+    "7"
+   ]
+  ],
+  "6": [
+   [
+    "edge",
+    "Lobes broad, with coarse teeth; whitish-grey felt below",
+    [
+     "Hedlundia hybrida",
+     "Hedlundia liljeforsii"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes rather narrow, with small sharp teeth; greenish-grey felt below; southern France",
+    [
+     "Hedlundia legrei"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "place",
+    "Isle of Arran, Scotland",
+    [
+     "Hedlundia pseudofennica"
+    ]
+   ],
+   [
+    "place",
+    "Eastern Türkiye, Caucasus or Crimea",
+    [
+     "Hedlundia roopiana"
+    ]
+   ]
+  ],
+  "8": [
+   [
+    "edge",
+    "Not lobed, or so weakly that the outline looks simply toothed",
+    "9"
+   ],
+   [
+    "edge",
+    "Clearly lobed",
+    "11"
+   ]
+  ],
+  "9": [
+   [
+    "place",
+    "Caucasus, Türkiye or Crimea",
+    [
+     "Hedlundia kuznetzovii",
+     "Hedlundia tauricola"
+    ]
+   ],
+   [
+    "place",
+    "Mountain shrub of the Alps or the Carpathians, with pinkish flowers",
+    "10"
+   ]
+  ],
+  "10": [
+   [
+    "place",
+    "Slovakia",
+    [
+     "Hedlundia margittaiana",
+     "Hedlundia montisalpae"
+    ]
+   ],
+   [
+    "place",
+    "Alps",
+    [
+     "Hedlundia hostii",
+     "Hedlundia schinzii",
+     "Hedlundia doerriana"
+    ]
+   ]
+  ],
+  "11": [
+   [
+    "edge",
+    "Deepest cuts between the lobes reach more than a third of the way to the midrib",
+    "12"
+   ],
+   [
+    "edge",
+    "Deepest cuts between the lobes reach a third of the way to the midrib at most",
+    "18"
+   ]
+  ],
+  "12": [
+   [
+    "place",
+    "Norway",
+    "13"
+   ],
+   [
+    "place",
+    "Any other country",
+    "16"
+   ]
+  ],
+  "13": [
+   [
+    "stalk",
+    "Leaf stalk and main veins reddish",
+    "14"
+   ],
+   [
+    "stalk",
+    "Leaf stalk and main veins pale, without red",
+    "15"
+   ]
+  ],
+  "14": [
+   [
+    "shape",
+    "Leaf 2.5-3 times as long as wide, with a narrow wedge-shaped base",
+    [
+     "Hedlundia lancifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf about twice as long as wide, with a broad, nearly straight base",
+    [
+     "Hedlundia sognensis"
+    ]
+   ]
+  ],
+  "15": [
+   [
+    "edge",
+    "Lobes pointed, with coarse sharp teeth and wide gaps",
+    [
+     "Hedlundia subarranensis"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes rounded, with narrow gaps",
+    "15b"
+   ]
+  ],
+  "15b": [
+   [
+    "shape",
+    "Leaf 6-9 cm, widely oval, glossy; cream stamens; south-east Norway",
+    [
+     "Hedlundia subpinnata"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf 9-10 cm, nearly twice as long as wide; usually reddish stamens; northern Norway",
+    [
+     "Hedlundia neglecta"
+    ]
+   ]
+  ],
+  "16": [
+   [
+    "place",
+    "British Isles",
+    "17"
+   ],
+   [
+    "place",
+    "Central or south-eastern Europe",
+    "17b"
+   ]
+  ],
+  "17": [
+   [
+    "place",
+    "Isle of Arran, Scotland",
+    [
+     "Hedlundia arranensis"
+    ]
+   ],
+   [
+    "place",
+    "Brecon Beacons, Wales",
+    [
+     "Hedlundia leyana"
+    ]
+   ]
+  ],
+  "17b": [
+   [
+    "place",
+    "Bavaria",
+    [
+     "Hedlundia pseudothuringiaca",
+     "Hedlundia pulchra",
+     "Hedlundia harziana",
+     "Hedlundia hohenesteri",
+     "Hedlundia schwarziana",
+     "Hedlundia gauckleri"
+    ]
+   ],
+   [
+    "place",
+    "Romania or Slovakia",
+    "17c"
+   ]
+  ],
+  "17c": [
+   [
+    "place",
+    "Romania",
+    [
+     "Hedlundia semipinnata"
+    ]
+   ],
+   [
+    "place",
+    "Slovakia",
+    [
+     "Hedlundia scepusiensis"
+    ]
+   ]
+  ],
+  "18": [
+   [
+    "detail",
+    "Grown leaves thin like paper and hairless below",
+    [
+     "Hedlundia armeniaca"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves felted below all summer",
+    "19"
+   ]
+  ],
+  "19": [
+   [
+    "detail",
+    "Felt below yellowish to brownish grey; 6-9 pairs of side veins; fruit oval",
+    [
+     "Hedlundia intermedia"
+    ]
+   ],
+   [
+    "detail",
+    "Felt below whitish, light grey or greenish grey; mostly 8-12 pairs of side veins",
+    "20"
+   ]
+  ],
+  "20": [
+   [
+    "shape",
+    "Leaf broad, mostly 7 cm wide or more; lobes often touch or overlap",
+    "21"
+   ],
+   [
+    "shape",
+    "Leaf mostly less than 7 cm wide; lobes hardly overlap",
+    "23"
+   ]
+  ],
+  "21": [
+   [
+    "edge",
+    "Each lobe ends in one big pointed tooth; greyish-green felt below; stamens in two shades of pink",
+    [
+     "Hedlundia oravica"
+    ]
+   ],
+   [
+    "edge",
+    "Lobe tips without one much bigger tooth; whitish-grey felt below; stamens cream or yellow",
+    "22"
+   ]
+  ],
+  "22": [
+   [
+    "detail",
+    "Leaf not leathery; fruit with many large pale dots",
+    [
+     "Hedlundia austriaca",
+     "Hedlundia lippertiana"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf stiff and leathery; Slovakia and north-eastern Hungary",
+    "22b"
+   ]
+  ],
+  "22b": [
+   [
+    "shape",
+    "Leaf base a broad wedge; leaves of flowering twigs widest in the lower third",
+    [
+     "Hedlundia hazslinszkyana"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf base a narrower wedge, about a right angle; only in the Hornád hills, eastern Slovakia",
+    [
+     "Hedlundia hornadensis"
+    ]
+   ]
+  ],
+  "23": [
+   [
+    "edge",
+    "Lobes pointed, with coarse sharp teeth and wide gaps; 7-8 pairs of very prominent side veins",
+    [
+     "Hedlundia subarranensis"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes rounded or blunt",
+    "24"
+   ]
+  ],
+  "24": [
+   [
+    "fruit",
+    "Fruit only 6-8 mm; slender shrub with leaves of 6-8 cm, pointed at both ends",
+    [
+     "Hedlundia minima"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit 9 mm or more",
+    "25"
+   ]
+  ],
+  "25": [
+   [
+    "place",
+    "Wild on limestone cliffs in Wales, western England or south-west Ireland",
+    "26"
+   ],
+   [
+    "place",
+    "The continent, or a planted tree",
+    "27"
+   ]
+  ],
+  "26": [
+   [
+    "detail",
+    "Leaf base a broad wedge",
+    [
+     "Hedlundia anglica"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf base a narrow wedge; only near Llangollen, North Wales",
+    [
+     "Hedlundia cuneifolia"
+    ]
+   ]
+  ],
+  "27": [
+   [
+    "fruit",
+    "Fruit dark red with clear pale dots, tipped by the old calyx; stamens reddish; Norway",
+    [
+     "Hedlundia subsimilis"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit red, almost without dots; stamens cream",
+    "28"
+   ]
+  ],
+  "28": [
+   [
+    "place",
+    "Wild in the Franconian Alb, Bavaria",
+    [
+     "Hedlundia pseudothuringiaca",
+     "Hedlundia pulchra",
+     "Hedlundia harziana",
+     "Hedlundia hohenesteri",
+     "Hedlundia schwarziana",
+     "Hedlundia gauckleri"
+    ]
+   ],
+   [
+    "place",
+    "Mountains from the Pyrenees to the Alps, or a planted tree",
+    [
+     "Hedlundia mougeotii"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "genus": "Arsorbus",
+ "note": "Name of the hybrid of common whitebeam and rowan. It turns up singly near its parents, and no two wild trees are quite alike; the planted upright form is uniform. The similar Hedlundia hybrida, a species of its own, has a shorter and broader leaf.",
+ "sources": [
+  {
+   "name": "Rehder: Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Wikipedia: × Arsorbus thuringiaca",
+   "url": "https://en.wikipedia.org/wiki/Hedlundia_thuringiaca"
+  },
+  {
+   "name": "Velebil et al. 2025: Sorbus oravica, with a key to the relatives in Slovakia (on Plazi)",
+   "url": "https://tb.plazi.org/GgServer/html/DC6687DA2A0AFB0EFF3C7F34FA4FFA5E"
+  },
+  {
+   "name": "Aas: Mehlbeere & Co., LWF Wissen 88",
+   "url": "https://www.lwf.bayern.de/mam/cms04/waldbesitz-forstpolitik/bilder/w88_artikel_aas_2_web.pdf"
+  },
+  {
+   "name": "Bayerisches Landesamt für Umwelt: Merkblatt 35, Mehlbeeren & Ebereschen der Alpen",
+   "url": "https://www.lfu.bayern.de/natur/artenhilfsprogramme/merkblaetter_botanik/doc/35lfumerkblatt_sorbus.pdf"
+  }
+ ],
+ "species": {
+  "Arsorbus thuringiaca": {
+   "shape": "Divided at the base: 1-4 (rarely up to 7) pairs of free leaflets, then a long lobed end part; narrowly oval, 10-15 cm long and 6-9 cm wide",
+   "edge": "Lobes deepest at the base and fading towards the blunt tip; teeth short and broad",
+   "stalk": null,
+   "detail": "Glossy dark green above, grey and hairy below; 9-13 pairs of side veins",
+   "fruit": "Round or slightly longer than wide, 10-12 mm, bright red",
+   "flower": "White, about 12 mm wide, in dense clusters",
+   "bark": "Dull grey, smooth, later cracking and flaking",
+   "other": "Tree of 10-15 m",
+   "from": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Arsorbus thuringiaca",
+   "b": "Sorbus aucuparia",
+   "differences": [
+    [
+     "shape",
+     "1-4 pairs of leaflets, then a long lobed end part",
+     "divided all along into 9-19 equal leaflets"
+    ],
+    [
+     "detail",
+     "glossy above, grey felt below",
+     "dull above, thinly hairy below"
+    ],
+    [
+     "fruit",
+     "10-12 mm",
+     "6-10 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Arsorbus thuringiaca",
+   "b": "Hedlundia intermedia",
+   "differences": [
+    [
+     "shape",
+     "10-15 cm, with free leaflets at the base",
+     "7-12 cm, never with free leaflets"
+    ],
+    [
+     "edge",
+     "lobes deepest at the base, fading towards the tip",
+     "lobes of similar depth, mostly less than a quarter of the way to the midrib"
+    ],
+    [
+     "fruit",
+     "round, 10-12 mm",
+     "oval, 12-15 mm long"
+    ]
+   ]
+  },
+  {
+   "a": "Arsorbus thuringiaca",
+   "b": "Hedlundia meinichii",
+   "differences": [
+    [
+     "shape",
+     "1-4 pairs of leaflets; end part much longer than half the leaf",
+     "4-6 pairs of leaflets; end part shorter than half the leaf"
+    ],
+    [
+     "edge",
+     "end part long, fading into teeth",
+     "end leaflet short, with 1-2 lobes"
+    ]
+   ]
+  },
+  {
+   "a": "Arsorbus thuringiaca",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "shape",
+     "free leaflets at the base",
+     "in one piece"
+    ],
+    [
+     "edge",
+     "deep lobes in the lower half",
+     "only sharp double teeth"
+    ],
+    [
+     "detail",
+     "grey felt below",
+     "bright white felt below"
+    ]
+   ]
+  }
+ ]
+}
