@@ -1,0 +1,202 @@
+{
+ "genus": "Pseudotsuga",
+ "note": "The cone settles it: whole cones with three-pointed bracts, like mouse tails, lie under almost every older tree. No other common conifer has them. The Rocky Mountain form, glauca, is bluer, with shorter needles and smaller cones whose bracts bend back.",
+ "sources": [
+  {
+   "name": "Rehder: Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean: Trees and Shrubs Hardy in the British Isles, volume 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  }
+ ],
+ "species": {
+  "Pseudotsuga menziesii": {
+   "shape": "Flat, soft, thin single needles, 2-3 cm, all round the twig, on weak twigs in two rows",
+   "edge": "Tip blunt or pointed, never notched",
+   "stalk": "Narrowed at the base; leaves a small oval scar on a nearly smooth twig",
+   "detail": "Green to blue-green and grooved above, two greyish bands below",
+   "fruit": "Hanging cone 5-10 cm, egg-shaped, falling whole; long three-pointed bracts stick out between the scales",
+   "flower": "Male flowers cylindrical, orange-red, in the leaf axils",
+   "bark": "Smooth when young; on old trees very thick, corky, in deep furrows and scaly ridges",
+   "other": "Long, slender, sharply pointed buds; side twigs hang; young twigs usually finely hairy",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Pseudotsuga menziesii",
+   "b": "Picea abies",
+   "differences": [
+    [
+     "shape",
+     "flat, soft, bending",
+     "four-sided, stiff; roll between the fingers"
+    ],
+    [
+     "stalk",
+     "leaves a small oval scar; bare twigs almost smooth",
+     "sits on a brown peg; bare twigs rough like a rasp"
+    ],
+    [
+     "detail",
+     "two greyish bands below; sweet fruity smell when crushed",
+     "same green on every side"
+    ],
+    [
+     "fruit",
+     "5-10 cm, three-pointed bracts stick out",
+     "10-15 cm, no bracts to be seen"
+    ],
+    [
+     "bark",
+     "brown, corky, deeply furrowed",
+     "red-brown, thin, finely flaking"
+    ],
+    [
+     "bud",
+     "long, slender, sharply pointed",
+     "shorter, egg-shaped"
+    ]
+   ]
+  },
+  {
+   "a": "Pseudotsuga menziesii",
+   "b": "Abies grandis",
+   "differences": [
+    [
+     "shape",
+     "2-3 cm, around the twig",
+     "3-6 cm, in two very flat rows"
+    ],
+    [
+     "edge",
+     "never notched",
+     "notched"
+    ],
+    [
+     "stalk",
+     "small oval scar",
+     "round flat scar"
+    ],
+    [
+     "detail",
+     "greyish bands below",
+     "white bands below; smells of grapefruit when crushed"
+    ],
+    [
+     "fruit",
+     "hanging, falls whole, bracts stick out",
+     "upright, falls apart on the tree, bracts hidden"
+    ],
+    [
+     "bud",
+     "long and sharply pointed",
+     "small, blunt, slightly resinous"
+    ]
+   ]
+  },
+  {
+   "a": "Pseudotsuga menziesii",
+   "b": "Tsuga heterophylla",
+   "differences": [
+    [
+     "shape",
+     "2-3 cm, all much the same length",
+     "0.6-1.8 cm, long and short ones mixed"
+    ],
+    [
+     "edge",
+     "smooth edge, tip blunt or pointed",
+     "finely toothed edge, tip rounded"
+    ],
+    [
+     "detail",
+     "greyish bands below",
+     "broad white bands below"
+    ],
+    [
+     "fruit",
+     "5-10 cm, bracts stick out",
+     "2-2.5 cm, no bracts to be seen"
+    ],
+    [
+     "habit",
+     "stiff top shoot",
+     "drooping top shoot"
+    ]
+   ]
+  },
+  {
+   "a": "Pseudotsuga menziesii",
+   "b": "Taxus baccata",
+   "differences": [
+    [
+     "edge",
+     "blunt or pointed, soft",
+     "always pointed"
+    ],
+    [
+     "stalk",
+     "leaves an oval scar on a brown or yellowish twig",
+     "short green stalk running down a green twig"
+    ],
+    [
+     "detail",
+     "greyish bands below; fruity smell when crushed",
+     "two pale green bands below; no smell"
+    ],
+    [
+     "fruit",
+     "hanging cone",
+     "red fleshy cup around one seed"
+    ],
+    [
+     "bark",
+     "corky, deeply furrowed",
+     "red-brown, peeling in thin flakes"
+    ]
+   ]
+  },
+  {
+   "a": "Pseudotsuga menziesii",
+   "b": "Picea sitchensis",
+   "differences": [
+    [
+     "shape",
+     "soft, thin",
+     "stiff, flattened"
+    ],
+    [
+     "edge",
+     "blunt or weakly pointed, does not prick",
+     "needle-sharp, pricks the hand"
+    ],
+    [
+     "stalk",
+     "bare twigs almost smooth",
+     "sits on a peg; bare twigs rough"
+    ],
+    [
+     "detail",
+     "greyish bands below",
+     "bluish-white bands on one side"
+    ],
+    [
+     "fruit",
+     "three-pointed bracts stick out",
+     "thin papery scales with wavy edges, no bracts to be seen"
+    ],
+    [
+     "bark",
+     "furrowed, corky",
+     "thin, in round loose flakes"
+    ]
+   ]
+  }
+ ]
+}

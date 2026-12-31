@@ -1,0 +1,436 @@
+{
+ "genus": "Tsuga",
+ "note": "The two hemlocks one meets most, western and eastern, differ in the white bands below the needles and in the outline of the tree. The edge of the needle must be felt or seen through a lens. The other four are garden trees; young plants often have toothed needles even where old ones do not.",
+ "sources": [
+  {
+   "name": "Rehder: Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean: Trees and Shrubs Hardy in the British Isles, volume 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  }
+ ],
+ "species": {
+  "Tsuga heterophylla": {
+   "shape": "Short flat single needles, 0.6-1.8 cm, long and short ones mixed, mostly in two rows; same width all along",
+   "edge": "Finely toothed; tip rounded, not notched",
+   "stalk": "Very short thin stalk on a small raised cushion of the twig",
+   "detail": "Dark glossy green above; below two broad white bands that nearly cover it, with hardly any green edge",
+   "fruit": "Small hanging cone, 2-2.5 cm, without a stalk; scales longer than wide",
+   "flower": null,
+   "bark": "Reddish brown, furrowed",
+   "other": "One trunk, slim cone-shaped crown with hanging branch tips; twigs with long pale hairs that last 5-6 years; round blunt buds",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Tsuga canadensis": {
+   "shape": "Short flat single needles, 0.8-1.8 cm, mostly in two rows; broadest near the base and tapering",
+   "edge": "Finely toothed; tip blunt, rarely notched",
+   "stalk": "Very short thin stalk on a small raised cushion of the twig",
+   "detail": "Two narrow, sharply marked white bands below with a green edge; tiny needles lie on top of the twig, often upside down, showing white",
+   "fruit": "Small hanging cone, 1.5-2 cm, on a short downy stalk; scales about as wide as long",
+   "flower": null,
+   "bark": "Reddish brown, furrowed",
+   "other": "Often several trunks and a broad rounded crown; pointed buds; yellow-brown, hairy twigs",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Tsuga mertensiana": {
+   "shape": "Single needles, 0.5-2.5 cm, thickish, often curved, standing all round the twig",
+   "edge": "Smooth edge; tip bluntly pointed or rounded",
+   "stalk": "Very short thin stalk on a small raised cushion of the twig",
+   "detail": "Grey-green to clear blue-green on both sides, with faint white lines above and below; no bright bands",
+   "fruit": "Cone 3-7.5 cm, oblong, without a stalk, purple when young, then red-brown",
+   "flower": null,
+   "bark": "Red-brown",
+   "other": "Slender conical tree with hanging twigs; red-brown twigs hairy for 2-3 years",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Tsuga diversifolia": {
+   "shape": "Short flat single needles, 0.5-1.5 cm, about 2.4 mm wide, crowded, in two rows; same width all along",
+   "edge": "Smooth edge; tip clearly notched",
+   "stalk": "Very short thin stalk on a small raised cushion of the twig",
+   "detail": "Very glossy dark green above, two clear narrow white bands below",
+   "fruit": "Small egg-shaped cone, 2 cm, almost without a stalk; shiny scales",
+   "flower": null,
+   "bark": "Reddish",
+   "other": "In gardens dense, more shrub than tree; reddish-brown twigs hairy all over; starts growth early",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Tsuga caroliniana": {
+   "shape": "Short flat single needles, 0.8-1.8 cm; lower ones in two rows, shorter ones above more or less upright",
+   "edge": "Smooth edge; tip rounded, at most slightly notched",
+   "stalk": "Very short thin stalk on a small raised cushion of the twig",
+   "detail": "Glossy dark green above, two clear white bands below",
+   "fruit": "Cone 2-3.5 cm on a short stalk; scales clearly longer than wide",
+   "flower": null,
+   "bark": "Reddish brown, furrowed",
+   "other": "Compact, with often hanging branches; light brown twigs only slightly hairy; blunt buds",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Tsuga chinensis": {
+   "shape": "Flat single needles, 1.5-2.5 cm, 2-3 mm wide, in two rows",
+   "edge": "Smooth edge on old trees, finely toothed on young ones; tip notched",
+   "stalk": "Very short thin stalk on a small raised cushion of the twig",
+   "detail": "Glossy dark green above; bands below whitish at first, later hardly standing out",
+   "fruit": "Cone 1.5-2.5 cm, without a stalk; scales nearly round, yellowish-brown, shiny as if varnished",
+   "flower": null,
+   "bark": "Reddish brown, furrowed",
+   "other": "Yellowish to grey twigs, hairy mostly in the grooves; blunt hairless buds",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Tsuga heterophylla",
+   "b": "Tsuga canadensis",
+   "differences": [
+    [
+     "shape",
+     "same width all along, rounded end",
+     "broadest near the base, tapering"
+    ],
+    [
+     "detail",
+     "broad white bands, hardly any green edge",
+     "narrow, sharply marked bands with a green edge; tiny upside-down needles on top of the twig"
+    ],
+    [
+     "fruit",
+     "no stalk; scales longer than wide",
+     "short downy stalk; scales as wide as long"
+    ],
+    [
+     "bud",
+     "round, blunt",
+     "pointed"
+    ],
+    [
+     "habit",
+     "one trunk, slim cone",
+     "often several trunks, broad rounded crown"
+    ]
+   ]
+  },
+  {
+   "a": "Tsuga heterophylla",
+   "b": "Taxus baccata",
+   "differences": [
+    [
+     "shape",
+     "0.6-1.8 cm, long and short ones mixed",
+     "1-3 cm, all much the same length"
+    ],
+    [
+     "edge",
+     "rounded tip, finely toothed edge",
+     "pointed tip, smooth edge"
+    ],
+    [
+     "stalk",
+     "thin stalk on a small cushion of a brown twig",
+     "short green stalk running down a green twig"
+    ],
+    [
+     "detail",
+     "white bands below",
+     "pale green bands below"
+    ],
+    [
+     "fruit",
+     "cone 2-2.5 cm",
+     "red fleshy cup around one seed"
+    ],
+    [
+     "habit",
+     "tall, slim, drooping top shoot",
+     "low and broad"
+    ]
+   ]
+  },
+  {
+   "a": "Tsuga heterophylla",
+   "b": "Picea abies",
+   "differences": [
+    [
+     "shape",
+     "flat, soft, in two rows",
+     "four-sided, stiff, round the twig"
+    ],
+    [
+     "edge",
+     "rounded tip",
+     "pointed tip"
+    ],
+    [
+     "detail",
+     "white below",
+     "same green on every side"
+    ],
+    [
+     "fruit",
+     "2-2.5 cm",
+     "10-15 cm"
+    ],
+    [
+     "habit",
+     "drooping top shoot",
+     "stiff, upright top shoot"
+    ]
+   ]
+  },
+  {
+   "a": "Tsuga heterophylla",
+   "b": "Abies alba",
+   "differences": [
+    [
+     "shape",
+     "0.6-1.8 cm, long and short ones mixed",
+     "1.5-3 cm, in regular rows"
+    ],
+    [
+     "edge",
+     "rounded, finely toothed",
+     "notched, smooth edge"
+    ],
+    [
+     "stalk",
+     "thin stalk on a small raised cushion",
+     "round flat scar, twig smooth"
+    ],
+    [
+     "fruit",
+     "hanging, 2-2.5 cm",
+     "upright, 10-15 cm, falls apart on the tree"
+    ],
+    [
+     "habit",
+     "drooping top shoot",
+     "stiff, upright top shoot"
+    ]
+   ]
+  },
+  {
+   "a": "Tsuga heterophylla",
+   "b": "Tsuga mertensiana",
+   "differences": [
+    [
+     "shape",
+     "flat, in two rows",
+     "thickish, all round the twig"
+    ],
+    [
+     "edge",
+     "finely toothed",
+     "smooth"
+    ],
+    [
+     "detail",
+     "dark green above, white bands below",
+     "grey- or blue-green on both sides"
+    ],
+    [
+     "fruit",
+     "2-2.5 cm",
+     "3-7.5 cm, purple when young"
+    ]
+   ]
+  },
+  {
+   "a": "Tsuga canadensis",
+   "b": "Taxus baccata",
+   "differences": [
+    [
+     "shape",
+     "0.8-1.8 cm, tiny ones on top of the twig",
+     "1-3 cm, all much the same length"
+    ],
+    [
+     "edge",
+     "blunt tip, finely toothed edge",
+     "pointed tip, smooth edge"
+    ],
+    [
+     "detail",
+     "white bands below",
+     "pale green bands below"
+    ],
+    [
+     "fruit",
+     "cone 1.5-2 cm",
+     "red fleshy cup around one seed"
+    ]
+   ]
+  },
+  {
+   "a": "Tsuga canadensis",
+   "b": "Tsuga caroliniana",
+   "differences": [
+    [
+     "edge",
+     "finely toothed",
+     "smooth"
+    ],
+    [
+     "fruit",
+     "1.5-2 cm, scales as wide as long",
+     "2-3.5 cm, scales longer than wide"
+    ],
+    [
+     "twig",
+     "clearly hairy",
+     "only slightly hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Tsuga canadensis",
+   "b": "Tsuga diversifolia",
+   "differences": [
+    [
+     "shape",
+     "broadest near the base, tapering",
+     "same width all along, crowded"
+    ],
+    [
+     "edge",
+     "finely toothed, blunt tip",
+     "smooth, clearly notched tip"
+    ],
+    [
+     "detail",
+     "green, tiny upside-down needles on top",
+     "very glossy dark green"
+    ]
+   ]
+  },
+  {
+   "a": "Tsuga diversifolia",
+   "b": "Tsuga chinensis",
+   "differences": [
+    [
+     "shape",
+     "0.5-1.5 cm",
+     "1.5-2.5 cm"
+    ],
+    [
+     "detail",
+     "clear white bands below",
+     "bands soon hardly standing out"
+    ],
+    [
+     "twig",
+     "reddish-brown, hairy all over",
+     "yellowish to grey, hairy mostly in the grooves"
+    ]
+   ]
+  },
+  {
+   "a": "Tsuga mertensiana",
+   "b": "Cedrus atlantica",
+   "differences": [
+    [
+     "shape",
+     "single, all along the twig",
+     "in tufts of many on short shoots"
+    ],
+    [
+     "fruit",
+     "3-7.5 cm, oblong, hanging or falling whole",
+     "upright, barrel-shaped, 5-7 cm, falls apart on the tree"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Needles stand all round the twig, thickish, grey-green or blue-green on both sides",
+    [
+     "Tsuga mertensiana"
+    ]
+   ],
+   [
+    "shape",
+    "Needles flat, mostly in two rows, green above with white bands below",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Tip of the needles clearly notched",
+    "3"
+   ],
+   [
+    "edge",
+    "Tip of the needles rounded or blunt, hardly ever notched",
+    "4"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Needles 0.5-1.5 cm; twigs reddish-brown, hairy all over",
+    [
+     "Tsuga diversifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Needles 1.5-2.5 cm; twigs yellowish to grey, hairy mostly in the grooves",
+    [
+     "Tsuga chinensis"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "edge",
+    "Edge of the needles finely toothed: feel it, or use a lens",
+    "5"
+   ],
+   [
+    "edge",
+    "Edge of the needles smooth",
+    [
+     "Tsuga caroliniana"
+    ]
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Broad white bands nearly cover the lower side; needles the same width all along",
+    [
+     "Tsuga heterophylla"
+    ]
+   ],
+   [
+    "detail",
+    "Two narrow, sharply marked white bands with a green edge; needles broadest near the base",
+    [
+     "Tsuga canadensis"
+    ]
+   ]
+  ]
+ }
+}

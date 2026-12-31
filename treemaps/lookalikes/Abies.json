@@ -1,0 +1,2379 @@
+{
+ "genus": "Abies",
+ "note": "Look at side twigs low on the tree, in good light: needles high in the crown and on cone-bearing twigs are shorter, sharper and turned upward in every fir. Fir cones fall apart on the tree, so whole cones on the ground come from something else. Firs cross in parks; the rare Chinese firs need a specialist, and trees labelled delavayi are often others.",
+ "sources": [
+  {
+   "name": "Rehder: Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean: Trees and Shrubs Hardy in the British Isles, volume 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies alba",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-alba/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies grandis",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-grandis/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies nordmanniana",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-nordmanniana/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies procera",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-procera/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies concolor",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-concolor/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies pinsapo",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-pinsapo/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies sibirica",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-sibirica/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies cephalonica",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-cephalonica/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies balsamea",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-balsamea/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies koreana",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-koreana/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies lasiocarpa",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-lasiocarpa/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies veitchii",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-veitchii/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies homolepis",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-homolepis/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies amabilis",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-amabilis/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Abies sachalinensis",
+   "url": "https://www.treesandshrubsonline.org/articles/abies/abies-sachalinensis/"
+  },
+  {
+   "name": "American Conifer Society: Abies × insignis",
+   "url": "https://conifersociety.org/conifers/abies-x-insignis"
+  },
+  {
+   "name": "American Conifer Society: Abies × vilmorinii",
+   "url": "https://conifersociety.org/conifers/abies-x-vilmorinii"
+  },
+  {
+   "name": "American Conifer Society: Abies pindrow",
+   "url": "https://conifersociety.org/conifers/abies-pindrow"
+  }
+ ],
+ "species": {
+  "Abies alba": {
+   "shape": "Flat single needles in two comb-like rows, 1.5-3 cm, the upper ones clearly shorter; twig visible from above",
+   "edge": "Tip rounded and notched; only on cone-bearing twigs pointed",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Glossy dark green above without white lines; two narrow whitish bands below",
+   "fruit": "Upright cone 10-15 cm (to 20), 3-5 cm thick, green then red-brown; bracts stick out and bend down; falls apart on the tree",
+   "flower": "Male cones about 2 cm, greenish-yellow with purple to red",
+   "bark": "Smooth and grey-brown when young, then pale silvery grey, scaly and cracked low down",
+   "other": "Twigs pale grey or yellow-brown with scattered dark hairs; buds with little or no resin",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Abies grandis": {
+   "shape": "Flat single needles lying in two very flat comb-like rows, 3-6 cm, long and short ones mixed",
+   "edge": "Tip rounded and notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Glossy green above without white lines, two white bands below; crushed needles smell strongly of grapefruit",
+   "fruit": "Upright cone 5-10 cm (to 12), 3-4 cm thick, pale green then brownish; bracts hidden; falls apart on the tree",
+   "flower": "Male cones 1.2-1.8 cm, yellowish-green",
+   "bark": "Thin, olive-green to grey-green with many resin blisters; later grey-brown, cracked into small plates",
+   "other": "Slender olive-green twigs, almost hairless; small, slightly resinous buds",
+   "from": [
+    0,
+    1,
+    4
+   ]
+  },
+  "Abies nordmanniana": {
+   "shape": "Flat single needles, 2-3.5 cm, dense; the upper ones point forward and hide the twig, the lower spread sideways",
+   "edge": "Tip rounded and notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Very glossy dark green above with a groove; two whitish bands below; often curved slightly inward",
+   "fruit": "Upright cone 10-16 cm (to 20), 4-6 cm thick, green then red-brown; bracts stick far out and bend down",
+   "flower": "Male cones 1-2 cm, yellowish",
+   "bark": "Grey and smooth for many years, then scaly and cracked, blackish-grey",
+   "other": "Twigs shiny yellow- or grey-brown with short hairs; egg-shaped buds without resin; branches often down to the ground",
+   "from": [
+    0,
+    1,
+    5
+   ]
+  },
+  "Abies procera": {
+   "shape": "Single needles, 1-3.5 cm, 1.5 mm wide, flat, very dense, all swept upward and hiding the twig from above",
+   "edge": "Tip rounded, rarely a little notched",
+   "stalk": "Lowest 2-3 mm pressed along the twig, then bent sharply upward like a hockey stick",
+   "detail": "Blue-green or grey-green on both sides; a groove along the upper side",
+   "fruit": "Huge upright cone, 14-25 cm (to 30), 5-8 cm thick, almost covered by large papery green bracts bent down",
+   "flower": "Male cones 1.5-2.5 cm, yellow with red",
+   "bark": "Smooth, pale silvery grey with resin blisters; old trunks with narrow deep cracks between flat plates",
+   "other": "Red-brown twigs with fine rusty down",
+   "from": [
+    0,
+    1,
+    6
+   ]
+  },
+  "Abies concolor": {
+   "shape": "Single needles, 4-6 cm, 2-3 mm wide, loose, spreading outward and curving upward, irregularly arranged",
+   "edge": "Tip rounded or bluntly pointed, at most slightly notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Same grey-green or blue-green on both sides, not or hardly grooved above; smells of citrus when crushed",
+   "fruit": "Upright cone 7-12 cm, 3-4.5 cm thick, greenish or purplish, then brown; bracts hidden",
+   "flower": "Male cones 1.2-2 cm, with red",
+   "bark": "Smooth and grey with resin blisters; old trunks scaly and deeply cracked low down",
+   "other": "Very resinous round buds. The Californian form lowiana has greener, notched, grooved needles in flat rows",
+   "from": [
+    0,
+    1,
+    2,
+    7
+   ]
+  },
+  "Abies pinsapo": {
+   "shape": "Short, thick, stiff needles, 0.6-2 cm, standing out at right angles all round the twig like a bottle brush",
+   "edge": "Tip blunt or shortly pointed, not notched",
+   "stalk": "Broad base, hardly or not twisted; no real stalk",
+   "detail": "Grey-green or blue-grey, with faint white lines on both sides",
+   "fruit": "Upright cone 9-14 cm, 3-4 cm thick, greenish-purple then brown; bracts hidden",
+   "flower": "Male cones only 5-7 mm, yellow with red or violet",
+   "bark": "Dark grey and smooth, later rough and scaly",
+   "other": "Stout hairless brownish twigs; often thrives on lime",
+   "from": [
+    0,
+    1,
+    8
+   ]
+  },
+  "Abies sibirica": {
+   "shape": "Soft, very narrow needles, 1.5-3 cm, 1-1.5 mm wide, crowded, the upper ones pointing forward along the twig",
+   "edge": "Tip rounded, notched or pointed",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Light bright green above, at most a few short white lines near the tip; two narrow greyish bands below",
+   "fruit": "Upright cone 5-9.5 cm, 2.5-3.5 cm thick, bluish then brown; bracts hidden, about half as long as the scales",
+   "flower": "Male cones 1.5 cm, yellow with red",
+   "bark": "Smooth, greenish-grey with many resin blisters; breaks into thick plates when old",
+   "other": "Twigs smooth to the touch, yellowish-grey, finely hairy at first; small round very resinous buds; narrow spire",
+   "from": [
+    0,
+    1,
+    9
+   ]
+  },
+  "Abies cephalonica": {
+   "shape": "Stiff flat needles, 1.5-3.5 cm, 2-2.5 mm wide, spreading all round the twig or nearly so",
+   "edge": "Tapers to a sharp, prickly point; no notch",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Glossy dark green above, two clear whitish bands below",
+   "fruit": "Upright cone 10-16 cm (to 20), 3.5-5 cm thick, greenish then pale red-brown; bracts stick out and bend down",
+   "flower": "Male cones 1.2-1.8 cm, yellow with red",
+   "bark": "Pinkish or brownish grey, smooth for many years, then in small hard plates",
+   "other": "Shiny, hairless, yellowish to red-brown twigs; resinous buds",
+   "from": [
+    0,
+    1,
+    10
+   ]
+  },
+  "Abies balsamea": {
+   "shape": "Flat needles, 1.5-2.5 cm, 2 mm wide; in two rows on lower branches, turned upward and forward in the sun",
+   "edge": "Tip rounded and slightly notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Dark green above, often some white dots near the tip; two whitish bands below; strong balsam smell when crushed",
+   "fruit": "Upright cone 5-8 cm, 2-3 cm thick, violet-purple or green, then brown; bracts hidden or only their tips showing",
+   "flower": "Male cones only 6 mm, yellowish with purple",
+   "bark": "Pale grey and smooth with raised resin blisters; dark brown-grey and flaking when old",
+   "other": "Ash-grey twigs with short grey hairs; buds completely coated in resin",
+   "from": [
+    0,
+    1,
+    11
+   ]
+  },
+  "Abies koreana": {
+   "shape": "Short needles, 1-2 cm, 2-2.5 mm wide, often broader towards the tip, standing all round the twig without a parting",
+   "edge": "Tip blunt or notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Shiny dark green above, two broad, very bright whitish bands below that show from a distance",
+   "fruit": "Upright cone 4-7 cm, 2-3 cm thick, violet-blue, reddish or greenish, with bracts peeping out; carried in numbers even on small trees",
+   "flower": "Male cones 1 cm, yellow with red",
+   "bark": "Smooth and pale grey with resin blisters, then rough, dark grey plates",
+   "other": "Small broad pyramid, a garden tree; yellowish-grey twigs soon hairless",
+   "from": [
+    0,
+    2,
+    12
+   ]
+  },
+  "Abies lasiocarpa": {
+   "shape": "Narrow needles, 2.5-4.5 cm, 1.5-2 mm wide, crowded above, pointing forward and upward",
+   "edge": "Tip blunt, sometimes a little pointed or notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Pale grey-green or blue-green, with white lines also along the middle of the upper side; balsam smell when crushed",
+   "fruit": "Upright cone 6-10 cm, 2.3-3.5 cm thick, purple then brown; bracts hidden",
+   "flower": "Male cones 1.5-2 cm, yellow with violet",
+   "bark": "Smooth and whitish-grey, cracked when old; in the southern form arizonica thick, corky and creamy white",
+   "other": "Very slim spire with short branches; grey twigs with rusty-brown hairs; very resinous buds",
+   "from": [
+    0,
+    1,
+    13
+   ]
+  },
+  "Abies veitchii": {
+   "shape": "Flat needles, 1-3 cm, 1.5-2.2 mm wide, crowded, pointing forward and upward and more or less hiding the twig",
+   "edge": "Tip cut off straight and notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Dark green above; two broad chalk-white bands below that leave hardly any green",
+   "fruit": "Upright cone 4-8 cm, 2-3 cm thick, blue-purple then blackish-brown; tips of the bracts just show",
+   "flower": "Male cones 1-1.5 cm, yellow with red",
+   "bark": "Stays smooth, greenish then grey",
+   "other": "Trunk of older trees fluted at the base, with hollows under the big branches; brownish hairy twigs; purplish resinous buds",
+   "from": [
+    0,
+    14
+   ]
+  },
+  "Abies homolepis": {
+   "shape": "Stiff flat needles, 1.5-3 cm, 2-3.5 mm wide, regularly parted, with a V-shaped gap along the twig",
+   "edge": "Tip rounded or tapering, slightly notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Dark green above, two broad white bands below; crushed needles smell a little of mint",
+   "fruit": "Upright cone 7-10 cm, 2.5-3.5 cm thick, violet then brown; bracts hidden",
+   "flower": "Male cones yellowish",
+   "bark": "Pinkish-grey, shedding fine papery scales; later rough to the touch, in small irregular plates",
+   "other": "Twigs pale buff, hairless, with deep grooves that grow deeper in the second and third year",
+   "from": [
+    0,
+    1,
+    15
+   ]
+  },
+  "Abies × borisii-regis": {
+   "shape": "Flat needles to 3 cm, in habit between silver fir and Greek fir",
+   "edge": "Mostly pointed and slightly prickly, sometimes rounded or a little notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Tips vary on one tree, unlike the regular notches of silver fir",
+   "fruit": "Upright cone about 15 cm, tapering upward; bracts stick out",
+   "flower": null,
+   "bark": null,
+   "other": "Twigs densely covered in short hairs; resinous buds. Arose from silver and Greek fir where their ranges meet in the Balkans",
+   "from": [
+    0,
+    10
+   ]
+  },
+  "Abies amabilis": {
+   "shape": "Flat needles, 2-3 cm, 1.5-2 mm wide, in flat sprays: lower ones straight out sideways, upper ones pressed forward over the twig",
+   "edge": "Tip cut off straight or notched; often broadest above the middle",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Glossy dark green and grooved above, two broad silvery-white bands below; smells of orange peel when crushed",
+   "fruit": "Upright cone 8-15 cm, 5-8 cm thick, purple then dark brown; bracts hidden",
+   "flower": "Male cones 1-1.5 cm, yellowish with red",
+   "bark": "Smooth, whitish-grey with resin blisters; brown and furrowed only when old",
+   "other": "Small round buds like globes of resin; twigs with pale down",
+   "from": [
+    0,
+    1,
+    16
+   ]
+  },
+  "Abies sachalinensis": {
+   "shape": "Very narrow soft needles, 1.2-3.5 cm, 1-1.5 mm wide, very dense, pointing forward above, parted below the twig",
+   "edge": "Tip abruptly notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Glossy dark green above; two narrow, dull greenish-white bands below",
+   "fruit": "Upright cone 5-8 cm, 2-3 cm thick, dark purplish then dark brown; bracts red-brown, mostly sticking out and bent down",
+   "flower": "Male cones 1 cm, yellowish with red",
+   "bark": "Smooth, shiny brownish grey with resin blisters; later in irregular plates, red-brown beneath",
+   "other": "Twigs red-brown or grey-brown, slightly ridged, with hairs in the grooves; very resinous buds",
+   "from": [
+    0,
+    1,
+    17
+   ]
+  },
+  "Abies holophylla": {
+   "shape": "Stiff flat needles, 2-4 cm, standing out and up at nearly right angles above, combed to the sides below",
+   "edge": "Pointed or bluntly pointed, prickly on young trees; never notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Shiny bright green above; the two bands below pale and hardly standing out",
+   "fruit": "Upright cone about 14 cm, green then light brown; bracts hidden",
+   "flower": null,
+   "bark": null,
+   "other": "Twigs yellowish-grey, hairless, slightly grooved; buds thinly resinous",
+   "from": [
+    0
+   ]
+  },
+  "Abies numidica": {
+   "shape": "Short, thick, stout needles, 1.5-2 cm, 2 mm wide, very crowded above, upright or even bent backward on strong twigs",
+   "edge": "Tip rounded, sometimes notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Dark green above, often with a grey patch of white dots near the tip; white bands below",
+   "fruit": "Upright cone 12-18 cm, 3.5-4.5 cm thick, brown; bracts hidden",
+   "flower": null,
+   "bark": "Grey and smooth, scaly and cracked when old",
+   "other": "Twigs shiny brown, hairless; large buds with little or no resin",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Abies fraseri": {
+   "shape": "Short flat needles, 1.5-2.5 cm, spreading upward and forward, combed to the sides below",
+   "edge": "Tip rounded and notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Glossy dark green above; two broad, very white bands below",
+   "fruit": "Small upright cone, 3.5-6 cm, purple, almost hidden by golden-brown bracts that stick out and bend down",
+   "flower": null,
+   "bark": "Smooth; reddish and scaly when old",
+   "other": "Twigs densely covered in short reddish hairs; small very resinous buds",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Abies cilicica": {
+   "shape": "Slender flat needles, 2-3 cm, spreading upward and forward; on weaker twigs an open V along the top",
+   "edge": "Tip rounded or pointed, slightly notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Rather light, bright green above, looser than in Nordmann fir; two narrow whitish bands below",
+   "fruit": "Long upright cone, 16-20 cm, 5-6 cm thick, red-brown; bracts hidden; scales very wide, 3.5-5 cm",
+   "flower": null,
+   "bark": "Ash-grey and smooth, scaly when old",
+   "other": "Greyish-brown twigs with scattered stiff hairs; buds with hardly any resin, their keeled scales free at the tip",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Abies pindrow": {
+   "shape": "Long, slender, soft needles, 3-6 cm, 1.5-2 mm wide; upper ones pointing forward, side ones spreading",
+   "edge": "Tip split into two sharp, unequal points; undivided on young trees",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Glossy green above; two faint greyish bands below",
+   "fruit": "Upright cone 10-14 cm (to 18), 6-7 cm thick, deep purple then brown; bracts hidden",
+   "flower": null,
+   "bark": "Smooth and grey, later thick, grey-brown and furrowed",
+   "other": "Smooth hairless greyish twigs; large round, very resinous buds; narrow crown with short branches",
+   "from": [
+    0,
+    1,
+    20
+   ]
+  },
+  "Abies firma": {
+   "shape": "Very stiff, broad needles, to 3.5 cm, straight out to the two sides, with a wide V-shaped gap along the top; broadest at the middle",
+   "edge": "Split into two sharp prickly points on young trees; blunt and notched on old ones",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Glossy green above; two greyish bands below that hardly stand out",
+   "fruit": "Upright cone 9-13 cm, 4-5 cm thick, yellowish-green then brown; bracts stick out, straight, not bent down",
+   "flower": null,
+   "bark": "Soon scaly, cracked on old trees",
+   "other": "Brownish-grey twigs, slightly grooved, with short hairs in the grooves; small buds with little resin",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Abies forrestii": {
+   "shape": "Flat needles, 2-4 cm, crowded",
+   "edge": "Tip rounded or cut off straight, with a notch",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Dark green above, very white below",
+   "fruit": "Upright cone to 9 cm, violet-purple; bracts stick out a little",
+   "flower": null,
+   "bark": null,
+   "other": "Twigs dark red-brown, hairless; densely red-haired in the form georgei. Hard to tell from its Chinese relatives",
+   "from": [
+    0
+   ]
+  },
+  "Abies nebrodensis": {
+   "shape": "Short, stiff flat needles, 1.2-2 cm",
+   "edge": "Tip rounded or slightly notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Looks like a silver fir with shorter, stiffer needles",
+   "fruit": "Upright cone about 8 cm",
+   "flower": null,
+   "bark": null,
+   "other": "Twigs with short brown hairs. Wild only in the Madonie mountains of Sicily, otherwise in collections",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Abies magnifica": {
+   "shape": "Single needles, 2-4 cm, four-sided: they roll between the fingers; swept upward and hiding the twig, less dense than in noble fir",
+   "edge": "Tip blunt, not notched",
+   "stalk": "Base pressed along the twig, then bent sharply upward",
+   "detail": "Grey-green on all sides, never grooved above",
+   "fruit": "Huge upright cone, 14-22 cm, about half as wide, violet then brown; bracts hidden, but sticking out in the form shastensis",
+   "flower": null,
+   "bark": "Rough, reddish and furrowed on old trees",
+   "other": "Slender, regular pyramid; twigs with fine down",
+   "from": [
+    0,
+    1,
+    6
+   ]
+  },
+  "Abies bracteata": {
+   "shape": "Long, flat, stiff needles, 3-6 cm, in two rows, one each side, with a wide V-shaped gap",
+   "edge": "Ends in a sharp spine; never notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Shiny dark green above, not grooved; two broad bluish-white bands below",
+   "fruit": "Upright egg-shaped cone, 7-10 cm, bristling with stiff spines 2.5-5 cm long",
+   "flower": null,
+   "bark": "Smooth, brown, cracked at the base when old",
+   "other": "Unmistakable buds: slender, pointed, 1.5-2.5 cm, pale brown, without resin; hairless greenish twigs; crown ends in a steeple",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Abies fargesii": {
+   "shape": "Flat needles, 2-3 cm, crowded above at nearly right angles, some upright, combed to the sides below",
+   "edge": "Tip notched, sometimes deeply",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Dark green and grooved above, white bands below",
+   "fruit": "Upright egg-shaped cone, 5-8 cm, purple or red-brown; bracts stick out a little, bent back",
+   "flower": null,
+   "bark": null,
+   "other": "Twigs red-brown or purplish, hairless; resinous buds",
+   "from": [
+    0
+   ]
+  },
+  "Abies spectabilis": {
+   "shape": "Long flat needles, 2.5-6 cm, rising from the twig with a V-shaped gap along the top",
+   "edge": "Tip rounded and split in two",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Glossy dark green above, two broad, vividly white bands below",
+   "fruit": "Large upright cone, 14-18 cm, violet-purple; bracts hidden or just showing",
+   "flower": null,
+   "bark": "Rough and scaly",
+   "other": "Twigs red-brown, deeply grooved, with hairs in the grooves; large round resinous buds; broad crown",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Abies insignis": {
+   "shape": "Flat needles, 2-3 cm, 2-3 mm wide, straight or curved like a sickle",
+   "edge": null,
+   "stalk": null,
+   "detail": "Glossy bright green above, two whitish bands below",
+   "fruit": "Upright cone much like that of Spanish fir",
+   "flower": null,
+   "bark": "Ash-grey or whitish",
+   "other": "Garden hybrid of Nordmann and Spanish fir, in several forms; brown twigs, hairy at first; very dense foliage",
+   "from": [
+    0,
+    18
+   ]
+  },
+  "Abies recurvata": {
+   "shape": "Stiff needles, 1.5-3.5 cm, the upper ones often bent back towards the trunk, combed to the sides below",
+   "edge": "Pointed, often sharp; not notched",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Shiny bright green or bluish above, paler green below without clear white bands",
+   "fruit": "Upright cone 5-10 cm, violet-purple then grey-brown; bracts hidden",
+   "flower": null,
+   "bark": "Dark grey or red-brown, rough",
+   "other": "Shiny, pale yellowish-grey hairless twigs; very resinous buds",
+   "from": [
+    0
+   ]
+  },
+  "Abies delavayi": {
+   "shape": "Flat single needles",
+   "edge": "Edges strongly rolled under, the mark of the species",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "By a manual of 1940 the true species was not grown in the West; trees labelled so were often other Chinese firs, such as fabri and forrestii",
+   "from": [
+    0
+   ]
+  },
+  "Abies nephrolepis": {
+   "shape": "Narrow needles, crowded and pointing forward as in Siberian fir, but shorter",
+   "edge": null,
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Bands below not strikingly white",
+   "fruit": "Upright cone, smaller than in Siberian fir",
+   "flower": null,
+   "bark": "Rough on the trunk",
+   "other": "Twigs smooth to the touch, hairier than in Siberian fir",
+   "from": [
+    0,
+    17,
+    14
+   ]
+  },
+  "Abies chensiensis": {
+   "shape": "Stiff flat needles, 1.6-3.4 cm, spreading in two rows, broader above the middle",
+   "edge": "Tip rounded and notched; with two sharp points on young trees",
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Shiny dark green above; bands below greyish-green, hardly standing out",
+   "fruit": "Upright cone 7-10 cm, green then cinnamon-brown; bracts hidden",
+   "flower": null,
+   "bark": null,
+   "other": "Yellowish-grey hairless twigs, dark grey later; buds with little resin",
+   "from": [
+    0
+   ]
+  },
+  "Abies vilmorinii": {
+   "shape": "Thick, leathery, stiff needles, 2-3 cm, 3 mm wide, pointing upward, fewer below the twig",
+   "edge": "Sharply pointed",
+   "stalk": null,
+   "detail": "Dark green above, bluish-green and strongly keeled below",
+   "fruit": "Upright spindle-shaped cone, 14-20 cm, 4-5 cm thick",
+   "flower": null,
+   "bark": "Reddish and wrinkled",
+   "other": "Garden hybrid of Greek and Spanish fir; branches hairless, long, often hanging",
+   "from": [
+    0,
+    1,
+    19
+   ]
+  },
+  "Abies kawakamii": {
+   "shape": "Narrow flat needles, a little over 1-2 cm, crowded above",
+   "edge": null,
+   "stalk": "Narrowed and twisted at the base; falls cleanly, leaving a round flat scar",
+   "detail": "Bands below faint",
+   "fruit": "Upright cylindrical cone; seeds and their wings black",
+   "flower": null,
+   "bark": null,
+   "other": "From Taiwan, very rare in collections",
+   "from": [
+    0
+   ]
+  },
+  "Abies marocana": {
+   "shape": "Stiff needles, 1-2 cm, less dense than in Spanish fir, partly spread to the sides",
+   "edge": "Sharply pointed",
+   "stalk": null,
+   "detail": "Shining dark green above with a white band along the middle",
+   "fruit": "Upright cone 10-18 cm, 3.5-5 cm thick; bracts hidden",
+   "flower": null,
+   "bark": null,
+   "other": "Close to Spanish fir and often treated as a form of it; larger, less resinous buds",
+   "from": [
+    0,
+    8
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Abies alba",
+   "b": "Picea abies",
+   "differences": [
+    [
+     "shape",
+     "flat, soft needles in two comb-like rows, 1.5-3 cm",
+     "four-sided needles that roll between the fingers, all round the twig, 1-2.5 cm"
+    ],
+    [
+     "edge",
+     "rounded, notched tip",
+     "stiff, pointed tip"
+    ],
+    [
+     "stalk",
+     "falls cleanly, leaving a smooth twig with round flat scars",
+     "sits on a brown peg; old twigs are rough like a rasp"
+    ],
+    [
+     "detail",
+     "dark green above, two white bands below",
+     "same green on every side"
+    ],
+    [
+     "fruit",
+     "stands upright, falls apart on the tree",
+     "hangs down, falls whole; found under the tree"
+    ],
+    [
+     "bark",
+     "pale silvery grey",
+     "red-brown, finely flaking"
+    ]
+   ]
+  },
+  {
+   "a": "Abies alba",
+   "b": "Abies nordmanniana",
+   "differences": [
+    [
+     "shape",
+     "in two flat rows; the twig shows from above",
+     "upper needles point forward and hide the twig"
+    ],
+    [
+     "detail",
+     "upper needles about half as long as the lower ones",
+     "needles very dense, often curved inward, very glossy"
+    ],
+    [
+     "fruit",
+     "3-5 cm thick",
+     "stouter, 4-6 cm thick"
+    ],
+    [
+     "twig",
+     "dull grey or yellowish with scattered dark hairs",
+     "shiny yellow- or grey-brown, short hairs"
+    ],
+    [
+     "habit",
+     "old trees often bare low down, flat or broken top",
+     "branches often down to the ground"
+    ]
+   ]
+  },
+  {
+   "a": "Abies alba",
+   "b": "Abies grandis",
+   "differences": [
+    [
+     "shape",
+     "1.5-3 cm",
+     "3-6 cm, in very flat rows, long and short ones mixed"
+    ],
+    [
+     "detail",
+     "no strong smell of citrus",
+     "smells strongly of grapefruit when crushed"
+    ],
+    [
+     "fruit",
+     "10-15 cm, bracts stick out",
+     "5-10 cm, bracts hidden"
+    ],
+    [
+     "bark",
+     "silvery grey",
+     "olive-green to grey-green with many resin blisters when young"
+    ],
+    [
+     "twig",
+     "grey with dark hairs",
+     "olive-green, almost hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Abies alba",
+   "b": "Pseudotsuga menziesii",
+   "differences": [
+    [
+     "shape",
+     "in two flat rows, the twig bare below",
+     "soft, thin, more or less all round the twig"
+    ],
+    [
+     "edge",
+     "notched tip",
+     "blunt or pointed tip, never notched"
+    ],
+    [
+     "stalk",
+     "round scar, flat on the twig",
+     "small oval scar, slightly raised"
+    ],
+    [
+     "detail",
+     "two white bands below",
+     "two greyish bands below; sweet fruity smell when crushed"
+    ],
+    [
+     "fruit",
+     "upright, falls apart on the tree",
+     "hanging, falls whole, with three-pointed bracts sticking out"
+    ],
+    [
+     "bark",
+     "silvery grey, scaly",
+     "thick, corky, deeply furrowed, brown"
+    ],
+    [
+     "bud",
+     "short, blunt",
+     "long, slender, sharply pointed"
+    ]
+   ]
+  },
+  {
+   "a": "Abies alba",
+   "b": "Taxus baccata",
+   "differences": [
+    [
+     "edge",
+     "rounded, notched tip",
+     "pointed, soft tip"
+    ],
+    [
+     "stalk",
+     "leaves a round scar on a brown or grey twig",
+     "short green stalk running down a green twig"
+    ],
+    [
+     "detail",
+     "two white bands below",
+     "two pale green bands below, never white"
+    ],
+    [
+     "fruit",
+     "large upright cone",
+     "red fleshy cup around one seed"
+    ],
+    [
+     "bark",
+     "grey, smooth then scaly",
+     "red-brown, peeling in thin flakes"
+    ],
+    [
+     "habit",
+     "tall straight trunk, branches in tiers",
+     "low, broad, often several trunks"
+    ]
+   ]
+  },
+  {
+   "a": "Abies alba",
+   "b": "Abies × borisii-regis",
+   "differences": [
+    [
+     "edge",
+     "nearly all needles notched",
+     "many needles pointed and slightly prickly, few notched"
+    ],
+    [
+     "twig",
+     "scattered dark hairs",
+     "dense short hairs"
+    ],
+    [
+     "bud",
+     "little or no resin",
+     "resinous"
+    ],
+    [
+     "place",
+     "mountains of central and southern Europe",
+     "Balkans, between silver and Greek fir"
+    ]
+   ]
+  },
+  {
+   "a": "Abies alba",
+   "b": "Abies cephalonica",
+   "differences": [
+    [
+     "shape",
+     "in two flat rows",
+     "all round the twig, or nearly"
+    ],
+    [
+     "edge",
+     "rounded and notched, soft",
+     "sharp and prickly, no notch"
+    ],
+    [
+     "twig",
+     "with dark hairs",
+     "shiny, hairless"
+    ],
+    [
+     "bud",
+     "little or no resin",
+     "resinous"
+    ]
+   ]
+  },
+  {
+   "a": "Abies alba",
+   "b": "Abies nebrodensis",
+   "differences": [
+    [
+     "shape",
+     "1.5-3 cm, soft",
+     "1.2-2 cm, stiff"
+    ],
+    [
+     "fruit",
+     "10-15 cm",
+     "about 8 cm"
+    ],
+    [
+     "habit",
+     "to 50-60 m",
+     "much smaller"
+    ],
+    [
+     "place",
+     "European mountains, Italian mainland, Corsica",
+     "only the Madonie in Sicily"
+    ]
+   ]
+  },
+  {
+   "a": "Abies nordmanniana",
+   "b": "Abies amabilis",
+   "differences": [
+    [
+     "shape",
+     "sprays rounded above, needles often curved",
+     "flat sprays, lower needles straight out sideways"
+    ],
+    [
+     "detail",
+     "whitish bands; no orange smell",
+     "brighter silvery-white bands; smells of orange peel when crushed"
+    ],
+    [
+     "fruit",
+     "green then red-brown, bracts stick out",
+     "purple, bracts hidden"
+    ],
+    [
+     "bud",
+     "egg-shaped, without resin",
+     "round, coated in resin"
+    ]
+   ]
+  },
+  {
+   "a": "Abies nordmanniana",
+   "b": "Abies cilicica",
+   "differences": [
+    [
+     "shape",
+     "very dense, hiding the twig",
+     "looser; on weak twigs an open V along the top"
+    ],
+    [
+     "detail",
+     "very dark glossy green",
+     "lighter, bright green"
+    ],
+    [
+     "fruit",
+     "10-16 cm, bracts stick out",
+     "16-20 cm, bracts hidden"
+    ]
+   ]
+  },
+  {
+   "a": "Abies nordmanniana",
+   "b": "Abies insignis",
+   "differences": [
+    [
+     "shape",
+     "2-2.5 mm wide, pointing forward",
+     "2-3 mm wide, some curved like a sickle"
+    ],
+    [
+     "detail",
+     "very dark green",
+     "bright green"
+    ],
+    [
+     "fruit",
+     "bracts stick far out and bend down",
+     "much like Spanish fir: bracts hardly or not visible"
+    ],
+    [
+     "bark",
+     "grey-brown to blackish",
+     "ash-grey or whitish"
+    ]
+   ]
+  },
+  {
+   "a": "Abies nordmanniana",
+   "b": "Abies veitchii",
+   "differences": [
+    [
+     "edge",
+     "rounded and notched",
+     "cut off straight and notched"
+    ],
+    [
+     "detail",
+     "whitish bands with green between",
+     "chalk-white bands, hardly any green left"
+    ],
+    [
+     "fruit",
+     "10-16 cm",
+     "4-8 cm, blue-purple"
+    ],
+    [
+     "bud",
+     "without resin",
+     "very resinous"
+    ]
+   ]
+  },
+  {
+   "a": "Abies grandis",
+   "b": "Abies concolor",
+   "differences": [
+    [
+     "shape",
+     "very flat rows",
+     "irregular, curving upward (flat rows in the form lowiana)"
+    ],
+    [
+     "edge",
+     "clearly notched",
+     "rounded or bluntly pointed (notched in lowiana)"
+    ],
+    [
+     "detail",
+     "glossy green above, no white lines",
+     "grey- or blue-green, white lines on both sides; same citrus smell"
+    ],
+    [
+     "fruit",
+     "5-10 cm, 3-4 cm thick",
+     "7-12 cm, 3-4.5 cm thick"
+    ],
+    [
+     "bud",
+     "small, slightly resinous",
+     "round, very resinous"
+    ]
+   ]
+  },
+  {
+   "a": "Abies grandis",
+   "b": "Abies amabilis",
+   "differences": [
+    [
+     "shape",
+     "3-6 cm, all in two flat rows",
+     "2-3 cm, upper needles pressed forward over the twig"
+    ],
+    [
+     "detail",
+     "smells of grapefruit",
+     "smells of orange peel; bands below broader, silvery"
+    ],
+    [
+     "fruit",
+     "5-10 cm, green",
+     "8-15 cm, purple"
+    ]
+   ]
+  },
+  {
+   "a": "Abies procera",
+   "b": "Abies magnifica",
+   "differences": [
+    [
+     "shape",
+     "flat; does not roll between the fingers; very dense",
+     "four-sided; rolls between the fingers; less dense, longer"
+    ],
+    [
+     "detail",
+     "groove along the upper side",
+     "no groove"
+    ],
+    [
+     "fruit",
+     "almost covered by large bent bracts",
+     "bracts hidden (except in the form shastensis)"
+    ],
+    [
+     "bark",
+     "silvery grey, flat plates between narrow cracks",
+     "rougher and redder, furrowed"
+    ]
+   ]
+  },
+  {
+   "a": "Abies procera",
+   "b": "Abies concolor",
+   "differences": [
+    [
+     "shape",
+     "1-3.5 cm, very dense, hiding the twig",
+     "4-6 cm, loose, twig visible"
+    ],
+    [
+     "stalk",
+     "lowest 2-3 mm pressed along the twig, then bent up",
+     "leaves the twig straight away"
+    ],
+    [
+     "detail",
+     "no citrus smell",
+     "citrus smell when crushed"
+    ],
+    [
+     "fruit",
+     "14-25 cm, covered by bracts",
+     "7-12 cm, bracts hidden"
+    ]
+   ]
+  },
+  {
+   "a": "Abies procera",
+   "b": "Abies lasiocarpa",
+   "differences": [
+    [
+     "stalk",
+     "lowest 2-3 mm pressed along the twig, then bent up",
+     "not pressed on the twig"
+    ],
+    [
+     "detail",
+     "no balsam smell",
+     "smells of balsam when crushed"
+    ],
+    [
+     "fruit",
+     "14-25 cm, covered by bracts",
+     "6-10 cm, purple, bracts hidden"
+    ],
+    [
+     "habit",
+     "strong tree, conical, then broad",
+     "very slim spire"
+    ]
+   ]
+  },
+  {
+   "a": "Abies procera",
+   "b": "Picea pungens",
+   "differences": [
+    [
+     "shape",
+     "flat, soft, swept upward",
+     "four-sided, stiff, all round the twig"
+    ],
+    [
+     "edge",
+     "rounded tip",
+     "very sharp, painful to grasp"
+    ],
+    [
+     "stalk",
+     "leaves a smooth twig with flat scars",
+     "sits on a peg; bare twigs are rough"
+    ],
+    [
+     "fruit",
+     "huge, upright, falls apart on the tree",
+     "6-10 cm, hanging, falls whole"
+    ]
+   ]
+  },
+  {
+   "a": "Abies concolor",
+   "b": "Picea pungens",
+   "differences": [
+    [
+     "shape",
+     "4-6 cm, flat, soft",
+     "2-3 cm, four-sided, stiff"
+    ],
+    [
+     "edge",
+     "blunt",
+     "very sharp, painful to grasp"
+    ],
+    [
+     "stalk",
+     "leaves a smooth twig with flat scars",
+     "sits on a peg; bare twigs are rough"
+    ],
+    [
+     "detail",
+     "smells of citrus",
+     "no citrus smell"
+    ],
+    [
+     "fruit",
+     "upright, falls apart on the tree",
+     "hanging, falls whole"
+    ]
+   ]
+  },
+  {
+   "a": "Abies concolor",
+   "b": "Abies lasiocarpa",
+   "differences": [
+    [
+     "shape",
+     "4-6 cm, 2-3 mm wide, loose",
+     "2.5-4.5 cm, 1.5-2 mm wide, crowded and pointing forward"
+    ],
+    [
+     "detail",
+     "smells of citrus",
+     "smells of balsam"
+    ],
+    [
+     "fruit",
+     "7-12 cm, greenish or purplish",
+     "6-10 cm, purple"
+    ],
+    [
+     "twig",
+     "almost hairless, yellowish",
+     "grey with rusty-brown hairs"
+    ]
+   ]
+  },
+  {
+   "a": "Abies pinsapo",
+   "b": "Abies cephalonica",
+   "differences": [
+    [
+     "shape",
+     "0.6-2 cm, thick, evenly all round the twig",
+     "1.5-3.5 cm, flat, fewer below the twig"
+    ],
+    [
+     "edge",
+     "mostly blunt",
+     "sharp and prickly"
+    ],
+    [
+     "detail",
+     "grey-green, faint white lines on both sides",
+     "glossy dark green above, white bands only below"
+    ],
+    [
+     "fruit",
+     "bracts hidden",
+     "bracts stick out and bend down"
+    ]
+   ]
+  },
+  {
+   "a": "Abies pinsapo",
+   "b": "Abies marocana",
+   "differences": [
+    [
+     "shape",
+     "very dense, evenly all round",
+     "less dense, partly spread to the sides"
+    ],
+    [
+     "edge",
+     "mostly blunt",
+     "sharply pointed"
+    ],
+    [
+     "detail",
+     "grey-green on both sides",
+     "shining dark green above with a white band along the middle"
+    ],
+    [
+     "fruit",
+     "9-14 cm",
+     "10-18 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Abies pinsapo",
+   "b": "Abies vilmorinii",
+   "differences": [
+    [
+     "shape",
+     "0.6-2 cm, evenly all round",
+     "2-3 cm, pointing upward, fewer below"
+    ],
+    [
+     "edge",
+     "mostly blunt",
+     "sharply pointed"
+    ],
+    [
+     "detail",
+     "white lines on both sides",
+     "white lines only below"
+    ],
+    [
+     "fruit",
+     "9-14 cm",
+     "14-20 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Abies pinsapo",
+   "b": "Abies numidica",
+   "differences": [
+    [
+     "shape",
+     "stands out all round the twig",
+     "crowded on the upper side, combed to the sides below"
+    ],
+    [
+     "detail",
+     "grey-green, faint lines on both sides",
+     "dark green above, at most a grey patch near the tip"
+    ],
+    [
+     "fruit",
+     "9-14 cm",
+     "12-18 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Abies pinsapo",
+   "b": "Abies insignis",
+   "differences": [
+    [
+     "shape",
+     "0.6-2 cm, straight, stiff",
+     "2-3 cm, some curved like a sickle"
+    ],
+    [
+     "detail",
+     "grey-green, white lines on both sides",
+     "bright green above, whitish bands below"
+    ]
+   ]
+  },
+  {
+   "a": "Abies cephalonica",
+   "b": "Abies vilmorinii",
+   "differences": [
+    [
+     "shape",
+     "flat, 2-2.5 mm wide",
+     "thick, 3 mm wide"
+    ],
+    [
+     "detail",
+     "white bands below, weak keel",
+     "bluish-green and strongly keeled below"
+    ],
+    [
+     "fruit",
+     "bracts stick out and bend down",
+     "spindle-shaped; bracts hardly or not visible"
+    ]
+   ]
+  },
+  {
+   "a": "Abies cephalonica",
+   "b": "Abies × borisii-regis",
+   "differences": [
+    [
+     "edge",
+     "all sharp and prickly",
+     "some sharp, some rounded or notched"
+    ],
+    [
+     "twig",
+     "hairless, shiny",
+     "densely short-haired"
+    ]
+   ]
+  },
+  {
+   "a": "Abies cephalonica",
+   "b": "Abies bracteata",
+   "differences": [
+    [
+     "shape",
+     "1.5-3.5 cm, all round the twig",
+     "3-6 cm, in two flat rows"
+    ],
+    [
+     "fruit",
+     "10-16 cm, short bent bracts",
+     "7-10 cm, bristling with long spines"
+    ],
+    [
+     "bud",
+     "short, resinous",
+     "1.5-2.5 cm, slender, pointed, without resin"
+    ]
+   ]
+  },
+  {
+   "a": "Abies cephalonica",
+   "b": "Abies holophylla",
+   "differences": [
+    [
+     "shape",
+     "all round the twig",
+     "combed to the sides below, upright above"
+    ],
+    [
+     "detail",
+     "two clear whitish bands below",
+     "bands pale, hardly standing out"
+    ],
+    [
+     "fruit",
+     "bracts stick out",
+     "bracts hidden"
+    ]
+   ]
+  },
+  {
+   "a": "Abies sibirica",
+   "b": "Abies sachalinensis",
+   "differences": [
+    [
+     "edge",
+     "rounded, notched or pointed",
+     "abruptly notched"
+    ],
+    [
+     "detail",
+     "light bright green",
+     "glossy dark green"
+    ],
+    [
+     "fruit",
+     "bracts hidden",
+     "bracts mostly stick out and bend down"
+    ],
+    [
+     "twig",
+     "smooth, yellowish-grey",
+     "slightly ridged, red- or grey-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Abies sibirica",
+   "b": "Abies nephrolepis",
+   "differences": [
+    [
+     "shape",
+     "to 3 cm",
+     "shorter"
+    ],
+    [
+     "fruit",
+     "5-9.5 cm",
+     "smaller"
+    ],
+    [
+     "bark",
+     "smooth with resin blisters for long",
+     "rough on the trunk"
+    ],
+    [
+     "twig",
+     "finely hairy at first",
+     "hairier"
+    ]
+   ]
+  },
+  {
+   "a": "Abies sibirica",
+   "b": "Abies balsamea",
+   "differences": [
+    [
+     "shape",
+     "1-1.5 mm wide, soft",
+     "2 mm wide"
+    ],
+    [
+     "detail",
+     "light green; narrow greyish bands below",
+     "dark green; clearer whitish bands; strong balsam smell"
+    ]
+   ]
+  },
+  {
+   "a": "Abies sibirica",
+   "b": "Abies alba",
+   "differences": [
+    [
+     "shape",
+     "1-1.5 mm wide, pointing forward, hiding the twig",
+     "1.5-2.5 mm wide, in two flat rows"
+    ],
+    [
+     "detail",
+     "light green, greyish bands below",
+     "dark green, whitish bands below"
+    ],
+    [
+     "fruit",
+     "5-9.5 cm, bracts hidden",
+     "10-15 cm, bracts stick out"
+    ],
+    [
+     "bud",
+     "very resinous",
+     "little or no resin"
+    ]
+   ]
+  },
+  {
+   "a": "Abies balsamea",
+   "b": "Abies fraseri",
+   "differences": [
+    [
+     "detail",
+     "whitish bands, green between them",
+     "broad, very white bands"
+    ],
+    [
+     "fruit",
+     "5-8 cm, bracts hidden or just showing",
+     "3.5-6 cm, almost covered by bent bracts"
+    ],
+    [
+     "twig",
+     "ash-grey, grey hairs",
+     "dense reddish hairs"
+    ]
+   ]
+  },
+  {
+   "a": "Abies balsamea",
+   "b": "Abies lasiocarpa",
+   "differences": [
+    [
+     "shape",
+     "1.5-2.5 cm",
+     "2.5-4.5 cm"
+    ],
+    [
+     "detail",
+     "dark green above",
+     "grey-green or blue-green, white lines also above"
+    ],
+    [
+     "fruit",
+     "5-8 cm",
+     "6-10 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Abies koreana",
+   "b": "Abies veitchii",
+   "differences": [
+    [
+     "shape",
+     "1-2 cm, all round the twig, broader towards the tip",
+     "1-3 cm, pointing forward, combed below"
+    ],
+    [
+     "fruit",
+     "4-7 cm, bracts clearly showing; on small trees too",
+     "4-8 cm, only tips of the bracts show"
+    ],
+    [
+     "bark",
+     "rough plates with age",
+     "stays smooth"
+    ],
+    [
+     "habit",
+     "small, broad",
+     "narrow spire; trunk fluted at the base"
+    ]
+   ]
+  },
+  {
+   "a": "Abies koreana",
+   "b": "Abies fraseri",
+   "differences": [
+    [
+     "shape",
+     "all round the twig, broader towards the tip",
+     "upward and forward, combed below"
+    ],
+    [
+     "fruit",
+     "violet-blue, bracts peep out",
+     "purple, almost covered by golden-brown bracts"
+    ],
+    [
+     "twig",
+     "yellowish-grey, soon hairless",
+     "dense reddish hairs"
+    ]
+   ]
+  },
+  {
+   "a": "Abies veitchii",
+   "b": "Abies sachalinensis",
+   "differences": [
+    [
+     "shape",
+     "1.5-2.2 mm wide",
+     "1-1.5 mm wide"
+    ],
+    [
+     "detail",
+     "broad chalk-white bands below",
+     "narrow, dull greenish-white bands below"
+    ]
+   ]
+  },
+  {
+   "a": "Abies homolepis",
+   "b": "Abies firma",
+   "differences": [
+    [
+     "edge",
+     "blunt, slightly notched",
+     "two sharp points on young trees"
+    ],
+    [
+     "detail",
+     "broad white bands below",
+     "greyish bands that hardly stand out"
+    ],
+    [
+     "fruit",
+     "7-10 cm, violet, bracts hidden",
+     "9-13 cm, yellowish-green, straight bracts stick out"
+    ],
+    [
+     "twig",
+     "deeply grooved, hairless",
+     "slightly grooved, hairs in the grooves"
+    ]
+   ]
+  },
+  {
+   "a": "Abies homolepis",
+   "b": "Abies spectabilis",
+   "differences": [
+    [
+     "shape",
+     "1.5-3 cm",
+     "2.5-6 cm"
+    ],
+    [
+     "fruit",
+     "7-10 cm",
+     "14-18 cm"
+    ],
+    [
+     "twig",
+     "pale buff, hairless",
+     "red-brown, hairs in the grooves"
+    ]
+   ]
+  },
+  {
+   "a": "Abies homolepis",
+   "b": "Abies alba",
+   "differences": [
+    [
+     "shape",
+     "stiff, with a V-shaped gap along the top",
+     "softer, in two flat rows"
+    ],
+    [
+     "detail",
+     "broad white bands below",
+     "narrow whitish bands below"
+    ],
+    [
+     "fruit",
+     "7-10 cm, violet, bracts hidden",
+     "10-15 cm, green then red-brown, bracts stick out"
+    ],
+    [
+     "bark",
+     "pinkish-grey, rough, papery scales",
+     "silvery grey"
+    ],
+    [
+     "twig",
+     "hairless, deeply grooved",
+     "with dark hairs, hardly grooved"
+    ]
+   ]
+  },
+  {
+   "a": "Abies firma",
+   "b": "Abies holophylla",
+   "differences": [
+    [
+     "edge",
+     "notched or with two points",
+     "one point, never notched"
+    ],
+    [
+     "fruit",
+     "9-13 cm, bracts stick out",
+     "about 14 cm, bracts hidden"
+    ],
+    [
+     "twig",
+     "short hairs in the grooves",
+     "hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Abies firma",
+   "b": "Abies chensiensis",
+   "differences": [
+    [
+     "shape",
+     "broadest at the middle",
+     "broader above the middle"
+    ],
+    [
+     "fruit",
+     "straight bracts stick out",
+     "bracts hidden"
+    ],
+    [
+     "twig",
+     "hairs in the grooves",
+     "hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Abies holophylla",
+   "b": "Abies recurvata",
+   "differences": [
+    [
+     "shape",
+     "upper needles straight up and out",
+     "upper needles often bent back towards the trunk"
+    ],
+    [
+     "fruit",
+     "about 14 cm, green",
+     "5-10 cm, violet-purple"
+    ],
+    [
+     "bud",
+     "thinly resinous",
+     "very resinous"
+    ]
+   ]
+  },
+  {
+   "a": "Abies spectabilis",
+   "b": "Abies pindrow",
+   "differences": [
+    [
+     "shape",
+     "broader, with a V-shaped gap above",
+     "slender, 1.5-2 mm wide, upper ones pointing forward"
+    ],
+    [
+     "edge",
+     "rounded and split",
+     "two sharp unequal points"
+    ],
+    [
+     "detail",
+     "vividly white bands below",
+     "faint greyish bands below"
+    ],
+    [
+     "twig",
+     "red-brown, grooved, hairy in the grooves",
+     "greyish, smooth, hairless"
+    ],
+    [
+     "habit",
+     "broad crown",
+     "narrow crown, short branches"
+    ]
+   ]
+  },
+  {
+   "a": "Abies fargesii",
+   "b": "Abies forrestii",
+   "differences": [
+    [
+     "shape",
+     "2-3 cm",
+     "to 4 cm"
+    ],
+    [
+     "detail",
+     "white bands below",
+     "very white below"
+    ],
+    [
+     "fruit",
+     "5-8 cm, purple or red-brown",
+     "to 9 cm, violet-purple"
+    ]
+   ]
+  },
+  {
+   "a": "Abies forrestii",
+   "b": "Abies delavayi",
+   "differences": [
+    [
+     "edge",
+     "edges flat or nearly so",
+     "edges strongly rolled under"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Upper side of the needles as grey-green or blue-green as the lower, with white lines along its whole length",
+    "2"
+   ],
+   [
+    "detail",
+    "Upper side plain green, at most a greyish patch near the tip or a single white band along the middle",
+    "6"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Needles thick and stiff, at most 2 cm, standing out all round the twig like a bottle brush",
+    [
+     "Abies pinsapo"
+    ]
+   ],
+   [
+    "shape",
+    "Needles softer, spreading to the sides or swept upward, most of them 2-6 cm",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "stalk",
+    "Base of the upper needles pressed along the twig for 2-3 mm, then bent sharply upward like a hockey stick",
+    "4"
+   ],
+   [
+    "stalk",
+    "Needles leave the twig straight away, no part pressed along it",
+    "5"
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Needles flat: they do not roll between the fingers; a groove along the upper side",
+    [
+     "Abies procera"
+    ]
+   ],
+   [
+    "shape",
+    "Needles four-sided: they roll between the fingers; no groove above",
+    [
+     "Abies magnifica"
+    ]
+   ]
+  ],
+  "5": [
+   [
+    "shape",
+    "Needles 4-6 cm, loose, to the sides and curving up; crushed they smell of citrus",
+    [
+     "Abies concolor"
+    ]
+   ],
+   [
+    "shape",
+    "Needles 2.5-4.5 cm, narrow, crowded and pointing forward; crushed they smell of balsam",
+    [
+     "Abies lasiocarpa"
+    ]
+   ]
+  ],
+  "6": [
+   [
+    "edge",
+    "Most needles end in one hard, sharp point that pricks, without a notch",
+    "7"
+   ],
+   [
+    "edge",
+    "Needle tips rounded, notched, or split in two",
+    "14"
+   ]
+  ],
+  "7": [
+   [
+    "shape",
+    "Needles 3-6 cm, in two flat rows; buds very long and slender, 1.5-2.5 cm",
+    [
+     "Abies bracteata"
+    ]
+   ],
+   [
+    "shape",
+    "Needles 1-4 cm; buds short",
+    "8"
+   ]
+  ],
+  "8": [
+   [
+    "shape",
+    "Needles stand out all round the twig, or nearly so",
+    "9"
+   ],
+   [
+    "shape",
+    "Needles combed to the two sides below, leaving the underside of the twig bare",
+    "11"
+   ]
+  ],
+  "9": [
+   [
+    "detail",
+    "A white band also along the middle of the upper side; needles 1-2 cm",
+    [
+     "Abies marocana"
+    ]
+   ],
+   [
+    "detail",
+    "White bands only on the lower side; needles 1.5-3.5 cm",
+    "10"
+   ]
+  ],
+  "10": [
+   [
+    "detail",
+    "Needles flat, with two clear whitish bands below",
+    [
+     "Abies cephalonica"
+    ]
+   ],
+   [
+    "detail",
+    "Needles thick, strongly keeled below",
+    [
+     "Abies vilmorinii"
+    ]
+   ]
+  ],
+  "11": [
+   [
+    "detail",
+    "Two clear whitish or bluish bands on the lower side",
+    "12"
+   ],
+   [
+    "detail",
+    "Lower side pale green, its bands hardly standing out",
+    "13"
+   ]
+  ],
+  "12": [
+   [
+    "detail",
+    "Needles flat; twigs densely covered in short hairs",
+    [
+     "Abies × borisii-regis"
+    ]
+   ],
+   [
+    "detail",
+    "Needles thick, strongly keeled below; twigs hairless",
+    [
+     "Abies vilmorinii"
+    ]
+   ]
+  ],
+  "13": [
+   [
+    "shape",
+    "Upper needles bent back towards the trunk",
+    [
+     "Abies recurvata"
+    ]
+   ],
+   [
+    "shape",
+    "Upper needles straight, standing up and out",
+    [
+     "Abies holophylla"
+    ]
+   ]
+  ],
+  "14": [
+   [
+    "edge",
+    "Tip split into two sharp points",
+    "15"
+   ],
+   [
+    "edge",
+    "Tip blunt, with or without a soft notch",
+    "17"
+   ]
+  ],
+  "15": [
+   [
+    "shape",
+    "Needles slender and soft, 3-6 cm",
+    [
+     "Abies pindrow"
+    ]
+   ],
+   [
+    "shape",
+    "Needles very stiff, to 3.5 cm",
+    "16"
+   ]
+  ],
+  "16": [
+   [
+    "twig",
+    "Twigs with short hairs in shallow grooves",
+    [
+     "Abies firma"
+    ]
+   ],
+   [
+    "twig",
+    "Twigs hairless",
+    [
+     "Abies chensiensis"
+    ]
+   ]
+  ],
+  "17": [
+   [
+    "shape",
+    "Most needles 3-6 cm long",
+    "18"
+   ],
+   [
+    "shape",
+    "Most needles 1-3 cm long",
+    "19"
+   ]
+  ],
+  "18": [
+   [
+    "shape",
+    "Needles in two very flat comb-like rows; crushed they smell of grapefruit",
+    [
+     "Abies grandis"
+    ]
+   ],
+   [
+    "shape",
+    "Needles rise from the twig in a V; no smell of grapefruit; vividly white below",
+    [
+     "Abies spectabilis"
+    ]
+   ]
+  ],
+  "19": [
+   [
+    "shape",
+    "Seen from above the twig is visible: needles combed to the two sides, flat or in an open V",
+    "20"
+   ],
+   [
+    "shape",
+    "Seen from above the twig is hidden, or needles stand all round it",
+    "30"
+   ]
+  ],
+  "20": [
+   [
+    "detail",
+    "Bands below faint, greyish or greenish; needles stiff",
+    "21"
+   ],
+   [
+    "detail",
+    "Bands below white or whitish, easy to see",
+    "23"
+   ]
+  ],
+  "21": [
+   [
+    "edge",
+    "Needles notched at the tip",
+    "22"
+   ],
+   [
+    "edge",
+    "Needles never notched",
+    [
+     "Abies holophylla"
+    ]
+   ]
+  ],
+  "22": [
+   [
+    "twig",
+    "Twigs with short hairs in shallow grooves; bracts stick out of the cone",
+    [
+     "Abies firma"
+    ]
+   ],
+   [
+    "twig",
+    "Twigs hairless; bracts hidden in the cone",
+    [
+     "Abies chensiensis"
+    ]
+   ]
+  ],
+  "23": [
+   [
+    "twig",
+    "Twigs hairless",
+    "24"
+   ],
+   [
+    "twig",
+    "Twigs hairy, at least when young",
+    "25"
+   ]
+  ],
+  "24": [
+   [
+    "detail",
+    "Needles green up to the tip above; twigs pale buff with deep grooves",
+    [
+     "Abies homolepis"
+    ]
+   ],
+   [
+    "detail",
+    "Needles thick, often with a grey patch above near the tip; twigs shiny brown, smooth",
+    [
+     "Abies numidica"
+    ]
+   ]
+  ],
+  "25": [
+   [
+    "detail",
+    "Crushed needles smell strongly of balsam; buds completely coated in resin",
+    [
+     "Abies balsamea"
+    ]
+   ],
+   [
+    "detail",
+    "No strong smell of balsam; bud scales visible",
+    "26"
+   ]
+  ],
+  "26": [
+   [
+    "edge",
+    "Tips mixed on one twig: many pointed, others rounded, few notched",
+    [
+     "Abies × borisii-regis"
+    ]
+   ],
+   [
+    "edge",
+    "Nearly all tips rounded and notched",
+    "27"
+   ]
+  ],
+  "27": [
+   [
+    "shape",
+    "Needles stiff, only 1.2-2 cm",
+    [
+     "Abies nebrodensis"
+    ]
+   ],
+   [
+    "shape",
+    "Needles soft, the longer ones 2-3 cm",
+    "28"
+   ]
+  ],
+  "28": [
+   [
+    "shape",
+    "Needles in two flat rows, the upper about half as long as the lower; dark green",
+    [
+     "Abies alba"
+    ]
+   ],
+   [
+    "shape",
+    "Needles slanting up and forward in an open V; light, bright green",
+    [
+     "Abies cilicica"
+    ]
+   ]
+  ],
+  "30": [
+   [
+    "shape",
+    "Needles stand all round the twig, 1-2 cm, often broader towards the tip, very white below",
+    [
+     "Abies koreana"
+    ]
+   ],
+   [
+    "shape",
+    "Needles combed to the sides below the twig, swept forward or upward above it",
+    "31"
+   ]
+  ],
+  "31": [
+   [
+    "shape",
+    "Needles very narrow, 1-1.5 mm, soft, with narrow dull bands below",
+    "32"
+   ],
+   [
+    "shape",
+    "Needles about 2 mm wide or more, or with bright white bands below",
+    "34"
+   ]
+  ],
+  "32": [
+   [
+    "detail",
+    "Needles glossy dark green; twigs slightly ridged, red-brown or grey-brown",
+    [
+     "Abies sachalinensis"
+    ]
+   ],
+   [
+    "detail",
+    "Needles lighter or duller green; twigs smooth to the touch",
+    "33"
+   ]
+  ],
+  "33": [
+   [
+    "bark",
+    "Bark smooth with resin blisters; needles 1.5-3 cm",
+    [
+     "Abies sibirica"
+    ]
+   ],
+   [
+    "bark",
+    "Bark of the trunk rough; needles shorter",
+    [
+     "Abies nephrolepis"
+    ]
+   ]
+  ],
+  "34": [
+   [
+    "edge",
+    "Edges of the needles strongly rolled under",
+    [
+     "Abies delavayi"
+    ]
+   ],
+   [
+    "edge",
+    "Edges of the needles flat, or only slightly bent",
+    "35"
+   ]
+  ],
+  "35": [
+   [
+    "twig",
+    "Twigs hairless",
+    "36"
+   ],
+   [
+    "twig",
+    "Twigs hairy, at least when young",
+    "37"
+   ]
+  ],
+  "36": [
+   [
+    "detail",
+    "Needles thick, 1.5-2 cm, often with a grey patch above near the tip, some bent backward",
+    [
+     "Abies numidica"
+    ]
+   ],
+   [
+    "detail",
+    "Needles 2-4 cm, green up to the tip; twigs red-brown or purplish",
+    [
+     "Abies fargesii",
+     "Abies forrestii"
+    ]
+   ]
+  ],
+  "37": [
+   [
+    "bud",
+    "Buds with little or no resin; needles 2-3.5 cm",
+    "38"
+   ],
+   [
+    "bud",
+    "Buds coated in resin",
+    "40"
+   ]
+  ],
+  "38": [
+   [
+    "shape",
+    "Needles very dense, glossy, hiding the twig",
+    "39"
+   ],
+   [
+    "shape",
+    "Needles looser, light bright green, spreading up and out",
+    [
+     "Abies cilicica"
+    ]
+   ]
+  ],
+  "39": [
+   [
+    "fruit",
+    "Bracts stick far out of the cone and bend down; needles very dark green",
+    [
+     "Abies nordmanniana"
+    ]
+   ],
+   [
+    "fruit",
+    "Bracts of the cone hardly or not visible; needles bright green, some curved like a sickle",
+    [
+     "Abies insignis"
+    ]
+   ]
+  ],
+  "40": [
+   [
+    "detail",
+    "Crushed needles smell of orange peel; side needles straight out, making flat sprays",
+    [
+     "Abies amabilis"
+    ]
+   ],
+   [
+    "detail",
+    "No smell of orange peel",
+    "41"
+   ]
+  ],
+  "41": [
+   [
+    "detail",
+    "Bands below broad and very white, leaving hardly any green",
+    "42"
+   ],
+   [
+    "detail",
+    "Bands below narrow or faint, with green between and beside them",
+    "44"
+   ]
+  ],
+  "42": [
+   [
+    "edge",
+    "Tip cut off straight, with a notch; needles 1.5-3 cm; cone 4-8 cm, only bract tips showing",
+    [
+     "Abies veitchii"
+    ]
+   ],
+   [
+    "edge",
+    "Tip rounded, with a notch",
+    "43"
+   ]
+  ],
+  "43": [
+   [
+    "shape",
+    "Needles 1.5-2.5 cm; cone 3.5-6 cm, almost covered by bent golden-brown bracts",
+    [
+     "Abies fraseri"
+    ]
+   ],
+   [
+    "shape",
+    "Needles to 4 cm; cone to 9 cm, violet, bracts sticking out a little",
+    [
+     "Abies forrestii"
+    ]
+   ]
+  ],
+  "44": [
+   [
+    "detail",
+    "Crushed needles smell strongly of balsam; twigs ash-grey with short grey hairs",
+    [
+     "Abies balsamea"
+    ]
+   ],
+   [
+    "detail",
+    "No strong smell of balsam; seeds and their wings black",
+    [
+     "Abies kawakamii"
+    ]
+   ]
+  ]
+ }
+}
