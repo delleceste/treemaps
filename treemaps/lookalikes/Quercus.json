@@ -1,0 +1,5894 @@
+{
+ "genus": "Quercus",
+ "note": "Oaks vary a lot on one tree and cross freely, so look at several full-grown leaves from the sunny part of the crown, and at acorns on the ground. Hybrids and the forms around the downy, sessile and Portuguese oaks often cannot be named without a specialist. Leaves of young trees, low shoots and stump shoots mislead.",
+ "sources": [
+  {
+   "name": "Trees and Shrubs Online: Quercus",
+   "url": "https://www.treesandshrubsonline.org/articles/quercus/"
+  },
+  {
+   "name": "Vila-Viçosa et al. 2023, annotated checklist of the Portuguese oaks, Mediterranean Botany",
+   "url": "https://revistas.ucm.es/index.php/MBOT/article/view/79286"
+  },
+  {
+   "name": "C. Vicioso 1950, Revisión del género Quercus en España",
+   "url": "https://www.mapa.gob.es/ministerio/pags/biblioteca/fondo/pdf/17625_all.pdf"
+  },
+  {
+   "name": "Oaks of the World",
+   "url": "https://oaksoftheworld.fr/"
+  },
+  {
+   "name": "Navarro Andrés et al. 2007, Quercus × andegavensis and its parents, Studia Botanica 26",
+   "url": "https://revistas.usal.es/index.php/0211-9714/article/download/793/967/0"
+  },
+  {
+   "name": "Vanderbilt University Bioimages: key to oaks",
+   "url": "https://bioimages.vanderbilt.edu/tree-key/oak-key.htm"
+  },
+  {
+   "name": "Virginia Tech Dendrology: fact sheets of Quercus lyrata and Quercus sinuata",
+   "url": "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=71"
+  },
+  {
+   "name": "Atlas y Libro Rojo de la Flora Vascular Amenazada de España: Quercus pauciradiata",
+   "url": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/1097_tcm30-99244.pdf"
+  },
+  {
+   "name": "Study of presumed Quercus dalechampii in the Euganean Hills, Rendiconti Lincei 2021",
+   "url": "https://link.springer.com/article/10.1007/s12210-021-01001-4"
+  },
+  {
+   "name": "Info Flora: Quercus pubescens",
+   "url": "https://www.infoflora.ch/en/flora/quercus-pubescens.html"
+  }
+ ],
+ "species": {
+  "Quercus robur": {
+   "shape": "Simple, lobed; widest above the middle, narrowed to the base; 5-12 (17) cm long, 3-8 cm wide",
+   "edge": "3-7 rounded, blunt lobes a side, uneven in size and depth, without points",
+   "stalk": "Almost none: 2-7 mm, hairless",
+   "detail": "Two small ear-shaped lobes at the base, which often cover the short stalk; hairless both sides, dull green above, blue-green below; some side veins run to the bays",
+   "fruit": "Acorn 1.5-4 cm, 1-5 together on a thin, hanging, hairless stalk of 2.5-12 cm; cup with flat scales covers a fifth to a third; ripe in the first year",
+   "flower": "Female flowers spaced along a thin stalk 3-10 cm long; male catkins hairless, 2-6 cm",
+   "bark": "Smooth and grey when young, then deeply cracked into long plates",
+   "other": "Buds blunt, 2-5 mm, crowded at the twig ends; twigs hairless; broad crown of twisted branches",
+   "from": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  "Quercus petraea": {
+   "shape": "Simple, lobed; widest near the middle; 6-12 (16) cm long, 4-7 cm wide",
+   "edge": "5-8 rounded lobes a side, very even and fairly shallow, without points",
+   "stalk": "1-3 cm, yellowish, hairless",
+   "detail": "Base wedge-shaped or blunt, without ear lobes; glossy above; small star hairs and tufts along the veins below, seen with a lens",
+   "fruit": "Acorn 1.5-4 cm, single or in clusters, sitting on the twig or on a very short stalk; cup with many small, close scales; ripe in the first year",
+   "flower": "Female flowers 2-6 together close to the twig; male catkins 5-8 cm, hanging",
+   "bark": "Grey-brown, cracked into long, fairly narrow ridges; hard to tell from that of the pedunculate oak",
+   "other": "Twigs hairless; buds pointed, 4-9 mm; trunk runs straight well up into the crown",
+   "from": [
+    0,
+    2,
+    3
+   ]
+  },
+  "Quercus ilex": {
+   "shape": "Simple, not lobed; lance-shaped to oval, pointed; 4-12 cm long, 1-6 cm wide",
+   "edge": "Smooth or slightly wavy on old branches; spiny teeth on young trees and low shoots",
+   "stalk": "0.4-2 cm, hairy",
+   "detail": "Evergreen; blackish green and shiny above, grey to tawny felt below; midrib straight, 7-14 pairs of side veins",
+   "fruit": "Acorn 1.5-3.5 cm, single or up to 3, on a downy stalk; cup with short scales pressed flat covers a third to a half; ripe in the first year",
+   "flower": "Male catkins yellow, 4-7 cm, covering the crown in late spring",
+   "bark": "Blackish, broken into small, thin, square plates; never corky",
+   "other": "Young shoots grey and felted; dense dark dome",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Quercus rotundifolia": {
+   "shape": "Simple, not lobed; rounded, egg-shaped or oblong, blunt with a tiny point; 1.2-6.5 cm long, 1-2.5 cm wide",
+   "edge": "Smooth, or 5-6 low teeth a side; spiny on young plants and low shoots",
+   "stalk": "2-12 mm, grey and hairy",
+   "detail": "Evergreen; grey-green and slightly hairy above, thick whitish or blue-grey felt below; only 5-8 pairs of side veins",
+   "fruit": "Acorn large, 4-5 cm by 1-2 cm, single or in pairs; cup with short scales pressed flat covers a third to a half; ripe in the first year",
+   "flower": null,
+   "bark": "Blackish or grey-green, broken into small, thin, square plates; not corky",
+   "other": "Rounded grey-green crown, usually 8-12 m; the oak of the Spanish and Portuguese wood pastures",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Quercus pubescens": {
+   "shape": "Simple, lobed; widest above the middle; 4-10 cm long, about half as wide",
+   "edge": "4-8 lobes a side, rounded or sometimes pointed, shallow to deep, often wavy at the edge; no hard points",
+   "stalk": "0.5-2 cm, hairy",
+   "detail": "Downy when young on both sides, later dull green above and grey with soft down below; base blunt or slightly heart-shaped",
+   "fruit": "Acorn 1-3 cm, 1-4 together, stalkless or on a short downy stalk; cup with small, downy, flat scales covers a third to a half; ripe in the first year",
+   "flower": "Male catkins downy, 5-10 cm; 3-4 styles with narrow tips",
+   "bark": "Dark grey, deeply furrowed; the ridges break into short, rough blocks",
+   "other": "Year-old twigs and buds covered with soft grey hair; withered leaves often stay until spring",
+   "from": [
+    0,
+    2,
+    3,
+    9
+   ]
+  },
+  "Quercus suber": {
+   "shape": "Simple, not lobed; oval to egg-shaped, often domed; 3-7 cm long, 1.5-4 cm wide",
+   "edge": "Few low, widely spaced teeth, each with a tiny point; sometimes smooth",
+   "stalk": "0.6-2 cm, felted",
+   "detail": "Evergreen; dark and shiny above, short grey-white felt below; midrib slightly crooked, 4-7 pairs of side veins at a narrow angle, most ending in a tooth",
+   "fruit": "Acorn 1.5-4.5 cm; cup covers half or more, its base tapered, its upper scales long, loose and grey; ripe in the first year or the next",
+   "flower": "Male catkins with felted axis; female flowers with 3 short styles",
+   "bark": "Thick, soft cork, deeply furrowed; smooth and reddish brown on the trunk where cork was taken",
+   "other": "Crown open and irregular, lighter than that of the holm oak",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Quercus rubra": {
+   "shape": "Simple, lobed; oval in outline, 12-20 cm long, 6-12 cm wide",
+   "edge": "7-11 lobes in all, usually cut less than halfway to the midrib; tips pointed and ending in bristles",
+   "stalk": "2.5-5 cm, hairless, often red",
+   "detail": "Dull green above; pale and nearly hairless below, with at most tiny tufts in the vein corners",
+   "fruit": "Acorn 1.5-3 cm, broad, in a flat, thick saucer 2-3.5 cm wide that covers a quarter or less; ripe in the second year",
+   "flower": "Male catkins slender, 5-8 cm",
+   "bark": "Smooth and grey for long, then long, flat, shiny, pale ridges like ski tracks between shallow furrows",
+   "other": "Buds 4-7 mm, dark red-brown, hairless or with a small tuft at the tip; thick red-brown twigs",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus cerris": {
+   "shape": "Simple, lobed; long and narrow in outline, 5-15 cm long, 3-8 cm wide, very variable on one tree",
+   "edge": "4-9 uneven, angular lobes a side, pointed or bluntish with a small hard point; bays from shallow to nearly the midrib",
+   "stalk": "0.3-2.5 cm, downy",
+   "detail": "Rough and dark green above, thin grey down below that partly wears off",
+   "fruit": "Acorn 2-5 cm; cup like a mossy ball, covered with long, narrow, curling, downy scales, over a third to two thirds; ripe in the second year",
+   "flower": "Male catkins 5-6 cm, reddish then yellow-brown; 4 styles",
+   "bark": "Grey, very deeply furrowed, with reddish or orange cracks between hard ridges",
+   "other": "Buds surrounded by long, twisted, thread-like whiskers, a sure sign all year",
+   "from": [
+    0,
+    2,
+    3
+   ]
+  },
+  "Quercus coccifera": {
+   "shape": "Simple, not lobed; small, oval to oblong; 1-5 cm long, 0.7-3 cm wide",
+   "edge": "Wavy, with 4-8 stiff, sharp spines a side; rarely smooth",
+   "stalk": "1-5 mm, hairless when grown",
+   "detail": "Evergreen, very stiff; both sides green, shiny and hairless",
+   "fruit": "Acorn 1.2-4.5 cm, usually single; cup with stiff, spreading, prickly scales covers a third to two thirds; ripe in the second year",
+   "flower": "Male catkins 3-5 cm, hairless",
+   "bark": "Smooth and grey for long, then finely cracked and scaly",
+   "other": "Usually a dense, low bush; a tree only where it is not browsed",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Quercus pyrenaica": {
+   "shape": "Simple, lobed; very variable, 7-20 cm long, 4-12 cm wide",
+   "edge": "4-8 long lobes a side, blunt or slightly pointed, often lobed again; narrow bays reach half to three quarters of the way to the midrib",
+   "stalk": "0.8-2 cm, densely hairy",
+   "detail": "Thick and soft; grey-green and slightly rough with star hairs above, dense whitish felt below",
+   "fruit": "Acorn 1.5-4.5 cm, 1-4 together, stalkless or on a stiff downy stalk up to 4 cm; cup velvety, scales loose, covers about a third",
+   "flower": "Long yellow male catkins, 3-8 cm, in May",
+   "bark": "Grey-brown, deeply cracked into small rough plates",
+   "other": "Young shoots felted grey; comes into leaf late, pinkish or white with down; spreads by suckers",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "Quercus faginea": {
+   "shape": "Simple, not lobed; oval to oblong, 3-8 (11) cm long, 1.5-4.5 cm wide",
+   "edge": "Evenly toothed: 5-12 teeth a side, usually sharp, with a tiny hard point",
+   "stalk": "0.5-1.4 cm, hairy",
+   "detail": "Leathery, half green until spring; grey-green above, short yellowish or grey felt below, sometimes nearly gone; 5-12 pairs of straight side veins",
+   "fruit": "Acorn about 2.5 cm, 1-2 on a short stalk; cup with bulging, downy scales pressed flat covers a fifth to a third; ripe in the first year",
+   "flower": "Male catkins in bunches of 4-5",
+   "bark": "Grey or brown, broken into roughly rectangular plates; sometimes a little corky",
+   "other": "Often carries round galls",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Quercus × rosacea": {
+   "shape": "Simple, lobed; very variable, even on one branch; 5-15 cm long, 3-10 cm wide",
+   "edge": "Rounded lobes, more even than in the pedunculate oak and less than in the sessile oak; no points",
+   "stalk": "0.5-2.5 cm, hairless",
+   "detail": "Mixes both parents: base blunt or with small ear lobes, a few hairs in the vein corners below, side veins often also to the bays",
+   "fruit": "Acorns on a stalk of about 1-4 cm, roughly as long as the leaf stalk; cup covers a third",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of Quercus petraea and Quercus robur; long leaf stalks and stalked acorns on one tree point to it",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Quercus × streimii": {
+   "shape": "Simple, lobed; widest above the middle; 5-10 cm long, 3.5-7 cm wide",
+   "edge": "Rounded lobes, some with a small lobe of their own; no hard points",
+   "stalk": "0.7-1.6 cm",
+   "detail": "Glossy and nearly hairless above; downy below at first, later only along the midrib",
+   "fruit": "Acorns often fail; stalk 5-7 mm, felted; cup with dark grey downy scales",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of Quercus petraea and Quercus pubescens, between the two in every respect; twigs downy or half bare by autumn",
+   "from": [
+    3
+   ]
+  },
+  "Quercus canariensis": {
+   "shape": "Simple, hardly lobed; oblong or widest above the middle, 8-15 (20) cm long, 4-9 cm wide",
+   "edge": "7-14 low, even, blunt teeth or shallow lobes a side",
+   "stalk": "1-3 cm, soon hairless",
+   "detail": "8-14 pairs of straight, parallel side veins, like a chestnut's; bluish bloom below, with loose tufts of brownish wool along the midrib near the base",
+   "fruit": "Acorn 2.5-3.5 cm, 2-3 together on a very short stalk; cup with bulging downy scales covers a third; ripe in the first year",
+   "flower": "Male catkins 4-8 cm",
+   "bark": "Blackish, thick and deeply cracked",
+   "other": "Young leaves woolly and reddish; many leaves stay green until spring",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Quercus palustris": {
+   "shape": "Simple, lobed; 5-16 cm long, 5-12 cm wide",
+   "edge": "5-7 narrow lobes cut far more than halfway to the midrib, wide U-shaped bays; tips pointed, with bristles",
+   "stalk": "2-6 cm, slender, hairless",
+   "detail": "Shiny above; clear tufts of brown hair in the vein corners below",
+   "fruit": "Acorn 1-1.6 cm, almost round, often finely striped; thin flat saucer 1-1.6 cm wide covers a quarter; ripe in the second year",
+   "flower": null,
+   "bark": "Thin, grey-brown, smooth for long; shallow cracks when old",
+   "other": "Lower branches hang, middle ones stand straight out, upper ones rise; many short dead twigs; buds small, 3-5 mm, hairless",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus × kerneri": {
+   "shape": "Simple, lobed; broad, 4-6 cm long, 3.5-4.5 cm wide",
+   "edge": "Deep, rounded lobes, often with smaller lobes on them",
+   "stalk": "4-8 mm, felted",
+   "detail": "Small ear lobes at the base; few hairs below, mostly on the veins",
+   "fruit": "Acorns usually fail",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of Quercus pubescens and Quercus robur; blackish felted twigs together with ear-lobed leaves",
+   "from": [
+    3
+   ]
+  },
+  "Quercus frainetto": {
+   "shape": "Simple, lobed; large, widest above the middle, 10-25 cm long, 8-15 cm wide, crowded at the twig ends",
+   "edge": "6-10 long, blunt lobes a side, many lobed again; narrow bays reach half to three quarters of the way to the midrib",
+   "stalk": "Very short, 2-10 mm, hairy",
+   "detail": "Ear lobes at the base; dark green above, soft greyish down below",
+   "fruit": "Acorn 1.2-2 cm, 2-4 together, almost stalkless; cup with broad, downy, rather loose scales covers a third to a half; ripe in the first year",
+   "flower": "Male catkins 5-8 cm, golden brown",
+   "bark": "Light grey, finely furrowed into small ridges",
+   "other": "Large pale buds, about 1 cm; twigs only slightly downy, soon hairless",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus coccinea": {
+   "shape": "Simple, lobed; 7-16 cm long, 8-13 cm wide, almost as broad as long",
+   "edge": "5-9 lobes cut more than halfway to the midrib; bays round like a C; tips pointed, with bristles",
+   "stalk": "2.5-6 cm, slender, hairless, yellowish",
+   "detail": "Glossy on both sides; hairless below but for minute tufts in the vein corners",
+   "fruit": "Acorn 1.2-2.5 cm, often with fine rings round the tip; deep, glossy cup covers a third to a half; ripe in the second year",
+   "flower": "Male catkins 6-8 cm",
+   "bark": "Dark grey, finely cracked with scaly ridges, orange-pink inside",
+   "other": "Buds hairy and pale in the upper half only, dark red-brown below; bright scarlet in autumn",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus ithaburensis": {
+   "shape": "Simple, slightly lobed; egg-shaped to oblong, 4-14 cm long, 2.5-8 cm wide",
+   "edge": "5-9 uneven, broad, triangular teeth or lobes a side, each ending in a short bristle or hard point; rounded bays",
+   "stalk": "1-3.5 cm, hairy",
+   "detail": "Leathery; dull green and finely hairy above, dense grey-green down below; base rounded or heart-shaped",
+   "fruit": "Very large: cup 2-4 cm wide with thick, long, spreading, woody scales; acorn 2-5 cm; ripe in the second year",
+   "flower": null,
+   "bark": "Dark brown or grey, almost smooth or slightly cracked",
+   "other": "The valonia oak; trees in Europe belong to subspecies macrolepis. Leaves fall late",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus aurea": {
+   "shape": "Simple, lobed; like the sessile oak's",
+   "edge": "Irregular lobes, rather deep and narrow for a sessile oak",
+   "stalk": "Long",
+   "detail": "Mature leaves almost hairless; twigs hairless",
+   "fruit": "Acorns stalkless or nearly so; cup scales warty, like small bumps",
+   "flower": null,
+   "bark": null,
+   "other": "Belongs to the sessile oak group of central and south-eastern Europe, long called Quercus dalechampii there; often not told apart from Quercus petraea",
+   "from": []
+  },
+  "Quercus trojana": {
+   "shape": "Simple, not lobed; oblong to lance-shaped, 3-10 cm long, 1.5-5 cm wide",
+   "edge": "4-12 sharp, regular teeth a side, bent forward, each with a small hard or bristly point",
+   "stalk": "2-8 mm, slightly hairy",
+   "detail": "Leathery and glossy, almost hairless on both sides; 6-14 pairs of straight side veins",
+   "fruit": "Acorn 2.7-4.5 cm with a sunken, flat tip; cup 2-3 cm wide, upper scales long and loose, covers half to two thirds; ripe in the second year",
+   "flower": "4-5 long styles",
+   "bark": "Grey-brown and cracked; cracks slightly orange when young",
+   "other": "In Italy only in Apulia and Basilicata; otherwise the Balkans. Leaves fall late",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus × auzendei": {
+   "shape": "Simple, not lobed; small, oblong to oval, 1.5-2.5 cm long, 1.4-2 cm wide",
+   "edge": "Wavy, with small spiny teeth",
+   "stalk": null,
+   "detail": "Evergreen; dark green above, blue-grey felt below; 5-7 pairs of side veins",
+   "fruit": "Acorn single, on a short stalk; cup with long, pointed, slightly downy scales covers half or more",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of Quercus coccifera and Quercus ilex: a kermes oak leaf with a felted underside",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Quercus × andegavensis": {
+   "shape": "Simple, lobed; 6-13 cm long, 3-7 cm wide",
+   "edge": "3-5 (8) pairs of rounded lobes, uneven, sometimes lobed again",
+   "stalk": "0.4-1.5 cm, few hairs",
+   "detail": "Base blunt or with uneven ear lobes; dark and nearly hairless above; below, hairs remain along the midrib and in the vein corners",
+   "fruit": "Acorn 1.5-3.5 cm, 1-4 on a stiff, slightly downy stalk of 1-3 (8) cm; cup covers half to two thirds",
+   "flower": null,
+   "bark": "As in Quercus pyrenaica: smooth, then cracked like a net, ash-grey to brown",
+   "other": "Hybrid of Quercus pyrenaica and Quercus robur, often taken for the latter; young twigs thinly hairy",
+   "from": [
+    2,
+    3,
+    4
+   ]
+  },
+  "Quercus × hispanica": {
+   "shape": "Simple, shallowly lobed; egg-shaped to elliptic, up to 12 cm long, 5 cm wide",
+   "edge": "Triangular teeth or shallow lobes with pointed tips, often regular",
+   "stalk": "About 1 cm, downy",
+   "detail": "Leathery, glossy dark green above, grey-white felt below; stays on until late winter or until the new leaves",
+   "fruit": "Acorn about 2.5 cm; cup 2-3 cm, its slender downy scales bent back below and upright at the rim; ripe in the second year",
+   "flower": null,
+   "bark": "Very variable: from ridged like the Turkey oak's to thickly corky",
+   "other": "Lucombe oak, a hybrid of Quercus cerris and Quercus suber; bud whiskers shorter than in the Turkey oak. Now often called Quercus × crenata",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus alnifolia": {
+   "shape": "Simple, not lobed; round to broadly oval, domed, like an alder's; 2-6 cm long and wide",
+   "edge": "4-9 small teeth a side in the outer half, or smooth",
+   "stalk": "0.5-1.2 cm, felted",
+   "detail": "Evergreen, stiff; dark glossy green above, golden-yellow felt below, brown with age",
+   "fruit": "Acorn 1.5-3.5 cm, widest near the tip like a club; shallow cup with narrow, spreading scales covers a quarter or less",
+   "flower": "Male catkins only 1.5-2.5 cm, dense",
+   "bark": "Smooth and grey, later cracked",
+   "other": "Golden oak: only in the Troodos mountains of Cyprus",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus dalechampii": {
+   "shape": "Simple, lobed; widest in the outer third, 6-15 cm long, 4-10 cm wide",
+   "edge": "3-6 pairs of narrow, uneven, rather pointed lobes, the middle ones often lobed again",
+   "stalk": "1.5-3 cm, nearly hairless",
+   "detail": "Thinner than the sessile oak's; hairless above, downy below but less than in Quercus pubescens",
+   "fruit": "Acorn 1.2-2.3 cm; cup with warty, downy, greyish scales covers a third to two thirds; ripe in the first year",
+   "flower": null,
+   "bark": "Very thick, deeply furrowed, brown or blackish",
+   "other": "A doubtful name, used for different trees between Quercus petraea and Quercus pubescens; a study in north-east Italy could not separate it from Quercus petraea",
+   "from": [
+    3,
+    8
+   ]
+  },
+  "Quercus macranthera": {
+   "shape": "Simple, shallowly lobed; large, widest above the middle, 8-20 cm long, 5-13 cm wide",
+   "edge": "7-12 rounded, shallow, even lobes a side, smaller towards the tip",
+   "stalk": "1-2 cm, thickly downy",
+   "detail": "Grey-green with minute hairs above, soft grey felt below; base wedge-shaped",
+   "fruit": "Acorn about 2.5 cm, almost stalkless; cup with upright, narrow, downy scales covers half; ripe in the first year",
+   "flower": "Male catkins downy, 5-8 cm",
+   "bark": "Purplish grey, thick and scaly",
+   "other": "Stout shoots furry even in the second year; large red-brown buds with long lasting whiskers",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus orocantabrica": {
+   "shape": "Simple, lobed; oblong, widest above the middle",
+   "edge": "Uneven, blunt, round lobes, shallow to fairly deep; more than 6 pairs of side veins",
+   "stalk": "2-15 mm",
+   "detail": "Thicker and glossier than in Quercus robur; ear lobes weak; few hairs below",
+   "fruit": "Acorns on a long stalk, up to 15 cm; cup large and broad, 18-25 mm, with free, pointed brown scales near the base",
+   "flower": null,
+   "bark": null,
+   "other": "The pedunculate oak of north-western Spain and Portugal, often a shrub in the mountains; hard to separate from Quercus robur",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Quercus hartwissiana": {
+   "shape": "Simple, shallowly lobed; oblong, widest above the middle, 7-15 cm long, 3.5-9 cm wide",
+   "edge": "5-10 short, rounded, very even lobes a side",
+   "stalk": "2-3 cm, yellowish, hairless",
+   "detail": "7-10 pairs of straight, parallel side veins, one to each lobe and none to the bays; base lopsided, slightly heart-shaped",
+   "fruit": "Acorn 1.8-3 cm, 2-5 together on a stalk of 3-8 cm; thick cup covers a third",
+   "flower": null,
+   "bark": "Dark reddish brown, thick, finely furrowed",
+   "other": "Dark brown, hairless twigs; Bulgaria, Turkey, Caucasus",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus × welwitschii": {
+   "shape": "Simple, lobed; 5-12 cm long, 1.5-6 cm wide, narrowed at the base",
+   "edge": "Regular, narrow lobes with small lobes on them, cut about a third of the way to the midrib",
+   "stalk": "0.7-1.6 cm, reddish, thinly hairy",
+   "detail": "Green and shiny above, dense greyish felt below that may thin out; 9-10 pairs of parallel side veins",
+   "fruit": "Acorn 2-3 cm, almost stalkless; cup 1.5-2.5 cm wide with felted yellowish scales pressed flat",
+   "flower": null,
+   "bark": "Greyish brown",
+   "other": "Portuguese and Spanish hybrid of Quercus pyrenaica; authors disagree on the other parent",
+   "from": [
+    1,
+    3
+   ]
+  },
+  "Quercus × cerrioides": {
+   "shape": "Simple, slightly lobed; oval, 4-10 cm long, 3-6 cm wide",
+   "edge": "Regular, broad, triangular lobes, usually with a small hard point; wide bays, often at a right angle",
+   "stalk": "0.5-1.7 cm, slightly hairy",
+   "detail": "Leathery, stays on through winter; glossy green above, thin grey felt below with large tufts in the vein corners; 5-8 pairs of side veins",
+   "fruit": "Acorn about 2.5 cm, 2-5 together, almost stalkless; cup with short, felted, flat scales",
+   "flower": null,
+   "bark": null,
+   "other": "Catalonia and nearby; a hybrid of Quercus pubescens, most likely with Quercus faginea",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Quercus incana": {
+   "shape": "Simple, not lobed; narrow, oval, 3-10 cm long, 1.2-3.5 cm wide",
+   "edge": "Smooth, with one bristle at the tip; rarely a few weak lobes",
+   "stalk": "2-10 mm, felted",
+   "detail": "Shiny blue-green above, dense white felt below",
+   "fruit": "Acorn 1-1.7 cm, roundish; saucer- or bowl-shaped cup covers a quarter to a third; ripe in the second year",
+   "flower": null,
+   "bark": "Blackish, thick, broken into square blocks about 2.5 cm wide",
+   "other": "Bluejack oak of the south-eastern USA, hardly ever planted. Nearly all European records are in Navarre, Spain, and are probably another oak under a mistaken name",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus × morisii": {
+   "shape": "Simple, not lobed; oval to lance-shaped, pointed, 3-7.5 cm long, 2-4.5 cm wide",
+   "edge": "Fairly regular, spaced, spiny teeth, sometimes smooth in the lower half",
+   "stalk": "0.5-1.2 cm, felted",
+   "detail": "Evergreen; light green and shiny above, whitish felt below; few, strong side veins",
+   "fruit": "Acorn single on a stiff, felted stalk of 1-3 cm; bell-shaped cup covers half, its many silky scales with free, straight tips",
+   "flower": null,
+   "bark": "Thick, but not or only weakly corky, the cork hard and patchy",
+   "other": "Hybrid of Quercus ilex and Quercus suber",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Quercus alpestris": {
+   "shape": "Simple, not lobed; egg-shaped to lance-shaped, 1-5.5 cm long, 0.6-1.6 cm wide",
+   "edge": "Broad, widely spaced, irregular teeth with a hard point, sometimes almost gone",
+   "stalk": "Under 9 mm",
+   "detail": "Very leathery, stays on through winter; hairless above, blue-grey and downy below; side veins wavy and unevenly spaced",
+   "fruit": "Acorn on a short stalk; cup with narrow, felted, flat scales",
+   "flower": null,
+   "bark": "More or less corky",
+   "other": "Southern Spain and Portugal; many authors place it within Quercus faginea",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Quercus infectoria": {
+   "shape": "Simple, not lobed; oblong to oval, blunt, 4-6 cm long, 1.5-5 cm wide",
+   "edge": "4-9 low teeth or waves a side, usually with a tiny point; often wavy",
+   "stalk": "0.5-1.2 cm",
+   "detail": "Leathery, half evergreen; green and hairless on both sides, or a few star hairs below; 5-11 pairs of side veins",
+   "fruit": "Acorn 2.5-3.5 cm, 1-2 on a very short stalk; cup with felted, often swollen, flat scales covers a third; ripe in the first year",
+   "flower": null,
+   "bark": "Grey, scaly and ridged",
+   "other": "Small tree or shrub of Cyprus, Greece and Turkey; carries the oak galls once used for ink",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus castaneifolia": {
+   "shape": "Simple, not lobed; long and narrow like a sweet chestnut's, 7-20 cm long, 2.5-9 cm wide",
+   "edge": "8-14 large, regular, triangular teeth a side, each with a short hard point",
+   "stalk": "1-4 cm, hairy",
+   "detail": "Glossy dark green above; greyish down below that may wear off by autumn; 9-14 pairs of straight side veins",
+   "fruit": "Acorn 2-4 cm; cup 2.5-3 cm wide with long, bent-back, downy scales covers a third to a half; ripe in the second year",
+   "flower": "Male catkins 3-10 cm",
+   "bark": "Smooth and dark at first, then grey, deeply furrowed, with orange cracks",
+   "other": "Buds with lasting whiskers, as in the Turkey oak; from the Caspian forests",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus pseudococcifera": {
+   "shape": "Simple, not lobed; lance-shaped to oblong, larger than in Quercus coccifera",
+   "edge": "Flat, smooth or with small teeth, hardly spiny",
+   "stalk": "Very short, under 3 mm, or none",
+   "detail": "Evergreen; both sides green and hairless, at most a few hairs near the midrib; 7-11 pairs of forked side veins",
+   "fruit": "Cup deep and dark brown with long, flat, loose, stiff scales, almost hiding the acorn",
+   "flower": null,
+   "bark": "Grey and smooth, later cracked lengthwise",
+   "other": "A real tree, up to 15 m, near the Atlantic coast of Portugal and Spain",
+   "from": [
+    1,
+    3
+   ]
+  },
+  "Quercus velutina": {
+   "shape": "Simple, lobed; 10-25 (30) cm long, 8-15 cm wide",
+   "edge": "5-9 lobes, shallow on low branches, deep in the crown; tips pointed, with bristles",
+   "stalk": "2.5-7 cm, stout, yellow",
+   "detail": "Glossy above; below yellow-green or coppery, with scurfy hairs that rub off, at least along the veins",
+   "fruit": "Acorn 1-2 cm; bowl-shaped cup covers half, its scales loose at the rim like a small fringe; ripe in the second year",
+   "flower": null,
+   "bark": "Blackish, deeply furrowed into rough blocks; inner bark bright yellow or orange",
+   "other": "Large, five-sided buds, 6-12 mm, covered all over with grey-yellow felt",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus phellos": {
+   "shape": "Simple, not lobed; narrow like a willow's, 5-13 cm long, 1-2.5 cm wide",
+   "edge": "Smooth, often wavy, with one bristle at the tip",
+   "stalk": "2-6 mm, hairless",
+   "detail": "Thin, light green, hairless or nearly so below",
+   "fruit": "Acorn about 1 cm, roundish, often striped; shallow saucer covers a third or less; ripe in the second year",
+   "flower": null,
+   "bark": "Grey and smooth for long, then blackish and cracked",
+   "other": "Slender red-brown twigs; lower branches hang",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus imbricaria": {
+   "shape": "Simple, not lobed; laurel-like, 8-20 cm long, 1.5-7.5 cm wide",
+   "edge": "Smooth, slightly wavy, with one bristle at the tip",
+   "stalk": "1-2 cm",
+   "detail": "Dark and glossy above, soft greyish down below all season; yellow midrib",
+   "fruit": "Acorn 1-1.8 cm, roundish, often striped; cup covers a third to a half; ripe in the second year",
+   "flower": null,
+   "bark": "Smooth and shiny when young, then broad ridges with shallow cracks",
+   "other": "Withered leaves often hang through winter",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus macrocarpa": {
+   "shape": "Simple, lobed; 10-25 (30) cm long, half as wide, with a waist in the middle and a very broad outer part",
+   "edge": "5-9 rounded lobes, the lower ones cut almost to the midrib; the outer part large and only wavy",
+   "stalk": "1.5-3 cm, downy",
+   "detail": "Dark and glossy above, pale fine felt below; base wedge-shaped",
+   "fruit": "Acorn 2-5 cm, usually single; deep cup covers half or more, its rim fringed with long threads; ripe in the first year",
+   "flower": null,
+   "bark": "Grey-brown, rough, with strong, firm ridges",
+   "other": "Young twigs downy, sometimes with corky ridges",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus libani": {
+   "shape": "Simple, not lobed; long and narrow, pointed, 5-15 cm long, 1-6 cm wide",
+   "edge": "8-14 regular, triangular teeth a side, each ending in a bristle of 2-4 mm",
+   "stalk": "0.6-2 cm, slender",
+   "detail": "Glossy dark green above, paler and almost hairless below; 9-18 pairs of straight side veins",
+   "fruit": "Acorn 2-3.5 cm, flat-topped; thick cup 2-3.5 cm wide covers half or more, scales pressed flat or loose at the rim; ripe in the second year",
+   "flower": null,
+   "bark": "Smooth and grey, then dark and deeply furrowed",
+   "other": "Slender, soon hairless twigs; from Turkey and the Near East",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus × turneri": {
+   "shape": "Simple, shallowly lobed; narrow, widest above the middle, 6-11 cm long, 2-4.5 cm wide",
+   "edge": "4-6 rounded or bluntly pointed lobes or teeth a side, mostly in the outer half",
+   "stalk": "0.4-0.8 cm",
+   "detail": "Leathery, dark green and shiny above, paler below with down on the veins; stays green until February or March",
+   "fruit": "Acorn about 2 cm, on a felted stalk of 2.5-7 cm; cup with downy, flat scales covers half; many fail",
+   "flower": null,
+   "bark": "Purplish grey, close to the holm oak's, shallowly ridged",
+   "other": "Garden hybrid of Quercus ilex and Quercus robur; young shoots with dense pale down; often grafted low",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus alba": {
+   "shape": "Simple, lobed; 8-22 cm long, 5-10 cm wide, long wedge-shaped base",
+   "edge": "5-9 rounded lobes in all, fairly even, shallow or deep; no points",
+   "stalk": "1-2.5 cm, hairless",
+   "detail": "Glossy above, whitish and hairless below when grown; wine-red in autumn",
+   "fruit": "Acorn 2-3 cm, almost stalkless; shallow cup with warty scales covers a quarter; ripe in the first year",
+   "flower": null,
+   "bark": "Pale grey, in loose, scaly, shaggy plates",
+   "other": "Needs hot summers; rare in European parks",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus × avellaniformis": {
+   "shape": "Simple, not lobed; egg-shaped to oval, like Quercus rotundifolia",
+   "edge": "Spiny-toothed or smooth",
+   "stalk": null,
+   "detail": "Evergreen; shiny dark green above, dense white felt below",
+   "fruit": "Acorn roundish, hardly longer than its cup, on a stalk of 1-2 cm; cup narrowed at the base, lower scales flat, upper ones free",
+   "flower": null,
+   "bark": "Slightly corky",
+   "other": "Hybrid of Quercus rotundifolia and Quercus suber, common where both grow",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Quercus dentata": {
+   "shape": "Simple, lobed; among the largest of all oaks, 15-30 cm long or more, 6-20 cm wide, widest above the middle",
+   "edge": "5-9 big, rounded, shallow lobes or waves a side",
+   "stalk": "Very short, 2-15 mm, stout, hairy",
+   "detail": "Dark and rough above, downy below; narrow base, sometimes slightly heart-shaped",
+   "fruit": "Acorn 1.2-2.2 cm, rounded; stalkless cup with long, narrow, brown, bent-back scales covers a third to a half; ripe in the first year",
+   "flower": null,
+   "bark": "Dark brown, thick, strongly furrowed",
+   "other": "Stout, densely downy shoots; often a gaunt, small tree",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus ilicifolia": {
+   "shape": "Simple, lobed; small, 5-12 cm long, 3-9 cm wide, wedge-shaped base",
+   "edge": "3-7 short, triangular lobes with bristles; shallow bays",
+   "stalk": "0.8-2.5 cm, downy",
+   "detail": "Dark glossy green above, whitish-grey felt below",
+   "fruit": "Acorn 1-1.5 cm, striped, in pairs and many together; cup covers a quarter to a half; ripe in the second year",
+   "flower": null,
+   "bark": "Dark grey, thin, mostly smooth",
+   "other": "Shrub or small tree, rarely over 3 m",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus pontica": {
+   "shape": "Simple, not lobed; large, oval to widest above the middle, 10-20 cm long, 5-10 cm wide",
+   "edge": "Many sharp, uneven teeth, up to 25-30",
+   "stalk": "0.6-1.5 cm, stout, yellow",
+   "detail": "16 or more pairs of parallel, sunken side veins like ribs; yellow midrib; blue-green below",
+   "fruit": "Acorn 2-3 cm on a short thick stalk; cup with thin grey scales covers a quarter to a third",
+   "flower": "Male catkins very long, up to 20 cm",
+   "bark": "Grey to purplish brown, scaly",
+   "other": "Low tree or shrub, stout ribbed twigs, very large buds of 1-1.5 cm",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus × subpyrenaica": {
+   "shape": "Simple, lobed; oval, 3-8 cm long, 2-4.5 cm wide",
+   "edge": "Lobes of variable depth, often with small extra lobes",
+   "stalk": null,
+   "detail": "Grey felt of short and long hairs below; 5-8 pairs of side veins",
+   "fruit": "Acorns poorly developed, on a short stalk; cup with narrow, downy, brown-grey scales",
+   "flower": null,
+   "bark": null,
+   "other": "Between Quercus faginea and Quercus pubescens, probably their hybrid; north-eastern Spain",
+   "from": [
+    2
+   ]
+  },
+  "Quercus × autumnalis": {
+   "shape": "Simple, not lobed; lance-shaped to oblong, blunt tip, 2-5 cm long, 0.8-1.8 cm wide",
+   "edge": "Smooth",
+   "stalk": "0.8-2 cm, downy",
+   "detail": "Evergreen; thinly hairy above, felted below; 5-9 pairs of side veins",
+   "fruit": "Acorn 1.4-3.5 cm",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of Quercus ilex and Quercus rotundifolia, known from northern Spain; hardly to be told from its parents",
+   "from": [
+    3
+   ]
+  },
+  "Quercus × firmurensis": {
+   "shape": "Simple, lobed; 5-7 cm long, 3.5-5 cm wide, pointed tip",
+   "edge": "Irregular, blunt, undivided lobes",
+   "stalk": "0.5-1.5 cm, felted",
+   "detail": "Leathery, stays on through winter; dark green above, dense felt below; 5-6 pairs of side veins, some to the bays",
+   "fruit": "Acorns stalkless or on a stalk shorter than the leaf stalk; cup with grey downy scales",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of Quercus pubescens and Quercus pyrenaica; twigs and buds densely felted",
+   "from": [
+    3
+   ]
+  },
+  "Quercus × trabutii": {
+   "shape": "Simple, lobed; 8-15 cm long, 6-9 cm wide",
+   "edge": "Deeply cut; oval or oblong lobes, most of them lobed again",
+   "stalk": "1-2 cm, downy at first",
+   "detail": "Almost hairless above, short, dense grey felt below; 5-7 pairs of side veins, some to the bays",
+   "fruit": "Acorn 1.2-2 cm, stalkless or on a stalk up to 1 cm; cup with long, blunt, flat, downy scales",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of Quercus petraea and Quercus pyrenaica; south-western France and northern Spain",
+   "from": [
+    3
+   ]
+  },
+  "Quercus michauxii": {
+   "shape": "Simple, not lobed; widest above the middle, 10-23 cm long, 5-12 cm wide",
+   "edge": "9-14 large, blunt or slightly pointed teeth a side",
+   "stalk": "0.5-2 cm, downy",
+   "detail": "Shiny above, velvety greyish-green below; straight side veins, most ending in a tooth",
+   "fruit": "Acorn 2.5-3.5 cm, almost stalkless; large cup up to 3 cm wide, scales free to the base, covers up to half; ripe in the first year",
+   "flower": null,
+   "bark": "Light grey, thin and flaky",
+   "other": "Swamp chestnut oak; turns red in autumn",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus × numantina": {
+   "shape": "Simple, lobed; 4.5-7.5 cm long, 1.5-3.5 cm wide",
+   "edge": "Blunt or pointed lobes, some with small lobes; narrow bays reach a third to half of the way to the midrib",
+   "stalk": "0.4-1.5 cm, reddish, felted",
+   "detail": "Leathery, stays on through winter; glossy green above with some star hairs, dense yellowish-grey felt below",
+   "fruit": "Cup with yellowish felt, upper scales long",
+   "flower": null,
+   "bark": "Brownish grey",
+   "other": "Hybrid of Quercus faginea and Quercus pyrenaica; small tree or shrub",
+   "from": [
+    2
+   ]
+  },
+  "Quercus serrata": {
+   "shape": "Simple, not lobed; narrow, tapered at both ends, 5-17 cm long, 2.5-6 cm wide",
+   "edge": "6-12 small teeth a side, bent inwards to the tip and ending in a gland",
+   "stalk": "0.5-3 cm",
+   "detail": "Silvery with silky hairs when young; later dark green above, greyish below; 7-14 pairs of parallel side veins",
+   "fruit": "Acorn 1.7-2 cm, one or several on a short stalk; shallow cup covers a quarter to a third; ripe in the first year",
+   "flower": null,
+   "bark": "Grey or dark reddish brown, slightly furrowed lengthwise",
+   "other": "From Japan, Korea and China",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus glauca": {
+   "shape": "Simple, not lobed; oval to oblong, drawn out into a fine tip, 6-13 cm long, 2-5.5 cm wide",
+   "edge": "Small teeth in the outer half only",
+   "stalk": "1-3 cm, yellowish",
+   "detail": "Evergreen; glossy above, blue-white below with silky hairs lying flat; new leaves purple or bronze",
+   "fruit": "Acorn 1-2 cm; cup covers a third to a half and is made of 5-7 rings, without scales; ripe in the first year",
+   "flower": null,
+   "bark": "Smooth, grey-brown to dark brown, rough with age",
+   "other": "Ring-cupped oak from eastern Asia",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus mongolica": {
+   "shape": "Simple, lobed or coarsely toothed; widest above the middle, 6-20 cm long, 4-14 cm wide, crowded at the twig ends",
+   "edge": "5-15 broad, blunt to triangular teeth or shallow lobes a side",
+   "stalk": "Very short, 3-10 mm, almost hairless",
+   "detail": "Small ear lobes at the base; glossy above; below hairs only along the veins; 6-11 pairs or more of side veins",
+   "fruit": "Acorn 1.4-2.2 cm, 1-3 on a very short stalk; thick cup with bumpy scales covers a third to a half; ripe in the first year",
+   "flower": null,
+   "bark": "Greyish, deeply furrowed",
+   "other": "Twigs hairless; dark red in autumn; from north-eastern Asia",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus castanea": {
+   "shape": "Simple, not lobed; oblong to lance-shaped, stiff, 3-10 (17) cm long, 1-5 cm wide",
+   "edge": "1-9 short teeth with bristles a side, mostly in the outer half, or smooth with one bristle at the tip",
+   "stalk": "0.3-1.2 cm",
+   "detail": "Dull and rough above; dense felt below, yellow at first, then whitish",
+   "fruit": "Acorn 0.5-2 cm, roundish; thin-scaled cup covers a third to a half; ripe in the first year",
+   "flower": null,
+   "bark": "Dark, smooth above, cracked into thick plates at the foot of the trunk",
+   "other": "Mexican species, very rare in cultivation; the few European records, near Paris, may be another oak under a mistaken name",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus congesta": {
+   "shape": "Simple, lobed; elliptic to oblong, 5-8.5 cm long, 3-5 cm wide",
+   "edge": "5-8 regular, rounded lobes a side, some with a small point",
+   "stalk": "0.4-1.4 cm",
+   "detail": "Dull above, grey-green down below that partly wears off; base slightly heart-shaped",
+   "fruit": "Acorn 2-3 cm, often upright, 3-8 crowded on a stalk of 1-4 cm; small cup with long flat scales covers a quarter",
+   "flower": null,
+   "bark": "Brown to blackish, shallowly furrowed into long plates",
+   "other": "Mountains of Sicily, Calabria and Sardinia; many authors place it within Quercus pubescens",
+   "from": [
+    3
+   ]
+  },
+  "Quercus laurifolia": {
+   "shape": "Simple, not lobed; diamond- or lance-shaped, 3-12 cm long, 1-4.5 cm wide",
+   "edge": "Smooth or slightly wavy, rarely three-lobed; bristle at the tip often lost early",
+   "stalk": "1-5 mm, hairless",
+   "detail": "Shiny above, hairless below but for possible tufts in the vein corners; yellow midrib; stays on until late winter or spring",
+   "fruit": "Acorn 0.8-1.6 cm, roundish, dark brown to black; cup covers a quarter to a half; ripe in the second year",
+   "flower": null,
+   "bark": "Dark and fairly smooth, later black with deep furrows and flat ridges",
+   "other": "From wet woods of the south-eastern USA",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus montana": {
+   "shape": "Simple, not lobed; widest above the middle, 8-20 cm long, 4-10 cm wide",
+   "edge": "9-15 rounded, coarse teeth a side, very regular",
+   "stalk": "1.2-3 cm, yellow, hairless",
+   "detail": "Glossy above, almost hairless below; 10-15 pairs of straight, parallel side veins, each to a tooth; wedge-shaped base",
+   "fruit": "Acorn 2-3.5 cm, 1-3, almost stalkless; cup scales grown together except at the tips, covers a third to a half; ripe in the first year",
+   "flower": null,
+   "bark": "Almost black, thick, very deeply furrowed into broad ridges",
+   "other": "Chestnut oak of the Appalachians",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus muehlenbergii": {
+   "shape": "Simple, not lobed; oval or widest above the middle, 6-12 cm long or more, 3-9 cm wide",
+   "edge": "4-14 coarse, pointed teeth a side with a tiny gland at the tip, directed forward",
+   "stalk": "1-3 cm",
+   "detail": "Dark and shiny above, whitish below with minute hairs; 7-16 pairs of straight, parallel side veins",
+   "fruit": "Acorn 1.5-3 cm, almost stalkless; cup with small grey scales covers a quarter to a half; ripe in the first year",
+   "flower": null,
+   "bark": "Pale grey, thin and flaky",
+   "other": "Chinkapin oak of eastern North America",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus myrsinifolia": {
+   "shape": "Simple, not lobed; narrow, lance-shaped, long-pointed, 5-18 cm long, 1.5-5 cm wide",
+   "edge": "Small, spaced teeth in the outer half",
+   "stalk": "1-3 cm, hairless",
+   "detail": "Evergreen; shiny above, pale green and hairless below; new leaves purple",
+   "fruit": "Acorn 1.4-2.5 cm, 2-4 on a stalk; cup covers a third to a half and is made of 6-9 rings, without scales",
+   "flower": null,
+   "bark": "Smooth, grey-brown",
+   "other": "Ring-cupped oak from eastern Asia; twigs hairless",
+   "from": [
+    0
+   ]
+  },
+  "Quercus shumardii": {
+   "shape": "Simple, lobed; 8-20 cm long, 6-15 cm wide",
+   "edge": "5-9 lobes, themselves toothed, widening towards their ends, cut more than halfway to the midrib; tips with many bristles",
+   "stalk": "2-6 cm, hairless",
+   "detail": "Shiny above; hairless below but for large, clear tufts in the vein corners",
+   "fruit": "Acorn 1.5-3 cm; thick saucer 1.5-3 cm wide covers a quarter to a third; ripe in the second year",
+   "flower": null,
+   "bark": "Grey-brown with shallow cracks; pale scaly ridges and dark furrows when old",
+   "other": "Buds grey, hairless, slightly angled",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus agrifolia": {
+   "shape": "Simple, not lobed; oval to roundish, strongly domed, 1.5-7.5 cm long, 1-4 cm wide",
+   "edge": "Spiny teeth, or smooth on old branches",
+   "stalk": "0.4-1.8 cm",
+   "detail": "Evergreen; dull to shiny green above, paler below with small tufts of hair in the vein corners only",
+   "fruit": "Acorn long and pointed, 1.5-3.5 cm by 1-1.5 cm; cup with loose, thin scales covers a third; ripe in the first year",
+   "flower": null,
+   "bark": "Smooth and grey, then dark, with broad rounded ridges",
+   "other": "Coast live oak of California",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus bicolor": {
+   "shape": "Simple, shallowly lobed; widest above the middle, 8-20 cm long, 4-11 cm wide",
+   "edge": "3-8 shallow, rounded lobes or waves a side",
+   "stalk": "0.4-2 cm, yellowish",
+   "detail": "Dark and shiny above; pale, soft and velvety below; 3-8 pairs of side veins; wedge-shaped base",
+   "fruit": "Acorn 2-3 cm, usually in pairs, on a long stalk of 2-7 cm; cup covers a third or more; ripe in the first year",
+   "flower": null,
+   "bark": "Grey-brown, coming off in loose, shaggy scales",
+   "other": "Swamp white oak of eastern North America",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus falcata": {
+   "shape": "Simple, lobed; 10-30 cm long, 6-16 cm wide, base rounded like a bell",
+   "edge": "3-7 lobes with bristles; end lobe long and narrow, side lobes often curved like a sickle",
+   "stalk": "2-6 cm",
+   "detail": "Glossy above, tawny or greyish down below all season",
+   "fruit": "Acorn 0.9-1.6 cm, roundish; shallow cup covers a third to a half; ripe in the second year",
+   "flower": null,
+   "bark": "Dark grey to black, narrowly but deeply furrowed; inner bark orange",
+   "other": "Dull brown in autumn; from the south-eastern USA",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus × heterophylla": {
+   "shape": "Simple; long and narrow, 5-15 cm long; from unlobed to lobed on the same tree",
+   "edge": "Smooth, or a few shallow teeth or lobes with bristles",
+   "stalk": "1-2.5 cm",
+   "detail": "Glossy above, hairless below but for tufts in the vein corners",
+   "fruit": "Acorn 1-1.5 cm wide, up to 3 cm long, striped; shallow cup covers a quarter; ripe in the second year",
+   "flower": null,
+   "bark": null,
+   "other": "Bartram's oak, hybrid of Quercus phellos and Quercus rubra",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus × tlemcenensis": {
+   "shape": "Simple, not lobed; oblong, blunt, 4-8 cm long or more, 2-4.5 cm wide",
+   "edge": "Low, broad, blunt or slightly pointed teeth",
+   "stalk": "0.5-1.4 cm",
+   "detail": "Leathery, stays on until spring; thinly hairy above, whitish felt below, often with loose wool along the midrib; 8-12 pairs of side veins",
+   "fruit": "Acorn 2.5-3 cm; cup 1.5 cm wide with bulging, silky scales",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of Quercus canariensis and Quercus faginea; southern Spain, Portugal, North Africa",
+   "from": [
+    1,
+    3
+   ]
+  },
+  "Quercus virginiana": {
+   "shape": "Simple, not lobed; widest above the middle, blunt, 3.5-9 cm long, 2-4 cm wide",
+   "edge": "Smooth and slightly rolled under; rarely 1-3 teeth",
+   "stalk": "1-10 (20) mm",
+   "detail": "Evergreen or nearly so; dark and shiny above, whitish below with minute close hairs",
+   "fruit": "Acorn 1.5-2.5 cm, dark, 1-5 on a stalk of 1-2 cm; cup covers a third to a half; ripe in the first year",
+   "flower": null,
+   "bark": "Dark brown, rough, in squarish plates",
+   "other": "Southern live oak: very wide crown on a short trunk",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus acutissima": {
+   "shape": "Simple, not lobed; like a sweet chestnut's, long and pointed, 8-20 cm long, 2-6 cm wide",
+   "edge": "10-20 teeth a side, each ending in a hair-like bristle of up to 4 mm",
+   "stalk": "1-2 cm",
+   "detail": "Glossy above, green below with hairs at most on the veins; 10-20 pairs of parallel side veins",
+   "fruit": "Acorn 2-2.5 cm, half hidden in a cup up to 4 cm wide with long, slender, curling scales; ripe in the second year",
+   "flower": "Male catkins yellowish, 10-15 cm, hanging",
+   "bark": "Grey-brown, deeply ridged with age",
+   "other": "Brown leaves often stay on in winter; from eastern Asia",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus afares": {
+   "shape": "Simple, not lobed; oblong to lance-shaped, 6-14 cm long, 4-8 cm wide",
+   "edge": "4-12 triangular teeth a side with a short hard point; rounded bays",
+   "stalk": "0.5-1 cm, downy",
+   "detail": "Dark green above, short whitish felt below; 8-15 pairs of straight side veins",
+   "fruit": "Acorn 3.5-4.5 cm; cup 2-3 cm wide with spreading, felted scales covers about a third; ripe in the second year",
+   "flower": "Male catkins downy, 5-7 cm",
+   "bark": "Thick, rugged, greyish, somewhat corky",
+   "other": "From Algeria and Tunisia; leaves stay on until late winter",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus aliena": {
+   "shape": "Simple, not lobed; widest above the middle, 8-20 cm long, 5-11 cm wide",
+   "edge": "9-15 coarse, wavy, mostly blunt teeth a side",
+   "stalk": "1.2-3 cm, hairless",
+   "detail": "Glossy dark green above, pale with fine close felt below; 10-15 pairs of parallel side veins; tapered base",
+   "fruit": "Acorn 1.2-2.5 cm, almost stalkless, downy at the tip; cup covers a third to a half; ripe in the first year",
+   "flower": null,
+   "bark": null,
+   "other": "Young shoots yellowish green, hairless, slightly warty; from eastern Asia",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus georgiana": {
+   "shape": "Simple, lobed; small, 4-13 cm long, 2-9 cm wide",
+   "edge": "3-7 triangular lobes with bristles, bays up to two thirds of the way to the midrib",
+   "stalk": "0.6-2.3 cm",
+   "detail": "Shiny green on both sides; a few tufts of hair in the vein corners below",
+   "fruit": "Acorn 0.9-1.4 cm, round; thin saucer covers up to a third; ripe in the second year",
+   "flower": null,
+   "bark": "Grey or pale brown, thin, slightly scaly",
+   "other": "Small tree or shrub from granite hills in Georgia, USA",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus pauciradiata": {
+   "shape": "Simple, lobed; 7-11 cm long, 4-7 cm wide",
+   "edge": "Lobed, shallow to deep",
+   "stalk": "1-2 cm, hairy",
+   "detail": "Thin; no ear lobes; light green and almost hairless above, blue-green with thin hair below; 4-7 pairs of side veins",
+   "fruit": "Acorns misshapen, mostly empty",
+   "flower": null,
+   "bark": "Cracked",
+   "other": "Very rare, only in the north-east of the province of León, among Quercus pyrenaica; comes into leaf three weeks before it",
+   "from": [
+    3,
+    7
+   ]
+  },
+  "Quercus brantii": {
+   "shape": "Simple, not lobed; egg-shaped to oblong, 6-15 cm long, 3-9 cm wide",
+   "edge": "5-14 very regular, saw-like teeth a side with thin points",
+   "stalk": "0.5-2 cm",
+   "detail": "Dull greyish green above, dense yellowish-grey felt below; 8-16 pairs of straight side veins; base rounded or heart-shaped",
+   "fruit": "Acorn 3-5 cm; cup 2.5-4 cm wide, upper scales long and curled, covers half or more; ripe in the second year",
+   "flower": null,
+   "bark": "Grey-brown, fairly smooth, then deeply furrowed",
+   "other": "From Turkey, Iraq and Iran; very rare in cultivation",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus chrysolepis": {
+   "shape": "Simple, not lobed; oval, pointed, 1.5-9 cm long, 1-4 cm wide",
+   "edge": "Smooth on old branches, sharp spines on young plants and low shoots",
+   "stalk": "2-12 mm, downy",
+   "detail": "Evergreen, stiff; shiny above; golden down below at first, blue-grey and thin in the second year",
+   "fruit": "Acorn 2-4 cm; thick, shallow cup, often with yellow felt; ripe in the second year",
+   "flower": null,
+   "bark": "Light grey, smooth or slightly scaly",
+   "other": "Canyon live oak of California",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus × eborense": {
+   "shape": "Simple, not lobed; roundish to oval, 2-5 cm long, 1-3.5 cm wide",
+   "edge": "Smooth or with spiny teeth",
+   "stalk": "Short, downy",
+   "detail": "Evergreen; dark green above; light green below with thin grey felt that wears off",
+   "fruit": "Cup with thick, flat scales, the upper ones sometimes free; ripe in the first year",
+   "flower": null,
+   "bark": null,
+   "other": "Shrub up to 3 m; hybrid of Quercus coccifera and Quercus rotundifolia, southern Portugal",
+   "from": [
+    1,
+    3
+   ]
+  },
+  "Quercus lyrata": {
+   "shape": "Simple, lobed; lyre-shaped, 10-25 cm long, 4-10 cm wide, narrow wedge-shaped base",
+   "edge": "5-9 uneven, blunt to pointed lobes without bristles, the lowest small",
+   "stalk": "1-2.5 cm, yellowish",
+   "detail": "Dark green above; whitish down below, thinning with age",
+   "fruit": "Acorn 1.2-5 cm, roundish, almost completely shut in by a scaly cup without fringe; ripe in the first year",
+   "flower": null,
+   "bark": "Grey-brown, in scaly, irregular plates",
+   "other": "Overcup oak, from swamps of the south-eastern USA",
+   "from": [
+    3,
+    5,
+    6
+   ]
+  },
+  "Quercus marilandica": {
+   "shape": "Simple, lobed; very broad and blunt at the end, narrow at the base, 5-20 cm long, 4-20 cm wide",
+   "edge": "3-5 shallow, broad lobes at the end, with bristles",
+   "stalk": "0.5-3 cm, downy",
+   "detail": "Thick; shiny above, rusty or scurfy hairs below",
+   "fruit": "Acorn 1-2 cm, roundish; top-shaped cup with loose scales covers a third to a half; ripe in the second year",
+   "flower": null,
+   "bark": "Almost black, thick, broken into square blocks",
+   "other": "Blackjack oak: small, gnarled, lower branches hanging",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus mexicana": {
+   "shape": "Simple, not lobed; oblong to lance-shaped, blunt, 2-12 cm long, 1.5-4 cm wide",
+   "edge": "Smooth, often wavy, with a short bristle at the tip",
+   "stalk": "2-8 mm",
+   "detail": "Leathery; below, scattered tufts of hair look like dots",
+   "fruit": "Acorn 0.8-1.5 cm, roundish; cup covers a third to a half; ripe in the second year",
+   "flower": null,
+   "bark": "Dark grey, smooth, later flaking",
+   "other": "Mexican species, only in collections",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus peduncularis": {
+   "shape": "Simple, not lobed; elliptic or widest above the middle, 5-10 cm long, 2-5 cm wide",
+   "edge": "7-10 teeth with a hard point a side, in the outer half; edge thick and rolled under",
+   "stalk": "3-5 mm",
+   "detail": "Thick; shiny above with sunken veins, whitish and woolly below; 9-14 pairs of side veins",
+   "fruit": "Acorn about 1 cm, 2-5 on a stalk of 3-4 cm; cup covers a third to two thirds; ripe in the first year",
+   "flower": null,
+   "bark": "Grey, furrowed",
+   "other": "Mexican species. Some European records may mean Quercus robur, once called Quercus pedunculata",
+   "from": [
+    3
+   ]
+  },
+  "Quercus prinoides": {
+   "shape": "Simple, not lobed; widest above the middle, 7-15 cm long, 2.5-10 cm wide",
+   "edge": "4-8 coarse, pointed teeth a side",
+   "stalk": "0.6-1.5 cm",
+   "detail": "Shiny above, grey with minute down below; only 5-8 pairs of side veins",
+   "fruit": "Acorn 1.8-2.7 cm, almost stalkless; cup covers a third to a half; ripe in the first year",
+   "flower": null,
+   "bark": "Whitish or grey, thin, scaly",
+   "other": "Low, suckering shrub",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus robusta": {
+   "shape": "Simple, not or slightly lobed; lance- to egg-shaped, often long-pointed, 6-12 cm long, 2-5 cm wide",
+   "edge": "Smooth or up to 4-5 teeth with bristles a side",
+   "stalk": "1-2 cm, red at the base",
+   "detail": "Stiff and leathery; hairless below but for the midrib and tufts in the vein corners",
+   "fruit": "Acorn 1-2.2 cm, narrow; deep cup covers a quarter to a third; ripe in the second year",
+   "flower": null,
+   "bark": "Dark grey to black, roughly furrowed",
+   "other": "Very rare Texan species; the few European records may be a mistaken name",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus rugosa": {
+   "shape": "Simple, not lobed; broad, widest above the middle, rounded end, 4-16 cm long, 3-10 cm wide",
+   "edge": "3-10 small hard-pointed teeth a side, only in the outer part",
+   "stalk": "0.5-1.2 cm, felted",
+   "detail": "Evergreen, thick, domed and wrinkled; netted veins stand out below, brownish or yellowish hair",
+   "fruit": "Acorn 0.7-2.5 cm, pointed, 1-3 on a stalk of 3-6 cm; cup covers half or more",
+   "flower": null,
+   "bark": "In small, thin flakes",
+   "other": "Mexican species, only in collections",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus rysophylla": {
+   "shape": "Simple, not lobed; large, lance-shaped to elliptic, 8-25 cm long, 3-8 cm wide",
+   "edge": "Smooth and wavy with a bristle at the tip; bristly teeth on strong young shoots",
+   "stalk": "Very short, under 1 cm",
+   "detail": "Glossy, strongly blistered, with sunken veins; 10-20 pairs of side veins; small ear lobes at the base; new leaves bronze-red",
+   "fruit": "Acorn 1.5-2 cm; cup covers a third to a half; ripe in the second year",
+   "flower": null,
+   "bark": "Smooth and pale grey, then in chunky blocks",
+   "other": "Loquat oak from Mexico, planted in mild gardens",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus sinuata": {
+   "shape": "Simple, slightly lobed or smooth; oblong, 3-14 cm long, 1.5-6 cm wide",
+   "edge": "Smooth, wavy or with few shallow, rounded lobes",
+   "stalk": "2-6 mm",
+   "detail": "Dull green above, silvery or green below with minute hairs; 7-11 pairs of side veins",
+   "fruit": "Acorn 0.7-1.8 cm; flat cup covers a quarter or less; ripe in the first year",
+   "flower": null,
+   "bark": "Pale grey, scaly to shaggy",
+   "other": "From the south-eastern USA; only in collections",
+   "from": [
+    0,
+    3,
+    6
+   ]
+  },
+  "Quercus stellata": {
+   "shape": "Simple, lobed; 8-20 cm long, 5-12 cm wide, with two big square lobes that form a cross",
+   "edge": "3-7 broad, blunt lobes, no bristles",
+   "stalk": "0.8-2 cm",
+   "detail": "Thick; dark and rough to the touch above, dense star hairs below",
+   "fruit": "Acorn 1.2-2.5 cm; cup with downy, flat scales covers a third; ripe in the first year",
+   "flower": null,
+   "bark": "Pale grey, furrowed and scaly",
+   "other": "Post oak of the USA; twigs with short brownish down",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  },
+  "Quercus texana": {
+   "shape": "Simple, lobed; 7.5-20 cm long, 5-13 cm wide",
+   "edge": "5-11 narrow lobes, often set alternately, cut deeply; tips pointed, with 9-24 bristles in all",
+   "stalk": "2-5 cm, hairless",
+   "detail": "Dark green above; clear tufts of hair in the vein corners below",
+   "fruit": "Acorn 1.5-2.5 cm, striped; cup with a narrow, stalk-like foot covers a quarter to a half; ripe in the second year",
+   "flower": null,
+   "bark": "Smooth and grey-brown, later with flat ridges",
+   "other": "Nuttall's oak; young leaves reddish",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus variabilis": {
+   "shape": "Simple, not lobed; like a sweet chestnut's, 8-20 cm long, 2-6 (10) cm wide",
+   "edge": "9-22 teeth a side, each ending in a bristle",
+   "stalk": "1-3 cm",
+   "detail": "Shiny above, whitish-grey velvety felt below; straight parallel side veins",
+   "fruit": "Acorn 1-2.7 cm, roundish, half or more hidden in a cup with long, curling scales; ripe in the second year",
+   "flower": null,
+   "bark": "Thick, corky, pale grey, deeply furrowed",
+   "other": "Chinese cork oak",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Quercus × senneniana": {
+   "shape": "Simple, not lobed; oval to oblong, 1.5-5.5 cm long, 1-3.2 cm wide",
+   "edge": "Few low, broad teeth, sometimes none",
+   "stalk": "0.4-1.1 cm, downy",
+   "detail": "Very leathery, half evergreen; shiny above, short yellowish-grey felt below; 6-9 parallel pairs of side veins, hidden by the felt",
+   "fruit": "Acorn 1.6-2.8 cm, light brown; cup with fine flat scales covers half or more",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of Quercus faginea with Quercus ilex or Quercus rotundifolia, northern and eastern Spain",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Quercus nigra": {
+   "shape": "Simple, hardly lobed; trowel-shaped, widest near the tip and narrowed to the base, 4-13 cm long, 1.5-6 cm wide",
+   "edge": "Smooth, or 2-3 shallow lobes near the tip, with few bristles; deeper lobes on strong young shoots",
+   "stalk": "2-9 mm, hairless",
+   "detail": "Hairless on both sides but for small tufts in the vein corners below; falls late, in winter",
+   "fruit": "Acorn 1-1.5 cm, roundish, blackish with paler stripes; thin saucer covers a quarter or a little more; ripe in the second year",
+   "flower": "Male catkins 5-8 cm",
+   "bark": "Dark grey, fairly smooth, with shallow furrows when old",
+   "other": "Water oak of the south-eastern USA",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Quercus rubra",
+   "b": "Quercus palustris",
+   "differences": [
+    [
+     "shape",
+     "large, 12-20 cm, oval",
+     "smaller, 5-16 cm, looks cut to pieces"
+    ],
+    [
+     "edge",
+     "7-11 lobes, cut less than halfway to the midrib",
+     "5-7 narrow lobes, cut far more than halfway; wide U-shaped bays"
+    ],
+    [
+     "stalk",
+     "rather stout, often red",
+     "slender, green or yellowish"
+    ],
+    [
+     "detail",
+     "dull above; nearly hairless below",
+     "shiny above; clear tufts of brown hair in the vein corners below"
+    ],
+    [
+     "fruit",
+     "acorn 1.5-3 cm, in a thick flat saucer 2-3.5 cm wide",
+     "acorn 1-1.6 cm, almost round, in a thin saucer 1-1.6 cm wide"
+    ],
+    [
+     "bark",
+     "with age long, flat, shiny ridges like ski tracks",
+     "thin and smooth for long, only shallow cracks"
+    ],
+    [
+     "bud",
+     "4-7 mm, dark red-brown",
+     "small, 3-5 mm"
+    ],
+    [
+     "habit",
+     "strong branches rising, broad crown",
+     "lower branches hang; many short dead twigs"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus rubra",
+   "b": "Quercus coccinea",
+   "differences": [
+    [
+     "shape",
+     "oval, longer than broad, 12-20 cm",
+     "almost as broad as long, 7-16 cm"
+    ],
+    [
+     "edge",
+     "7-11 lobes, cut less than halfway to the midrib",
+     "5-9 lobes, cut more than halfway; bays round like a C"
+    ],
+    [
+     "stalk",
+     "rather stout, often red",
+     "slender, yellowish"
+    ],
+    [
+     "detail",
+     "dull green above, paler below",
+     "glossy on both sides"
+    ],
+    [
+     "fruit",
+     "flat, thick saucer covers a quarter of the acorn or less",
+     "deep, glossy cup covers a third to a half; fine rings round the acorn's tip"
+    ],
+    [
+     "bark",
+     "long, flat, shiny ridges; pinkish red inside",
+     "dark, finely cracked, scaly ridges; orange-pink inside"
+    ],
+    [
+     "bud",
+     "hairless or with a small tuft at the tip",
+     "upper half pale with hair, lower half dark red-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus palustris",
+   "b": "Quercus coccinea",
+   "differences": [
+    [
+     "edge",
+     "5-7 lobes; bays shaped like a U",
+     "5-9 lobes; bays shaped like a C, almost closed circles"
+    ],
+    [
+     "detail",
+     "clear tufts of brown hair in the vein corners below",
+     "glossy below, tufts minute or missing"
+    ],
+    [
+     "fruit",
+     "acorn 1-1.6 cm, round, in a thin, flat saucer",
+     "acorn 1.2-2.5 cm, a third to a half in a deep, glossy cup"
+    ],
+    [
+     "bark",
+     "smooth for long",
+     "finely cracked, with scaly ridges"
+    ],
+    [
+     "bud",
+     "3-5 mm, hairless",
+     "pale and hairy in the upper half"
+    ],
+    [
+     "habit",
+     "lower branches hang",
+     "crown open, branches not hanging in a skirt"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus rubra",
+   "b": "Quercus velutina",
+   "differences": [
+    [
+     "shape",
+     "12-20 cm, all leaves much alike",
+     "10-25 cm, shade leaves broad and hardly cut, sun leaves deeply cut"
+    ],
+    [
+     "stalk",
+     "often red",
+     "stout, yellow"
+    ],
+    [
+     "detail",
+     "dull above; pale and nearly hairless below",
+     "glossy above; yellowish or coppery below, with scurf that rubs off"
+    ],
+    [
+     "fruit",
+     "flat saucer covers a quarter of the acorn or less",
+     "bowl covers half; loose scales form a small fringe at the rim"
+    ],
+    [
+     "bark",
+     "long, flat, shiny ridges",
+     "blackish, in rough blocks; bright yellow or orange inside"
+    ],
+    [
+     "bud",
+     "4-7 mm, dark red-brown, hairless",
+     "6-12 mm, five-sided, covered with grey-yellow felt"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus coccinea",
+   "b": "Quercus velutina",
+   "differences": [
+    [
+     "shape",
+     "7-16 cm",
+     "10-25 cm"
+    ],
+    [
+     "stalk",
+     "slender",
+     "stout"
+    ],
+    [
+     "detail",
+     "glossy and hairless below",
+     "yellow-green or coppery below, with scurf at least along the veins"
+    ],
+    [
+     "fruit",
+     "cup glossy, scales pressed flat",
+     "cup dull, scales loose at the rim like a fringe"
+    ],
+    [
+     "bark",
+     "finely cracked; orange-pink inside",
+     "rough blocks; bright yellow or orange inside"
+    ],
+    [
+     "bud",
+     "hairy only in the upper half",
+     "6-12 mm, felted all over"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus rubra",
+   "b": "Quercus shumardii",
+   "differences": [
+    [
+     "edge",
+     "lobes taper to the tip, cut less than halfway",
+     "lobes widen and split at the end, cut more than halfway"
+    ],
+    [
+     "detail",
+     "dull above; hardly any tufts below",
+     "shiny above; large, clear tufts in the vein corners below"
+    ],
+    [
+     "bark",
+     "flat, shiny ridges like ski tracks",
+     "pale scaly ridges and dark furrows"
+    ],
+    [
+     "bud",
+     "red-brown",
+     "grey"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus palustris",
+   "b": "Quercus shumardii",
+   "differences": [
+    [
+     "shape",
+     "5-16 cm",
+     "8-20 cm"
+    ],
+    [
+     "edge",
+     "5-7 narrow lobes",
+     "5-9 lobes that widen and split at the end, with many bristles"
+    ],
+    [
+     "fruit",
+     "acorn 1-1.6 cm, thin saucer",
+     "acorn 1.5-3 cm, thick saucer 1.5-3 cm wide"
+    ],
+    [
+     "bud",
+     "brown, 3-5 mm",
+     "grey, 4-8 mm"
+    ],
+    [
+     "habit",
+     "lower branches hang",
+     "branches spread or rise"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus palustris",
+   "b": "Quercus texana",
+   "differences": [
+    [
+     "edge",
+     "5-7 lobes, mostly in pairs",
+     "5-11 lobes, often set alternately"
+    ],
+    [
+     "fruit",
+     "acorn 1-1.6 cm, almost round; flat saucer",
+     "acorn 1.5-2.5 cm, longer than wide; cup with a narrow, stalk-like foot"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus shumardii",
+   "b": "Quercus texana",
+   "differences": [
+    [
+     "edge",
+     "lobes in pairs, much widened at the end",
+     "lobes often alternate, less widened"
+    ],
+    [
+     "fruit",
+     "thick, flat saucer",
+     "deeper cup with a narrow, stalk-like foot"
+    ],
+    [
+     "bud",
+     "grey, hairless, angled",
+     "grey-brown, slightly downy"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus falcata",
+   "b": "Quercus velutina",
+   "differences": [
+    [
+     "shape",
+     "base rounded like a bell",
+     "base wedge-shaped or cut straight"
+    ],
+    [
+     "edge",
+     "end lobe long and narrow, side lobes curved like a sickle",
+     "lobes broad, end lobe not drawn out"
+    ],
+    [
+     "detail",
+     "lasting tawny or greyish down below",
+     "scurf below that rubs off"
+    ],
+    [
+     "fruit",
+     "acorn 0.9-1.6 cm, shallow cup",
+     "acorn 1-2 cm, bowl with loose scales at the rim"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus palustris",
+   "b": "Quercus georgiana",
+   "differences": [
+    [
+     "shape",
+     "5-16 cm",
+     "4-13 cm"
+    ],
+    [
+     "edge",
+     "bays wide and deep",
+     "3-7 triangular lobes, bays up to two thirds of the way"
+    ],
+    [
+     "stalk",
+     "2-6 cm",
+     "0.6-2.3 cm"
+    ],
+    [
+     "habit",
+     "tall tree with hanging lower branches",
+     "small tree or shrub"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus velutina",
+   "b": "Quercus marilandica",
+   "differences": [
+    [
+     "shape",
+     "oval, lobed along both sides",
+     "broadest at the end, narrow at the base"
+    ],
+    [
+     "edge",
+     "5-9 lobes",
+     "3-5 shallow, broad lobes at the end"
+    ],
+    [
+     "stalk",
+     "2.5-7 cm",
+     "0.5-3 cm"
+    ],
+    [
+     "habit",
+     "large tree",
+     "small and gnarled, lower branches hanging"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus marilandica",
+   "b": "Quercus nigra",
+   "differences": [
+    [
+     "shape",
+     "5-20 cm, nearly as wide as long",
+     "4-13 cm, 1.5-6 cm wide"
+    ],
+    [
+     "stalk",
+     "0.5-3 cm, downy",
+     "2-9 mm, hairless"
+    ],
+    [
+     "detail",
+     "thick; rusty or scurfy hairs below",
+     "thin; hairless below but for tufts"
+    ],
+    [
+     "bark",
+     "almost black, in square blocks",
+     "fairly smooth, shallow furrows"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus nigra",
+   "b": "Quercus laurifolia",
+   "differences": [
+    [
+     "shape",
+     "widest near the tip",
+     "diamond- or lance-shaped, widest near the middle"
+    ],
+    [
+     "edge",
+     "smooth or 2-3 shallow lobes at the end",
+     "smooth, rarely lobed"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus phellos",
+   "b": "Quercus laurifolia",
+   "differences": [
+    [
+     "shape",
+     "narrow like a willow's, 1-2.5 cm wide",
+     "diamond- or lance-shaped, up to 4.5 cm wide"
+    ],
+    [
+     "detail",
+     "thin, light green; falls in autumn",
+     "firmer, shiny, yellow midrib; stays on until late winter or spring"
+    ],
+    [
+     "bark",
+     "grey and smooth for long",
+     "dark, then black with deep furrows"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus phellos",
+   "b": "Quercus imbricaria",
+   "differences": [
+    [
+     "shape",
+     "willow-like, 1-2.5 cm wide",
+     "laurel-like, up to 7.5 cm wide"
+    ],
+    [
+     "stalk",
+     "2-6 mm",
+     "1-2 cm"
+    ],
+    [
+     "detail",
+     "hairless or nearly so below",
+     "soft greyish down below all season"
+    ],
+    [
+     "fruit",
+     "acorn about 1 cm, in a shallow saucer",
+     "acorn 1-1.8 cm, a third to a half in the cup"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus phellos",
+   "b": "Quercus × heterophylla",
+   "differences": [
+    [
+     "shape",
+     "all leaves unlobed",
+     "unlobed and lobed leaves on one tree"
+    ],
+    [
+     "edge",
+     "smooth, one bristle at the tip",
+     "often some teeth or lobes with bristles"
+    ],
+    [
+     "stalk",
+     "2-6 mm",
+     "1-2.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus rubra",
+   "b": "Quercus × heterophylla",
+   "differences": [
+    [
+     "shape",
+     "oval, 6-12 cm wide",
+     "long and narrow"
+    ],
+    [
+     "edge",
+     "always 7-11 clear lobes",
+     "smooth, or a few shallow teeth or lobes"
+    ],
+    [
+     "stalk",
+     "2.5-5 cm",
+     "1-2.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus imbricaria",
+   "b": "Quercus incana",
+   "differences": [
+    [
+     "shape",
+     "8-20 cm long",
+     "3-10 cm long"
+    ],
+    [
+     "stalk",
+     "1-2 cm",
+     "2-10 mm"
+    ],
+    [
+     "detail",
+     "dark green above, soft greyish down below",
+     "blue-green above, dense white felt below"
+    ],
+    [
+     "bark",
+     "broad ridges with shallow cracks",
+     "blackish, in small square blocks"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus robur",
+   "b": "Quercus petraea",
+   "differences": [
+    [
+     "shape",
+     "widest above the middle, narrowed to the base",
+     "widest near the middle"
+    ],
+    [
+     "edge",
+     "3-7 lobes a side, uneven",
+     "5-8 lobes a side, very even"
+    ],
+    [
+     "stalk",
+     "almost none, 2-7 mm",
+     "1-3 cm, yellowish"
+    ],
+    [
+     "detail",
+     "two ear lobes at the base; hairless; some side veins run to the bays",
+     "no ear lobes; tiny star hairs below under a lens; veins run to the lobes"
+    ],
+    [
+     "fruit",
+     "acorns on a long, thin, hanging stalk of 2.5-12 cm",
+     "acorns sit on the twig or on a very short stalk"
+    ],
+    [
+     "flower",
+     "female flowers spaced on a long stalk",
+     "female flowers clustered at the twig"
+    ],
+    [
+     "bud",
+     "blunt, 2-5 mm",
+     "pointed, 4-9 mm"
+    ],
+    [
+     "habit",
+     "trunk soon divides into big, twisted limbs",
+     "trunk runs straight well up into the crown"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus petraea",
+   "b": "Quercus pubescens",
+   "differences": [
+    [
+     "shape",
+     "6-12 cm",
+     "4-10 cm"
+    ],
+    [
+     "edge",
+     "very even, rounded lobes",
+     "lobes uneven, rounded or pointed, often wavy"
+    ],
+    [
+     "stalk",
+     "1-3 cm, hairless",
+     "0.5-2 cm, hairy"
+    ],
+    [
+     "detail",
+     "glossy above; hairs below only under a lens",
+     "dull above; soft grey down below, plain in young leaves"
+    ],
+    [
+     "fruit",
+     "cup nearly hairless to finely downy",
+     "cup clearly downy"
+    ],
+    [
+     "bark",
+     "long, fairly narrow ridges",
+     "darker, deep furrows, ridges broken into short rough blocks"
+    ],
+    [
+     "twig",
+     "hairless",
+     "year-old twigs covered with soft grey hair"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus robur",
+   "b": "Quercus pubescens",
+   "differences": [
+    [
+     "stalk",
+     "almost none, 2-7 mm, hairless",
+     "0.5-2 cm, hairy"
+    ],
+    [
+     "detail",
+     "two ear lobes at the base; hairless",
+     "no clear ear lobes; soft grey down below"
+    ],
+    [
+     "fruit",
+     "acorns on a long, thin, hairless stalk",
+     "acorns stalkless or on a short downy stalk"
+    ],
+    [
+     "bark",
+     "long plates",
+     "short, rough blocks"
+    ],
+    [
+     "twig",
+     "hairless",
+     "covered with soft grey hair"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus robur",
+   "b": "Quercus × rosacea",
+   "differences": [
+    [
+     "edge",
+     "lobes uneven",
+     "lobes a little more even"
+    ],
+    [
+     "stalk",
+     "2-7 mm",
+     "0.5-2.5 cm"
+    ],
+    [
+     "detail",
+     "hairless below, clear ear lobes",
+     "a few hairs in the vein corners below; ear lobes small or missing"
+    ],
+    [
+     "fruit",
+     "acorn stalk 2.5-12 cm, much longer than the leaf stalk",
+     "acorn stalk about 1-4 cm, roughly as long as the leaf stalk"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus petraea",
+   "b": "Quercus × rosacea",
+   "differences": [
+    [
+     "edge",
+     "lobes very even",
+     "lobes less even"
+    ],
+    [
+     "detail",
+     "wedge-shaped or blunt base; veins run to the lobes",
+     "base often with small ear lobes; some veins run to the bays"
+    ],
+    [
+     "fruit",
+     "acorns stalkless or nearly so",
+     "acorns on a stalk of about 1-4 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus petraea",
+   "b": "Quercus × streimii",
+   "differences": [
+    [
+     "shape",
+     "6-12 cm",
+     "5-10 cm"
+    ],
+    [
+     "detail",
+     "hairs below only under a lens",
+     "hair left along the midrib below"
+    ],
+    [
+     "fruit",
+     "acorns well formed",
+     "acorns often fail; cup with dark grey downy scales"
+    ],
+    [
+     "twig",
+     "hairless",
+     "downy, sometimes half bare by autumn"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pubescens",
+   "b": "Quercus × streimii",
+   "differences": [
+    [
+     "detail",
+     "dull above, soft grey down below",
+     "glossy and nearly hairless above; later downy only along the midrib below"
+    ],
+    [
+     "twig",
+     "lastingly grey and downy",
+     "downy, often half bare by autumn"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pubescens",
+   "b": "Quercus × kerneri",
+   "differences": [
+    [
+     "shape",
+     "4-10 cm, about half as wide as long",
+     "4-6 cm, almost as wide as long"
+    ],
+    [
+     "stalk",
+     "0.5-2 cm",
+     "4-8 mm"
+    ],
+    [
+     "detail",
+     "no clear ear lobes; soft down below",
+     "small ear lobes at the base; few hairs, mostly on the veins"
+    ],
+    [
+     "fruit",
+     "acorns well formed",
+     "acorns usually fail"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus robur",
+   "b": "Quercus × kerneri",
+   "differences": [
+    [
+     "shape",
+     "5-12 cm",
+     "4-6 cm, almost as wide as long"
+    ],
+    [
+     "stalk",
+     "2-7 mm, hairless",
+     "4-8 mm, felted"
+    ],
+    [
+     "detail",
+     "hairless below",
+     "few hairs on the veins below"
+    ],
+    [
+     "twig",
+     "hairless",
+     "blackish, felted"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus petraea",
+   "b": "Quercus aurea",
+   "differences": [
+    [
+     "edge",
+     "even, rounded, fairly shallow lobes",
+     "rather deep, narrow, uneven lobes"
+    ],
+    [
+     "fruit",
+     "cup scales small and flat",
+     "cup scales swollen like warts"
+    ],
+    [
+     "place",
+     "most of Europe",
+     "central and south-eastern Europe"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus petraea",
+   "b": "Quercus dalechampii",
+   "differences": [
+    [
+     "shape",
+     "widest near the middle",
+     "widest in the outer third"
+    ],
+    [
+     "edge",
+     "5-8 even, rounded lobes a side",
+     "3-6 narrow, uneven, rather pointed lobes a side"
+    ],
+    [
+     "detail",
+     "hairs below only under a lens",
+     "thinner; clearly downy below"
+    ],
+    [
+     "fruit",
+     "cup scales small and flat",
+     "cup scales swollen like warts"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pubescens",
+   "b": "Quercus dalechampii",
+   "differences": [
+    [
+     "shape",
+     "4-10 cm",
+     "6-15 cm, widest in the outer third"
+    ],
+    [
+     "stalk",
+     "0.5-2 cm, hairy",
+     "1.5-3 cm, nearly hairless"
+    ],
+    [
+     "detail",
+     "soft grey down below",
+     "thinner; less downy below"
+    ],
+    [
+     "fruit",
+     "cup scales small and flat",
+     "cup scales swollen like warts"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus aurea",
+   "b": "Quercus dalechampii",
+   "differences": [
+    [
+     "detail",
+     "mature leaves almost hairless",
+     "leaves downy below"
+    ],
+    [
+     "place",
+     "mostly recorded in Slovakia and Czechia",
+     "name used for different trees in different countries"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pubescens",
+   "b": "Quercus congesta",
+   "differences": [
+    [
+     "edge",
+     "lobes uneven, often wavy",
+     "5-8 regular, rounded lobes a side"
+    ],
+    [
+     "fruit",
+     "1-4 acorns, stalkless or on a short stalk; cup covers a third to a half",
+     "3-8 acorns crowded on a stalk of 1-4 cm; cup covers only a quarter"
+    ],
+    [
+     "place",
+     "southern and central Europe",
+     "mountains of Sicily, Calabria and Sardinia"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus robur",
+   "b": "Quercus orocantabrica",
+   "differences": [
+    [
+     "detail",
+     "dull above; clear ear lobes; hairless",
+     "thicker and glossier; ear lobes weak; few hairs below"
+    ],
+    [
+     "fruit",
+     "cup scales flat",
+     "cup 18-25 mm wide, with free, pointed brown scales near the base"
+    ],
+    [
+     "habit",
+     "tall tree",
+     "often a shrub in the mountains"
+    ],
+    [
+     "place",
+     "most of Europe",
+     "north-western Spain and Portugal"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus robur",
+   "b": "Quercus frainetto",
+   "differences": [
+    [
+     "shape",
+     "5-12 cm",
+     "10-25 cm, crowded at the twig ends"
+    ],
+    [
+     "edge",
+     "3-7 lobes a side, cut less than halfway",
+     "6-10 lobes a side, many lobed again, cut half to three quarters of the way"
+    ],
+    [
+     "detail",
+     "hairless below",
+     "soft greyish down below"
+    ],
+    [
+     "fruit",
+     "acorns on a long, thin stalk",
+     "acorns almost stalkless"
+    ],
+    [
+     "bark",
+     "deep cracks, long plates",
+     "light grey, fine furrows"
+    ],
+    [
+     "bud",
+     "2-5 mm",
+     "about 1 cm, pale"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus robur",
+   "b": "Quercus alba",
+   "differences": [
+    [
+     "stalk",
+     "2-7 mm",
+     "1-2.5 cm"
+    ],
+    [
+     "detail",
+     "ear lobes at the base",
+     "long wedge-shaped base; whitish below; wine-red in autumn"
+    ],
+    [
+     "fruit",
+     "acorns on a long, thin stalk",
+     "acorns almost stalkless; cup with warty scales"
+    ],
+    [
+     "bark",
+     "firm, deeply cracked",
+     "pale grey, in loose, shaggy plates"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus petraea",
+   "b": "Quercus hartwissiana",
+   "differences": [
+    [
+     "edge",
+     "5-8 lobes a side",
+     "5-10 short lobes a side"
+    ],
+    [
+     "detail",
+     "base even, wedge-shaped or blunt",
+     "base lopsided, slightly heart-shaped; very straight, parallel side veins"
+    ],
+    [
+     "fruit",
+     "acorns stalkless or nearly so",
+     "2-5 acorns on a stalk of 3-8 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pubescens",
+   "b": "Quercus pyrenaica",
+   "differences": [
+    [
+     "shape",
+     "4-10 cm",
+     "7-20 cm"
+    ],
+    [
+     "edge",
+     "4-8 lobes a side, mostly cut less than halfway",
+     "long lobes, often lobed again, cut half to three quarters of the way"
+    ],
+    [
+     "stalk",
+     "hairy",
+     "densely hairy"
+    ],
+    [
+     "detail",
+     "nearly hairless above when grown; soft down below",
+     "rough or velvety with star hairs above; thick whitish felt below"
+    ],
+    [
+     "fruit",
+     "cup scales pressed flat",
+     "cup velvety, scales loose"
+    ],
+    [
+     "bark",
+     "deep furrows, short rough blocks",
+     "small rough plates"
+    ],
+    [
+     "habit",
+     "tree",
+     "spreads by suckers, often in thickets; comes into leaf late"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pyrenaica",
+   "b": "Quercus robur",
+   "differences": [
+    [
+     "edge",
+     "lobes long, cut half to three quarters of the way",
+     "lobes short, cut less than halfway"
+    ],
+    [
+     "stalk",
+     "0.8-2 cm, densely hairy",
+     "2-7 mm, hairless"
+    ],
+    [
+     "detail",
+     "soft and thick, whitish felt below; no ear lobes",
+     "hairless; two ear lobes at the base"
+    ],
+    [
+     "fruit",
+     "acorn stalk stiff and downy, up to 4 cm",
+     "acorn stalk thin, hanging and hairless, 2.5-12 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pyrenaica",
+   "b": "Quercus frainetto",
+   "differences": [
+    [
+     "edge",
+     "4-8 lobes a side, uneven",
+     "6-10 lobes a side, fairly regular"
+    ],
+    [
+     "stalk",
+     "0.8-2 cm",
+     "2-10 mm"
+    ],
+    [
+     "detail",
+     "thick whitish felt below, star hairs above; no ear lobes",
+     "thin greyish down below, nearly hairless above; ear lobes at the base"
+    ],
+    [
+     "twig",
+     "felted grey",
+     "soon hairless"
+    ],
+    [
+     "bud",
+     "small",
+     "about 1 cm, pale"
+    ],
+    [
+     "place",
+     "France, Spain, Portugal, Morocco",
+     "southern Italy, the Balkans; planted in parks"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pyrenaica",
+   "b": "Quercus × andegavensis",
+   "differences": [
+    [
+     "shape",
+     "7-20 cm",
+     "6-13 cm"
+    ],
+    [
+     "edge",
+     "long, narrow lobes",
+     "shorter, rounded lobes"
+    ],
+    [
+     "stalk",
+     "densely hairy",
+     "few hairs"
+    ],
+    [
+     "detail",
+     "thick felt below",
+     "hairs below only along the midrib and in the vein corners"
+    ],
+    [
+     "twig",
+     "felted grey",
+     "thinly hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus robur",
+   "b": "Quercus × andegavensis",
+   "differences": [
+    [
+     "stalk",
+     "2-7 mm, hairless",
+     "0.4-1.5 cm, few hairs"
+    ],
+    [
+     "detail",
+     "hairless below",
+     "hairs along the midrib and in the vein corners below"
+    ],
+    [
+     "fruit",
+     "acorn stalk thin, 2.5-12 cm; cup covers a third or less",
+     "acorn stalk stiff, 1-3 (8) cm; cup covers half or more"
+    ],
+    [
+     "twig",
+     "hairless",
+     "thinly hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus petraea",
+   "b": "Quercus × trabutii",
+   "differences": [
+    [
+     "edge",
+     "even, shallow lobes",
+     "deeply cut, most lobes lobed again"
+    ],
+    [
+     "detail",
+     "hairs below only under a lens",
+     "short, dense grey felt below"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pyrenaica",
+   "b": "Quercus × trabutii",
+   "differences": [
+    [
+     "stalk",
+     "densely hairy",
+     "downy, often bare by autumn"
+    ],
+    [
+     "detail",
+     "star hairs above, thick whitish felt below",
+     "almost hairless above, short grey felt below"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pyrenaica",
+   "b": "Quercus pauciradiata",
+   "differences": [
+    [
+     "shape",
+     "7-20 cm",
+     "7-11 cm"
+    ],
+    [
+     "detail",
+     "thick, velvety, dense felt below",
+     "thin, papery; blue-green below with thin hair"
+    ],
+    [
+     "fruit",
+     "acorns well formed",
+     "acorns misshapen, mostly empty"
+    ],
+    [
+     "habit",
+     "comes into leaf late",
+     "comes into leaf three weeks earlier"
+    ],
+    [
+     "place",
+     "widespread in western Spain",
+     "only a small area in north-eastern León"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pubescens",
+   "b": "Quercus × firmurensis",
+   "differences": [
+    [
+     "detail",
+     "turns brown in autumn; soft down below",
+     "leathery, stays on through winter; dense felt below"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus frainetto",
+   "b": "Quercus macranthera",
+   "differences": [
+    [
+     "edge",
+     "cut half to three quarters of the way; many lobes lobed again",
+     "shallow, simple, even lobes"
+    ],
+    [
+     "stalk",
+     "2-10 mm",
+     "1-2 cm, thickly downy"
+    ],
+    [
+     "detail",
+     "ear lobes at the base",
+     "wedge-shaped base, no ear lobes"
+    ],
+    [
+     "twig",
+     "soon hairless",
+     "stout and furry even in the second year"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus frainetto",
+   "b": "Quercus dentata",
+   "differences": [
+    [
+     "edge",
+     "6-10 deep lobes a side, many lobed again",
+     "5-9 big, shallow, simple lobes a side"
+    ],
+    [
+     "detail",
+     "soft above",
+     "rough above"
+    ],
+    [
+     "fruit",
+     "cup with short, broad scales",
+     "cup with long, narrow, bent-back scales"
+    ],
+    [
+     "twig",
+     "soon hairless",
+     "stout, densely downy"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus dentata",
+   "b": "Quercus mongolica",
+   "differences": [
+    [
+     "shape",
+     "15-30 cm or more",
+     "6-20 cm"
+    ],
+    [
+     "detail",
+     "rough above, downy below",
+     "hairless but for the veins below; ear lobes at the base"
+    ],
+    [
+     "fruit",
+     "cup with long, bent-back scales",
+     "cup with short, bumpy scales"
+    ],
+    [
+     "twig",
+     "stout, densely downy",
+     "hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus robur",
+   "b": "Quercus mongolica",
+   "differences": [
+    [
+     "edge",
+     "3-7 rounded lobes a side",
+     "5-15 coarse, blunt or triangular teeth a side"
+    ],
+    [
+     "fruit",
+     "acorns on a long, thin stalk; thin cup",
+     "acorns on a very short stalk; thick cup with bumpy scales"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus cerris",
+   "b": "Quercus pubescens",
+   "differences": [
+    [
+     "shape",
+     "long and narrow, 5-15 cm",
+     "widest above the middle, 4-10 cm"
+    ],
+    [
+     "edge",
+     "angular lobes with a small hard point",
+     "lobes without a hard point"
+    ],
+    [
+     "detail",
+     "rough above",
+     "not rough; soft grey down below"
+    ],
+    [
+     "fruit",
+     "cup like a mossy ball of long curling scales",
+     "cup with small flat scales"
+    ],
+    [
+     "bark",
+     "reddish or orange in the cracks",
+     "grey throughout"
+    ],
+    [
+     "bud",
+     "surrounded by long thread-like whiskers",
+     "no whiskers"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus cerris",
+   "b": "Quercus robur",
+   "differences": [
+    [
+     "edge",
+     "angular lobes with a small hard point",
+     "rounded lobes without points"
+    ],
+    [
+     "stalk",
+     "0.3-2.5 cm, downy",
+     "2-7 mm, hairless"
+    ],
+    [
+     "detail",
+     "rough above; no ear lobes",
+     "smooth; ear lobes at the base"
+    ],
+    [
+     "fruit",
+     "stalkless mossy cup",
+     "acorns on a long, thin stalk; smooth cup"
+    ],
+    [
+     "bark",
+     "reddish or orange in the cracks",
+     "grey-brown in the cracks"
+    ],
+    [
+     "bud",
+     "with long thread-like whiskers",
+     "no whiskers"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus cerris",
+   "b": "Quercus × hispanica",
+   "differences": [
+    [
+     "shape",
+     "5-15 cm, deeply to shallowly lobed",
+     "up to 12 cm, only shallowly lobed"
+    ],
+    [
+     "detail",
+     "falls in autumn; thin down below that partly wears off",
+     "leathery and glossy, stays on through winter; lasting grey-white felt below"
+    ],
+    [
+     "bark",
+     "very hard ridges, never corky",
+     "often a little to very corky"
+    ],
+    [
+     "bud",
+     "long whiskers",
+     "shorter whiskers"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus suber",
+   "b": "Quercus × hispanica",
+   "differences": [
+    [
+     "shape",
+     "3-7 cm, not lobed",
+     "up to 12 cm, shallowly lobed"
+    ],
+    [
+     "edge",
+     "few low teeth",
+     "triangular teeth or lobes with pointed tips"
+    ],
+    [
+     "detail",
+     "evergreen",
+     "falls in late winter or as the new leaves open"
+    ],
+    [
+     "bark",
+     "thick, soft cork",
+     "from hard and ridged to corky"
+    ],
+    [
+     "bud",
+     "no whiskers",
+     "some thread-like whiskers"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus × hispanica",
+   "b": "Quercus × turneri",
+   "differences": [
+    [
+     "edge",
+     "triangular teeth or lobes with pointed tips",
+     "4-6 rounded or blunt lobes a side, mostly in the outer half"
+    ],
+    [
+     "stalk",
+     "about 1 cm",
+     "4-8 mm"
+    ],
+    [
+     "detail",
+     "grey-white felt below",
+     "down below only on the midrib and veins"
+    ],
+    [
+     "fruit",
+     "stalkless or short-stalked, bristly cup",
+     "cup with flat scales, on a stalk of 2.5-7 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus cerris",
+   "b": "Quercus trojana",
+   "differences": [
+    [
+     "shape",
+     "5-15 cm, lobed",
+     "3-10 cm, not lobed"
+    ],
+    [
+     "edge",
+     "uneven, angular lobes",
+     "regular small teeth bent forward"
+    ],
+    [
+     "stalk",
+     "0.3-2.5 cm",
+     "2-8 mm"
+    ],
+    [
+     "detail",
+     "rough and dull above",
+     "leathery, glossy and almost hairless"
+    ],
+    [
+     "bud",
+     "long whiskers",
+     "no long whiskers"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus cerris",
+   "b": "Quercus ithaburensis",
+   "differences": [
+    [
+     "shape",
+     "long and narrow",
+     "egg-shaped to oblong, broad base"
+    ],
+    [
+     "edge",
+     "deep or shallow uneven lobes",
+     "5-9 broad, triangular teeth a side with a bristle or hard point"
+    ],
+    [
+     "detail",
+     "thin down below",
+     "dense grey-green down below"
+    ],
+    [
+     "fruit",
+     "cup with thin, curling scales",
+     "cup with thick, woody, spreading scales"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus cerris",
+   "b": "Quercus castaneifolia",
+   "differences": [
+    [
+     "shape",
+     "lobed",
+     "not lobed, like a sweet chestnut leaf"
+    ],
+    [
+     "edge",
+     "uneven lobes",
+     "8-14 regular, triangular teeth a side"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus trojana",
+   "b": "Quercus ithaburensis",
+   "differences": [
+    [
+     "shape",
+     "3-10 cm, narrow",
+     "4-14 cm, broader"
+    ],
+    [
+     "edge",
+     "many small teeth",
+     "5-9 broad, triangular teeth or lobes a side"
+    ],
+    [
+     "stalk",
+     "2-8 mm",
+     "1-3.5 cm"
+    ],
+    [
+     "detail",
+     "glossy and almost hairless",
+     "dull; dense grey-green down below"
+    ],
+    [
+     "fruit",
+     "cup scales thin",
+     "cup scales thick and woody"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus trojana",
+   "b": "Quercus libani",
+   "differences": [
+    [
+     "shape",
+     "3-10 cm",
+     "5-15 cm, long and narrow"
+    ],
+    [
+     "edge",
+     "teeth with a short point",
+     "teeth with a bristle of 2-4 mm"
+    ],
+    [
+     "stalk",
+     "2-8 mm",
+     "0.6-2 cm, slender"
+    ],
+    [
+     "place",
+     "Apulia, Balkans, Turkey",
+     "Turkey and the Near East; planted in parks"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus castaneifolia",
+   "b": "Quercus libani",
+   "differences": [
+    [
+     "edge",
+     "large triangular teeth with a short hard point",
+     "teeth ending in a bristle of 2-4 mm"
+    ],
+    [
+     "stalk",
+     "1-4 cm",
+     "0.6-2 cm"
+    ],
+    [
+     "detail",
+     "greyish down below",
+     "almost hairless below"
+    ],
+    [
+     "fruit",
+     "cup with long, bent-back scales",
+     "thick cup, scales mostly pressed flat"
+    ],
+    [
+     "bud",
+     "with lasting whiskers",
+     "without whiskers"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus castaneifolia",
+   "b": "Quercus afares",
+   "differences": [
+    [
+     "shape",
+     "7-20 cm",
+     "6-14 cm"
+    ],
+    [
+     "stalk",
+     "1-4 cm",
+     "0.5-1 cm"
+    ],
+    [
+     "fruit",
+     "acorn 2-4 cm; cup covers a third to a half",
+     "acorn 3.5-4.5 cm; cup covers about a third"
+    ],
+    [
+     "place",
+     "Caspian forests; planted in parks",
+     "Algeria and Tunisia"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus ithaburensis",
+   "b": "Quercus brantii",
+   "differences": [
+    [
+     "edge",
+     "5-9 uneven, broad teeth or lobes a side",
+     "5-14 very regular, saw-like teeth a side"
+    ],
+    [
+     "fruit",
+     "cup scales thick, broad and woody",
+     "cup scales narrow, the upper ones curled"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus acutissima",
+   "b": "Quercus variabilis",
+   "differences": [
+    [
+     "detail",
+     "green below, almost hairless",
+     "whitish-grey velvety felt below"
+    ],
+    [
+     "bark",
+     "hard, deeply ridged",
+     "thick and corky"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus acutissima",
+   "b": "Quercus libani",
+   "differences": [
+    [
+     "shape",
+     "8-20 cm",
+     "5-15 cm"
+    ],
+    [
+     "fruit",
+     "cup with long, slender, curling scales",
+     "thick cup, scales mostly pressed flat"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus acutissima",
+   "b": "Castanea sativa",
+   "differences": [
+    [
+     "edge",
+     "teeth end in a thin, pale bristle up to 4 mm long",
+     "large, coarse teeth, each ending in a green point"
+    ],
+    [
+     "fruit",
+     "acorn in a shaggy cup",
+     "shiny nuts in a prickly bur"
+    ],
+    [
+     "flower",
+     "hanging male catkins in spring",
+     "long, upright, creamy catkins in summer"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus suber",
+   "b": "Quercus variabilis",
+   "differences": [
+    [
+     "shape",
+     "3-7 cm, oval",
+     "8-20 cm, like a sweet chestnut leaf"
+    ],
+    [
+     "edge",
+     "few low teeth",
+     "9-22 teeth a side, each with a bristle"
+    ],
+    [
+     "detail",
+     "evergreen",
+     "falls in autumn"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus faginea",
+   "b": "Quercus canariensis",
+   "differences": [
+    [
+     "shape",
+     "3-8 (11) cm",
+     "8-15 (20) cm"
+    ],
+    [
+     "edge",
+     "sharp teeth with a tiny hard point",
+     "7-14 low, blunt teeth or shallow lobes a side"
+    ],
+    [
+     "stalk",
+     "0.5-1.4 cm, hairy",
+     "1-3 cm, soon hairless"
+    ],
+    [
+     "detail",
+     "short yellowish or grey felt below",
+     "bluish below; loose brown wool only along the midrib"
+    ],
+    [
+     "bark",
+     "grey, in roughly rectangular plates",
+     "blackish, thick, deeply cracked"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus faginea",
+   "b": "Quercus pubescens",
+   "differences": [
+    [
+     "shape",
+     "toothed, not lobed",
+     "lobed"
+    ],
+    [
+     "edge",
+     "5-12 teeth a side with a tiny hard point",
+     "4-8 lobes a side without hard points"
+    ],
+    [
+     "detail",
+     "leathery, half green until spring",
+     "not leathery, brown in autumn"
+    ],
+    [
+     "bark",
+     "roughly rectangular plates",
+     "deep furrows, short rough blocks"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus faginea",
+   "b": "Quercus ilex",
+   "differences": [
+    [
+     "edge",
+     "evenly toothed",
+     "smooth, or with spiny teeth"
+    ],
+    [
+     "detail",
+     "grey-green; half the leaves fall, the rest in spring",
+     "evergreen, blackish green above"
+    ],
+    [
+     "bark",
+     "grey or brown, rectangular plates",
+     "blackish, small, thin, square plates"
+    ],
+    [
+     "habit",
+     "open, lighter crown, often with round galls",
+     "dense dark crown"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus faginea",
+   "b": "Quercus alpestris",
+   "differences": [
+    [
+     "shape",
+     "3-8 (11) cm",
+     "1-5.5 cm"
+    ],
+    [
+     "edge",
+     "regular, sharp teeth",
+     "broad, widely spaced, irregular teeth, sometimes almost gone"
+    ],
+    [
+     "detail",
+     "side veins straight and parallel",
+     "side veins wavy and unevenly spaced"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus faginea",
+   "b": "Quercus infectoria",
+   "differences": [
+    [
+     "edge",
+     "regular, usually sharp teeth",
+     "4-9 low, blunt teeth or waves a side"
+    ],
+    [
+     "detail",
+     "short felt below",
+     "green and almost hairless below"
+    ],
+    [
+     "place",
+     "Spain and Portugal",
+     "Cyprus, Greece, Turkey"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus faginea",
+   "b": "Quercus × cerrioides",
+   "differences": [
+    [
+     "shape",
+     "3-8 (11) cm, toothed",
+     "4-10 cm, slightly lobed"
+    ],
+    [
+     "edge",
+     "sharp teeth",
+     "broad, triangular lobes with a small hard point"
+    ],
+    [
+     "detail",
+     "even felt below",
+     "thin felt below, with large tufts in the vein corners"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pubescens",
+   "b": "Quercus × cerrioides",
+   "differences": [
+    [
+     "edge",
+     "lobes without a hard point",
+     "regular, triangular lobes, usually with a small hard point"
+    ],
+    [
+     "detail",
+     "dull, brown in autumn",
+     "leathery and glossy, stays on through winter"
+    ],
+    [
+     "place",
+     "southern and central Europe",
+     "Catalonia and nearby"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus faginea",
+   "b": "Quercus × subpyrenaica",
+   "differences": [
+    [
+     "shape",
+     "toothed, not lobed",
+     "lobed"
+    ],
+    [
+     "edge",
+     "even teeth with a tiny hard point",
+     "lobes of variable depth, often with small extra lobes"
+    ],
+    [
+     "fruit",
+     "acorns well formed",
+     "acorns poorly developed"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus faginea",
+   "b": "Quercus × numantina",
+   "differences": [
+    [
+     "shape",
+     "toothed, not lobed",
+     "lobed, 1.5-3.5 cm wide"
+    ],
+    [
+     "edge",
+     "even teeth",
+     "bays reach a third to half of the way to the midrib"
+    ],
+    [
+     "stalk",
+     "hairy",
+     "reddish, felted"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus faginea",
+   "b": "Quercus × senneniana",
+   "differences": [
+    [
+     "shape",
+     "3-8 (11) cm",
+     "1.5-5.5 cm"
+    ],
+    [
+     "edge",
+     "5-12 even, sharp teeth a side",
+     "few low, broad teeth, sometimes none"
+    ],
+    [
+     "detail",
+     "side veins plain to see below",
+     "side veins hidden by felt; very leathery"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus rotundifolia",
+   "b": "Quercus × senneniana",
+   "differences": [
+    [
+     "edge",
+     "smooth or spiny",
+     "few low, broad teeth"
+    ],
+    [
+     "detail",
+     "grey-green above, whitish or blue-grey felt below",
+     "shiny above, yellowish-grey felt below; part of the leaves fall"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus faginea",
+   "b": "Quercus × tlemcenensis",
+   "differences": [
+    [
+     "edge",
+     "sharp teeth with a hard point",
+     "low, broad, mostly blunt teeth"
+    ],
+    [
+     "detail",
+     "even short felt below",
+     "whitish felt below, often with loose wool along the midrib"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus canariensis",
+   "b": "Quercus × tlemcenensis",
+   "differences": [
+    [
+     "shape",
+     "8-15 (20) cm",
+     "4-8 cm or more"
+    ],
+    [
+     "stalk",
+     "1-3 cm",
+     "0.5-1.4 cm"
+    ],
+    [
+     "detail",
+     "bluish and hairless below but for wool along the midrib",
+     "whitish felt all over the underside"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus canariensis",
+   "b": "Quercus × welwitschii",
+   "differences": [
+    [
+     "edge",
+     "low, blunt teeth or shallow lobes",
+     "narrow lobes with small lobes on them"
+    ],
+    [
+     "detail",
+     "hairless below but for wool along the midrib",
+     "dense greyish felt below"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pyrenaica",
+   "b": "Quercus × welwitschii",
+   "differences": [
+    [
+     "edge",
+     "long lobes, cut half to three quarters of the way",
+     "lobes cut about a third of the way"
+    ],
+    [
+     "stalk",
+     "densely hairy",
+     "reddish, thinly hairy"
+    ],
+    [
+     "detail",
+     "rough or velvety above, thick felt below",
+     "shiny above; 9-10 pairs of parallel side veins"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus canariensis",
+   "b": "Castanea sativa",
+   "differences": [
+    [
+     "shape",
+     "widest above the middle, blunt",
+     "long, tapering to a point, 10-30 cm"
+    ],
+    [
+     "edge",
+     "low, blunt teeth",
+     "coarse, sharply pointed teeth"
+    ],
+    [
+     "detail",
+     "bluish below, with brown wool along the midrib",
+     "green below"
+    ],
+    [
+     "fruit",
+     "acorn in a cup",
+     "shiny nuts in a prickly bur"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus canariensis",
+   "b": "Quercus montana",
+   "differences": [
+    [
+     "detail",
+     "bluish below, with brown wool along the midrib",
+     "green below, almost hairless"
+    ],
+    [
+     "fruit",
+     "cup scales free, bulging",
+     "cup scales grown together except at the tips"
+    ],
+    [
+     "place",
+     "Spain, Portugal, North Africa; planted in parks",
+     "North America; rare in collections"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus ilex",
+   "b": "Quercus rotundifolia",
+   "differences": [
+    [
+     "shape",
+     "lance-shaped to oval, pointed, 4-12 cm",
+     "rounded to oblong, blunt with a tiny point, 1.2-6.5 cm"
+    ],
+    [
+     "stalk",
+     "0.4-2 cm",
+     "2-12 mm"
+    ],
+    [
+     "detail",
+     "blackish green and shiny above; 7-14 pairs of side veins",
+     "grey-green above; 5-8 pairs of side veins; whiter felt below"
+    ],
+    [
+     "fruit",
+     "acorn 1.5-3.5 cm",
+     "acorn 4-5 cm"
+    ],
+    [
+     "habit",
+     "dense, dark dome",
+     "rounded, grey-green crown"
+    ],
+    [
+     "place",
+     "coasts and hills from Catalonia to Turkey; planted in parks",
+     "Spain, Portugal, North Africa"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus ilex",
+   "b": "Quercus suber",
+   "differences": [
+    [
+     "shape",
+     "4-12 cm, pointed",
+     "3-7 cm, oval, often domed"
+    ],
+    [
+     "detail",
+     "midrib straight; 7-14 pairs of side veins",
+     "midrib slightly crooked; 4-7 pairs of side veins at a narrow angle"
+    ],
+    [
+     "fruit",
+     "cup scales short, pressed flat",
+     "upper cup scales long, loose and grey"
+    ],
+    [
+     "bark",
+     "blackish, hard, small square plates",
+     "thick, soft cork; red-brown where it was taken"
+    ],
+    [
+     "habit",
+     "dense, dark dome",
+     "open, irregular, lighter crown"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus rotundifolia",
+   "b": "Quercus suber",
+   "differences": [
+    [
+     "shape",
+     "rounded, blunt",
+     "oval to egg-shaped, often domed"
+    ],
+    [
+     "edge",
+     "smooth or spiny",
+     "few low, widely spaced teeth"
+    ],
+    [
+     "stalk",
+     "2-12 mm",
+     "0.6-2 cm"
+    ],
+    [
+     "detail",
+     "grey-green and dull above; midrib straight",
+     "dark and shiny above; midrib slightly crooked"
+    ],
+    [
+     "fruit",
+     "cup scales short, pressed flat",
+     "upper cup scales long and loose"
+    ],
+    [
+     "bark",
+     "hard, small square plates",
+     "thick, soft cork"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus ilex",
+   "b": "Quercus coccifera",
+   "differences": [
+    [
+     "shape",
+     "4-12 cm",
+     "1-5 cm"
+    ],
+    [
+     "edge",
+     "smooth on old branches; spiny on low shoots",
+     "wavy, 4-8 stiff, sharp spines a side"
+    ],
+    [
+     "stalk",
+     "0.4-2 cm, hairy",
+     "1-5 mm, hairless"
+    ],
+    [
+     "detail",
+     "grey to tawny felt below",
+     "green, shiny and hairless below"
+    ],
+    [
+     "fruit",
+     "cup with flat, soft scales",
+     "cup with stiff, prickly scales"
+    ],
+    [
+     "bark",
+     "small square plates",
+     "smooth and grey for long"
+    ],
+    [
+     "habit",
+     "tree",
+     "usually a dense, low bush"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus rotundifolia",
+   "b": "Quercus coccifera",
+   "differences": [
+    [
+     "edge",
+     "smooth or spiny, flat",
+     "wavy, with stiff spines"
+    ],
+    [
+     "detail",
+     "thick whitish felt below",
+     "green and hairless below"
+    ],
+    [
+     "fruit",
+     "cup scales flat",
+     "cup scales stiff and prickly"
+    ],
+    [
+     "bark",
+     "small square plates",
+     "smooth and grey for long"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus coccifera",
+   "b": "Quercus pseudococcifera",
+   "differences": [
+    [
+     "shape",
+     "1-5 cm, oval to oblong",
+     "larger, lance-shaped to oblong"
+    ],
+    [
+     "edge",
+     "wavy, stiff spines",
+     "flat, smooth or small teeth"
+    ],
+    [
+     "fruit",
+     "cup scales spreading and prickly",
+     "cup deep, scales long and flat, almost hiding the acorn"
+    ],
+    [
+     "habit",
+     "usually a low bush",
+     "tree up to 15 m"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus coccifera",
+   "b": "Ilex aquifolium",
+   "differences": [
+    [
+     "shape",
+     "1-5 cm",
+     "5-12 cm"
+    ],
+    [
+     "stalk",
+     "1-5 mm",
+     "about 1 cm"
+    ],
+    [
+     "detail",
+     "stiff but thin",
+     "thick, waxy"
+    ],
+    [
+     "fruit",
+     "acorn in a prickly cup",
+     "red berries"
+    ],
+    [
+     "place",
+     "dry, sunny Mediterranean scrub",
+     "moist woods and gardens"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus ilex",
+   "b": "Ilex aquifolium",
+   "differences": [
+    [
+     "edge",
+     "spiny only on young plants and low shoots, spines small",
+     "large, strong spines pointing up and down; old branches smooth"
+    ],
+    [
+     "detail",
+     "grey to tawny felt below",
+     "hairless and pale green below"
+    ],
+    [
+     "fruit",
+     "acorn",
+     "red berries"
+    ],
+    [
+     "bark",
+     "blackish, small square plates",
+     "smooth, pale grey"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus ilex",
+   "b": "Phillyrea latifolia",
+   "differences": [
+    [
+     "shape",
+     "leaves set singly along the twig, 4-12 cm",
+     "leaves in opposite pairs, 2-6 cm"
+    ],
+    [
+     "detail",
+     "grey to tawny felt below",
+     "green and hairless below"
+    ],
+    [
+     "fruit",
+     "acorn",
+     "small, round, blue-black fruit"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus coccifera",
+   "b": "Quercus × auzendei",
+   "differences": [
+    [
+     "edge",
+     "stiff, sharp spines",
+     "small spiny teeth"
+    ],
+    [
+     "detail",
+     "green and hairless below",
+     "blue-grey felt below"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus ilex",
+   "b": "Quercus × auzendei",
+   "differences": [
+    [
+     "shape",
+     "4-12 cm",
+     "1.5-2.5 cm"
+    ],
+    [
+     "edge",
+     "flat, smooth on old branches",
+     "wavy, with small spiny teeth"
+    ],
+    [
+     "fruit",
+     "cup scales flat",
+     "cup scales long and pointed"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus rotundifolia",
+   "b": "Quercus × eborense",
+   "differences": [
+    [
+     "detail",
+     "thick, lasting whitish felt below",
+     "light green below, with thin grey felt that wears off"
+    ],
+    [
+     "fruit",
+     "cup scales flat",
+     "cup scales thick, the upper ones sometimes free"
+    ],
+    [
+     "habit",
+     "tree",
+     "shrub up to 3 m"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus coccifera",
+   "b": "Quercus × eborense",
+   "differences": [
+    [
+     "edge",
+     "always wavy and spiny",
+     "smooth or spiny"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "downy"
+    ],
+    [
+     "detail",
+     "hairless below",
+     "thin grey felt below, at least when young"
+    ],
+    [
+     "fruit",
+     "ripe in the second year",
+     "ripe in the first year"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus rotundifolia",
+   "b": "Quercus × autumnalis",
+   "differences": [
+    [
+     "shape",
+     "rounded to oblong",
+     "lance-shaped to oblong"
+    ],
+    [
+     "stalk",
+     "2-12 mm",
+     "0.8-2 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus ilex",
+   "b": "Quercus × autumnalis",
+   "differences": [
+    [
+     "shape",
+     "4-12 cm, pointed",
+     "2-5 cm, blunt"
+    ],
+    [
+     "detail",
+     "7-14 pairs of side veins",
+     "5-9 pairs of side veins"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus suber",
+   "b": "Quercus × morisii",
+   "differences": [
+    [
+     "shape",
+     "oval, often domed",
+     "oval to lance-shaped, pointed"
+    ],
+    [
+     "bark",
+     "thick, soft cork all over",
+     "hard, thin cork, only in patches"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus ilex",
+   "b": "Quercus × morisii",
+   "differences": [
+    [
+     "shape",
+     "4-12 cm",
+     "3-7.5 cm"
+    ],
+    [
+     "detail",
+     "blackish green above; 7-14 pairs of side veins",
+     "light green above; few, strong side veins"
+    ],
+    [
+     "fruit",
+     "cup scales flat",
+     "many silky cup scales with free tips"
+    ],
+    [
+     "bark",
+     "small square plates, not corky",
+     "partly corky"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus suber",
+   "b": "Quercus × avellaniformis",
+   "differences": [
+    [
+     "detail",
+     "short grey-white felt below; veins at a narrow angle",
+     "dense white felt below; veins at a wider angle"
+    ],
+    [
+     "fruit",
+     "acorn clearly longer than the cup",
+     "acorn hardly longer than the cup"
+    ],
+    [
+     "bark",
+     "thick, soft cork",
+     "only slightly corky"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus rotundifolia",
+   "b": "Quercus × avellaniformis",
+   "differences": [
+    [
+     "fruit",
+     "acorn 4-5 cm; all cup scales flat",
+     "acorn roundish, hardly longer than the cup; upper cup scales free"
+    ],
+    [
+     "bark",
+     "hard, small square plates",
+     "slightly corky"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus ilex",
+   "b": "Quercus × turneri",
+   "differences": [
+    [
+     "edge",
+     "smooth or with spiny teeth",
+     "4-6 rounded or blunt lobes a side, mostly in the outer half"
+    ],
+    [
+     "detail",
+     "evergreen; felt all over below",
+     "falls in late winter; down below only on the midrib and veins"
+    ],
+    [
+     "fruit",
+     "acorn stalk short",
+     "acorn stalk 2.5-7 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus ilex",
+   "b": "Quercus virginiana",
+   "differences": [
+    [
+     "shape",
+     "widest near or below the middle, pointed",
+     "widest above the middle, blunt"
+    ],
+    [
+     "detail",
+     "thick grey to tawny felt below",
+     "whitish below, hairs minute and close"
+    ],
+    [
+     "fruit",
+     "cup scales flat; acorn brown",
+     "acorn dark, on a stalk of 1-2 cm"
+    ],
+    [
+     "habit",
+     "dense dome",
+     "very wide crown on a short trunk"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus ilex",
+   "b": "Quercus agrifolia",
+   "differences": [
+    [
+     "shape",
+     "flat, longer than wide",
+     "strongly domed, oval to roundish"
+    ],
+    [
+     "detail",
+     "grey to tawny felt below",
+     "green below, small tufts of hair in the vein corners only"
+    ],
+    [
+     "fruit",
+     "acorn 1.5-3.5 cm, cup covers a third to a half",
+     "acorn long and pointed, cup with loose, thin scales"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus alnifolia",
+   "b": "Quercus coccifera",
+   "differences": [
+    [
+     "shape",
+     "round, 2-6 cm",
+     "oval to oblong, 1-5 cm"
+    ],
+    [
+     "edge",
+     "small teeth in the outer half",
+     "stiff, sharp spines all round"
+    ],
+    [
+     "detail",
+     "golden-yellow felt below",
+     "green and hairless below"
+    ],
+    [
+     "fruit",
+     "acorn widest near the tip, shallow cup",
+     "cup with stiff, prickly scales"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus alnifolia",
+   "b": "Quercus infectoria",
+   "differences": [
+    [
+     "shape",
+     "round, domed",
+     "oblong to oval"
+    ],
+    [
+     "detail",
+     "evergreen; golden-yellow felt below",
+     "half evergreen; green on both sides"
+    ],
+    [
+     "fruit",
+     "cup covers a quarter or less",
+     "cup covers a third"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus glauca",
+   "b": "Quercus myrsinifolia",
+   "differences": [
+    [
+     "shape",
+     "2-5.5 cm wide",
+     "narrower, 1.5-5 cm wide, long-pointed"
+    ],
+    [
+     "detail",
+     "blue-white below with silky hairs",
+     "pale green and hairless below"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus montana",
+   "b": "Quercus michauxii",
+   "differences": [
+    [
+     "stalk",
+     "1.2-3 cm, hairless",
+     "0.5-2 cm, downy"
+    ],
+    [
+     "detail",
+     "almost hairless below",
+     "velvety below"
+    ],
+    [
+     "fruit",
+     "cup scales grown together except at the tips",
+     "cup scales free to the base"
+    ],
+    [
+     "bark",
+     "almost black, thick, very deep furrows",
+     "light grey, thin and flaky"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus montana",
+   "b": "Quercus muehlenbergii",
+   "differences": [
+    [
+     "edge",
+     "rounded teeth",
+     "pointed teeth with a tiny gland"
+    ],
+    [
+     "detail",
+     "green below",
+     "whitish below"
+    ],
+    [
+     "bark",
+     "almost black, deep furrows",
+     "pale grey, thin and flaky"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus michauxii",
+   "b": "Quercus muehlenbergii",
+   "differences": [
+    [
+     "shape",
+     "10-23 cm, broad",
+     "6-12 cm or more, narrower"
+    ],
+    [
+     "edge",
+     "large, mostly blunt teeth",
+     "pointed teeth with a tiny gland"
+    ],
+    [
+     "detail",
+     "velvety below",
+     "hairs below only under a lens"
+    ],
+    [
+     "fruit",
+     "acorn 2.5-3.5 cm",
+     "acorn 1.5-3 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus muehlenbergii",
+   "b": "Quercus prinoides",
+   "differences": [
+    [
+     "edge",
+     "4-14 teeth a side",
+     "4-8 teeth a side"
+    ],
+    [
+     "detail",
+     "7-16 pairs of side veins",
+     "5-8 pairs of side veins"
+    ],
+    [
+     "habit",
+     "tree",
+     "low, suckering shrub"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus montana",
+   "b": "Quercus aliena",
+   "differences": [
+    [
+     "detail",
+     "almost hairless below",
+     "pale, fine close felt below"
+    ],
+    [
+     "bark",
+     "almost black, very deep furrows",
+     "not known to differ clearly; compare the leaf underside"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus aliena",
+   "b": "Quercus serrata",
+   "differences": [
+    [
+     "shape",
+     "widest above the middle, 5-11 cm wide",
+     "narrow, tapered at both ends, 2.5-6 cm wide"
+    ],
+    [
+     "edge",
+     "coarse, mostly blunt teeth",
+     "small teeth bent inwards, ending in a gland"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus alba",
+   "b": "Quercus macrocarpa",
+   "differences": [
+    [
+     "shape",
+     "evenly lobed along its length",
+     "a waist in the middle, very broad outer part"
+    ],
+    [
+     "detail",
+     "hairless below",
+     "fine pale felt below"
+    ],
+    [
+     "fruit",
+     "shallow cup covers a quarter",
+     "deep cup with a fringed rim covers half or more"
+    ],
+    [
+     "bark",
+     "loose, shaggy plates",
+     "rough, firm ridges"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus alba",
+   "b": "Quercus stellata",
+   "differences": [
+    [
+     "shape",
+     "evenly lobed",
+     "two big square lobes form a cross"
+    ],
+    [
+     "detail",
+     "smooth above, hairless below",
+     "rough above, dense star hairs below"
+    ],
+    [
+     "fruit",
+     "shallow cup with warty scales",
+     "cup with downy, flat scales covers a third"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus bicolor",
+   "b": "Quercus macrocarpa",
+   "differences": [
+    [
+     "shape",
+     "no waist",
+     "a waist in the middle, very broad outer part"
+    ],
+    [
+     "edge",
+     "shallow lobes or waves",
+     "lower lobes cut almost to the midrib"
+    ],
+    [
+     "fruit",
+     "acorns on a stalk of 2-7 cm; no fringe",
+     "acorn stalk short; cup rim fringed"
+    ],
+    [
+     "bark",
+     "loose, shaggy scales",
+     "firm ridges"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus lyrata",
+   "b": "Quercus macrocarpa",
+   "differences": [
+    [
+     "shape",
+     "narrow, 4-10 cm wide",
+     "very broad outer part"
+    ],
+    [
+     "fruit",
+     "scaly cup almost shuts in the acorn; no fringe",
+     "cup covers half or more, rim fringed with long threads"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus pontica",
+   "b": "Castanea sativa",
+   "differences": [
+    [
+     "shape",
+     "oval, 10-20 cm",
+     "long and narrow, 10-30 cm"
+    ],
+    [
+     "edge",
+     "many uneven, sharp teeth",
+     "one coarse tooth to each side vein"
+    ],
+    [
+     "fruit",
+     "acorn in a cup",
+     "shiny nuts in a prickly bur"
+    ],
+    [
+     "bud",
+     "very large, 1-1.5 cm",
+     "small"
+    ],
+    [
+     "habit",
+     "low tree or shrub",
+     "tall tree"
+    ]
+   ]
+  },
+  {
+   "a": "Quercus castanea",
+   "b": "Quercus ilex",
+   "differences": [
+    [
+     "edge",
+     "short teeth with a bristle, or one bristle at the tip",
+     "smooth, or spiny teeth without bristles"
+    ],
+    [
+     "detail",
+     "dull and rough above",
+     "shiny above"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaf lobed: its edge is cut into clear lobes, deep or shallow, at least on most leaves",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaf not lobed: its edge is smooth, toothed, spiny or only slightly scalloped",
+    "52"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Lobes end in fine, soft bristles, as thin as a hair and easy to see",
+    "3"
+   ],
+   [
+    "edge",
+    "Lobes are rounded, blunt or pointed, at most with a short, hard point, never with a hair-like bristle",
+    "15"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaf broadest at the end, with 2-5 shallow lobes there, and narrowed to the base",
+    "4"
+   ],
+   [
+    "shape",
+    "Leaf lobed along both sides, oval or oblong in outline",
+    "5"
+   ]
+  ],
+  "4": [
+   [
+    "detail",
+    "Rusty or scurfy hairs below; leaf often nearly as wide as long",
+    [
+     "Quercus marilandica"
+    ]
+   ],
+   [
+    "detail",
+    "Hairless below but for small tufts in the vein corners; leaf about twice as long as wide",
+    [
+     "Quercus nigra"
+    ]
+   ]
+  ],
+  "5": [
+   [
+    "shape",
+    "Leaf long and narrow, with a few shallow lobes; some leaves on the same tree have no lobes at all",
+    [
+     "Quercus × heterophylla"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf broad, all leaves clearly lobed",
+    "6"
+   ]
+  ],
+  "6": [
+   [
+    "detail",
+    "Whole underside covered with lasting white, grey or tawny down",
+    "7"
+   ],
+   [
+    "detail",
+    "Underside green or yellowish, hairless, or with tufts in the vein corners or scurf that rubs off",
+    "8"
+   ]
+  ],
+  "7": [
+   [
+    "shape",
+    "Leaf small, 5-12 cm, with 3-7 short, triangular lobes; shrub or small tree",
+    [
+     "Quercus ilicifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf 10-30 cm, end lobe long and narrow, base rounded like a bell",
+    [
+     "Quercus falcata"
+    ]
+   ]
+  ],
+  "8": [
+   [
+    "edge",
+    "Lobes cut less than halfway to the midrib",
+    "9"
+   ],
+   [
+    "edge",
+    "Lobes cut more than halfway to the midrib",
+    "10"
+   ]
+  ],
+  "9": [
+   [
+    "detail",
+    "Dull green above, pale and nearly hairless below; leaf stalk often red",
+    [
+     "Quercus rubra"
+    ]
+   ],
+   [
+    "detail",
+    "Glossy above, yellowish or coppery below with scurf that rubs off; leaf stalk stout and yellow",
+    [
+     "Quercus velutina"
+    ]
+   ]
+  ],
+  "10": [
+   [
+    "stalk",
+    "Leaf stalk under 2 cm; small leaf with 3-7 triangular lobes",
+    [
+     "Quercus georgiana"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk 2 cm or longer",
+    "11"
+   ]
+  ],
+  "11": [
+   [
+    "detail",
+    "Large, clear tufts of brownish hair in the vein corners below",
+    "12"
+   ],
+   [
+    "detail",
+    "No tufts in the vein corners below, or only minute ones",
+    "14"
+   ]
+  ],
+  "12": [
+   [
+    "fruit",
+    "Acorn almost round, 1-1.6 cm, in a thin, flat saucer; 5-7 narrow leaf lobes",
+    [
+     "Quercus palustris"
+    ]
+   ],
+   [
+    "fruit",
+    "Acorn longer than wide, 1.5-3 cm; 5-11 leaf lobes",
+    "13"
+   ]
+  ],
+  "13": [
+   [
+    "fruit",
+    "Cup a thick, flat saucer; leaf lobes widen and split at the end; buds grey",
+    [
+     "Quercus shumardii"
+    ]
+   ],
+   [
+    "fruit",
+    "Cup deeper, with a narrow, stalk-like foot; leaf lobes often set alternately",
+    [
+     "Quercus texana"
+    ]
+   ]
+  ],
+  "14": [
+   [
+    "detail",
+    "Leaf glossy and hairless on both sides; bays round like a C; buds hairy only in the upper half",
+    [
+     "Quercus coccinea"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf yellowish or coppery below, with scurf at least along the veins; large buds felted all over",
+    [
+     "Quercus velutina"
+    ]
+   ]
+  ],
+  "15": [
+   [
+    "edge",
+    "Lobes angular, each ending in a small, hard point",
+    "16"
+   ],
+   [
+    "edge",
+    "Lobes rounded, blunt or slightly pointed, without a hard point",
+    "19"
+   ]
+  ],
+  "16": [
+   [
+    "detail",
+    "Dense, lasting grey felt or down covers the whole underside",
+    "17"
+   ],
+   [
+    "detail",
+    "Thin down below that partly wears off, or hair mostly in tufts in the vein corners",
+    "18"
+   ]
+  ],
+  "17": [
+   [
+    "detail",
+    "Leaf dull and finely hairy above; huge acorn cups with thick, woody, spreading scales",
+    [
+     "Quercus ithaburensis"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf glossy dark green above, stays on through winter; cup scales slender; bark often corky",
+    [
+     "Quercus × hispanica"
+    ]
+   ]
+  ],
+  "18": [
+   [
+    "edge",
+    "Lobes uneven, bays shallow to very deep; leaf rough above; long thread-like whiskers around the buds",
+    [
+     "Quercus cerris"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes regular, broad and shallow; leaf glossy above; no whiskers around the buds",
+    [
+     "Quercus × cerrioides"
+    ]
+   ]
+  ],
+  "19": [
+   [
+    "stalk",
+    "Leaf stalk under 1 cm, and two small ear-shaped lobes at the leaf base, beside or over the stalk",
+    "20"
+   ],
+   [
+    "stalk",
+    "Leaf stalk longer than 1 cm, or no ear-shaped lobes at the leaf base",
+    "26"
+   ]
+  ],
+  "20": [
+   [
+    "edge",
+    "6-10 lobes a side, many lobed again, cut half to three quarters of the way to the midrib; leaf 10-25 cm",
+    [
+     "Quercus frainetto"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes or teeth cut less than halfway to the midrib, or leaf smaller than 10 cm",
+    "21"
+   ]
+  ],
+  "21": [
+   [
+    "edge",
+    "5-15 coarse, blunt or triangular teeth or scallops a side; leaves crowded at the twig ends",
+    [
+     "Quercus mongolica"
+    ]
+   ],
+   [
+    "edge",
+    "3-8 clear, rounded lobes a side",
+    "22"
+   ]
+  ],
+  "22": [
+   [
+    "detail",
+    "Hairs plain to see along the veins below; young twigs hairy",
+    "23"
+   ],
+   [
+    "detail",
+    "Hairless below, or a few hairs under a lens; twigs hairless",
+    "24"
+   ]
+  ],
+  "23": [
+   [
+    "shape",
+    "Leaf 4-6 cm long, almost as wide; twigs blackish and felted",
+    [
+     "Quercus × kerneri"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf 6-13 cm long, about half as wide; twigs thinly hairy",
+    [
+     "Quercus × andegavensis"
+    ]
+   ]
+  ],
+  "24": [
+   [
+    "fruit",
+    "Acorn stalk about as long as the leaf stalk, 1-4 cm; a few hairs in the vein corners below",
+    [
+     "Quercus × rosacea"
+    ]
+   ],
+   [
+    "fruit",
+    "Acorns on a long, thin stalk, much longer than the leaf stalk",
+    "25"
+   ]
+  ],
+  "25": [
+   [
+    "fruit",
+    "Cup scales flat; leaf dull green, with clear ear lobes",
+    [
+     "Quercus robur"
+    ]
+   ],
+   [
+    "fruit",
+    "Cup 18-25 mm wide with free, pointed scales near the base; leaf thick and glossy (north-western Spain, Portugal)",
+    [
+     "Quercus orocantabrica"
+    ]
+   ]
+  ],
+  "26": [
+   [
+    "detail",
+    "Whole underside hairy or felted, even if thinly",
+    "27"
+   ],
+   [
+    "detail",
+    "Underside hairless, or with hairs only along the veins or in the vein corners",
+    "42"
+   ]
+  ],
+  "27": [
+   [
+    "shape",
+    "Leaf with a narrow waist or cross shape: outer lobes much larger than the lower ones",
+    "28"
+   ],
+   [
+    "shape",
+    "Leaf without a waist: the size of the lobes changes gradually",
+    "30"
+   ]
+  ],
+  "28": [
+   [
+    "edge",
+    "Two big, square outer lobes make the leaf look like a cross; rough above",
+    [
+     "Quercus stellata"
+    ]
+   ],
+   [
+    "edge",
+    "Outer part broad and only wavy or slightly lobed; not like a cross",
+    "29"
+   ]
+  ],
+  "29": [
+   [
+    "fruit",
+    "Cup rim fringed with long threads",
+    [
+     "Quercus macrocarpa"
+    ]
+   ],
+   [
+    "fruit",
+    "Cup without fringe, almost shutting in the acorn",
+    [
+     "Quercus lyrata"
+    ]
+   ]
+  ],
+  "30": [
+   [
+    "edge",
+    "Lobes shallow and simple; leaf large, mostly longer than 10 cm",
+    "31"
+   ],
+   [
+    "edge",
+    "Lobes clearly cut, or leaf mostly shorter than 10 cm",
+    "33"
+   ]
+  ],
+  "31": [
+   [
+    "fruit",
+    "Acorns on a long stalk of 2-7 cm; bark in loose, shaggy scales",
+    [
+     "Quercus bicolor"
+    ]
+   ],
+   [
+    "fruit",
+    "Acorns almost stalkless; shoots stout and thickly downy",
+    "32"
+   ]
+  ],
+  "32": [
+   [
+    "fruit",
+    "Cup with long, narrow, bent-back scales; leaf stalk mostly under 1 cm",
+    [
+     "Quercus dentata"
+    ]
+   ],
+   [
+    "fruit",
+    "Cup with short, upright, downy scales; leaf stalk 1-2 cm",
+    [
+     "Quercus macranthera"
+    ]
+   ]
+  ],
+  "33": [
+   [
+    "edge",
+    "Lobes cut half to three quarters of the way to the midrib",
+    "34"
+   ],
+   [
+    "edge",
+    "Lobes cut less than halfway to the midrib",
+    "36"
+   ]
+  ],
+  "34": [
+   [
+    "detail",
+    "Leaf rough or velvety above with star hairs, thick whitish felt below",
+    [
+     "Quercus pyrenaica"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf almost hairless above when grown, grey down or felt below",
+    "35"
+   ]
+  ],
+  "35": [
+   [
+    "shape",
+    "Leaf 8-15 cm long, most lobes lobed again",
+    [
+     "Quercus × trabutii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf 4-10 cm long, lobes mostly simple",
+    [
+     "Quercus pubescens"
+    ]
+   ]
+  ],
+  "36": [
+   [
+    "detail",
+    "9-10 pairs of parallel side veins; leaf shiny above, stalk reddish",
+    [
+     "Quercus × welwitschii"
+    ]
+   ],
+   [
+    "detail",
+    "4-8 pairs of side veins",
+    "37"
+   ]
+  ],
+  "37": [
+   [
+    "detail",
+    "Leaf leathery, stays on the tree through winter; dense felt below",
+    "38"
+   ],
+   [
+    "detail",
+    "Leaf not leathery, brown in autumn",
+    "39"
+   ]
+  ],
+  "38": [
+   [
+    "shape",
+    "Leaf 1.5-3.5 cm wide",
+    [
+     "Quercus × numantina"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf 3.5-5 cm wide",
+    [
+     "Quercus × firmurensis"
+    ]
+   ]
+  ],
+  "39": [
+   [
+    "detail",
+    "Leaf thin like paper, blue-green below with only thin hair; acorns misshapen (province of León, Spain)",
+    [
+     "Quercus pauciradiata"
+    ]
+   ],
+   [
+    "detail",
+    "Grey or grey-green down below",
+    "40"
+   ]
+  ],
+  "40": [
+   [
+    "stalk",
+    "Leaf stalk 1.5-3 cm, nearly hairless; leaf widest in the outer third",
+    [
+     "Quercus dalechampii"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk mostly under 1.5 cm, or clearly hairy",
+    "41"
+   ]
+  ],
+  "41": [
+   [
+    "fruit",
+    "3-8 acorns crowded on a stalk of 1-4 cm; cup covers only a quarter",
+    [
+     "Quercus congesta"
+    ]
+   ],
+   [
+    "fruit",
+    "1-4 acorns, stalkless or on a short stalk; cup covers a third to a half",
+    [
+     "Quercus pubescens",
+     "Quercus × subpyrenaica"
+    ]
+   ]
+  ],
+  "42": [
+   [
+    "stalk",
+    "Leaf stalk under 1 cm",
+    "43"
+   ],
+   [
+    "stalk",
+    "Leaf stalk 1 cm or longer",
+    "46"
+   ]
+  ],
+  "43": [
+   [
+    "edge",
+    "Edge smooth, wavy or with few weak lobes; pale, scaly bark",
+    [
+     "Quercus sinuata"
+    ]
+   ],
+   [
+    "edge",
+    "Edge with clear lobes",
+    "44"
+   ]
+  ],
+  "44": [
+   [
+    "shape",
+    "Leaf narrow, 2-4.5 cm wide, leathery and green until late winter, lobed mostly in the outer half",
+    [
+     "Quercus × turneri"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf broader, lobed along its whole length",
+    "45"
+   ]
+  ],
+  "45": [
+   [
+    "fruit",
+    "Acorns on a stiff stalk of 1-8 cm; cup covers half or more",
+    [
+     "Quercus × andegavensis"
+    ]
+   ],
+   [
+    "fruit",
+    "Acorns on a downy stalk under 1 cm, often failing",
+    [
+     "Quercus × streimii"
+    ]
+   ]
+  ],
+  "46": [
+   [
+    "edge",
+    "Very shallow, even lobes or blunt teeth; side veins straight and parallel, none running to a bay",
+    "47"
+   ],
+   [
+    "edge",
+    "Clear lobes; side veins not all straight and parallel",
+    "48"
+   ]
+  ],
+  "47": [
+   [
+    "detail",
+    "Bluish below, with loose tufts of brown wool along the midrib; acorns almost stalkless",
+    [
+     "Quercus canariensis"
+    ]
+   ],
+   [
+    "detail",
+    "No brown wool; leaf base lopsided, slightly heart-shaped; acorns on a stalk of 3-8 cm",
+    [
+     "Quercus hartwissiana"
+    ]
+   ]
+  ],
+  "48": [
+   [
+    "bark",
+    "Bark pale grey, in loose, shaggy plates; leaf whitish and hairless below",
+    [
+     "Quercus alba"
+    ]
+   ],
+   [
+    "bark",
+    "Bark grey-brown to dark, cracked into firm ridges",
+    "49"
+   ]
+  ],
+  "49": [
+   [
+    "detail",
+    "Soft hairs left along the midrib below; young twigs downy",
+    [
+     "Quercus × streimii",
+     "Quercus pubescens"
+    ]
+   ],
+   [
+    "detail",
+    "Hairs below only tiny, under a lens; twigs hairless",
+    "50"
+   ]
+  ],
+  "50": [
+   [
+    "fruit",
+    "Acorns on a clear stalk of about 1-4 cm; lobes a little uneven, leaf base sometimes with small ear lobes",
+    [
+     "Quercus × rosacea"
+    ]
+   ],
+   [
+    "fruit",
+    "Acorns sit on the twig or on a stalk under 1 cm",
+    "51"
+   ]
+  ],
+  "51": [
+   [
+    "edge",
+    "Lobes even, rounded, fairly shallow; cup scales small and flat",
+    [
+     "Quercus petraea"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes uneven, rather narrow and pointed; cup scales swollen like warts",
+    [
+     "Quercus aurea",
+     "Quercus dalechampii"
+    ]
+   ]
+  ],
+  "52": [
+   [
+    "detail",
+    "Evergreen: leaves stiff and leathery, green all winter; older twigs still carry last year's leaves",
+    "53"
+   ],
+   [
+    "detail",
+    "Not evergreen: only this year's leaves on the tree; they fall in autumn, winter or early spring",
+    "70"
+   ]
+  ],
+  "53": [
+   [
+    "shape",
+    "Leaf drawn out into a long, fine tip, with small teeth only in the outer half; cups made of rings",
+    "54"
+   ],
+   [
+    "shape",
+    "Leaf blunt or with a short tip; cups with scales",
+    "55"
+   ]
+  ],
+  "54": [
+   [
+    "detail",
+    "Blue-white below, with silky hairs lying flat",
+    [
+     "Quercus glauca"
+    ]
+   ],
+   [
+    "detail",
+    "Pale green and hairless below",
+    [
+     "Quercus myrsinifolia"
+    ]
+   ]
+  ],
+  "55": [
+   [
+    "detail",
+    "Green and hairless below, or with small tufts of hair in the vein corners only",
+    "56"
+   ],
+   [
+    "detail",
+    "Felt or dense hair below, at least on young leaves",
+    "59"
+   ]
+  ],
+  "56": [
+   [
+    "shape",
+    "Leaf 8-25 cm long, strongly blistered between sunken veins",
+    [
+     "Quercus rysophylla"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf shorter than 8 cm or so, not blistered",
+    "57"
+   ]
+  ],
+  "57": [
+   [
+    "detail",
+    "Leaf strongly domed, small tufts of hair in the vein corners below",
+    [
+     "Quercus agrifolia"
+    ]
+   ],
+   [
+    "detail",
+    "No tufts of hair below",
+    "58"
+   ]
+  ],
+  "58": [
+   [
+    "edge",
+    "Edge wavy, with 4-8 stiff, sharp spines a side; usually a dense, low bush",
+    [
+     "Quercus coccifera"
+    ]
+   ],
+   [
+    "edge",
+    "Edge flat, smooth or with small teeth; a tree near the Atlantic coast of Portugal and Spain",
+    [
+     "Quercus pseudococcifera"
+    ]
+   ]
+  ],
+  "59": [
+   [
+    "detail",
+    "Golden-yellow felt or down below, at least on young leaves",
+    "60"
+   ],
+   [
+    "detail",
+    "White, grey or brownish hair below",
+    "61"
+   ]
+  ],
+  "60": [
+   [
+    "shape",
+    "Leaf round, about as wide as long",
+    [
+     "Quercus alnifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf oval and pointed, clearly longer than wide",
+    [
+     "Quercus chrysolepis"
+    ]
+   ]
+  ],
+  "61": [
+   [
+    "detail",
+    "Leaf thick, domed and wrinkled, with a net of raised veins below; small teeth only in the outer part",
+    [
+     "Quercus rugosa"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf without a strongly raised net of veins below",
+    "62"
+   ]
+  ],
+  "62": [
+   [
+    "shape",
+    "Leaf widest above the middle, blunt, smooth edge slightly rolled under; hairs below minute and close",
+    [
+     "Quercus virginiana"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf widest near or below the middle, or with teeth or spines",
+    "63"
+   ]
+  ],
+  "63": [
+   [
+    "detail",
+    "Felt below thin, wearing off so that the green shows; shrub",
+    [
+     "Quercus × eborense"
+    ]
+   ],
+   [
+    "detail",
+    "Felt below dense and lasting",
+    "64"
+   ]
+  ],
+  "64": [
+   [
+    "edge",
+    "Edge wavy, with small spiny teeth all round, also on old branches; leaf only 1.5-2.5 cm long",
+    [
+     "Quercus × auzendei"
+    ]
+   ],
+   [
+    "edge",
+    "Edge flat; on old branches smooth or with few teeth, or leaf longer than 2.5 cm",
+    "65"
+   ]
+  ],
+  "65": [
+   [
+    "bark",
+    "Bark of the trunk corky: gives way under a fingernail; or trunk smooth and red-brown where cork was taken",
+    "66"
+   ],
+   [
+    "bark",
+    "Bark of the trunk hard, broken into small, thin plates",
+    "68"
+   ]
+  ],
+  "66": [
+   [
+    "bark",
+    "Cork thick, soft and deeply furrowed all over the trunk",
+    [
+     "Quercus suber"
+    ]
+   ],
+   [
+    "bark",
+    "Cork thin, hard or only in patches",
+    "67"
+   ]
+  ],
+  "67": [
+   [
+    "fruit",
+    "Acorn roundish, hardly longer than its cup; leaf like that of Quercus rotundifolia",
+    [
+     "Quercus × avellaniformis"
+    ]
+   ],
+   [
+    "fruit",
+    "Acorn clearly longer than its cup, which covers half; leaf pointed",
+    [
+     "Quercus × morisii"
+    ]
+   ]
+  ],
+  "68": [
+   [
+    "shape",
+    "Leaf mostly longer than 4 cm, pointed; 7-14 pairs of side veins",
+    [
+     "Quercus ilex"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf mostly shorter than 5 cm, blunt; 5-9 pairs of side veins",
+    "69"
+   ]
+  ],
+  "69": [
+   [
+    "detail",
+    "Shiny green above; yellowish-grey felt below hides the side veins; few low, broad teeth",
+    [
+     "Quercus × senneniana"
+    ]
+   ],
+   [
+    "detail",
+    "Grey-green or thinly hairy above; whitish or blue-grey felt below; edge smooth or spiny",
+    [
+     "Quercus rotundifolia",
+     "Quercus × autumnalis"
+    ]
+   ]
+  ],
+  "70": [
+   [
+    "edge",
+    "Edge smooth or wavy, at most with a bristle at the tip or a few weak lobes or teeth near it",
+    "71"
+   ],
+   [
+    "edge",
+    "Edge with teeth or scallops along at least half of each side",
+    "80"
+   ]
+  ],
+  "71": [
+   [
+    "detail",
+    "Felt or down below",
+    "72"
+   ],
+   [
+    "detail",
+    "Hairless below, or with small tufts or minute hairs",
+    "75"
+   ]
+  ],
+  "72": [
+   [
+    "stalk",
+    "Leaf stalk 1-2 cm; leaf laurel-like, 8-20 cm long",
+    [
+     "Quercus imbricaria"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk mostly under 1 cm; leaf mostly shorter than 10 cm",
+    "73"
+   ]
+  ],
+  "73": [
+   [
+    "detail",
+    "Scattered tufts of hair below look like dots",
+    [
+     "Quercus mexicana"
+    ]
+   ],
+   [
+    "detail",
+    "Dense, even felt below",
+    "74"
+   ]
+  ],
+  "74": [
+   [
+    "detail",
+    "Shiny blue-green above; bristle only at the tip",
+    [
+     "Quercus incana"
+    ]
+   ],
+   [
+    "detail",
+    "Dull and rough above; often some teeth with bristles in the outer half",
+    [
+     "Quercus castanea"
+    ]
+   ]
+  ],
+  "75": [
+   [
+    "shape",
+    "Leaf clearly widest near the tip, or broad and blunt at the end",
+    "76"
+   ],
+   [
+    "shape",
+    "Leaf widest near the middle, narrowed to both ends",
+    "77"
+   ]
+  ],
+  "76": [
+   [
+    "bark",
+    "Bark dark grey, fairly smooth; acorn blackish with paler stripes",
+    [
+     "Quercus nigra"
+    ]
+   ],
+   [
+    "bark",
+    "Bark pale grey, scaly to shaggy; acorn brown",
+    [
+     "Quercus sinuata"
+    ]
+   ]
+  ],
+  "77": [
+   [
+    "stalk",
+    "Leaf stalk under 1 cm",
+    "78"
+   ],
+   [
+    "stalk",
+    "Leaf stalk 1 cm or longer",
+    "79"
+   ]
+  ],
+  "78": [
+   [
+    "shape",
+    "Leaf narrow like a willow's, 1-2.5 cm wide, thin; falls in autumn",
+    [
+     "Quercus phellos"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf diamond- or lance-shaped, up to 4.5 cm wide, shiny; stays on until late winter or spring",
+    [
+     "Quercus laurifolia"
+    ]
+   ]
+  ],
+  "79": [
+   [
+    "fruit",
+    "Shallow saucer covers a quarter of the acorn; some leaves on the tree are lobed",
+    [
+     "Quercus × heterophylla"
+    ]
+   ],
+   [
+    "fruit",
+    "Deep cup; leaf stiff and leathery, often with a long point",
+    [
+     "Quercus robusta"
+    ]
+   ]
+  ],
+  "80": [
+   [
+    "edge",
+    "Teeth end in a thin, hair-like bristle, 1-4 mm long",
+    "81"
+   ],
+   [
+    "edge",
+    "Teeth blunt, or sharp with at most a short, hard point",
+    "87"
+   ]
+  ],
+  "81": [
+   [
+    "edge",
+    "5-22 regular teeth along the whole side, one to each side vein",
+    "82"
+   ],
+   [
+    "edge",
+    "Few, uneven teeth, mostly in the outer half",
+    "85"
+   ]
+  ],
+  "82": [
+   [
+    "detail",
+    "White, grey or yellowish felt below",
+    "83"
+   ],
+   [
+    "detail",
+    "Green below, almost hairless",
+    "84"
+   ]
+  ],
+  "83": [
+   [
+    "detail",
+    "Shiny above, whitish-grey and velvety below; thick, corky bark",
+    [
+     "Quercus variabilis"
+    ]
+   ],
+   [
+    "detail",
+    "Dull greyish green above, yellowish-grey felt below; bark not corky",
+    [
+     "Quercus brantii"
+    ]
+   ]
+  ],
+  "84": [
+   [
+    "fruit",
+    "Cup shaggy, with long, slender, curling scales",
+    [
+     "Quercus acutissima"
+    ]
+   ],
+   [
+    "fruit",
+    "Cup thick, its scales pressed flat or only loose at the rim",
+    [
+     "Quercus libani"
+    ]
+   ]
+  ],
+  "85": [
+   [
+    "detail",
+    "Dense felt below, yellow at first, then whitish",
+    [
+     "Quercus castanea"
+    ]
+   ],
+   [
+    "detail",
+    "Hairless below but for tufts in the vein corners",
+    "86"
+   ]
+  ],
+  "86": [
+   [
+    "shape",
+    "Leaf stiff and leathery, 6-12 cm, often with a long point; none of the leaves clearly lobed",
+    [
+     "Quercus robusta"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf not stiff, 5-15 cm; some leaves on the tree lobed",
+    [
+     "Quercus × heterophylla"
+    ]
+   ]
+  ],
+  "87": [
+   [
+    "detail",
+    "16 or more pairs of sunken side veins like ribs; big, broad leaf with many uneven, sharp teeth",
+    [
+     "Quercus pontica"
+    ]
+   ],
+   [
+    "detail",
+    "Fewer than 16 pairs of side veins",
+    "88"
+   ]
+  ],
+  "88": [
+   [
+    "edge",
+    "Teeth or shallow lobes each end in a small, hard point",
+    "89"
+   ],
+   [
+    "edge",
+    "Teeth blunt, or pointed with a soft tip or tiny gland",
+    "100"
+   ]
+  ],
+  "89": [
+   [
+    "detail",
+    "Green and almost hairless below",
+    "90"
+   ],
+   [
+    "detail",
+    "Felt or down below",
+    "91"
+   ]
+  ],
+  "90": [
+   [
+    "edge",
+    "4-12 sharp teeth a side, bent forward; leaf pointed, glossy",
+    [
+     "Quercus trojana"
+    ]
+   ],
+   [
+    "edge",
+    "4-9 low, blunt teeth or waves a side; leaf blunt",
+    [
+     "Quercus infectoria"
+    ]
+   ]
+  ],
+  "91": [
+   [
+    "edge",
+    "8 or more large, triangular teeth a side; leaf like a sweet chestnut's, mostly longer than 7 cm",
+    "92"
+   ],
+   [
+    "edge",
+    "Teeth small, or fewer than 8 large ones a side",
+    "93"
+   ]
+  ],
+  "92": [
+   [
+    "stalk",
+    "Leaf stalk 1-4 cm; buds with lasting thread-like whiskers",
+    [
+     "Quercus castaneifolia"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk 0.5-1 cm",
+    [
+     "Quercus afares"
+    ]
+   ]
+  ],
+  "93": [
+   [
+    "edge",
+    "5-9 broad, triangular teeth or shallow lobes a side",
+    "94"
+   ],
+   [
+    "edge",
+    "Small or low teeth",
+    "96"
+   ]
+  ],
+  "94": [
+   [
+    "detail",
+    "Thin felt below, with large tufts in the vein corners; cup with short, flat scales",
+    [
+     "Quercus × cerrioides"
+    ]
+   ],
+   [
+    "detail",
+    "Dense, even felt or down below; cup with long, loose scales",
+    "95"
+   ]
+  ],
+  "95": [
+   [
+    "detail",
+    "Dull and finely hairy above; cup 2-4 cm wide with thick, woody scales",
+    [
+     "Quercus ithaburensis"
+    ]
+   ],
+   [
+    "detail",
+    "Glossy dark green above; cup scales slender; bark often corky",
+    [
+     "Quercus × hispanica"
+    ]
+   ]
+  ],
+  "96": [
+   [
+    "detail",
+    "White and woolly below; teeth only in the outer half; leaf stalk 3-5 mm; acorns on a stalk of 3-4 cm",
+    [
+     "Quercus peduncularis"
+    ]
+   ],
+   [
+    "detail",
+    "Short grey, whitish or yellowish felt below; acorn stalk short",
+    "97"
+   ]
+  ],
+  "97": [
+   [
+    "edge",
+    "5-12 even, usually sharp teeth a side",
+    [
+     "Quercus faginea"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth low and broad, uneven, few or widely spaced",
+    "98"
+   ]
+  ],
+  "98": [
+   [
+    "detail",
+    "8-12 pairs of side veins; often loose wool along the midrib below; leaf 4-8 cm or longer",
+    [
+     "Quercus × tlemcenensis"
+    ]
+   ],
+   [
+    "detail",
+    "Side veins fewer, or wavy and uneven; leaf mostly shorter than 5.5 cm",
+    "99"
+   ]
+  ],
+  "99": [
+   [
+    "detail",
+    "Side veins wavy and unevenly spaced; leaf up to 1.6 cm wide",
+    [
+     "Quercus alpestris"
+    ]
+   ],
+   [
+    "detail",
+    "Side veins parallel but hidden by felt; leaf 1-3.2 cm wide",
+    [
+     "Quercus × senneniana"
+    ]
+   ]
+  ],
+  "100": [
+   [
+    "edge",
+    "Teeth pointed, with a tiny gland at the tip, directed forward",
+    "101"
+   ],
+   [
+    "edge",
+    "Teeth or scallops blunt or rounded, without a gland",
+    "103"
+   ]
+  ],
+  "101": [
+   [
+    "shape",
+    "Leaf narrow, tapered at both ends; small teeth bent inwards",
+    [
+     "Quercus serrata"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf broader, often widest above the middle; coarse teeth",
+    "102"
+   ]
+  ],
+  "102": [
+   [
+    "detail",
+    "Only 5-8 pairs of side veins; low, suckering shrub",
+    [
+     "Quercus prinoides"
+    ]
+   ],
+   [
+    "detail",
+    "Mostly 9 or more pairs of side veins; tree with pale, flaky bark",
+    [
+     "Quercus muehlenbergii"
+    ]
+   ]
+  ],
+  "103": [
+   [
+    "stalk",
+    "Leaf stalk very short, up to 1 cm, with small ear lobes at the leaf base",
+    [
+     "Quercus mongolica"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk longer, or no ear lobes at the leaf base",
+    "104"
+   ]
+  ],
+  "104": [
+   [
+    "detail",
+    "Down or felt all over the underside",
+    "105"
+   ],
+   [
+    "detail",
+    "Underside hairless, or with hair only along the midrib",
+    "108"
+   ]
+  ],
+  "105": [
+   [
+    "edge",
+    "3-8 shallow, uneven waves or lobes a side; acorns on a stalk of 2-7 cm",
+    [
+     "Quercus bicolor"
+    ]
+   ],
+   [
+    "edge",
+    "8 or more regular teeth a side; acorns almost stalkless",
+    "106"
+   ]
+  ],
+  "106": [
+   [
+    "shape",
+    "Leaf 4-8 cm long, leathery, on the tree until spring",
+    [
+     "Quercus × tlemcenensis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf mostly longer than 8 cm",
+    "107"
+   ]
+  ],
+  "107": [
+   [
+    "stalk",
+    "Leaf stalk 0.5-2 cm, downy",
+    [
+     "Quercus michauxii"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk 1.2-3 cm, hairless",
+    [
+     "Quercus aliena"
+    ]
+   ]
+  ],
+  "108": [
+   [
+    "detail",
+    "Bluish below, with loose tufts of brown wool along the midrib",
+    [
+     "Quercus canariensis"
+    ]
+   ],
+   [
+    "detail",
+    "No wool along the midrib",
+    "109"
+   ]
+  ],
+  "109": [
+   [
+    "shape",
+    "Leaf 4-6 cm long",
+    [
+     "Quercus infectoria"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf 8-20 cm long",
+    [
+     "Quercus montana"
+    ]
+   ]
+  ]
+ }
+}
