@@ -336,6 +336,23 @@ class Store:
         closest = sorted(found.values(), key=lambda s: (s["distance_km"], s["lat"], s["lon"]))[:limit]
         return [s | {"distance_km": round(s["distance_km"], 2)} for s in closest]
 
+    def viewport(self, west, south, east, north, lang):
+        """Count distinct cells for each tree using the existing multi-resolution leaf grids."""
+        size = (east - west) * (north - south) * 10000
+        steps = (1, *STEPS) if self.wide_uri else (1,)
+        step = next((n for n in steps if size <= 20000 * n * n), None)
+        if not step:
+            return None, []
+        cells, countries = {}, {}
+        for name, country, x, y in self._leaf_rows(step, west, south, east, north, None, "EUROPE"):
+            if step == 1 and not (west <= x <= east and south <= y <= north):
+                continue
+            cells.setdefault(name, set()).add((x, y))
+            countries.setdefault(name, Counter())[country] += 1
+        names = sorted(cells, key=lambda name: (-len(cells[name]), name))
+        common = self.common_names(names, lang) if names else {}
+        return step, [dict(name=name, common_name=common.get(name), squares=len(cells[name]), country=countries[name].most_common(1)[0][0]) for name in names]
+
     def trees_near(self, lat, lon, km):
         """Every tree species of our own copy found within km of a point, in most squares first.
 

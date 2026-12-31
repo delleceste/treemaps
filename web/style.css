@@ -318,3 +318,11 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
 
 #photo-results .photo-species-details { width: auto; margin: 0 0 6px 6px; min-height: 36px; border: 0; }
 .tree footer { flex-wrap: wrap; }
+
+#all-trees { min-height: 44px; }
+#view-list { margin: 0; padding: 0; list-style: none; }
+#view-list li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+#view-list button { min-height: 48px; }
+#view-list .pick { min-width: 0; overflow-wrap: anywhere; }
+#view-list .counts { color: var(--ink-2); }
+#view-status { color: var(--ink-2); font-size: .9rem; }

@@ -13,5 +13,6 @@
 | Compare places | Shared and unique species | Nearby → Set as first place → select another |
 | Record coverage | Survey and sighting cells | Nearby → Record coverage |
 | Map legend | Symbols for active layers | Expand Map legend |
+| Explore | List follows the viewport | Pan or zoom, then select a species |
 
 Next candidates are route guides, elevation profiles and seasonal information.

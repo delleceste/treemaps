@@ -526,6 +526,17 @@ def trees(client, **params):
     return r.json(), {t["name"]: t for t in r.json()["species"]}
 
 
+def test_viewport_follows_visible_bounds(own):
+    def view(box):
+        return own.get("/api/v1/view", params={"bbox": box}).json()
+    data = view("10.95,42.98,11.02,43.04")
+    assert data["step"] == 1
+    assert {row["name"] for row in data["species"]} == {"Quercus ilex", "Quercus conferta"}
+    assert view("10.95,43.001,11.02,43.04")["species"] == []
+    assert view("-90,0,90,60")["step"] is None
+    assert own.get("/api/v1/view?bbox=0,0,0,0").status_code == 422
+
+
 def test_nearby_record_coverage(own):
     assert "coverage" not in trees(own)[0]
     assert trees(own, coverage=True, radius_km=2)[0]["coverage"] == [[11, 43, True]]

@@ -407,6 +407,19 @@ def genera_of(found, records, squares, in_woods, lang):
     return sorted(out, key=lambda g: (-g["likely"], g["name"]))
 
 
+@app.get("/api/v1/view")
+def viewport(request: Request, bbox: str, lang: Lang = "en"):
+    """Trees recorded in the visible box. A null grid step asks the client to zoom in."""
+    store = request.app.state.store
+    box = parse_bbox(bbox)
+    if not store.records_uri:
+        raise HTTPException(503, "Explore needs local records. Search for a genus to use live records.")
+    step, species = store.viewport(*box, lang)
+    credits = [export_credit(e) for e in store.exports()]
+    return dict(species=species, step=step, layers=dict(leaves=leaf_layer(store)),
+                area=dict(name="Map view"), **with_terms(*credits, INVENTORY, *ALWAYS))
+
+
 @app.get("/api/v1/trees")
 def trees(
     request: Request,
