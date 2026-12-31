@@ -1,0 +1,85 @@
+{
+ "genus": "Pyraria",
+ "note": "A hybrid between pear and whitebeam, rare in parks and old gardens; its leaves vary on one tree.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Pyraria irregularis": {
+   "shape": "Simple, hardly lobed; broadly oval, short-pointed, usually rounded at the base, 6-10 cm",
+   "edge": "Coarse, uneven, often double teeth",
+   "stalk": null,
+   "detail": "Hairy below",
+   "fruit": "Like a small pear, about 2.5 cm wide, greenish or reddish yellow",
+   "flower": "White, in bunches of 5 or more on thin stalks; flower cup felted",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Tree to 15 m; twigs and buds felted. Rehder has it as Sorbopyrus auricularis"
+  }
+ },
+ "similar": [
+  {
+   "a": "Pyraria irregularis",
+   "b": "Aria edulis",
+   "differences": [
+    [
+     "detail",
+     "hairy below",
+     "dense, chalk-white felt below"
+    ],
+    [
+     "fruit",
+     "small pear, about 2.5 cm wide, greenish to reddish yellow",
+     "round red berry, about 1 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Pyraria irregularis",
+   "b": "Pyrus communis",
+   "differences": [
+    [
+     "edge",
+     "coarse, uneven, often double teeth",
+     "very fine rounded teeth, or almost smooth"
+    ],
+    [
+     "detail",
+     "hairy below in summer",
+     "glossy, usually hairless in summer"
+    ],
+    [
+     "fruit",
+     "about 2.5 cm wide",
+     "5-16 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Pyraria irregularis",
+   "b": "Malus domestica",
+   "differences": [
+    [
+     "edge",
+     "coarse, uneven, often double teeth",
+     "even saw teeth"
+    ],
+    [
+     "fruit",
+     "small pear",
+     "apple, hollowed at the stalk"
+    ],
+    [
+     "flower",
+     "white, in larger bunches",
+     "flushed pink, few together"
+    ]
+   ]
+  }
+ ]
+}

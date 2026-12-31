@@ -1,0 +1,26 @@
+{
+ "genus": "Rosa",
+ "note": "Only the one tall garden rose found on the tree maps is described here; the wild roses of Europe are shrubs and not covered.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Rosa moyesii": {
+   "shape": "Compound, feather-like, 7-13 leaflets; leaflets oval to egg-shaped, pointed, 1-4 cm",
+   "edge": "Fine close teeth",
+   "stalk": "Finely hairy, with glands and bristles",
+   "detail": "Hairless but for the midrib below; wide wings at the foot of the leaf stalk",
+   "fruit": "Hips 5-6 cm long, bottle-shaped with a neck, deep orange-red, crowned by long sepals",
+   "flower": "Deep blood-red, or pink in one form, 4-6 cm wide, 1 or 2 together, in June",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Shrub to 3 m; stems with short straight prickles, often in pairs"
+  }
+ },
+ "similar": []
+}

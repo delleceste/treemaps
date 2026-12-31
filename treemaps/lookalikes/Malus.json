@@ -1,0 +1,1074 @@
+{
+ "genus": "Malus",
+ "note": "Garden apples run wild and cross with the wild apple, so many trees lie between the two: look at the hairs below summer leaves and outside the sepals before the size of the apple. Ornamental crab apples are mostly hybrids, and often only a name such as 'purple crab' is safe. Pick leaves in summer, not young ones, which are hairy in most species.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Flora Europaea 2: Malus, key",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF95E33CF764F7E5D767F33D"
+  },
+  {
+   "name": "Flora Europaea 2: Malus sylvestris",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF94E33DFF25FC39DE26F99B"
+  },
+  {
+   "name": "Flora Europaea 2: Malus domestica",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF94E33DFF23F44BD93AF24B"
+  },
+  {
+   "name": "LWF Wissen 73: Der Wildapfel, biology and ecology (Bavarian forest institute)",
+   "url": "https://www.lwf.bayern.de/mam/cms04/biodiversitaet/dateien/w73_der_wildapfel-biologie_und_oekologie_einer_gefaehrdeten_baumart_bf_gesch.pdf"
+  },
+  {
+   "name": "AgroAtlas: Malus orientalis",
+   "url": "https://agroatlas.ru/en/content/related/Malus_orientalis/index.html"
+  }
+ ],
+ "species": {
+  "Malus sylvestris": {
+   "shape": "Simple, not lobed; egg-shaped to almost round, with a short, often slightly crooked point; 3-11 cm",
+   "edge": "Fine, even, sharp or blunt teeth",
+   "stalk": "1.5-3 cm, hairless when grown",
+   "detail": "Hairless below when grown, or at most a few scattered hairs on the veins",
+   "fruit": "Apple 2-4 cm, yellowish green, sometimes with a red cheek, sour; dried sepals stay at its tip",
+   "flower": "White or pink, mostly under 3.5 cm wide; outside of the sepals and flower cup hairless or nearly so",
+   "bark": "Grey-brown, finely cracked, coming off in small thin scales",
+   "from": [
+    1,
+    2,
+    4
+   ],
+   "other": "Often thorny, with short twigs standing off almost at right angles"
+  },
+  "Malus domestica": {
+   "shape": "Simple, not lobed; oval to egg-shaped, rounded at the base; 4-13 cm",
+   "edge": "Saw-toothed, teeth often rather blunt",
+   "stalk": "1.5-3 cm, rather stout, hairy",
+   "detail": "Felted or densely hairy below all summer; slightly hairy above",
+   "fruit": "Apple usually over 4-5 cm, of many colours, sweet or acid, on a stalk much shorter than itself; sepals stay",
+   "flower": "White flushed pink, mostly over 3.5 cm wide; sepals and flower cup densely woolly outside",
+   "bark": null,
+   "from": [
+    0,
+    3,
+    4
+   ],
+   "other": "No thorns; young twigs felted"
+  },
+  "Malus toringo": {
+   "shape": "Simple; many leaves of the long shoots cut into 3, sometimes 5 lobes, the others not lobed; oval, pointed, 2.5-6 cm",
+   "edge": "Sharp teeth; lobes short, coarsely toothed",
+   "stalk": "0.6-1.8 cm, hairy",
+   "detail": "Hairy on both sides when young, later hairless or nearly so above",
+   "fruit": "Apple like a pea, 6-8 mm, round, red or brownish yellow; sepals fall",
+   "flower": "Deep pink buds, then almost white, about 2 cm wide",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Shrub with spreading branches, or a tree to 10 m; Rehder has it as Malus sieboldii"
+  },
+  "Malus baccata": {
+   "shape": "Simple, not lobed; oval to egg-shaped, long-pointed, 3-8 cm",
+   "edge": "Fine sharp teeth",
+   "stalk": "2-5 cm, slender",
+   "detail": "Thin; hairless, or slightly hairy below only when young",
+   "fruit": "Apple like a berry, 8-10 mm, red or yellow, on a long thin stalk; sepals fall",
+   "flower": "White, 3-3.5 cm wide; sepals narrow, long-pointed, hairless",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Malus purpurea": {
+   "shape": "Simple; egg-shaped, now and then slightly lobed on strong shoots",
+   "edge": "Toothed",
+   "stalk": null,
+   "detail": "Purple-red when young, later dark and glossy",
+   "fruit": "Small purple-red apple; sepals sometimes fall",
+   "flower": "Purple-red, with oblong petals, on rather long stalks",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Garden hybrid; many purple crab apples of parks pass under this name"
+  },
+  "Malus prunifolia": {
+   "shape": "Simple, not lobed; egg-shaped or oval, pointed, 5-10 cm",
+   "edge": "Sharp teeth",
+   "stalk": "1.5-5 cm, slender",
+   "detail": "Hairy on the veins below when young, hairless in the end",
+   "fruit": "Apple about 2 cm, round to egg-shaped, bright red or yellow, long on the tree; sepals stay, standing on a short raised tube",
+   "flower": "White, about 3 cm wide, on stalks of 2-3.5 cm",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Malus × floribunda": {
+   "shape": "Simple, not lobed; oval to egg-shaped, pointed, wedge-shaped at the base, 4-8 cm",
+   "edge": "Sharp teeth, on strong shoots deep and irregular",
+   "stalk": "1.5-2.5 cm",
+   "detail": "Hairy below, or almost hairless in the end",
+   "fruit": "Apple like a pea, 6-8 mm, round, red; sepals fall",
+   "flower": "Deep carmine buds, opening pale pink and turning almost white, 2.5-3 cm wide; very many",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Wide, spreading crown"
+  },
+  "Malus orientalis": {
+   "shape": "Simple, not lobed; oval, oblong or lance-shaped, wedge-shaped at the base, 3-8 cm long, 1.5-3.5 cm wide",
+   "edge": "Smooth near the base, then toothed, the teeth of the upper half large and rather blunt",
+   "stalk": "A quarter to half as long as the blade, hairy",
+   "detail": "White-felted below when young; in summer hairy mainly along the raised veins",
+   "fruit": "Apple 2-3 cm, round; sepals stay",
+   "flower": "White or pale pink, about 4 cm wide; stalks, flower cup and sepals densely woolly",
+   "bark": null,
+   "from": [
+    5
+   ],
+   "other": "Wild apple of Crimea, the Caucasus, Turkey and Iran; no thorns"
+  },
+  "Malus hupehensis": {
+   "shape": "Simple, not lobed; egg-shaped to oblong, pointed, 5-10 cm",
+   "edge": "Very fine sharp teeth",
+   "stalk": "1-3 cm",
+   "detail": "Firm; hairless in the end, or hairy only on the veins below",
+   "fruit": "Apple about 1 cm, round, greenish yellow with a red cheek; sepals fall",
+   "flower": "White or pinkish, scented, 3.5-4 cm wide; only 3, rarely 4, styles",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Stiff, spreading branches"
+  },
+  "Malus × dasyphylla": {
+   "shape": "Simple, not lobed; oval",
+   "edge": null,
+   "stalk": null,
+   "detail": "Felted at least below when grown",
+   "fruit": "Apple under 5 cm",
+   "flower": "Styles hairless",
+   "bark": null,
+   "from": [
+    1
+   ],
+   "other": "Little is written about it; several authors include it in the garden apple"
+  },
+  "Malus robusta": {
+   "shape": "Simple, not lobed",
+   "edge": "Toothed",
+   "stalk": null,
+   "detail": "Hairless or hairy below in summer",
+   "fruit": "Apple up to 2 cm, round or oval, red or yellow, on a thin stalk; on one tree some keep the sepals and some lose them",
+   "flower": "White or pinkish, on thin stalks; sepals usually hairless",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Hybrid of Malus baccata and Malus prunifolia, in many forms"
+  },
+  "Malus mandshurica": {
+   "shape": "Simple, not lobed; usually broadly oval",
+   "edge": "Fine teeth, set wide apart",
+   "stalk": "Hairy",
+   "detail": "Hairy below when young",
+   "fruit": "Apple up to 1.2 cm, often longer than wide; sepals fall",
+   "flower": "White, scented; flower stalks and cup hairy",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Rehder treats it as a variety of Malus baccata"
+  },
+  "Malus transitoria": {
+   "shape": "Simple but deeply cut into narrow lobes; only 2-3 cm",
+   "edge": "Several narrow lobes, cut deep",
+   "stalk": null,
+   "detail": "Hairy",
+   "fruit": "Apple like a pea, 6-8 mm; sepals fall",
+   "flower": "White, 1.5-2 cm wide",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Slender small tree, its leaves more like a hawthorn's than an apple's"
+  },
+  "Malus spectabilis": {
+   "shape": "Simple, not lobed; oval to oblong, short-pointed, 5-8 cm",
+   "edge": "Fine teeth pressed to the edge",
+   "stalk": "1-3 cm, hairy",
+   "detail": "Glossy and hairless above; almost hairless below in the end",
+   "fruit": "Apple about 2 cm, round, yellowish, not hollowed at the stalk; sepals stay",
+   "flower": "Deep rose buds fading to pale pink, 4-5 cm wide, usually semi-double",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Upright small tree"
+  },
+  "Malus × zumi": {
+   "shape": "Simple; egg-shaped to oblong, long-pointed, 4-9 cm; seldom slightly lobed, and then on strong shoots",
+   "edge": "Near the flowers smooth-edged or finely toothed; on shoots saw-toothed",
+   "stalk": null,
+   "detail": "Hairy below when young, later hairless",
+   "fruit": "Apple about 1.2 cm, round, red; sepals fall",
+   "flower": "Pink buds, then white, 2.5-3 cm wide",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Pyramid-shaped small tree"
+  },
+  "Malus toringoides": {
+   "shape": "Simple, usually cut into 2 pairs of side lobes, a few leaves without; egg-shaped to oblong, mostly over 3 cm",
+   "edge": "Lobes deep, with blunt or flat-lying teeth",
+   "stalk": null,
+   "detail": "Hairy only on the veins below when grown",
+   "fruit": "Apple 1-1.2 cm, a little longer than wide, yellow, usually with a red cheek; sepals fall",
+   "flower": "White, 2-2.5 cm wide, 3-6 together",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Malus fusca": {
+   "shape": "Simple; often 3-lobed, otherwise egg-shaped to lance-shaped; 3-10 cm",
+   "edge": "Sharp teeth",
+   "stalk": "2-3.5 cm, hairy",
+   "detail": "Hairy on both sides, later hairless above",
+   "fruit": "Apple about 1.5 cm long, clearly longer than wide, red or yellow; sepals fall",
+   "flower": "White or pinkish, 2-2.5 cm wide, 6-12 together",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "From the Pacific coast of North America"
+  },
+  "Malus halliana": {
+   "shape": "Simple, not lobed; egg-shaped to oblong, long-pointed, from 3.5 cm",
+   "edge": "Fine, blunt teeth",
+   "stalk": "0.5-2 cm",
+   "detail": "Dark green, glossy, often tinged purple; hairless but for the midrib above",
+   "fruit": "Apple 6-8 mm, wider at the top, purplish, ripe very late; sepals fall",
+   "flower": "Bright rose, 3-3.5 cm wide, often with more than 5 petals, nodding on thin purple stalks",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Malus scheideckeri": {
+   "shape": "Simple, not lobed; egg-shaped, 5-10 cm",
+   "edge": "Coarse, sharp teeth",
+   "stalk": null,
+   "detail": "Hairy below, at least on the midrib",
+   "fruit": "Apple about 1.5 cm, yellow; sepals usually stay",
+   "flower": "Pale pink, usually semi-double, 3-3.5 cm wide",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Garden hybrid of Malus × floribunda and Malus prunifolia"
+  }
+ },
+ "similar": [
+  {
+   "a": "Malus sylvestris",
+   "b": "Malus domestica",
+   "differences": [
+    [
+     "shape",
+     "egg-shaped to almost round, 3-11 cm",
+     "longer, oval, up to 13 cm"
+    ],
+    [
+     "stalk",
+     "slender, hairless when grown",
+     "stout, stays hairy"
+    ],
+    [
+     "detail",
+     "hairless below in summer, or a few hairs on the veins",
+     "felted or densely hairy below all summer"
+    ],
+    [
+     "fruit",
+     "2-4 cm, yellowish green, sour",
+     "usually over 4-5 cm, sweeter, often coloured"
+    ],
+    [
+     "flower",
+     "sepals and cup hairless or nearly so outside",
+     "sepals and cup densely woolly outside"
+    ],
+    [
+     "habit",
+     "often thorny",
+     "no thorns"
+    ]
+   ]
+  },
+  {
+   "a": "Malus sylvestris",
+   "b": "Pyrus pyraster",
+   "differences": [
+    [
+     "edge",
+     "fine but clear teeth",
+     "teeth very fine, rounded, often hard to see"
+    ],
+    [
+     "stalk",
+     "1.5-3 cm, clearly shorter than the blade",
+     "2-7 cm, thin, often as long as the blade"
+    ],
+    [
+     "fruit",
+     "apple, hollowed at both ends, flesh not gritty",
+     "small pear or ball, not hollowed at the stalk, flesh gritty"
+    ],
+    [
+     "flower",
+     "anthers yellow, styles joined at the base; petals often pink outside",
+     "anthers red, styles free; petals white"
+    ],
+    [
+     "bark",
+     "comes off in small thin scales",
+     "cracked into small, thick, almost square plates"
+    ]
+   ]
+  },
+  {
+   "a": "Malus domestica",
+   "b": "Pyrus communis",
+   "differences": [
+    [
+     "edge",
+     "clear saw teeth",
+     "very fine rounded teeth, or almost smooth"
+    ],
+    [
+     "stalk",
+     "1.5-3 cm, stout, hairy",
+     "slender, up to as long as the blade, soon hairless"
+    ],
+    [
+     "detail",
+     "dull, felted or hairy below",
+     "glossy, usually hairless below in summer"
+    ],
+    [
+     "fruit",
+     "apple, hollowed at the stalk",
+     "pear, or round without a hollow at the stalk; flesh gritty"
+    ],
+    [
+     "flower",
+     "flushed pink, anthers yellow",
+     "white, anthers usually red"
+    ],
+    [
+     "bark",
+     "comes off in thin scales",
+     "cracked into small, almost square plates"
+    ]
+   ]
+  },
+  {
+   "a": "Malus domestica",
+   "b": "Cydonia oblonga",
+   "differences": [
+    [
+     "edge",
+     "saw-toothed",
+     "quite smooth"
+    ],
+    [
+     "stalk",
+     "1.5-3 cm",
+     "1-1.8 cm, felted"
+    ],
+    [
+     "fruit",
+     "smooth apple",
+     "yellow, scented, covered in woolly down"
+    ],
+    [
+     "flower",
+     "in small bunches",
+     "single, 4-5 cm wide, at the end of a leafy shoot"
+    ]
+   ]
+  },
+  {
+   "a": "Malus domestica",
+   "b": "Malus × dasyphylla",
+   "differences": [
+    [
+     "fruit",
+     "usually over 5 cm",
+     "under 5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Malus sylvestris",
+   "b": "Malus prunifolia",
+   "differences": [
+    [
+     "shape",
+     "egg-shaped to almost round",
+     "egg-shaped or oval, longer"
+    ],
+    [
+     "stalk",
+     "1.5-3 cm",
+     "1.5-5 cm, slender"
+    ],
+    [
+     "fruit",
+     "2-4 cm, yellowish green, hollowed at the tip",
+     "about 2 cm, bright red or yellow, sepals on a raised tube"
+    ]
+   ]
+  },
+  {
+   "a": "Malus sylvestris",
+   "b": "Malus orientalis",
+   "differences": [
+    [
+     "shape",
+     "egg-shaped to almost round",
+     "longer, oblong to lance-shaped"
+    ],
+    [
+     "edge",
+     "fine even teeth",
+     "smooth near the base, larger blunt teeth higher up"
+    ],
+    [
+     "stalk",
+     "hairless when grown",
+     "hairy"
+    ],
+    [
+     "detail",
+     "hairless below, or a few hairs",
+     "young leaves white-felted below, veins stay hairy"
+    ],
+    [
+     "flower",
+     "sepals hairless or nearly so outside",
+     "sepals and flower stalks densely woolly"
+    ]
+   ]
+  },
+  {
+   "a": "Malus baccata",
+   "b": "Malus prunifolia",
+   "differences": [
+    [
+     "shape",
+     "3-8 cm",
+     "5-10 cm"
+    ],
+    [
+     "fruit",
+     "8-10 mm, sepals gone, a round scar at the tip",
+     "about 2 cm, sepals stay"
+    ]
+   ]
+  },
+  {
+   "a": "Malus baccata",
+   "b": "Malus robusta",
+   "differences": [
+    [
+     "fruit",
+     "8-10 mm, all without sepals",
+     "up to 2 cm, some with and some without sepals"
+    ]
+   ]
+  },
+  {
+   "a": "Malus baccata",
+   "b": "Malus mandshurica",
+   "differences": [
+    [
+     "shape",
+     "oval to egg-shaped",
+     "broadly oval"
+    ],
+    [
+     "edge",
+     "fine close teeth",
+     "fine teeth set wide apart"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "hairy"
+    ],
+    [
+     "fruit",
+     "8-10 mm, round",
+     "up to 1.2 cm, often longer than wide"
+    ],
+    [
+     "flower",
+     "flower stalks and cup hairless",
+     "flower stalks and cup hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Malus baccata",
+   "b": "Malus hupehensis",
+   "differences": [
+    [
+     "stalk",
+     "2-5 cm, slender",
+     "1-3 cm"
+    ],
+    [
+     "fruit",
+     "red or yellow, 8-10 mm",
+     "greenish yellow with a red cheek, about 1 cm"
+    ],
+    [
+     "flower",
+     "white; usually 5 styles; sepals long and narrow",
+     "white or pinkish; 3 styles; sepals short, purplish"
+    ]
+   ]
+  },
+  {
+   "a": "Malus prunifolia",
+   "b": "Malus robusta",
+   "differences": [
+    [
+     "fruit",
+     "all keep their sepals",
+     "some keep the sepals, some lose them"
+    ]
+   ]
+  },
+  {
+   "a": "Malus × floribunda",
+   "b": "Malus toringo",
+   "differences": [
+    [
+     "shape",
+     "never lobed",
+     "many leaves of long shoots with 3-5 lobes"
+    ],
+    [
+     "stalk",
+     "1.5-2.5 cm",
+     "0.6-1.8 cm"
+    ],
+    [
+     "flower",
+     "2.5-3 cm wide",
+     "about 2 cm wide"
+    ]
+   ]
+  },
+  {
+   "a": "Malus × floribunda",
+   "b": "Malus halliana",
+   "differences": [
+    [
+     "edge",
+     "sharp teeth",
+     "fine blunt teeth"
+    ],
+    [
+     "stalk",
+     "1.5-2.5 cm",
+     "0.5-2 cm"
+    ],
+    [
+     "detail",
+     "hairy below at least when young",
+     "hairless, dark, glossy, tinged purple"
+    ],
+    [
+     "fruit",
+     "round, red",
+     "wider at the top, purplish, very late"
+    ],
+    [
+     "flower",
+     "carmine buds, fading almost to white",
+     "stays bright rose, often more than 5 petals"
+    ]
+   ]
+  },
+  {
+   "a": "Malus × floribunda",
+   "b": "Malus scheideckeri",
+   "differences": [
+    [
+     "shape",
+     "4-8 cm",
+     "5-10 cm"
+    ],
+    [
+     "fruit",
+     "6-8 mm, red, sepals fall",
+     "about 1.5 cm, yellow, sepals usually stay"
+    ],
+    [
+     "flower",
+     "single",
+     "usually semi-double"
+    ]
+   ]
+  },
+  {
+   "a": "Malus × floribunda",
+   "b": "Malus baccata",
+   "differences": [
+    [
+     "stalk",
+     "1.5-2.5 cm",
+     "2-5 cm"
+    ],
+    [
+     "fruit",
+     "6-8 mm",
+     "8-10 mm"
+    ],
+    [
+     "flower",
+     "carmine in bud; sepals hairy, purple",
+     "white; sepals hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Malus spectabilis",
+   "b": "Malus scheideckeri",
+   "differences": [
+    [
+     "edge",
+     "fine teeth pressed to the edge",
+     "coarse sharp teeth"
+    ],
+    [
+     "detail",
+     "almost hairless below in summer",
+     "hairy below, at least on the midrib"
+    ],
+    [
+     "flower",
+     "4-5 cm wide, deep rose buds",
+     "3-3.5 cm wide, pale pink"
+    ]
+   ]
+  },
+  {
+   "a": "Malus purpurea",
+   "b": "Prunus cerasifera",
+   "differences": [
+    [
+     "detail",
+     "purple when young, later darker green and glossy",
+     "purple-leaved garden forms stay purple all summer"
+    ],
+    [
+     "fruit",
+     "small apple with several pips",
+     "plum with one stone"
+    ],
+    [
+     "flower",
+     "purple-red, several styles, with the leaves",
+     "pale pink or white, one style, before or with the leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Malus toringo",
+   "b": "Malus × zumi",
+   "differences": [
+    [
+     "shape",
+     "many shoot leaves lobed; 2.5-6 cm",
+     "seldom lobed; 4-9 cm"
+    ],
+    [
+     "edge",
+     "all leaves sharply toothed",
+     "leaves near the flowers smooth-edged or nearly so"
+    ],
+    [
+     "fruit",
+     "6-8 mm",
+     "about 1.2 cm"
+    ],
+    [
+     "habit",
+     "spreading",
+     "pyramid-shaped"
+    ]
+   ]
+  },
+  {
+   "a": "Malus toringo",
+   "b": "Crataegus monogyna",
+   "differences": [
+    [
+     "shape",
+     "only leaves of long shoots lobed",
+     "nearly all leaves lobed"
+    ],
+    [
+     "edge",
+     "short lobes, sharp teeth all round",
+     "deep lobes, teeth only near their tips"
+    ],
+    [
+     "fruit",
+     "several soft pips, thin stalk, bare scar at the tip",
+     "one hard stone, sepals stay at the tip"
+    ],
+    [
+     "twig",
+     "no real thorns",
+     "sharp thorns"
+    ]
+   ]
+  },
+  {
+   "a": "Malus transitoria",
+   "b": "Malus toringoides",
+   "differences": [
+    [
+     "shape",
+     "2-3 cm",
+     "mostly over 3 cm"
+    ],
+    [
+     "edge",
+     "deeper, narrower lobes",
+     "usually 2 pairs of broader lobes"
+    ],
+    [
+     "detail",
+     "hairy",
+     "hairy only on the veins below"
+    ],
+    [
+     "fruit",
+     "6-8 mm",
+     "1-1.2 cm"
+    ],
+    [
+     "flower",
+     "1.5-2 cm wide",
+     "2-2.5 cm wide"
+    ]
+   ]
+  },
+  {
+   "a": "Malus fusca",
+   "b": "Malus toringo",
+   "differences": [
+    [
+     "shape",
+     "3-10 cm",
+     "2.5-6 cm"
+    ],
+    [
+     "stalk",
+     "2-3.5 cm",
+     "0.6-1.8 cm"
+    ],
+    [
+     "fruit",
+     "about 1.5 cm, longer than wide",
+     "6-8 mm, round"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Some or all leaves lobed; look at the strong long shoots",
+    "2"
+   ],
+   [
+    "shape",
+    "No leaf lobed, not even on strong shoots",
+    "6"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Most leaves cut into 2 or more pairs of lobes",
+    "3"
+   ],
+   [
+    "shape",
+    "Only leaves of long shoots lobed, mostly with 3 short lobes; the others only toothed",
+    "4"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaves 2-3 cm, cut deep into narrow lobes, hairy",
+    [
+     "Malus transitoria"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly longer than 3 cm, usually with 2 pairs of lobes, hairy only on the veins below",
+    [
+     "Malus toringoides"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "fruit",
+    "Apples about 1.5 cm long, clearly longer than wide",
+    [
+     "Malus fusca"
+    ]
+   ],
+   [
+    "fruit",
+    "Apples round, at most about 1.2 cm",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "edge",
+    "All leaves sharply toothed, many shoot leaves lobed; apples 6-8 mm",
+    [
+     "Malus toringo"
+    ]
+   ],
+   [
+    "edge",
+    "Leaves near the flowers smooth-edged or nearly so, lobes rare; apples about 1.2 cm",
+    [
+     "Malus × zumi"
+    ]
+   ]
+  ],
+  "6": [
+   [
+    "detail",
+    "Young leaves deep purple-red; flowers and apples purple-red",
+    [
+     "Malus purpurea"
+    ]
+   ],
+   [
+    "detail",
+    "Young leaves green or only slightly tinged; flowers white to rose",
+    "7"
+   ]
+  ],
+  "7": [
+   [
+    "detail",
+    "Underside of grown leaves felted, or clearly hairy at least along the veins",
+    "8"
+   ],
+   [
+    "detail",
+    "Underside of grown leaves hairless, or with only a few scattered hairs",
+    "11"
+   ]
+  ],
+  "8": [
+   [
+    "fruit",
+    "Apples usually more than 4-5 cm",
+    [
+     "Malus domestica"
+    ]
+   ],
+   [
+    "fruit",
+    "Apples smaller",
+    "9"
+   ]
+  ],
+  "9": [
+   [
+    "fruit",
+    "Apples about 2 cm or more",
+    [
+     "Malus orientalis",
+     "Malus × dasyphylla"
+    ]
+   ],
+   [
+    "fruit",
+    "Apples at most about 1.5 cm",
+    "10"
+   ]
+  ],
+  "10": [
+   [
+    "fruit",
+    "Apples red, 6-8 mm, sepals fallen",
+    [
+     "Malus × floribunda"
+    ]
+   ],
+   [
+    "fruit",
+    "Apples yellow, about 1.5 cm, usually with dried sepals at the tip",
+    [
+     "Malus scheideckeri"
+    ]
+   ]
+  ],
+  "11": [
+   [
+    "fruit",
+    "Dried sepals fallen from the apples, only a round scar at the tip",
+    "12"
+   ],
+   [
+    "fruit",
+    "Dried sepals still on the tip of all or some of the apples",
+    "17"
+   ]
+  ],
+  "12": [
+   [
+    "flower",
+    "Flower buds deep pink to carmine",
+    "13"
+   ],
+   [
+    "flower",
+    "Flower buds white or pale pink",
+    "14"
+   ]
+  ],
+  "13": [
+   [
+    "edge",
+    "Teeth fine and blunt; leaves glossy, quite hairless, on stalks of 0.5-2 cm",
+    [
+     "Malus halliana"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth sharp, on strong shoots deep and irregular; stalks 1.5-2.5 cm",
+    [
+     "Malus × floribunda"
+    ]
+   ]
+  ],
+  "14": [
+   [
+    "flower",
+    "3, rarely 4, styles in the flower; sepals short, purplish",
+    [
+     "Malus hupehensis"
+    ]
+   ],
+   [
+    "flower",
+    "Usually 5 styles in the flower; sepals long and narrow",
+    "15"
+   ]
+  ],
+  "15": [
+   [
+    "stalk",
+    "Leaf stalks hairy; teeth set wide apart",
+    [
+     "Malus mandshurica"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalks hairless; teeth close together",
+    "16"
+   ]
+  ],
+  "16": [
+   [
+    "fruit",
+    "Apples 8-10 mm",
+    [
+     "Malus baccata"
+    ]
+   ],
+   [
+    "fruit",
+    "Apples larger, up to 2 cm",
+    [
+     "Malus robusta"
+    ]
+   ]
+  ],
+  "17": [
+   [
+    "shape",
+    "Leaves oval to oblong, glossy above; flowers usually semi-double, 4-5 cm wide, deep rose in bud",
+    [
+     "Malus spectabilis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves egg-shaped to almost round; flowers single, white or pinkish",
+    "18"
+   ]
+  ],
+  "18": [
+   [
+    "fruit",
+    "Apples 2-4 cm, yellowish green, hollowed at the tip",
+    [
+     "Malus sylvestris"
+    ]
+   ],
+   [
+    "fruit",
+    "Apples up to 2 cm, bright red or yellow, not hollowed at the tip",
+    "19"
+   ]
+  ],
+  "19": [
+   [
+    "fruit",
+    "All apples keep their sepals",
+    [
+     "Malus prunifolia"
+    ]
+   ],
+   [
+    "fruit",
+    "On one tree some apples keep the sepals and others lose them",
+    [
+     "Malus robusta"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "genus": "Sorbaria",
+ "note": "Two very similar garden shrubs. Without flowers or fruit, and a hand lens for the hairs, they are hard to tell apart. Other kinds, mostly lower, are planted too.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Sorbaria kirilowii": {
+   "shape": "Compound, feather-like, 13-17 leaflets; leaflets oblong to lance-shaped, long-pointed, 4-10 cm",
+   "edge": "Sharp double teeth",
+   "stalk": null,
+   "detail": "Star-shaped hairs below (hand lens), or hairless",
+   "fruit": "Small dry pods, five together, on bent-back stalks; the dried style stands below the tip",
+   "flower": "White, 6 mm, in very large loose sprays; stamens much longer than the petals",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Spreading shrub to 6 m; Rehder describes it as Sorbaria arborea"
+  },
+  "Sorbaria tomentosa": {
+   "shape": "Compound, feather-like, 15-21 leaflets; leaflets lance-shaped to very narrow, long-pointed, 4-10 cm, only about 1 cm wide in one form",
+   "edge": "Double teeth; nearly single in the narrow form",
+   "stalk": null,
+   "detail": "Simple hairs on the veins below when young; the narrow form hairless",
+   "fruit": "Small dry pods, 2.5 mm, five together, on bent-back stalks; the dried style at the very tip",
+   "flower": "White, 6 mm (narrow form 1 cm), in loose sprays 20-30 cm long; stamens about as long as the petals, longer in the narrow form",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Shrub to 6 m; the narrow form, called Sorbaria aitchisonii, is lower, with bright red young twigs"
+  }
+ },
+ "similar": [
+  {
+   "a": "Sorbaria kirilowii",
+   "b": "Sorbaria tomentosa",
+   "differences": [
+    [
+     "shape",
+     "13-17 leaflets",
+     "15-21 leaflets, often narrower"
+    ],
+    [
+     "detail",
+     "star-shaped hairs below, or none",
+     "simple hairs on the veins below, or none"
+    ],
+    [
+     "fruit",
+     "dried style below the tip of the pod",
+     "dried style at the tip of the pod"
+    ],
+    [
+     "flower",
+     "stamens much longer than the petals",
+     "stamens about as long as the petals, except in the narrow form"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbaria tomentosa",
+   "b": "Sorbus aucuparia",
+   "differences": [
+    [
+     "shape",
+     "15-21 long-pointed leaflets",
+     "usually 11-17 leaflets, short-pointed"
+    ],
+    [
+     "edge",
+     "double teeth",
+     "mostly single teeth"
+    ],
+    [
+     "fruit",
+     "small dry pods",
+     "bunches of juicy red berries"
+    ],
+    [
+     "flower",
+     "in long pyramid-shaped sprays, in summer",
+     "in flat bunches, in late spring"
+    ],
+    [
+     "habit",
+     "shrub with many arching stems",
+     "tree"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbaria tomentosa",
+   "b": "Rhus typhina",
+   "differences": [
+    [
+     "edge",
+     "double teeth",
+     "single teeth"
+    ],
+    [
+     "detail",
+     "no milky sap",
+     "milky sap; leaf stalk densely hairy"
+    ],
+    [
+     "fruit",
+     "loose sprays of small dry pods",
+     "dense, upright, dark red, hairy cones"
+    ],
+    [
+     "twig",
+     "hairless or nearly so",
+     "thick, velvety"
+    ]
+   ]
+  },
+  {
+   "a": "Sorbaria kirilowii",
+   "b": "Sorbus aucuparia",
+   "differences": [
+    [
+     "shape",
+     "13-17 long-pointed leaflets",
+     "usually 11-17 leaflets, short-pointed"
+    ],
+    [
+     "edge",
+     "sharp double teeth",
+     "mostly single teeth"
+    ],
+    [
+     "fruit",
+     "small dry pods",
+     "bunches of juicy red berries"
+    ],
+    [
+     "flower",
+     "very large loose sprays, in summer",
+     "flat bunches, in late spring"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaflets only about 1 cm wide, hairless; young twigs usually bright red",
+    [
+     "Sorbaria tomentosa"
+    ]
+   ],
+   [
+    "shape",
+    "Leaflets wider",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "fruit",
+    "Dried style at the very tip of the little pods; stamens about as long as the petals",
+    [
+     "Sorbaria tomentosa"
+    ]
+   ],
+   [
+    "fruit",
+    "Dried style below the tip of the little pods; stamens much longer than the petals",
+    [
+     "Sorbaria kirilowii"
+    ]
+   ]
+  ]
+ }
+}

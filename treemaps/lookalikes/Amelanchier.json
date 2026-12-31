@@ -1,0 +1,500 @@
+{
+ "genus": "Amelanchier",
+ "note": "Best told apart in April, when leaves and flowers open; in summer the planted American kinds look nearly the same. Names have long been mixed up: many plants recorded in Europe as Amelanchier canadensis or laevis are really Amelanchier × lamarckii.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Go Botany (Native Plant Trust): key to Amelanchier",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/amelanchier/"
+  },
+  {
+   "name": "Flora Europaea 2: Amelanchier grandiflora (= A. × lamarckii)",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF98E336F927F176D9B1FBA4"
+  }
+ ],
+ "species": {
+  "Amelanchier canadensis": {
+   "shape": "Simple, oblong to oval, rounded or with a tiny tip at the end, rounded at the base, 3-6 cm",
+   "edge": "Fine teeth almost to the base, 6-11 per cm",
+   "stalk": "Slender, 1-3 cm",
+   "detail": "Green and white-felted below when unfolding, later hairless",
+   "fruit": "Berry-like, nearly black with a bloom, on short stalks of 0.5-1 cm; dried sepals at its tip upright",
+   "flower": "White, petals 7-10 mm, in short, dense, upright clusters with silky hairs",
+   "bark": null,
+   "from": [
+    0,
+    1
+   ],
+   "other": "Shrub to 6 m with many upright stems in a clump"
+  },
+  "Amelanchier × lamarckii": {
+   "shape": "Simple, broadly oval, heart-shaped at the base, 3-7 cm",
+   "edge": "Very fine sharp teeth",
+   "stalk": null,
+   "detail": "Coppery purple and thinly felted when unfolding, soon green and hairless",
+   "fruit": "Berry-like, dark purple, on stalks of about 2 cm",
+   "flower": "White, petals 15-18 mm, in loose nodding clusters, open while the leaves unfold",
+   "bark": null,
+   "from": [
+    2
+   ],
+   "other": "Shrub or small tree to 9 m; the one most often planted, and run wild in western Europe. Much confused with its relatives"
+  },
+  "Amelanchier alnifolia": {
+   "shape": "Simple, broadly oval to round, blunt or cut straight at the tip, 2-4 cm",
+   "edge": "Coarse sharp teeth, 3-5 per cm, mostly only above the middle",
+   "stalk": null,
+   "detail": "Side veins straight and close; hairless or densely hairy below when young, later almost hairless",
+   "fruit": "Berry-like, nearly black with a bloom",
+   "flower": "White, petals about 1 cm, in upright clusters",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Shrub with stout upright branches, sometimes a small tree; includes Rehder's Amelanchier florida"
+  },
+  "Amelanchier laevis": {
+   "shape": "Simple, oval to egg-shaped, short-pointed, heart-shaped or rounded at the base, 3-7 cm",
+   "edge": "Fine sharp teeth almost to the base",
+   "stalk": "Slender, 1-3 cm",
+   "detail": "Purple-red and practically hairless from the start; half to three quarters grown at flowering",
+   "fruit": "Berry-like, purple to nearly black, juicy, on long stalks of 2-5 cm; sepals bent back",
+   "flower": "White, petals 10-18 mm, in long nodding, almost hairless clusters",
+   "bark": null,
+   "from": [
+    0,
+    1
+   ],
+   "other": "Small tree with few stems"
+  },
+  "Amelanchier ovalis": {
+   "shape": "Simple, oval to wider near the tip, usually rounded at the end, 2.5-5 cm",
+   "edge": "Teeth from near the base to the tip",
+   "stalk": null,
+   "detail": "White woolly below when young, later hairless",
+   "fruit": "Berry-like, blue-black with a bloom",
+   "flower": "White, narrow petals; the 5 styles very short, separate, hidden in the flower cup",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Shrub of 0.5-2.5 m with stiff branches, on sunny rocks: the native European species"
+  },
+  "Amelanchier embergeri": {
+   "shape": "Simple, oval, blunt; like Amelanchier ovalis but on average larger",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": "Like Amelanchier ovalis",
+   "flower": null,
+   "bark": null,
+   "from": [],
+   "other": "Differs from Amelanchier ovalis in its doubled chromosomes and in longer leaves, petals and flower stalks, but the sizes overlap"
+  },
+  "Amelanchier sanguinea": {
+   "shape": "Simple, round-oval to oblong, bluntly pointed, 3-6 cm",
+   "edge": "Coarse teeth almost to the base, at most 5 per cm",
+   "stalk": "Slender, 1-3 cm",
+   "detail": "12-15 pairs of straight veins, most running into the teeth; hairy below when young, soon almost hairless",
+   "fruit": "Berry-like, rather large, nearly black with a bloom, on stalks up to 2.5 cm; sepals bent back",
+   "flower": "White, petals 10-15 mm, in loose, often nodding clusters",
+   "bark": null,
+   "from": [
+    0,
+    1
+   ],
+   "other": "Shrub of 1-3 m with one or few stems"
+  },
+  "Amelanchier arborea": {
+   "shape": "Simple, oval or wider near the tip, pointed, heart-shaped at the base, 3-8 cm",
+   "edge": "Fine sharp teeth almost to the base",
+   "stalk": "Slender, 1-3 cm",
+   "detail": "Green and densely felted when unfolding, less than half grown at flowering; some hairs stay below along the midrib",
+   "fruit": "Berry-like, red-purple, rather dry, on stalks of 1-2.5 cm; sepals bent back",
+   "flower": "White, narrow petals 10-14 mm, in nodding silky clusters",
+   "bark": null,
+   "from": [
+    0,
+    1
+   ],
+   "other": "Small tree, taller than the others; Rehder has it as Amelanchier canadensis"
+  },
+  "Amelanchier asiatica": {
+   "shape": "Simple, egg-shaped to oblong, pointed, rounded or slightly heart-shaped at the base, 4-8 cm",
+   "edge": "Fine teeth to the base",
+   "stalk": null,
+   "detail": "Densely white- or yellowish-felted below when young",
+   "fruit": "Berry-like, blue-black, ripe only in September",
+   "flower": "White, in rather dense nodding woolly clusters",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Shrub or tree to 12 m, from Japan and Korea"
+  }
+ },
+ "similar": [
+  {
+   "a": "Amelanchier × lamarckii",
+   "b": "Amelanchier canadensis",
+   "differences": [
+    [
+     "shape",
+     "broadly oval, heart-shaped at the base",
+     "oblong, rounded at the base and at the tip"
+    ],
+    [
+     "detail",
+     "coppery purple when unfolding, thinly felted",
+     "green under white felt when unfolding"
+    ],
+    [
+     "fruit",
+     "on stalks of about 2 cm",
+     "on stalks of 0.5-1 cm, sepals upright"
+    ],
+    [
+     "flower",
+     "petals 15-18 mm, loose nodding clusters",
+     "petals 7-10 mm, short upright clusters"
+    ],
+    [
+     "habit",
+     "shrub or small tree, few stems",
+     "many upright stems in a clump"
+    ]
+   ]
+  },
+  {
+   "a": "Amelanchier × lamarckii",
+   "b": "Amelanchier laevis",
+   "differences": [
+    [
+     "detail",
+     "coppery, thinly felted when unfolding",
+     "purple-red, hairless from the start"
+    ],
+    [
+     "fruit",
+     "on stalks of about 2 cm",
+     "on stalks of 2-5 cm"
+    ],
+    [
+     "flower",
+     "clusters slightly hairy",
+     "clusters hairless or nearly so"
+    ],
+    [
+     "twig",
+     "hairy when young",
+     "hairless or nearly so"
+    ]
+   ]
+  },
+  {
+   "a": "Amelanchier × lamarckii",
+   "b": "Amelanchier arborea",
+   "differences": [
+    [
+     "detail",
+     "coppery, thinly felted, soon hairless",
+     "green, densely felted on both sides, some hairs stay"
+    ],
+    [
+     "fruit",
+     "dark purple",
+     "red-purple, rather dry"
+    ]
+   ]
+  },
+  {
+   "a": "Amelanchier × lamarckii",
+   "b": "Amelanchier ovalis",
+   "differences": [
+    [
+     "shape",
+     "broadly oval, usually short-pointed, 3-7 cm",
+     "blunt oval, 2.5-5 cm"
+    ],
+    [
+     "detail",
+     "coppery and thinly felted when young",
+     "green with white wool below when young"
+    ],
+    [
+     "flower",
+     "styles joined at the base, longer than the cup",
+     "5 separate, very short styles hidden in the cup"
+    ],
+    [
+     "habit",
+     "tall shrub or small tree of parks and woods",
+     "stiff low shrub on sunny rocks"
+    ]
+   ]
+  },
+  {
+   "a": "Amelanchier canadensis",
+   "b": "Amelanchier laevis",
+   "differences": [
+    [
+     "shape",
+     "rounded or with a tiny tip at the end",
+     "short-pointed"
+    ],
+    [
+     "detail",
+     "white-felted when unfolding",
+     "purple-red, hairless when unfolding"
+    ],
+    [
+     "fruit",
+     "short stalks, sepals upright",
+     "stalks of 2-5 cm, sepals bent back"
+    ],
+    [
+     "flower",
+     "petals 7-10 mm, upright clusters",
+     "petals 10-18 mm, nodding clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Amelanchier canadensis",
+   "b": "Amelanchier arborea",
+   "differences": [
+    [
+     "shape",
+     "rounded at the base and at the tip",
+     "pointed, heart-shaped at the base"
+    ],
+    [
+     "detail",
+     "hairless in summer",
+     "some hairs stay below along the midrib"
+    ],
+    [
+     "fruit",
+     "juicy, sepals upright",
+     "rather dry, sepals bent back"
+    ],
+    [
+     "flower",
+     "petals 7-10 mm, upright clusters",
+     "petals 10-14 mm, nodding clusters"
+    ],
+    [
+     "habit",
+     "clump of many stems",
+     "small tree"
+    ]
+   ]
+  },
+  {
+   "a": "Amelanchier ovalis",
+   "b": "Amelanchier embergeri",
+   "differences": [
+    [
+     "shape",
+     "2.5-5 cm",
+     "on average larger, sizes overlap"
+    ],
+    [
+     "flower",
+     "shorter petals and flower stalks",
+     "longer petals and flower stalks"
+    ]
+   ]
+  },
+  {
+   "a": "Amelanchier ovalis",
+   "b": "Amelanchier alnifolia",
+   "differences": [
+    [
+     "edge",
+     "teeth from near the base",
+     "coarse teeth mostly only above the middle"
+    ],
+    [
+     "flower",
+     "styles separate, hidden in the cup",
+     "styles joined below, longer than the cup"
+    ]
+   ]
+  },
+  {
+   "a": "Amelanchier alnifolia",
+   "b": "Amelanchier sanguinea",
+   "differences": [
+    [
+     "shape",
+     "blunt or cut straight at the tip, 2-4 cm",
+     "bluntly pointed, 3-6 cm"
+    ],
+    [
+     "edge",
+     "teeth mostly only above the middle",
+     "teeth almost to the base"
+    ],
+    [
+     "flower",
+     "upright clusters",
+     "loose, often nodding clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Amelanchier arborea",
+   "b": "Amelanchier asiatica",
+   "differences": [
+    [
+     "detail",
+     "felted on both sides when young",
+     "felted below when young, almost hairless above"
+    ],
+    [
+     "fruit",
+     "red-purple, ripe about June",
+     "blue-black, ripe about September"
+    ]
+   ]
+  },
+  {
+   "a": "Amelanchier × lamarckii",
+   "b": "Prunus padus",
+   "differences": [
+    [
+     "shape",
+     "3-7 cm",
+     "longer, usually over 6 cm"
+    ],
+    [
+     "stalk",
+     "no glands",
+     "two small glands near the blade"
+    ],
+    [
+     "detail",
+     "coppery when young",
+     "green when young, smells unpleasant when crushed"
+    ],
+    [
+     "fruit",
+     "dried sepals at the tip, several pips",
+     "no sepals, one stone"
+    ],
+    [
+     "flower",
+     "long narrow petals, few in a cluster",
+     "small round petals, many in a long spike"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves blunt at the end: rounded, cut straight, or with only a tiny tip",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaves pointed, or at least bluntly pointed",
+    "4"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Coarse teeth mostly only above the middle of the leaf",
+    [
+     "Amelanchier alnifolia"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth from near the base to the tip",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "flower",
+    "The 5 styles very short, separate, hidden in the flower cup; stiff shrub of sunny rocks",
+    [
+     "Amelanchier ovalis",
+     "Amelanchier embergeri"
+    ]
+   ],
+   [
+    "flower",
+    "Styles joined below, longer than the flower cup; many upright stems in a clump",
+    [
+     "Amelanchier canadensis"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "edge",
+    "Coarse teeth, at most 5 per cm; straight side veins running into them",
+    [
+     "Amelanchier sanguinea"
+    ]
+   ],
+   [
+    "edge",
+    "Fine teeth, 6 or more per cm",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Unfolding leaves coppery or purple-red",
+    "6"
+   ],
+   [
+    "detail",
+    "Unfolding leaves green under whitish or yellowish felt",
+    "7"
+   ]
+  ],
+  "6": [
+   [
+    "detail",
+    "Unfolding leaves and flower stalks thinly felted; fruit stalks about 2 cm",
+    [
+     "Amelanchier × lamarckii"
+    ]
+   ],
+   [
+    "detail",
+    "Unfolding leaves and flower stalks hairless or nearly so; fruit stalks 2-5 cm",
+    [
+     "Amelanchier laevis"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "fruit",
+    "Fruit red-purple, rather dry, ripe about June",
+    [
+     "Amelanchier arborea"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit blue-black, ripe about September",
+    [
+     "Amelanchier asiatica"
+    ]
+   ]
+  ]
+ }
+}

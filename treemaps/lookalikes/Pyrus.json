@@ -1,0 +1,938 @@
+{
+ "genus": "Pyrus",
+ "note": "Wild pears and garden pears run wild grade into each other, and wild species cross where they meet; many trees cannot be named for sure. Judge full-grown leaves of the short side twigs, as young leaves are woolly in almost all. Look whether the dried sepals are still at the tip of the fruit.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Flora Europaea 2: Pyrus, key",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF96E33FFDF6FCB5DEF5F221"
+  },
+  {
+   "name": "Flora Europaea 2: Pyrus communis",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF95E33CF8B3FBA0D01EF801"
+  },
+  {
+   "name": "Flora Europaea 2: Pyrus pyraster",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF96E33FF926FA78DC8BF63F"
+  },
+  {
+   "name": "Flora Europaea 2: Pyrus amygdaliformis (= P. spinosa)",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF95E33CFEB1FD5CD85DF942"
+  },
+  {
+   "name": "Flora Europaea 2: Pyrus cordata",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF96E33FFF2FF229DC87FDC2"
+  },
+  {
+   "name": "Flora Europaea 2: Pyrus nivalis",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF95E33CFEB3F408DFAFF0E8"
+  },
+  {
+   "name": "Flora Europaea 2: Pyrus bourgaeana",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF96E33FF923F3DCD2FBF12E"
+  },
+  {
+   "name": "Flora Europaea 2: Pyrus syriaca",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF96E33CF92DF12FDD63FDC9"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Dostálek (1983), On the origin of Pyrus × georgica, Preslia 55",
+   "url": "https://preslia.cz/article/pdf?id=11198"
+  }
+ ],
+ "species": {
+  "Pyrus communis": {
+   "shape": "Simple, not lobed; egg-shaped to oval, short-pointed, 5-8 cm long, 3.5-5.5 cm wide",
+   "edge": "Very fine rounded teeth, or almost smooth",
+   "stalk": "Slender, as long as the blade or shorter",
+   "detail": "Glossy; usually hairless in summer",
+   "fruit": "Pear 5-16 cm, long, top-shaped or round, sweet; dried sepals stay at its tip",
+   "flower": "White, petals 12-14 mm; sepals 6-8 mm",
+   "bark": null,
+   "from": [
+    1,
+    2,
+    9
+   ],
+   "other": "Branches with or without thorns; no thorns in most orchard pears"
+  },
+  "Pyrus pyraster": {
+   "shape": "Simple, not lobed; oval, egg-shaped or round, 2.5-7 cm long, 2-5 cm wide",
+   "edge": "Very fine rounded teeth all round or only near the tip, seldom smooth",
+   "stalk": "2-7 cm, thin, often as long as the blade",
+   "detail": "Thin; usually hairless in summer",
+   "fruit": "Pear 1.3-3.5 cm, round to top-shaped, yellow, brown or black, hard, on a thin stalk; sepals stay",
+   "flower": "White, petals 10-17 mm",
+   "bark": null,
+   "from": [
+    1,
+    3
+   ],
+   "other": "Tree of 8-20 m, usually thorny"
+  },
+  "Pyrus spinosa": {
+   "shape": "Simple, very seldom 3-lobed; narrow, lance-shaped to wider near the tip, 2.5-8 cm long, 1-3 cm wide",
+   "edge": "Usually smooth, at most faint teeth near the tip",
+   "stalk": "1-5 cm, slender",
+   "detail": "Thickish, glossy above, bluish green and almost hairless below in summer",
+   "fruit": "Round, 1.5-3 cm, yellow-brown, on a stout stalk about as long as itself; sepals stay",
+   "flower": "White, petals 7-8 mm, often notched",
+   "bark": null,
+   "from": [
+    0,
+    1,
+    4
+   ],
+   "other": "Shrub or small tree to 6 m, often thorny, on dry rocky ground"
+  },
+  "Pyrus cordata": {
+   "shape": "Simple, not lobed; egg-shaped, pointed, rounded or slightly heart-shaped at the base, 2.5-5.5 cm long, 1.5-3.5 cm wide",
+   "edge": "Fine, even, rounded or sharp teeth",
+   "stalk": "2-5 cm, thin",
+   "detail": "Felted when unfolding, later hairless",
+   "fruit": "Like a big pea or small cherry, 0.8-1.5 cm, red-brown, densely pale-dotted, on a thin stalk; sepals fall",
+   "flower": "White, small, petals 6-8 mm",
+   "bark": null,
+   "from": [
+    1,
+    5,
+    9
+   ],
+   "other": "Shrub or small tree to 8 m, usually thorny; Atlantic coast from Portugal to south-west England"
+  },
+  "Pyrus salicifolia": {
+   "shape": "Simple, not lobed; like a willow's, 3-9 cm long, 0.7-2 cm wide, narrowed to both ends",
+   "edge": "Smooth",
+   "stalk": "0.3-1.5 cm",
+   "detail": "White-felted when young; later glossy green above",
+   "fruit": "Pear-shaped, 2-3 cm, on a short stalk; sepals stay",
+   "flower": "White, about 2 cm wide, in dense woolly bunches",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Thin, more or less hanging branches, very much so in the common garden form"
+  },
+  "Pyrus nivalis": {
+   "shape": "Simple, not lobed; widest above the middle, wedge-shaped at the base, 5-9 cm long, 3-4 cm wide",
+   "edge": "Smooth, or faint teeth near the tip",
+   "stalk": "1-3 cm, felted",
+   "detail": "Dense whitish-grey hairs below, thin ones above",
+   "fruit": "Round, 3-5 cm, yellowish green with purple dots, on a stalk at least as long as itself; sepals stay",
+   "flower": "White, large, petals 14-16 mm, in woolly bunches",
+   "bark": null,
+   "from": [
+    0,
+    1,
+    6
+   ],
+   "other": "Usually no thorns; young twigs stout, white-felted"
+  },
+  "Pyrus elaeagrifolia": {
+   "shape": "Simple, not lobed; lance-shaped to narrow oval, 4-7 cm long, 1.2-2.5 cm wide",
+   "edge": "Smooth",
+   "stalk": "1-4 cm",
+   "detail": "Grey or whitish felt on both sides, often lost above",
+   "fruit": "Round to top-shaped, 2-2.5 cm, green, on a short stalk; sepals stay",
+   "flower": "White, 2.5-3 cm wide, in white-felted bunches",
+   "bark": null,
+   "from": [
+    0,
+    1
+   ],
+   "other": "Small tree, usually thorny"
+  },
+  "Pyrus bourgaeana": {
+   "shape": "Simple, not lobed; egg-shaped, often heart-shaped at the base, 2-4 cm long, 1.5-3.5 cm wide",
+   "edge": "Fine rounded teeth",
+   "stalk": "2-5 cm, thin, often longer than the blade",
+   "detail": "Thick; felted only when unfolding",
+   "fruit": "Round to top-shaped, 1.7-2.5 cm, dull yellow with brown spots to brown, on a stout stalk; sepals stay",
+   "flower": "White, petals 8-10 mm",
+   "bark": null,
+   "from": [
+    1,
+    7
+   ],
+   "other": "Tree to 10 m, thorny low down; near seasonal streams in Portugal and western Spain"
+  },
+  "Pyrus ussuriensis": {
+   "shape": "Simple, not lobed; almost round to egg-shaped, long-pointed, 5-10 cm",
+   "edge": "Sharp teeth drawn out into bristles",
+   "stalk": "2-5 cm",
+   "detail": "Hairless or nearly so",
+   "fruit": "Round, 3-4 cm, greenish yellow, on a short stalk; sepals stay",
+   "flower": "White, 3-3.5 cm wide, in dense round bunches",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Pyrus calleryana": {
+   "shape": "Simple, not lobed; broadly egg-shaped, short-pointed, 4-8 cm",
+   "edge": "Fine rounded teeth",
+   "stalk": "2-4 cm",
+   "detail": "Usually quite hairless",
+   "fruit": "Like a pea, about 1 cm, round, brown with dots, on a thin stalk; sepals fall",
+   "flower": "White, 2-2.5 cm wide, very many",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Street tree, mostly as narrow, upright garden forms"
+  },
+  "Pyrus boissieriana": {
+   "shape": "Simple, not lobed; egg-shaped, rounded or slightly heart-shaped at the base, only 2-3.5 cm",
+   "edge": null,
+   "stalk": "Usually longer than the blade",
+   "detail": null,
+   "fruit": "Small and round; sepals fall",
+   "flower": null,
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "From Iran; near Pyrus cordata"
+  },
+  "Pyrus pyrifolia": {
+   "shape": "Simple, not lobed; long egg-shaped, long-pointed, 7-12 cm, up to 15 cm in fruit trees",
+   "edge": "Sharp teeth ending in bristles, mostly pressed forward",
+   "stalk": "3-4.5 cm",
+   "detail": "Hairless, or thinly hairy when young",
+   "fruit": "Round, about 3 cm, larger in fruit trees, brown with pale dots; sepals fall",
+   "flower": "White, 3-3.5 cm wide, on stalks of 3.5-5 cm",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "The nashi or sand pear"
+  },
+  "Pyrus betulifolia": {
+   "shape": "Simple, not lobed; diamond- to egg-shaped, long-pointed, 5-8 cm",
+   "edge": "Sharp, rather coarse teeth",
+   "stalk": "2-3 cm, felted",
+   "detail": "Glossy above; felted below, or almost hairless in the end",
+   "fruit": "Like a pea, 1-1.5 cm, brown, dotted; sepals fall",
+   "flower": "White, 1.5-2 cm wide",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Pyrus georgica": {
+   "shape": "Simple, not lobed; narrow, on average 6-9 cm long and 1.6-2.2 cm wide, long-pointed",
+   "edge": "Smooth on short twigs, here and there finely toothed; sharply toothed on long shoots",
+   "stalk": "1.6-3 cm, often with cobwebby hairs",
+   "detail": "Flat-lying felt below; above almost hairless or patchy",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "from": [
+    10
+   ],
+   "other": "From the Caucasus; shown to be a hybrid of Pyrus salicifolia with a wild pear"
+  },
+  "Pyrus pashia": {
+   "shape": "Simple, on young plants often lobed; egg-shaped to oblong, long-pointed, 6-12 cm",
+   "edge": "Rounded teeth",
+   "stalk": "1.5-4 cm",
+   "detail": "Felted when young, later hairless or nearly so",
+   "fruit": "Round, about 2 cm, brown, on a stalk of 2-3 cm; sepals fall",
+   "flower": "White, 2-2.5 cm wide",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Mostly thorny; from the Himalaya"
+  },
+  "Pyrus syriaca": {
+   "shape": "Simple, not lobed; oblong to lance-shaped, 3-9 cm long, 1.5-3 cm wide",
+   "edge": "Fine sharp or rounded teeth all round",
+   "stalk": "2-5 cm, thin",
+   "detail": "Leathery, glossy, hairless from the start",
+   "fruit": "Round to top-shaped, 3-3.5 cm, on a stout stalk; sepals stay",
+   "flower": "White, petals 10-12 mm",
+   "bark": null,
+   "from": [
+    0,
+    1,
+    8
+   ],
+   "other": "Thorny small round-headed tree"
+  }
+ },
+ "similar": [
+  {
+   "a": "Pyrus communis",
+   "b": "Pyrus pyraster",
+   "differences": [
+    [
+     "shape",
+     "mostly 5-8 cm",
+     "2.5-7 cm, often rounder"
+    ],
+    [
+     "stalk",
+     "at most as long as the blade",
+     "often as long as the blade or longer"
+    ],
+    [
+     "fruit",
+     "5-16 cm, juicy, sweet",
+     "1.3-3.5 cm, hard"
+    ],
+    [
+     "habit",
+     "often without thorns",
+     "usually thorny"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus pyraster",
+   "b": "Pyrus cordata",
+   "differences": [
+    [
+     "shape",
+     "2.5-7 cm, thin",
+     "2.5-5.5 cm, rounded or heart-shaped at the base"
+    ],
+    [
+     "fruit",
+     "1.3-3.5 cm, dried sepals stay at the tip",
+     "0.8-1.5 cm, red-brown with pale dots, sepals fall"
+    ],
+    [
+     "flower",
+     "petals 10-17 mm",
+     "petals 6-8 mm"
+    ],
+    [
+     "place",
+     "most of Europe",
+     "Atlantic coast, Portugal to south-west England"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus pyraster",
+   "b": "Pyrus spinosa",
+   "differences": [
+    [
+     "shape",
+     "round to oval, up to 5 cm wide",
+     "narrow, at most 3 cm wide"
+    ],
+    [
+     "edge",
+     "very fine rounded teeth",
+     "usually smooth"
+    ],
+    [
+     "detail",
+     "thin",
+     "thickish, bluish green below"
+    ],
+    [
+     "fruit",
+     "on a thin stalk",
+     "on a stout stalk about as long as the fruit"
+    ],
+    [
+     "flower",
+     "petals 10-17 mm",
+     "petals 7-8 mm, often notched"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus pyraster",
+   "b": "Pyrus bourgaeana",
+   "differences": [
+    [
+     "shape",
+     "2.5-7 cm",
+     "2-4 cm"
+    ],
+    [
+     "detail",
+     "thin",
+     "thick"
+    ],
+    [
+     "fruit",
+     "on a thin stalk",
+     "on a stout stalk"
+    ],
+    [
+     "flower",
+     "petals 10-17 mm",
+     "petals 8-10 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus communis",
+   "b": "Pyrus nivalis",
+   "differences": [
+    [
+     "shape",
+     "egg-shaped to oval",
+     "widest above the middle, wedge-shaped at the base"
+    ],
+    [
+     "edge",
+     "very fine rounded teeth",
+     "smooth, or faint teeth near the tip"
+    ],
+    [
+     "stalk",
+     "slender, up to as long as the blade",
+     "1-3 cm, felted"
+    ],
+    [
+     "detail",
+     "hairless and glossy in summer",
+     "whitish-grey hairs below all summer"
+    ],
+    [
+     "fruit",
+     "5-16 cm",
+     "3-5 cm, round"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus spinosa",
+   "b": "Pyrus elaeagrifolia",
+   "differences": [
+    [
+     "detail",
+     "almost hairless in summer, glossy above",
+     "grey or white felt below all summer, often above too"
+    ],
+    [
+     "fruit",
+     "yellow-brown, stout stalk about as long as the fruit",
+     "green, short stalk"
+    ],
+    [
+     "flower",
+     "2-2.5 cm wide",
+     "2.5-3 cm wide"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus salicifolia",
+   "b": "Pyrus elaeagrifolia",
+   "differences": [
+    [
+     "shape",
+     "like a willow's, 0.7-2 cm wide, narrowed to both ends",
+     "1.2-2.5 cm wide, often blunter"
+    ],
+    [
+     "stalk",
+     "0.3-1.5 cm",
+     "1-4 cm"
+    ],
+    [
+     "fruit",
+     "pear-shaped",
+     "round to top-shaped"
+    ],
+    [
+     "habit",
+     "thin hanging branches",
+     "stiffer, usually thorny"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus salicifolia",
+   "b": "Pyrus georgica",
+   "differences": [
+    [
+     "edge",
+     "always smooth",
+     "sharply toothed on long shoots"
+    ],
+    [
+     "stalk",
+     "0.3-1.5 cm",
+     "1.6-3 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus nivalis",
+   "b": "Pyrus elaeagrifolia",
+   "differences": [
+    [
+     "shape",
+     "3-4 cm wide",
+     "1.2-2.5 cm wide"
+    ],
+    [
+     "fruit",
+     "3-5 cm, on a long stalk",
+     "2-2.5 cm, on a short stalk"
+    ],
+    [
+     "habit",
+     "usually no thorns",
+     "usually thorny"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus spinosa",
+   "b": "Pyrus syriaca",
+   "differences": [
+    [
+     "edge",
+     "smooth or nearly so",
+     "fine teeth all round"
+    ],
+    [
+     "detail",
+     "bluish green below, felted when very young",
+     "hairless from the start"
+    ],
+    [
+     "fruit",
+     "1.5-3 cm",
+     "3-3.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus spinosa",
+   "b": "Pyrus bourgaeana",
+   "differences": [
+    [
+     "shape",
+     "much longer than wide",
+     "hardly longer than wide, often heart-shaped at the base"
+    ],
+    [
+     "edge",
+     "usually smooth",
+     "fine rounded teeth"
+    ],
+    [
+     "fruit",
+     "yellow-brown",
+     "dull yellow with brown spots"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus cordata",
+   "b": "Pyrus bourgaeana",
+   "differences": [
+    [
+     "shape",
+     "2.5-5.5 cm",
+     "2-4 cm"
+    ],
+    [
+     "detail",
+     "thin",
+     "thick"
+    ],
+    [
+     "fruit",
+     "0.8-1.5 cm, sepals fall",
+     "1.7-2.5 cm, sepals stay"
+    ],
+    [
+     "flower",
+     "petals 6-8 mm",
+     "petals 8-10 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus calleryana",
+   "b": "Pyrus communis",
+   "differences": [
+    [
+     "shape",
+     "broadly egg-shaped, 4-8 cm",
+     "egg-shaped to oval, 5-8 cm"
+    ],
+    [
+     "fruit",
+     "about 1 cm, round, brown, sepals fall",
+     "5-16 cm, sepals stay"
+    ],
+    [
+     "flower",
+     "styles 2, rarely 3",
+     "styles 5"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus calleryana",
+   "b": "Pyrus betulifolia",
+   "differences": [
+    [
+     "edge",
+     "fine rounded teeth",
+     "sharp, rather coarse teeth"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "felted"
+    ],
+    [
+     "detail",
+     "hairless",
+     "felted below at least for long"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus ussuriensis",
+   "b": "Pyrus pyrifolia",
+   "differences": [
+    [
+     "shape",
+     "almost round to egg-shaped, 5-10 cm",
+     "long egg-shaped, 7-12 cm"
+    ],
+    [
+     "edge",
+     "bristle teeth standing out",
+     "bristle teeth mostly pressed forward"
+    ],
+    [
+     "fruit",
+     "greenish yellow, short stalk, sepals stay",
+     "brown with pale dots, sepals fall"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus communis",
+   "b": "Pyrus pyrifolia",
+   "differences": [
+    [
+     "shape",
+     "5-8 cm, short-pointed",
+     "7-12 cm, long-pointed"
+    ],
+    [
+     "edge",
+     "very fine rounded teeth",
+     "sharp teeth ending in bristles"
+    ],
+    [
+     "fruit",
+     "green to yellow or russet, usually pear-shaped, sepals stay",
+     "round, brown with pale dots, sepals usually fall"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus cordata",
+   "b": "Pyrus boissieriana",
+   "differences": [
+    [
+     "stalk",
+     "at most about as long as the blade",
+     "usually longer than the blade"
+    ],
+    [
+     "place",
+     "Atlantic coast of Europe",
+     "Iran"
+    ]
+   ]
+  },
+  {
+   "a": "Pyrus pyraster",
+   "b": "Prunus mahaleb",
+   "differences": [
+    [
+     "edge",
+     "fine teeth without glands",
+     "fine rounded teeth with tiny glands"
+    ],
+    [
+     "stalk",
+     "2-7 cm",
+     "shorter than the blade, often with a gland or two"
+    ],
+    [
+     "detail",
+     "no smell",
+     "sweet smell when crushed"
+    ],
+    [
+     "fruit",
+     "small hard pear with several pips",
+     "black cherry with one stone"
+    ],
+    [
+     "flower",
+     "petals 10-17 mm, several styles",
+     "petals much smaller, one style"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "edge",
+    "Teeth sharp and drawn out into fine bristles",
+    "2"
+   ],
+   [
+    "edge",
+    "Teeth without bristles, or none",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "fruit",
+    "Fruit greenish yellow, on a short stalk, with dried sepals at the tip",
+    [
+     "Pyrus ussuriensis"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit brown with pale dots, sepals fallen",
+    [
+     "Pyrus pyrifolia"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaves narrow, about twice as long as wide or more",
+    "4"
+   ],
+   [
+    "shape",
+    "Leaves egg-shaped to round, clearly less than twice as long as wide",
+    "10"
+   ]
+  ],
+  "4": [
+   [
+    "detail",
+    "Grown leaves still grey or white with hairs below",
+    "5"
+   ],
+   [
+    "detail",
+    "Grown leaves green below, hairless or nearly so",
+    "8"
+   ]
+  ],
+  "5": [
+   [
+    "shape",
+    "Leaves like a willow's, about four times as long as wide or more",
+    "6"
+   ],
+   [
+    "shape",
+    "Leaves at most about three times as long as wide",
+    "7"
+   ]
+  ],
+  "6": [
+   [
+    "stalk",
+    "Leaf stalk 0.3-1.5 cm",
+    [
+     "Pyrus salicifolia"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk 1.6-3 cm",
+    [
+     "Pyrus georgica"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "shape",
+    "Leaves at most 2.5 cm wide",
+    [
+     "Pyrus elaeagrifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 3-4 cm wide, widest above the middle",
+    [
+     "Pyrus nivalis"
+    ]
+   ]
+  ],
+  "10": [
+   [
+    "detail",
+    "Grown leaves still grey or white with hairs below",
+    "11"
+   ],
+   [
+    "detail",
+    "Grown leaves green below, hairless or nearly so",
+    "12"
+   ]
+  ],
+  "11": [
+   [
+    "edge",
+    "Edge smooth, or faint teeth near the tip",
+    [
+     "Pyrus nivalis"
+    ]
+   ],
+   [
+    "edge",
+    "Edge with sharp, rather coarse teeth",
+    [
+     "Pyrus betulifolia"
+    ]
+   ]
+  ],
+  "12": [
+   [
+    "edge",
+    "Teeth sharp and rather coarse, easily seen",
+    [
+     "Pyrus betulifolia"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth very fine or rounded, or almost none",
+    "13"
+   ]
+  ],
+  "13": [
+   [
+    "fruit",
+    "Fruit 5 cm or more, fleshy",
+    [
+     "Pyrus communis"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit smaller, hard",
+    "14"
+   ]
+  ],
+  "14": [
+   [
+    "fruit",
+    "Dried sepals still at the tip of the fruit",
+    "15"
+   ],
+   [
+    "fruit",
+    "Sepals fallen, only a scar at the tip of the fruit",
+    "16"
+   ]
+  ],
+  "15": [
+   [
+    "detail",
+    "Leaves thin, mostly over 4 cm; fruit on a thin stalk; petals 10-17 mm",
+    [
+     "Pyrus pyraster"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves thick, 2-4 cm; fruit on a stout stalk; petals 8-10 mm",
+    [
+     "Pyrus bourgaeana"
+    ]
+   ]
+  ],
+  "16": [
+   [
+    "shape",
+    "Leaves small, mostly under 5 cm",
+    "17"
+   ],
+   [
+    "shape",
+    "Leaves larger, mostly over 5 cm",
+    "18"
+   ]
+  ],
+  "17": [
+   [
+    "stalk",
+    "Leaf stalk at most about as long as the blade; wild near the Atlantic",
+    [
+     "Pyrus cordata"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk usually longer than the blade, which is only 2-3.5 cm; from Iran",
+    [
+     "Pyrus boissieriana"
+    ]
+   ]
+  ],
+  "18": [
+   [
+    "fruit",
+    "Fruit about 1 cm",
+    [
+     "Pyrus calleryana"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit about 2 cm",
+    [
+     "Pyrus pashia"
+    ]
+   ]
+  ],
+  "8": [
+   [
+    "edge",
+    "Edge smooth, or with faint teeth only near the tip",
+    [
+     "Pyrus spinosa"
+    ]
+   ],
+   [
+    "edge",
+    "Edge finely toothed all round",
+    [
+     "Pyrus syriaca"
+    ]
+   ]
+  ]
+ }
+}

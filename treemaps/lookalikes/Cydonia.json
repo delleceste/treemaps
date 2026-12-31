@@ -1,0 +1,146 @@
+{
+ "genus": "Cydonia",
+ "note": null,
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Flora Europaea 2: Cydonia",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF97E33EF73EF3D6D28DF0BB"
+  }
+ ],
+ "species": {
+  "Cydonia oblonga": {
+   "shape": "Simple, not lobed; egg-shaped to oblong, rounded or slightly heart-shaped at the base, 5-10 cm",
+   "edge": "Quite smooth, without teeth",
+   "stalk": "1-1.8 cm, felted",
+   "detail": "Dull green above, dense soft hairs below",
+   "fruit": "Quince: large, pear- or apple-shaped, yellow, scented, covered in woolly down that rubs off",
+   "flower": "White or pale pink, 4-5 cm wide, single at the end of leafy shoots, in May",
+   "bark": null,
+   "from": [
+    0,
+    1
+   ],
+   "other": "Shrub or small tree to 8 m without thorns; young twigs felted"
+  }
+ },
+ "similar": [
+  {
+   "a": "Cydonia oblonga",
+   "b": "Pyrus communis",
+   "differences": [
+    [
+     "edge",
+     "quite smooth",
+     "very fine rounded teeth, or almost smooth"
+    ],
+    [
+     "stalk",
+     "1-1.8 cm, felted",
+     "slender, often much longer, soon hairless"
+    ],
+    [
+     "detail",
+     "dull above, soft hairs below",
+     "glossy, usually hairless in summer"
+    ],
+    [
+     "fruit",
+     "woolly, scented, yellow",
+     "smooth"
+    ],
+    [
+     "flower",
+     "single",
+     "in bunches"
+    ]
+   ]
+  },
+  {
+   "a": "Cydonia oblonga",
+   "b": "Pseudocydonia sinensis",
+   "differences": [
+    [
+     "edge",
+     "quite smooth",
+     "fine sharp teeth"
+    ],
+    [
+     "detail",
+     "soft hairs below all summer",
+     "hairy below only when young; turns red in autumn"
+    ],
+    [
+     "fruit",
+     "woolly",
+     "smooth, 10-15 cm, woody"
+    ],
+    [
+     "flower",
+     "4-5 cm wide",
+     "2.5-3 cm wide, pink"
+    ]
+   ]
+  },
+  {
+   "a": "Cydonia oblonga",
+   "b": "Chaenomeles speciosa",
+   "differences": [
+    [
+     "edge",
+     "quite smooth",
+     "sharp teeth"
+    ],
+    [
+     "detail",
+     "soft hairs below",
+     "glossy, hairless"
+    ],
+    [
+     "fruit",
+     "woolly, often over 7 cm",
+     "smooth, 3-7 cm"
+    ],
+    [
+     "flower",
+     "white or pale pink, after the leaves",
+     "scarlet to pink or white, in groups, often before the leaves"
+    ],
+    [
+     "twig",
+     "no thorns",
+     "thorns"
+    ]
+   ]
+  },
+  {
+   "a": "Cydonia oblonga",
+   "b": "Salix caprea",
+   "differences": [
+    [
+     "edge",
+     "quite smooth",
+     "often wavy or unevenly toothed"
+    ],
+    [
+     "detail",
+     "soft hairs below, few curved veins",
+     "grey felt below, with a net of raised veins"
+    ],
+    [
+     "fruit",
+     "a quince",
+     "small dry catkins with cottony seeds"
+    ],
+    [
+     "flower",
+     "large, white or pale pink",
+     "catkins before the leaves"
+    ]
+   ]
+  }
+ ]
+}

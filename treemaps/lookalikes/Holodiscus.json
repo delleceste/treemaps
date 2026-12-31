@@ -1,0 +1,95 @@
+{
+ "genus": "Holodiscus",
+ "note": null,
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Holodiscus discolor": {
+   "shape": "Simple, shallowly lobed; egg-shaped, pointed, usually cut straight at the base, 4-10 cm",
+   "edge": "Short lobes with broad teeth on them",
+   "stalk": "1-2 cm",
+   "detail": "Whitish and densely hairy below",
+   "fruit": "Tiny hairy dry fruits, 1.5 mm; the brown sprays stay on into winter",
+   "flower": "Creamy white, about 4 mm, in large drooping sprays 8-20 cm long, in July",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Shrub to 4 m with arching branches"
+  }
+ },
+ "similar": [
+  {
+   "a": "Holodiscus discolor",
+   "b": "Physocarpus opulifolius",
+   "differences": [
+    [
+     "shape",
+     "egg-shaped, many short lobes along the sides",
+     "roundish, usually 3 main lobes"
+    ],
+    [
+     "detail",
+     "whitish and hairy below",
+     "green or purple, almost hairless below"
+    ],
+    [
+     "fruit",
+     "tiny dry fruits in hanging sprays",
+     "swollen reddish pods in round heads"
+    ],
+    [
+     "flower",
+     "drooping sprays",
+     "round heads, white or pinkish"
+    ],
+    [
+     "bark",
+     "not peeling much",
+     "peels off in long strips"
+    ]
+   ]
+  },
+  {
+   "a": "Holodiscus discolor",
+   "b": "Sorbaria tomentosa",
+   "differences": [
+    [
+     "shape",
+     "simple, shallowly lobed",
+     "compound, 15-21 leaflets"
+    ],
+    [
+     "flower",
+     "drooping creamy sprays",
+     "spreading white sprays"
+    ]
+   ]
+  },
+  {
+   "a": "Holodiscus discolor",
+   "b": "Spiraea douglasii",
+   "differences": [
+    [
+     "shape",
+     "shallowly lobed",
+     "not lobed, long oval"
+    ],
+    [
+     "edge",
+     "lobes with teeth on them",
+     "teeth only in the upper half"
+    ],
+    [
+     "flower",
+     "creamy white, drooping sprays",
+     "pink, dense upright spikes"
+    ]
+   ]
+  }
+ ]
+}

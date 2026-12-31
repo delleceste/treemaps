@@ -1,0 +1,364 @@
+{
+ "genus": "Cotoneaster",
+ "note": "A hard genus: hundreds of very similar kinds, many of them planted and spread by birds, and the native ones of Europe are shrubs only partly listed here. Fruit colour, number of stones and whether the petals stand upright or spread matter more than the leaf. Take a name as likely, not as sure.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Flora Europaea 2: Cotoneaster, key",
+   "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF9FE336FDEEFB9EDD66F37F"
+  }
+ ],
+ "species": {
+  "Cotoneaster franchetii": {
+   "shape": "Simple, not lobed; oval to egg-shaped, pointed, 2-3 cm, up to 4 cm in one form",
+   "edge": "Smooth",
+   "stalk": "0.1-0.3 cm",
+   "detail": "Rather thick, partly evergreen; slightly glossy above in the end, yellowish or greyish white felt below",
+   "fruit": "Berry-like, egg-shaped, 6-7 mm, orange-red; usually 3 stones",
+   "flower": "Small, pinkish, petals upright, 5-11 together; sepals pointed, hairy",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Shrub with spreading, arching branches"
+  },
+  "Cotoneaster coriaceus": {
+   "shape": "Simple, not lobed; broadly oval, usually blunt with a tiny tip, 3.5-8 cm",
+   "edge": "Smooth",
+   "stalk": null,
+   "detail": "Leathery, evergreen; dull green above, whitish felt below",
+   "fruit": "Berry-like, egg-shaped, 6 mm, red, in big bunches; 2 stones",
+   "flower": "White, petals spreading, many in felted bunches 4-6 cm wide",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Large shrub; described by Rehder as Cotoneaster lactea"
+  },
+  "Cotoneaster niger": {
+   "shape": "Simple, not lobed; broadly egg-shaped to oblong, blunt or pointed, 2-4.5 cm",
+   "edge": "Smooth",
+   "stalk": "0.3-0.8 cm",
+   "detail": "Falls in autumn; dull dark green above, whitish felt below",
+   "fruit": "Berry-like, round, 6-7 mm, black; usually 2 stones",
+   "flower": "Pinkish, petals upright, 3-8 together, nodding; flower cup hairless",
+   "bark": null,
+   "from": [
+    0,
+    1
+   ],
+   "other": "Shrub to 2 m, native from Europe to Asia; Rehder has it as Cotoneaster melanocarpa"
+  },
+  "Cotoneaster frigidus": {
+   "shape": "Simple, not lobed; long oval, often blunt, wedge-shaped at the base, 6-12 cm",
+   "edge": "Smooth",
+   "stalk": "0.3-0.8 cm, hairy",
+   "detail": "Dull green; felted below when young, usually hairless in the end",
+   "fruit": "Berry-like, 5 mm, bright red, in large bunches into winter; 2 stones",
+   "flower": "White, petals spreading, in dense felted bunches 4-6 cm wide",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Tall shrub or small tree to 6 m, in part keeping its leaves in mild winters"
+  },
+  "Cotoneaster affinis": {
+   "shape": "Simple, not lobed; oval to oblong, usually pointed, 3-8 cm",
+   "edge": "Smooth",
+   "stalk": null,
+   "detail": "Hairy or felted below when young, hairless in the end",
+   "fruit": "Berry-like, round, purple-brown to nearly black",
+   "flower": "White, petals spreading, in bunches",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Tall shrub, very near to Cotoneaster frigidus"
+  },
+  "Cotoneaster ignotus": {
+   "shape": "Simple, not lobed",
+   "edge": "Smooth",
+   "stalk": null,
+   "detail": null,
+   "fruit": "Berry-like, black when ripe",
+   "flower": null,
+   "bark": null,
+   "from": [],
+   "other": "Himalayan shrub near Cotoneaster lindleyi; no full description was found"
+  },
+  "Cotoneaster lindleyi": {
+   "shape": "Simple, not lobed; broadly oval to egg-shaped, usually rounded with a tiny tip, 2.5-6 cm",
+   "edge": "Smooth",
+   "stalk": null,
+   "detail": "Greyish felt below",
+   "fruit": "Berry-like, black",
+   "flower": "White, petals spreading, 5-12 together; flower cup felted",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "From the Himalaya"
+  },
+  "Cotoneaster racemiflorus": {
+   "shape": "Simple, not lobed; round to oval, usually blunt with a tiny tip, 1.5-3 cm",
+   "edge": "Smooth",
+   "stalk": null,
+   "detail": "Hairless above, greyish or whitish felt below",
+   "fruit": "Berry-like, round, 8 mm, red; 2 stones",
+   "flower": "White, petals spreading, 8 mm wide, 3-12 together on short felted stalks",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Shrub to 2.5 m; very variable"
+  },
+  "Cotoneaster morulus": {
+   "shape": "Simple, not lobed",
+   "edge": "Smooth",
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "from": [],
+   "other": "From Turkey and the Caucasus; no description was found, only what holds for the whole genus is given here"
+  }
+ },
+ "similar": [
+  {
+   "a": "Cotoneaster franchetii",
+   "b": "Cotoneaster coriaceus",
+   "differences": [
+    [
+     "shape",
+     "2-3 cm, pointed",
+     "3.5-8 cm, usually blunt"
+    ],
+    [
+     "detail",
+     "rather thick, partly evergreen",
+     "leathery, evergreen"
+    ],
+    [
+     "fruit",
+     "orange-red, in small bunches, usually 3 stones",
+     "red, in big bunches, 2 stones"
+    ],
+    [
+     "flower",
+     "pinkish, petals upright, 5-11 together",
+     "white, petals spreading, many together"
+    ]
+   ]
+  },
+  {
+   "a": "Cotoneaster coriaceus",
+   "b": "Cotoneaster frigidus",
+   "differences": [
+    [
+     "shape",
+     "broadly oval, 3.5-8 cm",
+     "long oval, 6-12 cm"
+    ],
+    [
+     "detail",
+     "leathery, evergreen, whitish felt below",
+     "thin, usually hairless below in the end, most fall in winter"
+    ],
+    [
+     "habit",
+     "large shrub",
+     "tall shrub or small tree"
+    ]
+   ]
+  },
+  {
+   "a": "Cotoneaster frigidus",
+   "b": "Cotoneaster affinis",
+   "differences": [
+    [
+     "shape",
+     "6-12 cm, often blunt",
+     "3-8 cm, usually pointed"
+    ],
+    [
+     "fruit",
+     "bright red",
+     "purple-brown to nearly black"
+    ]
+   ]
+  },
+  {
+   "a": "Cotoneaster niger",
+   "b": "Cotoneaster lindleyi",
+   "differences": [
+    [
+     "detail",
+     "whitish felt below",
+     "greyish felt below"
+    ],
+    [
+     "flower",
+     "pinkish, petals upright, cup hairless",
+     "white, petals spreading, cup felted"
+    ],
+    [
+     "place",
+     "native in Europe and Asia",
+     "planted, from the Himalaya"
+    ]
+   ]
+  },
+  {
+   "a": "Cotoneaster lindleyi",
+   "b": "Cotoneaster racemiflorus",
+   "differences": [
+    [
+     "shape",
+     "2.5-6 cm",
+     "1.5-3 cm"
+    ],
+    [
+     "fruit",
+     "black",
+     "red"
+    ]
+   ]
+  },
+  {
+   "a": "Cotoneaster coriaceus",
+   "b": "Photinia davidiana",
+   "differences": [
+    [
+     "shape",
+     "broadly oval, usually blunt",
+     "narrow, long-pointed"
+    ],
+    [
+     "detail",
+     "whitish felt below",
+     "almost hairless below; some old leaves turn bright red"
+    ],
+    [
+     "fruit",
+     "egg-shaped, 6 mm, with 2 hard stones",
+     "round, with soft small seeds"
+    ]
+   ]
+  },
+  {
+   "a": "Cotoneaster coriaceus",
+   "b": "Elaeagnus × submacrophylla",
+   "differences": [
+    [
+     "detail",
+     "white felt of hairs below",
+     "silvery below with tiny scales and brown dots"
+    ],
+    [
+     "fruit",
+     "bunches of small red berries in autumn and winter",
+     "single, in spring"
+    ],
+    [
+     "flower",
+     "white, open, in bunches in summer",
+     "small creamy bells in autumn, scented"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves thick or leathery, staying at least in part over winter, with dense pale felt below all year",
+    "2"
+   ],
+   [
+    "detail",
+    "Leaves thin, falling in autumn or, when large, partly in winter",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves 2-4 cm, pointed",
+    [
+     "Cotoneaster franchetii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 3.5-8 cm, broadly oval, usually blunt",
+    [
+     "Cotoneaster coriaceus"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaves long oval, wedge-shaped at the base, hairless below or nearly so when grown",
+    "4"
+   ],
+   [
+    "shape",
+    "Leaves round to broadly oval or egg-shaped, still felted below when grown",
+    "5"
+   ]
+  ],
+  "4": [
+   [
+    "fruit",
+    "Fruit bright red",
+    [
+     "Cotoneaster frigidus"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit purple-brown to nearly black",
+    [
+     "Cotoneaster affinis"
+    ]
+   ]
+  ],
+  "5": [
+   [
+    "fruit",
+    "Fruit red",
+    [
+     "Cotoneaster racemiflorus"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit black or very dark",
+    "6"
+   ]
+  ],
+  "6": [
+   [
+    "flower",
+    "Petals small, pinkish, upright; flower cup hairless",
+    [
+     "Cotoneaster niger"
+    ]
+   ],
+   [
+    "flower",
+    "Petals white, spreading; flower cup felted",
+    [
+     "Cotoneaster lindleyi",
+     "Cotoneaster ignotus",
+     "Cotoneaster morulus"
+    ]
+   ]
+  ]
+ }
+}

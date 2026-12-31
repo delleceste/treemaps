@@ -1,0 +1,26 @@
+{
+ "genus": "Rubus",
+ "note": "Only the one species found on the tree maps is described here; brambles and raspberries are not covered.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Rubus tricolor": {
+   "shape": "Simple; round to egg-shaped, short-pointed, heart-shaped at the base, sometimes slightly lobed, 6-10 cm",
+   "edge": "Uneven sharp teeth",
+   "stalk": "2-3.5 cm, bristly",
+   "detail": "Dark green above; white-felted below, with bristles on the veins",
+   "fruit": "Like a raspberry, bright red",
+   "flower": "White, 2-2.5 cm wide, in short bristly clusters, in July and August",
+   "bark": null,
+   "from": [
+    0
+   ],
+   "other": "Not a tree: a creeping ground cover, its stems dense with soft yellow-brown bristles, without real thorns"
+  }
+ },
+ "similar": []
+}
