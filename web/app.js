@@ -389,6 +389,7 @@ async function load() {
     if (changed) { state.hue.clear(); state.chosen.clear(); }
     state.data = data;
     state.genus = input.value = data.genus;
+    setAddress();
     assignHues(data.species);
     if (state.solo && !state.hue.has(state.solo) && state.hue.size) {   // the only species on the map should not be grey
       const [last, hue] = [...state.hue].at(-1);
@@ -1073,7 +1074,7 @@ for (const kind of ['genera', 'species']) {
 $('simple-back').onclick = () => history.back();
 $('simple-common').onchange = () => { $('common').checked = $('simple-common').checked; $('common').onchange(); };
 $('simple-locate').onclick = () => { simple.genus = null; locate(); };
-$('simple-map').onclick = () => { remember('simple', false); leaveSimple(); if (!state.genus) show(null); else refresh(); };
+$('simple-map').onclick = () => { remember('simple', false); leaveSimple(); show(null); };
 $('simple-open').onclick = () => { history.pushState({ simple: true }, ''); openSimple(); };
 window.onpopstate = e => {
   if (e.state?.simple) openSimple({ genus: e.state.genus });
@@ -1211,6 +1212,7 @@ try {
   $('area').replaceChildren(...[world, europe, ...countries].map(a => el('option', { value: a.code, textContent: a.name })));
   const start = !last && (state.areas.find(a => a.code === (params.get('area') ?? 'IT').toUpperCase()) ?? state.areas.find(a => a.code === 'IT'));
   if (start) { state.goal = start.code; map.fitBounds(start.bbox, { duration: 0 }); if (map.getZoom() < leavesFrom()) map.setZoom(leavesFrom() + 0.05); }   // on a phone a whole country is too far out for leaves
+  $('area').value = state.area = start?.code ?? state.area;
   if (startSimple) openSimple();
   await show(state.genus, state.solo);
   if (params.has('here')) findMe();
