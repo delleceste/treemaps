@@ -181,8 +181,10 @@ SPECIES = {f"{genus} {name}": shape for shape, group in EXCEPTIONS.items() for g
 
 def path(shape, lean=0):
     """SVG path of the shape, leaned and scaled to fill the square."""
+    from .leaf_shapes import outlines
+
     c, s = cos(radians(lean)), sin(radians(lean))
-    lines = [[(x * c + y * s, y * c - x * s) for x, y in line] for line in shape]
+    lines = [[(x * c + y * s, y * c - x * s) for x, y in line] for line in outlines(shape)]
     xs, ys = [x for line in lines for x, _ in line], [y for line in lines for _, y in line]
     k = (BOX - 2 * EDGE) / max(max(xs) - min(xs), max(ys) - min(ys))
     x0, y0 = BOX / 2 - k * (max(xs) + min(xs)) / 2, BOX / 2 + k * (max(ys) + min(ys)) / 2
@@ -192,6 +194,55 @@ def path(shape, lean=0):
         steps = [(b[0] - a[0], b[1] - a[1]) for a, b in zip(points, points[1:])]
         out.append(f"M{points[0][0]} {points[0][1]}l" + " ".join(f"{x} {y}" for x, y in steps if x or y) + "z")
     return "".join(out).replace(" -", "-")
+
+
+FINE = 512   # side of the square of the detailed drawings
+
+
+def layers(shape, lean=0):
+    """The detailed drawing for large icons, as [[kind, SVG path]] from the bottom up; the kinds are told apart in web/leafdetail.js:
+    leaf, shade, veins (light areas), fine, main, rib and needles (open light lines), stem, scales, fruit, marks (light areas on a fruit), shine."""
+    from .leaf_shapes import OPEN, area, outlines, oval
+
+    c, s = cos(radians(lean)), sin(radians(lean))
+    turned = lambda line: [(x * c + y * s, y * c - x * s) for x, y in line]
+    points = [p for line in outlines(shape) for p in turned(line)]
+    xs, ys = [x for x, _ in points], [y for _, y in points]
+    k = (FINE - 2 * EDGE * FINE / BOX) / max(max(xs) - min(xs), max(ys) - min(ys))
+    x0, y0 = FINE / 2 - k * (max(xs) + min(xs)) / 2, FINE / 2 + k * (max(ys) + min(ys)) / 2
+
+    def draw(line, closed=True):
+        placed = [(round(x0 + k * x), round(y0 - k * y)) for x, y in thin(turned(line), 0.5 / k)]
+        steps = [(b[0] - a[0], b[1] - a[1]) for a, b in zip(placed, placed[1:])]
+        return (f"M{placed[0][0]} {placed[0][1]}l" + " ".join(f"{x} {y}" for x, y in steps if x or y) + "z" * closed).replace(" -", "-") if any(x or y for x, y in steps) else ""
+
+    under, fruit = {kind: [] for kind in ("leaf", "scales", "shade", "veins", "fine", "main", "rib", "needles", "stem")}, []
+    for line in shape:
+        tone, dark = getattr(line, "tone", None), area(line) < 0
+        if tone == "fruit":
+            fruit.append(["marks" if dark else "fruit", draw(line)])
+            wide, high = (max(p[i] for p in line) - min(p[i] for p in line) for i in (0, 1))
+            if not dark and min(wide, high) > 3 and area(line) > 0.68 * wide * high:   # round enough to shine
+                x, y = min(p[0] for p in line) + wide * 0.33, max(p[1] for p in line) - high * 0.3
+                fruit.append(["shine", draw(oval(x, y, wide * 0.13, high * 0.1, 30, 10))])
+        elif tone == "wide":
+            continue
+        elif tone in ("shade", "stem", "core", *OPEN):
+            under["stem" if tone == "core" else tone].append(draw(line, tone not in OPEN))
+        else:
+            under["veins" if dark else "leaf"].append(draw(line))
+            if tone == "scale":
+                under["scales"].append(draw(line))
+            if tone == "needle":   # the line along its middle
+                half = len(line) // 2
+                under["needles"].append(draw([((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in zip(line[:half], line[::-1])][:-1], False))
+    out = [[kind, "".join(paths)] for kind, paths in under.items() if any(paths)]
+    for kind, d in fruit:
+        if d and out and out[-1][0] == kind and kind != "fruit":
+            out[-1][1] += d
+        elif d:
+            out.append([kind, d])
+    return out
 
 
 def thin(points, limit):
@@ -218,7 +269,23 @@ def build():
     return dict(box=BOX, shapes={name: path(*SHAPES[name]) for name in used}, genera=GENERA, species=dict(sorted(SPECIES.items())))
 
 
+def details():
+    """{shape: the text of its file in web/leaves/}: each is fetched when it is first drawn large."""
+    from .leaf_shapes import SHAPES
+
+    return {name: json.dumps(dict(box=FINE, layers=layers(*SHAPES[name])), separators=(",", ":")) + "\n" for name in sorted({*GENERA.values(), *SPECIES.values()})}
+
+
 def main():
+    folder = OUT.with_suffix("")
+    folder.mkdir(exist_ok=True)
+    files = details()
+    for old in folder.glob("*.json"):
+        if old.stem not in files:
+            old.unlink()
+    for name, text in files.items():
+        (folder / f"{name}.json").write_text(text)
+    print(folder, f"{sum(map(len, files.values())) / 1000:.0f} kB in {len(files)} files")
     data = build()
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(OUT, f"{OUT.stat().st_size / 1000:.0f} kB,", len(data["shapes"]), "shapes,", len(GENERA), "genera,", len(SPECIES), "species")

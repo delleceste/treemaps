@@ -718,8 +718,8 @@ def records_tile(request: Request, z: int, x: int, y: int, genus: str, area: Are
 
 
 @app.get("/api/v1/leaves/{z}/{x}/{y}.mvt")
-def leaves_tile(request: Request, z: int, x: int, y: int, genus: str | None = None, area: Area = "EUROPE"):
-    """Our own copy, one point per species and neighbourhood, for drawing leaves: every tree, or one genus.
+def leaves_tile(request: Request, z: int, x: int, y: int, genus: str | None = None, area: Area = "EUROPE", species: Annotated[str | None, Query(max_length=100)] = None):
+    """Our own copy, one point per species and neighbourhood, for drawing leaves: every tree, one genus, or one `species` of it.
 
     Layer `leaves`, properties `species`, `leaf` (a shape in /leaves.json), `status` and `size`, in pixels where a tile is 512 pixels
     wide: the more of the squares around have the species, the larger. `room` is the size it can be drawn at without touching another
@@ -731,7 +731,8 @@ def leaves_tile(request: Request, z: int, x: int, y: int, genus: str | None = No
     store = request.app.state.store
     if not store.records_uri:
         raise HTTPException(404, "There is no own copy of the records")
-    data = store.leaves_tile(z, x, y, check_genus(store, genus) if genus else None, check_area(area))
+    genus = check_genus(store, genus) if genus else None
+    data = store.leaves_tile(z, x, y, genus, check_area(area), species if genus else None)
     return Response(data, 200 if data else 204, media_type="application/vnd.mapbox-vector-tile", headers={"Cache-Control": "public, max-age=86400"})
 
 

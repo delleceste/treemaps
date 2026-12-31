@@ -9,6 +9,7 @@ import { bindForests } from './forests.js';
 import { bindPictures } from './pictures.js';
 import { bindSimilar } from './similar.js';
 import { api } from './api.js';
+import { detailOf, drawDetail } from './leafdetail.js';
 import { bindIdentification } from './identification.js';
 import { italian, localizeItalian } from './italian.js';
 import * as maplibregl from './vendor/maplibre-gl.mjs';
@@ -167,11 +168,16 @@ map.setMissingStyleImageResolver(async id => {
   if (kind !== 'leaf' || !leaves || map.hasImage(id)) return;
   const ratio = Math.max(1, devicePixelRatio), size = Math.round(across * ratio), edge = Math.max(1.5, size / 16);
   const canvas = Object.assign(document.createElement('canvas'), { width: size, height: size }), c = canvas.getContext('2d');
-  const path = new Path2D(leaves.shapes[shape] ?? leaves.shapes.egg), scale = (size - 2 * edge) / leaves.box;
-  c.setTransform(scale, 0, 0, scale, edge, edge);
-  Object.assign(c, { strokeStyle: HALO, lineWidth: 2 * edge / scale * 0.8, lineJoin: 'round', fillStyle: colour });
-  c.stroke(path);
-  c.fill(path);
+  const detail = size >= 80 && leaves.shapes[shape] && await detailOf(shape);   // large leaves have small veins and shaded fruits
+  if (map.hasImage(id)) return;   // added while we waited
+  if (detail) drawDetail(c, detail, colour, HALO, size, Math.min(edge, 3 * ratio));
+  else {
+    const path = new Path2D(leaves.shapes[shape] ?? leaves.shapes.egg), scale = (size - 2 * edge) / leaves.box;
+    c.setTransform(scale, 0, 0, scale, edge, edge);
+    Object.assign(c, { strokeStyle: HALO, lineWidth: 2 * edge / scale * 0.8, lineJoin: 'round', fillStyle: colour });
+    c.stroke(path);
+    c.fill(path);
+  }
   map.addImage(id, c.getImageData(0, 0, size, size), { pixelRatio: size / across });
 });
 
@@ -198,7 +204,8 @@ const leafImage = () => ['step', drawn(['case', ['<', ['get', 'zoom'], 14], 2, 4
 function syncLeaves(shown) {
   const place = state.mode === 'place' || state.mode === 'view';
   const layer = leaves && leafData()?.layers?.leaves, wanted = layer && (place || (shown.length > 0 && $('show-records').checked));
-  const url = layer && location.origin + layer.tiles;
+  // A species shown alone gets leaves of its own, also where those of the others would have been.
+  const url = layer && location.origin + layer.tiles + (!place && shown.length === 1 ? `&species=${encodeURIComponent(shown[0].name)}` : '');
   if (map.getSource('leaves') && (!wanted || sourceUrls.leaves !== url)) { for (const id of ['leaves', 'leaf-names', 'towns']) if (map.getLayer(id)) map.removeLayer(id); map.removeSource('leaves'); }
   if (!wanted) return;
   if (!map.getSource('leaves')) {

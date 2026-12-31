@@ -427,8 +427,10 @@ class Store:
             found = self.rows(f"SELECT species, country, i, j FROM far.wide CROSS JOIN far.names ON id = name WHERE {rows} AND accuracy <= 2000", args)
         return [(name, country, middle(i, step), middle(j, step)) for name, country, i, j in found if genus or self.is_tree(name)]
 
-    def _leaf_rows(self, step, west, south, east, north, genus, area):
-        """(species, country, lon, lat) in a box: of one genus, or of every tree, without those placed vaguely."""
+    def _leaf_rows(self, step, west, south, east, north, genus, area, species=None):
+        """(species, country, lon, lat) in a box: of one genus, or of one species of it, or of every tree, without those placed vaguely."""
+        if species:
+            return [row for row in self._leaf_rows(step, west, south, east, north, genus, area) if row[0] == species]
         if step > 1:
             return self._wide_rows(step, west, south, east, north, genus, area)
         if genus:
@@ -445,17 +447,17 @@ class Store:
                          (*lats, west, east))
         return [r for r in rows if self.is_tree(r[0])]
 
-    def _leaves_tile(self, z, x, y, genus=None, area="EUROPE"):
+    def _leaves_tile(self, z, x, y, genus=None, area="EUROPE", species=None):
         if z < self.leaves_from(genus):
             return b""
         if z < LEAVES_FROM and not genus:
             return next((data for data, in self.rows("SELECT data FROM far.tiles WHERE z = ? AND x = ? AND y = ?", (z, x, y))), b"")
-        return self.draw_leaves(z, x, y, genus, area)
+        return self.draw_leaves(z, x, y, genus, area, species)
 
-    def draw_leaves(self, z, x, y, genus=None, area="EUROPE"):
+    def draw_leaves(self, z, x, y, genus=None, area="EUROPE", species=None):
         """Vector tile, layer `leaves`: see scatter. Properties: `species`, `leaf` (its shape in leaves.json), `status`, and in pixels at this `zoom` `size` and `room`."""
         features = {}
-        for px, py, size, room, name, country in self.scatter.tile(z, x, y, genus, area):
+        for px, py, size, room, name, country in self.scatter.tile(z, x, y, genus, area, species):
             features.setdefault((name, self.status_in(name, country), size, room), []).append((int(px * EXTENT), int(py * EXTENT)))
         return mvt.encode("leaves", ((dict(species=name, leaf=leaf_of(name) or "egg", status=status, size=size, room=room, zoom=z), sorted(points))
                                      for (name, status, size, room), points in features.items()), EXTENT)

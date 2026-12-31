@@ -503,6 +503,14 @@ def test_the_map_of_one_genus_fills_its_space_with_leaves(z):
     assert again.tile(z, x + 1, y + 1, *what) == found.tile(z, x + 1, y + 1, *what)
 
 
+def test_one_species_has_leaves_also_where_others_grow(own):
+    address = species(own)[0]["layers"]["leaves"]["tiles"]
+    assert len(leaf_tile(own, address, 12, 11.0, 44.0)) == 2
+    alone = leaf_tile(own, address + "&species=Quercus%20conferta", 12, 11.0, 44.0)
+    assert list(alone) == ["Quercus conferta"]
+    assert leaf_tile(own, address + "&species=Quercus%20nova", 12, 11.0, 44.0) == {}
+
+
 def test_details_of_one_tree(own):
     ask = lambda **q: own.get("/api/v1/tree", params=dict(name="Quercus ilex", lat=44.003, lon=10.997) | q)
     d = ask().json()
@@ -528,6 +536,14 @@ def test_every_genus_has_a_leaf():
     assert {*leaves.GENERA.values(), *leaves.SPECIES.values()} == set(leaf_shapes.SHAPES)
     assert json.loads(leaves.OUT.read_text()) == leaves.build()  # else run python -m treemaps.leaves
     assert leaves.leaf_of("Quercus robur") == "oak-english" and leaves.leaf_of("Nonsense alba") is None
+
+
+def test_every_shape_has_a_detailed_drawing():
+    folder = leaves.OUT.with_suffix("")
+    assert {p.stem: p.read_text() for p in folder.glob("*.json")} == leaves.details()  # else run python -m treemaps.leaves
+    kinds = {kind for text in leaves.details().values() for kind, _ in json.loads(text)["layers"]}
+    drawn = set(re.findall(r"kind === '(\w+)'", (folder.parent / "leafdetail.js").read_text()))
+    assert kinds == drawn
 
 
 def test_look_alikes_have_leaves_of_their_own():

@@ -1,0 +1,41 @@
+// The detailed leaves, for icons that are large on the screen: a darker half, small veins, twigs and fruits. The drawings are in leaves/<shape>.json,
+// made by treemaps/leaves.py. All are in shades of the one colour of the species.
+
+const drawings = new Map();   // shape -> promise of its layers, or of null where they cannot be had
+
+export function detailOf(shape) {
+  if (!drawings.has(shape)) {
+    drawings.set(shape, fetch(`leaves/${shape}.json`).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+      if (!d) { drawings.delete(shape); return null; }   // perhaps there is a connection next time
+      return { box: d.box, layers: d.layers.map(([kind, path]) => [kind, new Path2D(path)]) };
+    }));
+  }
+  return drawings.get(shape);
+}
+
+const BODY = new Set(['leaf', 'stem', 'fruit']);
+
+// Draws on a canvas of `size` pixels, with a rim of the colour `halo` that is `edge` pixels wide.
+export function drawDetail(c, { box, layers }, colour, halo, size, edge) {
+  const scale = (size - 2 * edge) / box, line = pixels => pixels / scale;   // widths below are in pixels, but never thinner than in the drawing
+  c.setTransform(scale, 0, 0, scale, edge, edge);
+  Object.assign(c, { lineJoin: 'round', lineCap: 'round', strokeStyle: halo, lineWidth: line(2 * edge * 0.8) });
+  for (const [kind, path] of layers) if (BODY.has(kind)) c.stroke(path);
+  const fill = (path, style) => { c.fillStyle = style; c.fill(path); };
+  const stroke = (path, style, width) => { Object.assign(c, { strokeStyle: style, lineWidth: width }); c.stroke(path); };
+  const small = size >= 110;   // below that the small veins would only make the leaf pale
+  for (const [kind, path] of layers) {
+    if (kind === 'leaf') fill(path, colour);
+    else if (kind === 'shade') fill(path, 'rgba(0,0,0,.15)');
+    else if (kind === 'veins') fill(path, 'rgba(255,255,255,.62)');
+    else if (kind === 'fine') { if (small) stroke(path, 'rgba(255,255,255,.36)', Math.max(2.2, line(0.55))); }
+    else if (kind === 'main') stroke(path, 'rgba(255,255,255,.55)', Math.max(5, line(1.1)));
+    else if (kind === 'rib') stroke(path, 'rgba(255,255,255,.7)', Math.max(8, line(1.5)));
+    else if (kind === 'needles') stroke(path, 'rgba(255,255,255,.4)', Math.max(2.5, line(0.6)));
+    else if (kind === 'scales') stroke(path, 'rgba(0,0,0,.3)', Math.max(2.2, line(0.6)));
+    else if (kind === 'stem') { fill(path, colour); fill(path, 'rgba(0,0,0,.38)'); }
+    else if (kind === 'fruit') { fill(path, colour); fill(path, 'rgba(0,0,0,.24)'); stroke(path, 'rgba(0,0,0,.42)', Math.max(2.5, line(0.7))); }
+    else if (kind === 'marks') fill(path, 'rgba(255,255,255,.5)');
+    else if (kind === 'shine') fill(path, 'rgba(255,255,255,.55)');
+  }
+}

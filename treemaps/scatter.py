@@ -55,7 +55,7 @@ def number(degrees, step):
 class Scatter:
     """`load(step, west, south, east, north, *what)` gives (species, country, lon, lat) rows, lon and lat being the middle of a square.
     `step(z)` is the side of the squares at a zoom, in hundredths of a degree.
-    `what`: nothing, or the genus (None for all trees) and the area."""
+    `what`: nothing, or the genus (None for all trees), the area, and perhaps the one species wanted."""
 
     def __init__(self, load, step=lambda z: 1):
         self.load, self.step = load, step

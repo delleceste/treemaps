@@ -262,6 +262,8 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
 
 ### Leaf icons
 
+- `web/leaves/` holds a detailed drawing of each shape, with a shaded half, small veins and fruits, fetched when a leaf is at least 80 real pixels large
+  (`web/leafdetail.js` paints it). It is made from the same tools and by the same command as `web/leaves.json`.
 - `web/leaves.json` holds 236 leaf shapes as SVG paths, a shape for each of the 228 genera, and one for 260 species, which make up 96% of the
   squares in Italy and in Europe. `treemaps/leaves.py` says which tree has which shape, and `treemaps/leaf_shapes.py` draws them: change either, then
   run `python -m treemaps.leaves`.
@@ -274,7 +276,7 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
   zoom (`treemaps/scatter.py`), so zooming in splits the large leaves and makes room for more species; names appear at 13.
 - Leaves then grow into the free space around them, until they would touch: on a computer screen to 76 pixels for a scattered species and 120 for one that is
   everywhere, on a phone to 40 and 80. Where species are crowded they stay small. In the map of one genus a leaf stands on the dot of its square.
-  There, squares with free space around them get a leaf too, even if the same species has one nearby, so dots and circles remain only where they are close together.
+  There, squares with free space around them get a leaf too, even if the same species has one nearby, so dots and circles remain only where they are close together. A species shown alone gets leaves as if the others did not exist.
 - Place names give way to leaves, but cities, and towns from zoom 9, are written over them.
 - "Trees here" has leaves from zoom 5, a scale of about 100 km, and one genus from zoom 8, as further out they would hide its dots. Before zoom 10 the
   squares are larger, 2 km at zoom 9 and twice as wide with each step out, and density is the part of those. They are prepared in `data/wide.sqlite`:
