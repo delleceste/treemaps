@@ -1,0 +1,120 @@
+{
+ "genus": "Staphylea",
+ "note": "The papery bladders, which stay long on the twigs, tell the genus at once. The two species are crossed in gardens (Staphylea × elegans), and such shrubs stand between them.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed.",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Info Flora (Switzerland): Staphylea pinnata, on GBIF",
+   "url": "https://www.gbif.org/species/3686235"
+  }
+ ],
+ "species": {
+  "Staphylea pinnata": {
+   "shape": "Compound, opposite: 5 or 7 oblong to oval pointed leaflets, 5-10 cm",
+   "edge": "Very fine, sharp teeth",
+   "stalk": "Side leaflets without a stalk; only the end one stalked",
+   "detail": "Hairless; bluish green below",
+   "fruit": "Blown-up papery bladder, almost round, 2.5-4 cm, with a few hard shiny yellowish brown seeds",
+   "flower": "White to yellowish bells, about 1 cm, in long-stalked hanging bunches 5-12 cm, May-June",
+   "bark": "Smooth, striped on young branches",
+   "other": "Shrub or small tree to 5 m",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Staphylea colchica": {
+   "shape": "Compound, opposite: usually 5 leaflets, often only 3 on flowering twigs, 5-8 cm",
+   "edge": "Fine, sharp teeth",
+   "stalk": "Side leaflets without a stalk",
+   "detail": "Hairless and shiny below",
+   "fruit": "Blown-up papery bladder, longer than wide, 4-8 cm, with 2-3 points",
+   "flower": "White, 1.2-1.5 cm, sepals spreading like a star, in broad upright bunches, May-June",
+   "bark": "Smooth, striped on young branches",
+   "other": "Shrub to 4 m from the Caucasus, planted in gardens",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Staphylea pinnata",
+   "b": "Staphylea colchica",
+   "differences": [
+    [
+     "shape",
+     "5-7 leaflets, also on flowering twigs",
+     "5 leaflets, often only 3 on flowering twigs"
+    ],
+    [
+     "detail",
+     "bluish green and dull below",
+     "shiny below"
+    ],
+    [
+     "fruit",
+     "almost round, 2.5-4 cm",
+     "longer than wide, 4-8 cm"
+    ],
+    [
+     "flower",
+     "hanging bunches, closed bells about 1 cm",
+     "upright broad bunches, open flowers 1.2-1.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Staphylea pinnata",
+   "b": "Fraxinus ornus",
+   "differences": [
+    [
+     "edge",
+     "very fine, even teeth",
+     "fine, irregular teeth"
+    ],
+    [
+     "stalk",
+     "side leaflets without a stalk",
+     "every leaflet has a clear stalk"
+    ],
+    [
+     "fruit",
+     "blown-up papery bladder",
+     "dry fruit with one narrow wing"
+    ],
+    [
+     "flower",
+     "white bells in hanging bunches",
+     "plumes with narrow petals"
+    ],
+    [
+     "bud",
+     "greenish, hairless",
+     "grey to brownish, felty"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "5-7 leaflets, also on the flowering twigs; bluish green and dull below; fruit almost round, up to 4 cm",
+    [
+     "Staphylea pinnata"
+    ]
+   ],
+   [
+    "shape",
+    "5 leaflets, often only 3 on the flowering twigs; shiny below; fruit longer than wide, 4-8 cm",
+    [
+     "Staphylea colchica"
+    ]
+   ]
+  ]
+ }
+}

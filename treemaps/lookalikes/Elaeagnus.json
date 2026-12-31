@@ -1,0 +1,349 @@
+{
+ "genus": "Elaeagnus",
+ "note": "All have tiny silvery or brown scales on leaves and twigs, seen best with a lens. The evergreen kinds are garden shrubs and many are crosses: of these, only a specialist can be sure.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed.",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Elaeagnus angustifolia": {
+   "shape": "Simple, narrow, lance-shaped to oblong, 4-8 cm (broader, 3-7 cm, in some forms)",
+   "edge": "Smooth edge",
+   "stalk": "5-8 mm, silvery",
+   "detail": "Dull grey-green above, silvery below; thin, falls in autumn",
+   "fruit": "Oval, 1-2 cm, yellowish with silver scales, mealy and sweet",
+   "flower": "Yellow inside, silvery outside, about 1 cm, strongly scented, 1-3 together, June",
+   "bark": null,
+   "other": "Young twigs silvery, sometimes with thorns; small tree to 7 m",
+   "from": [
+    0
+   ]
+  },
+  "Elaeagnus commutata": {
+   "shape": "Simple, oval to oblong or lance-shaped, 2-10 cm",
+   "edge": "Smooth edge",
+   "stalk": "Short",
+   "detail": "Bright silver on both sides, sometimes with a few brown dots below; falls in autumn",
+   "fruit": "Oval, about 1 cm, silvery, dry and mealy",
+   "flower": "Yellow inside, silvery outside, 1.2-1.5 cm, scented, 1-3 together, May-July",
+   "bark": null,
+   "other": "Young twigs reddish brown, never thorny; shrub to 4 m that spreads by runners",
+   "from": [
+    0
+   ]
+  },
+  "Elaeagnus multiflora": {
+   "shape": "Simple, elliptic to oval, 2.5-6 cm, short tip",
+   "edge": "Smooth edge",
+   "stalk": null,
+   "detail": "Green above, silvery below with scattered larger brown dots; falls in autumn",
+   "fruit": "Red, juicy, oblong, about 1.5 cm, hanging on a thin stalk of 1.5-2.5 cm, June-July",
+   "flower": "Yellowish white, 1-2 together, April-May; tube about as long as the lobes",
+   "bark": null,
+   "other": "Young twigs reddish brown, not thorny; shrub to 3 m",
+   "from": [
+    0
+   ]
+  },
+  "Elaeagnus umbellata": {
+   "shape": "Simple, elliptic to oblong, 3-7 cm",
+   "edge": "Smooth edge, often wavy",
+   "stalk": null,
+   "detail": "Green above, silvery below, usually mixed with brown scales; falls in autumn",
+   "fruit": "Red, juicy, round, only 6-8 mm, on stalks of about 1 cm, September-October",
+   "flower": "Yellowish white, scented, May-June; narrow tube much longer than the lobes",
+   "bark": null,
+   "other": "Often thorny; young twigs yellowish brown, partly silvery; shrub to 4 m",
+   "from": [
+    0
+   ]
+  },
+  "Elaeagnus × reflexa": {
+   "shape": "Simple, elliptic to oblong, pointed",
+   "edge": "Smooth edge, slightly wavy",
+   "stalk": null,
+   "detail": "Evergreen, leathery, glossy green above; below with silvery and brown scales, looking bronze",
+   "fruit": "Oblong, reddish, dotted with scales",
+   "flower": "Small, whitish, scented, hanging, in autumn",
+   "bark": null,
+   "other": "A garden cross, E. glabra × E. pungens; long brown climbing shoots with few thorns",
+   "from": []
+  },
+  "Elaeagnus latifolia": {
+   "shape": "Simple, broad elliptic to oval",
+   "edge": "Smooth edge",
+   "stalk": null,
+   "detail": "Evergreen, leathery; silvery below with brown scales",
+   "fruit": "Oblong to oval, red to orange when ripe, dotted with scales",
+   "flower": null,
+   "bark": null,
+   "other": "Scrambling, often thorny shrub from the Himalaya and south-east Asia; tender, so very rare in Europe",
+   "from": []
+  }
+ },
+ "similar": [
+  {
+   "a": "Elaeagnus angustifolia",
+   "b": "Hippophae rhamnoides",
+   "differences": [
+    [
+     "shape",
+     "lance-shaped, often over 1 cm wide",
+     "very narrow, 2-6 cm long and 3-5 (10) mm wide"
+    ],
+    [
+     "stalk",
+     "5-8 mm",
+     "almost none"
+    ],
+    [
+     "fruit",
+     "oval, 1-2 cm, yellowish and silvery, mealy",
+     "round, 7-8 mm, bright orange, juicy, packed along the twigs"
+    ],
+    [
+     "flower",
+     "about 1 cm, yellow inside, scented, June",
+     "tiny, brownish, before the leaves"
+    ],
+    [
+     "habit",
+     "small tree, few thorns",
+     "very thorny thicket"
+    ]
+   ]
+  },
+  {
+   "a": "Elaeagnus angustifolia",
+   "b": "Elaeagnus commutata",
+   "differences": [
+    [
+     "shape",
+     "lance-shaped to oblong",
+     "broader, oval to oblong"
+    ],
+    [
+     "detail",
+     "dull grey-green above",
+     "bright silver on both sides"
+    ],
+    [
+     "fruit",
+     "yellowish, sweet",
+     "silvery, dry"
+    ],
+    [
+     "twig",
+     "young twigs silvery, sometimes thorny",
+     "young twigs reddish brown, without thorns"
+    ],
+    [
+     "habit",
+     "small tree",
+     "shrub that spreads by runners"
+    ]
+   ]
+  },
+  {
+   "a": "Elaeagnus angustifolia",
+   "b": "Pyrus salicifolia",
+   "differences": [
+    [
+     "stalk",
+     "5-8 mm",
+     "very short"
+    ],
+    [
+     "detail",
+     "tiny silvery scales below, a metallic shine",
+     "soft white hairs, a woolly look"
+    ],
+    [
+     "fruit",
+     "1-2 cm, mealy, yellowish and silvery",
+     "small hard brown-green pear, 2-3 cm"
+    ],
+    [
+     "flower",
+     "small yellow and silver bells",
+     "white, five petals, in clusters"
+    ],
+    [
+     "twig",
+     "young twigs silvery",
+     "young twigs woolly white"
+    ]
+   ]
+  },
+  {
+   "a": "Elaeagnus angustifolia",
+   "b": "Salix alba",
+   "differences": [
+    [
+     "shape",
+     "lance-shaped to oblong, 4-8 cm, blunt or short tip",
+     "narrow, 5-10 cm, long pointed"
+    ],
+    [
+     "edge",
+     "smooth",
+     "very fine teeth"
+    ],
+    [
+     "detail",
+     "silvery scales below",
+     "silky flat hairs below"
+    ],
+    [
+     "fruit",
+     "yellowish, mealy, with a stone",
+     "small capsules with woolly seeds"
+    ],
+    [
+     "flower",
+     "yellow and silver bells",
+     "catkins"
+    ]
+   ]
+  },
+  {
+   "a": "Elaeagnus angustifolia",
+   "b": "Elaeagnus umbellata",
+   "differences": [
+    [
+     "shape",
+     "lance-shaped to oblong",
+     "elliptic, broader"
+    ],
+    [
+     "detail",
+     "dull grey-green above, silvery below without brown dots",
+     "green above, silvery below with brown scales"
+    ],
+    [
+     "fruit",
+     "1-2 cm, yellowish and silvery",
+     "6-8 mm, red"
+    ],
+    [
+     "twig",
+     "young twigs silvery",
+     "young twigs yellowish brown, partly silvery"
+    ]
+   ]
+  },
+  {
+   "a": "Elaeagnus multiflora",
+   "b": "Elaeagnus umbellata",
+   "differences": [
+    [
+     "detail",
+     "scattered larger brown dots on the silver",
+     "silver mixed with fine brown scales; edge often wavy"
+    ],
+    [
+     "fruit",
+     "oblong, about 1.5 cm, on a stalk of 1.5-2.5 cm, early summer",
+     "round, 6-8 mm, on a stalk of about 1 cm, autumn"
+    ],
+    [
+     "flower",
+     "tube about as long as the lobes",
+     "narrow tube much longer than the lobes"
+    ],
+    [
+     "twig",
+     "reddish brown, no thorns",
+     "yellowish brown, partly silvery, often thorny"
+    ]
+   ]
+  },
+  {
+   "a": "Elaeagnus × reflexa",
+   "b": "Elaeagnus latifolia",
+   "differences": [
+    [
+     "shape",
+     "elliptic to oblong, narrower",
+     "broad elliptic to oval"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves thick, leathery, evergreen",
+    "2"
+   ],
+   [
+    "detail",
+    "Leaves thin, falling in autumn",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves elliptic to oblong, glossy above, bronze below",
+    [
+     "Elaeagnus × reflexa"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves broad elliptic to oval, silvery below with brown scales",
+    [
+     "Elaeagnus latifolia"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "detail",
+    "Silvery to grey-green, no or hardly any brown dots below; fruit yellowish or silvery, mealy",
+    "4"
+   ],
+   [
+    "detail",
+    "Green above, silvery below with clear brown dots or scales; fruit red, juicy",
+    "5"
+   ]
+  ],
+  "4": [
+   [
+    "detail",
+    "Dull grey-green above; young twigs silvery; leaves narrow",
+    [
+     "Elaeagnus angustifolia"
+    ]
+   ],
+   [
+    "detail",
+    "Bright silver on both sides; young twigs reddish brown; leaves broader",
+    [
+     "Elaeagnus commutata"
+    ]
+   ]
+  ],
+  "5": [
+   [
+    "fruit",
+    "Oblong, about 1.5 cm, on a stalk of 1.5-2.5 cm, ripe in early summer; twigs without thorns",
+    [
+     "Elaeagnus multiflora"
+    ]
+   ],
+   [
+    "fruit",
+    "Round, 6-8 mm, on a stalk of about 1 cm, ripe in autumn; twigs often thorny",
+    [
+     "Elaeagnus umbellata"
+    ]
+   ]
+  ]
+ }
+}

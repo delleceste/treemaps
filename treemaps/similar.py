@@ -170,14 +170,15 @@ def on_the_map():
 
 
 def strangers(d):
-    """The names in the pairs of a file that the checklist does not accept as they are written: the page would never find them."""
+    """The names in the pairs of a file that the checklist does not accept as they are written, nor the map uses: the page would never find them."""
     from .build_data import DATA
     from .store import Store
     store, out = Store(DATA / "trees.sqlite", DATA / "records.sqlite"), []
     for name in sorted({pair[side] for pair in d.get("similar") or [] for side in "ab"} - set(d["species"])):
         found = store.resolve(name)
         if not found:
-            out.append(f"{name}: not in the checklist")
+            if not store.rows("SELECT 1 FROM own.squares WHERE genus = ? AND species = ? LIMIT 1", (name.partition(" ")[0], name)):
+                out.append(f"{name}: neither in the checklist nor on the map")
         elif found[1] != name:
             out.append(f"{name}: the accepted name is {found[1]}")
     return out

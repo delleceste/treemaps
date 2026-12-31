@@ -1,0 +1,57 @@
+{
+ "genus": "Chrysojasminum",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed.",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Chrysojasminum humile": {
+   "shape": "Compound: 3-7 oval to lance-shaped leaflets, about 1-6 cm long, the end one largest",
+   "edge": "Smooth edge; pointed or blunt",
+   "stalk": null,
+   "detail": "Evergreen or nearly, hairless, dark green above and pale below",
+   "fruit": null,
+   "flower": "Bright yellow, trumpet-shaped with a tube 1-1.5 cm long, in clusters of 2-10; June-July",
+   "bark": null,
+   "other": "Shrub to about 1.5 m or a little more; green, slightly angled twigs with leaves set one at a time",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Chrysojasminum humile",
+   "b": "Laburnum anagyroides",
+   "differences": [
+    [
+     "shape",
+     "3-7 leaflets, the end one largest",
+     "always 3 equal leaflets"
+    ],
+    [
+     "detail",
+     "hairless, nearly evergreen",
+     "silky hairs below, falls in autumn"
+    ],
+    [
+     "fruit",
+     "small black berries",
+     "brown pods"
+    ],
+    [
+     "flower",
+     "yellow trumpets in small clusters",
+     "yellow pea-flowers in long hanging chains"
+    ],
+    [
+     "habit",
+     "low shrub",
+     "small tree"
+    ]
+   ]
+  }
+ ]
+}

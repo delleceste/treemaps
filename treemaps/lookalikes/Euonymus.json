@@ -1,0 +1,446 @@
+{
+ "genus": "Euonymus",
+ "note": "Nearly every wild spindle in Europe is Euonymus europaeus; E. latifolius grows mostly in mountain woods. In winter the buds separate them at a glance: tiny and blunt, or long and pointed. The Asian species are rare in parks. Euonymus leiophloeus could not be separated with certainty.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed.",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Info Flora (Switzerland): Euonymus europaeus, on GBIF",
+   "url": "https://www.gbif.org/species/3169131"
+  },
+  {
+   "name": "Info Flora (Switzerland): Euonymus latifolius, on GBIF",
+   "url": "https://www.gbif.org/species/7433196"
+  },
+  {
+   "name": "Info Flora (Switzerland): Euonymus japonicus, on GBIF",
+   "url": "https://www.gbif.org/species/7102937"
+  }
+ ],
+ "species": {
+  "Euonymus europaeus": {
+   "shape": "Simple, oval to lance-shaped, 3-8 cm (up to 12 cm on strong shoots), narrowed at the base",
+   "edge": "Fine, blunt teeth; tip drawn out",
+   "stalk": "About 5-12 mm",
+   "detail": "Hairless, dull; often pink to red in autumn",
+   "fruit": "Pink to red capsule 1-1.5 cm with four blunt lobes; opens to show orange-coated seeds",
+   "flower": "Greenish, four narrow petals, yellow anthers; 2-6 on a stalk of 1-3.5 cm, May",
+   "bark": "Smooth, greenish with corky stripes, later grey-brown",
+   "other": "Young twigs green with four edges; buds only 2-4 mm",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Euonymus latifolius": {
+   "shape": "Simple, large, elliptic to oblong, often widest above the middle, 6-14 cm",
+   "edge": "Very fine, close teeth; short tip",
+   "stalk": "About 5-10 mm, grooved above",
+   "detail": "Hairless; red in autumn",
+   "fruit": "Bright red capsule, about 2 cm, usually five lobes with a wing on each edge, hanging",
+   "flower": "Greenish, usually five petals, 6-15 on a long stalk of 4-6 cm",
+   "bark": null,
+   "other": "Young twigs not four-sided; slender pointed buds 8-25 mm",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Euonymus japonicus": {
+   "shape": "Simple, elliptic or widest above the middle, 3-10 cm",
+   "edge": "Blunt teeth; tip blunt or pointed",
+   "stalk": "6-12 mm",
+   "detail": "Thick, leathery, very glossy, evergreen; often with white or yellow edges",
+   "fruit": "Round pinkish capsule, about 8 mm, opens to show orange-coated seeds",
+   "flower": "Greenish white, four petals, 5-12 in dense clusters, June-July",
+   "bark": null,
+   "other": "Young twigs green, slightly four-sided; hedges and coasts",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Euonymus hamiltonianus": {
+   "shape": "Simple, oblong to lance-shaped or egg-shaped, 6-12 cm, 2-6 cm wide, base broad and blunt",
+   "edge": "Fine, slightly irregular teeth",
+   "stalk": "6-12 mm or more",
+   "detail": "Hairless or nearly",
+   "fruit": "Pink capsule with four deep lobes; seeds with an orange to blood-red coat, open at the top",
+   "flower": "Whitish or yellowish, four petals, purple anthers",
+   "bark": null,
+   "other": "Buds small; small tree from Asia; very variable, with several named forms",
+   "from": [
+    0
+   ]
+  },
+  "Euonymus maackii": {
+   "shape": "Simple, narrow oblong to lance-shaped, 5-8 cm long, 1.5-3 cm wide, tapering slowly at the base",
+   "edge": "Very fine teeth; long tip",
+   "stalk": "5-8 mm",
+   "detail": "Hairless",
+   "fruit": "Pink capsule with four lobes, only about 8 mm; red seeds with an orange coat",
+   "flower": "Yellowish, four petals, purple anthers; small clusters on a stalk of 1-1.5 cm, June",
+   "bark": null,
+   "other": "Young twigs almost round; buds small; large shrub or small tree from north-east Asia",
+   "from": [
+    0
+   ]
+  },
+  "Euonymus macropterus": {
+   "shape": "Simple, widest above the middle, 8-12 cm, tapered to the base",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": "Hanging capsule with four long narrow wings, each 1-1.8 cm",
+   "flower": "Many together in loose clusters",
+   "bark": null,
+   "other": "Shrub from north-east Asia and Japan, with slender pointed buds",
+   "from": [
+    0
+   ]
+  },
+  "Euonymus oxyphyllus": {
+   "shape": "Simple, egg-shaped to oblong, 4-8 cm, rounded or blunt at the base",
+   "edge": "Very fine teeth curved inwards; long tip",
+   "stalk": "3-6 mm",
+   "detail": "Bright green, slightly netted below",
+   "fruit": "Dark red, almost round, about 1 cm, without wings, with five thin ribs; hanging on a long stalk",
+   "flower": "Greenish tinged brown, five petals, many on a stalk of 4-5.5 cm, May",
+   "bark": null,
+   "other": "Pointed buds 5-6 mm; shrub or small tree from Japan and nearby Asia",
+   "from": [
+    0
+   ]
+  },
+  "Euonymus leiophloeus": {
+   "shape": "Simple, oval, in opposite pairs, much like E. latifolius",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Shrub of the Caucasus and north-east Turkey from the group of E. latifolius; no full description was found, so leave the name to a specialist",
+   "from": []
+  }
+ },
+ "similar": [
+  {
+   "a": "Euonymus europaeus",
+   "b": "Euonymus latifolius",
+   "differences": [
+    [
+     "shape",
+     "3-8 cm, widest at or below the middle",
+     "6-14 cm, often widest above the middle"
+    ],
+    [
+     "stalk",
+     "leaf stalk not clearly grooved",
+     "leaf stalk grooved above"
+    ],
+    [
+     "fruit",
+     "pink, four blunt lobes without wings",
+     "bright red, usually five lobes with winged edges, hanging"
+    ],
+    [
+     "flower",
+     "2-6 on a stalk of 1-3.5 cm, four petals",
+     "6-15 on a stalk of 4-6 cm, usually five petals"
+    ],
+    [
+     "twig",
+     "green, four-sided",
+     "roundish or slightly flattened"
+    ],
+    [
+     "bud",
+     "2-4 mm, blunt",
+     "8-25 mm, slender and pointed"
+    ]
+   ]
+  },
+  {
+   "a": "Euonymus europaeus",
+   "b": "Euonymus hamiltonianus",
+   "differences": [
+    [
+     "shape",
+     "3-8 cm, narrowed at the base",
+     "6-12 cm, broader, blunt at the base"
+    ],
+    [
+     "fruit",
+     "shallow blunt lobes",
+     "deep lobes; seed coat open at the top"
+    ],
+    [
+     "flower",
+     "yellow anthers",
+     "purple anthers"
+    ]
+   ]
+  },
+  {
+   "a": "Euonymus europaeus",
+   "b": "Euonymus maackii",
+   "differences": [
+    [
+     "shape",
+     "oval to lance-shaped",
+     "narrow, tapering slowly at the base"
+    ],
+    [
+     "fruit",
+     "1-1.5 cm, white seeds under the orange coat",
+     "about 8 mm, red seeds under the orange coat"
+    ],
+    [
+     "flower",
+     "yellow anthers, May",
+     "purple anthers, June"
+    ],
+    [
+     "twig",
+     "four-sided",
+     "almost round"
+    ]
+   ]
+  },
+  {
+   "a": "Euonymus europaeus",
+   "b": "Cornus sanguinea",
+   "differences": [
+    [
+     "edge",
+     "fine teeth",
+     "smooth"
+    ],
+    [
+     "detail",
+     "many weak side veins",
+     "3-5 pairs of strong veins that curve towards the tip"
+    ],
+    [
+     "fruit",
+     "pink capsule with four lobes",
+     "round black berry"
+    ],
+    [
+     "flower",
+     "few, greenish",
+     "many, white, in flat heads"
+    ],
+    [
+     "twig",
+     "green, four-sided",
+     "dark red on the sunny side"
+    ]
+   ]
+  },
+  {
+   "a": "Euonymus europaeus",
+   "b": "Rhamnus cathartica",
+   "differences": [
+    [
+     "shape",
+     "oval to lance-shaped, long tip",
+     "broad oval, short tip"
+    ],
+    [
+     "detail",
+     "many weak side veins",
+     "2-4 pairs of side veins curving strongly to the tip"
+    ],
+    [
+     "fruit",
+     "pink capsule with four lobes",
+     "round black berry"
+    ],
+    [
+     "twig",
+     "green, no thorns",
+     "grey-brown, often ending in a thorn"
+    ]
+   ]
+  },
+  {
+   "a": "Euonymus hamiltonianus",
+   "b": "Euonymus maackii",
+   "differences": [
+    [
+     "shape",
+     "2-6 cm wide, base broad and blunt",
+     "1.5-3 cm wide, tapering slowly at the base"
+    ],
+    [
+     "stalk",
+     "6-12 mm or more",
+     "5-8 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Euonymus latifolius",
+   "b": "Euonymus macropterus",
+   "differences": [
+    [
+     "fruit",
+     "usually five short, broad wings",
+     "four long, narrow wings of 1-1.8 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Euonymus latifolius",
+   "b": "Euonymus oxyphyllus",
+   "differences": [
+    [
+     "shape",
+     "6-14 cm, often widest above the middle",
+     "4-8 cm, widest below the middle"
+    ],
+    [
+     "fruit",
+     "about 2 cm, edges winged",
+     "about 1 cm, almost round, thin ribs, no wings"
+    ],
+    [
+     "bud",
+     "8-25 mm",
+     "5-6 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Euonymus latifolius",
+   "b": "Euonymus leiophloeus",
+   "differences": [
+    [
+     "place",
+     "mountain woods of central and southern Europe",
+     "Caucasus and north-east Turkey; planted elsewhere"
+    ]
+   ]
+  },
+  {
+   "a": "Euonymus japonicus",
+   "b": "Pittosporum tobira",
+   "differences": [
+    [
+     "edge",
+     "blunt teeth",
+     "smooth, rolled under"
+    ],
+    [
+     "fruit",
+     "pinkish, orange-coated seeds",
+     "greenish, sticky seeds"
+    ],
+    [
+     "flower",
+     "tiny, greenish white",
+     "creamy white, large, strongly scented"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs, green twigs",
+     "leaves crowded at the ends of brown twigs"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves thick, leathery, very glossy, evergreen",
+    [
+     "Euonymus japonicus"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves thin, falling in autumn",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "fruit",
+    "Fruit with wings or thin ribs, hanging on a stalk of 4 cm or more; winter buds slender and pointed, 5 mm or longer",
+    "3"
+   ],
+   [
+    "fruit",
+    "Fruit with four blunt lobes, no wings or ribs; winter buds small and short",
+    "5"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaves 4-8 cm, widest below the middle; fruit almost round with thin ribs, no wings",
+    [
+     "Euonymus oxyphyllus"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly 8-14 cm, often widest above the middle; fruit with winged edges",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "fruit",
+    "Four long, narrow wings of 1-1.8 cm",
+    [
+     "Euonymus macropterus",
+     "Euonymus leiophloeus"
+    ]
+   ],
+   [
+    "fruit",
+    "Usually five short, broad wings",
+    [
+     "Euonymus latifolius",
+     "Euonymus leiophloeus"
+    ]
+   ]
+  ],
+  "5": [
+   [
+    "flower",
+    "Anthers yellow; young twigs green with four edges",
+    [
+     "Euonymus europaeus"
+    ]
+   ],
+   [
+    "flower",
+    "Anthers purple; young twigs almost round or bluntly angled",
+    "6"
+   ]
+  ],
+  "6": [
+   [
+    "shape",
+    "Leaves 1.5-3 cm wide, tapering slowly at the base; fruit about 8 mm",
+    [
+     "Euonymus maackii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 2-6 cm wide, with a broad, blunt base",
+    [
+     "Euonymus hamiltonianus"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "genus": "Phillyrea",
+ "note": "The leaves of Phillyrea latifolia change much on one plant: broad and toothed on young shoots, narrower and almost smooth in the crown. Always check that leaves sit in opposite pairs.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed.",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  }
+ ],
+ "species": {
+  "Phillyrea latifolia": {
+   "shape": "Simple, egg-shaped to elliptic, 2-6 cm; broadest and most toothed on young shoots",
+   "edge": "Usually sharp fine teeth; some leaves with blunt teeth or none",
+   "stalk": "Very short, minutely hairy",
+   "detail": "Evergreen, stiff, glossy dark green above, light green below; 5-12 pairs of side veins that show",
+   "fruit": "Round black berry-like stone fruit, about 6 mm",
+   "flower": "Small, greenish white, in little clusters in the leaf angles",
+   "bark": null,
+   "other": "Leaves in opposite pairs; young twigs finely downy",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Phillyrea angustifolia": {
+   "shape": "Simple, very narrow, 2-6 cm long and mostly under 1 cm wide, tapered at both ends",
+   "edge": "Smooth edge, rarely a few teeth",
+   "stalk": "Short",
+   "detail": "Evergreen, dull dark green above, yellowish green and hairless below; 5-6 pairs of faint side veins",
+   "fruit": "Round to egg-shaped with a small point, blue-black, about 6 mm",
+   "flower": "Small, whitish, scented, in short clusters in the leaf angles",
+   "bark": null,
+   "other": "Dense shrub, to 3 m; leaves in opposite pairs",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Phillyrea latifolia",
+   "b": "Quercus ilex",
+   "differences": [
+    [
+     "edge",
+     "fine, even teeth, or none",
+     "a few spiny teeth, or none"
+    ],
+    [
+     "stalk",
+     "very short",
+     "5-15 mm, hairy"
+    ],
+    [
+     "detail",
+     "light green and nearly hairless below",
+     "grey-white felt below"
+    ],
+    [
+     "fruit",
+     "black berry, about 6 mm",
+     "acorn"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Phillyrea latifolia",
+   "b": "Rhamnus alaternus",
+   "differences": [
+    [
+     "edge",
+     "fine sharp teeth all round",
+     "few shallow teeth and a pale, see-through rim"
+    ],
+    [
+     "detail",
+     "5-12 pairs of side veins",
+     "only 3-6 pairs of side veins, curving forward"
+    ],
+    [
+     "fruit",
+     "black with one stone",
+     "red, then black, with 2-4 stones"
+    ],
+    [
+     "twig",
+     "leaves in exact opposite pairs",
+     "leaves mostly one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Phillyrea latifolia",
+   "b": "Phillyrea angustifolia",
+   "differences": [
+    [
+     "shape",
+     "egg-shaped to elliptic",
+     "very narrow, mostly under 1 cm wide"
+    ],
+    [
+     "edge",
+     "usually toothed",
+     "smooth"
+    ],
+    [
+     "detail",
+     "5-12 pairs of side veins that show",
+     "5-6 pairs of faint side veins"
+    ],
+    [
+     "habit",
+     "often a small tree, to 10 m",
+     "dense shrub, to 3 m"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves egg-shaped to elliptic, usually toothed",
+    [
+     "Phillyrea latifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves very narrow, tapered at both ends, usually without teeth",
+    [
+     "Phillyrea angustifolia"
+    ]
+   ]
+  ]
+ }
+}

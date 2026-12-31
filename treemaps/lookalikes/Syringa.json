@@ -1,0 +1,524 @@
+{
+ "genus": "Syringa",
+ "note": "Three groups: common lilacs with heart- or egg-shaped leaves; late lilacs with long leaves tapering into the stalk; and the tree lilac with cream flowers. In the late group many garden trees are crosses, which only a specialist can name; the colour of the flowers alone proves little.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed.",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Flora Europaea 3: Syringa vulgaris",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03C287E6FFC55552E87769FEF6481E10"
+  },
+  {
+   "name": "Info Flora (Switzerland): Syringa vulgaris, on GBIF",
+   "url": "https://www.gbif.org/species/5415039"
+  }
+ ],
+ "species": {
+  "Syringa vulgaris": {
+   "shape": "Simple, heart- to egg-shaped, widest near the base, longer than broad, 4-12 cm",
+   "edge": "Smooth edge, tip drawn out",
+   "stalk": "1.5-3 cm, hairless",
+   "detail": "Hairless on both sides; green until it falls; base slightly heart-shaped, flat or bluntly tapered",
+   "fruit": "Smooth pointed capsule, 1-1.5 cm, splitting in two",
+   "flower": "Lilac or white, strongly scented, April-May; long thin tube; dense heads 10-20 cm, usually in pairs",
+   "bark": "Greyish, peeling in strips that wind round the old stems",
+   "other": "No bud at the end of the flowering twigs, but a pair of buds",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Syringa oblata": {
+   "shape": "Simple, very broad: as wide as long or wider, 4-10 cm across, heart-shaped base",
+   "edge": "Smooth edge, tip short and abrupt",
+   "stalk": "1-2 cm",
+   "detail": "Hairless; turns orange to purple in autumn",
+   "fruit": "Smooth, pointed capsule, 1-2 cm, flattened",
+   "flower": "Pale to purple lilac, very early (April); tube 1-1.2 cm; heads 6-12 cm",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Syringa hyacinthiflora": {
+   "shape": "Simple, broad egg-shaped, between its parents S. oblata and S. vulgaris",
+   "edge": "Smooth edge",
+   "stalk": null,
+   "detail": "Often turns purplish in autumn",
+   "fruit": null,
+   "flower": "Lilac, pink or white, single or double, scented; a little before S. vulgaris",
+   "bark": null,
+   "other": "A group of garden crosses, S. oblata × S. vulgaris",
+   "from": [
+    0
+   ]
+  },
+  "Syringa reticulata": {
+   "shape": "Simple, egg-shaped, broad, 5-14 cm, rounded or slightly heart-shaped at the base",
+   "edge": "Smooth edge, tip drawn out",
+   "stalk": "1-2 cm",
+   "detail": "Grey-green below with a raised network of veins, sometimes finely hairy",
+   "fruit": "Blunt capsule 1.5-2 cm, often warty",
+   "flower": "Creamy white, June-July; very short tube and long stamens that stick out; loose heads 10-15 cm",
+   "bark": "Red-brown and shiny with pale cross lines, like a cherry",
+   "other": "A real tree, to 10 m",
+   "from": [
+    0
+   ]
+  },
+  "Syringa josikaea": {
+   "shape": "Simple, broad elliptic to oblong, 6-12 cm, base bluntly tapered to rounded",
+   "edge": "Smooth edge with very fine hairs",
+   "stalk": "About 1 cm",
+   "detail": "Dark green and shiny above, whitish below, almost hairless",
+   "fruit": "Smooth pointed capsule, about 1 cm",
+   "flower": "Dark lilac-violet, faint scent, late May-June; upright narrow heads; stamens hidden deep in the tube",
+   "bark": null,
+   "other": "Flower heads grow from the end bud of the twig, with small leaves at their base",
+   "from": [
+    0
+   ]
+  },
+  "Syringa henryi": {
+   "shape": "Simple, elliptic to oblong, tapered at both ends",
+   "edge": "Smooth edge",
+   "stalk": null,
+   "detail": "Dull green above, paler and whitish below, a few hairs near the midrib",
+   "fruit": null,
+   "flower": "Pale violet-purple, June; large loose upright heads; tube widening above the middle",
+   "bark": null,
+   "other": "A garden cross, S. josikaea × S. villosa",
+   "from": [
+    0
+   ]
+  },
+  "Syringa komarowii": {
+   "shape": "Simple, oblong to lance-shaped, 8-16 cm, tapered at both ends",
+   "edge": "Smooth edge, tip drawn out",
+   "stalk": "1-2 cm",
+   "detail": "Almost hairless above, hairy below at least along the veins",
+   "fruit": "Smooth or slightly warty, blunt capsule about 1.2 cm, bent back on the hanging head",
+   "flower": "Pink, in dense heads that nod or hang, 8-14 cm (to 25 cm in subspecies reflexa), June",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Syringa josiflexa": {
+   "shape": "Simple, oblong, tapered at the base",
+   "edge": "Smooth edge",
+   "stalk": null,
+   "detail": "Hairy below, at least on the veins",
+   "fruit": null,
+   "flower": "Pinkish purple, June; slender, slightly nodding heads",
+   "bark": null,
+   "other": "A garden cross, S. josikaea × S. komarowii subspecies reflexa",
+   "from": [
+    0
+   ]
+  },
+  "Syringa prestoniae": {
+   "shape": "Simple, elliptic to oblong, tapered at the base",
+   "edge": "Smooth edge",
+   "stalk": null,
+   "detail": "Hairy below",
+   "fruit": null,
+   "flower": "Pink to purplish lilac, June; large loose heads with spreading branches",
+   "bark": null,
+   "other": "A garden cross, S. komarowii subspecies reflexa × S. villosa",
+   "from": [
+    0
+   ]
+  },
+  "Syringa emodi": {
+   "shape": "Simple, elliptic to oblong, 8-15 (20) cm, tapered at both ends",
+   "edge": "Smooth edge",
+   "stalk": "1-1.5 cm",
+   "detail": "Dark green above, whitish and quite hairless below",
+   "fruit": "Smooth pointed capsule, about 1.5 cm",
+   "flower": "Pale lilac to whitish, with an unpleasant scent, June; stamens stick out; dense heads 8-15 cm",
+   "bark": null,
+   "from": [
+    0
+   ]
+  },
+  "Syringa tomentella": {
+   "shape": "Simple, elliptic to lance-shaped, up to 10 cm or a little more, tapered at the base",
+   "edge": "Smooth edge with fine hairs",
+   "stalk": "About 1 cm, hairy",
+   "detail": "Slightly hairy above, softly hairy all over below",
+   "fruit": "Smooth pointed capsule, 1-1.2 cm",
+   "flower": "Lilac or whitish, June; loose upright hairy heads 10-16 cm; stamens just stick out",
+   "bark": null,
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Syringa vulgaris",
+   "b": "Syringa oblata",
+   "differences": [
+    [
+     "shape",
+     "longer than broad",
+     "as broad as long or broader, clearly heart-shaped"
+    ],
+    [
+     "detail",
+     "still green when it falls",
+     "orange to purple in autumn"
+    ],
+    [
+     "flower",
+     "April-May, heads 10-20 cm",
+     "a little earlier, heads 6-12 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Syringa vulgaris",
+   "b": "Syringa hyacinthiflora",
+   "differences": [
+    [
+     "shape",
+     "longer than broad",
+     "broader egg shape"
+    ],
+    [
+     "detail",
+     "still green when it falls",
+     "often purplish in autumn"
+    ],
+    [
+     "flower",
+     "April-May",
+     "a little earlier"
+    ]
+   ]
+  },
+  {
+   "a": "Syringa vulgaris",
+   "b": "Syringa reticulata",
+   "differences": [
+    [
+     "detail",
+     "same green on both sides, no raised network",
+     "grey-green below with a raised network of veins"
+    ],
+    [
+     "flower",
+     "lilac or white, long thin tube hiding the stamens, spring",
+     "creamy white, long stamens sticking out, June-July"
+    ],
+    [
+     "bark",
+     "greyish, peeling in strips",
+     "red-brown and shiny with cross lines"
+    ],
+    [
+     "habit",
+     "many stems, shrub",
+     "often a tree with a trunk"
+    ]
+   ]
+  },
+  {
+   "a": "Syringa vulgaris",
+   "b": "Syringa josikaea",
+   "differences": [
+    [
+     "shape",
+     "widest near the base, heart-shaped to flat base",
+     "widest near the middle, base tapered or rounded"
+    ],
+    [
+     "stalk",
+     "1.5-3 cm",
+     "about 1 cm"
+    ],
+    [
+     "detail",
+     "flat, green below",
+     "veins sunken above, whitish below"
+    ],
+    [
+     "flower",
+     "strongly scented, April-May, usually two heads side by side",
+     "hardly scented, after S. vulgaris, one head at the end of a leafy twig"
+    ]
+   ]
+  },
+  {
+   "a": "Syringa vulgaris",
+   "b": "Ligustrum ovalifolium",
+   "differences": [
+    [
+     "shape",
+     "heart- to egg-shaped, 4-12 cm",
+     "elliptic, 3-6 cm, narrowed at the base"
+    ],
+    [
+     "stalk",
+     "1.5-3 cm",
+     "only 3-4 mm"
+    ],
+    [
+     "detail",
+     "thin, falls in autumn",
+     "firm and glossy, many leaves stay in winter"
+    ],
+    [
+     "fruit",
+     "dry brown capsule",
+     "small black berry"
+    ]
+   ]
+  },
+  {
+   "a": "Syringa vulgaris",
+   "b": "Cercis siliquastrum",
+   "differences": [
+    [
+     "shape",
+     "longer than broad, pointed",
+     "round or kidney-shaped, blunt or notched"
+    ],
+    [
+     "detail",
+     "one main vein from the base",
+     "several main veins spreading from the base"
+    ],
+    [
+     "fruit",
+     "small capsule",
+     "flat pod"
+    ],
+    [
+     "flower",
+     "heads at the ends of the twigs",
+     "pink pea-flowers straight on old wood"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Syringa josikaea",
+   "b": "Syringa henryi",
+   "differences": [
+    [
+     "detail",
+     "shiny above, almost hairless",
+     "dull above, a few hairs near the midrib below"
+    ],
+    [
+     "flower",
+     "dark violet, narrow heads",
+     "pale violet-purple, larger and looser heads"
+    ]
+   ]
+  },
+  {
+   "a": "Syringa josikaea",
+   "b": "Syringa emodi",
+   "differences": [
+    [
+     "shape",
+     "6-12 cm",
+     "8-15 cm or longer"
+    ],
+    [
+     "flower",
+     "dark violet, stamens hidden",
+     "pale lilac to whitish, bad scent, stamens stick out"
+    ]
+   ]
+  },
+  {
+   "a": "Syringa komarowii",
+   "b": "Syringa josiflexa",
+   "differences": [
+    [
+     "flower",
+     "dense heads that clearly nod or hang",
+     "slender heads that nod only slightly"
+    ]
+   ]
+  },
+  {
+   "a": "Syringa komarowii",
+   "b": "Syringa prestoniae",
+   "differences": [
+    [
+     "flower",
+     "dense narrow heads that nod or hang",
+     "large loose heads with spreading branches"
+    ]
+   ]
+  },
+  {
+   "a": "Syringa henryi",
+   "b": "Syringa prestoniae",
+   "differences": [
+    [
+     "detail",
+     "only a few hairs near the midrib below",
+     "clearly hairy below"
+    ],
+    [
+     "flower",
+     "pale violet-purple",
+     "pink to purplish lilac"
+    ]
+   ]
+  },
+  {
+   "a": "Syringa henryi",
+   "b": "Syringa tomentella",
+   "differences": [
+    [
+     "detail",
+     "only a few hairs near the midrib below",
+     "softly hairy all over below"
+    ],
+    [
+     "flower",
+     "stamens hidden in the tube",
+     "stamens just stick out"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves heart- or egg-shaped, widest near the base, not tapering into the stalk",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaves elliptic to oblong, widest about the middle, tapering or bluntly rounded into the stalk, veins usually sunken",
+    "4"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Grey-green below with a raised network of veins; flowers creamy white with long stamens sticking out",
+    [
+     "Syringa reticulata"
+    ]
+   ],
+   [
+    "detail",
+    "Same green on both sides, no raised network; flowers with a long thin tube that hides the stamens",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaves as broad as long or nearly, turning orange to purple in autumn",
+    [
+     "Syringa oblata",
+     "Syringa hyacinthiflora"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves clearly longer than broad, still green when they fall",
+    [
+     "Syringa vulgaris",
+     "Syringa hyacinthiflora"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "detail",
+    "Whitish and quite hairless below; stamens stick out of the pale, bad-smelling flowers",
+    [
+     "Syringa emodi"
+    ]
+   ],
+   [
+    "detail",
+    "At least a few hairs on the veins below, or the stamens hidden inside the flowers",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Softly hairy all over below and a little above; leaf stalk hairy too",
+    [
+     "Syringa tomentella"
+    ]
+   ],
+   [
+    "detail",
+    "Hairs below only along the veins, or almost none",
+    "6"
+   ]
+  ],
+  "6": [
+   [
+    "flower",
+    "Flower heads nodding or hanging",
+    "7"
+   ],
+   [
+    "flower",
+    "Flower heads upright or spreading",
+    "8"
+   ]
+  ],
+  "7": [
+   [
+    "flower",
+    "Heads dense, clearly nodding or hanging",
+    [
+     "Syringa komarowii"
+    ]
+   ],
+   [
+    "flower",
+    "Heads slender and loose, nodding only slightly",
+    [
+     "Syringa josiflexa"
+    ]
+   ]
+  ],
+  "8": [
+   [
+    "flower",
+    "Flowers dark violet in narrow heads; leaves shiny above, almost hairless below",
+    [
+     "Syringa josikaea"
+    ]
+   ],
+   [
+    "flower",
+    "Flowers pink to pale purple in large loose heads; leaves dull above",
+    [
+     "Syringa henryi",
+     "Syringa prestoniae"
+    ]
+   ]
+  ]
+ }
+}

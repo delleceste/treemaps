@@ -1,0 +1,337 @@
+{
+ "genus": "Ligustrum",
+ "note": "Leaves of all privets sit in opposite pairs and have a smooth edge. Clipped hedges have smaller leaves and few flowers: look for an uncut shoot. Ligustrum japonicum and L. lucidum are often mixed up in nurseries, so labels are no proof.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed.",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Info Flora (Switzerland): Ligustrum lucidum, on GBIF",
+   "url": "https://www.gbif.org/species/3172297"
+  },
+  {
+   "name": "Info Flora (Switzerland): Ligustrum vulgare, on GBIF",
+   "url": "https://www.gbif.org/species/3172300"
+  }
+ ],
+ "species": {
+  "Ligustrum ovalifolium": {
+   "shape": "Simple, elliptic to egg-shaped, 3-6 cm, narrowed at the base",
+   "edge": "Smooth edge, pointed tip",
+   "stalk": "Only 3-4 mm",
+   "detail": "Shiny dark green above, yellowish green below, hairless; many leaves stay on in winter",
+   "fruit": "Round, shiny black berry, 5-7 mm",
+   "flower": "Cream-white, unpleasant scent, July; dense heads 5-10 cm; tube longer than the lobes",
+   "bark": null,
+   "other": "Young twigs hairless; the usual hedge privet, often with yellow-edged leaves",
+   "from": [
+    0
+   ]
+  },
+  "Ligustrum lucidum": {
+   "shape": "Simple, large: egg-shaped to lance-shaped, 8-12 (15) cm, narrowed at the base",
+   "edge": "Smooth edge, tip long and drawn out",
+   "stalk": "1-2 cm",
+   "detail": "Evergreen, leathery, glossy; 6-8 pairs of side veins that show, sunken below",
+   "fruit": "Oblong blue-black berries, about 1 cm, in big heavy bunches",
+   "flower": "White, August-September, large upright heads 10-20 cm; tube about as long as the calyx",
+   "bark": null,
+   "other": "A real tree, to 10 m; twigs quite hairless, dotted",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Ligustrum sinense": {
+   "shape": "Simple, small, elliptic to oblong, 3-7 cm",
+   "edge": "Smooth edge, tip pointed to blunt",
+   "stalk": "3-6 mm, hairy",
+   "detail": "Dull green above; hairs along the midrib below",
+   "fruit": "Round, only about 4 mm, black",
+   "flower": "White, in many loose hairy heads 6-10 cm; tube shorter than the lobes, stamens stick out",
+   "bark": null,
+   "other": "Young twigs densely hairy; shrub or small tree to 7 m",
+   "from": [
+    0
+   ]
+  },
+  "Ligustrum japonicum": {
+   "shape": "Simple, broad egg-shaped to oblong, 4-10 cm, usually rounded at the base",
+   "edge": "Smooth edge, often a fine reddish rim; tip short",
+   "stalk": "6-12 mm",
+   "detail": "Evergreen, thick, very dark glossy green; only 4-5 pairs of faint side veins, slightly raised below",
+   "fruit": "Small black berries",
+   "flower": "White, July-September, heads 6-15 cm; tube longer than the calyx",
+   "bark": null,
+   "other": "Usually a shrub under 3 m; youngest twigs minutely downy",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Ligustrum vulgare": {
+   "shape": "Simple, lance-shaped to narrow oval, 3-6 cm long, 1-2 cm wide",
+   "edge": "Smooth edge, tip pointed or blunt",
+   "stalk": "3-10 mm",
+   "detail": "Hairless, slightly leathery; falls in autumn or by spring",
+   "fruit": "Shiny black berry, 6-8 mm",
+   "flower": "White, strongly scented, June-July; dense heads 3-6 cm; tube about as long as the lobes",
+   "bark": null,
+   "other": "Young twigs minutely downy; wild shrub of hedges and wood edges, to 5 m",
+   "from": [
+    0,
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Ligustrum lucidum",
+   "b": "Ligustrum japonicum",
+   "differences": [
+    [
+     "shape",
+     "8-12 cm, narrowed at the base, long drawn-out tip",
+     "4-10 cm, rounded at the base, short tip"
+    ],
+    [
+     "stalk",
+     "1-2 cm",
+     "6-12 mm"
+    ],
+    [
+     "detail",
+     "6-8 pairs of side veins that show, sunken below",
+     "4-5 pairs of faint veins, slightly raised below"
+    ],
+    [
+     "flower",
+     "tube about as long as the calyx",
+     "tube clearly longer than the calyx"
+    ],
+    [
+     "habit",
+     "tree with a trunk",
+     "dense shrub"
+    ]
+   ]
+  },
+  {
+   "a": "Ligustrum ovalifolium",
+   "b": "Ligustrum vulgare",
+   "differences": [
+    [
+     "shape",
+     "elliptic, broad",
+     "lance-shaped, 1-2 cm wide"
+    ],
+    [
+     "detail",
+     "glossy above, yellowish green below",
+     "less glossy, darker, slightly leathery"
+    ],
+    [
+     "flower",
+     "tube longer than the lobes",
+     "tube about as long as the lobes"
+    ],
+    [
+     "twig",
+     "young twigs hairless",
+     "young twigs minutely downy"
+    ]
+   ]
+  },
+  {
+   "a": "Ligustrum ovalifolium",
+   "b": "Ligustrum sinense",
+   "differences": [
+    [
+     "detail",
+     "glossy above, hairless",
+     "dull above, hairs along the midrib below"
+    ],
+    [
+     "fruit",
+     "5-7 mm",
+     "about 4 mm"
+    ],
+    [
+     "flower",
+     "tube longer than the lobes, stamens not beyond them",
+     "tube shorter than the lobes, stamens stick out"
+    ],
+    [
+     "twig",
+     "hairless",
+     "densely hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Ligustrum sinense",
+   "b": "Ligustrum vulgare",
+   "differences": [
+    [
+     "shape",
+     "elliptic to oblong",
+     "lance-shaped, narrow"
+    ],
+    [
+     "detail",
+     "hairs along the midrib below",
+     "hairless"
+    ],
+    [
+     "fruit",
+     "about 4 mm",
+     "6-8 mm"
+    ],
+    [
+     "twig",
+     "densely hairy",
+     "minutely downy"
+    ]
+   ]
+  },
+  {
+   "a": "Ligustrum lucidum",
+   "b": "Laurus nobilis",
+   "differences": [
+    [
+     "edge",
+     "smooth and flat",
+     "smooth but wavy"
+    ],
+    [
+     "detail",
+     "no scent when crushed",
+     "strong scent of bay when crushed"
+    ],
+    [
+     "fruit",
+     "about 1 cm, many in large bunches",
+     "about 1-1.5 cm, few together"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Ligustrum lucidum",
+   "b": "Syringa reticulata",
+   "differences": [
+    [
+     "detail",
+     "thick, glossy, evergreen",
+     "thin, dull, falls in autumn"
+    ],
+    [
+     "fruit",
+     "berry",
+     "dry capsule"
+    ],
+    [
+     "flower",
+     "August-September",
+     "June-July, stamens much longer than the lobes"
+    ]
+   ]
+  },
+  {
+   "a": "Ligustrum japonicum",
+   "b": "Euonymus japonicus",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "blunt teeth"
+    ],
+    [
+     "fruit",
+     "black berry",
+     "pinkish capsule with orange seeds"
+    ],
+    [
+     "flower",
+     "white, in pointed heads at the ends of twigs",
+     "greenish, in small flat clusters"
+    ],
+    [
+     "twig",
+     "greyish or brown, dotted",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves thick, very glossy, evergreen, mostly longer than 6 cm",
+    "2"
+   ],
+   [
+    "detail",
+    "Leaves thin or only slightly leathery, falling in autumn or some by spring, mostly shorter than 6 cm",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves 8-12 cm, narrowed at the base, with a long drawn-out tip and 6-8 pairs of side veins that show",
+    [
+     "Ligustrum lucidum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 4-10 cm, rounded at the base, with a short tip and 4-5 pairs of faint side veins",
+    [
+     "Ligustrum japonicum"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "detail",
+    "Hairs along the midrib below; young twigs densely hairy; berries only about 4 mm",
+    [
+     "Ligustrum sinense"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves hairless; young twigs hairless or with the finest down; berries 5-8 mm",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Leaves elliptic, glossy, yellowish green below; flower tube longer than its lobes",
+    [
+     "Ligustrum ovalifolium"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves lance-shaped, 1-2 cm wide, less glossy; flower tube about as long as its lobes",
+    [
+     "Ligustrum vulgare"
+    ]
+   ]
+  ]
+ }
+}

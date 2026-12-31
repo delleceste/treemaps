@@ -1,0 +1,1039 @@
+{
+ "genus": "Fraxinus",
+ "note": "Look at several leaves of a grown branch: young shoots have more, smaller and more coarsely toothed leaflets. Buds help in every season. Fraxinus excelsior and F. angustifolia cross where they meet, and such trees fit neither. The small cup at the base of the fruit marks the American ashes. Fraxinus pallisae is only another spelling of F. pallisiae.",
+ "sources": [
+  {
+   "name": "Flora Europaea 3: Fraxinus, key",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03C287E6FFC65551E7016A0FF4151DA4"
+  },
+  {
+   "name": "Flora Europaea 3: Fraxinus pennsylvanica and F. americana",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03C287E6FFC65552E9D262E0FD8812A8"
+  },
+  {
+   "name": "Flora Europaea 3: Fraxinus angustifolia",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03C287E6FFC55552EE7865E2FC051A43"
+  },
+  {
+   "name": "Flora Europaea 3: Fraxinus pallisiae",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03C287E6FFC55552EE666269F6F317E5"
+  },
+  {
+   "name": "New York Botanical Garden: Field Guide to the Ash Trees of Northeastern United States",
+   "url": "https://www.nybg.org/content/uploads/2018/01/SCI_Ash_Field_Guide_3_web.pdf"
+  },
+  {
+   "name": "Trees of North Carolina: Fraxinus",
+   "url": "https://herbarium.ncsu.edu/tnc/fraxinus.htm"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed.",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Info Flora (Switzerland): Fraxinus excelsior, on GBIF",
+   "url": "https://www.gbif.org/species/3172358"
+  },
+  {
+   "name": "Info Flora (Switzerland): Fraxinus ornus, on GBIF",
+   "url": "https://www.gbif.org/species/3172347"
+  }
+ ],
+ "species": {
+  "Fraxinus excelsior": {
+   "shape": "Compound, opposite: usually 9-13 (7-13) lance-shaped leaflets, 5-11 cm long",
+   "edge": "Fine teeth, more of them than side veins; tip drawn out",
+   "stalk": "Leaflets without a stalk, or almost; only the end one stalked",
+   "detail": "Dark green above, paler below with hairs along the midrib; no rusty tuft where leaflets join",
+   "fruit": "Single wing 2.5-5 cm, flat, narrow, slightly twisted, in hanging bunches; no small cup at its base",
+   "flower": "No petals; purplish tufts on bare twigs before the leaves",
+   "bark": "Greenish grey and smooth for long, then furrowed lengthwise",
+   "other": "Large jet-black buds, the best sign in any season",
+   "from": [
+    0,
+    4,
+    6,
+    7
+   ]
+  },
+  "Fraxinus angustifolia": {
+   "shape": "Compound, opposite: 5-13 narrow leaflets, 3-9 cm long, only 0.8-2.5 cm wide",
+   "edge": "Sharp teeth set far apart, usually only as many as the side veins; none near the narrow base",
+   "stalk": "Leaflets without a stalk or almost; main stalk hairless",
+   "detail": "Hairless below, or with hairs only along the lower midrib (eastern trees)",
+   "fruit": "Single wing 2-5 cm, flat; no small cup at its base",
+   "flower": "No petals; short, few-flowered bunches on bare twigs before the leaves",
+   "bark": "Grey, soon finely and deeply cracked in a net",
+   "other": "Dark brown buds, never jet black; often three leaves at one level of the twig",
+   "from": [
+    0,
+    2,
+    6
+   ]
+  },
+  "Fraxinus ornus": {
+   "shape": "Compound, opposite: usually 7 (5-9) egg-shaped to oblong leaflets, 3-7 (10) cm",
+   "edge": "Fine, irregular teeth; tip short and abrupt",
+   "stalk": "Every leaflet has its own clear stalk, longest on the end one",
+   "detail": "Hairs along the lower midrib below, often rusty",
+   "fruit": "Single narrow wing 2-2.5 cm, in dense bunches at the ends of leafy twigs",
+   "flower": "Showy: creamy white, scented, with narrow petals, in large plumes with the leaves",
+   "bark": "Smooth and grey even when old",
+   "other": "Grey to brownish, felty buds; tree seldom over 10-15 m",
+   "from": [
+    0,
+    6,
+    8
+   ]
+  },
+  "Fraxinus pennsylvanica": {
+   "shape": "Compound, opposite: usually 7 (5-9) leaflets, oval to lance-shaped, 5-15 cm long",
+   "edge": "Irregular shallow teeth, or almost smooth",
+   "stalk": "Leaflets on stalks of 3-6 mm, narrowly winged by the blade",
+   "detail": "Green below, usually hairy, at least on the midrib",
+   "fruit": "Slender wing 3-6 cm; seed part round in section, the wing running down past its middle; small cup stays at the base",
+   "flower": "No petals; on bare twigs before the leaves, male and female on separate trees",
+   "bark": "Brownish, with shallow furrows between narrow ridges, forming diamonds",
+   "other": "Brown buds; twigs hairless or densely hairy; leaf scar straight on top",
+   "from": [
+    0,
+    1,
+    4,
+    5,
+    6
+   ]
+  },
+  "Fraxinus americana": {
+   "shape": "Compound, opposite: usually 7 (5-9) egg- to lance-shaped leaflets, 5-15 cm long",
+   "edge": "Smooth, or a few shallow teeth towards the tip",
+   "stalk": "Leaflets on slender stalks of 5-15 mm, not winged",
+   "detail": "Clearly whitish below, usually hairless",
+   "fruit": "Wing 2.5-5 cm; seed part plump and round, the wing starting only near its tip; small cup stays at the base",
+   "flower": "No petals; on bare twigs before the leaves, male and female on separate trees",
+   "bark": "Deep furrows in a clear diamond pattern",
+   "other": "Brown buds; leaf scar curved in like a crescent; leaves often purple in autumn",
+   "from": [
+    1,
+    4,
+    5,
+    6
+   ]
+  },
+  "Fraxinus pallisiae": {
+   "shape": "Compound: usually 5-11 (up to 13) lance- to egg-shaped leaflets, 3-8 cm",
+   "edge": "Teeth sharp to slightly rounded, rather far apart, about as many as the side veins",
+   "stalk": "Leaflets without a stalk or almost; the main leaf stalk densely hairy",
+   "detail": "Soft hairs on both sides when young, later mostly below; young twigs densely hairy too",
+   "fruit": "Single wing 4-5 cm, hairy; no small cup at its base",
+   "flower": "No petals; in short bunches on bare twigs before the leaves",
+   "bark": null,
+   "other": "Brown buds; river banks and flood plains of south-east Europe",
+   "from": [
+    0,
+    3,
+    6
+   ]
+  },
+  "Fraxinus pallisae": {
+   "shape": "Compound: usually 5-11 (up to 13) lance- to egg-shaped leaflets, 3-8 cm",
+   "edge": "Teeth sharp to slightly rounded, rather far apart, about as many as the side veins",
+   "stalk": "Leaflets without a stalk or almost; the main leaf stalk densely hairy",
+   "detail": "Soft hairs on both sides when young, later mostly below; young twigs densely hairy too",
+   "fruit": "Single wing 4-5 cm, hairy; no small cup at its base",
+   "flower": "No petals; in short bunches on bare twigs before the leaves",
+   "bark": null,
+   "other": "Brown buds; river banks and flood plains of south-east Europe",
+   "from": [
+    0,
+    3,
+    6
+   ]
+  },
+  "Fraxinus sogdiana": {
+   "shape": "Compound: usually 7-11 (13) oval to lance-shaped leaflets, only 2-6 cm long",
+   "edge": "Sharp, almost spiny teeth",
+   "stalk": "Leaflets narrowed into a short stalk of up to 1 cm",
+   "detail": "Hairless, or with hairs only along the midrib below",
+   "fruit": "Single oblong wing 3-5 cm",
+   "flower": null,
+   "bark": null,
+   "other": "Small tree of Central Asia, about 10 m, in river woods; includes trees called F. potamophila",
+   "from": [
+    6
+   ]
+  },
+  "Fraxinus velutina": {
+   "shape": "Compound: only 3-5 (7) elliptic to egg-shaped leaflets, 2-7 cm long",
+   "edge": "Small blunt teeth, mostly above the middle",
+   "stalk": "Leaflets with a short stalk or none",
+   "detail": "Usually velvety below, like the young twigs; planted 'Modesto' trees are hairless",
+   "fruit": "Very short: 1.5-2.5 cm, the wing no longer than the round seed part; small cup at the base",
+   "flower": "No petals; before the leaves",
+   "bark": null,
+   "other": "Small tree of dry places, planted in warm towns",
+   "from": [
+    6
+   ]
+  },
+  "Fraxinus chinensis": {
+   "shape": "Compound: 5-9 elliptic leaflets, 3-10 cm long (to 15 cm and only 5 in the northern form)",
+   "edge": "Teeth sharp or slightly rounded; tip drawn out",
+   "stalk": "Leaflets short-stalked to almost stalkless; main stalk swollen at its base",
+   "detail": "Hairs along the midrib and main veins below; lowest pair of leaflets often much smaller",
+   "fruit": "Single narrow wing 3-4.5 cm, 4-6 mm wide, in loose bunches at the ends of leafy twigs",
+   "flower": "No petals; large loose bunches together with the leaves",
+   "bark": null,
+   "other": "Brownish black buds",
+   "from": [
+    6
+   ]
+  },
+  "Fraxinus latifolia": {
+   "shape": "Compound: usually 7 (5-9) broad oval to oblong leaflets, 8-16 cm long",
+   "edge": "Smooth or with few shallow teeth",
+   "stalk": "Leaflets usually without a stalk; main stalk often hairy",
+   "detail": "Light green and hairy below; short pointed tip",
+   "fruit": "Wing 3-5 cm, running almost to the base of the slightly flattened seed part; small cup at the base",
+   "flower": "No petals; before the leaves",
+   "bark": null,
+   "other": "Young twigs usually hairy; from the west coast of North America",
+   "from": [
+    6
+   ]
+  },
+  "Fraxinus mandshurica": {
+   "shape": "Compound: usually 9-11 oblong to lance-shaped leaflets, 7-12 cm long",
+   "edge": "Sharp teeth; tip long and drawn out",
+   "stalk": "Leaflets narrowed to almost no stalk; main stalk slightly winged between them",
+   "detail": "Tufts of rusty hair where the leaflets join; often bristly hairs on the veins below",
+   "fruit": "Single flat wing 2.5-3.5 cm, winged to the base; no small cup",
+   "flower": "No petals; before the leaves, male and female on separate trees",
+   "bark": null,
+   "other": "Dark brown buds; young twigs bluntly four-sided",
+   "from": [
+    6
+   ]
+  },
+  "Fraxinus nigra": {
+   "shape": "Compound: usually 9 (7-13) oblong leaflets, 7-14 cm long",
+   "edge": "Small teeth curved inwards; tip long and drawn out",
+   "stalk": "Leaflets truly without a stalk, base rounded or slanting",
+   "detail": "Dense tufts of rusty hair where the leaflets join and along the midrib below",
+   "fruit": "Single flat wing 2.5-4.5 cm, winged all the way to the base; no small cup",
+   "flower": "No petals; before the leaves, male and female mostly on separate trees",
+   "bark": "Corky, becoming furrowed and scaly",
+   "other": "Dark brown buds; from cold swamps of North America",
+   "from": [
+    4,
+    6
+   ]
+  },
+  "Fraxinus profunda": {
+   "shape": "Compound, very large: usually 7-9 leaflets, 10-25 cm long and 4-8 cm wide",
+   "edge": "Smooth or almost",
+   "stalk": "Leaflets on stalks of 5-10 mm or more, not winged",
+   "detail": "Leathery; green and softly hairy below; main stalk and twigs usually felty",
+   "fruit": "The largest of the ashes: 5-8 cm long, 7-12 mm wide; cup at the base 2-6 mm long",
+   "flower": "No petals; before the leaves",
+   "bark": "Deep furrows, breaking into blocks; trunk often swollen at the foot",
+   "other": "Leaf scar deeply curved in",
+   "from": [
+    4,
+    5,
+    6
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Fraxinus excelsior",
+   "b": "Fraxinus angustifolia",
+   "differences": [
+    [
+     "shape",
+     "leaflets 5-11 cm long, fairly broad",
+     "leaflets 3-9 cm long, narrow, mostly under 2.5 cm wide"
+    ],
+    [
+     "edge",
+     "many fine teeth, more than there are side veins",
+     "coarser teeth far apart, about one for each side vein"
+    ],
+    [
+     "detail",
+     "hairs along the midrib below",
+     "often hairless below (hairs on the lower midrib in the east)"
+    ],
+    [
+     "bark",
+     "smooth for long, then long furrows",
+     "soon finely and deeply cracked in a net"
+    ],
+    [
+     "bud",
+     "jet black",
+     "dark brown"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus excelsior",
+   "b": "Fraxinus ornus",
+   "differences": [
+    [
+     "shape",
+     "usually 9-13 long leaflets",
+     "usually 7 shorter, broader leaflets"
+    ],
+    [
+     "stalk",
+     "side leaflets sit directly on the main stalk",
+     "every leaflet has its own clear stalk"
+    ],
+    [
+     "fruit",
+     "2.5-5 cm, bunches hang below the leaves",
+     "2-2.5 cm, dense bunches at the ends of the leafy twigs"
+    ],
+    [
+     "flower",
+     "no petals, before the leaves",
+     "white scented plumes, with the leaves"
+    ],
+    [
+     "bark",
+     "furrowed when old",
+     "stays smooth and grey"
+    ],
+    [
+     "bud",
+     "jet black, hard",
+     "grey to brownish, felty"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus excelsior",
+   "b": "Sorbus aucuparia",
+   "differences": [
+    [
+     "shape",
+     "9-13 leaflets, 5-11 cm long",
+     "11-15 (up to 19) leaflets, only 3-6 cm long"
+    ],
+    [
+     "edge",
+     "small shallow teeth",
+     "sharp, coarse teeth, often missing near the base"
+    ],
+    [
+     "fruit",
+     "dry, with one wing, in hanging bunches",
+     "red berries in flat heads"
+    ],
+    [
+     "flower",
+     "no petals, before the leaves",
+     "white, five petals, in flat heads after the leaves"
+    ],
+    [
+     "bark",
+     "long furrows when old",
+     "smooth and grey"
+    ],
+    [
+     "twig",
+     "leaves and buds in opposite pairs",
+     "leaves and buds one at a time"
+    ],
+    [
+     "bud",
+     "black, hairless",
+     "covered in pale hairs"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus excelsior",
+   "b": "Sambucus nigra",
+   "differences": [
+    [
+     "shape",
+     "usually 9-13 leaflets",
+     "usually 5 broader leaflets"
+    ],
+    [
+     "edge",
+     "small shallow teeth",
+     "sharp teeth"
+    ],
+    [
+     "detail",
+     "no special smell",
+     "unpleasant smell when crushed"
+    ],
+    [
+     "fruit",
+     "dry, with one wing",
+     "small juicy black berries in flat heads"
+    ],
+    [
+     "flower",
+     "no petals, before the leaves",
+     "flat creamy white heads in early summer"
+    ],
+    [
+     "bark",
+     "smooth for long, then furrowed",
+     "deeply furrowed and corky early"
+    ],
+    [
+     "twig",
+     "thin pith; smooth",
+     "thick white pith; covered in warts"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus excelsior",
+   "b": "Fraxinus pennsylvanica",
+   "differences": [
+    [
+     "shape",
+     "usually 9-13 leaflets",
+     "usually 7 leaflets, never more than 9"
+    ],
+    [
+     "edge",
+     "regular fine teeth",
+     "shallow, irregular teeth or almost none"
+    ],
+    [
+     "stalk",
+     "side leaflets without a stalk",
+     "side leaflets on a stalk of 3-6 mm"
+    ],
+    [
+     "fruit",
+     "flat; no cup at the base",
+     "slender with a round seed part; small cup stays at the base"
+    ],
+    [
+     "bark",
+     "greenish grey",
+     "brownish, narrow ridges in a diamond pattern"
+    ],
+    [
+     "bud",
+     "jet black",
+     "brown"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus excelsior",
+   "b": "Juglans regia",
+   "differences": [
+    [
+     "shape",
+     "9-13 leaflets, 5-11 cm, all of similar size",
+     "5-9 leaflets, the end one largest, often over 10 cm"
+    ],
+    [
+     "edge",
+     "finely toothed",
+     "smooth"
+    ],
+    [
+     "detail",
+     "no special smell",
+     "strong spicy smell when rubbed"
+    ],
+    [
+     "fruit",
+     "dry, with one wing",
+     "green ball with a nut inside"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time; pith divided into chambers"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus excelsior",
+   "b": "Fraxinus nigra",
+   "differences": [
+    [
+     "shape",
+     "leaflets 5-11 cm",
+     "larger leaflets, 7-14 cm"
+    ],
+    [
+     "detail",
+     "no rusty tuft where the leaflets join",
+     "dense rusty tufts where the leaflets join"
+    ],
+    [
+     "bark",
+     "smooth for long, then firm furrows",
+     "corky and scaly"
+    ],
+    [
+     "bud",
+     "jet black",
+     "dark brown"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus angustifolia",
+   "b": "Fraxinus pallisiae",
+   "differences": [
+    [
+     "stalk",
+     "leaf stalk hairless",
+     "leaf stalk densely hairy"
+    ],
+    [
+     "detail",
+     "hairless below or hairs on the midrib only",
+     "soft hairs all over the leaflets when young"
+    ],
+    [
+     "fruit",
+     "hairless",
+     "hairy"
+    ],
+    [
+     "twig",
+     "hairless",
+     "young twigs densely hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus angustifolia",
+   "b": "Fraxinus pallisae",
+   "differences": [
+    [
+     "stalk",
+     "leaf stalk hairless",
+     "leaf stalk densely hairy"
+    ],
+    [
+     "detail",
+     "hairless below or hairs on the midrib only",
+     "soft hairs all over the leaflets when young"
+    ],
+    [
+     "fruit",
+     "hairless",
+     "hairy"
+    ],
+    [
+     "twig",
+     "hairless",
+     "young twigs densely hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus angustifolia",
+   "b": "Fraxinus ornus",
+   "differences": [
+    [
+     "shape",
+     "up to 13 narrow leaflets",
+     "usually 7 broad leaflets"
+    ],
+    [
+     "edge",
+     "sharp teeth far apart",
+     "fine, irregular teeth"
+    ],
+    [
+     "stalk",
+     "side leaflets without a stalk",
+     "every leaflet has a clear stalk"
+    ],
+    [
+     "flower",
+     "no petals, before the leaves",
+     "white scented plumes, with the leaves"
+    ],
+    [
+     "bark",
+     "finely cracked in a net",
+     "smooth and grey"
+    ],
+    [
+     "bud",
+     "dark brown, hard",
+     "grey to brownish, felty"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus angustifolia",
+   "b": "Fraxinus pennsylvanica",
+   "differences": [
+    [
+     "shape",
+     "leaflets 3-9 cm, narrow",
+     "leaflets 5-15 cm, up to 5 cm wide"
+    ],
+    [
+     "edge",
+     "sharp teeth, far apart",
+     "shallow, irregular teeth or almost none"
+    ],
+    [
+     "stalk",
+     "side leaflets without a stalk",
+     "side leaflets on a stalk of 3-6 mm"
+    ],
+    [
+     "fruit",
+     "flat; no cup at the base",
+     "slender with a round seed part; small cup stays at the base"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus angustifolia",
+   "b": "Fraxinus sogdiana",
+   "differences": [
+    [
+     "shape",
+     "narrow lance-shaped leaflets, 3-9 cm",
+     "small oval to lance-shaped leaflets, 2-6 cm"
+    ],
+    [
+     "stalk",
+     "leaflets without a stalk",
+     "leaflets narrowed into a short stalk"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus pennsylvanica",
+   "b": "Fraxinus americana",
+   "differences": [
+    [
+     "edge",
+     "shallow irregular teeth",
+     "mostly smooth, few teeth near the tip"
+    ],
+    [
+     "stalk",
+     "leaflet stalks 3-6 mm, narrowly winged",
+     "leaflet stalks 5-15 mm, slender, not winged"
+    ],
+    [
+     "detail",
+     "green below, usually hairy",
+     "whitish below, usually hairless"
+    ],
+    [
+     "fruit",
+     "wing runs down past the middle of the seed part",
+     "wing starts only near the tip of the plump seed part"
+    ],
+    [
+     "twig",
+     "leaf scar straight on top",
+     "leaf scar curved in like a crescent"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus pennsylvanica",
+   "b": "Acer negundo",
+   "differences": [
+    [
+     "shape",
+     "usually 7 leaflets",
+     "3-7 leaflets, the end one often three-lobed"
+    ],
+    [
+     "edge",
+     "shallow, even teeth or none",
+     "few coarse, uneven teeth or lobes"
+    ],
+    [
+     "fruit",
+     "single wing",
+     "two wings joined in a narrow V"
+    ],
+    [
+     "bark",
+     "ridges in a diamond pattern",
+     "shallow furrows, no clear pattern"
+    ],
+    [
+     "twig",
+     "brownish or grey",
+     "green, often with a whitish bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus pennsylvanica",
+   "b": "Fraxinus profunda",
+   "differences": [
+    [
+     "shape",
+     "leaflets 5-15 cm long, up to 5 cm wide",
+     "leaflets 10-25 cm long, 4-8 cm wide"
+    ],
+    [
+     "edge",
+     "usually with shallow teeth",
+     "smooth or almost"
+    ],
+    [
+     "fruit",
+     "3-6 cm long, under 7 mm wide, cup about 1 mm",
+     "5-8 cm long, 7-12 mm wide, cup 2-6 mm"
+    ],
+    [
+     "twig",
+     "leaf scar straight on top",
+     "leaf scar deeply curved in"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus pennsylvanica",
+   "b": "Fraxinus latifolia",
+   "differences": [
+    [
+     "shape",
+     "leaflets usually pointed, up to 5 cm wide",
+     "leaflets broad with a short tip"
+    ],
+    [
+     "stalk",
+     "leaflets on stalks of 3-6 mm",
+     "leaflets usually without a stalk"
+    ],
+    [
+     "fruit",
+     "seed part round",
+     "seed part slightly flattened"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus pennsylvanica",
+   "b": "Fraxinus velutina",
+   "differences": [
+    [
+     "shape",
+     "usually 7 leaflets, 5-15 cm",
+     "3-5 leaflets, 2-7 cm"
+    ],
+    [
+     "fruit",
+     "3-6 cm, the wing much longer than the seed",
+     "1.5-2.5 cm, the wing no longer than the seed"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus ornus",
+   "b": "Fraxinus chinensis",
+   "differences": [
+    [
+     "stalk",
+     "main stalk not swollen at its base",
+     "main stalk clearly swollen at its base"
+    ],
+    [
+     "fruit",
+     "2-2.5 cm",
+     "3-4.5 cm"
+    ],
+    [
+     "flower",
+     "narrow white petals",
+     "no petals"
+    ],
+    [
+     "bud",
+     "grey to brownish",
+     "brownish black"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus ornus",
+   "b": "Sorbus aucuparia",
+   "differences": [
+    [
+     "shape",
+     "usually 7 leaflets",
+     "11-15 leaflets"
+    ],
+    [
+     "stalk",
+     "every leaflet has a clear stalk",
+     "side leaflets almost without a stalk"
+    ],
+    [
+     "fruit",
+     "dry, with one wing",
+     "red berries"
+    ],
+    [
+     "flower",
+     "plumes with narrow petals",
+     "flat heads, five round petals"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Fraxinus nigra",
+   "b": "Fraxinus mandshurica",
+   "differences": [
+    [
+     "stalk",
+     "leaflets sit flat on the main stalk, base rounded or slanting",
+     "leaflets narrowed at the base to a hint of a stalk"
+    ],
+    [
+     "detail",
+     "hairless above",
+     "often a few bristly hairs above and on the veins below"
+    ],
+    [
+     "twig",
+     "round",
+     "bluntly four-sided"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "stalk",
+    "Each side leaflet has its own clear stalk, about 3-15 mm long",
+    "2"
+   ],
+   [
+    "stalk",
+    "Side leaflets sit on the main stalk with no stalk of their own, or hardly any",
+    "8"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Leaflets clearly whitish below, on slender unwinged stalks of 5-15 mm",
+    [
+     "Fraxinus americana"
+    ]
+   ],
+   [
+    "detail",
+    "Leaflets green or only a little paler below",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "edge",
+    "Sharp, almost spiny teeth on 7-13 small leaflets, 2-6 cm long",
+    [
+     "Fraxinus sogdiana"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth fine, shallow or missing, never spiny; usually 7 leaflets or fewer, at most 9",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "fruit",
+    "Flowers and fruit in large bunches at the ends of the leafy twigs",
+    "5"
+   ],
+   [
+    "fruit",
+    "Flowers and fruit in bunches on older wood below the leaves; a small cup stays at the base of the fruit",
+    "6"
+   ]
+  ],
+  "5": [
+   [
+    "stalk",
+    "Main leaf stalk not swollen at its base; flowers with narrow white petals",
+    [
+     "Fraxinus ornus"
+    ]
+   ],
+   [
+    "stalk",
+    "Main leaf stalk clearly swollen at its base; flowers without petals",
+    [
+     "Fraxinus chinensis"
+    ]
+   ]
+  ],
+  "6": [
+   [
+    "shape",
+    "Only 3-5 (7) leaflets, 2-7 cm long; fruit at most 2.5 cm",
+    [
+     "Fraxinus velutina"
+    ]
+   ],
+   [
+    "shape",
+    "Usually 7-9 leaflets, most of them longer than 7 cm; fruit at least 3 cm",
+    "7"
+   ]
+  ],
+  "7": [
+   [
+    "shape",
+    "Leaflets 10-25 cm long and 4-8 cm wide, almost without teeth; fruit 5-8 cm long, over 7 mm wide",
+    [
+     "Fraxinus profunda"
+    ]
+   ],
+   [
+    "shape",
+    "Leaflets 5-15 cm long, at most 5 cm wide, usually with shallow teeth; fruit narrower than 7 mm",
+    [
+     "Fraxinus pennsylvanica"
+    ]
+   ]
+  ],
+  "8": [
+   [
+    "detail",
+    "A dense tuft of rusty hair where each leaflet joins the main stalk",
+    "9"
+   ],
+   [
+    "detail",
+    "No rusty tufts where the leaflets join the main stalk",
+    "10"
+   ]
+  ],
+  "9": [
+   [
+    "stalk",
+    "Leaflets rounded or slanting at the base, sitting flat on the main stalk",
+    [
+     "Fraxinus nigra"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaflets narrowed at the base to a hint of a stalk; twigs bluntly four-sided",
+    [
+     "Fraxinus mandshurica"
+    ]
+   ]
+  ],
+  "10": [
+   [
+    "shape",
+    "Usually 3-7 leaflets, seldom 9",
+    "11"
+   ],
+   [
+    "shape",
+    "Usually 9-13 leaflets on full-grown leaves, seldom 7 or fewer; no small cup at the base of the fruit",
+    "13"
+   ]
+  ],
+  "11": [
+   [
+    "shape",
+    "Leaflets large, 8-16 cm, broad and hairy below, almost without teeth",
+    [
+     "Fraxinus latifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaflets mostly under 10 cm, clearly toothed at least above the middle",
+    "12"
+   ]
+  ],
+  "12": [
+   [
+    "edge",
+    "3-5 leaflets, with small blunt teeth only above the middle; fruit at most 2.5 cm",
+    [
+     "Fraxinus velutina"
+    ]
+   ],
+   [
+    "edge",
+    "Usually 5-9 leaflets, toothed almost all round; fruit over 2 cm, the wing longer than the seed",
+    "14"
+   ]
+  ],
+  "13": [
+   [
+    "edge",
+    "More teeth than side veins; buds jet black",
+    [
+     "Fraxinus excelsior"
+    ]
+   ],
+   [
+    "edge",
+    "About as many teeth as side veins, set far apart; buds brown",
+    "15"
+   ]
+  ],
+  "14": [
+   [
+    "bud",
+    "Buds brownish black; main leaf stalk swollen at its base",
+    [
+     "Fraxinus chinensis"
+    ]
+   ],
+   [
+    "bud",
+    "Buds brown and hard; leaflets narrow, main leaf stalk not swollen; fruit without a small cup",
+    [
+     "Fraxinus angustifolia"
+    ]
+   ]
+  ],
+  "15": [
+   [
+    "stalk",
+    "Leaf stalks and young twigs hairless",
+    [
+     "Fraxinus angustifolia"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalks and young twigs densely hairy",
+    [
+     "Fraxinus pallisiae",
+     "Fraxinus pallisae"
+    ]
+   ]
+  ]
+ }
+}

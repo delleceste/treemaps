@@ -1,0 +1,212 @@
+{
+ "genus": "Olea",
+ "note": "The wild olives of Madeira and the Canary Islands look much like the common olive and are often counted as forms of it; on the islands planted olives also grow, so a name there needs a specialist. Wild olives on the mainland have smaller leaves, often some spines, and small fruit.",
+ "sources": [
+  {
+   "name": "Info Flora (Switzerland): Olea europaea, on GBIF",
+   "url": "https://www.gbif.org/species/5415040"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Government of the Canary Islands, CanariWiki: Acebuche",
+   "url": "https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Acebuche"
+  }
+ ],
+ "species": {
+  "Olea europaea": {
+   "shape": "Simple, lance-shaped to narrow oval, 3-8 cm; wild trees also with small round leaves on spiny low shoots",
+   "edge": "Smooth edge, slightly rolled under; short sharp tip",
+   "stalk": "Short, under 1 cm",
+   "detail": "Leathery, evergreen, grey-green above, silvery below from tiny scales; only the midrib shows",
+   "fruit": "The olive: 1.5-3 cm, green, then violet to black, one stone; much smaller on wild trees",
+   "flower": "Small, white, four lobes, in short bunches in the leaf angles",
+   "bark": "Grey; trunk soon gnarled and hollowed",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Olea maderensis": {
+   "shape": "Simple, narrow lance-shaped",
+   "edge": "Smooth edge",
+   "stalk": "Short",
+   "detail": "Leathery and evergreen, paler below",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "The wild olive of Madeira, often counted as a form of Olea europaea; known above all by where it grows",
+   "from": []
+  },
+  "Olea cerasiformis": {
+   "shape": "Simple, narrow lance-shaped, 4-8 cm long and about 1 cm wide",
+   "edge": "Smooth edge",
+   "stalk": "Short",
+   "detail": "Leathery, evergreen, bright green and shiny above, whitish-silvery below from tiny scales",
+   "fruit": "Like a small olive, in hanging bunches; green, then reddish, then black",
+   "flower": "Small, whitish or cream, in bunches in the leaf angles",
+   "bark": "Dark grey, cracked on old trunks",
+   "other": "The wild olive of the Canary Islands, often counted as a form of Olea europaea",
+   "from": [
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Olea europaea",
+   "b": "Phillyrea latifolia",
+   "differences": [
+    [
+     "shape",
+     "lance-shaped, 3-8 cm",
+     "egg-shaped to elliptic, 2-6 cm"
+    ],
+    [
+     "edge",
+     "smooth",
+     "usually toothed"
+    ],
+    [
+     "detail",
+     "silvery below",
+     "light green below; 5-12 pairs of side veins that show"
+    ],
+    [
+     "fruit",
+     "oval olive, over 1 cm",
+     "round black berry, about 6 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Olea europaea",
+   "b": "Elaeagnus angustifolia",
+   "differences": [
+    [
+     "detail",
+     "leathery, evergreen; dark or grey-green above",
+     "thin and dull, falls in autumn; silvery scales also on the young twigs"
+    ],
+    [
+     "fruit",
+     "juicy, violet to black",
+     "mealy, yellow with silver scales"
+    ],
+    [
+     "flower",
+     "small, white",
+     "yellow inside, silvery outside, strongly scented"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Olea europaea",
+   "b": "Phillyrea angustifolia",
+   "differences": [
+    [
+     "detail",
+     "silvery below, side veins hidden",
+     "green below, a few faint side veins"
+    ],
+    [
+     "fruit",
+     "oval olive, over 1 cm",
+     "small round berry with a point"
+    ],
+    [
+     "habit",
+     "tree with a gnarled trunk",
+     "dense shrub, up to 3 m"
+    ]
+   ]
+  },
+  {
+   "a": "Olea europaea",
+   "b": "Olea cerasiformis",
+   "differences": [
+    [
+     "shape",
+     "lance-shaped to narrow oval, often over 1 cm wide",
+     "narrow, about 1 cm wide"
+    ],
+    [
+     "detail",
+     "dull grey-green above",
+     "brighter green and shiny above"
+    ],
+    [
+     "place",
+     "planted, or wild round the Mediterranean",
+     "wild in the Canary Islands"
+    ]
+   ]
+  },
+  {
+   "a": "Olea europaea",
+   "b": "Olea maderensis",
+   "differences": [
+    [
+     "shape",
+     "lance-shaped to narrow oval, often over 1 cm wide",
+     "narrow lance-shaped"
+    ],
+    [
+     "place",
+     "planted, or wild round the Mediterranean",
+     "wild on Madeira"
+    ]
+   ]
+  },
+  {
+   "a": "Olea maderensis",
+   "b": "Olea cerasiformis",
+   "differences": [
+    [
+     "place",
+     "wild on Madeira",
+     "wild in the Canary Islands"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "place",
+    "Wild tree in the native scrub or cliffs of Madeira or the Canary Islands, with narrow leaves about 1 cm wide",
+    "2"
+   ],
+   [
+    "place",
+    "Planted or gone wild, or anywhere else",
+    [
+     "Olea europaea"
+    ]
+   ]
+  ],
+  "2": [
+   [
+    "place",
+    "On Madeira",
+    [
+     "Olea maderensis"
+    ]
+   ],
+   [
+    "place",
+    "In the Canary Islands",
+    [
+     "Olea cerasiformis"
+    ]
+   ]
+  ]
+ }
+}

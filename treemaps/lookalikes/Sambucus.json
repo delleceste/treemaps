@@ -1,0 +1,382 @@
+{
+ "genus": "Sambucus",
+ "note": "The red and the black elders are easy to tell apart in flower or fruit; without either, look at the pith of a twig: white in Sambucus nigra, pale brown in older twigs of S. racemosa. Gardens have forms of S. nigra with yellow, purple or finely cut leaves. Sambucus sibirica is often counted as a form of S. racemosa.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed.",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Info Flora (Switzerland): Sambucus nigra, on GBIF",
+   "url": "https://www.gbif.org/species/2888728"
+  },
+  {
+   "name": "Info Flora (Switzerland): Sambucus racemosa, on GBIF",
+   "url": "https://www.gbif.org/species/2888723"
+  }
+ ],
+ "species": {
+  "Sambucus nigra": {
+   "shape": "Compound, opposite: usually 5 (3-7) oval, pointed leaflets, 4-12 cm long",
+   "edge": "Sharp teeth, except at the base",
+   "stalk": "Leaflets on short stalks, often lopsided at the base",
+   "detail": "Unpleasant smell when crushed; a few hairs on the veins below",
+   "fruit": "Shiny black berries, 5-8 mm, in flat heads that hang down when ripe, on red stalks",
+   "flower": "Creamy white, heavy scent, in flat heads 12-20 cm wide, May-June, after the leaves",
+   "bark": "Corky, deeply furrowed, pale greyish brown",
+   "other": "Thick white pith; young twigs covered in warts. Danewort (S. ebulus) is a tall herb with 7-9 long leaflets",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Sambucus racemosa": {
+   "shape": "Compound, opposite: 5 (7) narrow oval, long-pointed leaflets, 4-10 cm",
+   "edge": "Sharp, fairly coarse teeth",
+   "stalk": "Leaflets almost without a stalk",
+   "detail": "Hairless; often bronze when young",
+   "fruit": "Bright red berries, 4-5 mm, in dense egg-shaped bunches, June-August",
+   "flower": "Greenish to yellowish white, in egg-shaped heads 3-8 cm tall, April-May, with the young leaves",
+   "bark": null,
+   "other": "Pith of older twigs pale brown; large round buds; shrub to 4 m, in hills and mountains",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Sambucus canadensis": {
+   "shape": "Compound, opposite: usually 7 (5-11) leaflets, 5-15 cm; the lowest pair often split into two or three",
+   "edge": "Sharp teeth",
+   "stalk": "Leaflets on short stalks",
+   "detail": "Bright green, smooth or slightly downy below",
+   "fruit": "Purple-black berries, 4-5 mm, in slightly domed heads",
+   "flower": "White, in slightly domed heads 10-25 cm wide, July, some weeks after S. nigra",
+   "bark": null,
+   "other": "Shrub to 4 m that spreads by runners; white pith; twigs with few warts",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Sambucus sibirica": {
+   "shape": "Compound, opposite: 5-7 pointed leaflets, like S. racemosa",
+   "edge": "Sharp teeth",
+   "stalk": null,
+   "detail": "Hairy, at least when young, unlike S. racemosa",
+   "fruit": "Red berries, like S. racemosa",
+   "flower": "Pale, in egg-shaped heads, like S. racemosa",
+   "bark": null,
+   "other": "Northern relative of S. racemosa, from north-east Europe and Siberia; often counted as a form of it",
+   "from": []
+  },
+  "Sambucus cerulea": {
+   "shape": "Compound, opposite: 5-7 oblong to lance-shaped leaflets, 6-15 cm",
+   "edge": "Coarse teeth",
+   "stalk": null,
+   "detail": "Bright green, usually hairless",
+   "fruit": "Blue-black berries made pale blue by a thick waxy bloom",
+   "flower": "Yellowish white, in domed heads 10-15 cm wide, June-July",
+   "bark": null,
+   "other": "Young twigs slender, with a waxy bloom; large shrub or small tree from western North America",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Sambucus nigra",
+   "b": "Sambucus racemosa",
+   "differences": [
+    [
+     "shape",
+     "usually 5 broad oval leaflets",
+     "5 (7) narrower leaflets with a long tip"
+    ],
+    [
+     "stalk",
+     "leaflets on short stalks",
+     "leaflets almost without a stalk"
+    ],
+    [
+     "fruit",
+     "black, in flat hanging heads, late summer",
+     "red, in dense egg-shaped bunches, early summer"
+    ],
+    [
+     "flower",
+     "creamy, flat wide heads, after the leaves",
+     "greenish, egg-shaped heads, with the young leaves"
+    ],
+    [
+     "twig",
+     "pith always white",
+     "pith of older twigs pale brown"
+    ]
+   ]
+  },
+  {
+   "a": "Sambucus nigra",
+   "b": "Sambucus canadensis",
+   "differences": [
+    [
+     "shape",
+     "usually 5 leaflets, all whole",
+     "usually 7 leaflets, the lowest pair often split"
+    ],
+    [
+     "fruit",
+     "black, heads hang down",
+     "purple-black, heads slightly domed"
+    ],
+    [
+     "flower",
+     "flat heads, May-June",
+     "slightly domed heads, July"
+    ],
+    [
+     "bark",
+     "corky, deeply furrowed",
+     "stays fairly smooth"
+    ],
+    [
+     "twig",
+     "many warts",
+     "few warts"
+    ],
+    [
+     "habit",
+     "large shrub or small tree",
+     "shrub that spreads by runners"
+    ]
+   ]
+  },
+  {
+   "a": "Sambucus nigra",
+   "b": "Sambucus cerulea",
+   "differences": [
+    [
+     "shape",
+     "leaflets oval, 4-12 cm",
+     "leaflets oblong to lance-shaped, 6-15 cm"
+    ],
+    [
+     "edge",
+     "fine sharp teeth",
+     "coarse teeth"
+    ],
+    [
+     "fruit",
+     "shiny black",
+     "pale blue from a waxy bloom"
+    ],
+    [
+     "twig",
+     "warty",
+     "young twigs with a waxy bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Sambucus nigra",
+   "b": "Staphylea pinnata",
+   "differences": [
+    [
+     "shape",
+     "oval leaflets, often lopsided at the base",
+     "5-7 oblong leaflets, even at the base"
+    ],
+    [
+     "edge",
+     "coarse sharp teeth",
+     "very fine, close teeth"
+    ],
+    [
+     "detail",
+     "unpleasant smell when crushed",
+     "no special smell"
+    ],
+    [
+     "fruit",
+     "black berries",
+     "blown-up papery bladder, 3-4 cm"
+    ],
+    [
+     "flower",
+     "small stars in flat heads",
+     "white bells in hanging bunches"
+    ],
+    [
+     "twig",
+     "warty, thick white pith",
+     "smooth, striped"
+    ]
+   ]
+  },
+  {
+   "a": "Sambucus nigra",
+   "b": "Sorbus aucuparia",
+   "differences": [
+    [
+     "shape",
+     "usually 5 leaflets, 4-12 cm",
+     "11-15 leaflets, 3-6 cm"
+    ],
+    [
+     "detail",
+     "unpleasant smell when crushed",
+     "no such smell"
+    ],
+    [
+     "fruit",
+     "black, juicy",
+     "red, mealy"
+    ],
+    [
+     "bark",
+     "corky, furrowed",
+     "smooth and grey"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs",
+     "leaves one at a time"
+    ]
+   ]
+  },
+  {
+   "a": "Sambucus racemosa",
+   "b": "Sorbus aucuparia",
+   "differences": [
+    [
+     "shape",
+     "5-7 leaflets, 4-10 cm",
+     "11-15 leaflets, 3-6 cm"
+    ],
+    [
+     "fruit",
+     "red berries in egg-shaped bunches, early summer",
+     "red berries in flat heads, late summer"
+    ],
+    [
+     "flower",
+     "greenish, egg-shaped heads",
+     "white, flat heads, five round petals"
+    ],
+    [
+     "twig",
+     "leaves in opposite pairs, thick pith",
+     "leaves one at a time"
+    ],
+    [
+     "bud",
+     "large, round, scaly",
+     "long, pointed, hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Sambucus racemosa",
+   "b": "Sambucus sibirica",
+   "differences": [
+    [
+     "detail",
+     "hairless",
+     "hairy, at least when young"
+    ],
+    [
+     "place",
+     "hills of central and southern Europe, also planted",
+     "north-east Europe and Siberia"
+    ]
+   ]
+  },
+  {
+   "a": "Sambucus canadensis",
+   "b": "Sambucus cerulea",
+   "differences": [
+    [
+     "fruit",
+     "purple-black, no thick bloom",
+     "pale blue from a waxy bloom"
+    ],
+    [
+     "flower",
+     "white, heads up to 25 cm wide",
+     "yellowish white, heads 10-15 cm wide"
+    ],
+    [
+     "habit",
+     "shrub that spreads by runners",
+     "large shrub or small tree"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "fruit",
+    "Berries red, flowers and fruit in egg-shaped bunches as tall as wide or taller",
+    "2"
+   ],
+   [
+    "fruit",
+    "Berries black, purple-black or blue; flowers and fruit in flat or slightly domed heads",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Leaves and young twigs hairless",
+    [
+     "Sambucus racemosa"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves, young twigs and flower stalks hairy, at least when young",
+    [
+     "Sambucus sibirica"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Usually 5 leaflets, all undivided; twigs covered in warts; berries shiny black",
+    [
+     "Sambucus nigra"
+    ]
+   ],
+   [
+    "shape",
+    "Usually 7 leaflets, or 5-7 long narrow ones; twigs with few warts; berries not shiny black",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "fruit",
+    "Berries purple-black without a thick bloom; lowest leaflets often split in two or three",
+    [
+     "Sambucus canadensis"
+    ]
+   ],
+   [
+    "fruit",
+    "Berries look pale blue from a thick waxy bloom; leaflets undivided",
+    [
+     "Sambucus cerulea"
+    ]
+   ]
+  ]
+ }
+}
