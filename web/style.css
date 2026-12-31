@@ -326,3 +326,23 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
 #view-list .pick { min-width: 0; overflow-wrap: anywhere; }
 #view-list .counts { color: var(--ink-2); }
 #view-status { color: var(--ink-2); font-size: .9rem; }
+
+#follow-me[aria-pressed=true] { background: #146342; color: white; }
+#follow-me { font-size: 20px; color: #333; }
+#panel li:is(.map-selected, .solo) {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+@media (max-width: 799.9px) {
+  #panel.full { height: calc(100dvh - var(--nav-h) - 60px - env(safe-area-inset-top)); }
+  .maplibregl-ctrl-group button, #panel :is(.pick, .link), #restore {
+    min-height: 44px; min-width: 44px;
+  }
+  .maplibregl-ctrl-top-right .maplibregl-ctrl-group { margin: 4px 8px 0 0; }
+  #panel .pick { min-width: 0; }
+}
+@media (max-width: 799.9px) and (max-height: 680px) {
+  .maplibregl-ctrl-top-right { display: flex; flex-direction: row-reverse; }
+  .maplibregl-ctrl-top-right .maplibregl-ctrl-group { display: flex; }
+  .maplibregl-ctrl-top-right .maplibregl-ctrl-group button + button { border-top: 0; }
+}

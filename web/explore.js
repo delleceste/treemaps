@@ -7,7 +7,7 @@ export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply,
   if (it) more.textContent = 'Mostra altri alberi';
   const label = it ? 'Alberi nella mappa' : 'Trees in view';
   $('all-trees').textContent = it ? 'Tutti gli alberi nella mappa' : 'All trees in view';
-  let timer, controller, previous;
+  let timer, controller, previous, reveal = () => {};
 
   function stop() {
     clearTimeout(timer);
@@ -29,13 +29,17 @@ export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply,
       const page = rows.slice(count, count + 60);
       count += page.length;
       more.hidden = count >= rows.length;
-      list.append(...page.map(({ name, common_name, squares }) => el('li', {},
+      list.append(...page.map(({ name, common_name, squares }) => el('li', { treeName: name },
         el('button', { type: 'button', className: 'pick', onclick: () => select(name) },
           leafIcon(name), el('em', { textContent: name }), common_name && el('small', { textContent: common_name })),
         el('span', { className: 'counts', textContent: fmt.format(squares) }),
         el('button', { type: 'button', className: 'link', ariaLabel: (it ? 'Scheda ' : 'Details for ') + name,
           textContent: it ? 'Scheda' : 'Details', onclick: () => details(name) }))));
     }
+    reveal = name => {
+      const index = rows.findIndex(row => row.name === name);
+      while (index >= count) nextPage();
+    };
     more.onclick = nextPage;
     nextPage();
   }
@@ -59,11 +63,12 @@ export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply,
       } catch (error) {
         if (signal.aborted || !active()) return;
         previous = null;
+        reveal = () => {};
         list.replaceChildren();
         more.hidden = true;
         status.textContent = error.message;
       }
     }, 300);
   }
-  return { refresh, stop };
+  return { refresh, stop, reveal: name => reveal(name) };
 }

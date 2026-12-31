@@ -1,4 +1,5 @@
-import { bindExplore } from './explore.js';
+import { bindSheet, bindFollow } from './mobile.js';
+import { bindExplore } from './explore.js?v=2';
 import { bindLegend } from './legend.js';
 import { bindPlaceComparison } from './compare.js';
 import { bindObservations } from './observations.js';
@@ -68,9 +69,7 @@ const state = {
   pinned: false,       // the genus map was opened from that point, and still shows it
 };
 let request = 0;
-const savedShare = recall('panel-share');
-// On a phone the panel is a sheet: `share` of the screen's height, or `compact` while the map matters more.
-const sheet = { share: savedShare > 0 && savedShare < 1 ? savedShare : 0.46, compact: false };
+const sheet = { compact: false };
 
 const map = new maplibregl.Map({
   container: 'map',
@@ -85,7 +84,7 @@ map.addControl({
   onAdd() {
     const button = el('button', { id: 'find-me', type: 'button', title: 'Find my location', ariaLabel: 'Find my location', onclick: () => findMe() });
     button.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>';
-    return this.box = el('div', { className: 'maplibregl-ctrl maplibregl-ctrl-group' }, button);
+    return this.box = el('div', { className: 'maplibregl-ctrl maplibregl-ctrl-group' }, button, el('button', { id: 'follow-me', type: 'button', textContent: '➤' }));
   },
   onRemove() { this.box.remove(); },
 }, 'top-right');
@@ -105,7 +104,7 @@ mapReady.then(lightenNames);
 // On a phone the open attribution box hides popups; it stays one tap away.
 if (!wide.matches) mapReady.then(() => document.querySelector('.maplibregl-ctrl-attrib-button')?.click());
 
-function panelHeight() { return Math.round(Math.max(120, Math.min(0.85, sheet.compact ? 200 / innerHeight : sheet.share) * innerHeight)); }
+function panelHeight() { return Math.round(Math.max(120, Math.min(innerHeight - $('main-nav').offsetHeight - 108, sheet.compact ? 200 : innerHeight * 0.46))); }
 function showHeight() { document.documentElement.style.setProperty('--panel-h', `${panelHeight()}px`); }
 function setPanel({ open = true, compact = sheet.compact } = {}) {
   sheet.compact = compact;
@@ -366,7 +365,11 @@ async function load({ frame = false, solo = null } = {}) {
     await mapReady;
     if (mine === request) syncMap();
     await leavesReady;
-    if (mine === request) { renderList(); syncMap(); }
+    if (mine === request) {
+      renderList();
+      syncMap();
+      if (solo && state.mode === 'genus') $('species').querySelector('.solo')?.scrollIntoView({ block: 'nearest' });
+    }
   } catch (e) {
     if (mine !== request) return;
     message(e.message);
@@ -439,9 +442,9 @@ function renderList() {
     const pick = el('button', { type: 'button', className: 'pick', title: 'Show only this species', ariaPressed: String(state.solo === s.name) },
       el('em', { textContent: s.name }), el('small', { textContent: statusText(s) }));
     pick.prepend(leafIcon(s.name));
-    pick.onclick = () => { state.solo = state.solo === s.name ? null : s.name; mapAddress(state.solo); renderList(); syncMap(); };
+    pick.onclick = () => { revealMap(); state.solo = state.solo === s.name ? null : s.name; mapAddress(state.solo); renderList(); syncMap(); };
     const swatch = el('span', { className: 'swatch' });
-    const row = el('li', { className: state.solo === s.name ? 'solo' : '' },
+    const row = el('li', { treeName: s.name, className: state.solo === s.name ? 'solo' : '' },
       el('label', {}, box, swatch), pick,
       el('button', { type: 'button', className: 'link species-info', textContent: tr('Details'),
         ariaLabel: `${tr('Species details')} · ${s.name}`, onclick: () => speciesDetails.open(s.accepted_name ?? s.name) }),
@@ -603,6 +606,16 @@ map.on('click', async e => {
 
 // ---- one tree ------------------------------------------------------------
 
+function highlightTree(name) {
+  if (name && state.mode === 'view') explore.reveal(name);
+  for (const row of $('panel').querySelectorAll('li')) {
+    if (!row.treeName) continue;
+    const selected = row.treeName === name && row.getClientRects().length > 0;
+    row.classList.toggle('map-selected', selected);
+    if (selected) row.scrollIntoView({ block: 'nearest' });
+  }
+}
+
 let card = null;   // the popup about a tapped leaf
 
 // The leaf, or name of one, at a point of the screen, as { name, size, at }. A finger may miss it a little.
@@ -623,6 +636,9 @@ async function showTree({ name, size, at: [lon, lat], densest = null }) {
   const box = el('div', { className: 'tree' }, el('h3', { textContent: name }), el('p', { textContent: 'Looking…' }));
   const popup = card = new maplibregl.Popup({ maxWidth: '300px', offset: size / 2 + 2, padding: framing(), className: 'tree-card' })
     .setLngLat([lon, lat]).setDOMContent(box).addTo(map);
+  popup.treeName = name;
+  highlightTree(name);
+  popup.once('close', () => { if (card === popup) highlightTree(null); });
   let d;
   try {
     d = await api('tree?' + new URLSearchParams({ name, lat: lat.toFixed(4), lon: lon.toFixed(4) }));
@@ -796,6 +812,11 @@ if (matchMedia('(hover: hover)').matches) {
 
 function setMode(mode) {
   if (mode === state.mode) return;
+  if (state.mode === 'place') nearbyCamera = { center: map.getCenter(), zoom: map.getZoom(), point };
+  if (mode === 'place' || mode === 'forest') rememberExplore();
+  stopFollow();
+  $('follow-me').hidden = mode === 'place';
+  revealMap();
   clearTimeout(settle);
   if (state.mode === 'view') explore.stop();
   if (state.mode === 'forest') forests.leave();
@@ -863,8 +884,10 @@ async function lookAround(lon, lat, { frame = false, whose = 'the place you tapp
   }
   if (state.mode !== 'place') return;
   await leavesReady;
+  if (state.mode !== 'place' || mine !== placeRequest) return;
   renderPlace();
   await mapReady;
+  if (state.mode !== 'place' || mine !== placeRequest) return;
   drawPlace();
   syncMap();
   if (frame && state.place) framePlace();
@@ -968,7 +991,7 @@ function renderPlace({ guideOnly = false } = {}) {
       const tag = el('button', { type: 'button', className: s.status, title: `${s.name} · ${foundIn(s, d)}`, onclick: () => showSpecies(s) },
         leafIcon(s.name), common(s) ?? el('em', { textContent: s.name }));
       tag.style.fontSize = `${(top ? 13 + 21 * s.likely / top : 13).toFixed(1)}px`;
-      return el('li', {}, tag);
+      return el('li', { treeName: s.name }, tag);
     }));
     if (listed.length > CLOUD) notes.push(tr('Open List to see every result.'));
   } else {
@@ -983,12 +1006,12 @@ function renderPlace({ guideOnly = false } = {}) {
         el('small', { textContent: [s.common_name && s.name, status].filter(Boolean).join(' · ') }));
       const details = el('button', { type: 'button', className: 'link guide-details', textContent: tr('Details'),
         ariaLabel: `${tr('Details')}: ${s.common_name || s.name}`, onclick: () => speciesDetails.open(s.accepted_name ?? s.name) });
-      if (shapes) return el('li', {}, pick, details);
+      if (shapes) return el('li', { treeName: s.name }, pick, details);
       const evidence = el('small', { className: 'guide-evidence' },
         s.squares ? el('span', { textContent: `${fmt.format(s.squares)} / ${fmt.format(d.squares)} ${tr('recorded squares')}` +
           (s.surveyed ? ` (${fmt.format(s.surveyed)} ${tr('from forest surveys')})` : '') }) : null,
         s.woods_share ? el('span', { textContent: `${s.woods_share < 0.01 ? '<' + percent.format(0.01) : percent.format(s.woods_share)} ${tr('of the area as a main tree in mapped woods')}` }) : null);
-      return el('li', {}, pick, details, evidence);
+      return el('li', { treeName: s.name }, pick, details, evidence);
     }));
   }
   $('place-note').textContent = notes.join(' ');
@@ -1050,7 +1073,9 @@ async function locate(asked = true) {
 
 // The button on the map. MapLibre's own one goes dead, without a word, once the location is refused.
 const me = new maplibregl.Marker({ element: el('div', { className: 'me' }) });
+const stopFollow = bindFollow({ map, marker: me, button: $('follow-me'), hint, it: lang === 'it' });
 async function findMe() {
+  stopFollow();
   $('find-me').classList.add('busy');
   try {
     if (state.mode === 'place') await locate();
@@ -1113,6 +1138,7 @@ const explore = bindExplore({
   details: name => speciesDetails.open(name, { nearby: null }),
   apply(data) {
     state.view = data;
+    if (card?.isOpen()) highlightTree(card.treeName);
     showCredits(data);
     Promise.all([mapReady, leavesReady]).then(() => { if (state.mode === 'view') syncMap(); });
   },
@@ -1131,8 +1157,41 @@ function allTrees() {
 }
 map.on('moveend', explore.refresh);
 map.on('resize', explore.refresh);
-$('mode-genus').onclick = $('all-trees').onclick = allTrees;
-$('mode-place').onclick = () => { setMode('place'); if (state.place) renderPlace(); else locate(false); };
+// Keep the Explore camera independent of a Nearby or Forests excursion.
+let previousExplore, nearbyCamera;
+function rememberExplore() {
+  if (!['view', 'genus'].includes(state.mode)) return;
+  previousExplore = { mode: state.mode, center: map.getCenter(), zoom: map.getZoom(),
+    genus: state.genus, area: state.area, solo: state.solo, scroll: $('content').scrollTop };
+}
+$('all-trees').onclick = allTrees;
+$('mode-genus').onclick = () => {
+  if (['view', 'genus'].includes(state.mode)) return revealMap();
+  const saved = previousExplore;
+  if (!saved) return allTrees();
+  if (state.area !== saved.area) {
+    state.area = $('area').value = saved.area;
+    loadGenera();
+  }
+  state.genus = saved.genus;
+  map.jumpTo({ center: saved.center, zoom: saved.zoom });
+  if (saved.mode === 'view') allTrees();
+  else {
+    input.value = saved.solo || saved.genus;
+    setMode('genus');
+    load({ solo: saved.solo });
+  }
+  $('content').scrollTop = saved.scroll;
+};
+$('mode-place').onclick = () => {
+  const returning = state.mode !== 'place';
+  setMode('place');
+  if (!state.place) return locate(false);
+  renderPlace();
+  if (returning && nearbyCamera?.point === point) {
+    map.jumpTo({ center: nearbyCamera.center, zoom: nearbyCamera.zoom });
+  }
+};
 $('locate').onclick = () => locate();
 $('nearby-center').onclick = () => {
   const { lng, lat } = map.getCenter().wrap();
@@ -1211,7 +1270,7 @@ function renderSimple() {
     const tag = el('button', { type: 'button', className: s.status, title: [s.name, s.common_name].filter(Boolean).join(', ') }, leafIcon(s.name), plain ?? el('em', { textContent: s.name }));
     tag.style.fontSize = `${(14 + 28 * Math.sqrt(s.likely / shown[0].likely)).toFixed(1)}px`;
     tag.onclick = () => pickName(s);
-    return el('li', {}, tag);
+    return el('li', { treeName: s.name }, tag);
   }));
   $('simple-note').replaceChildren(...(shown.length ? [
     d.wood ? `The forest map of ${d.wood.region} has a wood right here: ${d.wood.type}. ` : '',
@@ -1482,6 +1541,8 @@ function dismiss() {
   input.blur();
 }
 function choose(genus, solo = null, frame = true) {
+  revealMap();
+  if (frame) stopFollow();
   if (state.square) {
     state.square = null;
     message(null);
@@ -1562,37 +1623,10 @@ $('area').onchange = () => {
 $('in-view').onchange = () => load();
 $('show-records').onchange = $('show-inventory').onchange = async () => { await mapReady; syncMap(); };
 
-// Tapping the top of the panel hides or shows it; on a phone, dragging it changes the height, and dragging it right down hides it.
-let drag = null;
-$('handle').onclick = () => {
-  if (drag?.moved) { drag = null; return; }   // the click that ends a drag
-  setPanel({ open: $('panel').classList.contains('closed') });
-  map.easeTo({ padding: framing(), duration: 200 });
-};
-$('handle').onpointerdown = e => {
-  drag = null;
-  if (wide.matches || !e.isPrimary) return;
-  drag = { y: e.clientY, height: panelHeight(), moved: false };
-  $('handle').setPointerCapture(e.pointerId);
-};
-$('handle').onpointermove = e => {
-  if (!drag || !$('handle').hasPointerCapture(e.pointerId)) return;
-  if (!drag.moved && Math.abs(e.clientY - drag.y) < 8) return;
-  drag.moved = true;
-  drag.now = Math.max(40, Math.min(innerHeight * 0.85, drag.height + drag.y - e.clientY));
-  document.documentElement.style.setProperty('--panel-h', `${drag.now}px`);
-};
-$('handle').onpointerup = $('handle').onpointercancel = () => {
-  if (!drag?.moved) return;
-  if (drag.now < 110) setPanel({ open: false });   // comes back as high as it was
-  else {
-    sheet.share = drag.now / innerHeight;
-    remember('panel-share', sheet.share);
-    setPanel({ compact: false });
-  }
-  map.easeTo({ padding: framing(), duration: 200 });
-};
-$('restore').onclick = () => { setPanel(); map.easeTo({ padding: framing(), duration: 200 }); $('handle').focus({ preventScroll: true }); };
+const revealMap = bindSheet({
+  $, wide, height: panelHeight, setPanel,
+  reframe: () => map.easeTo({ padding: framing(), duration: 200 }),
+});
 // The button that brings the panel back says what the map shows.
 new MutationObserver(() => {
   $('restore').textContent = state.mode === 'genus' && state.solo ? state.solo : $('summary').textContent;

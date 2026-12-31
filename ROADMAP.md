@@ -14,5 +14,7 @@
 | Record coverage | Survey and sighting cells | Nearby → Record coverage |
 | Map legend | Symbols for active layers | Expand Map legend |
 | Explore | List follows the viewport | Pan or zoom, then select a species |
+| Mobile map | Three list heights and linked selection | Drag the handle or tap a leaf. Explore restores your view after Nearby or Forests. |
+| Follow location | Foreground GPS on HTTPS | Tap ➤ to follow. Tap again or pan to stop. The crosshair locates once. |
 
 Next candidates are route guides, elevation profiles and seasonal information.
