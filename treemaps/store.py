@@ -20,6 +20,7 @@ LEAF_FORMAT = 7  # the same for the leaf tiles
 LEAVES_FROM = 10  # zoom, for the 1 km squares; from the larger ones of wide.sqlite:
 LEAVES_FROM_WIDE = 5
 GENUS_LEAVES_FROM = 8   # further out they would hide the dots, which show where a genus grows
+MANY_SQUARES = 20_000   # a view is counted in the smallest squares of which no more than so many fit in it
 CELLS = 256  # points closer than 1/256 of a tile are drawn as one
 
 
@@ -181,6 +182,11 @@ class Store:
         rows = self.rows(f"SELECT species, count(*), sum(surveyed), sum(n) FROM own.squares WHERE {where} AND species != '' GROUP BY species", args)
         return {r[0]: r[1:] for r in rows}
 
+    def countries(self, genus, area, bbox=None):
+        """How many records of squares each country has."""
+        where, args = self._own_where(genus, area, bbox)
+        return Counter(dict(self.rows(f"SELECT country, count(*) FROM own.squares WHERE {where} AND species != '' GROUP BY 1", args)))
+
     def squares_near(self, genus, lat, lon, km, region="EUROPE"):
         dlat = km / 111.0
         dlon = dlat / max(math.cos(math.radians(lat)), 0.05)
@@ -195,7 +201,7 @@ class Store:
     def trees_near(self, lat, lon, km):
         """Every tree species of our own copy found within km of a point, in most squares first.
 
-        Returns (species, number of squares where any tree was found, commonest country code, {genus: number of its squares}). Records placed less
+        Returns (species, number of squares where any tree was found, how often each country occurs, {genus: number of its squares}). Records placed less
         precisely than the search itself (say, "somewhere in this 10 km square") are left out."""
         dlat = km / 111.0
         dlon = dlat / max(math.cos(math.radians(lat)), 0.05)
@@ -204,10 +210,20 @@ class Store:
             f"""SELECT genus, species, country, lon, lat, surveyed, n FROM own.squares
                 WHERE lat IN ({marks(len(lats))}) AND lon BETWEEN ? AND ? AND species != '' AND accuracy <= ?""",
             (*lats, lon - dlon, lon + dlon, max(km, 2) * 1000))
+        return self.tally(r for r in rows if distance_km(lat, lon, r[4], r[3]) <= km and self.is_tree(r[1]))
+
+    def trees_in(self, west, south, east, north):
+        """The same for a box of any size, before it the side of the squares counted, in hundredths of a degree: the larger the box, the larger they are.
+        Larger squares do not know which of them were surveyed."""
+        step = next((s for s in ((1, *STEPS) if self.wide_uri else (1,)) if (east - west) * (north - south) * 1e4 / s**2 <= MANY_SQUARES), STEPS[-1] if self.wide_uri else 1)
+        rows = self._leaf_rows(step, west, south, east, north, None, "EUROPE")
+        return step, *self.tally((name.partition(" ")[0], name, country, x, y, 0, 0) for name, country, x, y in rows
+                                 if step > 1 or (west <= x <= east and south <= y <= north))
+
+    def tally(self, rows):
+        """See trees_near. Rows are (genus, species, country, lon, lat, surveyed, sightings) of trees."""
         squares, countries, found, genera = set(), Counter(), {}, {}
         for genus, name, country, x, y, surveyed, n in rows:
-            if distance_km(lat, lon, y, x) > km or not self.is_tree(name):
-                continue
             squares.add((x, y))
             genera.setdefault(genus, set()).add((x, y))
             countries[country] += 1
@@ -225,7 +241,7 @@ class Store:
             out.append(dict(name=name, genus=genus, squares=len(tree["squares"]), surveyed=len(tree["surveyed"]), records=tree["records"],
                             countries=sorted(tree["countries"])))
         out.sort(key=lambda t: (-t["squares"], -t["surveyed"], -t["records"], t["name"]))
-        return out, len(squares), countries.most_common(1)[0][0] if countries else None, {genus: len(where) for genus, where in genera.items()}
+        return out, len(squares), countries, {genus: len(where) for genus, where in genera.items()}
 
     def _status_in(self, name, country):
         found = self.resolve(name)

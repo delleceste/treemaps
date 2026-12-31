@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Treemaps</title>
-<meta name="description" content="Pick a tree genus and see where each of its species grows in Europe.">
+<meta name="description" content="The trees on record wherever you look on the map of Europe, and how to tell similar ones apart.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <div id="map"></div>
@@ -19,7 +19,7 @@
 <header>
   <div class="search">
     <input id="genus" type="text" inputmode="search" enterkeyhint="search" role="combobox" aria-label="Tree genus" aria-expanded="false" aria-controls="suggestions"
-           placeholder="Genus, e.g. Quercus" autocomplete="off" autocapitalize="off" spellcheck="false">
+           placeholder="All trees. Only a genus?" autocomplete="off" autocapitalize="off" spellcheck="false">
     <button id="genus-close" type="button" aria-label="Clear" hidden>✕</button>
     <ul id="suggestions" role="listbox" hidden></ul>
   </div>
@@ -29,32 +29,23 @@
 <section id="panel" aria-label="Species">
   <button id="handle" type="button" aria-expanded="true" aria-controls="content" title="Tap to hide, drag to resize"><span id="summary">Loading…</span></button>
   <div id="content">
-    <div class="modes" role="group" aria-label="What to show">
-      <button id="mode-genus" type="button" aria-pressed="true">One genus</button>
-      <button id="mode-place" type="button" aria-pressed="false">Trees here</button>
-    </div>
     <p id="message" role="status" hidden></p>
-    <div id="by-genus">
+    <div id="by-genus" hidden>
+    <button id="all-trees" type="button" class="link">✕ Back to all trees</button>
     <div class="chips">
       <label><input type="checkbox" id="show-records" checked> <i class="dot"></i> Observations</label>
       <label><input type="checkbox" id="show-inventory" checked> <i class="ring"></i> Forest surveys</label>
-      <label><input type="checkbox" id="in-view"> Count only this view</label>
     </div>
     <ul id="species"></ul>
     <p id="others"></p>
     </div>
-    <div id="by-place" hidden>
+    <div id="by-place">
       <div class="chips">
-        <label>Within <select id="radius">
-          <option value="">auto</option><option value="2">2 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="20">20 km</option>
-        </select></label>
         <label><input type="checkbox" id="native-only"> Native only</label>
         <label><input type="checkbox" id="as-list"> As a list</label>
         <label id="common-label"><input type="checkbox" id="common"> Common names</label>
-        <button id="locate" type="button" class="link">My location</button>
         <button id="simple-open" type="button" class="link">Simple view</button>
       </div>
-      <p id="wood" hidden></p>
       <p id="place-help"></p>
       <ul id="cloud" class="cloud"></ul>
       <ul id="place-list" hidden></ul>
@@ -95,6 +86,20 @@
 <fieldset id="themes" hidden></fieldset>
 <button id="restore" type="button" title="Show the panel"></button>
 
+<dialog id="similar" aria-labelledby="similar-title">
+  <header>
+    <span id="similar-leaf"></span>
+    <div><h2 id="similar-title"></h2><p id="similar-common"></p></div>
+    <form method="dialog"><button aria-label="Close">✕</button></form>
+  </header>
+  <div class="modes" role="group" aria-label="How">
+    <button id="similar-compare" type="button" aria-pressed="true">Compare</button>
+    <button id="similar-steps" type="button" aria-pressed="false">Step by step</button>
+  </div>
+  <label class="switch"><input type="checkbox" id="similar-planted"> I'm in a park, garden or street: planted trees too</label>
+  <div id="similar-content"></div>
+</dialog>
+
 <dialog id="about">
   <h2>About the data</h2>
   <p>The map shows <b>where a species was found, not how many trees there are</b>.</p>
@@ -115,9 +120,10 @@
     <li><b>Romania</b>: only some protected areas, about 15% of its forest.</li>
   </ul>
   <p>The maps differ in age and detail, so woods may change at a border where nothing changes on the ground.</p>
-  <p><b>Trees here</b> lists every tree species on record around a point, including tall shrubs and planted trees. The larger the name, the
-     more of the surrounding squares it was found in. Tap a leaf on the map for details of that tree and the others of its genus; tapping one of those goes to where in the world it is most recorded within its native range. To move the area, press and hold the map, or right-click it. That separates common from rare, but it also depends on where people looked, so
-     it is not the chance of meeting the tree. Records placed too vaguely for the distance shown are left out.</p>
+  <p><b>The list</b> follows the map: every tree species on record in what you see, including tall shrubs and planted trees. The larger the name, the
+     more of the squares in view it was found in: squares of 1 km close up, of up to 32 km over whole countries. That separates common from rare, but it also depends on where people looked, so
+     it is not the chance of meeting the tree. Records placed too vaguely are left out. Tap a name, or type a genus, to see only that; ✕ brings all trees back.</p>
+  <p><b>Tap a leaf</b> on the map for details of that tree, for <b>similar trees</b> and how to tell them apart, and for the others of its genus; tapping one of those goes to where in the world it is most recorded within its native range.</p>
   <p>Where a forest map covers the area, a name also grows with the share of the area in woods where that tree is a main one. In towns, garden and street trees
      come first, as people often photograph them. <b>Simple view</b> shows just the names, largest first.</p>
   <p><b>Leaves</b> appear on the map as you zoom in. Each stands for its surroundings: the larger it is, the more of the 1 km squares around have the
@@ -139,6 +145,6 @@
 </dialog>
 
 <noscript>This map needs JavaScript.</noscript>
-<script type="module" src="app.js?v=18"></script>
+<script type="module" src="app.js?v=19"></script>
 </body>
 </html>
