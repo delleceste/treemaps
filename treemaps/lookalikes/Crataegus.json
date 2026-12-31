@@ -1,0 +1,3520 @@
+{
+ "genus": "Crataegus",
+ "note": "Hawthorns cross freely: in much of Europe hybrids are as common as the pure species. Look at several leaves from flowering or fruiting twigs in the sun, never from strong young shoots, and count the stones in several fruits. Many American and Asian hawthorns are planted, often under wrong names; some cannot be named with certainty.",
+ "sources": [
+  {
+   "name": "Květena České republiky 4: Crataegus (J. Holub)",
+   "url": "https://files.ibot.cas.cz/cevs/images/taxa/kvetena_cr/Crataegus.pdf"
+  },
+  {
+   "name": "Flora Europaea 2: Rosaceae (accounts on Plazi)",
+   "url": "https://publication.plazi.org/GgServer/summary/FF893854FFC3E36AFF84FFE4DB19FFA2"
+  },
+  {
+   "name": "Flora of the U.S.S.R. 9: Crataegus (A. I. Pojarkova)",
+   "url": "https://archive.org/details/floraofussr09bota"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Sargent, Manual of the Trees of North America (1922)",
+   "url": "https://archive.org/details/manualoftreesofn00sargrich"
+  },
+  {
+   "name": "Kerényi-Nagy, hawthorns of the Carpathian Basin",
+   "url": "https://www.mek.oszk.hu/14200/14204/14204.pdf"
+  },
+  {
+   "name": "Flora Iberica 6: Crataegus laciniata (on Plazi)",
+   "url": "https://publication.plazi.org/GgServer/xhtml/6E31D568DD81F9AAFF192495F8D1C15C"
+  },
+  {
+   "name": "Květena České republiky: Mespilus",
+   "url": "https://files.ibot.cas.cz/cevs/images/taxa/kvetena_cr/Mespilus.pdf"
+  }
+ ],
+ "species": {
+  "Crataegus monogyna": {
+   "shape": "Simple, deeply lobed, oval or diamond-shaped, 1.5-4 cm (up to 6.5), often with a long wedge-shaped base",
+   "edge": "3-7 lobes, longer than broad, cut more than halfway to the midrib, wide open bays; lobes smooth-edged or with 1-5 coarse teeth at the tip only",
+   "stalk": "0.5-2 cm, as long as the blade or shorter",
+   "detail": "Dark glossy green above, paler and bluish below; side veins to the lowest lobes curve outwards; the leafy flaps at the leaf stalk have smooth edges",
+   "fruit": "6-10 mm, round to oval, dark or bright red; one stone; short sepals (1-2 mm) bent back on it",
+   "flower": "White, 8-15 mm, 10-18 together; one style",
+   "bark": "Grey, splitting lengthwise into plates",
+   "other": "Straight thorns 0.5-2 cm; many short side twigs end in a thorn",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Crataegus laevigata": {
+   "shape": "Simple, shallowly lobed or hardly lobed, broad and widest above the middle, 1-4 cm (up to 6), base wedge-shaped",
+   "edge": "3-5 short lobes, broader than long, blunt or rounded, cut at most a third of the way to the midrib; fine blunt teeth all round",
+   "stalk": "0.5-2 cm, a half to a quarter of the blade",
+   "detail": "Dark green above, light green below; side veins curve up towards the leaf tip; the lowest lobes sit above the middle of the leaf",
+   "fruit": "8-15 mm, round to oval, deep red; usually two stones; short, broad sepals",
+   "flower": "White, 15-20 mm, 5-12 together, opening before those of C. monogyna; two or three styles",
+   "bark": "Cracked into plates at the foot of the trunk",
+   "other": "Thorns 0.5-2 cm; the red double 'Paul's Scarlet' of streets is usually placed here",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Crataegus germanica": {
+   "shape": "Simple, not lobed, long and narrow, 6-13 cm, 3-4 cm wide",
+   "edge": "Smooth, or very fine teeth in the upper half; tip pointed",
+   "stalk": "Very short",
+   "detail": "Dull green and a little hairy above, more densely soft-hairy below",
+   "fruit": "Medlar: 2-3 cm, brown, open at the top between five long sepals; up to five stones",
+   "flower": "White, 3-4 cm, single at the end of short leafy twigs, with long narrow sepals",
+   "bark": "Smooth, dark grey",
+   "other": "Young twigs felted; planted trees are mostly without thorns",
+   "from": [
+    3,
+    7
+   ]
+  },
+  "Crataegus rhipidophylla": {
+   "shape": "Simple, lobed, broadly oval to diamond-shaped, 3-6 cm, thin, base broadly wedge-shaped",
+   "edge": "3-7 pointed lobes, cut up to two-thirds to the midrib; fine sharp teeth along nearly the whole edge of the lobes",
+   "stalk": "1-3.5 cm, long for the leaf",
+   "detail": "Much the same green on both sides; side veins to the lowest lobes curve outwards; the leafy flaps at the leaf stalk are toothed",
+   "fruit": "8-14 mm, oval to cylindrical, red; one stone; long narrow sepals (3-4 mm), bent back or upright",
+   "flower": "White, 15-20 mm, one style",
+   "bark": null,
+   "other": "In the wide sense; some books split it into C. praemonticola (sepals bent back) and C. lindmanii (sepals upright)",
+   "from": [
+    1
+   ]
+  },
+  "Crataegus azarolus": {
+   "shape": "Simple, lobed, wedge- to diamond-shaped, 3-7 cm",
+   "edge": "3-5 rather blunt lobes, smooth-edged or with 1-3 larger teeth at the tip",
+   "stalk": "0.5-1.5 cm (up to 2.5), felted",
+   "detail": "Stiff, glossy olive to dark green above when mature, softly hairy below; young twigs felted",
+   "fruit": "Like a tiny apple, 2-2.5 cm (in cultivation up to 4), yellow, orange or red; one to three stones",
+   "flower": "White, 12-15 mm, 3-18 together on felted stalks; one to three styles",
+   "bark": null,
+   "other": "Often nearly without thorns when planted",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Crataegus × macrocarpa": {
+   "shape": "Simple, lobed, oval to roundish, 2.5-5 cm, rather stiff",
+   "edge": "3-5 lobes (rarely 7), pointed or nearly rounded, slanting forwards; sharp, often double teeth on most of the edge",
+   "stalk": null,
+   "detail": "Dark green above, paler below; side veins to the lowest lobes nearly straight",
+   "fruit": "Large, 10-16 mm, 8-12 mm thick, often blunt-angled and bumpy at the base; one or two stones; long narrow sepals, bent back or spreading",
+   "flower": "White, 14-21 mm; one and two styles mixed",
+   "bark": "Greyish",
+   "other": "Hybrid of C. laevigata and C. rhipidophylla; thorns few",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Crataegus × media": {
+   "shape": "Simple, lobed, widest above the middle or diamond-shaped, 2-5 cm",
+   "edge": "3-5 lobes, pointed to rounded, cut to varying depth, toothed only in their upper half",
+   "stalk": null,
+   "detail": "Dark dull green above, paler, sometimes bluish below; side veins to the lowest lobes nearly straight",
+   "fruit": "8-10 mm, nearly round, red; one and two stones mixed on one tree; short broad sepals bent back or standing out",
+   "flower": "White, 10-16 mm; one and two styles mixed on one tree; many pink and red garden thorns belong here",
+   "bark": "Grey-brown",
+   "other": "Hybrid of C. monogyna and C. laevigata, with every step between the two",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Crataegus flabellata": {
+   "shape": "Simple, with short lobes, oval to broadly oval, 3-7 cm, thin; base broad, flat or rounded",
+   "edge": "4-6 pairs of short lobes spread like a fan, with drawn-out tips that often bend back; sharp double teeth",
+   "stalk": "1-2 cm (up to 4), slender, hairy",
+   "detail": "Rough above when young, hairless below except on the veins; side veins end only in the tips",
+   "fruit": "8-12 mm, oval to nearly round, red to crimson; two to five stones",
+   "flower": "White, 15-20 mm, 5-12 together",
+   "bark": null,
+   "other": "Thorns stout, 3-10 cm",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Crataegus lindmanii": {
+   "shape": "Simple, lobed, broadly oval to diamond-shaped, 2-5 cm, thin",
+   "edge": "5-7 (9) narrow, sharply pointed lobes; fine, sharp, drawn-out teeth all round, down to the leaf stalk",
+   "stalk": "1-2 cm (up to 3)",
+   "detail": "Light green on both sides, dull; side veins to the lowest lobes curve outwards; lowest lobe tips often bent back",
+   "fruit": "Long oval to cylindrical, bright coral red, shiny; one stone; long narrow sepals (3-5 mm) upright, leaning together",
+   "flower": "White, 3-12 together on slender stalks 2-4 cm long; one style",
+   "bark": "Dark grey",
+   "other": "Thorns 0.5-1.5 cm",
+   "from": [
+    0
+   ]
+  },
+  "Crataegus subsphaerica": {
+   "shape": "Simple, lobed, narrow to diamond-shaped, 2.5-5 cm, base narrowly wedge-shaped",
+   "edge": "3-5 (7) lobes, longer than broad, pointed, well apart; sharp teeth only in the outer half of the lobes",
+   "stalk": null,
+   "detail": "Stiff, leathery, glossy dark green above, bluish below; side veins to the lowest lobes curve outwards",
+   "fruit": "Oval, 8-14 mm, red; one stone; sepals about twice as long as broad (2-3 mm), bent back",
+   "flower": "White; one style",
+   "bark": "Dark grey",
+   "other": "Hybrid of C. monogyna and C. rhipidophylla; side twigs often end in thorns",
+   "from": [
+    0,
+    5
+   ]
+  },
+  "Crataegus praemonticola": {
+   "shape": "Simple, lobed, broadly oval, diamond-shaped or roundish, 3-6 cm, often as broad as long",
+   "edge": "5-7 (3) broad, pointed lobes close to each other; fine, dense, sharp teeth except at the very base of the lobes",
+   "stalk": "1-3.5 cm, more than half as long as the blade",
+   "detail": "Fresh green and slightly glossy above, little paler below; side veins to the lowest lobes curve outwards",
+   "fruit": "9-14 mm, oval to cylindrical, light to dark red, often spotted green before ripe; one stone; long narrow sepals bent back against it",
+   "flower": "White, 12-20 mm; one style",
+   "bark": "Dark grey",
+   "other": "Thorns few or none. Many books call it C. rhipidophylla or C. curvisepala",
+   "from": [
+    0
+   ]
+  },
+  "Crataegus persimilis": {
+   "shape": "Simple, not lobed or barely so, broadly oval to nearly round, 3.5-8 cm, 2-5 cm wide, base a narrow wedge",
+   "edge": "Sharp, uneven teeth, sometimes larger ones in the upper third; tip pointed or blunt",
+   "stalk": "0.5-1.5 cm, a quarter of the blade or less, winged",
+   "detail": "Very glossy dark green above, stiff; nearly hairless when mature; veins sunk a little; splendid red in autumn",
+   "fruit": "8-13 mm, round, red, falling before winter",
+   "flower": "White, 14-18 mm, on hairy stalks; 8-15 stamens, pink or red",
+   "bark": null,
+   "other": "Thorns 2-6 cm; common in streets as 'Prunifolia'",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Crataegus crus-galli": {
+   "shape": "Simple, not lobed, spoon-shaped, widest near the rounded tip, 2-8 cm, 1-2.5 cm wide or more; long narrow wedge base",
+   "edge": "Sharp fine teeth in the upper part, smooth towards the base; tip rounded",
+   "stalk": "0.3-2 cm",
+   "detail": "Leathery, very glossy dark green above, quite hairless on both sides, veins hardly visible; orange and scarlet in autumn",
+   "fruit": "9-15 mm, round, long green, then dull orange to red, dry; stays on in winter; one to three stones",
+   "flower": "White, 8-17 mm, 10-20 together on hairless stalks; usually ten stamens",
+   "bark": null,
+   "other": "Long, slender thorns, 6-10 cm",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Crataegus sanguinea": {
+   "shape": "Simple, with shallow lobes, broadly diamond-shaped, 2-8 cm, base wedge-shaped and smooth-edged",
+   "edge": "2-3 pairs of short lobes or just coarse teeth, sharply toothed",
+   "stalk": "0.8-1.5 cm",
+   "detail": "Dark green above, much paler below, usually a little hairy on both sides; side veins end only in the tips",
+   "fruit": "8-10 mm, round, blood red, slightly see-through; three or four stones; ripe in August",
+   "flower": "White, 12-15 mm; 20 stamens, purple",
+   "bark": null,
+   "other": "Shiny purple-brown twigs; thorns stout, 2.5-4 cm, or none",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Crataegus calycina": {
+   "shape": "Simple, lobed, oval to widest above the middle, 2-4 cm (up to 5), thin",
+   "edge": "3-5 (7) egg-shaped, pointed lobes with fine sharp teeth all round",
+   "stalk": null,
+   "detail": "Dull light green, little paler below; side veins to the lowest lobes nearly straight",
+   "fruit": "9-12 mm, oval to cylindrical, bright coral red, smooth at the base; one or two stones; long sepals upright",
+   "flower": "White; one and two styles; 2-5 fruits together on long stalks",
+   "bark": "Light grey-brown",
+   "other": "Hybrid of C. laevigata and C. lindmanii",
+   "from": [
+    0
+   ]
+  },
+  "Crataegus × kyrtostyla": {
+   "shape": "Simple, lobed, roundish-oval, 2.5-4 cm",
+   "edge": "3-5 pointed lobes cut halfway or deeper; sharp teeth mainly on the outer edge",
+   "stalk": null,
+   "detail": null,
+   "fruit": "8-12 mm, roundish, red; one stone; small sepals spreading or upright",
+   "flower": "White; one style, often curved",
+   "bark": null,
+   "other": "Hybrid of C. monogyna and C. lindmanii; older books use the name for other hybrids",
+   "from": [
+    5
+   ]
+  },
+  "Crataegus submollis": {
+   "shape": "Simple, with short lobes, oval, 4-8 cm (up to 10), 3-7 cm wide; base broadly wedge-shaped",
+   "edge": "3-5 pairs of regular short pointed lobes, coarse double teeth",
+   "stalk": "2.5-5 cm, stout, with glands",
+   "detail": "Thin, dark yellowish green and rough above; softly hairy below, later only on the veins; side veins end only in the tips",
+   "fruit": "Large, 12-20 mm, broadly oval to pear-shaped, bright orange-red with pale dots; ripe in September; sepals upright, toothed",
+   "flower": "White, 17-25 mm; ten stamens or fewer",
+   "bark": null,
+   "other": "Thorns slender, 4-9 cm",
+   "from": [
+    0,
+    3,
+    4
+   ]
+  },
+  "Crataegus coccinea": {
+   "shape": "Simple, with short lobes, broadly oval, 5-10 cm, 3-6 cm wide; base broad, flat or rounded",
+   "edge": "4-6 pairs of short sharp lobes in the upper half; fine sharp double teeth",
+   "stalk": "Slender, a quarter to three quarters of the blade, with some hairs and glands",
+   "detail": "Dark green and rough above, pale and almost hairless below; side veins end only in the tips",
+   "fruit": "Large, 9-18 mm, oval to pear-shaped, bright scarlet, shiny; three to five stones; toothed sepals stand upright",
+   "flower": "White, 15-20 mm, 6-12 together; about ten stamens, pink",
+   "bark": "Close, red-brown",
+   "other": "Thorns 3-6 cm; called C. pedicellata in many books",
+   "from": [
+    0,
+    3,
+    4
+   ]
+  },
+  "Crataegus orientalis": {
+   "shape": "Simple, deeply lobed, oval to wedge-shaped, 3-5 cm, thick",
+   "edge": "5-9 narrow lobes, about three times as long as broad, cut to near the midrib, with 1-4 teeth at the tip only",
+   "stalk": "Very short, 2-12 mm",
+   "detail": "Dull grey-green, densely soft-hairy on both sides",
+   "fruit": "Flattened, blunt five-angled, 1-2 cm, brick-red to orange-yellow, a little hairy; four or five stones",
+   "flower": "White, 15-20 mm, crowded on short white-woolly stalks",
+   "bark": null,
+   "other": "Young twigs white-felted",
+   "from": [
+    0,
+    2,
+    3
+   ]
+  },
+  "Crataegus ambigua": {
+   "shape": "Simple, very deeply lobed, broadly oval, 4-8 cm, thin; base flat or broadly wedge-shaped",
+   "edge": "5-7 (9) pointed lobes, cut more than two-thirds to the midrib; the lowest narrow and sticking straight out; few sharp teeth near the tips",
+   "stalk": null,
+   "detail": "Light green; tufts of hair in the vein corners below",
+   "fruit": "11-14 mm, round, dark red to purple-black with pale dots; usually two stones",
+   "flower": "White, about 15 mm; one or two styles",
+   "bark": null,
+   "other": "From southern Russia and eastern Ukraine",
+   "from": [
+    1,
+    2
+   ]
+  },
+  "Crataegus pentagyna": {
+   "shape": "Simple, lobed, diamond-shaped to oval, 2-6 cm, nearly as broad as long, leathery",
+   "edge": "3-7 broad, rather blunt lobes, cut less than halfway to the midrib; uneven teeth mostly near the tips",
+   "stalk": "1.5-3 cm",
+   "detail": "Dark glossy green above; cobweb-like hairs below, later nearly gone",
+   "fruit": "Black to purple-black, dull with a bloom, 10-15 mm; three to five stones; reddish flesh",
+   "flower": "White to cream, 12-17 mm, in large branched heads; three to five styles",
+   "bark": null,
+   "other": "Thorns short, about 1 cm",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Crataegus meyeri": {
+   "shape": "Simple, very deeply lobed, wedge- to diamond-shaped",
+   "edge": "5-7 narrow lobes, cut two-thirds or more to the midrib and so close that they touch or overlap; toothed only at the tip",
+   "stalk": "Densely hairy",
+   "detail": "Dark green above, hairy on both sides, woolly below; the lowest lobes the largest",
+   "fruit": null,
+   "flower": "In small, grey-felted heads",
+   "bark": null,
+   "other": "From the Caucasus, Turkey and Iran; young twigs woolly",
+   "from": [
+    2
+   ]
+  },
+  "Crataegus heterophylla": {
+   "shape": "Simple; most leaves with three deep lobes, the lower ones of a twig oblong and unlobed",
+   "edge": "Three lobes, teeth only at the tips; leaves of strong shoots cut into more lobes",
+   "stalk": null,
+   "detail": null,
+   "fruit": "Long, 15-18 mm",
+   "flower": "White, in loose hairless heads",
+   "bark": null,
+   "from": [
+    3
+   ]
+  },
+  "Crataegus chlorocarpa": {
+   "shape": "Simple, lobed, broadly triangular to roundish, 3.5-12 cm; base flat, rounded or slightly heart-shaped",
+   "edge": "5-9 lobes with sharp teeth, the lowest much the largest and spreading; the bays shallow or, in some trees, deeper than halfway",
+   "stalk": "1.5-3 cm",
+   "detail": "Dull bluish green, almost hairless; side veins end only in the tips",
+   "fruit": "8-12 mm, round, yellow to orange or brownish, very soft; ripe in August, falls early; five stones",
+   "flower": "White, 20-50 together; stamens whitish",
+   "bark": null,
+   "other": "Shiny red-brown twigs, usually no thorns; called C. altaica in older books",
+   "from": [
+    0,
+    2,
+    3
+   ]
+  },
+  "Crataegus microphylla": {
+   "shape": "Simple, lobed, small, oval, 1-3 cm, thin",
+   "edge": "3-7 lobes, mostly wide and rather blunt, with small teeth all along the outer edge",
+   "stalk": "0.4-1.6 cm",
+   "detail": "Light green below, nearly hairless",
+   "fruit": "9-12 mm, bright red, very variable in shape; one stone; sepals upright or spreading",
+   "flower": "White, 8-16 mm, few together on long thin stalks; one style",
+   "bark": "Grey",
+   "other": "Slender shrub of the Crimea, Caucasus and northern Iran; thin thorns 0.5-1.2 cm",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Crataegus nigra": {
+   "shape": "Simple, lobed, oval to triangular and pointed, 3-9 cm; base broadly wedge-shaped or flat",
+   "edge": "7-11 (13) short lobes, cut less than halfway to the midrib, with sharp uneven teeth all round",
+   "stalk": "1-3 cm, hairy",
+   "detail": "Soft with hairs on both sides, felted below when young",
+   "fruit": "Black, shiny, round, 8-12 mm; four or five stones; green juicy flesh",
+   "flower": "White turning pink, 12-20 mm; five styles; stalks felted",
+   "bark": null,
+   "other": "Thorns few and short; wild along the middle Danube",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Crataegus douglasii": {
+   "shape": "Simple, unlobed or slightly lobed towards the tip, broadly oval, 3-8 cm, base wedge-shaped",
+   "edge": "Fine to coarse teeth in the upper part, sometimes with a few cuts",
+   "stalk": "About 1 cm, slender, narrowly winged",
+   "detail": "Thin, glossy dark green above, hairless below; side veins end only in the tips",
+   "fruit": "Black, shiny, short oval, about 1.2 cm; ripe in August; three to five stones",
+   "flower": "White, about 1 cm; stalks hairless",
+   "bark": null,
+   "other": "Few short thorns; red-brown shiny twigs",
+   "from": [
+    3,
+    4
+   ]
+  },
+  "Crataegus punctata": {
+   "shape": "Simple, unlobed or barely lobed, widest above the middle, 2.5-10 cm; long wedge-shaped base",
+   "edge": "Sharp, short double teeth above the middle, smooth towards the stalk; tip blunt or short-pointed",
+   "stalk": "0.5-1.8 cm, winged",
+   "detail": "Dull grey-green, 5-10 pairs of close, parallel, sunken side veins; hairy below, at least on the veins",
+   "fruit": "1.5-2 cm, round to pear-shaped, dull red or yellow with pale dots; falls in autumn; about five stones",
+   "flower": "White, 15-20 mm, on hairy stalks; 20 stamens",
+   "bark": null,
+   "other": "Branches spread level, making a flat crown",
+   "from": [
+    0,
+    3,
+    4
+   ]
+  },
+  "Crataegus lavallei": {
+   "shape": "Simple, not lobed, long oval, 4-10 cm, 2-5 cm wide, narrowed to both ends",
+   "edge": "Uneven teeth from the lower third upwards; tip pointed",
+   "stalk": "Short, a sixth to a quarter of the blade",
+   "detail": "Leathery, very glossy dark green above, hairy below all summer; green long into autumn, then bronze-red",
+   "fruit": "About 1.5 cm, oval, orange to brick-red; stays on far into winter; two or three stones",
+   "flower": "White, about 2 cm, on hairy stalks; 15-20 stamens",
+   "bark": null,
+   "other": "Few thorns, 4-7 cm; common street tree, 'Carrierei'",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Crataegus laciniata": {
+   "shape": "Simple, deeply lobed, wedge-shaped, 1.5-3 cm, not leathery",
+   "edge": "2-4 pairs of pointed lobes, cut two-thirds or more to the midrib, usually with two teeth at the tip",
+   "stalk": "0.3-1 cm, woolly",
+   "detail": "Woolly on both sides",
+   "fruit": "9-12 mm, round to pear-shaped, yellowish to dark red; two or three stones",
+   "flower": "White, 5-14 together on woolly stalks; two or three styles",
+   "bark": null,
+   "other": "From Sicily, southern Spain and north-west Africa; often counted as C. orientalis",
+   "from": [
+    6
+   ]
+  },
+  "Crataegus maximowiczii": {
+   "shape": "Simple, with shallow lobes, widest above the middle, 3.5-8 cm, 2.5-5 cm wide, base wedge-shaped",
+   "edge": "4-6 pairs of short, often blunt lobes, unevenly toothed",
+   "stalk": null,
+   "detail": "Softly hairy, below often like velvet; side veins end only in the tips",
+   "fruit": "Red, hairy when young; three to five stones",
+   "flower": "White, about 15 mm; stalks and sepals densely hairy",
+   "bark": null,
+   "other": "Young shoots with dense spreading hairs; from north-east Asia",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Crataegus coccinioides": {
+   "shape": "Simple, with short lobes, broadly oval, 5-8 cm; base rounded or flat",
+   "edge": "Several pairs of broad pointed lobes, sharp double teeth",
+   "stalk": "Often red below, with small stalked glands",
+   "detail": "Dull dark green and smooth above, nearly hairless; side veins end only in the tips",
+   "fruit": "Large, 1.5-2 cm, round and flattened, dark crimson, shiny; four or five stones",
+   "flower": "White, about 2 cm, only 5-7 in a compact head; 20 pink stamens",
+   "bark": "Dark brown, scaly",
+   "other": "Thorns stout, 3-5 cm; orange and scarlet in autumn",
+   "from": [
+    3,
+    4
+   ]
+  },
+  "Crataegus succulenta": {
+   "shape": "Simple, unlobed or with many tiny lobes above the middle, broadly oval, 5-8 cm, base wedge-shaped",
+   "edge": "Coarse double teeth; tip pointed",
+   "stalk": "Stout, winged above, often red",
+   "detail": "Leathery, somewhat glossy above; 4-7 pairs of side veins deeply sunk; slightly hairy on the veins below",
+   "fruit": "1-1.5 cm, round, bright red with pale dots, soft and juicy when ripe; two or three stones",
+   "flower": "White, about 18 mm, on hairy stalks; 15-20 stamens, pink",
+   "bark": "Dark red-brown",
+   "other": "Stout thorns 3-5 cm",
+   "from": [
+    3,
+    4
+   ]
+  },
+  "Crataegus macracantha": {
+   "shape": "Simple, unlobed or with many tiny lobes above the middle, broadly oval, 5-8 cm, base wedge-shaped",
+   "edge": "Coarse double teeth; tip pointed or rounded",
+   "stalk": "About 1 cm, stout, winged above",
+   "detail": "Leathery, dark glossy green above; 4-6 pairs of side veins deeply sunk; nearly hairless below",
+   "fruit": "About 8 mm, round, dark cherry-red, shiny; two or three stones",
+   "flower": "White, about 18 mm; about ten stamens, yellow",
+   "bark": "Pale, close",
+   "other": "Slender thorns, up to 10-12 cm",
+   "from": [
+    3,
+    4
+   ]
+  },
+  "Crataegus chlorosarca": {
+   "shape": "Simple, with short lobes, triangular-oval, 4.5-9 cm, 3.5-8 cm wide; base broad, rounded or bluntly wedge-shaped",
+   "edge": "3-5 pairs of short, broad, unevenly toothed lobes",
+   "stalk": "0.8-2 cm, slender",
+   "detail": "Dark green above, hairless or hairy; side veins end only in the tips",
+   "fruit": "Black with green flesh, about 1 cm, red before ripe; four or five stones",
+   "flower": "White, about 12 mm",
+   "bark": null,
+   "other": "Dark purple shiny twigs, narrow crown; from north-east Asia",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Crataegus sphaenophylla": {
+   "shape": "Simple, long wedge-shaped with three lobes at the broad top, 3-5 cm, 2-3.5 cm wide",
+   "edge": "Middle lobe the widest, coarsely toothed or cut; side lobes narrower, sharply toothed",
+   "stalk": "1-2.5 cm, hairy",
+   "detail": "Dull, shortly hairy on both sides, more so below",
+   "fruit": "10-14 mm, oval, red with a waxy bloom; one stone; sepals spreading",
+   "flower": "White, 10-15 mm, on densely woolly stalks; one style",
+   "bark": "Grey patches peeling off",
+   "other": "Without thorns; from the Crimea",
+   "from": [
+    1,
+    2
+   ]
+  },
+  "Crataegus mollis": {
+   "shape": "Simple, with short lobes, broadly oval, 5-12 cm, almost as broad; base flat or heart-shaped",
+   "edge": "4-6 pairs of short lobes, coarse double teeth",
+   "stalk": "2-5 cm, stout, hairy",
+   "detail": "Thick; felted white below at first, later hairy on the veins; side veins end only in the tips",
+   "fruit": "Large, 12-25 mm, round to pear-shaped, scarlet with dark dots, downy at the ends; falls early, August-September",
+   "flower": "White, about 2.5 cm, on felted stalks; about 20 stamens",
+   "bark": null,
+   "other": "Thorns few, stout, 2.5-5.5 cm",
+   "from": [
+    0,
+    3,
+    4
+   ]
+  },
+  "Crataegus pinnatifida": {
+   "shape": "Simple, deeply lobed, broadly triangular-oval, 5-10 cm; base flat or broadly wedge-shaped",
+   "edge": "5-9 pointed lobes with sharp teeth; the lowest pair cut almost to the midrib",
+   "stalk": "2-6 cm, long",
+   "detail": "Bright glossy green above; hair only on the veins below",
+   "fruit": "About 1.5 cm (2.5 in a planted form), red with pale dots, shiny; three to five stones",
+   "flower": "White turning pink, 8-18 mm, 12-20 together",
+   "bark": null,
+   "other": "Few or no thorns; from China, Korea and the Russian Far East",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Crataegus chrysocarpa": {
+   "shape": "Simple, with short lobes, oval to roundish, 3-6 cm (up to 9), base wedge-shaped",
+   "edge": "3-4 pairs of short sharp lobes, sharp gland-tipped teeth",
+   "stalk": "1-2 cm, thin, few dark glands near the blade",
+   "detail": "Stiff, veins sunk above, hairless or a little hairy; side veins end only in the tips",
+   "fruit": "10-16 mm, round, red to dark red with dark dots, rarely yellow; two to four stones",
+   "flower": "White, 12-20 mm, 8-15 together; about ten stamens, whitish or pale yellow",
+   "bark": "Dark, red-brown",
+   "other": "Very thorny: 2-9 cm",
+   "from": [
+    0,
+    3,
+    4
+   ]
+  },
+  "Crataegus rivularis": {
+   "shape": "Simple, usually unlobed, lance-shaped to narrow oval, about 5 cm, long wedge-shaped base",
+   "edge": "Very fine, blunt teeth; tip pointed",
+   "stalk": "Slender, slightly winged",
+   "detail": "Thin, dull bluish green above, yellowish below, hairless; 3-4 pairs of faint side veins",
+   "fruit": "Dark crimson with pale dots, then black and shiny",
+   "flower": "White, about 12 mm",
+   "bark": "Dark brown, scaly",
+   "other": "Shiny red-brown twigs, branches upright; from the Rocky Mountains",
+   "from": [
+    3,
+    4
+   ]
+  },
+  "Crataegus pallasii": {
+   "shape": "Simple, very deeply lobed, oval, about 3-3.5 cm long and wide",
+   "edge": "5-7 pointed lobes, cut deeply towards the midrib, with uneven sharp teeth or cuts in the outer half",
+   "stalk": null,
+   "detail": "Light green below, almost hairless; side veins straight",
+   "fruit": "8-12 mm, oval to round, first red, then purple-black; one or two stones",
+   "flower": "White, about 15 mm, stalks hairy",
+   "bark": null,
+   "other": "From the Crimea and south-east Russia",
+   "from": [
+    1,
+    2
+   ]
+  },
+  "Crataegus × rubrinervis": {
+   "shape": "Simple, lobed, oval to diamond-shaped, up to 6 cm",
+   "edge": "3-7 lobes, cut halfway or deeper; teeth only near the tips",
+   "stalk": null,
+   "detail": "Glossy dark green above, whitish to silvery below, hair only in the vein corners",
+   "fruit": "About 13 mm, round, dark wine-red to purple-black; usually two or three stones",
+   "flower": "White, 15-18 mm; usually two styles",
+   "bark": null,
+   "other": "Hybrid of C. monogyna and C. pentagyna",
+   "from": [
+    2,
+    5
+   ]
+  },
+  "Crataegus × ruscinonensis": {
+   "shape": "Simple, lobed, wedge- to diamond-shaped",
+   "edge": "3-5 rather blunt lobes",
+   "stalk": "Up to 1.2 cm",
+   "detail": "Thinner than in C. azarolus, glossy green above, hairless or nearly so",
+   "fruit": "10-15 mm, between hawthorn and azarole",
+   "flower": "White, 13-16 mm, in loose heads",
+   "bark": null,
+   "other": "Hybrid of C. azarolus and C. monogyna, western Mediterranean",
+   "from": [
+    1
+   ]
+  },
+  "Crataegus domicensis": {
+   "shape": "Simple, deeply lobed, like C. monogyna",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Named from Domica in Slovakia; Christensen counts it as a hybrid of C. monogyna and C. lindmanii",
+   "from": [
+    5
+   ]
+  },
+  "Crataegus grandiflora": {
+   "shape": "Simple, elliptic and pointed, 3-7 cm, unlobed or slightly lobed towards the tip",
+   "edge": "Uneven or fine teeth",
+   "stalk": null,
+   "detail": "Hairy below",
+   "fruit": "1-1.5 cm, round to oval, brown and hairy like a small medlar",
+   "flower": "White, about 2.5 cm, one to three together",
+   "bark": null,
+   "other": "Hybrid of C. laevigata and the medlar",
+   "from": [
+    3
+   ]
+  },
+  "Crataegus heldreichii": {
+   "shape": "Simple, lobed, broadly oval, small, 1.5-3 cm, leathery",
+   "edge": "3-5 wide lobes, smooth-edged or with few teeth near the tip",
+   "stalk": "0.3-1 cm",
+   "detail": "Woolly on both sides",
+   "fruit": "Small, about 7 mm, round, red; one to three stones",
+   "flower": "White, 15-18 mm, on woolly stalks",
+   "bark": null,
+   "other": "Mountain shrub of Greece, Albania and Crete",
+   "from": [
+    1,
+    3
+   ]
+  },
+  "Crataegus dunensis": {
+   "shape": "Simple, lobed",
+   "edge": null,
+   "stalk": null,
+   "detail": "Pale green below, little or no wax",
+   "fruit": "A little hairy; sepals upright",
+   "flower": null,
+   "bark": null,
+   "other": "Baltic hybrid of the C. rhipidophylla group (C. lindmanii × C. praemonticola); authors disagree on it",
+   "from": [
+    5
+   ]
+  },
+  "Crataegus karadaghensis": {
+   "shape": "Simple, deeply lobed, oval, about 3-3.5 cm",
+   "edge": "Five pointed lobes with uneven teeth in the outer half",
+   "stalk": null,
+   "detail": "Light green below, almost hairless; side veins straight",
+   "fruit": "10-12 mm, oval to round; usually one stone",
+   "flower": "White, about 15 mm, stalks hairless; usually one style",
+   "bark": null,
+   "other": "Only in the Crimea",
+   "from": [
+    1
+   ]
+  },
+  "Crataegus ceratocarpa": {
+   "shape": "Simple, lobed",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Only known from the Crimea; no description could be read",
+   "from": []
+  },
+  "Crataegus granatensis": {
+   "shape": "Simple, lobed, much like C. monogyna",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Mountains of Andalusia; Flora Europaea and others count such plants as C. monogyna",
+   "from": []
+  },
+  "Crataegus pseudoheterophylla": {
+   "shape": "Simple; most leaves roundish, as broad as long, 3-4.5 cm, with three lobes; the lowest only toothed at the tip",
+   "edge": "Three (rarely five) lobes, often rounded, the middle one broad; uneven teeth above the middle",
+   "stalk": null,
+   "detail": "Bright green and slightly glossy above, pale with a light wax below",
+   "fruit": null,
+   "flower": "White, 8-15 together, stalks hairless",
+   "bark": null,
+   "other": "From the Caucasus and Iran",
+   "from": [
+    2
+   ]
+  },
+  "Crataegus pycnoloba": {
+   "shape": "Simple, deeply lobed, small, wedge-shaped, 1.5-2.5 cm",
+   "edge": "5-7 narrow, pointed, smooth-edged lobes with narrow bays",
+   "stalk": "Very short, 2-4 mm",
+   "detail": "Densely silvery with silky hairs on both sides",
+   "fruit": "8-10 mm, round, brick-red; three to five stones",
+   "flower": "White, about 15 mm; five styles",
+   "bark": null,
+   "other": "Mountain shrub of the Peloponnese",
+   "from": [
+    1
+   ]
+  },
+  "Crataegus calpodendron": {
+   "shape": "Simple, unlobed or with a few short lobes, broadly oval, 5-12 cm, base wedge-shaped",
+   "edge": "Sharp, broad double teeth; tip pointed",
+   "stalk": "Stout, winged, with glands",
+   "detail": "Dull grey-green, hairy below all summer, clear net of veins",
+   "fruit": "About 1 cm, pear-shaped, standing upright, dull orange-red; two or three stones",
+   "flower": "White, only 12 mm, very many in broad hairy heads, opening in June",
+   "bark": "Pale grey and smooth, or dark brown and furrowed",
+   "other": "Few short thorns; formerly C. tomentosa",
+   "from": [
+    3,
+    4
+   ]
+  },
+  "Crataegus dahurica": {
+   "shape": "Simple, unlobed or with tiny lobes, long diamond-shaped, 2-5 cm, 1-3 cm wide, base running down the stalk",
+   "edge": "5-9 large teeth or small lobes on each side, finely toothed",
+   "stalk": null,
+   "detail": "Mostly hairless on both sides",
+   "fruit": "Small, 6-8 mm, round, red to orange-red; two to four stones",
+   "flower": "White, about 15 mm; 20 stamens, purple",
+   "bark": null,
+   "other": "Dark purple shiny twigs; among the first to leaf; from Siberia",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Crataegus holmesiana": {
+   "shape": "Simple, with short lobes, oval, about 5 cm, base rounded or broadly wedge-shaped",
+   "edge": "3-4 pairs of short pointed lobes, coarse double teeth",
+   "stalk": "Slender, with glands",
+   "detail": "Yellowish green, thick, almost smooth when mature; side veins end only in the tips",
+   "fruit": "Pear-shaped to oval, dark red; about three stones; ripe in September",
+   "flower": "White, cup-shaped, in loose hairless heads; only 5-8 stamens, dark red-purple",
+   "bark": "Pale",
+   "from": [
+    0,
+    4
+   ]
+  },
+  "Crataegus tanacetifolia": {
+   "shape": "Simple, deeply lobed, wedge- to diamond-shaped, 2-5 cm",
+   "edge": "5-7 narrow lobes with teeth that end in tiny glands",
+   "stalk": "Short",
+   "detail": "Grey, softly hairy on both sides",
+   "fruit": "Like a tiny apple, 2-2.5 cm, yellow or reddish, with small fringed leaflets at its base; five stones",
+   "flower": "White, 2-2.5 cm, 5-8 in felted heads",
+   "bark": null,
+   "other": "Often without thorns; from Turkey",
+   "from": [
+    3
+   ]
+  },
+  "Crataegus russanovii": {
+   "shape": "Simple, clearly lobed, like C. chlorocarpa but more deeply cut",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Central Asian; close to C. chlorocarpa, and perhaps not distinct from it or its relatives",
+   "from": [
+    0
+   ]
+  },
+  "Crataegus intricata": {
+   "shape": "Simple, with short lobes, oval to diamond-shaped, 2-8 cm, base wedge-shaped",
+   "edge": "3-5 pairs of short, triangular lobes, double teeth almost to the base",
+   "stalk": "1-4 cm, thin, dotted with glands along its whole length",
+   "detail": "Thin but stiff, hairless, slightly paler below; side veins end only in the tips",
+   "fruit": "9-13 mm, greenish, yellow, orange or bronze-red, hard and dry; three to five stones",
+   "flower": "White, 11-18 mm, only 3-8 together, among small glandular leaflets",
+   "bark": null,
+   "other": "Zigzag branches; thorns 2-7 cm",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Crataegus jonesiae": {
+   "shape": "Simple, with short lobes, oval, 7-10 cm, 5-8 cm wide, base wedge-shaped",
+   "edge": "2-3 pairs of short pointed lobes above the middle, coarse double teeth",
+   "stalk": "4-5 cm, stout, slightly winged, often twisted",
+   "detail": "Leathery, glossy dark green above, finely hairy below; 4-6 pairs of side veins",
+   "fruit": "Oval, bright carmine-red; two or three stones; ripe in October",
+   "flower": "White, about 2.5 cm, in loose felted heads; ten stamens, pink",
+   "bark": "Dark",
+   "from": [
+    4
+   ]
+  },
+  "Crataegus nitida": {
+   "shape": "Simple, long oval, unlobed or with 2-3 pairs of broad short lobes, 2-8 cm, base wedge-shaped",
+   "edge": "Coarse teeth; tip drawn out",
+   "stalk": "Stout, with glands",
+   "detail": "Leathery, very glossy dark green above, pale and hairless below; midrib often red below",
+   "fruit": "About 1 cm, short oval, dull dark red with a bloom; hangs into winter; two to five stones",
+   "flower": "White, in broad hairless heads; 15-20 stamens, pale yellow",
+   "bark": "Broken into thick plates",
+   "other": "Few or no thorns",
+   "from": [
+    3,
+    4
+   ]
+  },
+  "Crataegus dsungarica": {
+   "shape": "Simple, lobed, diamond-shaped to broadly oval, 3-8 cm, base wedge-shaped",
+   "edge": "Five to seven pointed lobes, the lower bays much deeper than the upper; few uneven sharp teeth",
+   "stalk": "About half as long as the blade, or a little more",
+   "detail": "Hairless",
+   "fruit": "Round, purple-black, shiny, with a few yellowish dots; three to five stones",
+   "flower": "White, 15-18 mm, in large loose hairless heads",
+   "bark": null,
+   "other": "Shiny cherry-coloured twigs; from the Tien Shan",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Crataegus gillotii": {
+   "shape": "Simple, lobed, between hawthorn and medlar",
+   "edge": "Lobes rather than teeth",
+   "stalk": null,
+   "detail": "Hairy below",
+   "fruit": null,
+   "flower": "White, larger than a hawthorn's, one to few together; two styles",
+   "bark": null,
+   "other": "Hybrid of C. monogyna and the medlar, found in France",
+   "from": [
+    3
+   ]
+  },
+  "Crataegus haemacarpa": {
+   "shape": "Simple, toothed and shortly lobed, as in most American hawthorns",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "No description could be read",
+   "from": []
+  },
+  "Crataegus phaenopyrum": {
+   "shape": "Simple, triangular like a small maple leaf, 3-7 cm; base flat or slightly heart-shaped",
+   "edge": "3-5 short pointed lobes, coarse sharp teeth all round",
+   "stalk": "1.5-3.5 cm, slender",
+   "detail": "Bright glossy green above, paler below, hairless; scarlet and orange in autumn",
+   "fruit": "Tiny, 6-8 mm, flattened, shiny scarlet, many together until spring; sepals drop and leave a round scar",
+   "flower": "White, about 12 mm, many together; 20 stamens",
+   "bark": null,
+   "other": "Slender thorns up to 7 cm",
+   "from": [
+    3,
+    4
+   ]
+  },
+  "Crataegus viridis": {
+   "shape": "Simple, unlobed or with three slight lobes near the tip, long oval, 2-6 cm, base wedge-shaped",
+   "edge": "Fine teeth in the upper part; tip pointed",
+   "stalk": "Slender",
+   "detail": "Glossy dark green above; large tufts of pale hair in the vein corners below",
+   "fruit": "Tiny, 4-8 mm, round, bright red or orange, hanging through the winter; usually five stones",
+   "flower": "White, many together on long hairless stalks; 20 stamens, pale yellow",
+   "bark": "Close, grey or pale orange",
+   "other": "Few or no thorns; 'Winter King' is a garden form",
+   "from": [
+    3,
+    4
+   ]
+  },
+  "Crataegus aprica": {
+   "shape": "Simple, unlobed or slightly lobed at the tip, small, broadly oval, 2-3.5 cm, base wedge-shaped",
+   "edge": "Small teeth above the middle, each ending in a dark red gland",
+   "stalk": "Stout, dotted with glands, winged, often red below",
+   "detail": "Thick, dark yellowish green, hairless when mature",
+   "fruit": "About 1.2 cm, round, dull orange-red; three to five stones",
+   "flower": "White, about 18 mm, 3-6 together; ten stamens, yellow",
+   "bark": "Deeply furrowed, broken into small plates",
+   "other": "Zigzag twigs, thin thorns 2-3.5 cm",
+   "from": [
+    3,
+    4
+   ]
+  },
+  "Crataegus caucasica": {
+   "shape": "Simple, deeply lobed, broadly oval to round, up to 6 cm long and wide; base flat, rounded or broadly wedge-shaped",
+   "edge": "5 (7) pointed lobes, about as broad as long, the lowest much larger; coarse sharp teeth, partly double, from the middle",
+   "stalk": null,
+   "detail": "Dull bright green; tufts of hair in the vein corners below",
+   "fruit": "10-13 mm, oval to round, dark purple, then blackish; usually two stones",
+   "flower": "White, 18-20 mm; usually two styles",
+   "bark": null,
+   "other": "From the Caucasus",
+   "from": [
+    2
+   ]
+  },
+  "Crataegus turkestanica": {
+   "shape": "Simple, deeply lobed, wedge-based, 1-4 cm",
+   "edge": "3-5 pointed lobes, cut about two-thirds or more, uneven sharp teeth from the middle; the lowest lobes large",
+   "stalk": "About as long as the blade, hairy",
+   "detail": "Bright green on both sides, tufts of hair in the vein corners below",
+   "fruit": "11-13 mm, broadly oval, dark red; one stone",
+   "flower": "White, 16-18 mm; one style, straight or curved",
+   "bark": null,
+   "other": "Mostly without thorns; from Central Asia",
+   "from": [
+    2
+   ]
+  },
+  "Crataegus uniflora": {
+   "shape": "Simple, not lobed, small, 1.5-3.5 cm, widest above the middle, base wedge-shaped",
+   "edge": "Coarse blunt teeth; tip blunt",
+   "stalk": "Very short",
+   "detail": "Hairy on both sides, later hairless above",
+   "fruit": "About 1 cm, yellow to greenish, with large leafy sepals; three to five stones",
+   "flower": "White, about 15 mm, one to three together, sepals large and toothed",
+   "bark": null,
+   "other": "Low dense shrub with many thin thorns",
+   "from": [
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus laevigata",
+   "differences": [
+    [
+     "shape",
+     "deeply lobed, longer than broad",
+     "shallowly lobed, some leaves hardly at all"
+    ],
+    [
+     "edge",
+     "lobes cut more than halfway, pointed or blunt, smooth but for a few teeth at the tip",
+     "lobes cut a third at most, rounded, with fine teeth all round"
+    ],
+    [
+     "detail",
+     "veins to the lowest lobes curve outwards; paler and bluish below",
+     "veins curve up towards the leaf tip; green below"
+    ],
+    [
+     "fruit",
+     "one stone",
+     "two stones, sometimes three"
+    ],
+    [
+     "flower",
+     "one style",
+     "two or three styles; opens earlier"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus × media",
+   "differences": [
+    [
+     "edge",
+     "lobes cut more than halfway, nearly without teeth",
+     "lobes cut to varying depth, toothed in their upper half"
+    ],
+    [
+     "detail",
+     "veins to the lowest lobes curve outwards",
+     "veins to the lowest lobes nearly straight"
+    ],
+    [
+     "fruit",
+     "always one stone",
+     "one and two stones mixed on the same tree"
+    ],
+    [
+     "flower",
+     "always one style",
+     "one and two styles on the same tree"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus laevigata",
+   "b": "Crataegus × media",
+   "differences": [
+    [
+     "edge",
+     "lobes cut a third at most, blunt, toothed all round",
+     "lobes often deeper and more pointed, toothed in their upper half"
+    ],
+    [
+     "detail",
+     "side veins curve up towards the leaf tip",
+     "side veins to the lowest lobes nearly straight"
+    ],
+    [
+     "fruit",
+     "two stones",
+     "one and two stones mixed on the same tree"
+    ],
+    [
+     "flower",
+     "two or three styles",
+     "one and two styles on the same tree"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus rhipidophylla",
+   "differences": [
+    [
+     "edge",
+     "lobes smooth-edged or with a few coarse teeth at the tip",
+     "fine sharp teeth along nearly the whole edge of the lobes"
+    ],
+    [
+     "stalk",
+     "0.5-2 cm",
+     "often longer, 1-3.5 cm"
+    ],
+    [
+     "detail",
+     "clearly paler, bluish below",
+     "nearly the same green on both sides"
+    ],
+    [
+     "fruit",
+     "6-10 mm, short sepals of 1-2 mm",
+     "often larger, long narrow sepals of 3-4 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus subsphaerica",
+   "differences": [
+    [
+     "edge",
+     "lobes smooth-edged or with 1-5 coarse teeth at the tip",
+     "sharp teeth along the outer half of the lobes"
+    ],
+    [
+     "fruit",
+     "6-10 mm, sepals as long as broad",
+     "8-14 mm, sepals about twice as long as broad"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus × kyrtostyla",
+   "differences": [
+    [
+     "edge",
+     "few coarse teeth at the lobe tips",
+     "sharp teeth mainly on the outer edge of the lobes"
+    ],
+    [
+     "fruit",
+     "sepals bent back against it",
+     "sepals spreading or upright"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus azarolus",
+   "differences": [
+    [
+     "edge",
+     "3-7 lobes, often pointed",
+     "3-5 rather blunt lobes"
+    ],
+    [
+     "stalk",
+     "hairless or nearly",
+     "felted"
+    ],
+    [
+     "detail",
+     "hairless, or hairs only along the veins",
+     "softly hairy below"
+    ],
+    [
+     "fruit",
+     "6-10 mm, red",
+     "2-2.5 cm, yellow, orange or red, like a tiny apple"
+    ],
+    [
+     "twig",
+     "young twigs hairless or slightly hairy",
+     "young twigs felted"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus azarolus",
+   "b": "Crataegus × ruscinonensis",
+   "differences": [
+    [
+     "stalk",
+     "felted, up to 2.5 cm",
+     "up to 1.2 cm"
+    ],
+    [
+     "detail",
+     "softly hairy below",
+     "thinner, hairless or nearly so"
+    ],
+    [
+     "fruit",
+     "2-2.5 cm or more",
+     "10-15 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus × ruscinonensis",
+   "differences": [
+    [
+     "edge",
+     "3-7 lobes, often pointed",
+     "3-5 lobes, rather blunt"
+    ],
+    [
+     "fruit",
+     "6-10 mm",
+     "10-15 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus rhipidophylla",
+   "b": "Crataegus laevigata",
+   "differences": [
+    [
+     "edge",
+     "pointed lobes, cut up to two-thirds, sharp teeth",
+     "short rounded lobes, cut a third at most, blunt teeth"
+    ],
+    [
+     "stalk",
+     "long, 1-3.5 cm",
+     "0.5-2 cm"
+    ],
+    [
+     "detail",
+     "veins to the lowest lobes curve outwards",
+     "side veins curve up towards the leaf tip"
+    ],
+    [
+     "fruit",
+     "one stone; long narrow sepals",
+     "two stones; short broad sepals"
+    ],
+    [
+     "flower",
+     "one style",
+     "two or three styles"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus rhipidophylla",
+   "b": "Crataegus × macrocarpa",
+   "differences": [
+    [
+     "edge",
+     "lobes pointed, fine teeth almost all round",
+     "lobes pointed to nearly rounded, coarser, often double teeth"
+    ],
+    [
+     "detail",
+     "veins to the lowest lobes curve outwards",
+     "veins to the lowest lobes nearly straight"
+    ],
+    [
+     "fruit",
+     "one stone",
+     "10-16 mm, often bumpy at the base; one or two stones"
+    ],
+    [
+     "flower",
+     "one style",
+     "one and two styles mixed"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus laevigata",
+   "b": "Crataegus × macrocarpa",
+   "differences": [
+    [
+     "edge",
+     "rounded lobes, blunt teeth",
+     "lobes more pointed, sharp teeth, often double"
+    ],
+    [
+     "detail",
+     "side veins curve up towards the leaf tip",
+     "side veins to the lowest lobes nearly straight"
+    ],
+    [
+     "fruit",
+     "short broad sepals",
+     "large, often bumpy at the base; long narrow sepals"
+    ],
+    [
+     "flower",
+     "two or three styles",
+     "one and two styles mixed"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus × media",
+   "b": "Crataegus × macrocarpa",
+   "differences": [
+    [
+     "edge",
+     "toothed only in the upper half of the lobes",
+     "sharp teeth along most of the edge"
+    ],
+    [
+     "fruit",
+     "8-10 mm, short broad sepals",
+     "10-16 mm, long narrow sepals"
+    ],
+    [
+     "flower",
+     "10-16 mm",
+     "14-21 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus praemonticola",
+   "b": "Crataegus lindmanii",
+   "differences": [
+    [
+     "shape",
+     "often as broad as long, 3-6 cm",
+     "usually longer than broad, 2-5 cm"
+    ],
+    [
+     "edge",
+     "broad lobes, close together; 4-12 teeth on the outer edge of the lowest",
+     "narrow lobes; 10-18 drawn-out teeth on the outer edge of the lowest"
+    ],
+    [
+     "detail",
+     "fresh green, slightly glossy",
+     "light green, dull"
+    ],
+    [
+     "fruit",
+     "sepals bent back against it",
+     "long, coral red; sepals upright, leaning together"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus praemonticola",
+   "b": "Crataegus subsphaerica",
+   "differences": [
+    [
+     "shape",
+     "broadly oval, thin",
+     "narrower, stiff and leathery"
+    ],
+    [
+     "edge",
+     "fine teeth almost to the base of the lobes",
+     "teeth only in the outer half of the lobes"
+    ],
+    [
+     "detail",
+     "little paler below",
+     "bluish below"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus lindmanii",
+   "b": "Crataegus calycina",
+   "differences": [
+    [
+     "edge",
+     "narrow lobes, 10-18 teeth on the outer edge of the lowest",
+     "egg-shaped lobes, finely toothed"
+    ],
+    [
+     "detail",
+     "veins to the lowest lobes curve outwards",
+     "veins to the lowest lobes nearly straight"
+    ],
+    [
+     "fruit",
+     "one stone",
+     "one or two stones"
+    ],
+    [
+     "flower",
+     "one style",
+     "one and two styles mixed"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus × macrocarpa",
+   "b": "Crataegus calycina",
+   "differences": [
+    [
+     "shape",
+     "2.5-5 cm, stiff, dark green",
+     "2-4 cm, thin, light green"
+    ],
+    [
+     "fruit",
+     "10-16 mm, bumpy at the base; sepals bent back or spreading",
+     "9-12 mm, smooth at the base; sepals upright"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus germanica",
+   "b": "Cydonia oblonga",
+   "differences": [
+    [
+     "shape",
+     "long and narrow, 6-13 cm",
+     "broadly oval, about as broad as half its length or more"
+    ],
+    [
+     "edge",
+     "fine teeth in the upper half, or smooth",
+     "quite smooth"
+    ],
+    [
+     "detail",
+     "a little hairy below",
+     "grey-felted below"
+    ],
+    [
+     "fruit",
+     "2-3 cm, brown, open at the top between long sepals",
+     "large, yellow, pear- or apple-shaped, fluffy"
+    ],
+    [
+     "flower",
+     "white, long narrow sepals",
+     "pale pink"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus germanica",
+   "b": "Crataegus grandiflora",
+   "differences": [
+    [
+     "shape",
+     "6-13 cm, long and narrow, never lobed",
+     "3-7 cm, elliptic, sometimes slightly lobed"
+    ],
+    [
+     "fruit",
+     "2-3 cm",
+     "1-1.5 cm"
+    ],
+    [
+     "flower",
+     "3-4 cm, single",
+     "about 2.5 cm, one to three together"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus grandiflora",
+   "b": "Crataegus gillotii",
+   "differences": [
+    [
+     "shape",
+     "unlobed or slightly lobed",
+     "clearly lobed"
+    ],
+    [
+     "edge",
+     "toothed",
+     "lobed rather than toothed"
+    ],
+    [
+     "flower",
+     "about 2.5 cm",
+     "smaller, with two styles"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus gillotii",
+   "differences": [
+    [
+     "detail",
+     "hairless, or hairs only along the veins",
+     "hairy below"
+    ],
+    [
+     "flower",
+     "8-15 mm, 10-18 together",
+     "larger, few together"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus persimilis",
+   "b": "Crataegus crus-galli",
+   "differences": [
+    [
+     "shape",
+     "broadly oval, about half as broad as long",
+     "spoon-shaped, widest near the tip, narrow"
+    ],
+    [
+     "edge",
+     "tip often pointed, teeth reach lower down",
+     "tip rounded; lower half smooth-edged"
+    ],
+    [
+     "detail",
+     "slightly hairy when young, veins visible",
+     "quite hairless, veins hardly visible"
+    ],
+    [
+     "fruit",
+     "red, falls before winter",
+     "long green, then dull orange-red, stays on in winter"
+    ],
+    [
+     "flower",
+     "on hairy stalks",
+     "on hairless stalks"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus persimilis",
+   "b": "Crataegus lavallei",
+   "differences": [
+    [
+     "shape",
+     "broadly oval, 3.5-8 cm",
+     "long oval, 4-10 cm, narrowed to both ends"
+    ],
+    [
+     "detail",
+     "nearly hairless below; red in autumn",
+     "hairy below all summer; stays green late, then bronze"
+    ],
+    [
+     "fruit",
+     "8-13 mm, red, falls before winter",
+     "about 1.5 cm, orange to brick-red, stays far into winter"
+    ],
+    [
+     "twig",
+     "thorns many, 2-6 cm",
+     "thorns few or none"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus crus-galli",
+   "b": "Crataegus lavallei",
+   "differences": [
+    [
+     "shape",
+     "spoon-shaped, tip rounded",
+     "long oval, tip pointed"
+    ],
+    [
+     "detail",
+     "quite hairless",
+     "hairy below"
+    ],
+    [
+     "fruit",
+     "9-15 mm, dull orange to red",
+     "about 1.5 cm, oval, orange to brick-red"
+    ],
+    [
+     "flower",
+     "usually ten stamens; hairless stalks",
+     "15-20 stamens; hairy stalks"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus punctata",
+   "b": "Crataegus crus-galli",
+   "differences": [
+    [
+     "edge",
+     "fine double teeth, sometimes tiny lobes",
+     "simple fine teeth, never lobed"
+    ],
+    [
+     "detail",
+     "dull grey-green, many sunken parallel veins, hairy below",
+     "very glossy, veins hardly visible, hairless"
+    ],
+    [
+     "fruit",
+     "1.5-2 cm, dotted, falls in autumn",
+     "9-15 mm, stays on in winter"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus persimilis",
+   "b": "Crataegus succulenta",
+   "differences": [
+    [
+     "edge",
+     "single uneven teeth, no lobes",
+     "coarse double teeth or tiny lobes above the middle"
+    ],
+    [
+     "detail",
+     "very glossy, veins only slightly sunk",
+     "4-7 pairs of deeply sunken side veins"
+    ],
+    [
+     "fruit",
+     "8-13 mm, falls before winter",
+     "1-1.5 cm, soft and juicy"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus succulenta",
+   "b": "Crataegus macracantha",
+   "differences": [
+    [
+     "detail",
+     "somewhat glossy",
+     "darker and glossier"
+    ],
+    [
+     "fruit",
+     "1-1.5 cm, bright red",
+     "about 8 mm, dark cherry-red"
+    ],
+    [
+     "flower",
+     "15-20 stamens, pink",
+     "about ten stamens, yellow"
+    ],
+    [
+     "twig",
+     "thorns 3-5 cm",
+     "thorns up to 10-12 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus coccinea",
+   "b": "Crataegus submollis",
+   "differences": [
+    [
+     "shape",
+     "base broad, flat or rounded",
+     "base broadly wedge-shaped"
+    ],
+    [
+     "edge",
+     "4-6 pairs of lobes, fine teeth",
+     "3-5 pairs of lobes, coarse teeth"
+    ],
+    [
+     "stalk",
+     "slender",
+     "stout"
+    ],
+    [
+     "detail",
+     "almost hairless below",
+     "softly hairy below, later on the veins"
+    ],
+    [
+     "fruit",
+     "scarlet, hairless",
+     "orange-red with pale dots, downy near the base"
+    ],
+    [
+     "flower",
+     "stalks almost hairless; pink stamens",
+     "stalks densely hairy; yellowish stamens"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus submollis",
+   "b": "Crataegus mollis",
+   "differences": [
+    [
+     "shape",
+     "base broadly wedge-shaped, leaf longer than broad",
+     "base flat or heart-shaped, leaf nearly as broad as long"
+    ],
+    [
+     "detail",
+     "thin",
+     "thick; densely felted when young"
+    ],
+    [
+     "fruit",
+     "orange-red, pale dots",
+     "scarlet, dark dots"
+    ],
+    [
+     "flower",
+     "ten stamens or fewer",
+     "about 20 stamens"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus coccinea",
+   "b": "Crataegus mollis",
+   "differences": [
+    [
+     "stalk",
+     "slender",
+     "stout, hairy"
+    ],
+    [
+     "detail",
+     "rough above, almost hairless below",
+     "felted below when young, later hairy on the veins"
+    ],
+    [
+     "flower",
+     "about ten stamens, stalks almost hairless",
+     "about 20 stamens, stalks felted"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus coccinea",
+   "b": "Crataegus flabellata",
+   "differences": [
+    [
+     "shape",
+     "5-10 cm",
+     "3-7 cm, thinner"
+    ],
+    [
+     "edge",
+     "lobe tips straight",
+     "lobe tips drawn out and often bent back"
+    ],
+    [
+     "fruit",
+     "9-18 mm, large upright toothed sepals",
+     "8-12 mm, sepals small or lost"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus coccinea",
+   "b": "Crataegus chrysocarpa",
+   "differences": [
+    [
+     "shape",
+     "broad base, 5-10 cm",
+     "wedge-shaped base, 3-6 cm"
+    ],
+    [
+     "detail",
+     "rough above",
+     "veins sunk above"
+    ],
+    [
+     "fruit",
+     "oval, scarlet",
+     "round, 10-16 mm, dark red"
+    ],
+    [
+     "flower",
+     "pink stamens",
+     "whitish or pale yellow stamens"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus coccinea",
+   "b": "Crataegus intricata",
+   "differences": [
+    [
+     "shape",
+     "broad base",
+     "wedge-shaped base"
+    ],
+    [
+     "stalk",
+     "a few glands",
+     "glands along its whole length"
+    ],
+    [
+     "detail",
+     "rough above",
+     "smooth, hairless"
+    ],
+    [
+     "fruit",
+     "scarlet, mealy",
+     "greenish to bronze-red, hard and dry"
+    ],
+    [
+     "flower",
+     "6-12 together",
+     "3-8 together"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus coccinea",
+   "b": "Crataegus coccinioides",
+   "differences": [
+    [
+     "edge",
+     "4-6 pairs of lobes, fine teeth",
+     "broad lobes, coarser double teeth"
+    ],
+    [
+     "detail",
+     "rough above",
+     "smooth above"
+    ],
+    [
+     "fruit",
+     "oval, scarlet",
+     "round and flattened, dark crimson"
+    ],
+    [
+     "flower",
+     "loose heads; about ten stamens",
+     "5-7 in a compact head; 20 stamens"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus coccinea",
+   "b": "Crataegus holmesiana",
+   "differences": [
+    [
+     "shape",
+     "5-10 cm",
+     "about 5 cm"
+    ],
+    [
+     "detail",
+     "dark green, rough above",
+     "yellowish green, almost smooth above when mature"
+    ],
+    [
+     "flower",
+     "about ten stamens, pink",
+     "5-8 stamens, dark red-purple"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus submollis",
+   "b": "Crataegus jonesiae",
+   "differences": [
+    [
+     "detail",
+     "thin, dull and rough above",
+     "leathery, glossy above"
+    ],
+    [
+     "fruit",
+     "orange-red, ripe in September",
+     "carmine-red, ripe in October"
+    ],
+    [
+     "flower",
+     "yellowish stamens",
+     "pink stamens"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus coccinea",
+   "b": "Aria torminalis",
+   "differences": [
+    [
+     "shape",
+     "5-10 cm, lobes in the upper half",
+     "maple-like, lobes from the base up, the lowest pair spreading"
+    ],
+    [
+     "edge",
+     "lobes short, shallow",
+     "lobes deep and triangular, pointed"
+    ],
+    [
+     "fruit",
+     "scarlet",
+     "brown with pale dots"
+    ],
+    [
+     "twig",
+     "thorns 3-6 cm",
+     "no thorns"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus sanguinea",
+   "b": "Crataegus chlorocarpa",
+   "differences": [
+    [
+     "shape",
+     "diamond-shaped, base wedge-shaped",
+     "triangular to roundish, base flat or slightly heart-shaped"
+    ],
+    [
+     "edge",
+     "2-3 pairs of short lobes",
+     "7-9 lobes, the lowest much the largest"
+    ],
+    [
+     "detail",
+     "dark green, usually a little hairy",
+     "bluish green, almost hairless"
+    ],
+    [
+     "fruit",
+     "blood red",
+     "yellow to orange"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus sanguinea",
+   "b": "Crataegus maximowiczii",
+   "differences": [
+    [
+     "edge",
+     "2-3 pairs of short, sharp lobes",
+     "4-6 pairs of often blunt lobes"
+    ],
+    [
+     "detail",
+     "slightly hairy",
+     "densely soft-hairy below"
+    ],
+    [
+     "fruit",
+     "hairless",
+     "hairy when young"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus sanguinea",
+   "b": "Crataegus dahurica",
+   "differences": [
+    [
+     "shape",
+     "broadly diamond-shaped, 2-8 cm",
+     "long diamond-shaped, 2-5 cm, narrower"
+    ],
+    [
+     "detail",
+     "usually hairy on both sides",
+     "mostly hairless"
+    ],
+    [
+     "fruit",
+     "8-10 mm, blood red",
+     "6-8 mm, red to orange-red"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus chlorocarpa",
+   "b": "Crataegus russanovii",
+   "differences": [
+    [
+     "edge",
+     "lobes usually shallow",
+     "lobes cut more deeply"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus nigra",
+   "b": "Crataegus pentagyna",
+   "differences": [
+    [
+     "edge",
+     "7-11 lobes with sharp teeth all round",
+     "3-7 lobes, toothed mostly near the tips"
+    ],
+    [
+     "detail",
+     "soft-hairy on both sides",
+     "glossy above, nearly hairless when mature"
+    ],
+    [
+     "fruit",
+     "shiny black, green flesh",
+     "dull purple-black with a bloom, reddish flesh"
+    ],
+    [
+     "flower",
+     "white turning pink; simple heads",
+     "cream; large branched heads"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus nigra",
+   "b": "Crataegus chlorosarca",
+   "differences": [
+    [
+     "edge",
+     "lobes with sharp teeth, 7-11",
+     "6-10 short broad lobes"
+    ],
+    [
+     "detail",
+     "veins also run to the bays between the lobes",
+     "side veins end only in the lobe tips"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus pentagyna",
+   "b": "Crataegus × rubrinervis",
+   "differences": [
+    [
+     "edge",
+     "lobes cut less than halfway",
+     "lobes cut halfway or deeper"
+    ],
+    [
+     "detail",
+     "cobweb-like hairs below at first",
+     "whitish below, hair only in the vein corners"
+    ],
+    [
+     "fruit",
+     "three to five stones",
+     "usually two or three stones"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus × rubrinervis",
+   "differences": [
+    [
+     "shape",
+     "1.5-4 cm",
+     "up to 6 cm"
+    ],
+    [
+     "fruit",
+     "6-10 mm, red; one stone",
+     "about 13 mm, wine-red to purple-black; two or three stones"
+    ],
+    [
+     "flower",
+     "one style",
+     "usually two styles"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus chlorosarca",
+   "b": "Crataegus douglasii",
+   "differences": [
+    [
+     "shape",
+     "triangular-oval, base broad",
+     "broadly oval, base wedge-shaped"
+    ],
+    [
+     "edge",
+     "3-5 pairs of clear lobes",
+     "unlobed or slightly lobed near the tip"
+    ],
+    [
+     "fruit",
+     "round, green flesh",
+     "short oval, yellow flesh"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus rivularis",
+   "b": "Crataegus douglasii",
+   "differences": [
+    [
+     "shape",
+     "narrow, lance-shaped",
+     "broadly oval"
+    ],
+    [
+     "edge",
+     "very fine blunt teeth",
+     "coarser sharp teeth, sometimes small lobes"
+    ],
+    [
+     "detail",
+     "dull bluish green",
+     "glossy dark green"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus orientalis",
+   "b": "Crataegus laciniata",
+   "differences": [
+    [
+     "shape",
+     "3-5 cm, 5-9 lobes",
+     "1.5-3 cm, 5-9 lobes"
+    ],
+    [
+     "fruit",
+     "1-2 cm, flattened, orange to brick-red; four or five stones",
+     "9-12 mm, yellowish to dark red; two or three stones"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus orientalis",
+   "b": "Crataegus azarolus",
+   "differences": [
+    [
+     "edge",
+     "5-9 narrow pointed lobes",
+     "3-5 broader, blunt lobes"
+    ],
+    [
+     "stalk",
+     "2-12 mm",
+     "5-15 mm or more"
+    ],
+    [
+     "detail",
+     "dull grey, hairy on both sides",
+     "glossy above when mature"
+    ],
+    [
+     "fruit",
+     "four or five stones",
+     "one to three stones"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus orientalis",
+   "b": "Crataegus tanacetifolia",
+   "differences": [
+    [
+     "edge",
+     "1-4 teeth at the lobe tips, no glands",
+     "teeth ending in tiny glands"
+    ],
+    [
+     "fruit",
+     "orange to brick-red, bare at the base",
+     "yellow or reddish, with small fringed leaflets at the base"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus orientalis",
+   "b": "Crataegus meyeri",
+   "differences": [
+    [
+     "edge",
+     "lobes apart from each other",
+     "lobes touching or overlapping, the lowest the largest"
+    ],
+    [
+     "detail",
+     "dull grey on both sides",
+     "dark green above, woolly below"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus heldreichii",
+   "b": "Crataegus pycnoloba",
+   "differences": [
+    [
+     "edge",
+     "3-5 wide lobes",
+     "5-7 narrow lobes, narrow bays"
+    ],
+    [
+     "stalk",
+     "3-10 mm",
+     "2-4 mm"
+    ],
+    [
+     "detail",
+     "woolly",
+     "silvery and silky"
+    ],
+    [
+     "fruit",
+     "about 7 mm, one to three stones",
+     "8-10 mm, three to five stones"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus orientalis",
+   "b": "Crataegus heldreichii",
+   "differences": [
+    [
+     "shape",
+     "3-5 cm",
+     "1.5-3 cm"
+    ],
+    [
+     "edge",
+     "5-9 narrow lobes",
+     "3-5 wide lobes"
+    ],
+    [
+     "fruit",
+     "1-2 cm, orange to brick-red",
+     "about 7 mm, red"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus heterophylla",
+   "differences": [
+    [
+     "shape",
+     "3-7 lobes",
+     "mostly three lobes; lower leaves of a twig oblong and unlobed"
+    ],
+    [
+     "fruit",
+     "6-10 mm",
+     "15-18 mm, long"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus heterophylla",
+   "b": "Crataegus pseudoheterophylla",
+   "differences": [
+    [
+     "shape",
+     "lower leaves of a twig oblong",
+     "leaves roundish, as broad as long"
+    ],
+    [
+     "edge",
+     "teeth only at the lobe tips",
+     "uneven teeth above the middle of the lobes"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus ambigua",
+   "b": "Crataegus pallasii",
+   "differences": [
+    [
+     "shape",
+     "4-8 cm",
+     "about 3-3.5 cm"
+    ],
+    [
+     "detail",
+     "tufts of hair in the vein corners below",
+     "almost hairless, no clear tufts"
+    ],
+    [
+     "fruit",
+     "11-14 mm",
+     "8-12 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus ambigua",
+   "differences": [
+    [
+     "shape",
+     "1.5-4 cm",
+     "4-8 cm"
+    ],
+    [
+     "edge",
+     "lobes smooth or with few coarse teeth",
+     "sharp teeth, lowest lobes sticking straight out"
+    ],
+    [
+     "fruit",
+     "red; one stone",
+     "dark red to purple-black; usually two stones"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus pallasii",
+   "b": "Crataegus karadaghensis",
+   "differences": [
+    [
+     "edge",
+     "5-7 lobes",
+     "always five lobes"
+    ],
+    [
+     "fruit",
+     "one or two stones",
+     "usually one stone"
+    ],
+    [
+     "flower",
+     "stalks hairy",
+     "stalks hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus microphylla",
+   "differences": [
+    [
+     "edge",
+     "lobes nearly without teeth",
+     "small teeth all along the outer edge"
+    ],
+    [
+     "detail",
+     "paler and bluish below",
+     "light green below, thin"
+    ],
+    [
+     "fruit",
+     "sepals bent back",
+     "sepals upright or spreading"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus viridis",
+   "b": "Crataegus phaenopyrum",
+   "differences": [
+    [
+     "shape",
+     "long oval, base wedge-shaped",
+     "triangular, base flat or slightly heart-shaped"
+    ],
+    [
+     "edge",
+     "unlobed or barely lobed",
+     "3-5 clear short lobes"
+    ],
+    [
+     "detail",
+     "tufts of hair in the vein corners below",
+     "hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus viridis",
+   "b": "Crataegus nitida",
+   "differences": [
+    [
+     "stalk",
+     "slender",
+     "stout"
+    ],
+    [
+     "detail",
+     "large tufts of hair in the vein corners below",
+     "hairless below, midrib often red"
+    ],
+    [
+     "fruit",
+     "4-8 mm, bright red",
+     "about 1 cm, dull dark red"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus phaenopyrum",
+   "b": "Acer campestre",
+   "differences": [
+    [
+     "edge",
+     "sharp teeth all round",
+     "blunt lobes, no sharp teeth"
+    ],
+    [
+     "detail",
+     "leaves set one by one",
+     "leaves in pairs, milky juice in the stalk"
+    ],
+    [
+     "fruit",
+     "tiny scarlet haws",
+     "pairs of winged seeds"
+    ],
+    [
+     "twig",
+     "slender thorns",
+     "no thorns"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus punctata",
+   "b": "Crataegus calpodendron",
+   "differences": [
+    [
+     "edge",
+     "blunt tip, teeth above the middle",
+     "pointed tip, broad teeth, sometimes small lobes"
+    ],
+    [
+     "detail",
+     "5-10 pairs of close, parallel sunken veins",
+     "clear net of veins, hairy below"
+    ],
+    [
+     "fruit",
+     "1.5-2 cm, dull red or yellow",
+     "about 1 cm, pear-shaped, upright, orange-red"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus pinnatifida",
+   "b": "Crataegus monogyna",
+   "differences": [
+    [
+     "shape",
+     "5-10 cm",
+     "1.5-4 cm"
+    ],
+    [
+     "edge",
+     "sharp teeth, lowest pair cut almost to the midrib",
+     "lobes nearly without teeth"
+    ],
+    [
+     "stalk",
+     "2-6 cm",
+     "0.5-2 cm"
+    ],
+    [
+     "fruit",
+     "1.5-2.5 cm with pale dots; three to five stones",
+     "6-10 mm; one stone"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus uniflora",
+   "b": "Crataegus aprica",
+   "differences": [
+    [
+     "edge",
+     "coarse blunt teeth, no glands",
+     "small teeth ending in dark red glands"
+    ],
+    [
+     "stalk",
+     "very short, few or no glands",
+     "longer, dotted with glands"
+    ],
+    [
+     "fruit",
+     "yellow to greenish",
+     "dull orange-red"
+    ],
+    [
+     "flower",
+     "one to three together",
+     "3-6 together"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus caucasica",
+   "b": "Crataegus ambigua",
+   "differences": [
+    [
+     "edge",
+     "lobes about as broad as long",
+     "lower lobes narrow, sticking straight out"
+    ],
+    [
+     "fruit",
+     "10-13 mm",
+     "11-14 mm, with pale dots"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus granatensis",
+   "differences": [
+    [
+     "place",
+     "almost all of Europe",
+     "only named from the mountains of Andalusia; no safe leaf difference found"
+    ]
+   ]
+  },
+  {
+   "a": "Crataegus monogyna",
+   "b": "Crataegus turkestanica",
+   "differences": [
+    [
+     "edge",
+     "few coarse teeth at the tips",
+     "uneven sharp teeth from the middle of the lobes"
+    ],
+    [
+     "detail",
+     "bluish below",
+     "bright green on both sides"
+    ],
+    [
+     "fruit",
+     "6-10 mm",
+     "11-13 mm"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves long and narrow, 6-13 cm, never lobed; edge smooth or very finely toothed",
+    [
+     "Crataegus germanica"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves broader for their length, or shorter, or lobed, or clearly toothed",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves of flowering twigs unlobed or with short, shallow lobes; side veins end only in the tips of lobes or teeth, never in the bays",
+    "3"
+   ],
+   [
+    "shape",
+    "Leaves clearly lobed, at least some side veins run to the bays between the lobes",
+    "35"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaves without lobes, or at most a few tiny ones near the tip; long wedge-shaped base with a smooth edge",
+    "4"
+   ],
+   [
+    "shape",
+    "Leaves with several pairs of clear, short lobes",
+    "18"
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Leaves small, 1.5-3.5 cm",
+    "5"
+   ],
+   [
+    "shape",
+    "Most leaves longer than 3.5 cm",
+    "6"
+   ]
+  ],
+  "5": [
+   [
+    "edge",
+    "Coarse blunt teeth without glands; leaf stalk very short",
+    [
+     "Crataegus uniflora"
+    ]
+   ],
+   [
+    "edge",
+    "Small teeth, each tipped with a dark red gland; stalk longer, dotted with glands",
+    [
+     "Crataegus aprica"
+    ]
+   ]
+  ],
+  "6": [
+   [
+    "detail",
+    "Upper side glossy",
+    "7"
+   ],
+   [
+    "detail",
+    "Upper side dull",
+    "14"
+   ]
+  ],
+  "7": [
+   [
+    "edge",
+    "No lobes at all, only teeth; leaf stalk shorter than a quarter of the blade",
+    "8"
+   ],
+   [
+    "edge",
+    "Coarse double teeth or tiny lobes in the upper half, or leaf stalk longer than a quarter of the blade",
+    "10"
+   ]
+  ],
+  "8": [
+   [
+    "shape",
+    "Spoon-shaped, widest near the rounded tip; quite hairless",
+    [
+     "Crataegus crus-galli"
+    ]
+   ],
+   [
+    "shape",
+    "Widest near the middle, tip mostly pointed",
+    "9"
+   ]
+  ],
+  "9": [
+   [
+    "shape",
+    "Long oval, 4-10 cm, narrowed to both ends, hairy below all summer; orange fruits stay on in winter",
+    [
+     "Crataegus lavallei"
+    ]
+   ],
+   [
+    "shape",
+    "Broadly oval, about half as broad as long, almost hairless below; red fruits fall in autumn",
+    [
+     "Crataegus persimilis"
+    ]
+   ]
+  ],
+  "10": [
+   [
+    "detail",
+    "4-7 pairs of side veins deeply sunk in the upper side; stalk stout and winged",
+    "11"
+   ],
+   [
+    "detail",
+    "Side veins not deeply sunk",
+    "12"
+   ]
+  ],
+  "11": [
+   [
+    "fruit",
+    "Fruits 1-1.5 cm, bright red; flowers with 15-20 pink stamens",
+    [
+     "Crataegus succulenta"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruits about 8 mm, dark cherry-red; flowers with about ten yellow stamens",
+    [
+     "Crataegus macracantha"
+    ]
+   ]
+  ],
+  "12": [
+   [
+    "detail",
+    "Large tufts of pale hair in the vein corners below; fruits tiny, 4-8 mm",
+    [
+     "Crataegus viridis"
+    ]
+   ],
+   [
+    "detail",
+    "No large tufts of hair below; fruits about 1 cm",
+    "13"
+   ]
+  ],
+  "13": [
+   [
+    "fruit",
+    "Fruits shiny black, ripe in August",
+    [
+     "Crataegus douglasii"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruits dull dark red, hanging into winter",
+    [
+     "Crataegus nitida"
+    ]
+   ]
+  ],
+  "14": [
+   [
+    "detail",
+    "5-10 pairs of close, parallel, sunken side veins; leaf widest above the middle, grey-green",
+    [
+     "Crataegus punctata"
+    ]
+   ],
+   [
+    "detail",
+    "Fewer side veins, not closely parallel",
+    "15"
+   ]
+  ],
+  "15": [
+   [
+    "detail",
+    "Whole underside soft-hairy in summer",
+    "16"
+   ],
+   [
+    "detail",
+    "Underside hairless or nearly so",
+    "17"
+   ]
+  ],
+  "16": [
+   [
+    "shape",
+    "Leaves 5-12 cm; very many small flowers, or many orange-red fruits, in broad heads",
+    [
+     "Crataegus calpodendron"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 3-7 cm; large flowers or brown hairy fruits, one to three together",
+    [
+     "Crataegus grandiflora"
+    ]
+   ]
+  ],
+  "17": [
+   [
+    "edge",
+    "Very fine blunt teeth; narrow leaf; fruit turns black",
+    [
+     "Crataegus rivularis"
+    ]
+   ],
+   [
+    "edge",
+    "5-9 large teeth or tiny lobes on each side; fruit red to orange-red",
+    [
+     "Crataegus dahurica"
+    ]
+   ]
+  ],
+  "18": [
+   [
+    "detail",
+    "Underside clearly hairy in summer, at least all along the veins",
+    "19"
+   ],
+   [
+    "detail",
+    "Underside hairless or almost so",
+    "23"
+   ]
+  ],
+  "19": [
+   [
+    "shape",
+    "Base flat or heart-shaped, leaf almost as broad as long, 5-12 cm",
+    [
+     "Crataegus mollis"
+    ]
+   ],
+   [
+    "shape",
+    "Base wedge-shaped",
+    "20"
+   ]
+  ],
+  "20": [
+   [
+    "stalk",
+    "Leaf stalk 2.5-5 cm, stout",
+    "21"
+   ],
+   [
+    "stalk",
+    "Leaf stalk under 2 cm",
+    "22"
+   ]
+  ],
+  "21": [
+   [
+    "detail",
+    "Thin, dull and rough above",
+    [
+     "Crataegus submollis"
+    ]
+   ],
+   [
+    "detail",
+    "Leathery, smooth and glossy above",
+    [
+     "Crataegus jonesiae"
+    ]
+   ]
+  ],
+  "22": [
+   [
+    "edge",
+    "4-6 pairs of short, often blunt lobes; velvety below",
+    [
+     "Crataegus maximowiczii"
+    ]
+   ],
+   [
+    "edge",
+    "2-3 pairs of short sharp lobes; only lightly hairy",
+    [
+     "Crataegus sanguinea"
+    ]
+   ]
+  ],
+  "23": [
+   [
+    "shape",
+    "Base flat, rounded or slightly heart-shaped",
+    "24"
+   ],
+   [
+    "shape",
+    "Base wedge-shaped",
+    "30"
+   ]
+  ],
+  "24": [
+   [
+    "edge",
+    "The lowest pair of lobes much larger than the others and spreading",
+    "25"
+   ],
+   [
+    "edge",
+    "All lobes short and of similar size",
+    "26"
+   ]
+  ],
+  "25": [
+   [
+    "edge",
+    "Bays between the lobes mostly shallow; fruit yellow to orange",
+    [
+     "Crataegus chlorocarpa"
+    ]
+   ],
+   [
+    "edge",
+    "Most leaves with bays halfway to the midrib or deeper; not surely distinct",
+    [
+     "Crataegus russanovii",
+     "Crataegus chlorocarpa"
+    ]
+   ]
+  ],
+  "26": [
+   [
+    "edge",
+    "Lobe tips drawn out and often bent back; leaf 3-7 cm, thin",
+    [
+     "Crataegus flabellata"
+    ]
+   ],
+   [
+    "edge",
+    "Lobe tips straight",
+    "27"
+   ]
+  ],
+  "27": [
+   [
+    "fruit",
+    "Fruits black when ripe, about 1 cm",
+    [
+     "Crataegus chlorosarca"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruits red when ripe, often over 1 cm",
+    "28"
+   ]
+  ],
+  "28": [
+   [
+    "detail",
+    "Smooth and dull above; fruit round and flattened, dark crimson, 1.5-2 cm; flowers 5-7 in a compact head",
+    [
+     "Crataegus coccinioides"
+    ]
+   ],
+   [
+    "detail",
+    "Rough above, at least when young; fruit oval or pear-shaped; flowers in looser heads",
+    "29"
+   ]
+  ],
+  "29": [
+   [
+    "detail",
+    "Leaves dark green, rough, 5-10 cm; about ten pink stamens",
+    [
+     "Crataegus coccinea"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves yellowish green, almost smooth when old, about 5 cm; 5-8 dark stamens",
+    [
+     "Crataegus holmesiana",
+     "Crataegus haemacarpa"
+    ]
+   ]
+  ],
+  "30": [
+   [
+    "edge",
+    "Lower bays much deeper than the upper ones, halfway to the midrib or more; fruit purple-black",
+    [
+     "Crataegus dsungarica"
+    ]
+   ],
+   [
+    "edge",
+    "All bays shallow",
+    "31"
+   ]
+  ],
+  "31": [
+   [
+    "stalk",
+    "Leaf stalk thin and dotted with glands along its whole length",
+    [
+     "Crataegus intricata"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk stout, or without glands, or with only a few near the blade",
+    "32"
+   ]
+  ],
+  "32": [
+   [
+    "detail",
+    "Glossy dark green above, lobes only in the upper part; veins not sunk",
+    "33"
+   ],
+   [
+    "detail",
+    "Not very glossy, or veins sunk above",
+    "34"
+   ]
+  ],
+  "33": [
+   [
+    "fruit",
+    "Fruit shiny black, ripe in August",
+    [
+     "Crataegus douglasii"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit dull dark red, hanging into winter",
+    [
+     "Crataegus nitida"
+    ]
+   ]
+  ],
+  "34": [
+   [
+    "detail",
+    "Stiff, veins sunk above, nearly the same green below; very long thorns",
+    [
+     "Crataegus chrysocarpa"
+    ]
+   ],
+   [
+    "detail",
+    "Dark green above, much paler below; veins not sunk",
+    [
+     "Crataegus sanguinea"
+    ]
+   ]
+  ],
+  "35": [
+   [
+    "detail",
+    "Mature leaves woolly, silky or densely soft-hairy, at least below",
+    "36"
+   ],
+   [
+    "detail",
+    "Mature leaves hairless, or hairy only along the veins and in their corners",
+    "46"
+   ]
+  ],
+  "36": [
+   [
+    "edge",
+    "7-13 short lobes with sharp teeth all round, leaf pointed, 3-9 cm; fruit black",
+    [
+     "Crataegus nigra"
+    ]
+   ],
+   [
+    "edge",
+    "Fewer lobes, or lobes smooth-edged or toothed only towards the tip, or teeth with glands",
+    "37"
+   ]
+  ],
+  "37": [
+   [
+    "edge",
+    "Teeth end in tiny glands; lobes narrow",
+    [
+     "Crataegus tanacetifolia"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth without glands, or no teeth",
+    "38"
+   ]
+  ],
+  "38": [
+   [
+    "shape",
+    "Long wedge with just three lobes at the broad top, the middle one widest and coarsely toothed",
+    [
+     "Crataegus sphaenophylla"
+    ]
+   ],
+   [
+    "shape",
+    "Lobes reach the middle of the leaf or lower",
+    "39"
+   ]
+  ],
+  "39": [
+   [
+    "edge",
+    "3-5 rather broad lobes",
+    "40"
+   ],
+   [
+    "edge",
+    "5-9 narrow lobes",
+    "43"
+   ]
+  ],
+  "40": [
+   [
+    "shape",
+    "Leaves 1.5-3 cm, woolly on both sides; fruit about 7 mm",
+    [
+     "Crataegus heldreichii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly 3-7 cm, less hairy above; fruit larger",
+    "41"
+   ]
+  ],
+  "41": [
+   [
+    "flower",
+    "Flowers and fruits one to few together, flowers larger than in other hawthorns",
+    [
+     "Crataegus gillotii"
+    ]
+   ],
+   [
+    "flower",
+    "Flowers and fruits usually several to many together",
+    "42"
+   ]
+  ],
+  "42": [
+   [
+    "fruit",
+    "Fruit black, 10-15 mm, with three to five stones",
+    [
+     "Crataegus pentagyna"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit yellow, orange or red, 2 cm or more, with one to three stones",
+    [
+     "Crataegus azarolus"
+    ]
+   ]
+  ],
+  "43": [
+   [
+    "detail",
+    "Silvery silky hairs; lobes smooth-edged; stalk only 2-4 mm",
+    [
+     "Crataegus pycnoloba"
+    ]
+   ],
+   [
+    "detail",
+    "Grey or woolly, not silvery; lobes toothed at the tip",
+    "44"
+   ]
+  ],
+  "44": [
+   [
+    "edge",
+    "Lobes so close that they touch or overlap, the lowest the largest",
+    [
+     "Crataegus meyeri"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes apart from each other",
+    "45"
+   ]
+  ],
+  "45": [
+   [
+    "shape",
+    "Leaves 3-5 cm; fruit 1-2 cm, flattened, with four or five stones",
+    [
+     "Crataegus orientalis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 1.5-3 cm; fruit 9-12 mm, with two or three stones",
+    [
+     "Crataegus laciniata"
+    ]
+   ]
+  ],
+  "46": [
+   [
+    "shape",
+    "Leaves 5-10 cm, glossy, on stalks of 2-6 cm; the lowest pair of lobes cut almost to the midrib, sharp teeth all round",
+    [
+     "Crataegus pinnatifida"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves smaller, or stalk shorter, or lobes not toothed all round",
+    "47"
+   ]
+  ],
+  "47": [
+   [
+    "shape",
+    "Leaf triangular like a small maple leaf, widest at the flat or heart-shaped base; 3-5 short lobes, sharp teeth",
+    [
+     "Crataegus phaenopyrum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf oval, diamond- or wedge-shaped",
+    "48"
+   ]
+  ],
+  "48": [
+   [
+    "edge",
+    "Lobes short, broader than long, rounded or blunt, cut less than halfway to the midrib",
+    "49"
+   ],
+   [
+    "edge",
+    "Lobes cut halfway or deeper, or pointed",
+    "52"
+   ]
+  ],
+  "49": [
+   [
+    "edge",
+    "Lobes with fine teeth all round",
+    "50"
+   ],
+   [
+    "edge",
+    "Lobes toothed only in their upper half",
+    "51"
+   ]
+  ],
+  "50": [
+   [
+    "fruit",
+    "Sepals on the fruit short and broad; two stones",
+    [
+     "Crataegus laevigata"
+    ]
+   ],
+   [
+    "fruit",
+    "Sepals on the fruit long and narrow; fruit large, often bumpy at the base",
+    [
+     "Crataegus × macrocarpa"
+    ]
+   ]
+  ],
+  "51": [
+   [
+    "fruit",
+    "Fruit black; three to five styles or stones",
+    [
+     "Crataegus pentagyna"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit red; one and two styles or stones mixed on one tree",
+    [
+     "Crataegus × media"
+    ]
+   ]
+  ],
+  "52": [
+   [
+    "edge",
+    "Lobes with sharp teeth along nearly the whole edge",
+    "53"
+   ],
+   [
+    "edge",
+    "Lobes smooth-edged, or toothed only at the tip or in the outer half",
+    "58"
+   ]
+  ],
+  "53": [
+   [
+    "shape",
+    "Leaves only 1-3 cm, thin, with wide, blunt lobes",
+    [
+     "Crataegus microphylla"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly 3-6 cm, with pointed lobes",
+    "54"
+   ]
+  ],
+  "54": [
+   [
+    "detail",
+    "Veins to the lowest lobes curve outwards; always one style or stone",
+    "55"
+   ],
+   [
+    "detail",
+    "Veins to the lowest lobes nearly straight; one and two styles or stones mixed",
+    "57"
+   ]
+  ],
+  "55": [
+   [
+    "fruit",
+    "Sepals on the ripe fruit upright, or some up and some down",
+    "56"
+   ],
+   [
+    "fruit",
+    "Sepals all bent back against the fruit (some books keep the two names apart, some do not)",
+    [
+     "Crataegus praemonticola",
+     "Crataegus rhipidophylla"
+    ]
+   ]
+  ],
+  "56": [
+   [
+    "fruit",
+    "All sepals upright and leaning together; fruit long, coral red",
+    [
+     "Crataegus lindmanii",
+     "Crataegus rhipidophylla"
+    ]
+   ],
+   [
+    "fruit",
+    "Sepals in mixed positions, or fruit slightly hairy",
+    [
+     "Crataegus dunensis"
+    ]
+   ]
+  ],
+  "57": [
+   [
+    "fruit",
+    "Fruit 10-16 mm, often bumpy at the base; sepals bent back or spreading",
+    [
+     "Crataegus × macrocarpa"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit 9-12 mm, smooth at the base; sepals upright",
+    [
+     "Crataegus calycina"
+    ]
+   ]
+  ],
+  "58": [
+   [
+    "edge",
+    "Lobes smooth-edged, or with 1-5 coarse teeth at the very tip",
+    "59"
+   ],
+   [
+    "edge",
+    "Lobes with several sharp teeth or cuts along their outer half",
+    "63"
+   ]
+  ],
+  "59": [
+   [
+    "shape",
+    "Most leaves with just three lobes, the lower leaves of a twig unlobed",
+    "60"
+   ],
+   [
+    "shape",
+    "Most leaves with 3-7 lobes",
+    "61"
+   ]
+  ],
+  "60": [
+   [
+    "fruit",
+    "Fruit 15-18 mm, long",
+    [
+     "Crataegus heterophylla"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit 6-12 mm",
+    [
+     "Crataegus monogyna"
+    ]
+   ]
+  ],
+  "61": [
+   [
+    "fruit",
+    "Fruit 2 cm or more, yellow, orange or red, like a tiny apple",
+    [
+     "Crataegus azarolus"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit smaller than 1.6 cm",
+    "62"
+   ]
+  ],
+  "62": [
+   [
+    "fruit",
+    "Fruit 10-15 mm; leaves with 3-5 rather blunt lobes, glossy green; near wild or planted azaroles",
+    [
+     "Crataegus × ruscinonensis"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit 6-10 mm, rarely 12; leaves often bluish below",
+    [
+     "Crataegus monogyna",
+     "Crataegus granatensis"
+    ]
+   ]
+  ],
+  "63": [
+   [
+    "shape",
+    "Leaves roundish with three broad, often rounded lobes, pale and slightly waxy below",
+    [
+     "Crataegus pseudoheterophylla"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves with 3-7 lobes, not mostly three-lobed and round",
+    "64"
+   ]
+  ],
+  "64": [
+   [
+    "edge",
+    "5-7 (9) lobes, cut two-thirds to the midrib or deeper, the lowest the largest",
+    "65"
+   ],
+   [
+    "edge",
+    "3-5 (7) lobes, cut about halfway to two-thirds",
+    "69"
+   ]
+  ],
+  "65": [
+   [
+    "fruit",
+    "Mostly two stones or styles; fruit turns dark purple to black",
+    "66"
+   ],
+   [
+    "fruit",
+    "Mostly one stone or style",
+    "68"
+   ]
+  ],
+  "66": [
+   [
+    "shape",
+    "Leaves about 3-3.5 cm, no clear tufts of hair below",
+    [
+     "Crataegus pallasii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 4-8 cm, tufts of hair in the vein corners below",
+    "67"
+   ]
+  ],
+  "67": [
+   [
+    "edge",
+    "Lower lobes narrow, sticking straight out",
+    [
+     "Crataegus ambigua"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes about as broad as long",
+    [
+     "Crataegus caucasica"
+    ]
+   ]
+  ],
+  "68": [
+   [
+    "detail",
+    "Leaf stalks hairy; tufts of hair in the vein corners below; fruit dark red, 11-13 mm",
+    [
+     "Crataegus turkestanica"
+    ]
+   ],
+   [
+    "detail",
+    "Almost hairless; Crimean plants, hard to tell apart",
+    [
+     "Crataegus karadaghensis",
+     "Crataegus ceratocarpa"
+    ]
+   ]
+  ],
+  "69": [
+   [
+    "detail",
+    "Veins to the lowest lobes curve outwards; one style or stone; fruit red",
+    "70"
+   ],
+   [
+    "detail",
+    "Veins to the lowest lobes nearly straight, or two or more styles or stones",
+    "71"
+   ]
+  ],
+  "70": [
+   [
+    "fruit",
+    "Sepals bent back against the fruit",
+    [
+     "Crataegus subsphaerica"
+    ]
+   ],
+   [
+    "fruit",
+    "Sepals upright or spreading",
+    [
+     "Crataegus × kyrtostyla",
+     "Crataegus domicensis"
+    ]
+   ]
+  ],
+  "71": [
+   [
+    "fruit",
+    "Fruit wine-red to purple-black, about 13 mm; usually two or three stones",
+    [
+     "Crataegus × rubrinervis"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit red, 8-10 mm; one and two stones mixed",
+    [
+     "Crataegus × media"
+    ]
+   ]
+  ]
+ }
+}
