@@ -404,11 +404,9 @@ def test_leaves_of_the_wider_zooms_come_from_larger_squares(own, tmp_path, capsy
         found = leaf_tile(own, layer["tiles"], z, 11.0, 44.0)
         assert found, z
         for name, (_, points) in found.items():
-            for lon, y in points:   # in a larger square with a record of the species
+            for lon, y in points:
                 lat = scatter.degrees(0, y * scatter.TILE, 0)[1]
-                step = 1 if z == 10 else scatter.STEPS[9 - z]
-                square = lambda a, b: (scatter.number(round(a, 2), step), scatter.number(round(b, 2), step))
-                assert square(lon, lat) in {square(*r) for r in recorded[name]}, (z, name)
+                assert (round(lon, 2), round(lat, 2)) in recorded[name], (z, name)
     genus = own.get("/api/v1/genera/Quercus/species", params=dict(area="IT")).json()["layers"]["leaves"]
     assert genus["minzoom"] == 8 and leaf_tile(own, genus["tiles"], 7, 11.0, 44.0) == {} != leaf_tile(own, genus["tiles"], 8, 11.0, 44.0)
     # A file made from other records is not used.
@@ -423,6 +421,45 @@ def test_numbers_of_larger_squares():
     for step in (1, *scatter.STEPS):
         assert all(scatter.number(scatter.middle(i, step), step) == i for i in (-9000, -1, 0, 1, 1100, 9000))
         assert all(scatter.number(k / 100, step) == k // step for k in range(-70, 70))
+
+
+def test_wide_leaves_retain_a_single_precise_record_across_merges(tmp_path, client):
+    load_export(tmp_path, [
+        world_row("Quercus robur", 46.09, -0.15, bestuncertainty="5000"),
+        world_row("Quercus robur", 46.11, -0.13),
+        world_row("Quercus robur", 46.14, -0.14),
+    ])
+    paths = tmp_path / "trees.sqlite", tmp_path / "records.sqlite", tmp_path / "wide.sqlite"
+    wide.build(*paths)
+    store = service.Store(*paths)
+    for step in scatter.STEPS:
+        rows = store._wide_rows(step, -0.32, 46.08, -0.01, 46.39, None, "EUROPE")
+        points = {(x, y) for name, _, x, y in rows if name == "Quercus robur"}
+        assert points and points <= {(-0.13, 46.11), (-0.14, 46.14)}
+
+
+def test_all_tree_gaps_only_get_leaves_on_recorded_squares(monkeypatch):
+    # One leaf exhausts the budget. The distant record fits, the adjacent one does not.
+    monkeypatch.setattr(scatter, "FILL", 0.005)
+    rows = [("A", "IT", 0.01, -0.01), ("B", "IT", 0.02, -0.01), ("C", "IT", 0.13, -0.01)]
+    found = scatter.Scatter(lambda step, w, s, e, n: [r for r in rows if w <= r[2] <= e and s <= r[3] <= n])
+    cell = 10, 1024, 1024, ()
+    first, = found.cell(*cell)
+    extra, = found.more(*cell)
+    assert first[3] == "A" and extra[3:] == ("C", "IT", (13, -1))
+    assert extra[:2] == scatter.pixels(0.13, -0.01, 10)
+    assert math.dist(first[:2], extra[:2]) >= scatter.LARGE + scatter.GAP
+
+
+def test_high_zoom_density_includes_adjacent_recorded_rows():
+    rows = [("A", "IT", 13.23, lat) for lat in (46.06, 46.07, 46.08)] + [("B", "IT", 13.23, 46.07)]
+    found = scatter.Scatter(lambda step, w, s, e, n, *_: [r for r in rows if w <= r[2] <= e and s <= r[3] <= n])
+    x, y = scatter.pixels(13.23, 46.07, 14)
+    cell = 14, int(x // scatter.CELL), int(y // scatter.CELL), ("Genus", "IT")
+    ranked, *_ = found.ranked(*cell)
+    density = {name: d for spots, name in ranked for d, i, j in spots if (i, j) == (1323, 4607)}
+    assert density == {"A": 3 / 9, "B": 1 / 9}
+    assert found.cell(*cell)[0][:2] == (x, y)
 
 
 def scattered():
@@ -505,7 +542,6 @@ def test_the_map_of_one_genus_fills_its_space_with_leaves(z):
         assert (px, py) == scatter.pixels(i / 100, j / 100, z)
     for k, a in enumerate(every):
         assert all(math.dist(a[:2], b[:2]) >= (a[2] + b[2]) / 2 for b in every[:k])
-    assert not any(found.more(z, *c, (None, "IT")) for c in around)   # the map of all trees has enough species
     again = scatter.Scatter(found.load)
     assert again.tile(z, x + 1, y + 1, *what) == found.tile(z, x + 1, y + 1, *what)
 

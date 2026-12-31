@@ -14,28 +14,35 @@ from itertools import product
 from multiprocessing import Pool
 
 from .build_data import DATA
-from .scatter import STEPS, TILE, middle, pixels
+from .scatter import SAMPLE_SIDE, STEPS, TILE, middle, pixels
 from .store import LEAF_FORMAT, LEAVES_FROM, LEAVES_FROM_WIDE, Store
 
 SCHEMA = f"""
 PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA cache_size=-512000; PRAGMA threads=8; PRAGMA user_version={LEAF_FORMAT};
 CREATE TABLE made_from(key TEXT, created TEXT);
 CREATE TABLE names(id INTEGER PRIMARY KEY, genus TEXT, species TEXT);
-CREATE TABLE wide(step INTEGER, name INTEGER, j INTEGER, i INTEGER, country TEXT, accuracy INTEGER, PRIMARY KEY(step, name, j, i, country)) WITHOUT ROWID;
+CREATE TABLE wide(step INTEGER, name INTEGER, j INTEGER, i INTEGER, country TEXT, sample INTEGER, PRIMARY KEY(step, name, j, i, country)) WITHOUT ROWID;
 CREATE TABLE tiles(z INTEGER, x INTEGER, y INTEGER, data BLOB, PRIMARY KEY(z, x, y));
 """
 
 
 def join_squares(db):
     half = STEPS[0]
-    # Shifted by 36000, as SQLite rounds a division towards zero.
-    db.execute(f"""INSERT INTO wide SELECT {half}, names.id, (CAST(round(lat * 100) AS INTEGER) + 36000) / {half} - {36000 // half} AS j,
-                          (CAST(round(lon * 100) AS INTEGER) + 36000) / {half} - {36000 // half} AS i, country, min(accuracy)
-                   FROM own.squares CROSS JOIN names USING(genus, species) GROUP BY 2, 3, 4, 5""")
+    # Keep one real square through every merge. The high digits select the best accuracy,
+    # the low digits keep its row and column together and break ties deterministically.
+    # Shift by 36000 so SQLite division and remainder also work west and south of zero.
+    db.execute(f"""INSERT INTO wide
+                   WITH points AS (
+                       SELECT names.id, country, accuracy, CAST(round(lat * 100) AS INTEGER) + 36000 AS y,
+                              CAST(round(lon * 100) AS INTEGER) + 36000 AS x
+                       FROM own.squares CROSS JOIN names USING(genus, species))
+                   SELECT {half}, id, y / {half} - {36000 // half}, x / {half} - {36000 // half}, country,
+                          min(accuracy * {SAMPLE_SIDE**2} + (y % {SAMPLE_SIDE}) * {SAMPLE_SIDE} + x % {SAMPLE_SIDE})
+                   FROM points GROUP BY 2, 3, 4, 5""")
     for finer, step in zip(STEPS, STEPS[1:]):
-        db.execute("""INSERT INTO wide SELECT ?, name, (j + 36000) / 2 - 18000 AS j2, (i + 36000) / 2 - 18000 AS i2, country, min(accuracy)
+        db.execute("""INSERT INTO wide SELECT ?, name, (j + 36000) / 2 - 18000 AS j2, (i + 36000) / 2 - 18000 AS i2, country, min(sample)
                       FROM wide WHERE step = ? GROUP BY name, j2, i2, country""", (step, finer))
-    db.execute("CREATE INDEX wide_spot ON wide(step, j, i, name, country, accuracy)")
+    db.execute("CREATE INDEX wide_spot ON wide(step, j, i, name, country, sample)")
 
 
 def groups_of_tiles(db):

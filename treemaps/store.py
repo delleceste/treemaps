@@ -13,11 +13,11 @@ from .areas import AREAS, inside
 from .common_names import GENUS_NAMES
 from .leaves import leaf_of
 from .regions import describe
-from .scatter import STEPS, Scatter, middle, number
+from .scatter import SAMPLE_SIDE, STEPS, Scatter, number
 
 EXTENT = 4096
 TILE_FORMAT = 3  # raise when the content of the tiles changes
-LEAF_FORMAT = 7  # the same for the leaf tiles
+LEAF_FORMAT = 8  # the same for the leaf tiles
 GENUS_LEAF_FORMAT = 3   # the same for those of one genus alone, which are not in wide.sqlite
 LEAVES_FROM = 10  # zoom, for the 1 km squares; from the larger ones of wide.sqlite:
 LEAVES_FROM_WIDE = 5
@@ -352,7 +352,8 @@ class Store:
         for name, country, x, y, surveyed in rows:
             if step == 1 and not (west <= x <= east and south <= y <= north):
                 continue
-            cells.setdefault(name, set()).add((x, y))
+            square = (x, y) if step == 1 else (number(x, step), number(y, step))
+            cells.setdefault(name, set()).add(square)
             countries.setdefault(name, Counter())[country] += 1
             if recorded is not None:
                 recorded[x, y] = bool(surveyed) or recorded.get((x, y), False)
@@ -417,15 +418,17 @@ class Store:
         return LEAVES_FROM if not self.wide_uri else GENUS_LEAVES_FROM if genus else LEAVES_FROM_WIDE
 
     def _wide_rows(self, step, west, south, east, north, genus, area):
-        """The same from the larger squares."""
+        """One recorded 1 km square per species, country and larger square (see wide.join_squares)."""
         i0, i1, j0, j1 = number(west, step), number(east, step), number(south, step), number(north, step)
         rows, args = f"step = ? AND j IN ({marks(j1 - j0 + 1)}) AND i BETWEEN ? AND ?", [step, *range(j0, j1 + 1), i0, i1]
         if genus:
-            where, more = ("country = ?", [area]) if area != "EUROPE" else (inside(area, f"((i * {step} + {(step - 1) / 2}) / 100.0)"), [])
-            found = self.rows(f"SELECT species, country, i, j FROM far.names CROSS JOIN far.wide ON name = id WHERE genus = ? AND {rows} AND {where}", (genus, *args, *more))
+            where, more = ("country = ?", [area]) if area != "EUROPE" else (inside(area, "((i * step + sample % step) / 100.0)"), [])
+            found = self.rows(f"SELECT species, country, i, j, sample FROM far.names CROSS JOIN far.wide ON name = id WHERE genus = ? AND {rows} AND {where}", (genus, *args, *more))
         else:
-            found = self.rows(f"SELECT species, country, i, j FROM far.wide CROSS JOIN far.names ON id = name WHERE {rows} AND accuracy <= 2000", args)
-        return [(name, country, middle(i, step), middle(j, step)) for name, country, i, j in found if genus or self.is_tree(name)]
+            found = self.rows(f"SELECT species, country, i, j, sample FROM far.wide CROSS JOIN far.names ON id = name WHERE {rows} AND sample / {SAMPLE_SIDE**2} <= 2000", args)
+        # Every step divides SAMPLE_SIDE, so the low digits give offsets within this step too.
+        return [(name, country, (i * step + sample % step) / 100, (j * step + sample // SAMPLE_SIDE % step) / 100)
+                for name, country, i, j, sample in found if genus or self.is_tree(name)]
 
     def _leaf_rows(self, step, west, south, east, north, genus, area, species=None):
         """(species, country, lon, lat) in a box: of one genus, or of one species of it, or of every tree, without those placed vaguely."""
