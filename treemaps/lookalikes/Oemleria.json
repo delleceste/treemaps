@@ -1,0 +1,114 @@
+{
+ "genus": "Oemleria",
+ "sources": [
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Oemleria cerasiformis": {
+   "shape": "Simple, oblong to lance-shaped, pointed at both ends, 7-10 cm",
+   "edge": "Smooth, without teeth",
+   "stalk": "0.5-1 cm",
+   "detail": "Greyish green below, hairless or softly hairy; thin; smells of cucumber when crushed",
+   "fruit": "Like small plums, 1-1.5 cm, blue-black with bloom, one to five from each flower",
+   "flower": "Greenish white, scented, 0.8-1 cm across, 5-10 in short hanging clusters, with the first leaves; male and female on different shrubs",
+   "bark": null,
+   "other": "Shrub to 6 m with many upright stems and green, hairless young twigs; one of the first to open its leaves",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Oemleria cerasiformis",
+   "b": "Prunus padus",
+   "differences": [
+    [
+     "shape",
+     "narrow, pointed at both ends",
+     "oval, base rounded"
+    ],
+    [
+     "edge",
+     "no teeth",
+     "fine, sharp teeth all round"
+    ],
+    [
+     "stalk",
+     "0.5-1 cm, no glands",
+     "1-1.5 cm, with small glands"
+    ],
+    [
+     "fruit",
+     "1-1.5 cm, blue-black with bloom, several from one flower",
+     "6-8 mm, shiny black, one from each flower"
+    ],
+    [
+     "flower",
+     "5-10 in short clusters, with the first leaves",
+     "15-35 in long spikes, after the leaves"
+    ],
+    [
+     "twig",
+     "green",
+     "brown"
+    ]
+   ]
+  },
+  {
+   "a": "Oemleria cerasiformis",
+   "b": "Frangula alnus",
+   "differences": [
+    [
+     "shape",
+     "long and narrow, pointed at both ends",
+     "broadly oval, widest at or above the middle, 3-7 cm"
+    ],
+    [
+     "detail",
+     "side veins not very regular; smells of cucumber when crushed",
+     "6-10 pairs of regular, parallel side veins; no smell of cucumber"
+    ],
+    [
+     "fruit",
+     "1-1.5 cm, blue-black with bloom, one stone each",
+     "under 1 cm, red then black, with 2-3 stones"
+    ],
+    [
+     "flower",
+     "in hanging clusters, early spring",
+     "tiny, a few in the leaf corners, from May"
+    ]
+   ]
+  },
+  {
+   "a": "Oemleria cerasiformis",
+   "b": "Salix caprea",
+   "differences": [
+    [
+     "shape",
+     "narrow, widest at the middle",
+     "broadly oval, often with a twisted tip"
+    ],
+    [
+     "detail",
+     "greyish green, thin",
+     "wrinkled above, soft grey felt below"
+    ],
+    [
+     "fruit",
+     "small plums",
+     "capsules with white wool"
+    ],
+    [
+     "flower",
+     "white, in hanging clusters",
+     "catkins without petals"
+    ]
+   ]
+  }
+ ]
+}

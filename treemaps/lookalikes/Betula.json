@@ -1,0 +1,1409 @@
+{
+ "genus": "Betula",
+ "note": "Birches vary and cross freely. Look at the leaves of short side twigs, not of long, strong shoots or of shoots from the foot. A pure silver birch is easy; most other pale birches of the woods are downy birch. White birches of parks are often Himalayan birch or garden crosses, which only a specialist can name.",
+ "sources": [
+  {
+   "name": "Trees and Shrubs Online: Betula, with key after McAllister & Ashburner",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula pendula",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-pendula/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula pubescens",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-pubescens/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula × aurata",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-x-aurata/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula utilis",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-utilis/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula papyrifera",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-papyrifera/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula raddeana",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-raddeana/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula lenta",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-lenta/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula nigra",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-nigra/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula alleghaniensis",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-alleghaniensis/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula populifolia",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-populifolia/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula ermanii",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-ermanii/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula maximowicziana",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-maximowicziana/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula tianschanica",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-tianschanica/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Betula davurica",
+   "url": "https://www.treesandshrubsonline.org/articles/betula/betula-davurica/"
+  },
+  {
+   "name": "Identification and taxonomy of Betula in Great Britain and Ireland (British & Irish Botany, 2021)",
+   "url": "https://www.britishandirishbotany.org/index.php/bib/article/view/84"
+  },
+  {
+   "name": "Rehder: Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean: Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "De Langhe: key to the birches in West-European collections",
+   "url": "https://www.henriettes-herb.com/files/images/jdl/betula-jdl-key-sep2008.pdf"
+  },
+  {
+   "name": "Go Botany (Native Plant Trust): key to Betula",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/betula/"
+  }
+ ],
+ "species": {
+  "Betula pendula": {
+   "shape": "Simple, triangular to diamond-shaped, 5-7.5 cm, with a drawn-out tip; base straight or broadly wedge-shaped. Garden forms can be deeply cut",
+   "edge": "Clearly double: large pointed teeth, often bent towards the tip, with small sharp ones between",
+   "stalk": "2-3 cm, thin, hairless; a third to a quarter as long as the blade",
+   "detail": "Hairless when grown; shiny; 5-8 pairs of side veins",
+   "fruit": "Hanging catkin to 3.5 cm × 1 cm that falls apart; side lobes of its scales bent back, like a bird in flight; seed wings 2-3 times as wide as the seed",
+   "flower": "Male catkins 3-6 cm, slightly curved, mostly in twos or threes at the twig tips",
+   "bark": "White above; black upside-down V marks under the branches; the foot of old trunks breaks into dark, hard, corky blocks",
+   "other": "Thin twigs hang straight down on older trees; young twigs hairless, rough with pale warts",
+   "from": [
+    0,
+    1,
+    15
+   ]
+  },
+  "Betula pubescens": {
+   "shape": "Simple, oval to diamond-shaped, mostly 3.5-6 cm (2-10.5 cm), shortly pointed; base rounded or wedge-shaped, rarely slightly heart-shaped",
+   "edge": "Sharp teeth, single or weakly double, all of about the same size, pointing forward",
+   "stalk": "1.3-3.2 cm, usually downy",
+   "detail": "Usually downy below, at least on the veins or in their corners; 5-7 pairs of side veins",
+   "fruit": "Hanging catkin 1-5.7 cm × 0.6-0.7 cm that falls apart; side lobes of its scales point forward; seed wings 1-2 times as wide as the seed",
+   "flower": "Male catkins 0.7-2.5 cm, straight or slightly curved, mostly in twos at the twig tips",
+   "bark": "White, grey-white or brown, the same colour down to the foot; thin horizontal lines, no black corky blocks",
+   "other": "Young twigs downy, without white warts; crown not weeping, but mountain forms may hang a little",
+   "from": [
+    2,
+    15
+   ]
+  },
+  "Betula × aurata": {
+   "shape": "Simple, between silver and downy birch: triangular to oval, pointed",
+   "edge": "Between single and double teeth",
+   "stalk": "Hairless or thinly downy",
+   "detail": "Mixed characters, such as double-toothed leaves on downy twigs; many trees that look like this are only variable downy birches",
+   "fruit": "Hanging catkin that falls apart; scales between those of the two parents",
+   "flower": null,
+   "bark": "White or greyish, with or without dark blocks at the foot",
+   "other": "Pendula × pubescens. Rare in truth and hard to prove without counting chromosomes",
+   "from": [
+    3,
+    15
+   ]
+  },
+  "Betula utilis": {
+   "shape": "Simple, oval with a drawn-out tip, large, to 12 × 8 cm; base rounded, wedge- or slightly heart-shaped",
+   "edge": "Teeth sharp, mostly single, rather coarse",
+   "stalk": "1.5-3.5 cm, often with brown glands",
+   "detail": "9-14 pairs of side veins (6-14), often sunk so that the leaf looks pleated; glossy when young; hair tufts in the vein corners below",
+   "fruit": "Hanging catkin 3-5 × 0.7-1.2 cm, falls apart; middle lobe of the scales the longest; wings about as wide as the seed",
+   "flower": "Male catkins to 3 cm in winter, with a knobbly surface",
+   "bark": "Pure white (jacquemontii, the usual one in gardens), coppery, pink to dark brown; peels in large thin sheets",
+   "other": null,
+   "from": [
+    4,
+    0
+   ]
+  },
+  "Betula papyrifera": {
+   "shape": "Simple, oval, pointed, 5-9 cm (to 12 cm); base wedge-shaped to slightly heart-shaped",
+   "edge": "Coarse teeth, single or double",
+   "stalk": "To 2.5 cm, downy at the top",
+   "detail": "6-9 pairs of side veins; dull dark green above, dark gland dots below, lasting hair tufts in the vein corners",
+   "fruit": "Hanging catkin 2.5-5 × 0.6-1.3 cm, falls apart; wings wider than the seed",
+   "flower": "Male catkins to 10 cm in spring, often in threes",
+   "bark": "Very white on thick trunks, brown when young; peels in thin papery layers; long horizontal lines",
+   "other": "Crown open, twigs little weeping",
+   "from": [
+    5,
+    17,
+    18
+   ]
+  },
+  "Betula raddeana": {
+   "shape": "Simple, oval to diamond-shaped, 3-4.5 cm; base wedge-shaped to straight or rounded",
+   "edge": null,
+   "stalk": "1-1.5 cm, downy",
+   "detail": "5-7 pairs of side veins, not sunk; hairy only on the veins and in their corners below",
+   "fruit": "Short thick catkin, about 2.5 × 1.2 cm, spiky before it is ripe because the scale tips stick out; already ripe in July; scales velvety",
+   "flower": "Male catkins 4.5-7 cm, opening April to May",
+   "bark": "White or whitish, peeling",
+   "other": "Young twigs thickly velvety; buds grey-hairy",
+   "from": [
+    6,
+    16,
+    0
+   ]
+  },
+  "Betula lenta": {
+   "shape": "Simple, oblong-oval, 5-12 cm, pointed; base heart-shaped",
+   "edge": "Fine sharp teeth, 6 or more to a centimetre, bent forward",
+   "stalk": "1-2.5 cm",
+   "detail": "12-18 pairs of side veins (from 9), not sunk; scratched twigs smell of wintergreen",
+   "fruit": "Upright, hard, egg-shaped catkin 1.5-3.5 × 1-2.5 cm, almost stalkless; stays on the tree; scales hairless",
+   "flower": "Male catkins 5-10 cm in spring",
+   "bark": "Brown to almost black, close, does not peel; old trunks crack into thick plates",
+   "other": null,
+   "from": [
+    7,
+    16,
+    19
+   ]
+  },
+  "Betula nigra": {
+   "shape": "Simple, diamond-shaped to oval, 5-9 cm, pointed; base wedge-shaped to straight",
+   "edge": "Coarse sharp double teeth, on strong shoots cut up to 1 cm deep like small lobes",
+   "stalk": "Short: the blade is usually 5-6 times as long; woolly",
+   "detail": "Matt green above, whitish and hairy below; 7-10 pairs of side veins (5-12)",
+   "fruit": "Thick catkin 1.5-3 × 1-2.5 cm, upright or spreading; ripe already in May or June",
+   "flower": "Flowers March to April",
+   "bark": "Shaggy: covered in curling flakes, cream or pinkish on branches, dark brown on old trunks",
+   "other": "Often with several trunks",
+   "from": [
+    8,
+    16,
+    19
+   ]
+  },
+  "Betula alleghaniensis": {
+   "shape": "Simple, oblong-oval, 6-12 cm, pointed; base rounded or slightly heart-shaped",
+   "edge": "Coarse double teeth, fewer than 6 to a centimetre",
+   "stalk": "1.2-2.5 cm",
+   "detail": "9-12 pairs of side veins, up to 18, sunk into the leaf; scratched twigs smell of wintergreen",
+   "fruit": "Upright, woody, egg-shaped catkin 1.5-3.5 × 1-2.5 cm; stays on the tree; scales hairy",
+   "flower": "Male catkins 5-10 cm in spring",
+   "bark": "Yellowish to brown with a metallic shine, peels in thin curls; old trunks dark with plates",
+   "other": null,
+   "from": [
+    9,
+    16,
+    19
+   ]
+  },
+  "Betula populifolia": {
+   "shape": "Simple, triangular, 5-9 cm, drawn out into a long tail-like tip; base straight or broadly wedge-shaped",
+   "edge": "Double teeth, rather shallow",
+   "stalk": "1.2-2.5 cm, thin, with black glands",
+   "detail": "Hairless and glossy on both sides; 6-9 pairs of side veins",
+   "fruit": "Small catkin 1-3 × 0.5-1 cm, half upright to hanging; side lobes of its scales spread",
+   "flower": "Male catkins mostly single at the twig tip",
+   "bark": "Grey-white, close, does not peel; no corky blocks at the foot",
+   "other": "Small tree to 10 m, often with several trunks; twigs rough with warts, not weeping",
+   "from": [
+    10,
+    17,
+    19,
+    0
+   ]
+  },
+  "Betula ermanii": {
+   "shape": "Simple, triangular-oval, widest near the base, 5-10 cm (2-10 cm), with a long tip; base straight to slightly heart-shaped",
+   "edge": "Coarse, sharp, mostly double teeth",
+   "stalk": "1-3.5 cm, warty",
+   "detail": "8-12 pairs of side veins (to 15), sunk above and raised below; gland dots on both sides",
+   "fruit": "Barrel-shaped catkin 1.5-3.5 × 0.8-1.5 cm, usually upright, on a stalk of 6 mm or less; wings half as wide as the seed",
+   "flower": null,
+   "bark": "Creamy white, often tinged; peels in thin strips; branches orange-brown",
+   "other": null,
+   "from": [
+    11,
+    17,
+    18
+   ]
+  },
+  "Betula maximowicziana": {
+   "shape": "Simple, broadly oval, very large, 8-17 × 6-12 cm, like a lime leaf; base deeply heart-shaped",
+   "edge": "Double teeth ending in fine long points",
+   "stalk": "2.5-3.5 cm",
+   "detail": "10-12 pairs of side veins; silky on both sides when young, almost hairless later",
+   "fruit": "Long thin hanging catkins, 3-7 × 0.6-0.7 cm, two to four together",
+   "flower": "Male catkins about 3.5 cm in winter; flowers in May and June",
+   "bark": "Greyish, some orange-brown, peels in thin strips",
+   "other": null,
+   "from": [
+    12,
+    17,
+    18
+   ]
+  },
+  "Betula × bottnica": {
+   "shape": "Simple, almost round to oval, very small, about 1-2.5 cm",
+   "edge": null,
+   "stalk": null,
+   "detail": "Between the round leaves of dwarf birch and the pointed ones of silver birch",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Shrub to about 3 m, cross of dwarf birch (Betula nana) and silver birch; twigs with glands; northern bogs and heaths",
+   "from": [
+    16
+   ]
+  },
+  "Betula tianschanica": {
+   "shape": "Simple, triangular to diamond-shaped, 2-7 cm, pointed",
+   "edge": "Coarse, sharp, double teeth",
+   "stalk": "Very short, 5-7 mm, hairless",
+   "detail": "4-7 pairs of side veins; sticky glands when young",
+   "fruit": "Catkin 1-4 × 0.5-0.7 cm, upright or hanging; wings at least as wide as the seed",
+   "flower": null,
+   "bark": "Whitish to yellow-brown, peeling",
+   "other": "Twigs thickly hairy and resinous; small tree to 12 m",
+   "from": [
+    13,
+    0
+   ]
+  },
+  "Betula davurica": {
+   "shape": "Simple, diamond-shaped to oval, 4-8 × 3.5-5 cm, pointed; base wedge-shaped",
+   "edge": "Irregular sharp teeth",
+   "stalk": "0.5-1.5 cm, slightly hairy",
+   "detail": "6-8 pairs of side veins; green below with gland dots, hairy on the veins",
+   "fruit": "Catkin 2-3 × 1 cm, upright to hanging, sometimes spiky; wings narrower than the seed or as wide",
+   "flower": null,
+   "bark": "Shaggy: curling whitish to brown flakes, thick, corky and black-brown on old trunks",
+   "other": "Young twigs very warty and hairy",
+   "from": [
+    14,
+    16
+   ]
+  },
+  "Betula klokovii": {
+   "shape": "Simple, like the leaf of downy birch",
+   "edge": null,
+   "stalk": null,
+   "detail": "Very close to downy birch; no reliable difference that can be seen in the field was found in the sources read",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Known only from Ukraine; some botanists count it as downy birch",
+   "from": [
+    2
+   ]
+  },
+  "Betula costata": {
+   "shape": "Simple, narrow oval, 5-8 cm, about twice as long as wide, with a long thin tip; base rounded",
+   "edge": "Fine, sharp, double teeth with long points",
+   "stalk": "0.8-1.5 cm; the blade is more than 4 times as long",
+   "detail": "10-16 pairs of straight side veins; gland dots below",
+   "fruit": "Upright, short-stalked, about 2 cm; middle lobe of the scales twice as long as the side ones",
+   "flower": null,
+   "bark": "Pale: whitish, cream to grey-brown, peels in papery flakes",
+   "other": null,
+   "from": [
+    0,
+    16,
+    18
+   ]
+  },
+  "Betula medwediewii": {
+   "shape": "Simple, broad oval to almost round, 6-12 cm, shortly pointed; base rounded or slightly heart-shaped",
+   "edge": "Irregular, almost double teeth",
+   "stalk": "Short, hairy",
+   "detail": "8-11 pairs of sunk side veins, like a hazel or alder leaf; dark green; scratched twigs smell of wintergreen",
+   "fruit": "Upright catkin 2.5-4 cm; middle lobe of the scales almost twice as long as the side ones",
+   "flower": null,
+   "bark": null,
+   "other": "Shrub or small tree with many stout upright stems; very large, shiny green, sticky buds",
+   "from": [
+    16,
+    17,
+    18,
+    0
+   ]
+  },
+  "Betula cordifolia": {
+   "shape": "Simple, broad oval, 5-10 cm or more, pointed; base heart-shaped",
+   "edge": "Sharp double teeth",
+   "stalk": null,
+   "detail": "9-12 pairs of side veins; hairy on the veins below",
+   "fruit": "Catkin 2.5-5.5 cm; scales 6-9 mm, with side lobes turned up",
+   "flower": null,
+   "bark": "Pinkish white to brownish or red-brown white; peels",
+   "other": null,
+   "from": [
+    19,
+    16,
+    18
+   ]
+  },
+  "Betula grossa": {
+   "shape": "Simple, oblong-oval, 5-10 cm, with a slender tip; base slightly heart-shaped, often lopsided",
+   "edge": "Coarse irregular double teeth, up to 5 to a centimetre",
+   "stalk": "1-2.5 cm, silky",
+   "detail": "10-15 pairs of side veins; flat silky hairs, gland dots below; scratched twigs smell of wintergreen",
+   "fruit": "Upright, almost stalkless, egg-shaped, 1.8-2.5 cm; middle lobe of the scales clearly longest",
+   "flower": null,
+   "bark": "Dark grey to almost black, smooth, does not peel; cracked on old trees",
+   "other": null,
+   "from": [
+    16,
+    17,
+    18,
+    0
+   ]
+  },
+  "Betula chinensis": {
+   "shape": "Simple, oval to diamond-shaped, small, 2-5 cm (rarely 6 cm); base rounded",
+   "edge": "Irregular teeth, each with a tiny point",
+   "stalk": "Very short, under 1 cm",
+   "detail": "8-10 pairs of side veins; hairs along the midrib below",
+   "fruit": "Almost round, spiky, 1.5-2 cm; middle lobe of the scales at least 3 times as long as the side ones; seeds almost wingless",
+   "flower": null,
+   "bark": "Greyish",
+   "other": "Shrub or small tree",
+   "from": [
+    16,
+    0,
+    18
+   ]
+  },
+  "Betula occidentalis": {
+   "shape": "Simple, broad oval, small, 2-4 cm (to 5 cm), pointed; base usually rounded",
+   "edge": "Sharp, often double teeth",
+   "stalk": "0.5-1.5 cm",
+   "detail": "3-6 pairs of side veins; gland dots below",
+   "fruit": "Catkin 2-3 × 0.5-1 cm; side lobes of the scales point upward",
+   "flower": null,
+   "bark": "Dark red-brown to almost black, close, never peels, never white",
+   "other": "Shrub or small tree in clumps; young twigs thickly set with sticky brown glands",
+   "from": [
+    16,
+    17,
+    18,
+    0
+   ]
+  },
+  "Betula schmidtii": {
+   "shape": "Simple, oval, 4-9 cm, pointed; base rounded or broadly wedge-shaped",
+   "edge": "Fine irregular teeth",
+   "stalk": "0.5-1 cm, hairy",
+   "detail": "9-10 pairs of side veins, not sunk; light green below with tiny brown gland dots",
+   "fruit": "Narrow upright catkin 2-3 cm; middle lobe of the scales much longer; seeds almost wingless",
+   "flower": null,
+   "bark": "Dark grey to almost black, breaks into small thick plates",
+   "other": null,
+   "from": [
+    16,
+    0,
+    18
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Betula pendula",
+   "b": "Betula pubescens",
+   "differences": [
+    [
+     "shape",
+     "triangular, with a long drawn-out tip and an almost straight base",
+     "oval to diamond-shaped, short tip, rounder base"
+    ],
+    [
+     "edge",
+     "clearly double: large teeth with small ones between",
+     "single or weakly double, all about the same size"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "usually downy"
+    ],
+    [
+     "detail",
+     "hairless when grown",
+     "usually downy below, at least in the vein corners"
+    ],
+    [
+     "fruit",
+     "side lobes of the catkin scales bent back, like a bird in flight",
+     "side lobes of the catkin scales point forward"
+    ],
+    [
+     "bark",
+     "foot of old trunks black, corky, in hard blocks",
+     "same pale or brownish colour down to the foot, no blocks"
+    ],
+    [
+     "twig",
+     "hairless, rough with pale warts",
+     "downy, no white warts"
+    ],
+    [
+     "habit",
+     "thin twigs hang straight down on older trees",
+     "twigs spread; at most a little hanging"
+    ]
+   ]
+  },
+  {
+   "a": "Betula pendula",
+   "b": "Betula × aurata",
+   "differences": [
+    [
+     "shape",
+     "triangular, long tip",
+     "between triangular and oval"
+    ],
+    [
+     "edge",
+     "clearly double",
+     "between single and double"
+    ],
+    [
+     "detail",
+     "hairless when grown",
+     "may keep some hairs"
+    ],
+    [
+     "twig",
+     "hairless, warty",
+     "often thinly downy, with or without warts"
+    ]
+   ]
+  },
+  {
+   "a": "Betula pubescens",
+   "b": "Betula × aurata",
+   "differences": [
+    [
+     "shape",
+     "oval to diamond-shaped, short tip",
+     "between oval and triangular"
+    ],
+    [
+     "edge",
+     "teeth of about the same size",
+     "often clearly double"
+    ],
+    [
+     "fruit",
+     "side lobes of the scales point forward",
+     "side lobes often spread sideways or slightly back"
+    ],
+    [
+     "twig",
+     "downy, without white warts",
+     "downy and often warty as well"
+    ]
+   ]
+  },
+  {
+   "a": "Betula pendula",
+   "b": "Betula populifolia",
+   "differences": [
+    [
+     "shape",
+     "5-7.5 cm, pointed",
+     "5-9 cm, tip drawn out into a long tail"
+    ],
+    [
+     "edge",
+     "deep, clearly double teeth",
+     "shallower double teeth"
+    ],
+    [
+     "fruit",
+     "catkin to 3.5 cm, hanging",
+     "catkin 1-3 cm, half upright to hanging"
+    ],
+    [
+     "flower",
+     "male catkins in twos or threes",
+     "male catkins mostly single"
+    ],
+    [
+     "bark",
+     "white, black corky blocks at the foot",
+     "grey-white down to the foot, does not peel"
+    ],
+    [
+     "habit",
+     "tall, twigs weeping",
+     "small, often several trunks, twigs not weeping"
+    ]
+   ]
+  },
+  {
+   "a": "Betula pendula",
+   "b": "Betula utilis",
+   "differences": [
+    [
+     "shape",
+     "triangular, 5-7.5 cm",
+     "oval, large, to 12 cm"
+    ],
+    [
+     "edge",
+     "clearly double teeth",
+     "mostly single teeth"
+    ],
+    [
+     "detail",
+     "5-8 pairs of side veins; hairless",
+     "9-14 pairs of side veins; hair tufts in the vein corners below"
+    ],
+    [
+     "fruit",
+     "side lobes of the scales bent back",
+     "middle lobe of the scales the longest"
+    ],
+    [
+     "bark",
+     "white with black marks and a dark corky foot",
+     "pure white, coppery or brown to the foot, peels in large sheets"
+    ],
+    [
+     "habit",
+     "twigs weeping",
+     "twigs thicker, not weeping"
+    ]
+   ]
+  },
+  {
+   "a": "Betula utilis",
+   "b": "Betula papyrifera",
+   "differences": [
+    [
+     "edge",
+     "mostly single teeth",
+     "coarse teeth, often double"
+    ],
+    [
+     "detail",
+     "9-14 pairs of side veins, often sunk; glossy when young",
+     "6-9 pairs of side veins; dull above"
+    ],
+    [
+     "fruit",
+     "middle lobe of the scales the longest",
+     "side lobes of the scales as broad or broader, very variable"
+    ],
+    [
+     "flower",
+     "winter male catkins knobbly",
+     "winter male catkins not strikingly knobbly"
+    ],
+    [
+     "bark",
+     "white, coppery or brown, peels in large sheets",
+     "white only on thick trunks, with long dark horizontal lines"
+    ]
+   ]
+  },
+  {
+   "a": "Betula utilis",
+   "b": "Betula ermanii",
+   "differences": [
+    [
+     "shape",
+     "oval, widest nearer the middle",
+     "triangular-oval, widest near the base"
+    ],
+    [
+     "edge",
+     "mostly single teeth",
+     "sharp, mostly double teeth"
+    ],
+    [
+     "detail",
+     "hair tufts in the vein corners below",
+     "veins deeply sunk, leaf strongly ribbed; hair tufts present or not"
+    ],
+    [
+     "fruit",
+     "hanging, cylindrical, 3-5 cm",
+     "usually upright, barrel-shaped, 1.5-3.5 cm"
+    ],
+    [
+     "bark",
+     "white, coppery or brown",
+     "creamy white, branches orange-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Betula pendula",
+   "b": "Betula papyrifera",
+   "differences": [
+    [
+     "shape",
+     "triangular, 5-7.5 cm",
+     "oval, 5-12 cm"
+    ],
+    [
+     "edge",
+     "clearly double teeth",
+     "coarse teeth, single or double"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "downy at the top"
+    ],
+    [
+     "detail",
+     "hairless",
+     "lasting hair tufts in the vein corners below"
+    ],
+    [
+     "bark",
+     "dark corky blocks at the foot of old trunks",
+     "peels in thin papery layers down to the foot"
+    ],
+    [
+     "habit",
+     "twigs weeping",
+     "twigs little weeping"
+    ]
+   ]
+  },
+  {
+   "a": "Betula pubescens",
+   "b": "Betula papyrifera",
+   "differences": [
+    [
+     "shape",
+     "mostly 3.5-6 cm",
+     "mostly 5-9 cm, to 12 cm"
+    ],
+    [
+     "edge",
+     "fine, even teeth",
+     "coarse teeth, often double"
+    ],
+    [
+     "detail",
+     "5-7 pairs of side veins",
+     "6-9 pairs of side veins; dark gland dots below"
+    ],
+    [
+     "fruit",
+     "catkin 0.6-0.7 cm thick",
+     "catkin 0.6-1.3 cm thick"
+    ],
+    [
+     "bark",
+     "peels little, in small curls",
+     "peels in wide papery layers"
+    ]
+   ]
+  },
+  {
+   "a": "Betula papyrifera",
+   "b": "Betula cordifolia",
+   "differences": [
+    [
+     "shape",
+     "base wedge-shaped to rounded, seldom slightly heart-shaped",
+     "base heart-shaped"
+    ],
+    [
+     "edge",
+     "single or double teeth",
+     "always sharp double teeth"
+    ],
+    [
+     "detail",
+     "6-9 pairs of side veins",
+     "9-12 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "side lobes of the catkin scales spread",
+     "side lobes of the catkin scales turned up"
+    ],
+    [
+     "bark",
+     "white on thick trunks",
+     "pinkish to red-brown white"
+    ]
+   ]
+  },
+  {
+   "a": "Betula pubescens",
+   "b": "Betula klokovii",
+   "differences": [
+    [
+     "detail",
+     "the common downy birch of all northern and central Europe",
+     "hardly separable by eye; ask a specialist"
+    ],
+    [
+     "place",
+     "most of Europe",
+     "only a few places in Ukraine"
+    ]
+   ]
+  },
+  {
+   "a": "Betula pubescens",
+   "b": "Betula raddeana",
+   "differences": [
+    [
+     "shape",
+     "mostly 3.5-6 cm",
+     "3-4.5 cm"
+    ],
+    [
+     "fruit",
+     "slim catkin, 0.6-0.7 cm thick, smooth outline",
+     "short, about 1.2 cm thick, spiky before it is ripe"
+    ],
+    [
+     "twig",
+     "shortly downy",
+     "thickly velvety"
+    ],
+    [
+     "place",
+     "most of Europe",
+     "wild only in the Caucasus"
+    ]
+   ]
+  },
+  {
+   "a": "Betula nigra",
+   "b": "Betula davurica",
+   "differences": [
+    [
+     "edge",
+     "coarse double teeth, cut up to 1 cm deep on strong shoots",
+     "irregular, less deep teeth"
+    ],
+    [
+     "stalk",
+     "woolly",
+     "slightly hairy"
+    ],
+    [
+     "detail",
+     "whitish below, 7-10 pairs of side veins",
+     "green below with gland dots, 6-8 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "1-2.5 cm thick, ripe in May or June",
+     "about 1 cm thick, ripe later"
+    ],
+    [
+     "twig",
+     "without many warts",
+     "very warty"
+    ]
+   ]
+  },
+  {
+   "a": "Betula alleghaniensis",
+   "b": "Betula lenta",
+   "differences": [
+    [
+     "shape",
+     "base rounded or slightly heart-shaped",
+     "base heart-shaped"
+    ],
+    [
+     "edge",
+     "coarse, fewer than 6 teeth to a centimetre",
+     "fine, 6 or more teeth to a centimetre"
+    ],
+    [
+     "detail",
+     "side veins sunk into the leaf",
+     "side veins not sunk"
+    ],
+    [
+     "fruit",
+     "scales hairy",
+     "scales hairless"
+    ],
+    [
+     "bark",
+     "yellowish, shiny, peels in thin curls",
+     "almost black, does not peel"
+    ]
+   ]
+  },
+  {
+   "a": "Betula lenta",
+   "b": "Betula grossa",
+   "differences": [
+    [
+     "edge",
+     "fine, even teeth",
+     "coarse, irregular double teeth"
+    ],
+    [
+     "detail",
+     "almost hairless when grown",
+     "silky on the veins, gland dots below"
+    ],
+    [
+     "fruit",
+     "middle lobe of the scales not longer than the side ones",
+     "middle lobe of the scales clearly longest"
+    ]
+   ]
+  },
+  {
+   "a": "Betula alleghaniensis",
+   "b": "Betula grossa",
+   "differences": [
+    [
+     "shape",
+     "base rounded or slightly heart-shaped",
+     "base slightly heart-shaped, often lopsided"
+    ],
+    [
+     "fruit",
+     "lobes of the scales about equal",
+     "middle lobe of the scales clearly longest"
+    ],
+    [
+     "bark",
+     "yellowish, peels in curls",
+     "dark grey to almost black, does not peel"
+    ]
+   ]
+  },
+  {
+   "a": "Betula ermanii",
+   "b": "Betula costata",
+   "differences": [
+    [
+     "shape",
+     "triangular-oval, less than twice as long as wide",
+     "narrow oval, about twice as long as wide"
+    ],
+    [
+     "edge",
+     "coarse teeth",
+     "fine teeth with long points"
+    ],
+    [
+     "stalk",
+     "1-3.5 cm",
+     "0.8-1.5 cm"
+    ],
+    [
+     "detail",
+     "8-12 pairs of side veins",
+     "10-16 pairs of very straight side veins"
+    ]
+   ]
+  },
+  {
+   "a": "Betula maximowicziana",
+   "b": "Tilia platyphyllos",
+   "differences": [
+    [
+     "shape",
+     "broad oval, heart-shaped base about even",
+     "round to heart-shaped, base often lopsided"
+    ],
+    [
+     "detail",
+     "side veins evenly spaced along one midrib",
+     "several main veins spread from the end of the stalk"
+    ],
+    [
+     "fruit",
+     "long thin hanging catkins",
+     "round nutlets hanging from a pale wing-like leaf"
+    ],
+    [
+     "bark",
+     "peels in thin horizontal strips",
+     "grey, finely ridged, never peels"
+    ]
+   ]
+  },
+  {
+   "a": "Betula alleghaniensis",
+   "b": "Carpinus betulus",
+   "differences": [
+    [
+     "stalk",
+     "1.2-2.5 cm",
+     "about 1 cm"
+    ],
+    [
+     "detail",
+     "9-12 pairs of side veins; scratched twigs smell of wintergreen",
+     "10-15 pairs of side veins; twigs without smell"
+    ],
+    [
+     "fruit",
+     "upright woody catkin",
+     "hanging bunch of nutlets, each on a three-lobed leafy wing"
+    ],
+    [
+     "bark",
+     "yellowish, peels in curls",
+     "smooth, grey, on a fluted trunk"
+    ]
+   ]
+  },
+  {
+   "a": "Betula medwediewii",
+   "b": "Corylus avellana",
+   "differences": [
+    [
+     "shape",
+     "broad oval, widest near the middle",
+     "almost round, widest above the middle, sudden tip"
+    ],
+    [
+     "detail",
+     "8-11 pairs of side veins, almost hairless",
+     "6-8 pairs of side veins, softly hairy"
+    ],
+    [
+     "fruit",
+     "upright catkin 2.5-4 cm",
+     "nuts in a leafy husk"
+    ],
+    [
+     "bud",
+     "very large, shiny green, pointed, sticky",
+     "small, rounded, not sticky"
+    ]
+   ]
+  },
+  {
+   "a": "Betula chinensis",
+   "b": "Betula schmidtii",
+   "differences": [
+    [
+     "shape",
+     "2-5 cm",
+     "4-9 cm"
+    ],
+    [
+     "detail",
+     "hairs along the midrib below",
+     "tiny brown gland dots below"
+    ],
+    [
+     "fruit",
+     "almost round, spiky",
+     "narrow cylinder"
+    ],
+    [
+     "bark",
+     "greyish",
+     "almost black, in small thick plates"
+    ]
+   ]
+  },
+  {
+   "a": "Betula pendula",
+   "b": "Populus tremula",
+   "differences": [
+    [
+     "shape",
+     "triangular, long tip",
+     "almost round, blunt or short tip"
+    ],
+    [
+     "edge",
+     "sharp double teeth",
+     "large blunt, wavy teeth"
+    ],
+    [
+     "stalk",
+     "round, thin",
+     "strongly flattened, so the leaves tremble"
+    ],
+    [
+     "fruit",
+     "catkin with tiny winged seeds",
+     "catkin with cottony seeds"
+    ],
+    [
+     "bark",
+     "white, peels thinly; black corky foot",
+     "greenish grey with diamond-shaped marks"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves deeply cut into long, pointed, toothed lobes (trees of parks and gardens)",
+    [
+     "Betula pendula"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves not lobed, only toothed; at most jagged",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves tiny, about 1-2.5 cm, almost round to oval, on a shrub of northern bogs and heaths",
+    [
+     "Betula × bottnica"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly longer than 2.5 cm, pointed",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaves very large, 8-17 cm, almost as wide as long, with a deeply heart-shaped base like a lime",
+    [
+     "Betula maximowicziana"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly under 12 cm; base wedge-shaped, straight, rounded or only slightly heart-shaped",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "detail",
+    "Leaves mostly with 4-8 pairs of side veins",
+    "5"
+   ],
+   [
+    "detail",
+    "Leaves mostly with 9 or more pairs of side veins",
+    "14"
+   ]
+  ],
+  "5": [
+   [
+    "shape",
+    "Leaves triangular, widest near the almost straight base, hairless when grown on stalks of 1 cm or more",
+    "6"
+   ],
+   [
+    "shape",
+    "Leaves oval to diamond-shaped, or triangular on a very short stalk under 1 cm; often with some hairs on the stalk or veins",
+    "7"
+   ]
+  ],
+  "6": [
+   [
+    "shape",
+    "Leaf tip drawn out into a long tail; trunk grey-white to the foot, without corky blocks",
+    [
+     "Betula populifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf pointed, but not tailed; old trunks with black corky blocks at the foot, thin twigs hanging",
+    [
+     "Betula pendula"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "stalk",
+    "Leaf stalk very short, 5-7 mm, hairless; leaf with coarse double teeth; bark yellowish to whitish, peeling",
+    [
+     "Betula tianschanica"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk mostly 1 cm or longer; if shorter, then the bark is dark or shaggy",
+    "8"
+   ]
+  ],
+  "8": [
+   [
+    "bark",
+    "Bark shaggy, covered in many curling flakes",
+    "9"
+   ],
+   [
+    "bark",
+    "Bark smooth or peeling in thin sheets, not shaggy",
+    "10"
+   ]
+  ],
+  "9": [
+   [
+    "detail",
+    "Leaves whitish and hairy below, with deep jagged double teeth",
+    [
+     "Betula nigra"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves green below with gland dots, irregularly but not deeply toothed",
+    [
+     "Betula davurica"
+    ]
+   ]
+  ],
+  "10": [
+   [
+    "shape",
+    "Leaves only 2-4 cm (to 5 cm); bark dark red-brown to almost black, never peeling; young twigs sticky with brown glands",
+    [
+     "Betula occidentalis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly 3-9 cm; bark of the trunk white, greyish or pale brown; twigs not thickly set with sticky brown glands",
+    "11"
+   ]
+  ],
+  "11": [
+   [
+    "shape",
+    "Leaves mostly 5-9 cm with coarse teeth and 6-9 pairs of side veins; bark peels in wide papery layers",
+    [
+     "Betula papyrifera"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly 3-6 cm with 5-7 pairs of side veins; bark peels little or in narrow strips",
+    "12"
+   ]
+  ],
+  "12": [
+   [
+    "fruit",
+    "Catkins short and thick, about 1.2 cm across, spiky before they are ripe; young twigs thickly velvety",
+    [
+     "Betula raddeana"
+    ]
+   ],
+   [
+    "fruit",
+    "Catkins slim, under 1 cm across, not spiky; young twigs shortly downy",
+    "13"
+   ]
+  ],
+  "13": [
+   [
+    "edge",
+    "Teeth single or weakly double, all of about the same size",
+    [
+     "Betula pubescens",
+     "Betula klokovii"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth clearly double, as in silver birch, but the young twigs are downy",
+    [
+     "Betula × aurata",
+     "Betula pubescens"
+    ]
+   ]
+  ],
+  "14": [
+   [
+    "detail",
+    "Scratched young twigs smell of wintergreen (as in sports ointments)",
+    "15"
+   ],
+   [
+    "detail",
+    "Scratched young twigs without that smell",
+    "18"
+   ]
+  ],
+  "15": [
+   [
+    "shape",
+    "Leaves broad oval to almost round; shrub with many stout upright stems and very large, shiny green, sticky buds",
+    [
+     "Betula medwediewii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves oblong-oval, clearly longer than wide, with a slender tip; tree with thin twigs",
+    "16"
+   ]
+  ],
+  "16": [
+   [
+    "edge",
+    "Teeth fine and even, 6 or more to a centimetre; bark almost black, not peeling",
+    [
+     "Betula lenta"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth coarse and double, fewer than 6 to a centimetre",
+    "17"
+   ]
+  ],
+  "17": [
+   [
+    "bark",
+    "Bark yellowish, shiny, peeling in thin curls",
+    [
+     "Betula alleghaniensis"
+    ]
+   ],
+   [
+    "bark",
+    "Bark dark grey to almost black, not peeling",
+    [
+     "Betula grossa"
+    ]
+   ]
+  ],
+  "18": [
+   [
+    "detail",
+    "Leaves diamond-shaped, whitish and hairy below, with deep jagged double teeth; bark shaggy",
+    [
+     "Betula nigra"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves green below; bark not shaggy",
+    "19"
+   ]
+  ],
+  "19": [
+   [
+    "stalk",
+    "Leaf stalk 1 cm or shorter; catkins upright; bark dark or greyish, not peeling",
+    "20"
+   ],
+   [
+    "stalk",
+    "Leaf stalk mostly longer than 1 cm; if about 1 cm, then the bark is pale and peels",
+    "21"
+   ]
+  ],
+  "20": [
+   [
+    "shape",
+    "Leaves 2-5 cm; ripe catkins almost round and spiky; bark greyish",
+    [
+     "Betula chinensis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 4-9 cm; ripe catkins narrow, not spiky; bark almost black, in small thick plates",
+    [
+     "Betula schmidtii"
+    ]
+   ]
+  ],
+  "21": [
+   [
+    "shape",
+    "Leaves narrow, about twice as long as wide, with a long thin tip and 10-16 pairs of very straight side veins",
+    [
+     "Betula costata"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves clearly less than twice as long as wide",
+    "22"
+   ]
+  ],
+  "22": [
+   [
+    "shape",
+    "Leaves triangular-oval, widest near the base, strongly ribbed; ripe catkins usually upright and barrel-shaped",
+    [
+     "Betula ermanii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves oval, widest nearer the middle; ripe catkins longer, cylindrical",
+    "23"
+   ]
+  ],
+  "23": [
+   [
+    "edge",
+    "Teeth mostly single; leaf glossy when young; bark white, coppery or brown, peeling in large sheets",
+    [
+     "Betula utilis"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth mostly double; leaf dull above",
+    "24"
+   ]
+  ],
+  "24": [
+   [
+    "shape",
+    "Leaf base heart-shaped; bark pinkish to red-brown white",
+    [
+     "Betula cordifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf base wedge-shaped to rounded; bark white on thick trunks",
+    [
+     "Betula papyrifera"
+    ]
+   ]
+  ]
+ }
+}

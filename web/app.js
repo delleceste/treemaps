@@ -1,3 +1,5 @@
+import { bindObservations } from './observations.js';
+import { downloadFieldGuide } from './offline-guide.js';
 import { bindSpecies } from './species.js';
 import { bindForests } from './forests.js';
 import { bindPictures } from './pictures.js';
@@ -58,6 +60,7 @@ const state = {
   solo: null,
   mode: 'genus',       // genus, place or forest
   place: null,         // the last answer about a point
+  square: null,
   pinned: false,       // the genus map was opened from that point, and still shows it
 };
 let request = 0;
@@ -493,6 +496,7 @@ function syncMap() {
   }
   syncLeaves(shown);
   forests.sync();
+  syncRecordedSquare();
 }
 
 // Woods with the species among their main trees, as pale areas under the dots; only for a single species, as several would mix.
@@ -812,6 +816,7 @@ async function lookAround(lon, lat, { frame = false, whose = 'the place you tapp
   point = [lon, lat];
   keepView();
   busy(true);
+  $('guide-download').disabled = true;
   $('summary').textContent = $('simple-where').textContent = 'Looking for trees…';
   message(null);
   try {
@@ -825,7 +830,10 @@ async function lookAround(lon, lat, { frame = false, whose = 'the place you tapp
     state.place = null;
     message(e.message);
   } finally {
-    if (mine === placeRequest) busy(false);
+    if (mine === placeRequest) {
+      busy(false);
+      $('guide-download').disabled = !state.place;
+    }
   }
   if (state.mode !== 'place') return;
   await leavesReady;
@@ -1036,6 +1044,9 @@ $('nearby-center').onclick = () => {
   const { lng, lat } = map.getCenter().wrap();
   lookAround(lng, lat, { whose: tr('the centre of the map'), frame: true });
 };
+$('guide-download').onclick = () => {
+  if (state.place) downloadFieldGuide(state.place, { leafIcon, lang, tr });
+};
 $('radius').onchange = () => { if (point) lookAround(...point, { frame: true }); };
 $('native-only').onchange = () => { renderPlace(); mapReady.then(syncMap); };
 for (const view of Object.keys(guideViews)) {
@@ -1141,12 +1152,59 @@ window.onpopstate = e => {
 
 // ---- controls ------------------------------------------------------------
 
+// Local records are rounded to hundredths of a degree. Outline the cell instead of placing a tree pin.
+function syncRecordedSquare() {
+  const id = 'recorded-square';
+  const square = state.square;
+  if (!square || state.mode !== 'genus' || square.name !== state.solo) {
+    if (map.getLayer(id)) map.removeLayer(id);
+    if (map.getSource(id)) map.removeSource(id);
+    if (state.square && $('message').textContent === state.square.note) message(null);
+    state.square = null;
+    return;
+  }
+  const [west, south, east, north] = square.bounds;
+  const data = { type: 'LineString', coordinates: [[west, south], [east, south], [east, north], [west, north], [west, south]] };
+  if (map.getSource(id)) map.getSource(id).setData(data);
+  else {
+    map.addSource(id, { type: 'geojson', data });
+    map.addLayer({ id, source: id, type: 'line', paint: { 'line-width': 3, 'line-color': ACCENT, 'line-dasharray': [3, 2] } });
+  }
+}
+
+async function showRecordedSquare({ name, genus, country, lat, lon }) {
+  const area = state.areas.some(a => a.code === country) ? country : 'EUROPE';
+  state.area = $('area').value = area;
+  loadGenera();
+  $('show-records').checked = $('show-inventory').checked = true;
+  const bounds = [lon - 0.005, lat - 0.005, lon + 0.005, lat + 0.005];
+  const pending = choose(genus, name, false);
+  const mine = request;
+  if (!wide.matches) setPanel({ compact: true });
+  map.setPadding(framing());
+  map.fitBounds(bounds, { maxZoom: 14, duration: 600 });
+  await pending;
+  if (request !== mine || state.mode !== 'genus' || state.solo !== name) return;
+  const note = name + ' · ' + tr('The dashed outline shows the recording grid cell. The tree’s exact location is unknown.');
+  state.square = { name, bounds, note };
+  syncRecordedSquare();
+  message(note);
+}
+
+const observations = bindObservations({ $, el, lang, mapCentre: () => map.getCenter().wrap() });
+$('species-observe').textContent = tr('Record observation');
 const pictures = bindPictures({ el, lang });
 const openSimilar = bindSimilar({ $, el, leafIcon, lang, fmt, pictures });
 const saved = new Map((recall('saved-species') ?? []).map(tree => [tree.name, tree]));
 const speciesDetails = bindSpecies({
   $, el, tr, fmt, percent, leafIcon, lang, pictures,
   similar: name => openSimilar(name, map.getCenter().wrap().toArray()),
+  origin: () => map.getCenter().wrap().toArray(),
+  showSquare: showRecordedSquare,
+  observe(tree) {
+    renderSaved();
+    observations.add(tree);
+  },
   area: () => state.area,
   nearby: () => state.place,
   isSaved: name => saved.has(name),
@@ -1177,6 +1235,7 @@ function renderSaved() {
 
 $('saved-open').onclick = () => {
   renderSaved();
+  observations.render();
   $('saved').showModal();
 };
 
@@ -1326,7 +1385,11 @@ function dismiss() {
   input.value = state.solo || state.genus;
   input.blur();
 }
-function choose(genus, solo = null) {
+function choose(genus, solo = null, frame = true) {
+  if (state.square) {
+    state.square = null;
+    message(null);
+  }
   ++searchRevision;
   open(false);
   if (solo) $('in-view').checked = false;
@@ -1336,7 +1399,7 @@ function choose(genus, solo = null) {
   state.genus = genus;
   unpin();
   setMode('genus');
-  load({ frame: true, solo });
+  return load({ frame, solo });
 }
 
 input.onfocus = () => { input.select(); suggest(''); };
@@ -1386,6 +1449,7 @@ async function loadGenera() {
 }
 $('area').onchange = () => {
   state.area = $('area').value;
+  state.square = null;
   $('in-view').checked = false;
   unpin();
   loadGenera();

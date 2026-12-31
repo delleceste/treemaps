@@ -56,6 +56,7 @@ class Store:
         self.scatter = Scatter(self._leaf_rows, lambda z: 1 if z >= LEAVES_FROM else STEPS[LEAVES_FROM - 1 - z])
         self.status_in = lru_cache(maxsize=50_000)(self._status_in)
         self.resolve = lru_cache(maxsize=20_000)(self._resolve)
+        self.synonyms = lru_cache(maxsize=2_000)(self._synonyms)
         self.mostly_trees = lru_cache(maxsize=5000)(self._mostly_trees)
 
     def rows(self, sql, args=()):
@@ -186,6 +187,12 @@ class Store:
     def _mostly_trees(self, genus):
         return bool(self.rows("SELECT avg(is_tree) >= 0.5 FROM species WHERE genus = ?", (genus,))[0][0])
 
+    def _synonyms(self, species_id):
+        # Existing databases index by name. Scanning table rows avoids random lookups through that index.
+        return tuple(sorted({name for name, in self.rows(
+            "SELECT name FROM names NOT INDEXED WHERE species_id = ? AND NOT accepted", (species_id,)
+        )}))
+
     def is_tree(self, name):
         """Whether the checklist calls the species a tree. For a name it does not have, whether most of the genus are."""
         found = self.resolve(name)
@@ -289,6 +296,51 @@ class Store:
                 a, b, c = out.get(species, (0, 0, 0))
                 out[species] = (a + 1, b + surveyed, c + n)
         return out
+
+    def nearest_squares(self, name, lat, lon, radius_km, limit):
+        """Recorded square centres for a species, including unambiguous checklist synonyms."""
+        accepted = self.resolve(name)
+        names = {name}
+        if accepted:
+            names.add(accepted[1])
+            names.update(alias for alias in self.synonyms(accepted[0]) if self.resolve(alias) == accepted)
+        genera = sorted({alias.split()[0] for alias in names})
+
+        # Bound the search on a sphere before calculating exact distances. Use the existing genus/Mercator index.
+        reach = radius_km / 6371
+        degrees = math.degrees(reach)
+        south, north = max(-90, lat - degrees), min(90, lat + degrees)
+        if south == -90 or north == 90:
+            longitudes = [(-180, 180)]
+        else:
+            spread = math.degrees(math.asin(min(1, math.sin(reach) / math.cos(math.radians(lat)))))
+            west, east = lon - spread, lon + spread
+            longitudes = [(max(-180, west), min(180, east))]
+            if west < -180:
+                longitudes.append((west + 360, 180))
+            if east > 180:
+                longitudes.append((-180, east - 360))
+
+        top, bottom = mercator(0, north)[1], mercator(0, south)[1]
+        found = {}
+        for west, east in longitudes:
+            rows = self.rows(f"""SELECT genus, species, country, lon, lat, surveyed, n FROM own.squares
+                                 WHERE genus IN ({marks(len(genera))}) AND mx BETWEEN ? AND ?
+                                 AND my BETWEEN ? AND ? AND species IN ({marks(len(names))}) AND accuracy <= 1000
+                                 ORDER BY species, country""",
+                             (*genera, mercator(west, 0)[0], mercator(east, 0)[0], top, bottom, *sorted(names)))
+            for genus, recorded, country, x, y, surveyed, count in rows:
+                distance = distance_km(lat, lon, y, x)
+                if distance > radius_km:
+                    continue
+                square = found.setdefault((x, y), dict(name=recorded, genus=genus, country=country, lon=x, lat=y,
+                                                       surveyed=False, records=0, distance_km=distance))
+                square["surveyed"] |= bool(surveyed)
+                square["records"] += count
+                if recorded == name:
+                    square.update(name=recorded, genus=genus, country=country)
+        closest = sorted(found.values(), key=lambda s: (s["distance_km"], s["lat"], s["lon"]))[:limit]
+        return [s | {"distance_km": round(s["distance_km"], 2)} for s in closest]
 
     def trees_near(self, lat, lon, km):
         """Every tree species of our own copy found within km of a point, in most squares first.

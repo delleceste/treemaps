@@ -10,8 +10,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=14">
-<link rel="stylesheet" href="species.css">
+<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="species.css?v=2">
+<link rel="stylesheet" href="observations.css">
 <link rel="stylesheet" href="similar.css">
 </head>
 <body>
@@ -62,6 +63,7 @@
           <label><input type="checkbox" id="native-only"> Native only</label>
           <label><input type="checkbox" id="guide-woods"> Main trees of mapped woods</label>
           <label id="common-label" hidden><input type="checkbox" id="common"> Common names</label>
+          <button id="guide-download" type="button" class="link">Download offline guide</button>
         </div>
       </div>
       <p id="place-help"></p>
@@ -104,6 +106,27 @@
   <h2 id="saved-title">Saved trees</h2>
   <p id="saved-empty">Save a species from its details to find it here.</p>
   <ul id="saved-list"></ul>
+  <section id="observations" aria-labelledby="observations-title">
+    <h3 id="observations-title">Field observations</h3>
+    <button id="observation-add" type="button" class="link">Add observation</button>
+    <p id="observation-status" role="status"></p>
+    <form id="observation-editor" hidden>
+      <label><span id="observation-name-label">Species</span><input id="observation-name" type="text" maxlength="160" required></label>
+      <label><span id="observation-date-label">Date</span><input id="observation-date" type="date" required></label>
+      <label><span id="observation-notes-label">Notes</span><textarea id="observation-notes" maxlength="2000" rows="3"></textarea></label>
+      <output id="observation-location-value"></output>
+      <div class="observation-actions">
+        <button id="observation-use-centre" type="button">Use map centre</button>
+        <button id="observation-clear-location" type="button" hidden>Clear location</button>
+      </div>
+      <div class="observation-actions">
+        <button id="observation-save" type="submit">Save observation</button>
+        <button id="observation-cancel" type="button">Cancel</button>
+      </div>
+    </form>
+    <p id="observation-empty">No field observations yet.</p>
+    <ul id="observation-list"></ul>
+  </section>
   <form method="dialog"><button>Close</button></form>
 </dialog>
 <section id="simple" aria-label="Trees around here" hidden>
@@ -170,6 +193,7 @@
   <div id="species-actions">
     <button id="species-show-map" type="button">Show map</button>
     <button id="species-save" type="button" aria-pressed="false" hidden>Save species</button>
+    <button id="species-observe" type="button">Record observation</button>
     <button id="species-share" type="button">Copy link</button>
     <form method="dialog"><button id="species-profile-close">Close</button></form>
   </div>
@@ -222,6 +246,6 @@
 </dialog>
 
 <noscript>This map needs JavaScript.</noscript>
-<script type="module" src="app.js?v=23"></script>
+<script type="module" src="app.js?v=25"></script>
 </body>
 </html>

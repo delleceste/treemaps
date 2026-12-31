@@ -1,0 +1,1116 @@
+{
+ "genus": "Alnus",
+ "note": "Look at leaves of short side twigs in the sun. Black, grey and Italian alder are easy. Alders cross freely where planted together. Green alder is a mountain shrub rather than a tree. Iberian and Balkan alder look almost the same as black alder.",
+ "sources": [
+  {
+   "name": "Trees and Shrubs Online: Alnus",
+   "url": "https://www.treesandshrubsonline.org/articles/alnus/"
+  },
+  {
+   "name": "Rehder: Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean: Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Leaf variation and hybrids of Alnus incana and Alnus rohlenae in Serbia (Plants, 2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11013130/"
+  },
+  {
+   "name": "Cuerdo et al. 2025: Alnus lusitanica and Alnus glutinosa in Spain (Flora)",
+   "url": "https://jimarcor.github.io/files/pdf/research/Cuerdo%20et%20al%202025%20Flora.pdf"
+  },
+  {
+   "name": "Go Botany (Native Plant Trust): key to Alnus",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/alnus/"
+  }
+ ],
+ "species": {
+  "Alnus glutinosa": {
+   "shape": "Simple, broadest above the middle to almost round, 4-10 cm; tip rounded or notched, never pointed; base wedge-shaped. Garden forms can be deeply cut",
+   "edge": "Coarse, uneven, often double teeth; none near the base",
+   "stalk": "1-2.5 cm, hairless",
+   "detail": "Dark green and sticky when young; green below, hairless but for hair tufts in the vein corners; 5-8 pairs of side veins",
+   "fruit": "Egg-shaped woody cones, about 1-2 cm, three to five or more, each clearly on its own stalk; stay all winter",
+   "flower": "Male catkins 5-10 cm, open in March before the leaves",
+   "bark": "Dark brown to blackish, cracked into plates",
+   "other": "Young twigs hairless and sticky; buds on short stalks",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Alnus incana": {
+   "shape": "Simple, oval, 4-10 × 3-7 cm, with a short sharp tip; base rounded or broadly wedge-shaped. Garden forms can be deeply cut",
+   "edge": "Sharp double teeth, usually on shallow lobes",
+   "stalk": "1-3 cm, downy",
+   "detail": "Dull green above with sunk veins, grey and downy below; not sticky; 9-15 pairs of side veins",
+   "fruit": "Egg-shaped woody cones about 1.5 cm, four to eight close together, without stalks or almost so",
+   "flower": "Male catkins 5-10 cm, open one or two weeks before those of black alder",
+   "bark": "Smooth, light grey",
+   "other": "Young twigs with grey down; often sends up suckers",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Alnus cordata": {
+   "shape": "Simple, broadly oval to almost round, 5-10 cm, with a short sudden tip; base clearly heart-shaped, like a pear or lime leaf",
+   "edge": "Small, even, single teeth",
+   "stalk": "About 2-4 cm, thin, hairless",
+   "detail": "Glossy dark green above; paler below with brownish hair tufts in the vein corners",
+   "fruit": "Large egg-shaped upright cones, 1.5-3 cm, one to three together, stalked",
+   "flower": "Male catkins 5-7.5 cm, three to six together, open in March",
+   "bark": null,
+   "other": "Young twigs hairless, sticky and angled; pyramid-shaped tree",
+   "from": [
+    1,
+    2
+   ]
+  },
+  "Alnus × pubescens": {
+   "shape": "Simple, oval or broadest above the middle; blunt and pointed tips, often on the same tree; base rounded to wedge-shaped",
+   "edge": "Double teeth, less lobed than in grey alder",
+   "stalk": "Downy",
+   "detail": "Between the parents: green and downy below, not grey",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Glutinosa × incana, wild where both grow; young twigs and cone stalks downy",
+   "from": [
+    2,
+    3,
+    1
+   ]
+  },
+  "Alnus rubra": {
+   "shape": "Simple, oval, 7-15 cm, pointed; base broadly wedge-shaped to straight",
+   "edge": "Shallow lobes with small blunt teeth; the very edge is narrowly rolled under",
+   "stalk": "1-2.5 cm, yellow or red",
+   "detail": "Greyish below, hairless or with short rusty hairs on the veins; 10-15 pairs of parallel, often reddish side veins",
+   "fruit": "Barrel-shaped cones 1.5-2.5 cm, three to eight together, on stout orange stalks or without",
+   "flower": "Male catkins 10-15 cm",
+   "bark": "Light grey, almost smooth",
+   "other": "Older twigs dark red; buds red",
+   "from": [
+    1,
+    2
+   ]
+  },
+  "Alnus lusitanica": {
+   "shape": "Simple, broadest above the middle to almost round, wide for its length; tip mostly straight-cut, often notched, rarely blunt",
+   "edge": "Uneven teeth",
+   "stalk": null,
+   "detail": "So like black alder that measurements overlap; only the chromosome number is sure",
+   "fruit": "Woody cones on slightly longer stalks (0.4-2.1 cm) than in black alder",
+   "flower": null,
+   "bark": null,
+   "other": "The alder of much of the Iberian Peninsula and north-western Africa",
+   "from": [
+    4,
+    0
+   ]
+  },
+  "Alnus rugosa": {
+   "shape": "Simple, narrow to broad oval, 5-12 cm, pointed; base broadly wedge-shaped to slightly heart-shaped",
+   "edge": "Coarse, sharp double teeth; hardly lobed",
+   "stalk": "Short, less than a third of the blade",
+   "detail": "Often bluish green and almost hairless below, with raised cross-veins like a ladder",
+   "fruit": "Woody cones about 1.5 cm, without stalks or almost so",
+   "flower": null,
+   "bark": "With many clear white dashes (breathing pores)",
+   "other": "Shrub or small tree to 6 m, from North America; often counted as a form of grey alder. The name has also been used for smooth alder (Alnus serrulata)",
+   "from": [
+    1,
+    5
+   ]
+  },
+  "Alnus japonica": {
+   "shape": "Simple, narrow oval to spear-shaped, 6-12 cm, with a slender tip; base wedge-shaped",
+   "edge": "Fine, shallow teeth",
+   "stalk": "1.5-2.5 cm",
+   "detail": "Glossy dark green above, light green below, hairless or almost so when grown",
+   "fruit": "Oval cones 1.5-2 cm, one to three together, stalked",
+   "flower": "Male catkins 5-9 cm, four to eight together, open in February or March",
+   "bark": null,
+   "other": "Pyramid-shaped tree with dense leaves",
+   "from": [
+    1,
+    2
+   ]
+  },
+  "Alnus rohlenae": {
+   "shape": "Simple, round to broadest above the middle, 5-9 × 4-8 cm; tip rounded or notched; base wedge-shaped",
+   "edge": "Single or double teeth, none near the base",
+   "stalk": "1.5-3 cm",
+   "detail": "Very like black alder; pale hair tufts in the vein corners below; 7-10 pairs of side veins",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Only in the western Balkans; sure only by counting chromosomes",
+   "from": [
+    3,
+    0
+   ]
+  },
+  "Alnus orientalis": {
+   "shape": "Simple, oval, pointed; base rounded or broadly wedge-shaped",
+   "edge": null,
+   "stalk": null,
+   "detail": "Hairless on both sides",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Young twigs hairless; from Cyprus and the lands of the eastern Mediterranean",
+   "from": [
+    1
+   ]
+  },
+  "Alnus tenuifolia": {
+   "shape": "Simple, oval, 4-10 cm, pointed; base rounded, sometimes slightly heart-shaped",
+   "edge": "Shallow blunt lobes with mostly blunt teeth",
+   "stalk": "1.5-2.5 cm",
+   "detail": "Light green below, hairless or slightly downy; about 10 pairs of side veins, each ending in a lobe",
+   "fruit": "Egg-shaped cones 1-1.5 cm, three to nine together, on stalks of 3-8 mm; the top one without a stalk",
+   "flower": "Male catkins open in March",
+   "bark": null,
+   "other": "Shrub or small tree to 10 m from western North America; twigs often red",
+   "from": [
+    1,
+    2
+   ]
+  },
+  "Alnus hirsuta": {
+   "shape": "Simple, broadly oval, large, 8-14 cm, shortly pointed; base rounded",
+   "edge": "Clear shallow lobes with coarse double teeth",
+   "stalk": "2-4 cm, downy",
+   "detail": "Bluish grey below with red-brown hairs, sometimes only on the veins",
+   "fruit": "Cones 1.5-2 cm, usually three or four together, short-stalked or without",
+   "flower": null,
+   "bark": null,
+   "other": "From north-eastern Asia; buds downy",
+   "from": [
+    1
+   ]
+  },
+  "Alnus spaethii": {
+   "shape": "Simple, narrow oval to spear-shaped, long, pointed",
+   "edge": "Sharp teeth, not lobed",
+   "stalk": null,
+   "detail": "Young leaves violet-purple as they unfold",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Garden cross of Japanese and Caucasian alder, planted in streets and parks",
+   "from": [
+    1,
+    2
+   ]
+  },
+  "Alnus subcordata": {
+   "shape": "Simple, oval to oblong, 5-16 cm, with a short sudden tip; base rounded or slightly heart-shaped",
+   "edge": "Irregular teeth, often double towards the tip",
+   "stalk": "2-2.5 cm or more, downy",
+   "detail": "Dark green above; light green and downy on the veins below; 8-10 pairs of side veins",
+   "fruit": "Large cones, 1.5-3 cm, one to five together, stalked, nodding",
+   "flower": "Male catkins to 15 cm; opens very early, sometimes in December",
+   "bark": null,
+   "other": "Young twigs downy",
+   "from": [
+    1,
+    2,
+    0
+   ]
+  },
+  "Alnus × elliptica": {
+   "shape": "Simple, oval to round, 4-7.5 cm; tip rounded, seldom pointed or notched; base rounded, hardly ever heart-shaped",
+   "edge": "Fine teeth",
+   "stalk": null,
+   "detail": "Glossy dark green above; hair tufts in the vein corners below",
+   "fruit": "Cones about 2-2.5 cm, two to five together",
+   "flower": "Male catkins 7.5-10 cm",
+   "bark": null,
+   "other": "Cordata × glutinosa, wild in Corsica and now and then in parks",
+   "from": [
+    2,
+    1
+   ]
+  },
+  "Alnus firma": {
+   "shape": "Simple, narrow oval, 5-12 cm, with a slender tip, like a hornbeam leaf; base rounded or wedge-shaped",
+   "edge": "Fine, sharp, uneven teeth",
+   "stalk": "Short, under 2 cm, hairy",
+   "detail": "10-18 pairs of straight, close side veins; downy on the veins below",
+   "fruit": "Cones about 2 cm, one or two together, stalked",
+   "flower": "Male catkins 5-7.5 cm, single or in twos, open March to April",
+   "bark": null,
+   "other": "Shrub or small tree; buds pointed, without a stalk",
+   "from": [
+    1,
+    2,
+    0
+   ]
+  },
+  "Alnus alnobetula": {
+   "shape": "Simple, oval, 2.5-6 cm, to 9 cm, shortly pointed; base broadly wedge-shaped to rounded",
+   "edge": "Fine, sharp, uneven teeth, not lobed",
+   "stalk": "About 1 cm",
+   "detail": "Sticky when young; green below, hairy at most on the veins; 5-10 pairs of side veins",
+   "fruit": "Small egg-shaped cones, about 1 cm, on thin stalks in loose clusters",
+   "flower": "Male catkins 5-7.5 cm, open together with the leaves in April and May",
+   "bark": null,
+   "other": "Green alder: shrub to 3 m with many stems, on mountain slopes; buds pointed, without a stalk",
+   "from": [
+    1,
+    2,
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Alnus glutinosa",
+   "b": "Alnus incana",
+   "differences": [
+    [
+     "shape",
+     "broadest above the middle; tip rounded or notched",
+     "oval; tip pointed"
+    ],
+    [
+     "edge",
+     "uneven teeth, not lobed",
+     "sharp double teeth on shallow lobes"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "downy"
+    ],
+    [
+     "detail",
+     "green below, hairless but for tufts in the vein corners; 5-8 pairs of side veins",
+     "grey and downy below; 9-15 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "each cone on its own clear stalk",
+     "cones without stalks or almost so"
+    ],
+    [
+     "bark",
+     "dark, cracked",
+     "light grey, smooth"
+    ],
+    [
+     "twig",
+     "hairless, sticky",
+     "grey, downy, not sticky"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus glutinosa",
+   "b": "Alnus × pubescens",
+   "differences": [
+    [
+     "shape",
+     "tip always rounded or notched",
+     "blunt and pointed tips, often on one tree"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "downy"
+    ],
+    [
+     "detail",
+     "hair only in the vein corners below",
+     "downy all over below"
+    ],
+    [
+     "twig",
+     "hairless, sticky",
+     "downy"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus incana",
+   "b": "Alnus × pubescens",
+   "differences": [
+    [
+     "shape",
+     "tip pointed",
+     "tip pointed or blunt"
+    ],
+    [
+     "edge",
+     "double teeth on shallow lobes",
+     "double teeth, less lobed"
+    ],
+    [
+     "detail",
+     "grey below; 9-15 pairs of side veins",
+     "green below, downy; fewer pairs of side veins"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus glutinosa",
+   "b": "Alnus cordata",
+   "differences": [
+    [
+     "shape",
+     "broadest above the middle, tip rounded or notched, base wedge-shaped",
+     "broadest below the middle, tip pointed, base heart-shaped"
+    ],
+    [
+     "edge",
+     "coarse, uneven teeth",
+     "small, even teeth"
+    ],
+    [
+     "detail",
+     "dark, little shine",
+     "very glossy"
+    ],
+    [
+     "fruit",
+     "cones 1-2 cm, three to five or more",
+     "cones 1.5-3 cm, one to three"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus glutinosa",
+   "b": "Alnus lusitanica",
+   "differences": [
+    [
+     "shape",
+     "tip mostly notched; usually longer than wide",
+     "tip more often straight-cut; on average wider for its length"
+    ],
+    [
+     "fruit",
+     "cone stalks 0.1-2.1 cm, often short",
+     "cone stalks 0.4-2.1 cm, on average longer"
+    ],
+    [
+     "place",
+     "most of Europe, in Spain mainly the north and east",
+     "western and southern Iberia, north-western Africa"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus glutinosa",
+   "b": "Alnus rohlenae",
+   "differences": [
+    [
+     "detail",
+     "5-8 pairs of side veins",
+     "7-10 pairs of side veins; pale hair tufts in the vein corners"
+    ],
+    [
+     "place",
+     "most of Europe",
+     "only the western Balkans"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus glutinosa",
+   "b": "Alnus × elliptica",
+   "differences": [
+    [
+     "shape",
+     "base wedge-shaped; tip rounded or notched",
+     "base rounded; tip mostly rounded"
+    ],
+    [
+     "edge",
+     "coarse, uneven teeth",
+     "fine teeth"
+    ],
+    [
+     "fruit",
+     "cones 1-2 cm",
+     "cones 2-2.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus cordata",
+   "b": "Alnus × elliptica",
+   "differences": [
+    [
+     "shape",
+     "base heart-shaped, tip pointed",
+     "base rounded, tip mostly rounded"
+    ],
+    [
+     "fruit",
+     "cones broad, 1.5-3 cm, one to three",
+     "cones narrower, about 2-2.5 cm, two to five"
+    ],
+    [
+     "flower",
+     "male catkins 5-7.5 cm",
+     "male catkins 7.5-10 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus cordata",
+   "b": "Alnus subcordata",
+   "differences": [
+    [
+     "shape",
+     "5-10 cm, almost as wide as long, base deeply heart-shaped",
+     "5-16 cm, longer than wide, base rounded or slightly heart-shaped"
+    ],
+    [
+     "edge",
+     "even, single teeth",
+     "irregular, partly double teeth"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "downy"
+    ],
+    [
+     "detail",
+     "hairless below but for tufts in the vein corners",
+     "downy on the veins below"
+    ],
+    [
+     "flower",
+     "male catkins 5-7.5 cm, March",
+     "male catkins to 15 cm, sometimes from December"
+    ],
+    [
+     "twig",
+     "hairless",
+     "downy"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus cordata",
+   "b": "Pyrus communis",
+   "differences": [
+    [
+     "detail",
+     "brownish hair tufts in the vein corners below",
+     "no hair tufts in the vein corners"
+    ],
+    [
+     "fruit",
+     "woody cones that stay all winter",
+     "pears"
+    ],
+    [
+     "flower",
+     "hanging catkins before the leaves",
+     "white flowers with five petals"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus cordata",
+   "b": "Tilia cordata",
+   "differences": [
+    [
+     "shape",
+     "base even",
+     "base often lopsided"
+    ],
+    [
+     "detail",
+     "one midrib with side veins",
+     "several main veins spread from the end of the stalk; rusty hair tufts below"
+    ],
+    [
+     "fruit",
+     "woody cones",
+     "round nutlets hanging from a pale wing-like leaf"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus incana",
+   "b": "Alnus rubra",
+   "differences": [
+    [
+     "shape",
+     "4-10 cm",
+     "7-15 cm"
+    ],
+    [
+     "edge",
+     "edge flat; teeth sharp",
+     "edge narrowly rolled under; teeth blunt"
+    ],
+    [
+     "detail",
+     "grey down below",
+     "greyish below, with at most short rusty hairs on the veins"
+    ],
+    [
+     "fruit",
+     "cones about 1.5 cm",
+     "cones 1.5-2.5 cm, often on orange stalks"
+    ],
+    [
+     "twig",
+     "grey, downy",
+     "soon hairless, dark red"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus incana",
+   "b": "Alnus rugosa",
+   "differences": [
+    [
+     "edge",
+     "double teeth on shallow lobes",
+     "coarse double teeth, hardly lobed"
+    ],
+    [
+     "stalk",
+     "more than a third of the blade",
+     "less than a third of the blade"
+    ],
+    [
+     "detail",
+     "grey and downy below",
+     "often bluish and almost hairless below, cross-veins like a ladder"
+    ],
+    [
+     "habit",
+     "tree to 20 m",
+     "shrub or small tree to 6 m"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus incana",
+   "b": "Alnus tenuifolia",
+   "differences": [
+    [
+     "edge",
+     "sharp teeth",
+     "blunt lobes and teeth"
+    ],
+    [
+     "detail",
+     "grey and downy below",
+     "light green and almost hairless below"
+    ],
+    [
+     "fruit",
+     "cones about 1.5 cm",
+     "cones 1-1.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus incana",
+   "b": "Alnus hirsuta",
+   "differences": [
+    [
+     "shape",
+     "4-10 cm, oval",
+     "8-14 cm, broadly oval"
+    ],
+    [
+     "stalk",
+     "1-3 cm",
+     "2-4 cm"
+    ],
+    [
+     "detail",
+     "grey down below",
+     "red-brown hairs below"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus rubra",
+   "b": "Alnus hirsuta",
+   "differences": [
+    [
+     "edge",
+     "narrowly rolled under; teeth blunt",
+     "flat; coarse sharp teeth"
+    ],
+    [
+     "stalk",
+     "1-2.5 cm, yellow or red",
+     "2-4 cm, downy"
+    ],
+    [
+     "detail",
+     "short rusty hairs on the veins at most; veins often reddish",
+     "red-brown hairs below; veins not reddish"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus spaethii",
+   "b": "Alnus japonica",
+   "differences": [
+    [
+     "edge",
+     "sharp teeth",
+     "fine, shallow teeth"
+    ],
+    [
+     "detail",
+     "young leaves violet-purple",
+     "young leaves green"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus spaethii",
+   "b": "Alnus subcordata",
+   "differences": [
+    [
+     "shape",
+     "narrow oval to spear-shaped",
+     "broad oval, base rounded or slightly heart-shaped"
+    ],
+    [
+     "detail",
+     "young leaves violet-purple",
+     "young leaves green, downy"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus subcordata",
+   "b": "Alnus orientalis",
+   "differences": [
+    [
+     "detail",
+     "downy on the veins below",
+     "hairless"
+    ],
+    [
+     "twig",
+     "downy",
+     "hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus firma",
+   "b": "Carpinus betulus",
+   "differences": [
+    [
+     "edge",
+     "fine, uneven teeth",
+     "sharp double teeth"
+    ],
+    [
+     "fruit",
+     "woody cones",
+     "hanging bunch of nutlets, each on a three-lobed leafy wing"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus incana",
+   "b": "Alnus alnobetula",
+   "differences": [
+    [
+     "shape",
+     "4-10 cm",
+     "mostly 2.5-6 cm, to 9 cm"
+    ],
+    [
+     "edge",
+     "sharp double teeth on shallow lobes",
+     "fine, sharp teeth, no lobes"
+    ],
+    [
+     "stalk",
+     "1-3 cm, downy",
+     "about 1 cm"
+    ],
+    [
+     "detail",
+     "dull above, grey and downy below",
+     "sticky when young; green below, 5-10 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "cones without stalks or almost so",
+     "small cones on thin stalks, in loose clusters"
+    ],
+    [
+     "flower",
+     "catkins open long before the leaves",
+     "catkins open with the leaves"
+    ],
+    [
+     "bud",
+     "blunt, on a short stalk",
+     "pointed, without a stalk"
+    ],
+    [
+     "habit",
+     "tree, or large shrub",
+     "mountain shrub with many stems, to 3 m"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus glutinosa",
+   "b": "Alnus alnobetula",
+   "differences": [
+    [
+     "shape",
+     "tip rounded or notched",
+     "tip pointed"
+    ],
+    [
+     "edge",
+     "coarse, uneven teeth",
+     "fine, sharp teeth"
+    ],
+    [
+     "fruit",
+     "cones 1-2 cm",
+     "cones about 1 cm, on thin stalks in loose clusters"
+    ],
+    [
+     "flower",
+     "catkins open before the leaves",
+     "catkins open with the leaves"
+    ],
+    [
+     "bud",
+     "on a short stalk",
+     "pointed, without a stalk"
+    ],
+    [
+     "habit",
+     "tree of wet ground",
+     "shrub of mountain slopes"
+    ]
+   ]
+  },
+  {
+   "a": "Alnus glutinosa",
+   "b": "Corylus avellana",
+   "differences": [
+    [
+     "shape",
+     "tip rounded or notched, base wedge-shaped",
+     "sudden pointed tip, base heart-shaped"
+    ],
+    [
+     "stalk",
+     "1-2.5 cm, hairless",
+     "0.6-1.2 cm, sticky hairs"
+    ],
+    [
+     "detail",
+     "hairless but for tufts below, a little sticky",
+     "softly hairy"
+    ],
+    [
+     "fruit",
+     "small woody cones that stay all winter",
+     "nuts in a leafy husk"
+    ],
+    [
+     "bark",
+     "dark, cracked",
+     "shiny pale brown, smooth"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves cut halfway to the midrib or deeper, into lobes (trees of parks and gardens)",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaves not cut, or with lobes much shallower than halfway to the midrib",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Cut leaves green and almost hairless below",
+    [
+     "Alnus glutinosa"
+    ]
+   ],
+   [
+    "detail",
+    "Cut leaves grey and downy below",
+    [
+     "Alnus incana"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaf tips rounded, straight-cut or notched; leaves broadest above the middle, or round",
+    "4"
+   ],
+   [
+    "shape",
+    "Leaf tips pointed, at least on most leaves",
+    "8"
+   ]
+  ],
+  "4": [
+   [
+    "edge",
+    "Teeth fine and even; leaf very glossy, base rounded; cones about 2-2.5 cm",
+    [
+     "Alnus × elliptica"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth coarse and uneven; base wedge-shaped or rounded; cones to 2 cm",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Leaves downy all over below; young twigs downy",
+    [
+     "Alnus × pubescens"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves hairless below but for tufts in the vein corners; young twigs hairless",
+    "6"
+   ]
+  ],
+  "6": [
+   [
+    "place",
+    "Wild in Spain, Portugal, north-western Africa or the western Balkans",
+    "7"
+   ],
+   [
+    "place",
+    "Anywhere else, or planted",
+    [
+     "Alnus glutinosa"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "place",
+    "Spain, Portugal or north-western Africa: look at many cone stalks and leaf tips; often only a specialist can tell",
+    [
+     "Alnus lusitanica",
+     "Alnus glutinosa"
+    ]
+   ],
+   [
+    "place",
+    "Western Balkans: often only a specialist can tell",
+    [
+     "Alnus rohlenae",
+     "Alnus glutinosa"
+    ]
+   ]
+  ],
+  "8": [
+   [
+    "edge",
+    "Edge with shallow toothed lobes, or with large, coarse double teeth",
+    "9"
+   ],
+   [
+    "edge",
+    "Edge with small teeth, never lobed",
+    "14"
+   ]
+  ],
+  "9": [
+   [
+    "edge",
+    "Very edge of the leaf narrowly rolled under; 10-15 pairs of parallel, often reddish side veins",
+    [
+     "Alnus rubra"
+    ]
+   ],
+   [
+    "edge",
+    "Edge of the leaf flat",
+    "10"
+   ]
+  ],
+  "10": [
+   [
+    "shape",
+    "Leaves large, 8-14 cm, broadly oval, with red-brown hairs below",
+    [
+     "Alnus hirsuta"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly 4-10 cm, with whitish or grey hairs below, or almost hairless",
+    "11"
+   ]
+  ],
+  "11": [
+   [
+    "edge",
+    "Lobes and teeth blunt; leaves light green below, almost hairless",
+    [
+     "Alnus tenuifolia"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth sharp; leaves grey, bluish or downy below",
+    "12"
+   ]
+  ],
+  "12": [
+   [
+    "detail",
+    "Leaves green and downy below; some leaves on the same tree blunt",
+    [
+     "Alnus × pubescens"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves grey or bluish below, all pointed",
+    "13"
+   ]
+  ],
+  "13": [
+   [
+    "detail",
+    "Leaves grey and downy below, on downy stalks; edge usually with shallow lobes; a tree",
+    [
+     "Alnus incana"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves bluish and almost hairless below, with cross-veins like a ladder; coarse double teeth, hardly lobed; a shrub or small tree",
+    [
+     "Alnus rugosa"
+    ]
+   ]
+  ],
+  "14": [
+   [
+    "shape",
+    "Leaves narrow oval, like a hornbeam's, with 10-18 pairs of straight, close side veins",
+    [
+     "Alnus firma"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves not like a hornbeam's: side veins fewer and wider apart",
+    "15"
+   ]
+  ],
+  "15": [
+   [
+    "shape",
+    "Leaves mostly 2.5-6 cm, on a many-stemmed mountain shrub; buds pointed, without a stalk of their own",
+    [
+     "Alnus alnobetula"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly 5-16 cm, on a tree; buds on a short stalk",
+    "16"
+   ]
+  ],
+  "16": [
+   [
+    "shape",
+    "Leaf base clearly heart-shaped; leaf almost as wide as long, hairless but for tufts in the vein corners below",
+    [
+     "Alnus cordata"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf base rounded, wedge-shaped or only slightly heart-shaped; leaf clearly longer than wide",
+    "17"
+   ]
+  ],
+  "17": [
+   [
+    "shape",
+    "Leaves narrow oval to spear-shaped, base mostly wedge-shaped",
+    "18"
+   ],
+   [
+    "shape",
+    "Leaves broadly oval, base rounded, broadly wedge-shaped or slightly heart-shaped",
+    "19"
+   ]
+  ],
+  "18": [
+   [
+    "detail",
+    "Young leaves violet-purple as they unfold; teeth sharp",
+    [
+     "Alnus spaethii"
+    ]
+   ],
+   [
+    "detail",
+    "Young leaves green; teeth fine and shallow",
+    [
+     "Alnus japonica"
+    ]
+   ]
+  ],
+  "19": [
+   [
+    "detail",
+    "Leaf veins below, leaf stalks and young twigs downy",
+    [
+     "Alnus subcordata"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves and young twigs hairless",
+    [
+     "Alnus orientalis"
+    ]
+   ]
+  ]
+ }
+}

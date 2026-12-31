@@ -1,0 +1,129 @@
+{
+ "genus": "Eriobotrya",
+ "sources": [
+  {
+   "name": "Flora Europaea, vol. 2: Eriobotrya, at Plazi TreatmentBank",
+   "url": "https://doi.org/10.5281/zenodo.293200"
+  },
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Eriobotrya japonica": {
+   "shape": "Simple, evergreen, large, oval to oblong, often widest above the middle, wedge-shaped base, 12-25 cm",
+   "edge": "Distant teeth, each at the end of a straight side vein; smooth towards the base",
+   "stalk": "Almost none, thick and woolly",
+   "detail": "Stiff and wrinkled, with deeply sunken, straight side veins; glossy above, red-brown felt below",
+   "fruit": "Pear-shaped or oval, 3-6 cm, yellow to orange, in bunches; one or a few large brown seeds of 1-1.5 cm; ripe in spring",
+   "flower": "White, about 1 cm across, scented, half hidden in rusty wool, in dense clusters 10-16 cm long, in autumn",
+   "bark": null,
+   "other": "Small tree to 6-10 m with thick, woolly twigs",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Eriobotrya japonica",
+   "b": "Magnolia grandiflora",
+   "differences": [
+    [
+     "edge",
+     "distant teeth",
+     "smooth"
+    ],
+    [
+     "stalk",
+     "almost none",
+     "about 2 cm or more"
+    ],
+    [
+     "detail",
+     "dull felt below; wrinkled, side veins deeply sunken",
+     "rusty felt below; smooth and mirror-glossy above, side veins faint"
+    ],
+    [
+     "fruit",
+     "yellow, like a small pear",
+     "cone-like, with red seeds"
+    ],
+    [
+     "flower",
+     "small, many together, in autumn",
+     "single, white, 15 cm or more across, in summer"
+    ]
+   ]
+  },
+  {
+   "a": "Eriobotrya japonica",
+   "b": "Photinia serratifolia",
+   "differences": [
+    [
+     "shape",
+     "12-25 cm, base wedge-shaped",
+     "10-18 cm, base usually rounded"
+    ],
+    [
+     "edge",
+     "distant, coarse teeth",
+     "many small, close teeth"
+    ],
+    [
+     "stalk",
+     "almost none",
+     "2-3 cm"
+    ],
+    [
+     "detail",
+     "wrinkled; red-brown felt below",
+     "smooth; hairless, yellowish green below; young leaves reddish"
+    ],
+    [
+     "fruit",
+     "yellow, 3-6 cm",
+     "red, 5-6 mm, many together"
+    ],
+    [
+     "flower",
+     "in rusty wool, in autumn",
+     "in broad, hairless clusters, in late spring"
+    ]
+   ]
+  },
+  {
+   "a": "Eriobotrya japonica",
+   "b": "Crataegus germanica",
+   "differences": [
+    [
+     "shape",
+     "12-25 cm, evergreen",
+     "6-15 cm, falls in autumn"
+    ],
+    [
+     "edge",
+     "distant, coarse teeth",
+     "smooth or with very fine teeth near the tip"
+    ],
+    [
+     "detail",
+     "leathery, red-brown felt below",
+     "soft, dull, hairy; not felted red-brown"
+    ],
+    [
+     "fruit",
+     "smooth yellow pear",
+     "brown, flat-topped, with five long sepals around a wide hollow"
+    ],
+    [
+     "flower",
+     "about 1 cm across, many together",
+     "3-5 cm across, single"
+    ]
+   ]
+  }
+ ]
+}

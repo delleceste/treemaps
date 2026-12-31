@@ -1,0 +1,2753 @@
+{
+ "genus": "Prunus",
+ "note": "Look at grown leaves of ordinary twigs, not of suckers. Plums and cherries cross freely, and garden cherries exist in hundreds of forms: many Japanese cherries can only be named to a group. Prunus amygdalus and Prunus dulcis are two names of the almond.",
+ "sources": [
+  {
+   "name": "Flora Europaea, vol. 2: Prunus (D. A. Webb), at Plazi TreatmentBank",
+   "url": "https://doi.org/10.5281/zenodo.293200"
+  },
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Trees of North Carolina: Prunus",
+   "url": "https://herbarium.ncsu.edu/tnc/prunus.htm"
+  },
+  {
+   "name": "Go Botany, Native Plant Trust: key to Prunus",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/prunus/"
+  },
+  {
+   "name": "Arbolapp Canarias: Prunus lusitanica",
+   "url": "https://www.arbolappcanarias.es/especies/ficha/prunus-lusitanica/"
+  },
+  {
+   "name": "Red Data Book of Ukraine: Cerasus klokovii",
+   "url": "https://redbook-ua.org/item/cerasus-klokovii-sobko/"
+  },
+  {
+   "name": "Junta de Andalucía (REDIAM): Prunus ramburii",
+   "url": "https://portalrediam.cica.es/recursosVisor/pdfs/aplicacionVegetacion/ETNO/Prunus_ramburii.pdf"
+  },
+  {
+   "name": "Virginia Tech Dendrology: Yoshino cherry",
+   "url": "https://dendro.cnre.vt.edu/DENDROLOGY/syllabus/factsheet.cfm?ID=312"
+  },
+  {
+   "name": "NC State Extension Plant Toolbox: Prunus caroliniana",
+   "url": "https://plants.ces.ncsu.edu/plants/prunus-caroliniana/"
+  },
+  {
+   "name": "NC State Extension Plant Toolbox: Prunus serrula",
+   "url": "https://plants.ces.ncsu.edu/plants/prunus-serrula/"
+  }
+ ],
+ "species": {
+  "Prunus spinosa": {
+   "shape": "Simple, small, 2-4 cm, widest above the middle, wedge-shaped at the base, tip blunt",
+   "edge": "Fine teeth, blunt or sharp, single",
+   "stalk": "Short",
+   "detail": "Dull green and hairless above; usually a little hair on the veins below",
+   "fruit": "Round, 1-1.5 cm, blue-black under a thick white bloom, upright on a short stalk",
+   "flower": "White, 1-1.5 cm across, mostly single but very many, well before the leaves",
+   "bark": "Blackish",
+   "other": "Dense suckering shrub to 4 m; side twigs end in hard thorns; young twigs usually finely hairy",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus avium": {
+   "shape": "Simple, oval, widest at or above the middle, with a sudden pointed tip, 6-15 cm long, 4-7 cm wide",
+   "edge": "Deep but blunt teeth, rather uneven",
+   "stalk": "2-5 cm, with two large reddish glands at the top",
+   "detail": "Thin, soft and hanging when young; dull above, some hair left on the veins below; side veins clear",
+   "fruit": "Round cherry, 0.9-1.2 cm in wild trees (to 2.5 cm in orchards), dark red to black, smooth, on a stalk of 2-5 cm, no leafy scales at the base",
+   "flower": "White, 2.5-3.5 cm across, 2-6 from one point, with the first leaves; cup of the flower narrowed at the mouth",
+   "bark": "Red-brown, shiny, with horizontal bands of pores; peels in papery strips",
+   "other": "Real tree to 20-30 m with one straight trunk",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Prunus padus": {
+   "shape": "Simple, oval, often widest above the middle, with a sudden pointed tip, base rounded or slightly heart-shaped, 6-12 cm",
+   "edge": "Fine, sharp, single teeth",
+   "stalk": "1-1.5 cm, hairless, with small glands at the top",
+   "detail": "Dull green and slightly wrinkled above, greyish below; hairless or only tufts in the vein corners (mountain and northern form hairy below)",
+   "fruit": "Round, 6-8 mm, shiny black, many along a hanging stalk; nothing left of the flower at its base; stone ridged",
+   "flower": "White, 1-1.5 cm across, 15-35 in loose, usually hanging spikes 10-15 cm long, scented, after the leaves",
+   "bark": "Dark grey-brown, unpleasant smell when scratched",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus laurocerasus": {
+   "shape": "Simple, evergreen, thick, oblong, 5-15 cm (to 25 cm in garden forms)",
+   "edge": "Smooth or with a few shallow, distant teeth, edge slightly rolled down",
+   "stalk": "0.5-1 cm, thick, pale green like the young twigs",
+   "detail": "Very glossy, stiff; one or more flat round glands on the underside near the stalk; bitter almond smell when crushed",
+   "fruit": "Egg-shaped to conical, 0.8-1.2 cm, black-purple, in upright spikes",
+   "flower": "White, 8 mm across, in upright spikes 5-13 cm long, about as long as the leaf beside them",
+   "bark": null,
+   "other": "Broad shrub or small tree to 6-8 m",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus cerasifera": {
+   "shape": "Simple, oval, widest at or above the middle, short tip, 3-7 cm long, 2-3.5 cm wide",
+   "edge": "Fine, regular, blunt teeth pressed forward",
+   "stalk": "0.6-1.2 cm",
+   "detail": "Glossy and hairless above, hair along the midrib below; usually fewer than 6 pairs of side veins; dark red leaves in the common garden forms",
+   "fruit": "Round plum, 2-3 cm, red or yellow, hairless, little or no bloom, on a stalk of 0.5-1.5 cm",
+   "flower": "White (pink in red-leaved forms), 2-2.5 cm across, mostly single, with or just before the leaves; among the first of spring",
+   "bark": null,
+   "other": "Young twigs green or reddish, shiny and hairless; sometimes a few thorns",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Prunus domestica": {
+   "shape": "Simple, oval, often widest above the middle, 3-10 cm long, 2-5 cm wide",
+   "edge": "Coarse, blunt teeth",
+   "stalk": "1-2.5 cm",
+   "detail": "Dull green, veins sunken above; usually hairy and clearly netted below",
+   "fruit": "Plum, 2-7.5 cm, round to oblong, with a groove and bloom; purple, blue, red, yellow or green, hanging",
+   "flower": "White, often greenish, 1.5-2.5 cm across, usually 2-3 together, with the leaves",
+   "bark": "Dull brown",
+   "other": "Young twigs dull, often hairy; wild plants somewhat thorny. Damsons and greengages (subsp. insititia) belong here",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus serotina": {
+   "shape": "Simple, oblong to lance-shaped, long pointed tip, wedge-shaped base, 5-12 cm",
+   "edge": "Very fine teeth, blunt-tipped, curved inwards and pressed forward",
+   "stalk": "0.6-2.5 cm, with small glands at the top",
+   "detail": "Glossy dark green, almost leathery; 15 or more pairs of faint side veins; often a strip of white, later rusty hair along the midrib below",
+   "fruit": "Slightly flattened, 8-10 mm, red then purple-black, along a common stalk; the small green star of the flower stays at its base; stone smooth",
+   "flower": "Creamy white, 8-10 mm across, about 30 in narrow spikes 6-15 cm long, after the leaves",
+   "bark": "Dark; smells aromatic when scratched",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Prunus mahaleb": {
+   "shape": "Simple, almost round or broadly egg-shaped, with a short blunt tip, base rounded or slightly heart-shaped, 3-7 cm",
+   "edge": "Fine, blunt teeth, each with a small hard gland",
+   "stalk": "1-2 cm",
+   "detail": "Slightly glossy; hairless, or a little hair along the midrib below",
+   "fruit": "Egg-shaped, 6-10 mm, black, thin flesh, a few together on short stalks",
+   "flower": "White, 1-1.5 cm across, fragrant, 3-10 in a short, almost flat cluster with small leaves at its base",
+   "bark": null,
+   "other": "Shrub or small tree to 10 m with wide branches; young twigs finely downy; wood scented",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Prunus cerasus": {
+   "shape": "Simple, oval, pointed, 5-8 cm",
+   "edge": "Fine blunt teeth, often double",
+   "stalk": "1-3 cm, often without glands",
+   "detail": "Firm and flat, not hanging; glossy above, almost hairless below",
+   "fruit": "Round cherry, slightly flattened, bright to dark red, on a stalk of 1-3.5 cm; often small leafy scales where the stalks meet",
+   "flower": "White, about 2.5 cm across, 2-6 from one point with small green leaves at the base; cup of the flower wide open",
+   "bark": null,
+   "other": "Shrub or small tree to 8-10 m with thin, spreading or hanging branches and many suckers, without a clear trunk",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Prunus lusitanica": {
+   "shape": "Simple, evergreen, leathery, oblong to lance-shaped, tapering to a point, 6-13 cm long, 2.5-5 cm wide",
+   "edge": "Regular, shallow teeth all round",
+   "stalk": "1.5-2.5 cm, dark red like the young twigs",
+   "detail": "Very dark glossy green above, paler below; hairless; no glands on the underside",
+   "fruit": "Egg-shaped, pointed, 0.8-1.3 cm, purple-black, on a stalk about as long as itself",
+   "flower": "White, about 1 cm across, 50-100 in slender spikes 15-28 cm long, much longer than the leaves",
+   "bark": null,
+   "other": "Shrub or tree, usually 3-8 m, rarely to 20 m",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus persica": {
+   "shape": "Simple, narrow and lance-shaped, widest at or just above the middle, long pointed tip, 5-15 cm long, 2-4 cm wide",
+   "edge": "Fine sharp teeth",
+   "stalk": "1-1.5 cm, with glands",
+   "detail": "Hairless when grown; often folded along the midrib and curved backwards",
+   "fruit": "Round, 4-8 cm, velvety (smooth in nectarines), yellow or greenish flushed red, juicy; stone deeply furrowed and pitted",
+   "flower": "Pink, rarely white, 2.5-3.5 cm across, almost stalkless, mostly single, before the leaves",
+   "bark": null,
+   "other": "Small tree to 6-8 m; young twigs straight, hairless, reddish",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus armeniaca": {
+   "shape": "Simple, broadly egg-shaped to almost round, with a sudden short tip, base straight or slightly heart-shaped, 5-10 cm long, 5-8 cm wide",
+   "edge": "Close, fine, blunt teeth",
+   "stalk": "2-4 cm, often reddish",
+   "detail": "Hairless, or only tufts in the vein corners below; young leaves reddish",
+   "fruit": "Round, 3-8 cm, finely velvety, orange-yellow with a red cheek; stone smooth with a ridged edge",
+   "flower": "White or very pale pink, about 2.5 cm across, almost stalkless, single or in pairs, before the leaves",
+   "bark": "Reddish",
+   "other": "Round-headed tree to 10 m",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus amygdalus": {
+   "shape": "Simple, narrow and lance-shaped, usually widest just below the middle, 4-12 cm long, 1-3 cm wide",
+   "edge": "Fine, regular, blunt teeth",
+   "stalk": "To 2.5 cm, with glands",
+   "detail": "Hairless on both sides, flat or slightly folded",
+   "fruit": "Flattened egg shape, 3.5-6 cm, grey-green and velvety; the dry leathery flesh splits open around a pitted stone",
+   "flower": "Pink in bud, then pale pink or almost white, 3-5 cm across, mostly in pairs, before the leaves; among the very first of the year",
+   "bark": "Grey",
+   "other": "Tree to 8 m; wild plants thorny and tangled. The same tree as Prunus dulcis, under another name",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus dulcis": {
+   "shape": "Simple, narrow and lance-shaped, usually widest just below the middle, 4-12 cm long, 1-3 cm wide",
+   "edge": "Fine, regular, blunt teeth",
+   "stalk": "To 2.5 cm, with glands",
+   "detail": "Hairless on both sides, flat or slightly folded",
+   "fruit": "Flattened egg shape, 3.5-6 cm, grey-green and velvety; the dry leathery flesh splits open around a pitted stone",
+   "flower": "Pink in bud, then pale pink or almost white, 3-5 cm across, mostly in pairs, before the leaves; among the very first of the year",
+   "bark": "Grey",
+   "other": "Tree to 8 m; wild plants thorny and tangled. The same tree as Prunus amygdalus, under another name",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus × fruticans": {
+   "shape": "Simple, oval, widest above the middle, 4-5 cm, tip often slightly pointed",
+   "edge": "Fine teeth",
+   "stalk": null,
+   "detail": "Between Prunus spinosa and the damson (Prunus domestica subsp. insititia)",
+   "fruit": "Round, 1.4-1.8 cm, blue-black, larger than a sloe",
+   "flower": "White, larger than in Prunus spinosa",
+   "bark": null,
+   "other": "Usually without thorns. Its limits against both parents are blurred",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus serrulata": {
+   "shape": "Simple, egg-shaped to lance-shaped, with a long drawn-out tip, 6-12 cm",
+   "edge": "Sharp teeth, often double, each drawn out into a fine bristle",
+   "stalk": "1.5-3 cm, hairless, usually with 2-4 glands",
+   "detail": "Hairless, bluish green below; bronze-coloured when young in many forms",
+   "fruit": "Small, round, black; most garden forms bear none",
+   "flower": "White to deep pink, 3-4 cm across, 3-5 on a common stalk with small leaf-like bracts; very often double",
+   "bark": "Smooth, chestnut-brown, with horizontal bands of pores",
+   "other": "Hundreds of garden forms, the usual Japanese cherries of streets and parks",
+   "from": [
+    1
+   ]
+  },
+  "Prunus virginiana": {
+   "shape": "Simple, broadly oval, often widest above the middle, with a sudden short tip, 4-12 cm",
+   "edge": "Fine, close, very sharp teeth standing outwards",
+   "stalk": "1-2 cm, with glands",
+   "detail": "Dull or only slightly shiny above; 8-11 pairs of clear side veins; hairless below except tufts in the vein corners",
+   "fruit": "Round, about 8 mm, dark red to dark purple, along a common stalk; nothing left of the flower at its base; stone smooth",
+   "flower": "White, 8-10 mm across, in dense spikes 7-15 cm long, after the leaves",
+   "bark": "Not aromatic",
+   "other": "Usually a suckering shrub to 5 m, rarely a tree to 10 m",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Prunus brigantina": {
+   "shape": "Simple, egg-shaped, pointed, base straight or slightly heart-shaped, 4-8 cm long, 2.5-5 cm wide",
+   "edge": "Large, sharp, irregular teeth, often double",
+   "stalk": "1-2 cm, hairy",
+   "detail": "Glossy and hairless above, hairy on the veins below",
+   "fruit": "Round, about 2.5 cm, yellow, smooth and hairless; stone smooth",
+   "flower": "White or pinkish, 1.5-2 cm across, 2-5 together on very short stalks, before or with the leaves",
+   "bark": null,
+   "other": "Shrub or small tree, 2-6 m, without thorns. Only in the south-western Alps, on dry stony slopes",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus tomentosa": {
+   "shape": "Simple, oval, often widest above the middle, with a sudden tip, 5-7 cm",
+   "edge": "Uneven, sharp teeth",
+   "stalk": "Very short, 2-4 mm",
+   "detail": "Wrinkled, dull and hairy above, densely woolly below",
+   "fruit": "Almost round cherry, about 1 cm, scarlet, on a very short stalk, hairless or slightly hairy",
+   "flower": "White, slightly pink, 1.5-2 cm across, single or in pairs, almost stalkless, before or with the leaves",
+   "bark": null,
+   "other": "Spreading shrub to 3 m; young twigs felted",
+   "from": [
+    1
+   ]
+  },
+  "Prunus azorica": {
+   "shape": "Simple, evergreen, leathery, broadly oval, 4.5-6.5 cm wide",
+   "edge": "Regular, shallow teeth",
+   "stalk": "Dark red like the young twigs",
+   "detail": "Dark glossy green, hairless",
+   "fruit": "Egg-shaped, purple-black, much longer than its stalk",
+   "flower": "White, 20-30 in spikes 10-17 cm long",
+   "bark": null,
+   "other": "Shrub or small tree. Only in the Azores; often counted as a subspecies of Prunus lusitanica",
+   "from": [
+    0
+   ]
+  },
+  "Prunus americana": {
+   "shape": "Simple, oval, usually widest above the middle, with a sudden long tip, wedge-shaped base, 6-10 cm",
+   "edge": "Sharp teeth, often double, without glands",
+   "stalk": "Without glands",
+   "detail": "Almost hairless, at most some hair along the midrib below",
+   "fruit": "Round plum, 2-3 cm, red, rarely yellow",
+   "flower": "White, 2-3 cm across, 2-5 together on hairless stalks",
+   "bark": null,
+   "other": "Small tree that suckers into thickets",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Prunus pensylvanica": {
+   "shape": "Simple, narrow, egg-shaped to lance-shaped, two to five times as long as wide, with a long drawn-out tip, 6-11 cm",
+   "edge": "Very fine, sharp teeth",
+   "stalk": "1-2 cm",
+   "detail": "Hairless on both sides",
+   "fruit": "Round cherry, only 5-7 mm, bright red, on a thin stalk of 1-1.5 cm",
+   "flower": "White, 1.2-1.6 cm across, 2-5 from one point or in a very short cluster",
+   "bark": null,
+   "other": "Shrub or small tree to 12 m; twigs thin, reddish, shiny and hairless",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Prunus prostrata": {
+   "shape": "Simple, very small, 1-3 cm, narrow to broadly oval",
+   "edge": "Deep, sharp teeth, mostly in the upper half",
+   "stalk": "Very short",
+   "detail": "Hairless above; grey-felted to hairless below",
+   "fruit": "Broadly egg-shaped, about 8 mm, red, almost stalkless",
+   "flower": "Bright pink, about 1.5 cm across, mostly single, almost stalkless, before the leaves",
+   "bark": null,
+   "other": "Creeping or low spreading shrub, at most 1 m, on Mediterranean mountains",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus maackii": {
+   "shape": "Simple, oval, pointed, base rounded, 6-10 cm",
+   "edge": "Very fine, sharp teeth",
+   "stalk": "1-2 cm, usually with glands",
+   "detail": "Underside dotted with tiny glands and slightly hairy on the veins",
+   "fruit": "Round, about 5 mm, black, along a common stalk",
+   "flower": "White, about 1 cm across, in dense, hairy, leafless spikes 5-7 cm long, after the leaves",
+   "bark": "Shiny golden to yellow-brown, peeling in thin curls: the best mark",
+   "other": "Tree to 15 m",
+   "from": [
+    1
+   ]
+  },
+  "Prunus sargentii": {
+   "shape": "Simple, oval, often widest above the middle, with a long drawn-out tip, 7-12 cm",
+   "edge": "Sharp, pointed teeth, not drawn out into bristles",
+   "stalk": "2-3 cm, hairless",
+   "detail": "Hairless, bluish green below; purplish when it unfolds",
+   "fruit": "Egg-shaped, about 1 cm, purple-black",
+   "flower": "Pink, single, 3-4 cm across, 2-4 from one point without a common stalk, before the leaves",
+   "bark": "Smooth, chestnut-brown, with large bands of pores",
+   "other": "Early red and orange autumn colour",
+   "from": [
+    1
+   ]
+  },
+  "Prunus × subhirtella": {
+   "shape": "Simple, narrowly oval, pointed, 3-7 cm (to 10 cm in tall forms)",
+   "edge": "Sharp teeth, often double",
+   "stalk": "About 6 mm, hairy",
+   "detail": "Hairy on the veins below; about 10 pairs of side veins",
+   "fruit": "Round, about 8 mm, black",
+   "flower": "Pale pink, about 1.8 cm across, 2-5 from one point, before the leaves; the form Autumnalis also flowers in autumn and winter; cup hairy, tubular",
+   "bark": null,
+   "other": "Much-branched small tree with thin twigs; a weeping form is common",
+   "from": [
+    1
+   ]
+  },
+  "Prunus webbii": {
+   "shape": "Simple, narrow, 3-5 cm long, less than 1 cm wide",
+   "edge": "Fine, blunt teeth",
+   "stalk": null,
+   "detail": "Hairless",
+   "fruit": "Velvety, 2-2.5 cm, hardly flattened; stone only slightly pitted",
+   "flower": "Deep pink, about 2 cm across, before the leaves",
+   "bark": null,
+   "other": "Thorny, tangled bush or small tree with branches at wide angles; wild in the south of Italy and the Balkans, and in Crete",
+   "from": [
+    0
+   ]
+  },
+  "Prunus incisa": {
+   "shape": "Simple, egg-shaped or widest above the middle, with a long tip, 3-5.5 cm",
+   "edge": "Deep, sharp, double teeth, as if cut into the leaf",
+   "stalk": "0.8-1 cm, thin, hairy",
+   "detail": "Hairy above and on the veins below; purplish when it unfolds",
+   "fruit": "Egg-shaped, 6-8 mm, purple-black",
+   "flower": "White to pale pink, small, 1-3 together, nodding, before the leaves; cup of the flower wine-red",
+   "bark": null,
+   "other": "Bushy shrub, sometimes a tree to 10 m",
+   "from": [
+    1
+   ]
+  },
+  "Prunus × eminens": {
+   "shape": "Simple, oval, pointed; in size between Prunus cerasus (5-8 cm) and Prunus fruticosa (2-5 cm)",
+   "edge": "Fine, blunt teeth",
+   "stalk": null,
+   "detail": "Firm and glossy, almost hairless, like both parents",
+   "fruit": "Round, dark red cherry on a long stalk",
+   "flower": "White, a few from one point",
+   "bark": null,
+   "other": "Hybrid of the sour cherry with the dwarf steppe cherry; a suckering shrub",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus incana": {
+   "shape": "Simple, narrowly oval to lance-shaped, pointed or bluntish, 3-6 cm",
+   "edge": "Fine, sharp teeth",
+   "stalk": "About 2 mm",
+   "detail": "Smooth dark green above; grey or white felt below: the best mark",
+   "fruit": "Round, 6-8 mm, red",
+   "flower": "Pink, about 1 cm across, single or in pairs, with the leaves",
+   "bark": null,
+   "other": "Loose shrub to 2 m",
+   "from": [
+    1
+   ]
+  },
+  "Prunus ramburii": {
+   "shape": "Simple, small, 1.5-2.5 cm long, under 1 cm wide, narrow, often widest above the middle, wedge-shaped base",
+   "edge": "Very fine, blunt teeth with red-brown glands",
+   "stalk": "2-5 mm, hairless",
+   "detail": "Glossy; hairless on both sides",
+   "fruit": "Egg-shaped to round, 6-12 mm, blue-black with bloom",
+   "flower": "White, about 1 cm across, mostly 2-4 together, with the leaves",
+   "bark": "Silvery grey on older branches",
+   "other": "Very thorny, dense shrub to 2.5 m; only in the mountains of south-eastern Spain",
+   "from": [
+    0,
+    6
+   ]
+  },
+  "Prunus cocomilia": {
+   "shape": "Simple, small, oval, often widest above the middle, 2.5-5 cm long, 1-2.5 cm wide",
+   "edge": "Fine, blunt teeth",
+   "stalk": "Short",
+   "detail": "Hairless on both sides",
+   "fruit": "Oblong and slightly pointed, 1.2-4 cm, yellow flushed with purple-red, hairless",
+   "flower": "White or greenish white, about 1 cm across, 2-4 together on stalks of 2-4 mm, with the leaves",
+   "bark": null,
+   "other": "Shrub or small tree of the mountains of southern Italy, Sicily and the southern Balkans; low and creeping high up",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus cornuta": {
+   "shape": "Simple, large, oblong to oval, pointed, 8-20 cm",
+   "edge": "Fine teeth",
+   "stalk": "1.5-3 cm, usually with glands",
+   "detail": "Dark green above, paler below, hairy on the veins when young",
+   "fruit": "Round, about 8 mm, red, later brown-purple, along a common stalk",
+   "flower": "White, 6-8 mm across, in dense spikes 8-16 cm long, after the leaves",
+   "bark": null,
+   "other": "Tree to 20 m",
+   "from": [
+    1
+   ]
+  },
+  "Prunus × yedoensis": {
+   "shape": "Simple, broadly oval, often widest above the middle, pointed, 6-12 cm",
+   "edge": "Strong, sharp, double teeth",
+   "stalk": "Hairy, with glands",
+   "detail": "Green when it unfolds; hairless above, hairy on the veins below",
+   "fruit": "Round, about 1.2 cm, black",
+   "flower": "Pink in bud, then almost white, 3-3.5 cm across, 4-6 together on a short common stalk, before the leaves; cup hairy, tubular",
+   "bark": "Smooth, grey, with large horizontal bands of pores",
+   "other": "Broad tree to 15 m",
+   "from": [
+    1,
+    7
+   ]
+  },
+  "Prunus hixa": {
+   "shape": "Simple, evergreen, leathery, long and narrow, 10-15 cm long, 3-4 cm wide, with a sudden long tip",
+   "edge": "Regular teeth",
+   "stalk": "To 3 cm, usually reddish like the young twigs",
+   "detail": "Glossy dark green above, paler and dull below; hairless",
+   "fruit": "Egg-shaped, 0.8-1.3 cm, purple",
+   "flower": "White, in upright spikes to 25 cm long",
+   "bark": "Greyish, more or less smooth",
+   "other": "Tree over 10 m in the laurel forests of the Canary Islands and Madeira; often counted as a subspecies of Prunus lusitanica",
+   "from": [
+    4
+   ]
+  },
+  "Prunus × gondouinii": {
+   "shape": "Simple, oval, pointed, large like those of Prunus avium",
+   "edge": "Blunt teeth",
+   "stalk": null,
+   "detail": null,
+   "fruit": "Round cherry like that of Prunus avium",
+   "flower": "White, a few from one point",
+   "bark": null,
+   "other": "Duke cherry, the hybrid of Prunus avium and Prunus cerasus; hardly to be told from the first without expert help",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Prunus caroliniana": {
+   "shape": "Simple, evergreen, oblong to lance-shaped, pointed, 5-8 cm",
+   "edge": "Smooth; a few prickly teeth on young plants",
+   "stalk": "Without glands",
+   "detail": "Glossy, hairless; two small glands at the base of the underside; smells of cherry when crushed",
+   "fruit": "Black, shiny, small, round to egg-shaped",
+   "flower": "White, tiny, in dense spikes only about 2.5 cm long",
+   "bark": "Smooth, grey to red-brown, with many pores",
+   "from": [
+    2,
+    8
+   ]
+  },
+  "Prunus klokovii": {
+   "shape": "Simple, small, broadly oval, blunt, 1.6-3.8 cm long, 1.2-2.8 cm wide",
+   "edge": "Blunt, rounded teeth",
+   "stalk": null,
+   "detail": null,
+   "fruit": "Round cherry, 1-1.2 cm, dark red",
+   "flower": "A few from one point, April and May",
+   "bark": null,
+   "other": "Young shoots with an ash-grey film; suckering shrub, 0.3-2 m, on rocks along rivers of southern Ukraine",
+   "from": [
+    5
+   ]
+  },
+  "Prunus maximowiczii": {
+   "shape": "Simple, oval, usually widest above the middle, with a sudden short tip, 4-8 cm",
+   "edge": "Coarse, sharp, double teeth",
+   "stalk": "0.8-1.2 cm, hairy",
+   "detail": "Bright green with scattered hairs above, hairy on the veins below",
+   "fruit": "Round, about 5 mm, first red, then black, on a common stalk with small leaves",
+   "flower": "Yellowish white, about 1.5 cm across, 6-10 on a common stalk with small leaves, after the leaves",
+   "bark": null,
+   "other": "Tree to 16 m; scarlet in autumn",
+   "from": [
+    1
+   ]
+  },
+  "Prunus serrula": {
+   "shape": "Simple, narrow, lance-shaped like a willow leaf, with a long pointed tip, 4-10 cm",
+   "edge": "Fine, close, sharp teeth",
+   "stalk": "About 1 cm, with 3-4 glands",
+   "detail": "Hairy along the midrib below, tufts in the vein corners; 9-15 pairs of side veins",
+   "fruit": "Oval cherry, 1-1.3 cm, red, on a stalk of about 1 cm",
+   "flower": "White, small, 1-3 together, with the leaves",
+   "bark": "Shiny mahogany-red, smooth as if polished, peeling in thin strips: the best mark",
+   "other": "Small tree to 10 m, planted for its bark",
+   "from": [
+    1,
+    9
+   ]
+  },
+  "Prunus nipponica": {
+   "shape": "Simple, egg-shaped, with a long drawn-out tip, base usually rounded, 4-9 cm",
+   "edge": "Deep, sharp, double teeth",
+   "stalk": "Hairless (hairy in var. kurilensis)",
+   "detail": "Almost hairless when grown",
+   "fruit": "Round, about 8 mm, black",
+   "flower": "White or pale pink, 2-2.5 cm across, 1-3 together, on hairless stalks of 1.5-2.5 cm",
+   "bark": null,
+   "other": "Bushy tree to 6 m; twigs chestnut-brown",
+   "from": [
+    1
+   ]
+  },
+  "Prunus ssiori": {
+   "shape": "Simple, oblong to oval, with a long drawn-out tip, base usually heart-shaped, 8-14 cm",
+   "edge": "Sharp teeth ending in bristles",
+   "stalk": "2-4 cm, with glands",
+   "detail": "Hairless below except tufts in the vein corners",
+   "fruit": "Round, about 1 cm, black, along a common stalk",
+   "flower": "White, small, in hairless spikes 10-16 cm long",
+   "bark": "Pale",
+   "other": "Tree to 25 m",
+   "from": [
+    1
+   ]
+  },
+  "Prunus grayana": {
+   "shape": "Simple, oblong to egg-shaped, with a long drawn-out tip, base usually rounded, 7-14 cm",
+   "edge": "Sharp teeth ending in bristles",
+   "stalk": "Short, without glands",
+   "detail": "Greyish green below, slightly hairy along the midrib",
+   "fruit": "Round with a small point, 8 mm, black, along a common stalk",
+   "flower": "White, about 1 cm across, in hairless spikes 7-9 cm long",
+   "bark": null,
+   "other": "Small tree to 10 m",
+   "from": [
+    1
+   ]
+  },
+  "Prunus rossica": {
+   "shape": "Simple, oval; between its parents Prunus cerasifera (3-7 cm) and Prunus salicina (6-10 cm)",
+   "edge": "Blunt teeth",
+   "stalk": null,
+   "detail": null,
+   "fruit": "Plum, larger than a cherry plum",
+   "flower": null,
+   "bark": null,
+   "other": "Orchard hybrid of the cherry plum with the Japanese plum; no description by a flora was found",
+   "from": []
+  },
+  "Prunus sibirica": {
+   "shape": "Simple, egg-shaped, with a long drawn-out tip, 5-8 cm",
+   "edge": "Fine single teeth",
+   "stalk": "1-3 cm, reddish",
+   "detail": "Reddish when young, then bright green; hairless except tufts in the vein corners below",
+   "fruit": "Round, about 2 cm, yellow with a red cheek, thin dry flesh, almost stalkless; stone smooth with a sharp edge",
+   "flower": "White or pink, about 3 cm across, single, before the leaves",
+   "bark": null,
+   "other": "Shrub or tree to 5 m",
+   "from": [
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Prunus avium",
+   "b": "Prunus cerasus",
+   "differences": [
+    [
+     "shape",
+     "6-15 cm, with a sudden pointed tip",
+     "5-8 cm, shorter point"
+    ],
+    [
+     "edge",
+     "deep, blunt, uneven teeth",
+     "finer, blunt teeth, often double"
+    ],
+    [
+     "stalk",
+     "2-5 cm, two large reddish glands at the top",
+     "1-3 cm, often without glands"
+    ],
+    [
+     "detail",
+     "thin and drooping, dull above, some hair on the veins below",
+     "firm and flat, glossy above, almost hairless below"
+    ],
+    [
+     "fruit",
+     "no leafy scales where the fruit stalks meet",
+     "often small green leaves where the fruit stalks meet"
+    ],
+    [
+     "flower",
+     "cup narrowed at the mouth",
+     "cup wide open"
+    ],
+    [
+     "habit",
+     "tall tree with one trunk",
+     "shrub or small tree with many suckers"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus avium",
+   "b": "Prunus padus",
+   "differences": [
+    [
+     "edge",
+     "deep, blunt teeth",
+     "fine, sharp teeth"
+    ],
+    [
+     "stalk",
+     "2-5 cm, with two large glands",
+     "1-1.5 cm, small glands"
+    ],
+    [
+     "detail",
+     "soft, some hair on the veins below",
+     "greyish below, hairless or only tufts in the vein corners"
+    ],
+    [
+     "fruit",
+     "cherries of 1 cm or more, 2-6 from one point",
+     "peas of 6-8 mm, many along one hanging stalk"
+    ],
+    [
+     "flower",
+     "2.5-3.5 cm across, 2-6 from one point",
+     "1-1.5 cm across, 15-35 in a hanging spike"
+    ],
+    [
+     "bark",
+     "red-brown, shiny, peeling in papery strips",
+     "dark grey-brown, dull, bad smell when scratched"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus padus",
+   "b": "Prunus serotina",
+   "differences": [
+    [
+     "shape",
+     "widest at or above the middle, base rounded",
+     "longer and narrower, base wedge-shaped"
+    ],
+    [
+     "edge",
+     "sharp teeth standing out",
+     "very fine, blunt teeth curved inwards"
+    ],
+    [
+     "detail",
+     "dull and slightly wrinkled above; clear side veins",
+     "glossy, almost leathery; 15 or more pairs of faint veins; often rusty hair along the midrib"
+    ],
+    [
+     "fruit",
+     "nothing of the flower left at its base; stone ridged",
+     "small green star of the flower left at its base; stone smooth"
+    ],
+    [
+     "flower",
+     "1-1.5 cm across, in loose, usually hanging spikes",
+     "under 1 cm across, in narrow spikes"
+    ],
+    [
+     "bark",
+     "bad smell when scratched",
+     "aromatic smell when scratched"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus padus",
+   "b": "Prunus virginiana",
+   "differences": [
+    [
+     "shape",
+     "oval, 6-12 cm",
+     "broader oval, 4-12 cm"
+    ],
+    [
+     "fruit",
+     "shiny black; stone ridged",
+     "dark red to dark purple; stone smooth"
+    ],
+    [
+     "flower",
+     "1-1.5 cm across, petals 6-9 mm",
+     "8-10 mm across, petals 2.5-4 mm"
+    ],
+    [
+     "bark",
+     "bad smell when scratched",
+     "not aromatic"
+    ],
+    [
+     "habit",
+     "often a tree, to 15 m",
+     "usually a suckering shrub to 5 m"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus serotina",
+   "b": "Prunus virginiana",
+   "differences": [
+    [
+     "shape",
+     "oblong to lance-shaped, long tip",
+     "broadly oval, sudden short tip"
+    ],
+    [
+     "edge",
+     "blunt teeth curved inwards",
+     "very sharp teeth pointing outwards"
+    ],
+    [
+     "detail",
+     "glossy; 15 or more pairs of faint side veins",
+     "dull; 8-11 pairs of clear side veins"
+    ],
+    [
+     "fruit",
+     "purple-black, remains of the flower at its base",
+     "dark red, nothing left of the flower at its base"
+    ],
+    [
+     "bark",
+     "aromatic when scratched",
+     "not aromatic"
+    ],
+    [
+     "habit",
+     "tall tree",
+     "usually a suckering shrub"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus spinosa",
+   "b": "Prunus domestica",
+   "differences": [
+    [
+     "shape",
+     "2-4 cm",
+     "3-10 cm"
+    ],
+    [
+     "edge",
+     "fine teeth",
+     "coarse, blunt teeth"
+    ],
+    [
+     "detail",
+     "almost hairless when grown",
+     "usually hairy and netted below"
+    ],
+    [
+     "fruit",
+     "1-1.5 cm, blue-black, upright",
+     "2 cm or more, any colour from yellow to purple, hanging"
+    ],
+    [
+     "flower",
+     "1-1.5 cm across, mostly single, long before the leaves",
+     "1.5-2.5 cm across, 2-3 together, with the leaves"
+    ],
+    [
+     "bark",
+     "blackish",
+     "dull brown"
+    ],
+    [
+     "twig",
+     "very thorny",
+     "thornless or slightly thorny"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus spinosa",
+   "b": "Prunus cerasifera",
+   "differences": [
+    [
+     "shape",
+     "2-4 cm, blunt",
+     "3-7 cm, with a short point"
+    ],
+    [
+     "detail",
+     "dull above",
+     "glossy above"
+    ],
+    [
+     "fruit",
+     "1-1.5 cm, blue-black with thick bloom",
+     "2-3 cm, red or yellow, little bloom"
+    ],
+    [
+     "flower",
+     "1-1.5 cm across, on stalks of about 5 mm",
+     "2-2.5 cm across, on stalks of about 1.5 cm; usually weeks earlier"
+    ],
+    [
+     "twig",
+     "dull, finely hairy, dark; many thorns",
+     "green or reddish, shiny, hairless; few thorns"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus domestica",
+   "b": "Prunus cerasifera",
+   "differences": [
+    [
+     "shape",
+     "3-10 cm, 2-5 cm wide",
+     "3-7 cm, 2-3.5 cm wide"
+    ],
+    [
+     "edge",
+     "coarse, blunt teeth",
+     "fine teeth pressed forward"
+    ],
+    [
+     "detail",
+     "dull above, usually hairy and netted below",
+     "glossy above, hair only along the midrib below"
+    ],
+    [
+     "fruit",
+     "2-7.5 cm, with bloom, many colours",
+     "2-3 cm, red or yellow, little bloom"
+    ],
+    [
+     "flower",
+     "usually 2-3 together, with the leaves",
+     "mostly single, earlier"
+    ],
+    [
+     "twig",
+     "dull, often hairy",
+     "shiny, hairless, green or reddish"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus spinosa",
+   "b": "Prunus × fruticans",
+   "differences": [
+    [
+     "shape",
+     "2-4 cm, blunt",
+     "4-5 cm, often slightly pointed"
+    ],
+    [
+     "fruit",
+     "1-1.5 cm",
+     "1.4-1.8 cm"
+    ],
+    [
+     "flower",
+     "1-1.5 cm across",
+     "larger"
+    ],
+    [
+     "twig",
+     "many hard thorns",
+     "usually without thorns"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus domestica",
+   "b": "Prunus × fruticans",
+   "differences": [
+    [
+     "shape",
+     "3-10 cm",
+     "4-5 cm"
+    ],
+    [
+     "fruit",
+     "2 cm or more",
+     "1.4-1.8 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus spinosa",
+   "b": "Prunus ramburii",
+   "differences": [
+    [
+     "shape",
+     "2-4 cm, oval, widest above the middle",
+     "1.5-2.5 cm, under 1 cm wide, narrow"
+    ],
+    [
+     "detail",
+     "dull above, usually some hair on the veins below",
+     "glossy, hairless"
+    ],
+    [
+     "flower",
+     "mostly single, before the leaves",
+     "mostly 2-4 together, with the leaves"
+    ],
+    [
+     "bark",
+     "blackish",
+     "silvery grey on older branches"
+    ],
+    [
+     "place",
+     "almost all Europe",
+     "only the mountains of south-eastern Spain"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus spinosa",
+   "b": "Crataegus monogyna",
+   "differences": [
+    [
+     "shape",
+     "not lobed",
+     "deeply lobed"
+    ],
+    [
+     "edge",
+     "fine teeth all round",
+     "teeth mostly at the tips of the lobes"
+    ],
+    [
+     "fruit",
+     "blue-black with bloom, one large stone",
+     "red, with remains of the flower at the tip"
+    ],
+    [
+     "flower",
+     "before the leaves, March and April",
+     "after the leaves, May"
+    ],
+    [
+     "bark",
+     "blackish",
+     "grey to orange-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus laurocerasus",
+   "b": "Laurus nobilis",
+   "differences": [
+    [
+     "shape",
+     "5-15 cm or more, broad",
+     "mostly 5-10 cm, narrower"
+    ],
+    [
+     "edge",
+     "few shallow, distant teeth, or smooth",
+     "no teeth, usually wavy"
+    ],
+    [
+     "detail",
+     "bitter almond smell when crushed; round glands below near the stalk",
+     "strong smell of the kitchen bay leaf when crushed; no such glands"
+    ],
+    [
+     "fruit",
+     "black, many in an upright spike",
+     "black, single or a few together in the leaf corners"
+    ],
+    [
+     "flower",
+     "white, in upright spikes",
+     "pale yellow, in small round clusters in the leaf corners"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus lusitanica",
+   "b": "Laurus nobilis",
+   "differences": [
+    [
+     "edge",
+     "regular shallow teeth",
+     "no teeth, usually wavy"
+    ],
+    [
+     "stalk",
+     "1.5-2.5 cm, dark red",
+     "short, about 1 cm, green or reddish"
+    ],
+    [
+     "detail",
+     "no scent of bay",
+     "strong smell of the kitchen bay leaf when crushed"
+    ],
+    [
+     "fruit",
+     "in long hanging or upright spikes",
+     "single or a few together in the leaf corners"
+    ],
+    [
+     "flower",
+     "white, in spikes 15-28 cm long",
+     "pale yellow, in small round clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus laurocerasus",
+   "b": "Prunus lusitanica",
+   "differences": [
+    [
+     "shape",
+     "5-15 cm or more, broad oblong",
+     "6-13 cm, narrower, tapering to a point"
+    ],
+    [
+     "edge",
+     "smooth or few distant teeth",
+     "regular shallow teeth all round"
+    ],
+    [
+     "stalk",
+     "0.5-1 cm, pale green",
+     "1.5-2.5 cm, dark red"
+    ],
+    [
+     "detail",
+     "light, bright green; round glands below near the stalk",
+     "very dark green; no glands below"
+    ],
+    [
+     "flower",
+     "spikes 5-13 cm, about as long as the leaf",
+     "spikes 15-28 cm, much longer than the leaf"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus laurocerasus",
+   "b": "Prunus caroliniana",
+   "differences": [
+    [
+     "shape",
+     "5-15 cm or more",
+     "only 5-8 cm"
+    ],
+    [
+     "flower",
+     "spikes 5-13 cm long",
+     "spikes about 2.5 cm long"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus lusitanica",
+   "b": "Prunus azorica",
+   "differences": [
+    [
+     "shape",
+     "narrower, 2.5-5 cm wide",
+     "broadly oval, 4.5-6.5 cm wide"
+    ],
+    [
+     "fruit",
+     "about as long as its stalk",
+     "much longer than its stalk"
+    ],
+    [
+     "flower",
+     "50-100 in spikes 15-28 cm long",
+     "20-30 in spikes 10-17 cm long"
+    ],
+    [
+     "place",
+     "Iberian peninsula, south-western France; planted widely",
+     "only the Azores"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus lusitanica",
+   "b": "Prunus hixa",
+   "differences": [
+    [
+     "shape",
+     "6-13 cm long, 2.5-5 cm wide",
+     "10-15 cm long, 3-4 cm wide"
+    ],
+    [
+     "place",
+     "Iberian peninsula, south-western France; planted widely",
+     "only the Canary Islands and Madeira"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus hixa",
+   "b": "Laurus novocanariensis",
+   "differences": [
+    [
+     "edge",
+     "regular teeth",
+     "no teeth"
+    ],
+    [
+     "stalk",
+     "to 3 cm, usually reddish",
+     "shorter"
+    ],
+    [
+     "detail",
+     "no scent of bay",
+     "scent of bay when crushed; small swellings along the midrib below"
+    ],
+    [
+     "flower",
+     "white, in upright spikes to 25 cm",
+     "pale yellow, in small round clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus lusitanica",
+   "b": "Arbutus unedo",
+   "differences": [
+    [
+     "shape",
+     "tapering to a long point",
+     "shorter, widest at or above the middle"
+    ],
+    [
+     "stalk",
+     "1.5-2.5 cm",
+     "about 1 cm or less"
+    ],
+    [
+     "fruit",
+     "small, purple-black, in spikes",
+     "round, warty, orange to red, 1.5-2 cm"
+    ],
+    [
+     "flower",
+     "small, five open petals, in spikes in early summer",
+     "small white bells in hanging clusters in autumn"
+    ],
+    [
+     "bark",
+     "smooth, dark",
+     "red-brown, peeling in strips"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus amygdalus",
+   "b": "Prunus persica",
+   "differences": [
+    [
+     "shape",
+     "widest just below the middle, 1-3 cm wide",
+     "widest at or just above the middle, 2-4 cm wide"
+    ],
+    [
+     "edge",
+     "blunt teeth",
+     "sharper teeth"
+    ],
+    [
+     "stalk",
+     "to 2.5 cm",
+     "1-1.5 cm"
+    ],
+    [
+     "fruit",
+     "flattened, grey-green, dry; splits open",
+     "round, juicy, yellow to red; does not split"
+    ],
+    [
+     "flower",
+     "pale pink to almost white, often in pairs, very early",
+     "usually strong pink, mostly single, later"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus dulcis",
+   "b": "Prunus persica",
+   "differences": [
+    [
+     "shape",
+     "widest just below the middle, 1-3 cm wide",
+     "widest at or just above the middle, 2-4 cm wide"
+    ],
+    [
+     "edge",
+     "blunt teeth",
+     "sharper teeth"
+    ],
+    [
+     "stalk",
+     "to 2.5 cm",
+     "1-1.5 cm"
+    ],
+    [
+     "fruit",
+     "flattened, grey-green, dry; splits open",
+     "round, juicy, yellow to red; does not split"
+    ],
+    [
+     "flower",
+     "pale pink to almost white, often in pairs, very early",
+     "usually strong pink, mostly single, later"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus amygdalus",
+   "b": "Prunus webbii",
+   "differences": [
+    [
+     "shape",
+     "4-12 cm long, 1-3 cm wide",
+     "3-5 cm long, less than 1 cm wide"
+    ],
+    [
+     "fruit",
+     "3.5-6 cm, flattened; stone clearly pitted",
+     "2-2.5 cm, hardly flattened; stone only slightly pitted"
+    ],
+    [
+     "flower",
+     "pale pink, 3-5 cm across",
+     "deep pink, about 2 cm across"
+    ],
+    [
+     "twig",
+     "thornless when cultivated, thorny when wild",
+     "thorny and tangled"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus dulcis",
+   "b": "Prunus webbii",
+   "differences": [
+    [
+     "shape",
+     "4-12 cm long, 1-3 cm wide",
+     "3-5 cm long, less than 1 cm wide"
+    ],
+    [
+     "fruit",
+     "3.5-6 cm, flattened; stone clearly pitted",
+     "2-2.5 cm, hardly flattened; stone only slightly pitted"
+    ],
+    [
+     "flower",
+     "pale pink, 3-5 cm across",
+     "deep pink, about 2 cm across"
+    ],
+    [
+     "twig",
+     "thornless when cultivated, thorny when wild",
+     "thorny and tangled"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus mahaleb",
+   "b": "Prunus armeniaca",
+   "differences": [
+    [
+     "shape",
+     "3-7 cm, short blunt tip",
+     "5-10 cm, sudden pointed tip"
+    ],
+    [
+     "stalk",
+     "1-2 cm",
+     "2-4 cm, often reddish"
+    ],
+    [
+     "fruit",
+     "black, under 1 cm",
+     "orange-yellow, velvety, 3-8 cm"
+    ],
+    [
+     "flower",
+     "3-10 in a short cluster, with the leaves",
+     "single or in pairs, before the leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus mahaleb",
+   "b": "Amelanchier ovalis",
+   "differences": [
+    [
+     "shape",
+     "almost round, short tip, 3-7 cm",
+     "oval, tip rounded, 2-5 cm"
+    ],
+    [
+     "edge",
+     "fine blunt teeth with glands",
+     "small sharp teeth"
+    ],
+    [
+     "detail",
+     "almost hairless from the start",
+     "white woolly below when young"
+    ],
+    [
+     "fruit",
+     "black, one stone, no crown",
+     "blue-black, small seeds, crown of the flower at the tip"
+    ],
+    [
+     "flower",
+     "petals rounded",
+     "petals long and narrow"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus mahaleb",
+   "b": "Prunus cerasus",
+   "differences": [
+    [
+     "shape",
+     "almost round, 3-7 cm",
+     "clearly longer than wide, 5-8 cm"
+    ],
+    [
+     "fruit",
+     "black, 6-10 mm",
+     "red, larger"
+    ],
+    [
+     "flower",
+     "1-1.5 cm across, 3-10 in a short cluster",
+     "about 2.5 cm across, from one point"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus mahaleb",
+   "b": "Prunus padus",
+   "differences": [
+    [
+     "shape",
+     "almost round, 3-7 cm",
+     "longer than wide, 6-12 cm"
+    ],
+    [
+     "edge",
+     "fine, blunt teeth",
+     "fine, sharp teeth"
+    ],
+    [
+     "fruit",
+     "a few together",
+     "many along a hanging stalk"
+    ],
+    [
+     "flower",
+     "3-10 in a short cluster",
+     "15-35 in a long spike"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus armeniaca",
+   "b": "Prunus sibirica",
+   "differences": [
+    [
+     "shape",
+     "sudden short tip, 5-10 cm",
+     "long drawn-out tip, 5-8 cm"
+    ],
+    [
+     "fruit",
+     "3-8 cm, fleshy",
+     "about 2 cm, thin and dry"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus brigantina",
+   "b": "Prunus armeniaca",
+   "differences": [
+    [
+     "shape",
+     "longer than wide, 4-8 cm",
+     "almost as wide as long, 5-10 cm"
+    ],
+    [
+     "edge",
+     "large, sharp, uneven teeth",
+     "fine, blunt teeth"
+    ],
+    [
+     "stalk",
+     "1-2 cm, hairy",
+     "2-4 cm, hairless"
+    ],
+    [
+     "detail",
+     "hairy on the veins below",
+     "hairless, or tufts in the vein corners"
+    ],
+    [
+     "fruit",
+     "smooth, about 2.5 cm",
+     "velvety, 3-8 cm"
+    ],
+    [
+     "flower",
+     "2-5 together",
+     "single or in pairs"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus brigantina",
+   "b": "Prunus cerasifera",
+   "differences": [
+    [
+     "shape",
+     "egg-shaped, base straight or slightly heart-shaped",
+     "widest at or above the middle, base wedge-shaped"
+    ],
+    [
+     "edge",
+     "large, sharp, uneven teeth",
+     "fine, regular teeth pressed forward"
+    ],
+    [
+     "flower",
+     "2-5 together",
+     "mostly single"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus cerasifera",
+   "b": "Prunus cocomilia",
+   "differences": [
+    [
+     "shape",
+     "3-7 cm",
+     "2.5-5 cm"
+    ],
+    [
+     "detail",
+     "hair along the midrib below",
+     "hairless"
+    ],
+    [
+     "fruit",
+     "round, on a stalk of 0.5-1.5 cm",
+     "oblong, slightly pointed, on a very short stalk"
+    ],
+    [
+     "flower",
+     "mostly single, 2-2.5 cm across",
+     "2-4 together, about 1 cm across"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus cerasifera",
+   "b": "Prunus rossica",
+   "differences": [
+    [
+     "shape",
+     "3-7 cm",
+     "often larger"
+    ],
+    [
+     "fruit",
+     "2-3 cm",
+     "larger"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus serrulata",
+   "b": "Prunus sargentii",
+   "differences": [
+    [
+     "edge",
+     "teeth drawn out into fine bristles",
+     "sharp teeth without bristles"
+    ],
+    [
+     "flower",
+     "3-5 on a common stalk with small leaves, often double",
+     "2-4 from one point, single, pink"
+    ],
+    [
+     "habit",
+     "garden forms of many shapes, often vase-shaped",
+     "rounded tree; early red and orange autumn colour"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus serrulata",
+   "b": "Prunus × yedoensis",
+   "differences": [
+    [
+     "edge",
+     "teeth ending in fine bristles",
+     "strong double teeth, pointed, without long bristles"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "hairy"
+    ],
+    [
+     "detail",
+     "hairless, bluish green below",
+     "hairy on the veins below"
+    ],
+    [
+     "flower",
+     "often double and strong pink, with the young leaves",
+     "single, almost white, before the leaves; flower cup hairy"
+    ],
+    [
+     "bark",
+     "chestnut-brown",
+     "grey"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus serrulata",
+   "b": "Prunus avium",
+   "differences": [
+    [
+     "shape",
+     "long drawn-out tip",
+     "sudden short point"
+    ],
+    [
+     "edge",
+     "sharp teeth ending in bristles",
+     "deep, blunt teeth"
+    ],
+    [
+     "detail",
+     "hairless, bluish green below",
+     "some hair on the veins below"
+    ],
+    [
+     "fruit",
+     "usually none",
+     "dark red to black cherries"
+    ],
+    [
+     "flower",
+     "often double or pink",
+     "white, single in wild trees"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus × yedoensis",
+   "b": "Prunus × subhirtella",
+   "differences": [
+    [
+     "shape",
+     "6-12 cm, broadly oval",
+     "3-7 cm, narrow oval"
+    ],
+    [
+     "flower",
+     "3-3.5 cm across, almost white",
+     "about 1.8 cm across, pale pink"
+    ],
+    [
+     "habit",
+     "broad tree with strong branches",
+     "fine-twigged small tree, often weeping"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus incisa",
+   "b": "Prunus × subhirtella",
+   "differences": [
+    [
+     "shape",
+     "3-5.5 cm, egg-shaped",
+     "3-7 cm, narrow oval"
+    ],
+    [
+     "edge",
+     "deep double teeth, as if cut",
+     "sharp teeth, less deep"
+    ],
+    [
+     "detail",
+     "hairy above too",
+     "hairy only on the veins below"
+    ],
+    [
+     "flower",
+     "cup wine-red, usually hairless",
+     "cup hairy, tubular"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus incisa",
+   "b": "Prunus nipponica",
+   "differences": [
+    [
+     "shape",
+     "3-5.5 cm",
+     "4-9 cm"
+    ],
+    [
+     "stalk",
+     "hairy",
+     "hairless"
+    ],
+    [
+     "detail",
+     "hairy above and on the veins below",
+     "almost hairless when grown"
+    ],
+    [
+     "flower",
+     "small, on short stalks",
+     "2-2.5 cm across, on stalks of 1.5-2.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus serrula",
+   "b": "Prunus maackii",
+   "differences": [
+    [
+     "shape",
+     "narrow, like a willow leaf",
+     "oval"
+    ],
+    [
+     "detail",
+     "hairy along the midrib below",
+     "dotted with tiny glands below"
+    ],
+    [
+     "fruit",
+     "red, 1-1.3 cm, 1-3 together",
+     "black, 5 mm, many along a common stalk"
+    ],
+    [
+     "flower",
+     "1-3 together",
+     "many in dense spikes"
+    ],
+    [
+     "bark",
+     "polished mahogany-red",
+     "shiny golden to yellow-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus padus",
+   "b": "Prunus cornuta",
+   "differences": [
+    [
+     "shape",
+     "6-12 cm",
+     "8-20 cm"
+    ],
+    [
+     "fruit",
+     "shiny black; stone ridged",
+     "red, then brown-purple"
+    ],
+    [
+     "flower",
+     "1-1.5 cm across, loose spikes",
+     "6-8 mm across, dense spikes"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus grayana",
+   "b": "Prunus ssiori",
+   "differences": [
+    [
+     "shape",
+     "base usually rounded",
+     "base usually heart-shaped"
+    ],
+    [
+     "stalk",
+     "short, without glands",
+     "2-4 cm, with glands"
+    ],
+    [
+     "detail",
+     "slightly hairy along the midrib below",
+     "hairless except tufts in the vein corners"
+    ],
+    [
+     "flower",
+     "spikes 7-9 cm long",
+     "spikes 10-16 cm long"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus padus",
+   "b": "Prunus grayana",
+   "differences": [
+    [
+     "edge",
+     "fine teeth without bristles",
+     "teeth ending in bristles"
+    ],
+    [
+     "stalk",
+     "1-1.5 cm, with glands",
+     "short, without glands"
+    ],
+    [
+     "flower",
+     "loose spikes 10-15 cm long",
+     "spikes 7-9 cm long"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus avium",
+   "b": "Prunus × gondouinii",
+   "differences": [
+    [
+     "fruit",
+     "sweet or bitter, dark red to black",
+     "sour flesh, otherwise like Prunus avium"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus cerasus",
+   "b": "Prunus × eminens",
+   "differences": [
+    [
+     "shape",
+     "5-8 cm",
+     "smaller, towards 2-5 cm"
+    ],
+    [
+     "habit",
+     "shrub or small tree to 8-10 m",
+     "low suckering shrub"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus klokovii",
+   "b": "Prunus × eminens",
+   "differences": [
+    [
+     "shape",
+     "at most 4 cm, blunt",
+     "larger, pointed"
+    ],
+    [
+     "place",
+     "rocks along rivers of southern Ukraine",
+     "central and eastern Europe, near its parents"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus prostrata",
+   "b": "Prunus incana",
+   "differences": [
+    [
+     "shape",
+     "1-3 cm",
+     "3-6 cm"
+    ],
+    [
+     "edge",
+     "deep teeth, mostly in the upper half",
+     "fine teeth all round"
+    ],
+    [
+     "habit",
+     "creeping, at most 1 m",
+     "loose shrub to 2 m"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus americana",
+   "b": "Prunus cerasifera",
+   "differences": [
+    [
+     "shape",
+     "6-10 cm, with a sudden long tip",
+     "3-7 cm, short tip"
+    ],
+    [
+     "edge",
+     "sharp teeth, often double",
+     "fine, blunt teeth"
+    ],
+    [
+     "flower",
+     "2-5 together",
+     "mostly single"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus pensylvanica",
+   "b": "Prunus avium",
+   "differences": [
+    [
+     "shape",
+     "narrow, long drawn-out tip",
+     "oval, 4-7 cm wide"
+    ],
+    [
+     "edge",
+     "very fine, sharp teeth",
+     "deep, blunt teeth"
+    ],
+    [
+     "stalk",
+     "1-2 cm",
+     "2-5 cm, two large glands"
+    ],
+    [
+     "detail",
+     "hairless",
+     "some hair on the veins below"
+    ],
+    [
+     "fruit",
+     "5-7 mm, bright red",
+     "1 cm or more, dark red to black"
+    ],
+    [
+     "flower",
+     "1.2-1.6 cm across",
+     "2.5-3.5 cm across"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus maximowiczii",
+   "b": "Prunus incisa",
+   "differences": [
+    [
+     "shape",
+     "4-8 cm, widest above the middle",
+     "3-5.5 cm"
+    ],
+    [
+     "fruit",
+     "on a common stalk with small leaves",
+     "1-3 together"
+    ],
+    [
+     "flower",
+     "yellowish white, 6-10 together, after the leaves",
+     "white to pale pink, 1-3 together, before the leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Prunus tomentosa",
+   "b": "Prunus incana",
+   "differences": [
+    [
+     "shape",
+     "oval, with a sudden tip, 5-7 cm",
+     "narrow, 3-6 cm"
+    ],
+    [
+     "detail",
+     "wrinkled and hairy above, woolly below",
+     "smooth above, white-felted below"
+    ],
+    [
+     "flower",
+     "white or slightly pink",
+     "pink"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves evergreen, thick, stiff and leathery",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaves thin, falling in autumn",
+    "6"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Regular shallow teeth all round the leaf; leaf stalks and young twigs usually dark red",
+    "3"
+   ],
+   [
+    "edge",
+    "Edge smooth or with only a few distant teeth; leaf stalks usually green",
+    "5"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaves broadly oval, 4.5-6.5 cm wide; 20-30 flowers in a spike; wild in the Azores",
+    [
+     "Prunus azorica"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves narrower, usually 2.5-5 cm wide, tapering to a long point; spikes with many more flowers",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "place",
+    "Wild in the laurel forests of the Canary Islands or Madeira; leaves 10-15 cm",
+    [
+     "Prunus hixa"
+    ]
+   ],
+   [
+    "place",
+    "Wild in Spain, Portugal or south-western France, or planted in a park or hedge; leaves 6-13 cm",
+    [
+     "Prunus lusitanica"
+    ]
+   ]
+  ],
+  "5": [
+   [
+    "shape",
+    "Leaves large, mostly 8-15 cm or more; flower and fruit spikes 5-13 cm long",
+    [
+     "Prunus laurocerasus"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves only 5-8 cm; flower and fruit spikes only about 2.5 cm long",
+    [
+     "Prunus caroliniana"
+    ]
+   ]
+  ],
+  "6": [
+   [
+    "shape",
+    "Leaves narrow, lance-shaped, about three times as long as wide or more",
+    "7"
+   ],
+   [
+    "shape",
+    "Leaves oval, egg-shaped or round, less than three times as long as wide",
+    "13"
+   ]
+  ],
+  "7": [
+   [
+    "detail",
+    "Underside covered with grey or white felt",
+    [
+     "Prunus incana"
+    ]
+   ],
+   [
+    "detail",
+    "Underside green, without felt",
+    "8"
+   ]
+  ],
+  "8": [
+   [
+    "shape",
+    "Leaves at most 5 cm long and less than 1 cm wide; thorny bush",
+    "9"
+   ],
+   [
+    "shape",
+    "Most leaves longer than 5 cm and wider than 1 cm; without thorns or nearly so",
+    "52"
+   ]
+  ],
+  "52": [
+   [
+    "fruit",
+    "Many small flowers or fruits along one common stalk of 6-15 cm; leaves glossy, with 15 or more pairs of faint side veins",
+    [
+     "Prunus serotina"
+    ]
+   ],
+   [
+    "fruit",
+    "Flowers or fruits single, or 2-5 together",
+    "10"
+   ]
+  ],
+  "9": [
+   [
+    "shape",
+    "Leaves 1.5-2.5 cm, often widest above the middle; fruit smooth, blue-black, 6-12 mm",
+    [
+     "Prunus ramburii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 3-5 cm; fruit velvety, 2-2.5 cm",
+    [
+     "Prunus webbii"
+    ]
+   ]
+  ],
+  "10": [
+   [
+    "fruit",
+    "Large fruit of 3 cm or more on almost no stalk, velvety (smooth in nectarines); flowers 2.5-5 cm across, almost stalkless",
+    "11"
+   ],
+   [
+    "fruit",
+    "Small red cherries of at most 1.3 cm on a thin stalk; flowers white, stalked, at most 1.6 cm across",
+    "12"
+   ]
+  ],
+  "11": [
+   [
+    "shape",
+    "Leaves widest at or just above the middle, 2-4 cm wide, on a stalk of 1-1.5 cm; fruit round and juicy",
+    [
+     "Prunus persica"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves widest just below the middle, 1-3 cm wide, on a stalk of up to 2.5 cm; fruit flattened, grey-green, dry",
+    [
+     "Prunus amygdalus",
+     "Prunus dulcis"
+    ]
+   ]
+  ],
+  "12": [
+   [
+    "detail",
+    "Underside hairy along the midrib; trunk polished mahogany-red, peeling",
+    [
+     "Prunus serrula"
+    ]
+   ],
+   [
+    "detail",
+    "Underside hairless; trunk not polished mahogany-red",
+    [
+     "Prunus pensylvanica"
+    ]
+   ]
+  ],
+  "13": [
+   [
+    "shape",
+    "Leaves broad, round or egg-shaped, almost as wide as long, base rounded or slightly heart-shaped",
+    "14"
+   ],
+   [
+    "shape",
+    "Leaves clearly longer than wide",
+    "16"
+   ]
+  ],
+  "14": [
+   [
+    "stalk",
+    "Leaf stalk 1-2 cm, green; leaf 3-7 cm with a short blunt tip; fruit black, under 1 cm",
+    [
+     "Prunus mahaleb"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk mostly 2-4 cm, often reddish; leaf 5-10 cm with a pointed tip; fruit yellow to orange, 2 cm or more",
+    "15"
+   ]
+  ],
+  "15": [
+   [
+    "shape",
+    "Leaf tip short and sudden; fruit fleshy, 3-8 cm",
+    [
+     "Prunus armeniaca"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf tip long and drawn out; fruit thin and dry, about 2 cm",
+    [
+     "Prunus sibirica"
+    ]
+   ]
+  ],
+  "16": [
+   [
+    "shape",
+    "Leaves small, most of them at most 5 cm long",
+    "17"
+   ],
+   [
+    "shape",
+    "Leaves larger, most of them more than 5 cm long",
+    "29"
+   ]
+  ],
+  "17": [
+   [
+    "detail",
+    "Underside covered with grey or white felt",
+    "18"
+   ],
+   [
+    "detail",
+    "Underside green, hairless or only slightly hairy",
+    "19"
+   ]
+  ],
+  "18": [
+   [
+    "shape",
+    "Leaves 1-3 cm, with deep teeth mostly in the upper half; creeping shrub",
+    [
+     "Prunus prostrata"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 3-6 cm, with fine teeth all round; loose shrub to 2 m",
+    [
+     "Prunus incana"
+    ]
+   ]
+  ],
+  "19": [
+   [
+    "edge",
+    "Teeth deep and sharp, as if cut into the leaf",
+    "20"
+   ],
+   [
+    "edge",
+    "Teeth fine, mostly blunt, not deep",
+    "21"
+   ]
+  ],
+  "20": [
+   [
+    "shape",
+    "Leaves 3-5.5 cm, with a long tip and double teeth",
+    [
+     "Prunus incisa"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 1-3 cm, without a long tip; low mountain shrub, at most 1 m",
+    [
+     "Prunus prostrata"
+    ]
+   ]
+  ],
+  "21": [
+   [
+    "fruit",
+    "Shiny red cherries without bloom, several from one point on long stalks",
+    "22"
+   ],
+   [
+    "fruit",
+    "Little plums with bloom or yellow to red skin, single or 2-4 together on short stalks",
+    "23"
+   ]
+  ],
+  "22": [
+   [
+    "shape",
+    "Leaves blunt, broadly oval, at most 4 cm; shrub on rocks along rivers of southern Ukraine",
+    [
+     "Prunus klokovii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves pointed, partly longer than 4 cm",
+    [
+     "Prunus × eminens"
+    ]
+   ]
+  ],
+  "23": [
+   [
+    "fruit",
+    "Fruit yellow or red (dark red on trees with red leaves)",
+    "24"
+   ],
+   [
+    "fruit",
+    "Fruit blue-black to purple with a white bloom",
+    "25"
+   ]
+  ],
+  "24": [
+   [
+    "detail",
+    "Leaves completely hairless; fruit oblong, on a stalk of 2-4 mm; mountains of southern Italy and the Balkans",
+    [
+     "Prunus cocomilia"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves with hair along the midrib below; fruit round, on a stalk of 5-15 mm",
+    [
+     "Prunus cerasifera"
+    ]
+   ]
+  ],
+  "25": [
+   [
+    "detail",
+    "Leaves glossy and completely hairless, under 1 cm wide; old branches silvery grey; mountains of south-eastern Spain",
+    [
+     "Prunus ramburii"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves dull above, usually wider than 1 cm; branches blackish or brown",
+    "26"
+   ]
+  ],
+  "26": [
+   [
+    "shape",
+    "Leaves 2-4 cm; fruit 1-1.5 cm, upright; many hard thorns",
+    [
+     "Prunus spinosa"
+    ]
+   ],
+   [
+    "shape",
+    "Many leaves 4 cm or longer; fruit larger than 1.4 cm; few thorns or none",
+    "27"
+   ]
+  ],
+  "27": [
+   [
+    "fruit",
+    "Fruit 1.4-1.8 cm, round, blue-black",
+    [
+     "Prunus × fruticans"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit 2 cm or more, hanging",
+    [
+     "Prunus domestica"
+    ]
+   ]
+  ],
+  "29": [
+   [
+    "edge",
+    "Teeth coarse and sharp: double (large ones carrying small ones) or drawn out into thin points or bristles",
+    "30"
+   ],
+   [
+    "edge",
+    "Teeth blunt or rounded, or else very fine and single, without bristles",
+    "40"
+   ]
+  ],
+  "30": [
+   [
+    "detail",
+    "Upper side wrinkled and hairy, underside densely woolly; leaf stalk only 2-4 mm",
+    [
+     "Prunus tomentosa"
+    ]
+   ],
+   [
+    "detail",
+    "Upper side smooth or nearly so, underside not woolly; leaf stalk longer than 4 mm",
+    "31"
+   ]
+  ],
+  "31": [
+   [
+    "fruit",
+    "Many small flowers or fruits along one common stalk of 7-16 cm; leaf teeth end in bristles",
+    "32"
+   ],
+   [
+    "fruit",
+    "Flowers or fruits single, or a few together",
+    "33"
+   ]
+  ],
+  "32": [
+   [
+    "stalk",
+    "Leaf stalk 2-4 cm, with glands; leaf base usually heart-shaped",
+    [
+     "Prunus ssiori"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk short, without glands; leaf base usually rounded",
+    [
+     "Prunus grayana"
+    ]
+   ]
+  ],
+  "33": [
+   [
+    "fruit",
+    "Yellow or red plum of 2-3 cm",
+    "34"
+   ],
+   [
+    "fruit",
+    "Black cherry of at most 1.2 cm, or no fruit at all",
+    "35"
+   ]
+  ],
+  "34": [
+   [
+    "shape",
+    "Leaves egg-shaped, base straight or slightly heart-shaped, 4-8 cm; hairy on the veins below",
+    [
+     "Prunus brigantina"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves widest above the middle, base wedge-shaped, 6-10 cm, with a sudden long tip; almost hairless",
+    [
+     "Prunus americana"
+    ]
+   ]
+  ],
+  "35": [
+   [
+    "detail",
+    "Underside and leaf stalk hairless or nearly so when grown",
+    "36"
+   ],
+   [
+    "detail",
+    "Leaf stalk and veins of the underside hairy",
+    "38"
+   ]
+  ],
+  "36": [
+   [
+    "edge",
+    "Teeth deep and double, as if cut into the leaf; leaves 4-9 cm",
+    [
+     "Prunus nipponica"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth not deep; leaves mostly 7-12 cm, often bluish green below",
+    "37"
+   ]
+  ],
+  "37": [
+   [
+    "edge",
+    "Teeth drawn out into fine bristles; flowers often double, 3-5 on a common stalk with small leaves",
+    [
+     "Prunus serrulata"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth sharp but without bristles; flowers single, pink, 2-4 from one point",
+    [
+     "Prunus sargentii"
+    ]
+   ]
+  ],
+  "38": [
+   [
+    "edge",
+    "Teeth deep, as if cut into the leaf; leaves 3-5.5 cm, hairy above too",
+    [
+     "Prunus incisa"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth less deep; most leaves more than 5 cm",
+    "39"
+   ]
+  ],
+  "39": [
+   [
+    "flower",
+    "6-10 yellowish-white flowers or small fruits on a common stalk that carries small leaves; flowers after the leaves",
+    [
+     "Prunus maximowiczii"
+    ]
+   ],
+   [
+    "flower",
+    "2-6 white or pink flowers together, before the leaves; no small leaves on their stalk",
+    "28"
+   ]
+  ],
+  "28": [
+   [
+    "shape",
+    "Leaves broadly oval, 6-12 cm; flowers 3-3.5 cm across, almost white",
+    [
+     "Prunus × yedoensis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves narrowly oval, 3-7 cm (rarely to 10 cm), on a stalk of about 6 mm; flowers about 1.8 cm across, pale pink",
+    [
+     "Prunus × subhirtella"
+    ]
+   ]
+  ],
+  "40": [
+   [
+    "fruit",
+    "Many small flowers or fruits along one common stalk, in a long spike",
+    "41"
+   ],
+   [
+    "fruit",
+    "Flowers or fruits single, or a few together",
+    "45"
+   ]
+  ],
+  "41": [
+   [
+    "detail",
+    "Leaves glossy, almost leathery, with 15 or more pairs of faint side veins; teeth blunt and curved inwards",
+    [
+     "Prunus serotina"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves dull or only slightly shiny, with fewer, clear side veins; teeth sharp",
+    "42"
+   ]
+  ],
+  "42": [
+   [
+    "detail",
+    "Underside dotted with tiny glands; bark golden to yellow-brown, peeling in thin curls",
+    [
+     "Prunus maackii"
+    ]
+   ],
+   [
+    "detail",
+    "Underside without gland dots; bark dark, not peeling in golden curls",
+    "43"
+   ]
+  ],
+  "43": [
+   [
+    "shape",
+    "Leaves large, many of them 12-20 cm",
+    [
+     "Prunus cornuta"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves at most 12 cm",
+    "44"
+   ]
+  ],
+  "44": [
+   [
+    "fruit",
+    "Fruit shiny black, stone ridged; flowers 1-1.5 cm across, usually in hanging spikes",
+    [
+     "Prunus padus"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit dark red to dark purple, stone smooth; flowers less than 1 cm across",
+    [
+     "Prunus virginiana"
+    ]
+   ]
+  ],
+  "45": [
+   [
+    "detail",
+    "Underside covered with grey or white felt; leaf stalk about 2 mm",
+    [
+     "Prunus incana"
+    ]
+   ],
+   [
+    "detail",
+    "Underside green; leaf stalk longer",
+    "46"
+   ]
+  ],
+  "46": [
+   [
+    "edge",
+    "Teeth very fine and sharp; leaf tip long and drawn out",
+    "47"
+   ],
+   [
+    "edge",
+    "Teeth blunt or rounded; leaf tip not drawn out",
+    "48"
+   ]
+  ],
+  "47": [
+   [
+    "shape",
+    "Leaves egg-shaped, broadest near the base; stalk reddish; fruit yellow, dry, almost stalkless, about 2 cm",
+    [
+     "Prunus sibirica"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves narrower, two to five times as long as wide; fruit a red cherry of 5-7 mm on a thin stalk",
+    [
+     "Prunus pensylvanica"
+    ]
+   ]
+  ],
+  "48": [
+   [
+    "fruit",
+    "Cherries: round, shiny, without bloom, 2 or more from one point on long stalks",
+    "49"
+   ],
+   [
+    "fruit",
+    "Plums: with a groove, often with bloom, single or 2-3 together on stalks of at most 2 cm",
+    "51"
+   ]
+  ],
+  "49": [
+   [
+    "stalk",
+    "Leaf stalk 2-5 cm, with two large reddish glands at the top; leaf 6-15 cm, soft and dull",
+    [
+     "Prunus avium",
+     "Prunus × gondouinii"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk 1-3 cm, often without glands; leaf rarely over 8 cm, firm and glossy",
+    "50"
+   ]
+  ],
+  "50": [
+   [
+    "shape",
+    "Leaves 5-8 cm; shrub or small tree, 2-10 m",
+    [
+     "Prunus cerasus"
+    ]
+   ],
+   [
+    "shape",
+    "Many leaves under 5 cm; low suckering shrub",
+    [
+     "Prunus × eminens"
+    ]
+   ]
+  ],
+  "51": [
+   [
+    "detail",
+    "Leaves dull above, hairy and netted below; young twigs dull, often hairy",
+    [
+     "Prunus domestica"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves glossy above, hair at most along the midrib below; young twigs shiny and hairless",
+    [
+     "Prunus cerasifera",
+     "Prunus rossica"
+    ]
+   ]
+  ]
+ }
+}

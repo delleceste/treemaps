@@ -1,0 +1,288 @@
+{
+ "genus": "Photinia",
+ "note": "Leaves on clipped hedges are smaller and stay red longer than on free-growing plants. Photinia × fraseri, by far the commonest in gardens, stands between its two parents, so single leaves may be doubtful.",
+ "sources": [
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "NC State Extension Plant Toolbox: Photinia × fraseri",
+   "url": "https://plants.ces.ncsu.edu/plants/photinia-x-fraseri/"
+  }
+ ],
+ "species": {
+  "Photinia davidiana": {
+   "shape": "Simple, evergreen, oblong to lance-shaped, pointed, wedge-shaped base, 6-11 cm (3-8 cm in the wavy form)",
+   "edge": "Smooth, without teeth, often wavy",
+   "stalk": "1-2 cm, hairy, often red",
+   "detail": "Green on both sides, hairless except along the midrib; some old leaves turn red in autumn and winter",
+   "fruit": "Round, 6-8 mm, scarlet (orange or yellow in some forms), in loose hanging bunches",
+   "flower": "White, about 8 mm across with red anthers, in loose, hairy clusters 5-8 cm wide",
+   "bark": null,
+   "other": "Shrub or small tree to 8 m; young twigs silky. Also called Stranvaesia davidiana",
+   "from": [
+    0
+   ]
+  },
+  "Photinia glabra": {
+   "shape": "Simple, evergreen, oval, often widest above the middle, wedge-shaped base, 5-8 cm",
+   "edge": "Fine teeth",
+   "stalk": "About 1 cm",
+   "detail": "Hairless; young leaves reddish",
+   "fruit": "Round, about 5 mm, red",
+   "flower": "White, in clusters 5-10 cm wide; petals bearded at the base",
+   "bark": null,
+   "other": "Shrub to 3 m",
+   "from": [
+    0
+   ]
+  },
+  "Photinia × fraseri": {
+   "shape": "Simple, evergreen, oval, often widest above the middle, 7-15 cm long, 2.5-7.5 cm wide",
+   "edge": "Fine, sharp teeth",
+   "stalk": null,
+   "detail": "Hairless, leathery, glossy; young leaves bright copper-red, later dark green; 10-18 pairs of side veins",
+   "fruit": "Round, red, under 1 cm, not often seen",
+   "flower": "White, small, in flat clusters 12-15 cm wide, with an unpleasant smell",
+   "bark": "Smooth",
+   "other": "Hybrid of Photinia glabra and Photinia serratifolia; the common red-tipped hedge",
+   "from": [
+    1
+   ]
+  },
+  "Photinia serratifolia": {
+   "shape": "Simple, evergreen, large, oblong, pointed, base usually rounded, 10-18 cm",
+   "edge": "Fine, close teeth",
+   "stalk": "2-3 cm",
+   "detail": "Hairless, dark glossy green above, yellowish green below; young leaves reddish",
+   "fruit": "Round, 5-6 mm, red",
+   "flower": "White, 6-8 mm across, in broad clusters 10-16 cm wide; petals without hairs",
+   "bark": null,
+   "other": "Shrub or tree to 12 m; large oval buds",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Photinia × fraseri",
+   "b": "Photinia serratifolia",
+   "differences": [
+    [
+     "shape",
+     "7-15 cm, often widest above the middle",
+     "10-18 cm, oblong, base usually rounded"
+    ],
+    [
+     "detail",
+     "young leaves bright copper-red",
+     "young leaves reddish"
+    ],
+    [
+     "habit",
+     "usually a shrub or hedge",
+     "often a real tree, to 12 m"
+    ]
+   ]
+  },
+  {
+   "a": "Photinia × fraseri",
+   "b": "Photinia glabra",
+   "differences": [
+    [
+     "shape",
+     "7-15 cm",
+     "5-8 cm"
+    ],
+    [
+     "flower",
+     "clusters 12-15 cm wide",
+     "clusters 5-10 cm wide"
+    ]
+   ]
+  },
+  {
+   "a": "Photinia serratifolia",
+   "b": "Photinia glabra",
+   "differences": [
+    [
+     "shape",
+     "10-18 cm, base usually rounded",
+     "5-8 cm, base wedge-shaped"
+    ],
+    [
+     "stalk",
+     "2-3 cm",
+     "about 1 cm"
+    ],
+    [
+     "flower",
+     "clusters 10-16 cm wide; petals hairless",
+     "clusters 5-10 cm wide; petals bearded at the base"
+    ]
+   ]
+  },
+  {
+   "a": "Photinia × fraseri",
+   "b": "Prunus lusitanica",
+   "differences": [
+    [
+     "shape",
+     "often widest above the middle",
+     "widest below or at the middle, long point"
+    ],
+    [
+     "edge",
+     "fine, sharp teeth",
+     "shallow, blunter teeth"
+    ],
+    [
+     "stalk",
+     "usually green or reddish",
+     "dark red, 1.5-2.5 cm"
+    ],
+    [
+     "detail",
+     "young leaves bright copper-red",
+     "young leaves green"
+    ],
+    [
+     "fruit",
+     "red, in flat clusters",
+     "purple-black, in long spikes"
+    ],
+    [
+     "flower",
+     "in flat clusters",
+     "in spikes 15-28 cm long"
+    ]
+   ]
+  },
+  {
+   "a": "Photinia serratifolia",
+   "b": "Prunus laurocerasus",
+   "differences": [
+    [
+     "edge",
+     "many fine, close teeth",
+     "smooth or a few distant teeth"
+    ],
+    [
+     "stalk",
+     "2-3 cm",
+     "0.5-1 cm, pale green"
+    ],
+    [
+     "detail",
+     "young leaves reddish; no scent",
+     "young leaves pale green; bitter almond smell when crushed; round glands below near the stalk"
+    ],
+    [
+     "fruit",
+     "red, in broad clusters",
+     "black-purple, in spikes"
+    ],
+    [
+     "flower",
+     "in broad clusters",
+     "in upright spikes"
+    ]
+   ]
+  },
+  {
+   "a": "Photinia davidiana",
+   "b": "Cotoneaster salicifolius",
+   "differences": [
+    [
+     "shape",
+     "6-11 cm",
+     "4-8 cm, narrow"
+    ],
+    [
+     "stalk",
+     "1-2 cm, often red",
+     "shorter"
+    ],
+    [
+     "detail",
+     "flat, green on both sides",
+     "wrinkled above with sunken veins, grey-woolly below"
+    ],
+    [
+     "fruit",
+     "6-8 mm, hanging on long stalks",
+     "about 5 mm, in dense clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Photinia davidiana",
+   "b": "Photinia × fraseri",
+   "differences": [
+    [
+     "edge",
+     "smooth, often wavy",
+     "fine, sharp teeth"
+    ],
+    [
+     "detail",
+     "single old leaves turn red in autumn",
+     "all young leaves copper-red in spring"
+    ],
+    [
+     "fruit",
+     "scarlet, in loose hanging bunches, every autumn",
+     "not often seen"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "edge",
+    "Leaf edge smooth, without teeth, often wavy",
+    [
+     "Photinia davidiana"
+    ]
+   ],
+   [
+    "edge",
+    "Leaf edge with fine teeth",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves oblong, 10-18 cm, base usually rounded, on a stalk of 2-3 cm",
+    [
+     "Photinia serratifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves oval, often widest above the middle, base wedge-shaped",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaves 5-8 cm; flower clusters 5-10 cm wide",
+    [
+     "Photinia glabra"
+    ]
+   ],
+   [
+    "shape",
+    "Most leaves longer than 8 cm; flower clusters 12-15 cm wide",
+    [
+     "Photinia × fraseri"
+    ]
+   ]
+  ]
+ }
+}

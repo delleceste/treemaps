@@ -1,0 +1,2738 @@
+{
+ "genus": "Pinus",
+ "note": "Count the needles in several bundles first: two, three or five. Then look for ripe cones, on the tree and below it. Mountain, dwarf mountain and Scots pine cross freely, and without cones the first two cannot be told apart. Black pine has several regional forms with longer, shorter or softer needles.",
+ "sources": [
+  {
+   "name": "Flora Europaea 1 (1964): Pinus, key (Plazi)",
+   "url": "https://publication.plazi.org/GgServer/xhtml/1213417EFFD1FFD2C7E2FBC84EB3CCBD"
+  },
+  {
+   "name": "Rehder: Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Flora Europaea 1 (1964): Pinus sylvestris (Plazi)",
+   "url": "https://publication.plazi.org/GgServer/xhtml/1213417EFFD3FFD1CE54F54443C9CF4E"
+  },
+  {
+   "name": "Flora Europaea 1 (1964): Pinus pinaster (Plazi)",
+   "url": "https://publication.plazi.org/GgServer/xhtml/1213417EFFD0FFD2CF6AF7DA4A80C36E"
+  },
+  {
+   "name": "Flora Europaea 1 (1964): Pinus contorta (Plazi)",
+   "url": "https://publication.plazi.org/GgServer/xhtml/1213417EFFD0FFD2CF6FFA2D4F31CFD0"
+  },
+  {
+   "name": "Flora Europaea 1 (1964): Pinus banksiana (Plazi)",
+   "url": "https://publication.plazi.org/GgServer/xhtml/1213417EFFD0FFD2C965FE094C1FCC7B"
+  },
+  {
+   "name": "Flora Europaea 1 (1964): Pinus ponderosa (with jeffreyi and sabiniana) (Plazi)",
+   "url": "https://publication.plazi.org/GgServer/xhtml/1213417EFFD0FFD2C967FB544163C1B1"
+  },
+  {
+   "name": "Go Botany (Native Plant Trust): key to Pinus",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/pinus/"
+  },
+  {
+   "name": "Study of crosses of Scots and mountain pine, Lithuania (PMC3349116)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3349116/"
+  },
+  {
+   "name": "American Conifer Society: Pinus × schwerinii",
+   "url": "https://conifersociety.org/conifers/pinus-schwerinii/"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus sylvestris",
+   "url": "https://www.conifers.org/pi/Pinus_sylvestris.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus pinaster",
+   "url": "https://www.conifers.org/pi/Pinus_pinaster.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus nigra",
+   "url": "https://www.conifers.org/pi/Pinus_nigra.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus halepensis",
+   "url": "https://www.conifers.org/pi/Pinus_halepensis.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus pinea",
+   "url": "https://www.conifers.org/pi/Pinus_pinea.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus mugo",
+   "url": "https://www.conifers.org/pi/Pinus_mugo.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus contorta",
+   "url": "https://www.conifers.org/pi/Pinus_contorta.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus uncinata",
+   "url": "https://www.conifers.org/pi/Pinus_uncinata.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus strobus",
+   "url": "https://www.conifers.org/pi/Pinus_strobus.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus radiata",
+   "url": "https://www.conifers.org/pi/Pinus_radiata.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus cembra",
+   "url": "https://www.conifers.org/pi/Pinus_cembra.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus canariensis",
+   "url": "https://www.conifers.org/pi/Pinus_canariensis.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus sibirica",
+   "url": "https://www.conifers.org/pi/Pinus_sibirica.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus wallichiana",
+   "url": "https://www.conifers.org/pi/Pinus_wallichiana.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus peuce",
+   "url": "https://www.conifers.org/pi/Pinus_peuce.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus brutia",
+   "url": "https://www.conifers.org/pi/Pinus_brutia.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus banksiana",
+   "url": "https://www.conifers.org/pi/Pinus_banksiana.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus ponderosa",
+   "url": "https://www.conifers.org/pi/Pinus_ponderosa.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus heldreichii",
+   "url": "https://www.conifers.org/pi/Pinus_heldreichii.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus taeda",
+   "url": "https://www.conifers.org/pi/Pinus_taeda.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus rigida",
+   "url": "https://www.conifers.org/pi/Pinus_rigida.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus koraiensis",
+   "url": "https://www.conifers.org/pi/Pinus_koraiensis.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus parviflora",
+   "url": "https://www.conifers.org/pi/Pinus_parviflora.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus jeffreyi",
+   "url": "https://www.conifers.org/pi/Pinus_jeffreyi.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus flexilis",
+   "url": "https://www.conifers.org/pi/Pinus_flexilis.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus bungeana",
+   "url": "https://www.conifers.org/pi/Pinus_bungeana.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus densiflora",
+   "url": "https://www.conifers.org/pi/Pinus_densiflora.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus monticola",
+   "url": "https://www.conifers.org/pi/Pinus_monticola.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus aristata",
+   "url": "https://www.conifers.org/pi/Pinus_aristata.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus armandii",
+   "url": "https://www.conifers.org/pi/Pinus_armandii.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus luchuensis",
+   "url": "https://www.conifers.org/pi/Pinus_luchuensis.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus pungens",
+   "url": "https://www.conifers.org/pi/Pinus_pungens.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus thunbergii",
+   "url": "https://www.conifers.org/pi/Pinus_thunbergii.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus sabiniana",
+   "url": "https://www.conifers.org/pi/Pinus_sabiniana.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus coulteri",
+   "url": "https://www.conifers.org/pi/Pinus_coulteri.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus muricata",
+   "url": "https://www.conifers.org/pi/Pinus_muricata.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus resinosa",
+   "url": "https://www.conifers.org/pi/Pinus_resinosa.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus ayacahuite",
+   "url": "https://www.conifers.org/pi/Pinus_ayacahuite.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus albicaulis",
+   "url": "https://www.conifers.org/pi/Pinus_albicaulis.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus cembroides",
+   "url": "https://www.conifers.org/pi/Pinus_cembroides.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus montezumae",
+   "url": "https://www.conifers.org/pi/Pinus_montezumae.php"
+  },
+  {
+   "name": "The Gymnosperm Database: Pinus tabuliformis",
+   "url": "https://www.conifers.org/pi/Pinus_tabuliformis.php"
+  }
+ ],
+ "species": {
+  "Pinus sylvestris": {
+   "shape": "Needles in twos, 3-7 cm (to 9 on young trees), 1.5-2 mm wide, usually twisted",
+   "edge": "Finely toothed, slightly rough to the finger; pointed",
+   "stalk": "Sheath short, grey, 5-8 mm, worn down to 3-4 mm with age",
+   "detail": "Blue-green or grey-green, unlike the other common two-needled pines",
+   "fruit": "Cone 3-6 cm, pointed, hanging back, dull grey-buff; scales flat to raised, with a tiny or no point; falls soon after shedding seed",
+   "flower": "Male cones 8-12 mm, yellow or pink",
+   "bark": "Orange-red, thin and flaking on the upper trunk and branches; thick grey-brown plates below",
+   "other": "Young twigs green, then grey-buff; buds orange-brown, more or less resinous",
+   "from": [
+    0,
+    1,
+    2,
+    7,
+    10
+   ]
+  },
+  "Pinus pinaster": {
+   "shape": "Needles in twos (a few in threes), 10-25 cm, very thick: about 2 mm",
+   "edge": "Finely toothed, slightly rough to the finger; stiff and prickly tip",
+   "stalk": "Sheath stays, about 2 cm",
+   "detail": "The thickest needles of the European pines; green to yellow-green, spreading",
+   "fruit": "Cone 9-18 cm (7-22), long-oval, glossy light to chestnut-brown, even; raised cross-ridge and prickly knob; often stays shut for years",
+   "flower": null,
+   "bark": "Very thick, deeply furrowed, patterned red-brown, blackish and buff",
+   "other": "Large buds without resin, their scales long, free, rolled back and fringed white",
+   "from": [
+    0,
+    1,
+    3,
+    11
+   ]
+  },
+  "Pinus nigra": {
+   "shape": "Needles in twos, 8-16 cm (4-7 cm in subsp. dalmatica), 1-2 mm thick, straight or curved, not or hardly twisted",
+   "edge": "Finely toothed, slightly rough to the finger; pointed tip",
+   "stalk": "Sheath stays, 10-12 mm",
+   "detail": "Dark green to light green, never bluish; bends without snapping",
+   "fruit": "Cone 5-10 cm, even, light brown, almost stalkless; tiny prickle or none; falls whole soon after shedding seed",
+   "flower": "Male cones 15-25 mm, yellow",
+   "bark": "Dark or light grey, deeply furrowed into ridges and plates; not orange above",
+   "other": "Young twigs yellow-green, then brown; buds usually with patches of grey-white resin",
+   "from": [
+    0,
+    1,
+    7,
+    12
+   ]
+  },
+  "Pinus halepensis": {
+   "shape": "Needles in twos (rarely threes), 5-12 cm (to 15), thin: 1 mm or less, twisted",
+   "edge": "Finely toothed, slightly rough to the finger; soft",
+   "stalk": "Sheath stays but is fragile",
+   "detail": "Light green, soft, thinly set along the twigs: the crown lets the light through",
+   "fruit": "Cone 6-12 cm, on a thick scaly stalk about 1 cm long, hanging or bent back, glossy red- to yellow-brown; flat scales, no prickle; stays on for years",
+   "flower": null,
+   "bark": "Smooth and silvery grey for long, then purple-brown, furrowed and scaly",
+   "other": "Young twigs slender, smooth, grey-green; buds small, about 8 mm",
+   "from": [
+    0,
+    1,
+    13
+   ]
+  },
+  "Pinus pinea": {
+   "shape": "Needles in twos, 10-18 cm (to 28), about 1.5 mm thick",
+   "edge": "Finely toothed, slightly rough to the finger",
+   "stalk": "Sheath stays, 1-1.5 cm",
+   "detail": "Mid-green; young trees mix them with short, blue-green single needles, 1.5-4 cm",
+   "fruit": "Cone 8-15 cm, broad, almost round, glossy; scales smoothly domed; seeds 15-20 mm, coated in black dust, with hardly any wing",
+   "flower": null,
+   "bark": "Thick, deeply furrowed into red-brown to orange plates with blackish edges",
+   "other": "Crown a round bush when young, then a wide umbrella; bud scales rolled back, fringed white",
+   "from": [
+    0,
+    14
+   ]
+  },
+  "Pinus mugo": {
+   "shape": "Needles in twos, 2.3-7.5 cm, 1-2 mm wide, straight to slightly twisted",
+   "edge": "Finely toothed, slightly rough to the finger",
+   "stalk": "Sheath stays, grey, 15-18 mm",
+   "detail": "Bright to dark green, crowded; stay on the twig for 4-9 years",
+   "fruit": "Cone 2-5 cm, even, almost stalkless, brown; scales thin and flat, the knob in the middle ringed by a dark line",
+   "flower": "Male cones about 10 mm, yellow or red",
+   "bark": "Thin, grey-brown to blackish, in small angular plates; never orange",
+   "other": "Shrub of 1-3 m (rarely more) with several curved stems lying at the base; buds very resinous",
+   "from": [
+    0,
+    1,
+    7,
+    8,
+    15
+   ]
+  },
+  "Pinus contorta": {
+   "shape": "Needles in twos (rarely threes), 3-8 cm, 0.7-2 mm wide, strongly twisted",
+   "edge": "Finely toothed, slightly rough to the finger; pointed or bluntish tip",
+   "stalk": "Sheath stays, short: 3-6 mm (to 10)",
+   "detail": "Dark green in coastal trees, yellow-green in inland ones",
+   "fruit": "Cone 2-6 cm, lopsided or nearly even, almost stalkless, glossy pale brown; each scale with a thin, fragile prickle; often stays shut for years",
+   "flower": "Male cones 5-15 mm, orange-red, then yellow",
+   "bark": "Brown, in small scaly plates; furrowed in coastal trees",
+   "other": "Buds dark red-brown, slightly resinous; often two or more whorls of side twigs on one year's shoot",
+   "from": [
+    0,
+    1,
+    4,
+    16
+   ]
+  },
+  "Pinus uncinata": {
+   "shape": "Needles in twos, 2.3-7.5 cm, 1-2 mm wide, straight to slightly twisted: the same as dwarf mountain pine",
+   "edge": "Finely toothed, slightly rough to the finger",
+   "stalk": "Sheath stays, grey, 15-18 mm",
+   "detail": "Bright to dark green, crowded; stay on the twig for 4-9 years",
+   "fruit": "Cone 2.5-7 cm, very lopsided, glossy dark brown, bent back; scales of the outer side thick hooked pyramids pointing to the cone's base",
+   "flower": "Male cones about 10 mm, yellow or red",
+   "bark": "Ash-grey-brown to blackish, in angular scaly plates; never orange",
+   "other": "Upright tree of 12-20 m with a single straight trunk; buds very resinous",
+   "from": [
+    0,
+    1,
+    8,
+    17
+   ]
+  },
+  "Pinus strobus": {
+   "shape": "Needles in fives, 6-14 cm, thin: 0.7-1 mm, straight",
+   "edge": "Finely toothed, slightly rough to the finger; soft, pointed tip",
+   "stalk": "Sheath falls off early",
+   "detail": "Deep green to blue-green, soft; pale lines only on the inner faces",
+   "fruit": "Cone 8-20 cm, narrow, often curved, hanging on a 2-3 cm stalk; thin, almost flat scales, no prickle; seeds long-winged",
+   "flower": "Male cones 10-15 mm, yellow",
+   "bark": "Grey-brown, deeply furrowed into broad, scaly, purplish ridges when old",
+   "other": "Young twigs with fine hairs at first, soon almost hairless, not whitish; buds 4-5 mm",
+   "from": [
+    0,
+    1,
+    7,
+    18
+   ]
+  },
+  "Pinus radiata": {
+   "shape": "Needles in threes, 9-15 cm (to 20), 1.3-1.8 mm wide, straight or slightly twisted",
+   "edge": "Finely toothed, slightly rough to the finger",
+   "stalk": "Sheath 1.5-2 cm, its base stays",
+   "detail": "Bright to deep green, dense",
+   "fruit": "Cone 7-15 cm, very lopsided: outer scales swollen and rounded, prickle minute or none; stays shut on the branches for many years",
+   "flower": "Male cones 10-15 mm, orange-brown",
+   "bark": "Red-brown, then grey, deeply furrowed between long scaly ridges",
+   "other": "Old closed cones in clusters even on thick branches; a rare form has needles in twos",
+   "from": [
+    0,
+    1,
+    19
+   ]
+  },
+  "Pinus cembra": {
+   "shape": "Needles in fives, 5-9 cm (to 12), stiff, straight",
+   "edge": "Finely toothed, slightly rough to the finger",
+   "stalk": "Sheath falls off early",
+   "detail": "Dark green outside, whitish inside",
+   "fruit": "Cone 4-8 cm, egg-shaped, upright, less than 1.5 times as long as wide, purplish then brown; does not open; seeds large, wingless",
+   "flower": "Male cones purple",
+   "bark": "Grey-brown, scaly and furrowed with age",
+   "other": "Young twigs in dense orange-brown felt; crown narrow and dense when young; high in the Alps and Carpathians",
+   "from": [
+    0,
+    1,
+    20
+   ]
+  },
+  "Pinus canariensis": {
+   "shape": "Needles in threes, 15-30 cm, slender: about 1 mm",
+   "edge": "Finely toothed, slightly rough to the finger; soft",
+   "stalk": "Sheath stays, about 2 cm",
+   "detail": "Bright to yellow-green, the longest hanging; tufts of short blue-green young needles often sprout from trunk and branches",
+   "fruit": "Cone 10-20 cm, even, glossy chestnut-brown, slightly bent back; low rounded scales without prickle",
+   "flower": null,
+   "bark": "Very thick, scaly, furrowed, patterned red-brown and buff",
+   "other": "Large buds without resin, their scales free, rolled back and fringed white",
+   "from": [
+    0,
+    21
+   ]
+  },
+  "Pinus sibirica": {
+   "shape": "Needles in fives, 6-11 cm (to 13), 1.2-1.7 mm wide, straight or slightly curved",
+   "edge": null,
+   "stalk": "Sheath of thin orange-brown scales, falls off",
+   "detail": "Green outside, white lines on the inner faces; in dense tufts at the twig ends",
+   "fruit": "Cone 5-12 cm, egg- to cone-shaped, usually over 1.5 times as long as wide, dark brown; hardly opens; seeds 10-14 mm, wingless, thin-shelled",
+   "flower": "Male cones reddish",
+   "bark": "Smooth and pale brown, then grey, scaly and deeply furrowed",
+   "other": "Young twigs in dense pale yellow down; bud scales shiny",
+   "from": [
+    0,
+    22
+   ]
+  },
+  "Pinus wallichiana": {
+   "shape": "Needles in fives, 10-20 cm, slender, often bent near the base",
+   "edge": "Finely toothed, slightly rough to the finger; very soft",
+   "stalk": "Sheath falls off",
+   "detail": "Limp, usually hanging; green outside, bluish-white lines inside",
+   "fruit": "Cone 15-30 cm, long and narrow, hanging on a 2-5 cm stalk, pale brown, very resinous; blunt scales, no prickle; seeds winged",
+   "flower": "Male cones in dense clusters on the lower branches",
+   "bark": "Smooth when young, then grey-brown, cracked into small plates",
+   "other": "Young twigs hairless, with a blue-white bloom",
+   "from": [
+    0,
+    1,
+    23
+   ]
+  },
+  "Pinus peuce": {
+   "shape": "Needles in fives, 5-10 cm, thin: 0.7-0.8 mm, but rather stiff and straight",
+   "edge": "Finely toothed, slightly rough to the finger",
+   "stalk": "Sheath 1-1.5 cm, falls off in the first autumn",
+   "detail": "Point forward along the twig; glossy green outside, white lines inside",
+   "fruit": "Cone 9-18 cm (from 5 at the tree line), hanging, on a 1 cm stalk, orange-brown; scales thin, rounded and bulging, no prickle; seeds winged",
+   "flower": null,
+   "bark": "Smooth and silvery grey, then rough; thick brown squares when very old",
+   "other": "Young twigs green, quite hairless, without bloom; crown narrow and dense",
+   "from": [
+    0,
+    1,
+    24
+   ]
+  },
+  "Pinus brutia": {
+   "shape": "Needles in twos (rarely threes), 10-18 cm, about 1 mm thick; to 29 cm or only 5-9 cm in rare forms",
+   "edge": "Finely toothed, slightly rough to the finger",
+   "stalk": "Sheath stays, 10-15 mm",
+   "detail": "Bright to yellow-green or darker, a little stiffer than Aleppo pine",
+   "fruit": "Cone 5-11 cm, on a very short thick stalk, pointing forward or upright, glossy red-brown; broad low scales, no prickle",
+   "flower": null,
+   "bark": "First thin, flaky and orange-red; then thick, furrowed, patterned red-brown and buff",
+   "other": "Bud scales with long free tips, rolled back and fringed white; cones often in rings of 2-6",
+   "from": [
+    0,
+    1,
+    25
+   ]
+  },
+  "Pinus banksiana": {
+   "shape": "Needles in twos, short: 2-4 cm (to 5), 1-1.5 mm wide, twisted and spreading apart",
+   "edge": "Finely toothed, slightly rough to the finger; pointed or bluntish tip",
+   "stalk": "Sheath very short, 3-6 mm",
+   "detail": "Yellow-green to dark green, rigid",
+   "fruit": "Cone 3-5 cm, long-conical, strongly curved, pointing to the tip of the branch; smooth, no prickle; stays shut for years",
+   "flower": "Male cones 10-15 mm, yellow to orange-brown",
+   "bark": "Orange- to red-brown or dark brown, scaly",
+   "other": "Buds very resinous; branches in no regular order",
+   "from": [
+    0,
+    1,
+    5,
+    7,
+    26
+   ]
+  },
+  "Pinus ponderosa": {
+   "shape": "Needles in threes (some in twos), 10-25 cm, about 1.5 mm thick, rather stiff",
+   "edge": "Finely toothed, slightly rough to the finger; sharp tip",
+   "stalk": "Sheath over 1.5 cm when fresh, worn to a dark 4-8 mm stub",
+   "detail": "Yellow-green to dark green, crowded, strongly scented",
+   "fruit": "Cone 8-15 cm, even, glossy, with stout prickles that stick outward; leaves a few scales on the branch when it falls",
+   "flower": "Male cones 2-9 cm, dark red to purplish",
+   "bark": "Dark and furrowed, on old trees yellowish to cinnamon in very broad plates",
+   "other": "Buds resinous; young twigs without bloom",
+   "from": [
+    0,
+    1,
+    6,
+    27
+   ]
+  },
+  "Pinus heldreichii": {
+   "shape": "Needles in twos, 6-11 cm (sometimes only 3-6), about 1.5 mm thick, stiff",
+   "edge": "Finely toothed, slightly rough to the finger; sharp or bluntish tip",
+   "stalk": null,
+   "detail": "Green, dense, set in brush-like rings around the twig",
+   "fruit": "Cone 7-9 cm, yellowish to light brown, scarcely glossy; thin weak scales, the point very short or missing, sometimes bent back",
+   "flower": "Male cones bright yellow, in dense clusters",
+   "bark": "Pale and smooth, then ash-grey, broken into angular plates",
+   "other": "Young twigs with a grey-white bloom, staying pale for up to 3 years in some trees; buds brown, without resin; Balkans and southern Italy",
+   "from": [
+    0,
+    1,
+    28
+   ]
+  },
+  "Pinus taeda": {
+   "shape": "Needles in threes (some in twos), 12-18 cm (10-25), 1-2 mm wide, straight, slightly twisted",
+   "edge": "Finely toothed, slightly rough to the finger; pointed tip",
+   "stalk": "Sheath 1.5-2.5 cm, its base stays",
+   "detail": "Bright to deep yellow-green, bending easily",
+   "fruit": "Cone 6-12 cm, even, dull yellow-brown, almost stalkless; every scale with a stout, sharp, three-sided spine; falls after shedding seed",
+   "flower": "Male cones 2-4 cm, yellow",
+   "bark": "Red-brown, furrowed into scaly ridges or square plates; no resin pockets",
+   "other": "Buds pale red-brown, only slightly resinous",
+   "from": [
+    1,
+    29
+   ]
+  },
+  "Pinus rigida": {
+   "shape": "Needles in threes (rarely to five), 5-14 cm, 1-1.5 mm wide, twisted, stiff",
+   "edge": "Finely toothed, slightly rough to the finger; pointed tip",
+   "stalk": "Sheath stays, 9-12 mm",
+   "detail": "Deep to yellow-green; tufts of needles often sprout straight from the trunk",
+   "fruit": "Cone 3-9 cm, even, flat-based when open, light brown; a thin sharp prickle on every scale; often stays on for years in clusters",
+   "flower": "Male cones about 2 cm, yellow",
+   "bark": "Red-brown, deeply furrowed into long, flat, scaly ridges",
+   "other": "Buds resinous; crown irregular",
+   "from": [
+    1,
+    7,
+    30
+   ]
+  },
+  "Pinus × rhaetica": {
+   "shape": "Needles in twos, between those of Scots and mountain pine",
+   "edge": null,
+   "stalk": null,
+   "detail": "Greyish-green like Scots pine or fresh green like mountain pine, depending on the tree",
+   "fruit": "Cone scales flat to moderately hooked, between those of the parents",
+   "flower": null,
+   "bark": "Brown to dark brown, without the paper-thin orange flakes of Scots pine",
+   "other": "Cross of Scots pine with mountain pine; grows here and there with its parents and varies a lot",
+   "from": [
+    1,
+    8
+   ]
+  },
+  "Pinus koraiensis": {
+   "shape": "Needles in fives, 6-13 cm, about 1 mm wide, straight",
+   "edge": "Finely toothed",
+   "stalk": "Sheath falls off",
+   "detail": "Dark green outside, whitish-green inside",
+   "fruit": "Cone 9-14 cm, egg- to cone-shaped, short-stalked, the scale tips bent back; does not open; seeds about 15 mm, wingless",
+   "flower": null,
+   "bark": "Grey-brown, smooth, then darker, scaly and peeling",
+   "other": "Young twigs in dense red- to yellow-brown down",
+   "from": [
+    1,
+    31
+   ]
+  },
+  "Pinus parviflora": {
+   "shape": "Needles in fives, 3-6 cm (2-8), thin: 0.8 mm, twisted",
+   "edge": "Finely toothed; pointed tip",
+   "stalk": "Sheath falls off in the second year",
+   "detail": "Blue- or dark green outside, vividly white inside; gathered in brush-like tufts at the twig ends",
+   "fruit": "Cone 5-10 cm, egg-shaped, almost stalkless, scales rounded at the tip; many, staying on for years; seeds 8-10 mm, short-winged",
+   "flower": "Male cones 5-6 mm, red-brown, 20-30 together",
+   "bark": "Smooth and grey for long, then rough, peeling in scales",
+   "other": "Usually a low, wide-spreading tree in gardens",
+   "from": [
+    1,
+    32
+   ]
+  },
+  "Pinus × ascendens": {
+   "shape": "Needles in twos, like those of mountain pine and dwarf mountain pine",
+   "edge": null,
+   "stalk": null,
+   "detail": "Bright to dark green, not bluish",
+   "fruit": "Cone lopsided, spreading or bent down; lower scales of the outer side raised into a short, blunt, slightly bent-back boss",
+   "flower": null,
+   "bark": null,
+   "other": "Name used for crosses of Pinus mugo and P. uncinata, also called P. rotundata; tall shrub or small tree, often with several stems",
+   "from": [
+    1,
+    8,
+    17
+   ]
+  },
+  "Pinus jeffreyi": {
+   "shape": "Needles in threes, 12-25 cm, thick: 1.5-2 mm, slightly twisted",
+   "edge": "Finely toothed; pointed tip",
+   "stalk": "Sheath 1.5-2.5 cm, its base stays",
+   "detail": "Grey-green to pale blue-green, stiff",
+   "fruit": "Cone 14-30 cm, light brown, with many scales; the thin prickles bend inward, so it hardly pricks the hand",
+   "flower": "Male cones 2-3.5 cm, yellow to purplish",
+   "bark": "Yellow-brown to cinnamon, in large plates; often smells of vanilla or lemon",
+   "other": "Young twigs stout, with a whitish bloom; buds 2-3 cm, without resin",
+   "from": [
+    1,
+    6,
+    33
+   ]
+  },
+  "Pinus flexilis": {
+   "shape": "Needles in fives, 3-7 cm (to 9), 1-1.5 mm wide, bent upwards",
+   "edge": "Smooth or with very fine teeth; pointed tip",
+   "stalk": "Sheath falls off early",
+   "detail": "Dark green, with pale lines on all faces, stronger inside",
+   "fruit": "Cone 7-15 cm, yellow-brown, glossy, short-stalked; thick scales with a blunt dark tip; opens and falls whole; seeds 10-15 mm, wingless",
+   "flower": "Male cones about 15 mm, pale red or yellow",
+   "bark": "Pale grey and nearly smooth, then dark brown in scaly plates",
+   "other": "Twigs tough and very bendy; fine hairs at first, soon hairless",
+   "from": [
+    1,
+    34
+   ]
+  },
+  "Pinus bungeana": {
+   "shape": "Needles in threes, 5-10 cm, rather stiff, flattened",
+   "edge": "Finely toothed; sharp tip",
+   "stalk": "Sheath soon falls off",
+   "detail": "Light to dark green, thinly set; smell of turpentine when crushed",
+   "fruit": "Cone 5-7 cm, round to egg-shaped, on a short stout stalk; every scale with a bent-back triangular spine; seed wing short and loose",
+   "flower": null,
+   "bark": "Peels in patches like a plane tree, leaving a mosaic of colours; chalky white on old trunks",
+   "other": "Long slender branches, bushy when young; young twigs smooth, grey-green",
+   "from": [
+    1,
+    35
+   ]
+  },
+  "Pinus densiflora": {
+   "shape": "Needles in twos, 8-12 cm, thin: 0.7-1.2 mm",
+   "edge": "Finely toothed; pointed tip",
+   "stalk": "Sheath stays",
+   "detail": "Bright, slightly bluish green, soft; in bunches at the twig ends",
+   "fruit": "Cone 3-7 cm, dull tan to golden brown, short-stalked, 2-5 together; flat scales with a small prickle or none; often stays on",
+   "flower": "Male cones small, pale yellow",
+   "bark": "Orange-red, thin and flaky or papery, in large plates on old trunks",
+   "other": "Young twigs orange-yellow with a bloom; buds chestnut-brown; a many-stemmed umbrella form is planted",
+   "from": [
+    1,
+    36
+   ]
+  },
+  "Pinus monticola": {
+   "shape": "Needles in fives, 4-10 cm, 0.7-1 mm wide, straight",
+   "edge": "Very finely toothed; pointed tip",
+   "stalk": "Sheath falls off early",
+   "detail": "Blue-green; pale lines only on the inner faces",
+   "fruit": "Cone 10-25 cm, narrow, tapering, often curved, hanging on a stalk to 2 cm, yellowish-brown, resinous; thin scales; seeds winged",
+   "flower": "Male cones 10-15 mm, yellow",
+   "bark": "Grey, thin and smooth, then cracked into small square to six-sided plates",
+   "other": "Young twigs with rusty down; crown narrow and dense",
+   "from": [
+    1,
+    37
+   ]
+  },
+  "Pinus aristata": {
+   "shape": "Needles in fives, short: 2-4 cm, 0.8-1 mm wide, curved, pressed together",
+   "edge": "Smooth, or a few distant teeth; sharp tip",
+   "stalk": "Sheath scales curl back, then fall",
+   "detail": "Dotted with white specks of resin; deep green; stay on 10-17 years, so the branch looks like a bottlebrush",
+   "fruit": "Cone 4-11 cm, thick-scaled, each scale with a thin brittle bristle 4-10 mm long; seeds winged",
+   "flower": "Male cones about 1 cm, bluish to red",
+   "bark": "Grey to red-brown, shallowly cracked, with long flat ridges",
+   "other": "Small bushy tree, slow-growing",
+   "from": [
+    1,
+    38
+   ]
+  },
+  "Pinus armandii": {
+   "shape": "Needles in fives, 8-15 cm, slender, 1-1.5 mm wide",
+   "edge": "Finely toothed",
+   "stalk": "Sheath soon falls off",
+   "detail": "Bright green, without pale lines on the outer face",
+   "fruit": "Cone 8-20 cm, on a stout 2-3 cm stalk, barrel- to cone-shaped, yellowish-brown; thick stiff scales; seeds 10-15 mm, wingless",
+   "flower": "Male cones 1.5-2.5 cm, greenish-white, red-tipped",
+   "bark": "Smooth and brownish-grey, then cracked into plates",
+   "other": "Young twigs hairless; wide, level branches",
+   "from": [
+    1,
+    39
+   ]
+  },
+  "Pinus luchuensis": {
+   "shape": "Needles in twos, 8-15 cm",
+   "edge": null,
+   "stalk": null,
+   "detail": "Dark green",
+   "fruit": "Cone 4-5 cm, egg-shaped; scales with a point; seeds winged",
+   "flower": null,
+   "bark": "Greyish-brown, deeply furrowed, flat ridges broken into flaky plates",
+   "other": "From the Ryukyu Islands of Japan; planted only in mild places",
+   "from": [
+    40
+   ]
+  },
+  "Pinus pungens": {
+   "shape": "Needles in twos (sometimes threes), 3-8 cm, thick: 1.4-2.1 mm, twisted",
+   "edge": "Harshly toothed; sharp tip",
+   "stalk": "Sheath 5-10 mm, its base stays",
+   "detail": "Dark or yellow-green, very stiff",
+   "fruit": "Cone 5-10 cm, broad, heavy, light brown; every scale with a stout, curved, sharp claw; stays on for years, in rings",
+   "flower": "Male cones about 15 mm (yellow in one source, red in another)",
+   "bark": "Red- to dark brown, in scaly plates",
+   "other": "Small, irregular, flat-topped tree; buds resinous",
+   "from": [
+    1,
+    41
+   ]
+  },
+  "Pinus thunbergii": {
+   "shape": "Needles in twos, 6-12 cm, 0.7-1.2 mm wide, often twisted",
+   "edge": "Finely toothed, rough; sharp tip",
+   "stalk": "Sheath stays",
+   "detail": "Dark to bright green, stiff",
+   "fruit": "Cone 4-7 cm, short-stalked, grey-brown to nut-brown; flat scales with a tiny prickle; sometimes a great many together",
+   "flower": null,
+   "bark": "Dark or blackish grey, furrowed lengthwise into irregular plates",
+   "other": "Whitish winter buds, 1.5-2 cm, their scales fringed; young shoots in white down; trunk often crooked or forked",
+   "from": [
+    1,
+    7,
+    42
+   ]
+  },
+  "Pinus sabiniana": {
+   "shape": "Needles in threes, 15-32 cm, about 1.5 mm wide, slightly twisted",
+   "edge": "Finely toothed; pointed tip",
+   "stalk": "Sheath to 2.4 cm, its base stays",
+   "detail": "Dull or pale blue-green, sparse, hanging",
+   "fruit": "Cone 15-25 cm, massive, brown, on a stalk to 5 cm; scales end in upcurved claws to 2 cm; seeds about 2 cm, short-winged",
+   "flower": "Male cones 10-15 mm, yellow",
+   "bark": "Dark brown to blackish, deep furrows, orange in the cracks",
+   "other": "Thin, see-through crown, trunk often forked; young twigs with a bloom",
+   "from": [
+    1,
+    6,
+    43
+   ]
+  },
+  "Pinus coulteri": {
+   "shape": "Needles in threes, 15-30 cm, thick: about 2 mm, twisted",
+   "edge": "Finely toothed; sharp tip",
+   "stalk": "Sheath long, 2-4 cm, its base stays",
+   "detail": "Grey-green to dark green, stiff, standing in a brush, not hanging",
+   "fruit": "Cone 20-35 cm, the heaviest of all, yellow-brown; scales end in strong upcurved claws 2.5-3 cm; seeds 15-22 mm, well winged",
+   "flower": "Male cones to 2.5 cm, purplish, then orange-brown",
+   "bark": "Dark grey-brown to blackish, deeply furrowed into rounded ridges",
+   "other": "Young twigs stout, with a bloom; buds large, resinous",
+   "from": [
+    1,
+    44
+   ]
+  },
+  "Pinus muricata": {
+   "shape": "Needles in twos, 8-15 cm, 1.2-2 mm wide, slightly twisted, stiff",
+   "edge": "Toothed; short pointed tip",
+   "stalk": "Sheath stays, to 1.5 cm",
+   "detail": "Dark yellow-green, or blue-green in northern forms",
+   "fruit": "Cone 4-9 cm, lopsided, glossy chestnut-brown, in rings of 1-5; outer scales swollen, with stout curved claws; stays shut for decades",
+   "flower": "Male cones 15-20 mm, pink to reddish",
+   "bark": "Pale brown and smooth, then rough with deep long furrows",
+   "other": "Old cones can be half swallowed by the growing branch",
+   "from": [
+    1,
+    45
+   ]
+  },
+  "Pinus resinosa": {
+   "shape": "Needles in twos, 9-17 cm, straight or slightly twisted",
+   "edge": "Finely toothed; short pointed tip",
+   "stalk": "Sheath 1-2.5 cm, its base stays",
+   "detail": "Deep yellow-green; brittle: snaps cleanly when bent",
+   "fruit": "Cone 3.5-6 cm, even, almost stalkless, light red-brown; no prickle; leaves its lowest scales on the branch when it falls",
+   "flower": "Male cones about 15 mm, dark purple",
+   "bark": "Light red-brown, cracked into flat scaly plates",
+   "other": "Young twigs orange- to red-brown; buds red-brown, resinous",
+   "from": [
+    1,
+    7,
+    46
+   ]
+  },
+  "Pinus ayacahuite": {
+   "shape": "Needles in fives, 10-18 cm, slender: 0.7-1 mm",
+   "edge": "Tiny, widely spaced teeth",
+   "stalk": "Sheath 1.5-2.5 cm, falls off early",
+   "detail": "Bright green outside, blue-white inside; bends easily but does not hang",
+   "fruit": "Cone 15-40 cm, long, tapering, hanging, resinous; scales thin, long, their tips curled back; seeds 8-10 mm, winged",
+   "flower": "Male cones 7-10 mm, yellow",
+   "bark": "Smooth and ash-grey, then rough, in small plates",
+   "other": "Young twigs light grey, needles gathered at their ends",
+   "from": [
+    1,
+    47
+   ]
+  },
+  "Pinus albicaulis": {
+   "shape": "Needles in fives, 3-7 cm, 1-1.5 mm wide, stiff, mostly curved",
+   "edge": "Smooth, or very fine teeth near the tip; pointed tip",
+   "stalk": "Sheath about 1 cm, falls off early",
+   "detail": "Yellow-green, whitened inside; pale lines on the outer face too",
+   "fruit": "Cone 4-8 cm, egg-shaped to round, dull purple; does not open and breaks up on the tree; seeds 7-11 mm, wingless",
+   "flower": "Male cones scarlet, 10-15 mm",
+   "bark": "Pale grey, thin plates with age",
+   "other": "Often several stems, with a rounded crown",
+   "from": [
+    1,
+    48
+   ]
+  },
+  "Pinus cembroides": {
+   "shape": "Needles in threes or twos (rarely fours), 2-6 cm, thin: 0.6-1 mm, curved",
+   "edge": "Smooth, not rough to the finger",
+   "stalk": "Sheath splits and curls back into a rosette at the base",
+   "detail": "Dull green to blue-green; white inside in some trees",
+   "fruit": "Cone 3-5 cm, almost round, with only 15-25 useful scales, no real prickle; seeds 10-17 mm, with a very hard shell, wingless",
+   "flower": null,
+   "bark": "Red-brown to blackish-grey, scaly, orange in the cracks",
+   "other": "Small round-headed tree",
+   "from": [
+    1,
+    49
+   ]
+  },
+  "Pinus montezumae": {
+   "shape": "Needles in fives (four to six), 15-30 cm, stout and upright to slender and hanging",
+   "edge": "Finely toothed",
+   "stalk": "Sheath stays for years, brown, about 1.5 cm",
+   "detail": "Stiff bottlebrush tufts, or drooping; pale lines on all faces",
+   "fruit": "Cone 12-15 cm, slightly curved, light brown, 2-3 together; thick hard scales with a small prickle that usually falls; seeds winged",
+   "flower": null,
+   "bark": "Red-brown, then dark grey-brown, deeply cracked into scaly plates",
+   "other": "Very thick, rough, red-brown twigs",
+   "from": [
+    50
+   ]
+  },
+  "Pinus × schwerinii": {
+   "shape": "Needles in fives, 8-13 cm, slender",
+   "edge": null,
+   "stalk": null,
+   "detail": "Bright to bluish green, hanging, gathered at the twig ends",
+   "fruit": "Cone 8-20 cm, on a 2-4 cm stalk, hanging; scales bulging, wide open when ripe; seeds winged",
+   "flower": null,
+   "bark": "Smooth and light grey for long",
+   "other": "Garden cross of Himalayan and Weymouth pine; young twigs with a bloom and very short, sparse hairs",
+   "from": [
+    1,
+    9
+   ]
+  },
+  "Pinus tabuliformis": {
+   "shape": "Needles in twos (some in threes), 6-15 cm, 1-1.5 mm thick, often slightly twisted",
+   "edge": "Pointed tip",
+   "stalk": "Sheath stays, 10-15 mm",
+   "detail": "Dark green, rigid",
+   "fruit": "Cone 4-9 cm, egg-shaped, yellowish- to dark brown; raised scales, each with a sharp curved prickle; stays on for a few years",
+   "flower": "Male cones about 2 cm, yellow",
+   "bark": "Dark or brownish grey, furrowed, in large plates; reddish on the branches of some trees",
+   "other": "Flat-topped with age; buds pale brown, hardly resinous",
+   "from": [
+    1,
+    51
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Pinus sylvestris",
+   "b": "Pinus nigra",
+   "differences": [
+    [
+     "shape",
+     "3-7 cm, usually twisted",
+     "8-16 cm, straight or just curved"
+    ],
+    [
+     "stalk",
+     "sheath 5-8 mm, soon worn shorter",
+     "sheath 10-12 mm"
+    ],
+    [
+     "detail",
+     "blue-green or grey-green",
+     "dark or light green, never bluish"
+    ],
+    [
+     "fruit",
+     "3-6 cm, dull grey-buff",
+     "5-10 cm, light brown"
+    ],
+    [
+     "bark",
+     "orange-red and flaking on the upper trunk",
+     "grey and furrowed all the way up"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus mugo",
+   "b": "Pinus uncinata",
+   "differences": [
+    [
+     "fruit",
+     "even, 2-5 cm, scales thin and flat",
+     "very lopsided, outer scales thick and hooked back"
+    ],
+    [
+     "habit",
+     "shrub with several stems lying at the base",
+     "tree with one straight trunk, 12-20 m"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus sylvestris",
+   "b": "Pinus mugo",
+   "differences": [
+    [
+     "stalk",
+     "sheath 5-8 mm, wearing down",
+     "sheath 15-18 mm, staying"
+    ],
+    [
+     "detail",
+     "blue-green or grey-green",
+     "bright to dark green"
+    ],
+    [
+     "fruit",
+     "dull, pointed, no dark ring on the scale",
+     "slightly glossy, a dark ring around each scale's knob"
+    ],
+    [
+     "bark",
+     "orange-red and flaking above",
+     "grey-brown to blackish throughout"
+    ],
+    [
+     "habit",
+     "tree with a trunk",
+     "shrub, 1-3 m, with several stems"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus sylvestris",
+   "b": "Pinus uncinata",
+   "differences": [
+    [
+     "stalk",
+     "sheath 5-8 mm, wearing down",
+     "sheath 15-18 mm, staying"
+    ],
+    [
+     "detail",
+     "blue-green or grey-green",
+     "bright to dark green"
+    ],
+    [
+     "fruit",
+     "dull; even or nearly so",
+     "glossy, very lopsided, with hooked outer scales"
+    ],
+    [
+     "bark",
+     "orange-red and flaking above",
+     "ash-grey to blackish throughout"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus nigra",
+   "b": "Pinus heldreichii",
+   "differences": [
+    [
+     "shape",
+     "8-16 cm",
+     "6-11 cm, sometimes shorter"
+    ],
+    [
+     "detail",
+     "spread along the twig, bending",
+     "stiff, in dense brush-like rings"
+    ],
+    [
+     "fruit",
+     "5-10 cm, glossy, firm scales",
+     "7-9 cm, hardly glossy, thin weak scales"
+    ],
+    [
+     "bark",
+     "dark grey, long ridges and deep furrows",
+     "pale ash-grey, angular plates"
+    ],
+    [
+     "twig",
+     "yellow-green, then brown",
+     "grey-white bloom, pale for long"
+    ],
+    [
+     "bud",
+     "usually resinous",
+     "not resinous"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus mugo",
+   "b": "Pinus heldreichii",
+   "differences": [
+    [
+     "shape",
+     "2.3-7.5 cm",
+     "6-11 cm, sometimes shorter"
+    ],
+    [
+     "fruit",
+     "2-5 cm",
+     "7-9 cm"
+    ],
+    [
+     "twig",
+     "brownish, without bloom",
+     "grey-white bloom"
+    ],
+    [
+     "bud",
+     "very resinous",
+     "not resinous"
+    ],
+    [
+     "habit",
+     "shrub with several stems",
+     "usually a tree with a trunk"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus halepensis",
+   "b": "Pinus brutia",
+   "differences": [
+    [
+     "shape",
+     "5-12 cm, 1 mm or less",
+     "mostly 10-18 cm, about 1 mm"
+    ],
+    [
+     "detail",
+     "light green, soft",
+     "deeper or yellower green, a little stiffer"
+    ],
+    [
+     "fruit",
+     "on a thick 1 cm stalk, hanging or bent back",
+     "almost stalkless, pointing forward or upright"
+    ],
+    [
+     "bark",
+     "silvery grey and smooth for long",
+     "orange-red and flaky when young"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus halepensis",
+   "b": "Pinus pinea",
+   "differences": [
+    [
+     "shape",
+     "5-12 cm, 1 mm or less",
+     "10-18 cm, about 1.5 mm"
+    ],
+    [
+     "detail",
+     "light green, thin",
+     "mid-green, stronger"
+    ],
+    [
+     "fruit",
+     "long, 4-7 cm wide, small winged seeds",
+     "almost round, 5-11 cm wide, large seeds in black dust"
+    ],
+    [
+     "bark",
+     "grey, late to crack",
+     "red-brown to orange plates"
+    ],
+    [
+     "habit",
+     "open, irregular crown",
+     "dense, wide umbrella"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus pinaster",
+   "b": "Pinus pinea",
+   "differences": [
+    [
+     "shape",
+     "10-25 cm, about 2 mm thick",
+     "10-18 cm, about 1.5 mm thick"
+    ],
+    [
+     "stalk",
+     "sheath about 2 cm",
+     "sheath 1-1.5 cm"
+    ],
+    [
+     "fruit",
+     "long, pointed, 9-18 cm, with prickly knobs",
+     "almost round, 8-15 cm, with smooth domed scales"
+    ],
+    [
+     "habit",
+     "open crown of upswept branches",
+     "wide umbrella"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus pinaster",
+   "b": "Pinus nigra",
+   "differences": [
+    [
+     "shape",
+     "10-25 cm, about 2 mm thick",
+     "8-16 cm, 1-2 mm thick"
+    ],
+    [
+     "stalk",
+     "sheath about 2 cm",
+     "sheath 10-12 mm"
+    ],
+    [
+     "fruit",
+     "9-18 cm, prickly knobs, stays on for years",
+     "5-10 cm, almost without prickles, soon falls"
+    ],
+    [
+     "bark",
+     "red-brown, very thick",
+     "grey"
+    ],
+    [
+     "bud",
+     "no resin, scales rolled back",
+     "resinous, scales not rolled back"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus pinaster",
+   "b": "Pinus halepensis",
+   "differences": [
+    [
+     "shape",
+     "10-25 cm, about 2 mm thick, stiff",
+     "5-12 cm, 1 mm or less, soft"
+    ],
+    [
+     "detail",
+     "green to yellow-green, coarse",
+     "light green, fine and sparse"
+    ],
+    [
+     "fruit",
+     "9-18 cm, with prickly knobs",
+     "6-12 cm, flat scales, no prickle"
+    ],
+    [
+     "bark",
+     "red-brown, deeply furrowed early",
+     "silvery grey, smooth for long"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus pinaster",
+   "b": "Pinus radiata",
+   "differences": [
+    [
+     "shape",
+     "in twos, about 2 mm thick",
+     "in threes, 1.3-1.8 mm"
+    ],
+    [
+     "detail",
+     "stiff, spreading",
+     "dense, bright to deep green"
+    ],
+    [
+     "fruit",
+     "even, long, with prickly knobs",
+     "lopsided, swollen smooth outer scales"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus pinaster",
+   "b": "Pinus canariensis",
+   "differences": [
+    [
+     "shape",
+     "in twos, about 2 mm thick",
+     "in threes, about 1 mm"
+    ],
+    [
+     "detail",
+     "stiff, spreading",
+     "soft, the longest hanging"
+    ],
+    [
+     "fruit",
+     "prickly knobs on the scales",
+     "low, smooth knobs"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus pinea",
+   "b": "Pinus brutia",
+   "differences": [
+    [
+     "shape",
+     "about 1.5 mm thick",
+     "about 1 mm thick"
+    ],
+    [
+     "fruit",
+     "almost round, large seeds with hardly any wing",
+     "cone-shaped, seeds with a 15-20 mm wing"
+    ],
+    [
+     "habit",
+     "dense, wide umbrella",
+     "open, irregular crown"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus nigra",
+   "b": "Pinus brutia",
+   "differences": [
+    [
+     "shape",
+     "1-2 mm thick, rather stiff",
+     "about 1 mm thick, slender"
+    ],
+    [
+     "fruit",
+     "light brown, falls soon",
+     "glossy red-brown, stays on, thick hard scales"
+    ],
+    [
+     "bark",
+     "grey",
+     "orange-red when young, then red-brown and buff"
+    ],
+    [
+     "bud",
+     "resinous, scales not rolled back",
+     "no resin, scales rolled back"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus radiata",
+   "b": "Pinus canariensis",
+   "differences": [
+    [
+     "shape",
+     "9-15 cm",
+     "15-30 cm, very thin"
+    ],
+    [
+     "detail",
+     "dense, spreading; trunk without tufts",
+     "hanging; blue-green tufts often sprout from the trunk"
+    ],
+    [
+     "fruit",
+     "lopsided, stays shut for many years",
+     "even, opens within about a year"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus strobus",
+   "b": "Pinus wallichiana",
+   "differences": [
+    [
+     "shape",
+     "6-14 cm, straight",
+     "10-20 cm, often bent near the base"
+    ],
+    [
+     "detail",
+     "spreading in soft tufts",
+     "limp, usually hanging"
+    ],
+    [
+     "fruit",
+     "8-20 cm, thin flat scales",
+     "15-30 cm, bulging scales, very resinous"
+    ],
+    [
+     "twig",
+     "fine hairs at first, no bloom",
+     "hairless, with blue-white bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus strobus",
+   "b": "Pinus peuce",
+   "differences": [
+    [
+     "detail",
+     "soft, spreading loosely",
+     "stiffer, pointing forward along the twig"
+    ],
+    [
+     "fruit",
+     "scales thin, almost flat; stalk 2-3 cm",
+     "scales rounded and bulging; stalk about 1 cm"
+    ],
+    [
+     "bark",
+     "deeply furrowed when old",
+     "smooth for long, then small plates"
+    ],
+    [
+     "twig",
+     "fine hairs at first",
+     "quite hairless, greenish"
+    ],
+    [
+     "habit",
+     "broad, level branches",
+     "narrow, dense crown"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus cembra",
+   "b": "Pinus peuce",
+   "differences": [
+    [
+     "detail",
+     "dark green, stiff, dense",
+     "glossy green, thinner"
+    ],
+    [
+     "fruit",
+     "egg-shaped, 4-8 cm, upright, does not open",
+     "long, 9-18 cm, hanging, opens"
+    ],
+    [
+     "twig",
+     "dense orange-brown felt",
+     "hairless, green"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus cembra",
+   "b": "Pinus sibirica",
+   "differences": [
+    [
+     "shape",
+     "5-9 cm",
+     "6-11 cm, sometimes 13"
+    ],
+    [
+     "fruit",
+     "4-8 cm, short and broad; seed shell hard",
+     "5-12 cm, longer than broad; seed shell thin"
+    ],
+    [
+     "twig",
+     "orange-brown felt, staying the second year",
+     "pale yellow down, later hairless"
+    ],
+    [
+     "bud",
+     "scales dull",
+     "scales shiny"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus cembra",
+   "b": "Pinus strobus",
+   "differences": [
+    [
+     "shape",
+     "stiff, 5-9 cm",
+     "soft, 6-14 cm"
+    ],
+    [
+     "detail",
+     "dark green, dense",
+     "blue-green, loose"
+    ],
+    [
+     "fruit",
+     "egg-shaped, 4-8 cm, does not open",
+     "long and narrow, 8-20 cm, hanging"
+    ],
+    [
+     "twig",
+     "dense orange-brown felt",
+     "almost hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus wallichiana",
+   "b": "Pinus × schwerinii",
+   "differences": [
+    [
+     "shape",
+     "mostly 15-20 cm",
+     "8-13 cm"
+    ],
+    [
+     "fruit",
+     "15-30 cm",
+     "8-20 cm"
+    ],
+    [
+     "twig",
+     "bloom, no hairs",
+     "bloom and very short hairs"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus strobus",
+   "b": "Pinus × schwerinii",
+   "differences": [
+    [
+     "detail",
+     "spreading",
+     "hanging"
+    ],
+    [
+     "fruit",
+     "thin, almost flat scales",
+     "bulging scales, wide open when ripe"
+    ],
+    [
+     "twig",
+     "no bloom",
+     "with a bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus wallichiana",
+   "b": "Pinus ayacahuite",
+   "differences": [
+    [
+     "detail",
+     "limp, usually hanging",
+     "bending but not hanging"
+    ],
+    [
+     "fruit",
+     "scale tips pressed to the cone",
+     "scales long, tips curled back"
+    ],
+    [
+     "twig",
+     "blue-white bloom",
+     "light grey, no clear bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus wallichiana",
+   "b": "Pinus armandii",
+   "differences": [
+    [
+     "shape",
+     "10-20 cm",
+     "8-15 cm"
+    ],
+    [
+     "detail",
+     "blue-white lines inside, hanging",
+     "bright green, without a bluish tone"
+    ],
+    [
+     "fruit",
+     "long and narrow, winged seeds",
+     "stouter, thick stiff scales, large wingless seeds"
+    ],
+    [
+     "twig",
+     "blue-white bloom",
+     "no bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus strobus",
+   "b": "Pinus monticola",
+   "differences": [
+    [
+     "shape",
+     "6-14 cm",
+     "4-10 cm"
+    ],
+    [
+     "detail",
+     "soft",
+     "often stiffer"
+    ],
+    [
+     "fruit",
+     "8-20 cm, brown",
+     "10-25 cm, yellowish"
+    ],
+    [
+     "bark",
+     "long deep furrows and broad ridges",
+     "small square to six-sided plates"
+    ],
+    [
+     "twig",
+     "hairs soon lost",
+     "rusty down that lasts"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus cembra",
+   "b": "Pinus koraiensis",
+   "differences": [
+    [
+     "shape",
+     "5-9 cm",
+     "6-13 cm"
+    ],
+    [
+     "fruit",
+     "4-8 cm, scale tips not or hardly bent back",
+     "9-14 cm, scale tips bent back"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus flexilis",
+   "b": "Pinus albicaulis",
+   "differences": [
+    [
+     "fruit",
+     "7-15 cm, yellow-brown, opens and falls whole",
+     "4-8 cm, purple, does not open, breaks up on the tree"
+    ],
+    [
+     "flower",
+     "male cones pale red or yellow",
+     "male cones scarlet"
+    ],
+    [
+     "bark",
+     "dark brown plates on old trunks",
+     "stays pale grey"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus flexilis",
+   "b": "Pinus parviflora",
+   "differences": [
+    [
+     "shape",
+     "straight to bent upwards",
+     "twisted, thin, in brush-like tufts"
+    ],
+    [
+     "detail",
+     "pale lines on all faces",
+     "pale lines only on the inner faces"
+    ],
+    [
+     "fruit",
+     "7-15 cm, falls soon; seeds wingless",
+     "5-10 cm, stays for years; seeds short-winged"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus contorta",
+   "b": "Pinus banksiana",
+   "differences": [
+    [
+     "shape",
+     "3-8 cm",
+     "2-4 cm, spreading wide apart"
+    ],
+    [
+     "fruit",
+     "thin prickle on each scale, not curved",
+     "no prickles, strongly curved, pointing to the branch tip"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus contorta",
+   "b": "Pinus sylvestris",
+   "differences": [
+    [
+     "detail",
+     "dark or yellow-green, strongly twisted",
+     "blue-green or grey-green"
+    ],
+    [
+     "fruit",
+     "glossy pale brown, a thin prickle on each scale",
+     "dull grey-buff, hardly any point"
+    ],
+    [
+     "bark",
+     "brown, small scaly plates",
+     "orange-red and flaking above"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus contorta",
+   "b": "Pinus mugo",
+   "differences": [
+    [
+     "shape",
+     "strongly twisted",
+     "straight or slightly twisted"
+    ],
+    [
+     "stalk",
+     "sheath 3-6 mm",
+     "sheath 15-18 mm"
+    ],
+    [
+     "fruit",
+     "thin prickle on each scale",
+     "dark ring around each knob, often no prickle"
+    ],
+    [
+     "habit",
+     "usually a tree",
+     "shrub with several stems"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus sylvestris",
+   "b": "Pinus densiflora",
+   "differences": [
+    [
+     "shape",
+     "3-7 cm, 1.5-2 mm wide",
+     "8-12 cm, about 1 mm wide"
+    ],
+    [
+     "detail",
+     "stiff, blue-green or grey-green",
+     "soft, bright green"
+    ],
+    [
+     "twig",
+     "green, then grey-buff",
+     "orange-yellow with a bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus thunbergii",
+   "b": "Pinus densiflora",
+   "differences": [
+    [
+     "detail",
+     "dark, stiff, sharp",
+     "brighter, soft"
+    ],
+    [
+     "bark",
+     "blackish grey, furrowed lengthwise",
+     "orange-red, flaky"
+    ],
+    [
+     "bud",
+     "whitish, fringed",
+     "chestnut-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus nigra",
+   "b": "Pinus thunbergii",
+   "differences": [
+    [
+     "shape",
+     "8-16 cm",
+     "6-12 cm"
+    ],
+    [
+     "fruit",
+     "5-10 cm",
+     "4-7 cm, sometimes very many together"
+    ],
+    [
+     "bud",
+     "brown under patches of greyish resin",
+     "whitish and fringed, hardly resinous"
+    ],
+    [
+     "habit",
+     "usually one straight trunk",
+     "trunk often crooked or forked"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus nigra",
+   "b": "Pinus resinosa",
+   "differences": [
+    [
+     "detail",
+     "bends without snapping",
+     "brittle, snaps cleanly when bent"
+    ],
+    [
+     "fruit",
+     "5-10 cm, falls whole",
+     "3.5-6 cm, leaves its lowest scales on the branch"
+    ],
+    [
+     "bark",
+     "grey",
+     "light red-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus nigra",
+   "b": "Pinus tabuliformis",
+   "differences": [
+    [
+     "fruit",
+     "tiny prickle or none, soon falls",
+     "sharp curved prickle, stays for a few years"
+    ],
+    [
+     "bud",
+     "usually resinous",
+     "hardly resinous"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus ponderosa",
+   "b": "Pinus jeffreyi",
+   "differences": [
+    [
+     "detail",
+     "yellow-green to dark green",
+     "grey-green to pale blue-green"
+    ],
+    [
+     "fruit",
+     "8-15 cm, prickles stick outward",
+     "14-30 cm, prickles bend inward"
+    ],
+    [
+     "twig",
+     "no bloom",
+     "whitish bloom"
+    ],
+    [
+     "bud",
+     "resinous",
+     "not resinous"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus ponderosa",
+   "b": "Pinus taeda",
+   "differences": [
+    [
+     "stalk",
+     "sheath worn to a dark stub of 4-8 mm",
+     "sheath 1.5-2.5 cm"
+    ],
+    [
+     "fruit",
+     "glossy, leaves a few scales on the branch",
+     "dull, a stout three-sided spine on each scale"
+    ],
+    [
+     "bud",
+     "very resinous",
+     "slightly resinous"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus coulteri",
+   "b": "Pinus sabiniana",
+   "differences": [
+    [
+     "shape",
+     "about 2 mm thick",
+     "about 1.5 mm thick"
+    ],
+    [
+     "stalk",
+     "sheath 2-4 cm",
+     "sheath to 2.4 cm"
+    ],
+    [
+     "detail",
+     "stiff, in upright brushes",
+     "sparse, hanging, blue-green"
+    ],
+    [
+     "fruit",
+     "20-35 cm, yellow-brown; seeds well winged",
+     "15-25 cm, brown; seed wing very short"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus jeffreyi",
+   "b": "Pinus coulteri",
+   "differences": [
+    [
+     "stalk",
+     "sheath 1.5-2.5 cm",
+     "sheath 2-4 cm"
+    ],
+    [
+     "fruit",
+     "thin, short, inward prickles",
+     "strong curved claws 2.5-3 cm long"
+    ],
+    [
+     "bud",
+     "not resinous",
+     "resinous"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus rigida",
+   "b": "Pinus radiata",
+   "differences": [
+    [
+     "shape",
+     "5-14 cm, twisted",
+     "9-15 cm, almost straight"
+    ],
+    [
+     "stalk",
+     "sheath 9-12 mm",
+     "sheath 1.5-2 cm"
+    ],
+    [
+     "detail",
+     "often in tufts straight from the trunk",
+     "not from the trunk"
+    ],
+    [
+     "fruit",
+     "even, 3-9 cm, sharp prickles",
+     "lopsided, 7-15 cm, prickles minute or none"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus rigida",
+   "b": "Pinus taeda",
+   "differences": [
+    [
+     "shape",
+     "5-14 cm",
+     "12-18 cm"
+    ],
+    [
+     "stalk",
+     "sheath 9-12 mm",
+     "sheath 1.5-2.5 cm"
+    ],
+    [
+     "detail",
+     "stiff; tufts often sprout from the trunk",
+     "bending; no tufts on the trunk"
+    ],
+    [
+     "fruit",
+     "3-9 cm, thin prickle",
+     "6-12 cm, stout spine"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus radiata",
+   "b": "Pinus muricata",
+   "differences": [
+    [
+     "shape",
+     "in threes",
+     "in twos"
+    ],
+    [
+     "fruit",
+     "7-15 cm, smooth swollen scales",
+     "4-9 cm, stout claws"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus sylvestris",
+   "b": "Pinus × rhaetica",
+   "differences": [
+    [
+     "fruit",
+     "dull; no dark ring",
+     "scales flat to moderately hooked"
+    ],
+    [
+     "bark",
+     "orange-red paper-thin flakes above",
+     "brown to dark brown, no paper-thin flakes"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus uncinata",
+   "b": "Pinus × ascendens",
+   "differences": [
+    [
+     "fruit",
+     "outer scales high, strongly hooked",
+     "outer scales only short, blunt bosses"
+    ],
+    [
+     "habit",
+     "one straight trunk",
+     "often several stems"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus mugo",
+   "b": "Pinus × ascendens",
+   "differences": [
+    [
+     "fruit",
+     "even, flat scales",
+     "lopsided, outer scales raised"
+    ],
+    [
+     "habit",
+     "low, stems lying at the base",
+     "taller, more upright"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus contorta",
+   "b": "Pinus pungens",
+   "differences": [
+    [
+     "shape",
+     "0.7-2 mm wide",
+     "1.4-2.1 mm wide, very stiff"
+    ],
+    [
+     "edge",
+     "finely toothed",
+     "harshly toothed"
+    ],
+    [
+     "fruit",
+     "thin fragile prickle",
+     "stout curved claw on every scale"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus aristata",
+   "b": "Pinus parviflora",
+   "differences": [
+    [
+     "shape",
+     "2-4 cm, pressed together",
+     "3-6 cm, twisted, spreading"
+    ],
+    [
+     "detail",
+     "dotted with white resin",
+     "no white specks, vividly white inside"
+    ],
+    [
+     "fruit",
+     "a bristle on each scale",
+     "no bristles"
+    ]
+   ]
+  },
+  {
+   "a": "Pinus wallichiana",
+   "b": "Cedrus deodara",
+   "differences": [
+    [
+     "shape",
+     "in fives, 10-20 cm",
+     "in tufts of many on short spurs, 2.5-5 cm, single on new shoots"
+    ],
+    [
+     "fruit",
+     "long and narrow, hanging",
+     "barrel-shaped, upright, breaking up on the branch"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Needles in bundles of five",
+    "2"
+   ],
+   [
+    "shape",
+    "Needles in bundles of two or three",
+    "20"
+   ]
+  ],
+  "2": [
+   [
+    "stalk",
+    "Papery sheath stays around the base of the bundle for years; needles 15-30 cm",
+    [
+     "Pinus montezumae"
+    ]
+   ],
+   [
+    "stalk",
+    "Sheath at the base of the bundle falls off or curls back early; needles 2-20 cm",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "detail",
+    "Needles 2-4 cm, dotted with white specks of resin, clothing the branch like a bottlebrush",
+    [
+     "Pinus aristata"
+    ]
+   ],
+   [
+    "detail",
+    "Needles without white specks of resin",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Most needles longer than 10 cm",
+    "5"
+   ],
+   [
+    "shape",
+    "Most needles shorter than 10 cm",
+    "9"
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Needles limp, most of them hanging; young twigs with a whitish bloom",
+    "6"
+   ],
+   [
+    "detail",
+    "Needles spreading, not or hardly hanging; young twigs without bloom",
+    "7"
+   ]
+  ],
+  "6": [
+   [
+    "shape",
+    "Needles mostly 13-20 cm; cones 15-30 cm",
+    [
+     "Pinus wallichiana"
+    ]
+   ],
+   [
+    "shape",
+    "Needles mostly 8-13 cm; cones 8-20 cm",
+    [
+     "Pinus × schwerinii"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "twig",
+    "Young twigs in dense red- to yellow-brown down",
+    [
+     "Pinus koraiensis"
+    ]
+   ],
+   [
+    "twig",
+    "Young twigs hairless or thinly hairy",
+    "8"
+   ]
+  ],
+  "8": [
+   [
+    "fruit",
+    "Cones 15-40 cm, with long thin scales curled back at the tip; seeds winged",
+    [
+     "Pinus ayacahuite"
+    ]
+   ],
+   [
+    "fruit",
+    "Cones 8-20 cm, with thick stiff scales; seeds large, without a wing",
+    [
+     "Pinus armandii"
+    ]
+   ]
+  ],
+  "9": [
+   [
+    "twig",
+    "Young twigs in dense orange-brown to yellowish felt",
+    "10"
+   ],
+   [
+    "twig",
+    "Young twigs hairless or with very short, fine hairs",
+    "12"
+   ]
+  ],
+  "10": [
+   [
+    "fruit",
+    "Cones 9-14 cm, the tips of the scales clearly bent back",
+    [
+     "Pinus koraiensis"
+    ]
+   ],
+   [
+    "fruit",
+    "Tips of the cone scales not or hardly bent back; cones 4-12 cm",
+    "11"
+   ]
+  ],
+  "11": [
+   [
+    "fruit",
+    "Needles 5-9 cm; cones short and broad, less than one and a half times as long as wide",
+    [
+     "Pinus cembra"
+    ]
+   ],
+   [
+    "fruit",
+    "Needles 6-13 cm; cones more than one and a half times as long as wide",
+    [
+     "Pinus sibirica"
+    ]
+   ]
+  ],
+  "12": [
+   [
+    "shape",
+    "Needles mostly 3-6 cm, twisted or curved; cones egg-shaped, with thick scales",
+    "13"
+   ],
+   [
+    "shape",
+    "Needles mostly 5-10 cm, straight; cones long and narrow, with thin scales",
+    "15"
+   ]
+  ],
+  "13": [
+   [
+    "detail",
+    "Needles twisted, in brush-like tufts, vividly white inside but without pale lines on the outer face",
+    [
+     "Pinus parviflora"
+    ]
+   ],
+   [
+    "detail",
+    "Needles curved upwards, with pale lines on the outer face too",
+    "14"
+   ]
+  ],
+  "14": [
+   [
+    "fruit",
+    "Cones 7-15 cm, yellow-brown, opening and falling whole",
+    [
+     "Pinus flexilis"
+    ]
+   ],
+   [
+    "fruit",
+    "Cones 4-8 cm, purple, not opening but breaking up on the tree",
+    [
+     "Pinus albicaulis"
+    ]
+   ]
+  ],
+  "15": [
+   [
+    "detail",
+    "Needles rather stiff, pointing forward along the twig; young twigs green and quite hairless",
+    [
+     "Pinus peuce"
+    ]
+   ],
+   [
+    "detail",
+    "Needles spreading in loose tufts; young twigs with fine hairs, at least at first",
+    "16"
+   ]
+  ],
+  "16": [
+   [
+    "bark",
+    "Old bark in long deep furrows with broad ridges; hairs of the young twigs soon lost",
+    [
+     "Pinus strobus"
+    ]
+   ],
+   [
+    "bark",
+    "Old bark cracked into small square to six-sided plates; rusty down stays on the young twigs",
+    [
+     "Pinus monticola"
+    ]
+   ]
+  ],
+  "20": [
+   [
+    "shape",
+    "Needles mostly in threes",
+    "21"
+   ],
+   [
+    "shape",
+    "Needles mostly in twos",
+    "32"
+   ]
+  ],
+  "21": [
+   [
+    "stalk",
+    "Sheath at the base of the bundle falls off, or splits and curls back into a rosette",
+    "22"
+   ],
+   [
+    "stalk",
+    "Sheath stays closed around the base of the bundle, at least its lower part",
+    "23"
+   ]
+  ],
+  "22": [
+   [
+    "edge",
+    "Needles finely toothed, rough to the finger, 5-10 cm; bark peeling in patches like a plane tree",
+    [
+     "Pinus bungeana"
+    ]
+   ],
+   [
+    "edge",
+    "Needles with smooth edges, 2-6 cm; bark not peeling in patches",
+    [
+     "Pinus cembroides"
+    ]
+   ]
+  ],
+  "23": [
+   [
+    "shape",
+    "Most needles shorter than 15 cm",
+    "24"
+   ],
+   [
+    "shape",
+    "Most needles longer than 15 cm",
+    "26"
+   ]
+  ],
+  "24": [
+   [
+    "detail",
+    "Needles stiff, twisted, often also sprouting in tufts straight from the trunk; sheath about 1 cm",
+    [
+     "Pinus rigida"
+    ]
+   ],
+   [
+    "detail",
+    "Needles straight or slightly twisted, not sprouting from the trunk; sheath 1.5-2.5 cm",
+    "25"
+   ]
+  ],
+  "25": [
+   [
+    "fruit",
+    "Cones lopsided, outer scales swollen and smooth; shut on the branches for many years",
+    [
+     "Pinus radiata"
+    ]
+   ],
+   [
+    "fruit",
+    "Cones even, with a stout sharp spine on every scale, soon falling",
+    [
+     "Pinus taeda"
+    ]
+   ]
+  ],
+  "26": [
+   [
+    "detail",
+    "Needles grey-green or blue-green; young twigs with a whitish bloom",
+    "27"
+   ],
+   [
+    "detail",
+    "Needles pure green to yellow-green; young twigs without a clear bloom",
+    "29"
+   ]
+  ],
+  "27": [
+   [
+    "detail",
+    "Needles sparse and hanging; crown so thin that one sees through it",
+    [
+     "Pinus sabiniana"
+    ]
+   ],
+   [
+    "detail",
+    "Needles stiff, not hanging",
+    "28"
+   ]
+  ],
+  "28": [
+   [
+    "fruit",
+    "Cones with thin short prickles that bend inward; sheath of the needles 1.5-2.5 cm",
+    [
+     "Pinus jeffreyi"
+    ]
+   ],
+   [
+    "fruit",
+    "Cones very heavy, with curved claws 2.5-3 cm long; sheath of the needles 2-4 cm",
+    [
+     "Pinus coulteri"
+    ]
+   ]
+  ],
+  "29": [
+   [
+    "detail",
+    "Needles about 1 mm thin, soft, the longest hanging; short blue-green tufts often sprout from the trunk",
+    [
+     "Pinus canariensis"
+    ]
+   ],
+   [
+    "detail",
+    "Needles up to 2 mm wide, firm, not hanging; no blue-green tufts on the trunk",
+    "30"
+   ]
+  ],
+  "30": [
+   [
+    "fruit",
+    "Cones glossy, with stout prickles; a few of their scales stay on the branch when they fall",
+    [
+     "Pinus ponderosa"
+    ]
+   ],
+   [
+    "fruit",
+    "Cones dull yellow-brown, with a stout three-sided spine on every scale",
+    [
+     "Pinus taeda"
+    ]
+   ]
+  ],
+  "32": [
+   [
+    "shape",
+    "Most needles shorter than 8 cm",
+    "50"
+   ],
+   [
+    "shape",
+    "Most needles longer than 8 cm",
+    "33"
+   ]
+  ],
+  "33": [
+   [
+    "shape",
+    "Needles thin, about 1 mm or less, bending easily",
+    "34"
+   ],
+   [
+    "shape",
+    "Needles thicker, 1.2 mm or more, stiff or firm",
+    "38"
+   ]
+  ],
+  "34": [
+   [
+    "fruit",
+    "Cones 5-12 cm, with thick, hard, glossy scales without prickle, staying on for years",
+    "35"
+   ],
+   [
+    "fruit",
+    "Cones 3-7 cm, not glossy, usually with a tiny prickle on the scales",
+    "36"
+   ]
+  ],
+  "35": [
+   [
+    "fruit",
+    "Cones on a thick stalk of about 1 cm, hanging or bent back; needles 5-12 cm",
+    [
+     "Pinus halepensis"
+    ]
+   ],
+   [
+    "fruit",
+    "Cones almost stalkless, pointing forward or upright; needles mostly 10-18 cm",
+    [
+     "Pinus brutia"
+    ]
+   ]
+  ],
+  "36": [
+   [
+    "bark",
+    "Bark orange-red, thin and flaky, above all on the upper trunk",
+    [
+     "Pinus densiflora"
+    ]
+   ],
+   [
+    "bark",
+    "Bark grey or grey-brown, deeply furrowed",
+    [
+     "Pinus thunbergii",
+     "Pinus luchuensis"
+    ]
+   ]
+  ],
+  "38": [
+   [
+    "shape",
+    "Needles very coarse: about 2 mm thick, mostly 12-25 cm; sheath about 2 cm",
+    [
+     "Pinus pinaster"
+    ]
+   ],
+   [
+    "shape",
+    "Needles 1.2-1.8 mm thick, mostly 8-18 cm; sheath usually shorter than 2 cm",
+    "39"
+   ]
+  ],
+  "39": [
+   [
+    "detail",
+    "Needles brittle: they snap cleanly when bent",
+    [
+     "Pinus resinosa"
+    ]
+   ],
+   [
+    "detail",
+    "Needles bend without snapping cleanly",
+    "40"
+   ]
+  ],
+  "40": [
+   [
+    "fruit",
+    "Cones almost round, 8-15 cm, with smooth domed scales; seeds 15-20 mm in black dust; crown an umbrella",
+    [
+     "Pinus pinea"
+    ]
+   ],
+   [
+    "fruit",
+    "Cones longer than wide, up to 10 cm; seeds small, with a long wing",
+    "41"
+   ]
+  ],
+  "41": [
+   [
+    "fruit",
+    "Cones lopsided, with stout claws, shut in rings on the branches for decades",
+    [
+     "Pinus muricata"
+    ]
+   ],
+   [
+    "fruit",
+    "Cones even or nearly so, opening when ripe, without stout claws",
+    "42"
+   ]
+  ],
+  "42": [
+   [
+    "twig",
+    "Young twigs with a grey-white bloom, pale for long; needles in dense brush-like rings",
+    [
+     "Pinus heldreichii"
+    ]
+   ],
+   [
+    "twig",
+    "Young twigs green, yellowish or brown, without a grey-white bloom",
+    "43"
+   ]
+  ],
+  "43": [
+   [
+    "bud",
+    "Winter buds strikingly white or whitish all over",
+    [
+     "Pinus thunbergii"
+    ]
+   ],
+   [
+    "bud",
+    "Winter buds brown, or with greyish resin",
+    "44"
+   ]
+  ],
+  "44": [
+   [
+    "fruit",
+    "Cones with a tiny prickle or none, falling soon after shedding their seeds",
+    [
+     "Pinus nigra"
+    ]
+   ],
+   [
+    "fruit",
+    "Cones with a clear, sharp point on every scale",
+    [
+     "Pinus tabuliformis",
+     "Pinus luchuensis"
+    ]
+   ]
+  ],
+  "50": [
+   [
+    "stalk",
+    "Sheath at the base of the bundle splits and curls back into a rosette; needles with smooth edges",
+    [
+     "Pinus cembroides"
+    ]
+   ],
+   [
+    "stalk",
+    "Sheath stays closed around the base of the needles; needles finely rough at the edges",
+    "51"
+   ]
+  ],
+  "51": [
+   [
+    "detail",
+    "Needles clearly blue-green or grey-green, usually twisted",
+    "52"
+   ],
+   [
+    "detail",
+    "Needles dark, bright or yellow-green, not bluish",
+    "53"
+   ]
+  ],
+  "52": [
+   [
+    "bark",
+    "Upper trunk and branches orange-red, peeling in paper-thin flakes",
+    [
+     "Pinus sylvestris"
+    ]
+   ],
+   [
+    "bark",
+    "Upper trunk brown to dark brown, without paper-thin orange flakes",
+    [
+     "Pinus × rhaetica"
+    ]
+   ]
+  ],
+  "53": [
+   [
+    "twig",
+    "Young twigs pale grey or grey-green from the first year",
+    "54"
+   ],
+   [
+    "twig",
+    "Young twigs green, orange or brown",
+    "55"
+   ]
+  ],
+  "54": [
+   [
+    "shape",
+    "Needles thin, 1 mm or less, soft, thinly set; crown light",
+    [
+     "Pinus halepensis"
+    ]
+   ],
+   [
+    "shape",
+    "Needles about 1.5 mm thick, stiff, in dense brush-like rings",
+    [
+     "Pinus heldreichii"
+    ]
+   ]
+  ],
+  "55": [
+   [
+    "shape",
+    "Needles clearly twisted; sheath at most 1 cm",
+    "56"
+   ],
+   [
+    "shape",
+    "Needles straight or only slightly twisted; sheath about 1.5 cm",
+    "58"
+   ]
+  ],
+  "56": [
+   [
+    "edge",
+    "Needles harshly toothed, very stiff, 1.4-2.1 mm wide; cones with a stout claw on every scale",
+    [
+     "Pinus pungens"
+    ]
+   ],
+   [
+    "edge",
+    "Needles finely toothed; cones smooth or with thin fragile prickles",
+    "57"
+   ]
+  ],
+  "57": [
+   [
+    "shape",
+    "Needles 2-4 cm, spreading wide apart; cones curved, smooth, pointing to the tip of the branch",
+    [
+     "Pinus banksiana"
+    ]
+   ],
+   [
+    "shape",
+    "Needles mostly 3-8 cm; cones with a thin prickle on each scale, not pointing to the tip of the branch",
+    [
+     "Pinus contorta"
+    ]
+   ]
+  ],
+  "58": [
+   [
+    "fruit",
+    "Cones even, their scales flat all round; low shrub with several stems",
+    [
+     "Pinus mugo"
+    ]
+   ],
+   [
+    "fruit",
+    "Cones lopsided or outer scales raised; tree or tall shrub",
+    "59"
+   ]
+  ],
+  "59": [
+   [
+    "fruit",
+    "Outer cone scales are high pyramids hooked back to the base of the cone; one straight trunk",
+    [
+     "Pinus uncinata"
+    ]
+   ],
+   [
+    "fruit",
+    "Outer cone scales only slightly raised, short and blunt; often several stems",
+    [
+     "Pinus × ascendens",
+     "Pinus × rhaetica"
+    ]
+   ]
+  ]
+ }
+}

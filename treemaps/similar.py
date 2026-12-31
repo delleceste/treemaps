@@ -169,6 +169,20 @@ def on_the_map():
     return {genus: {s: n for s, n in sorted(names.items(), key=lambda i: -i[1]) if n >= ENOUGH_SQUARES} for genus, names in sorted(out.items())}
 
 
+def strangers(d):
+    """The names in the pairs of a file that the checklist does not accept as they are written: the page would never find them."""
+    from .build_data import DATA
+    from .store import Store
+    store, out = Store(DATA / "trees.sqlite", DATA / "records.sqlite"), []
+    for name in sorted({pair[side] for pair in d.get("similar") or [] for side in "ab"} - set(d["species"])):
+        found = store.resolve(name)
+        if not found:
+            out.append(f"{name}: not in the checklist")
+        elif found[1] != name:
+            out.append(f"{name}: the accepted name is {found[1]}")
+    return out
+
+
 def main():
     what, *genera = sys.argv[1:] or [""]
     if what == "check":
@@ -176,7 +190,7 @@ def main():
         for genus in genera or sorted(p.stem for p in FILES.glob("*.json")):
             try:
                 d = genus_file(genus)
-                found = mistakes(genus, d) if d else ["there is no file"]
+                found = mistakes(genus, d) or strangers(d) if d else ["there is no file"]
             except (ValueError, TypeError, KeyError, AttributeError) as e:
                 found = [f"cannot be read: {e!r}"]
             bad += bool(found)
