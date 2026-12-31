@@ -1,0 +1,79 @@
+{
+ "genus": "Parkinsonia",
+ "note": null,
+ "sources": [
+  {
+   "name": "Flora of New South Wales (PlantNET): Parkinsonia aculeata",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Parkinsonia~aculeata"
+  }
+ ],
+ "species": {
+  "Parkinsonia aculeata": {
+   "shape": "Like long, flat, green ribbons of 15-30 cm, 2-3 mm wide, 2 or more from one point, each edged with 10-40 pairs of tiny leaflets, 2-7 mm",
+   "edge": "Smooth",
+   "stalk": "Almost none: the short leaf axis is a sharp spine, 0.3-2 cm",
+   "detail": "The tiny leaflets soon drop and the green ribbons stay",
+   "fruit": "Pod 5-10 cm long, 5-6 mm thick, pointed at both ends, pinched between the 2-8 seeds",
+   "flower": "Yellow, five open petals of 0.8-1.2 cm, one of them turning reddish, in loose clusters of 5-20 cm; spring to autumn",
+   "bark": "Green and smooth on branches and young trunks",
+   "other": "Thorny, airy tree up to 10 m with hanging twigs, in hot dry places",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Parkinsonia aculeata",
+   "b": "Gleditsia triacanthos",
+   "differences": [
+    [
+     "shape",
+     "green ribbons with tiny leaflets of 2-7 mm",
+     "ordinary feather leaves; leaflets 8-35 mm"
+    ],
+    [
+     "fruit",
+     "thin, pointed, 5-10 cm",
+     "flat, leathery, 20-45 cm"
+    ],
+    [
+     "flower",
+     "showy, yellow",
+     "tiny, greenish"
+    ],
+    [
+     "bark",
+     "green",
+     "dark plates"
+    ]
+   ]
+  },
+  {
+   "a": "Parkinsonia aculeata",
+   "b": "Vachellia farnesiana",
+   "differences": [
+    [
+     "shape",
+     "green ribbons of 15-30 cm",
+     "fern-like leaves with side parts of 1-4 cm"
+    ],
+    [
+     "fruit",
+     "thin, pinched between the seeds",
+     "fat like a cigar"
+    ],
+    [
+     "flower",
+     "five open petals",
+     "golden balls"
+    ],
+    [
+     "bark",
+     "green on branches",
+     "grey-brown"
+    ]
+   ]
+  }
+ ]
+}

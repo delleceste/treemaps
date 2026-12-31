@@ -1,0 +1,84 @@
+{
+ "genus": "Erythrostemon",
+ "note": null,
+ "sources": [
+  {
+   "name": "Flora of New South Wales (PlantNET): Caesalpinia gilliesii",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Caesalpinia~gilliesii"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  }
+ ],
+ "species": {
+  "Erythrostemon gilliesii": {
+   "shape": "Compound, divided twice like a fern, 10-25 cm: 7-14 pairs of side parts, each with 7-11 pairs of leaflets, 4-10 mm long, 1-3 mm wide",
+   "edge": "Smooth; leaflet tip blunt",
+   "stalk": "1-3 cm",
+   "detail": "Leaflets almost hairless",
+   "fruit": "Pod 6-10 cm long, 1-2 cm wide, flat, more or less hairy; twists open",
+   "flower": "Yellow petals of 2-3.5 cm and scarlet stamens 7-12 cm long that stick far out, 30-40 in an upright cluster; summer",
+   "bark": null,
+   "other": "Straggling shrub of 3-5 m without prickles; young twigs with sticky hairs",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Erythrostemon gilliesii",
+   "b": "Tara spinosa",
+   "differences": [
+    [
+     "shape",
+     "7-14 pairs of side parts; leaflets 4-10 mm",
+     "2-3 pairs of side parts; leaflets about 2.5 cm"
+    ],
+    [
+     "fruit",
+     "brown, hairy",
+     "red"
+    ],
+    [
+     "flower",
+     "scarlet stamens 7-12 cm long",
+     "stamens about as long as the petals"
+    ],
+    [
+     "twig",
+     "sticky hairs, no prickles",
+     "hooked prickles"
+    ]
+   ]
+  },
+  {
+   "a": "Erythrostemon gilliesii",
+   "b": "Jacaranda mimosifolia",
+   "differences": [
+    [
+     "shape",
+     "leaves one by one",
+     "leaves in facing pairs"
+    ],
+    [
+     "fruit",
+     "flat, narrow pod",
+     "flat, round, woody disc"
+    ],
+    [
+     "flower",
+     "yellow with long scarlet stamens",
+     "blue-purple tubes"
+    ],
+    [
+     "habit",
+     "straggling shrub",
+     "tree"
+    ]
+   ]
+  }
+ ]
+}

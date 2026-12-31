@@ -1,0 +1,178 @@
+{
+ "genus": "Cladrastis",
+ "note": null,
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Cladrastis kentukea",
+   "url": "https://plants.ces.ncsu.edu/plants/cladrastis-kentukea/"
+  }
+ ],
+ "species": {
+  "Cladrastis kentukea": {
+   "shape": "Compound, once divided, 20-30 cm: 7-9 (5-11) broad oval leaflets set alternately, 4-11 cm; the one at the tip is the largest",
+   "edge": "Smooth; leaflet ends in a short, sudden point",
+   "stalk": "Swollen at the base, where it hides the bud",
+   "detail": "Bright green and hairless on both sides; clear yellow in autumn",
+   "fruit": "Pod 6-10 cm long, 1-1.3 cm wide, flat, thin, brown, with 3-6 seeds",
+   "flower": "White pea flowers, 2.5-3 cm, fragrant, in hanging sprays of 20-40 cm; late spring, not every year",
+   "bark": "Pale grey and smooth, like beech",
+   "other": "The wood is yellow; branches break easily",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Cladrastis delavayi": {
+   "shape": "Compound, once divided: 9-13 (rarely 17) narrow oblong leaflets set alternately, 5-12 cm long, 2.5-4 cm wide",
+   "edge": "Smooth; leaflet tip blunt or slightly pointed",
+   "stalk": "Finely hairy; swollen at the base, where it hides the bud",
+   "detail": "Greyish green below, with rust-brown hairs along the midrib",
+   "fruit": "Pod 4-7.5 cm long, about 1.2 cm wide, flat, almost hairless",
+   "flower": "White or pale pink pea flowers, 1.2 cm, in upright, much-branched sprays of 12-30 cm; summer",
+   "bark": null,
+   "other": "Older books call it C. sinensis",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Cladrastis kentukea",
+   "b": "Maackia amurensis",
+   "differences": [
+    [
+     "shape",
+     "leaflets set alternately, tip one largest",
+     "leaflets in facing pairs, 5-8 cm, all alike"
+    ],
+    [
+     "stalk",
+     "base hides the bud",
+     "bud quite visible above it"
+    ],
+    [
+     "flower",
+     "hanging loose sprays, flowers 2.5-3 cm, late spring",
+     "stiff upright spikes, flowers under 1 cm, summer"
+    ],
+    [
+     "bark",
+     "grey, smooth",
+     "bronze-brown, peeling"
+    ]
+   ]
+  },
+  {
+   "a": "Cladrastis kentukea",
+   "b": "Cladrastis delavayi",
+   "differences": [
+    [
+     "shape",
+     "7-9 broad leaflets",
+     "9-13 narrow leaflets"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "finely hairy"
+    ],
+    [
+     "detail",
+     "hairless, green on both sides",
+     "greyish below, rust-brown hairs on the midrib"
+    ],
+    [
+     "flower",
+     "2.5-3 cm, hanging sprays, late spring",
+     "1.2 cm, upright sprays, summer"
+    ]
+   ]
+  },
+  {
+   "a": "Cladrastis kentukea",
+   "b": "Styphnolobium japonicum",
+   "differences": [
+    [
+     "shape",
+     "7-9 leaflets, 4-11 cm, set alternately",
+     "7-17 leaflets, 2.5-5 cm, in more or less facing pairs"
+    ],
+    [
+     "detail",
+     "hairless below",
+     "greyish below, with fine flat hairs"
+    ],
+    [
+     "fruit",
+     "flat, dry pod",
+     "fleshy pod like a string of beads"
+    ],
+    [
+     "flower",
+     "hanging sprays, late spring",
+     "upright sprays, late summer"
+    ],
+    [
+     "bark",
+     "grey, smooth",
+     "grey-brown, furrowed"
+    ]
+   ]
+  },
+  {
+   "a": "Cladrastis kentukea",
+   "b": "Juglans regia",
+   "differences": [
+    [
+     "shape",
+     "leaflets set alternately on the leaf axis",
+     "leaflets in facing pairs"
+    ],
+    [
+     "detail",
+     "no smell",
+     "strong, spicy smell when crushed"
+    ],
+    [
+     "fruit",
+     "flat thin pod",
+     "round green husk with a nut"
+    ],
+    [
+     "bud",
+     "hidden by the leaf stalk",
+     "visible above the leaf stalk"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "7-9 (rarely 11) broad oval leaflets, green and hairless below",
+    [
+     "Cladrastis kentukea"
+    ]
+   ],
+   [
+    "shape",
+    "9-13 (rarely 17) narrow oblong leaflets, greyish below with rust-brown hairs on the midrib",
+    [
+     "Cladrastis delavayi"
+    ]
+   ]
+  ]
+ }
+}

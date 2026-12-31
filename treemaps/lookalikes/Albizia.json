@@ -1,0 +1,208 @@
+{
+ "genus": "Albizia",
+ "note": null,
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Atlas of Florida Plants: key to Albizia",
+   "url": "https://florida.plantatlas.usf.edu/genus/71"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Albizia julibrissin",
+   "url": "https://plants.ces.ncsu.edu/plants/albizia-julibrissin/"
+  },
+  {
+   "name": "Agroforestree Database: Albizia lebbeck",
+   "url": "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Albizia_lebbeck.PDF"
+  }
+ ],
+ "species": {
+  "Albizia julibrissin": {
+   "shape": "Compound, divided twice like a fern, 20-45 cm: 5-12 pairs of side parts, each with 20-30 pairs of leaflets, 6-15 mm long, 2-4 mm wide",
+   "edge": "Smooth, leaflet lopsided and slightly curved, with a small sharp tip",
+   "stalk": null,
+   "detail": "The midrib runs along one edge of the leaflet; the leaflets fold together at night; leaves fall in autumn",
+   "fruit": "Pod 10-20 cm long, about 2 cm wide, flat, papery, straw-brown; hangs into winter",
+   "flower": "Pink silky brushes: heads of many threadlike stamens 2.5-3.5 cm long, at the twig tips; June to August",
+   "bark": "Smooth, light brown to grey, dotted with breathing pores",
+   "other": "Low, wide, flat crown, like a parasol",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Albizia lebbeck": {
+   "shape": "Compound, divided twice: 2-4 pairs of side parts, each with 3-11 pairs of oblong leaflets, 1.5-4.5 cm long, 0.8-2.2 cm wide",
+   "edge": "Smooth; leaflet tip rounded",
+   "stalk": null,
+   "detail": "Leaflets lopsided, on very short stalks",
+   "fruit": "Pod 15-26 cm long, 3-5 cm wide, flat, pale straw-coloured, papery; rattles in the wind",
+   "flower": "Whitish to yellow-green brushes in round heads; stamens 1-2.5 cm",
+   "bark": "Grey-violet with rusty pores, rough and furrowed",
+   "other": "A tree of hot countries; only in frost-free places",
+   "from": [
+    4,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Albizia julibrissin",
+   "b": "Acacia dealbata",
+   "differences": [
+    [
+     "shape",
+     "leaf 20-45 cm; leaflets 6-15 mm long, 2-4 mm wide",
+     "leaf up to about 15 cm; leaflets 2-5 mm long, under 1 mm wide"
+    ],
+    [
+     "detail",
+     "green; leaves fall in autumn",
+     "silvery grey-green; evergreen"
+    ],
+    [
+     "fruit",
+     "10-20 cm, 2 cm wide, straw-coloured",
+     "4-10 cm, about 1 cm wide, bluish then brown"
+    ],
+    [
+     "flower",
+     "pink brushes in summer",
+     "tiny yellow balls in long sprays, in late winter"
+    ]
+   ]
+  },
+  {
+   "a": "Albizia julibrissin",
+   "b": "Paraserianthes lophantha",
+   "differences": [
+    [
+     "shape",
+     "leaflets 6-15 mm long",
+     "leaflets 4-10 mm long"
+    ],
+    [
+     "detail",
+     "leaves fall in autumn",
+     "evergreen; a clear gland halfway along the leaf stalk"
+    ],
+    [
+     "flower",
+     "pink round brushes, summer",
+     "greenish yellow bottlebrushes of 4-8 cm, winter to spring"
+    ],
+    [
+     "twig",
+     "smooth",
+     "ribbed, finely hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Albizia julibrissin",
+   "b": "Leucaena leucocephala",
+   "differences": [
+    [
+     "shape",
+     "5-12 pairs of side parts, leaflets with the midrib along one edge",
+     "2-6 pairs of side parts, leaflets narrow, midrib nearer the middle"
+    ],
+    [
+     "fruit",
+     "10-20 cm, straw-coloured, single",
+     "8-18 cm, brown, many in a bundle"
+    ],
+    [
+     "flower",
+     "pink brushes",
+     "small creamy white balls, 1.5-2 cm across"
+    ]
+   ]
+  },
+  {
+   "a": "Albizia julibrissin",
+   "b": "Erythrostemon gilliesii",
+   "differences": [
+    [
+     "shape",
+     "leaflets 6-15 mm, midrib along one edge",
+     "leaflets 4-10 mm, midrib in the middle"
+    ],
+    [
+     "fruit",
+     "10-20 cm, papery",
+     "6-10 cm, with sticky hairs"
+    ],
+    [
+     "flower",
+     "pink silky brushes",
+     "yellow petals with scarlet stamens 7-12 cm long"
+    ],
+    [
+     "twig",
+     "smooth",
+     "with sticky hairs"
+    ],
+    [
+     "habit",
+     "tree with a flat crown",
+     "straggling shrub"
+    ]
+   ]
+  },
+  {
+   "a": "Albizia julibrissin",
+   "b": "Albizia lebbeck",
+   "differences": [
+    [
+     "shape",
+     "many leaflets, 6-15 mm",
+     "few leaflets, 1.5-4.5 cm"
+    ],
+    [
+     "fruit",
+     "about 2 cm wide",
+     "3-5 cm wide"
+    ],
+    [
+     "flower",
+     "pink",
+     "whitish to yellow-green"
+    ],
+    [
+     "bark",
+     "smooth",
+     "rough and furrowed"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaflets under 1.5 cm long, 20-30 pairs on each side part",
+    [
+     "Albizia julibrissin"
+    ]
+   ],
+   [
+    "shape",
+    "Leaflets 1.5-4.5 cm long, 3-11 pairs on each side part",
+    [
+     "Albizia lebbeck"
+    ]
+   ]
+  ]
+ }
+}

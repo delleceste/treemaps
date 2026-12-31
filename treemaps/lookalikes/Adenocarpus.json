@@ -1,0 +1,100 @@
+{
+ "genus": "Adenocarpus",
+ "note": null,
+ "sources": [
+  {
+   "name": "Flora Europaea, vol. 2: Adenocarpus complicatus",
+   "url": "https://treatment.plazi.org/id/03B0402CFFBFE316FEC5F7ECDD9DF351"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Adenocarpus, with key",
+   "url": "https://treatment.plazi.org/id/03B0402CFFBFE316FD33FCC7DD9DF81B"
+  }
+ ],
+ "species": {
+  "Adenocarpus complicatus": {
+   "shape": "Three small leaflets, narrow, wider towards the tip, 0.5-2.5 cm long, 2-7 mm wide, often in tufts",
+   "edge": "Smooth, flat or barely rolled in",
+   "stalk": null,
+   "detail": "Thinly to densely silky; the leaflets are often folded along the middle",
+   "fruit": "Pod 1.5-4.5 cm long, 4-6 mm wide, covered with small sticky warts",
+   "flower": "Orange-yellow pea flowers, 1-1.5 cm, the top petal silky outside, in clusters at the twig tips; late spring",
+   "bark": null,
+   "other": "Shrub up to 4 m, never spiny, of woods and scrub in south-west Europe and Italy",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Adenocarpus complicatus",
+   "b": "Cytisus scoparius",
+   "differences": [
+    [
+     "shape",
+     "three leaflets on all twigs, often in tufts",
+     "three leaflets below, single tiny leaves on the upper twigs"
+    ],
+    [
+     "fruit",
+     "warty and sticky",
+     "black, flat, hairy only along the edges"
+    ],
+    [
+     "flower",
+     "1-1.5 cm, clusters at the twig tips",
+     "about 2 cm, one or two together along the twigs"
+    ],
+    [
+     "twig",
+     "round, whitish to hairy",
+     "green, with five sharp edges"
+    ]
+   ]
+  },
+  {
+   "a": "Adenocarpus complicatus",
+   "b": "Genista monspessulana",
+   "differences": [
+    [
+     "shape",
+     "leaflets 2-7 mm wide, folded",
+     "leaflets broader, flat"
+    ],
+    [
+     "fruit",
+     "warty and sticky",
+     "densely hairy, no warts"
+    ],
+    [
+     "flower",
+     "orange-yellow, in clusters at the twig tips",
+     "yellow, few together on short side shoots"
+    ]
+   ]
+  },
+  {
+   "a": "Adenocarpus complicatus",
+   "b": "Cytisus villosus",
+   "differences": [
+    [
+     "shape",
+     "leaflets 0.5-2.5 cm, narrow",
+     "leaflets 1-3 cm, broad oval"
+    ],
+    [
+     "fruit",
+     "warty and sticky",
+     "hairy, no warts"
+    ],
+    [
+     "flower",
+     "clusters at the twig tips",
+     "1-3 together along the twigs, with red-brown streaks"
+    ]
+   ]
+  }
+ ]
+}

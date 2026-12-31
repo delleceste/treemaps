@@ -1,0 +1,114 @@
+{
+ "genus": "Sesbania",
+ "note": null,
+ "sources": [
+  {
+   "name": "Atlas of Florida Plants: key to Sesbania",
+   "url": "https://florida.plantatlas.usf.edu/genus/1126"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Sesbania punicea",
+   "url": "https://plants.ces.ncsu.edu/plants/sesbania-punicea/"
+  },
+  {
+   "name": "Agroforestree Database: Sesbania sesban",
+   "url": "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Sesbania_sesban.PDF"
+  }
+ ],
+ "species": {
+  "Sesbania punicea": {
+   "shape": "Compound, once divided, 12-15 cm: 6-20 pairs of oblong leaflets, none at the tip, about 2.5 cm long",
+   "edge": "Smooth; leaflet ends in a small point",
+   "stalk": null,
+   "detail": "Hairless",
+   "fruit": "Pod 5-10 cm (some sources up to 15 cm), stiff, with four wings along it; rattles in winter",
+   "flower": "Orange-red to purple-red pea flowers, 1.5-2.5 cm, in hanging clusters; summer",
+   "bark": "Grey-brown to red-brown, with clear breathing pores lying across",
+   "other": "Shrub or small tree of wet ground, from South America; invasive. Poisonous",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Sesbania sesban": {
+   "shape": "Compound, once divided, long and narrow: many pairs of oblong leaflets, none at the tip",
+   "edge": "Smooth; leaflet tip rounded, base often lopsided",
+   "stalk": null,
+   "detail": "Often bluish green",
+   "fruit": "Pod 10-20 cm long, thin, round, pale yellow, with up to 40 seeds; does not open for long",
+   "flower": "Mostly yellow pea flowers, often streaked or spotted with purple, in short clusters",
+   "bark": null,
+   "other": "Slender shrub or small tree of 1-7 m, from Africa and Asia",
+   "from": [
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Sesbania punicea",
+   "b": "Sesbania sesban",
+   "differences": [
+    [
+     "edge",
+     "leaflet ends in a small point",
+     "leaflet tip rounded"
+    ],
+    [
+     "fruit",
+     "5-10 cm, stiff, with four wings",
+     "10-20 cm, thin and round, no wings"
+    ],
+    [
+     "flower",
+     "orange-red to purple-red",
+     "mostly yellow, often streaked with purple"
+    ]
+   ]
+  },
+  {
+   "a": "Sesbania punicea",
+   "b": "Robinia hispida",
+   "differences": [
+    [
+     "shape",
+     "12-40 narrow leaflets, none at the tip",
+     "7-13 broad leaflets, one at the tip"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "stiff bristles"
+    ],
+    [
+     "fruit",
+     "four wings",
+     "flat, bristly"
+    ],
+    [
+     "flower",
+     "orange-red",
+     "rose-pink"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "fruit",
+    "Pod stiff, with four wings along it; flowers orange-red to purple-red",
+    [
+     "Sesbania punicea"
+    ]
+   ],
+   [
+    "fruit",
+    "Pod thin and round, without wings, 10-20 cm long; flowers mostly yellow",
+    [
+     "Sesbania sesban"
+    ]
+   ]
+  ]
+ }
+}

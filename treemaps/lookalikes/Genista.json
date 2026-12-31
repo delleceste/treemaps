@@ -1,0 +1,161 @@
+{
+ "genus": "Genista",
+ "note": "On Etna and in gardens a leafless yellow-flowered tree is G. etnensis; on the Aeolian and Pontine Islands it is G. tyrrhena. The place says more than the tiny leaves, which are gone by summer.",
+ "sources": [
+  {
+   "name": "Flora Europaea, vol. 2: Genista aetnensis",
+   "url": "https://treatment.plazi.org/id/03B0402CFFB4E31DF938F425D350F372"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Genista ephedroides (then including the plants of Ponza)",
+   "url": "https://treatment.plazi.org/id/03B0402CFFB4E31DF939F636D370F42A"
+  },
+  {
+   "name": "Flora of New Zealand: Genista stenopetala",
+   "url": "https://www.nzflora.info/factsheet/taxon/Genista-stenopetala.html"
+  }
+ ],
+ "species": {
+  "Genista etnensis": {
+   "shape": "Simple, single, tiny and narrow; soon shed, so that the tree looks leafless",
+   "edge": "Smooth",
+   "stalk": null,
+   "detail": "The thin green twigs do the work of the leaves",
+   "fruit": "Very short pod with a bent, pointed tip and few seeds",
+   "flower": "Golden yellow pea flowers, scattered along the hanging twigs; calyx only 3 mm, almost hairless; summer",
+   "bark": null,
+   "other": "Small tree up to 5 m or a little more, crown like a fountain of rush-like twigs. Wild on Etna and in Sardinia, planted elsewhere",
+   "from": [
+    0
+   ]
+  },
+  "Genista tyrrhena": {
+   "shape": "Tiny, mostly of three narrow leaflets, 0.4-1.5 cm long, 2-3 mm wide; soon shed",
+   "edge": "Smooth",
+   "stalk": null,
+   "detail": "Silky on both sides",
+   "fruit": null,
+   "flower": "Yellow pea flowers, about 1 cm, silky outside, in loose clusters at the twig tips; spring",
+   "bark": null,
+   "other": "Shrub or small tree up to about 4 m, with slender grey-green twigs; only on the Aeolian and Pontine Islands. Older floras count it as G. ephedroides",
+   "from": [
+    1
+   ]
+  },
+  "Genista stenopetala": {
+   "shape": "Three oval leaflets, 0.5-4 cm long, 3-12 mm wide, the middle one larger; they stay all year",
+   "edge": "Smooth; leaflet tip pointed, with a tiny bristle",
+   "stalk": "Short but clear",
+   "detail": "Silky on both sides, more so below",
+   "fruit": "Pod 2-4 cm, densely hairy, with 3-10 seeds",
+   "flower": "Yellow pea flowers, 1.3-1.8 cm, 10-30 in long clusters of up to 13 cm at the twig tips",
+   "bark": null,
+   "other": "Shrub or small tree up to 6 m, from the Canary Islands",
+   "from": [
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Genista etnensis",
+   "b": "Genista tyrrhena",
+   "differences": [
+    [
+     "shape",
+     "tiny single leaves, soon shed",
+     "tiny leaves mostly of three leaflets, soon shed"
+    ],
+    [
+     "flower",
+     "summer; calyx almost hairless",
+     "spring; calyx and petals silky"
+    ],
+    [
+     "place",
+     "Etna, Sardinia, and gardens",
+     "Aeolian and Pontine Islands only"
+    ]
+   ]
+  },
+  {
+   "a": "Genista etnensis",
+   "b": "Cytisus scoparius",
+   "differences": [
+    [
+     "shape",
+     "looks leafless",
+     "three leaflets on the lower twigs"
+    ],
+    [
+     "fruit",
+     "very short, tip bent",
+     "2.5-4 cm, black, hairy along the edges"
+    ],
+    [
+     "flower",
+     "small, summer",
+     "about 2 cm, spring"
+    ],
+    [
+     "twig",
+     "round, finely striped, hanging",
+     "five sharp edges, upright"
+    ]
+   ]
+  },
+  {
+   "a": "Genista stenopetala",
+   "b": "Cytisus villosus",
+   "differences": [
+    [
+     "detail",
+     "silky on both sides",
+     "hairy below, almost hairless above"
+    ],
+    [
+     "flower",
+     "10-30 in long clusters at the twig tips",
+     "1-3 together along the twigs, with red-brown streaks"
+    ],
+    [
+     "place",
+     "gardens; wild in the Canary Islands",
+     "wild in woods round the Mediterranean"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Three clear leaflets, up to 4 cm long, that stay on the twigs all year",
+    [
+     "Genista stenopetala"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves tiny and soon shed: twigs green, thin and almost bare",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "The tiny leaves on young twigs are single",
+    [
+     "Genista etnensis"
+    ]
+   ],
+   [
+    "shape",
+    "The tiny leaves on young twigs mostly have three leaflets",
+    [
+     "Genista tyrrhena"
+    ]
+   ]
+  ]
+ }
+}

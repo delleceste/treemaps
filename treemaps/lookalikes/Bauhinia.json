@@ -1,0 +1,109 @@
+{
+ "genus": "Bauhinia",
+ "note": "All bauhinias have the same two-lobed leaf; flowers are needed for the name. The single long stamen of B. divaricata is from general knowledge, not from the source listed.",
+ "sources": [
+  {
+   "name": "Agroforestree Database: Bauhinia variegata",
+   "url": "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Bauhinia_variegata.PDF"
+  },
+  {
+   "name": "Atlas of Florida Plants: key to Bauhinia",
+   "url": "https://florida.plantatlas.usf.edu/genus/165"
+  },
+  {
+   "name": "NTBG Tropical Plants Database: Bauhinia divaricata",
+   "url": "https://ntbg.org/database/plants/detail/bauhinia-divaricata"
+  }
+ ],
+ "species": {
+  "Bauhinia variegata": {
+   "shape": "Simple, 6-16 cm, as wide as long or wider, cleft at the tip into two broad lobes, like a cow hoof; base heart-shaped",
+   "edge": "Smooth; the two lobes broadly rounded, the cleft narrow",
+   "stalk": "3-4 cm",
+   "detail": "11-13 main veins spread from the base; greyish below",
+   "fruit": "Pod 20-30 cm long, about 2-2.5 cm wide, flat, hard, with 10-15 seeds",
+   "flower": "Large, like an orchid: five broad wavy petals, pink to purple or white; five curved stamens; late winter and spring, often on bare twigs",
+   "bark": "Light grey-brown, smooth to slightly cracked and scaly",
+   "other": "Street tree in frost-free towns. The very similar B. purpurea has three stamens and club-shaped buds",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Bauhinia divaricata": {
+   "shape": "Simple, cleft at the tip into two equal lobes, folded along the middle",
+   "edge": "Smooth; usually a notch between the two lobes",
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": "White, turning pink; five narrow petals set apart; one stamen much longer than the others",
+   "bark": "Dark grey to almost black, hard, coarsely flaking",
+   "other": "Small crooked tree or shrub, often with several trunks; rare in Europe",
+   "from": [
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Bauhinia variegata",
+   "b": "Bauhinia divaricata",
+   "differences": [
+    [
+     "flower",
+     "broad, wavy petals; five curved stamens",
+     "narrow petals set apart; one long stamen"
+    ],
+    [
+     "bark",
+     "light grey-brown, almost smooth",
+     "dark, coarsely flaking"
+    ],
+    [
+     "habit",
+     "tree with one trunk",
+     "small, crooked, often with several trunks"
+    ]
+   ]
+  },
+  {
+   "a": "Bauhinia variegata",
+   "b": "Cercis siliquastrum",
+   "differences": [
+    [
+     "shape",
+     "cleft at the tip into two lobes",
+     "round, not cleft, at most a tiny notch"
+    ],
+    [
+     "fruit",
+     "20-30 cm long",
+     "7-10 cm long"
+    ],
+    [
+     "flower",
+     "large, 5 broad petals, few together",
+     "small, 2 cm, in tufts, also on the trunk"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "flower",
+    "Broad, wavy, overlapping petals and five curved stamens",
+    [
+     "Bauhinia variegata"
+    ]
+   ],
+   [
+    "flower",
+    "Narrow petals set apart from each other, and one stamen much longer than the others",
+    [
+     "Bauhinia divaricata"
+    ]
+   ]
+  ]
+ }
+}

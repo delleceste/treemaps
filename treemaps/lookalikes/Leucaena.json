@@ -1,0 +1,74 @@
+{
+ "genus": "Leucaena",
+ "note": null,
+ "sources": [
+  {
+   "name": "Flora of New South Wales (PlantNET): Leucaena leucocephala",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Leucaena~leucocephala"
+  }
+ ],
+ "species": {
+  "Leucaena leucocephala": {
+   "shape": "Compound, divided twice, 10-20 cm: 2-6 pairs of side parts, each with 5-20 pairs of leaflets, 7-15 mm long, 1.5-4 mm wide",
+   "edge": "Smooth; leaflet tip pointed, base lopsided",
+   "stalk": "2-5 cm",
+   "detail": "Leaflets hairless; evergreen in mild places",
+   "fruit": "Pod 8-18 cm long, 1-2 cm wide, flat, thin, brown, hairless, many together in hanging bundles",
+   "flower": "Greenish to creamy white balls, 1.5-2 cm across, on stalks of 2-4 cm; summer",
+   "bark": null,
+   "other": "Shrub or tree of 2-8 m without thorns; frost-free towns and roadsides",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Leucaena leucocephala",
+   "b": "Vachellia farnesiana",
+   "differences": [
+    [
+     "detail",
+     "leaflets 7-15 mm, hairless",
+     "leaflets 3-10 mm; leaf stalk finely hairy"
+    ],
+    [
+     "fruit",
+     "flat, thin, 8-18 cm",
+     "fat, cigar-shaped, 1.5-8.5 cm"
+    ],
+    [
+     "flower",
+     "creamy white balls",
+     "golden yellow, scented balls"
+    ],
+    [
+     "twig",
+     "no thorns",
+     "pairs of sharp thorns"
+    ]
+   ]
+  },
+  {
+   "a": "Leucaena leucocephala",
+   "b": "Acacia dealbata",
+   "differences": [
+    [
+     "shape",
+     "2-6 pairs of side parts; leaflets 7-15 mm",
+     "6 to 30 pairs of side parts; leaflets 2-5 mm"
+    ],
+    [
+     "detail",
+     "green",
+     "silvery grey-green"
+    ],
+    [
+     "flower",
+     "creamy balls of 1.5-2 cm, one or few together",
+     "tiny bright yellow balls in long sprays"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "genus": "Vachellia",
+ "note": "Pods settle it at once: thin and sickle-shaped in V. karroo, fat like a cigar in V. farnesiana. Both are also found in books under Acacia.",
+ "sources": [
+  {
+   "name": "Agroforestree Database: Acacia karroo",
+   "url": "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Acacia_karroo.PDF"
+  },
+  {
+   "name": "Flora of New South Wales (PlantNET): Vachellia farnesiana",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Vachellia~farnesiana"
+  },
+  {
+   "name": "Atlas of Florida Plants: key to Vachellia",
+   "url": "https://florida.plantatlas.usf.edu/genus/1489"
+  }
+ ],
+ "species": {
+  "Vachellia karroo": {
+   "shape": "Compound, divided twice: 2-7 pairs of side parts, each with 5-15 pairs of leaflets, 4-7 mm long, 1-3 mm wide",
+   "edge": "Smooth; leaflet tip blunt",
+   "stalk": "Hairless or nearly, with small glands where the side parts meet",
+   "detail": "Leaflets hairless, no side veins to be seen below",
+   "fruit": "Pod 6-16 cm long, 6-9 mm wide, thin, sickle-shaped, pinched between the seeds; opens when ripe",
+   "flower": "Deep yellow balls, 0.8-1.2 cm, in loose sprays at the twig tips; summer; scented",
+   "bark": "Dark red-brown to blackish; young bark flakes off and shows rusty red",
+   "other": "Pairs of strong white thorns, often 4-7 cm, up to 17 cm",
+   "from": [
+    0
+   ]
+  },
+  "Vachellia farnesiana": {
+   "shape": "Compound, divided twice: 1-7 pairs of side parts, 1-4 cm long, each with 5-23 pairs of leaflets, 3-10 mm long, 0.5-2 mm wide",
+   "edge": "Smooth; leaflet narrow",
+   "stalk": "0.2-2 cm, finely hairy above, with one small gland",
+   "detail": "Leaflets with midrib and side veins slightly raised below",
+   "fruit": "Pod 1.5-8.5 cm long, 0.8-1.7 cm wide, fat, round like a cigar, dark brown to black, hairless; does not split",
+   "flower": "Golden yellow balls, very fragrant, 1-3 together beside the leaves; mostly winter and spring",
+   "bark": "Grey-brown, smooth or finely cracked",
+   "other": "Shrub of 1.5-4 m, twigs zigzag with clear breathing pores; pairs of thorns, 0.5-2.5 cm",
+   "from": [
+    1,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Vachellia karroo",
+   "b": "Vachellia farnesiana",
+   "differences": [
+    [
+     "stalk",
+     "almost hairless",
+     "finely hairy above"
+    ],
+    [
+     "detail",
+     "no side veins to be seen below",
+     "side veins slightly raised below"
+    ],
+    [
+     "fruit",
+     "thin, sickle-shaped, 6-9 mm wide",
+     "fat like a cigar, 8-17 mm wide"
+    ],
+    [
+     "flower",
+     "in sprays at the twig tips, summer",
+     "1-3 beside the leaves, mostly winter and spring"
+    ],
+    [
+     "twig",
+     "white thorns, often 4-7 cm or more",
+     "thorns 0.5-2.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Vachellia farnesiana",
+   "b": "Acacia dealbata",
+   "differences": [
+    [
+     "shape",
+     "1-7 pairs of side parts",
+     "6 to 30 pairs of side parts"
+    ],
+    [
+     "detail",
+     "green, sheds leaves in drought or cold",
+     "silvery grey-green, evergreen"
+    ],
+    [
+     "fruit",
+     "fat like a cigar",
+     "flat"
+    ],
+    [
+     "flower",
+     "balls 1-3 together",
+     "balls in long sprays"
+    ],
+    [
+     "twig",
+     "pairs of thorns",
+     "no thorns"
+    ]
+   ]
+  },
+  {
+   "a": "Vachellia karroo",
+   "b": "Gleditsia triacanthos",
+   "differences": [
+    [
+     "shape",
+     "always divided twice; leaflets 4-7 mm",
+     "divided once or twice; leaflets 8-35 mm"
+    ],
+    [
+     "fruit",
+     "6-9 mm wide, sickle-shaped",
+     "2.5-4 cm wide, leathery, twisted"
+    ],
+    [
+     "flower",
+     "yellow balls",
+     "tiny, greenish"
+    ],
+    [
+     "twig",
+     "thorns white, in pairs",
+     "thorns brown, single, often three-forked"
+    ]
+   ]
+  },
+  {
+   "a": "Vachellia karroo",
+   "b": "Parkinsonia aculeata",
+   "differences": [
+    [
+     "shape",
+     "short side parts with 5-15 pairs of leaflets",
+     "long flat green ribbons of 15-30 cm with tiny leaflets"
+    ],
+    [
+     "flower",
+     "yellow balls",
+     "open yellow flowers with five petals"
+    ],
+    [
+     "bark",
+     "dark, red-brown to blackish",
+     "green on branches"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaf stalk hairless or nearly; pairs of strong white thorns, many longer than 3 cm",
+    [
+     "Vachellia karroo"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf stalk finely hairy on the upper side; thorns in pairs, not longer than 2.5 cm",
+    [
+     "Vachellia farnesiana"
+    ]
+   ]
+  ]
+ }
+}

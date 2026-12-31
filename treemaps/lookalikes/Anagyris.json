@@ -1,0 +1,58 @@
+{
+ "genus": "Anagyris",
+ "note": null,
+ "sources": [
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Anagyris foetida",
+   "url": "https://treatment.plazi.org/id/03B0402CFFAAE300F910F136D971FE4F"
+  }
+ ],
+ "species": {
+  "Anagyris foetida": {
+   "shape": "Three leaflets, like clover; leaflets oval to narrow, 3-7 cm long, 1-3 cm wide",
+   "edge": "Smooth; leaflet tip blunt, with a tiny point",
+   "stalk": null,
+   "detail": "Foul smell when crushed; grey-green, finely hairy below; the two small leaflets at the base of the stalk are joined, opposite the leaf",
+   "fruit": "Pod 10-20 cm long, 1.5-2 cm wide, flat, curved like a sabre, pinched between the few seeds",
+   "flower": "Yellow, 1.8-2.5 cm; the top petal is much shorter than the others and often has a dark spot; short clusters, winter to early spring",
+   "bark": null,
+   "other": "Shrub of 1-4 m on dry ground round the Mediterranean; stands bare in summer. Poisonous",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Anagyris foetida",
+   "b": "Cytisus villosus",
+   "differences": [
+    [
+     "shape",
+     "leaflets 3-7 cm",
+     "leaflets 1-3 cm"
+    ],
+    [
+     "detail",
+     "foul smell when crushed",
+     "no smell; hairy below"
+    ],
+    [
+     "fruit",
+     "10-20 cm, hairless",
+     "2-4.5 cm, hairy"
+    ],
+    [
+     "flower",
+     "top petal short, often with a dark spot",
+     "top petal large, with red-brown streaks"
+    ]
+   ]
+  }
+ ]
+}

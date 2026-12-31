@@ -1,0 +1,89 @@
+{
+ "genus": "Tipuana",
+ "note": null,
+ "sources": [
+  {
+   "name": "Agroforestree Database: Tipuana tipu",
+   "url": "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Tipuana_tipu.PDF"
+  },
+  {
+   "name": "Herbari Virtual del Mediterrani Occidental: Tipuana tipu",
+   "url": "https://herbarivirtual.uib.cat/en/general/669/especie/tipa"
+  }
+ ],
+ "species": {
+  "Tipuana tipu": {
+   "shape": "Compound, once divided, 10-20 cm: 11-23 oblong leaflets, one at the tip, partly facing, partly alternate, 2-5 cm long, 0.7-2 cm wide",
+   "edge": "Smooth; leaflet tip rounded, often notched",
+   "stalk": "Thickened at the base; no spines",
+   "detail": "Light green; leaves shed late or only partly in winter",
+   "fruit": "One seed with a big flat wing, 4-7 cm long, 1.5-2.5 cm wide, like a single maple key; hangs for long",
+   "flower": "Yellow to orange pea flowers with wavy petals, about 2 cm, in loose clusters; early summer",
+   "bark": "Dark grey to red-brown, furrowed and flaking",
+   "other": "Broad street tree of frost-free towns; cut branches bleed a red, sticky sap",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Tipuana tipu",
+   "b": "Robinia pseudoacacia",
+   "differences": [
+    [
+     "shape",
+     "11-23 leaflets, partly alternate",
+     "7-21 leaflets in facing pairs"
+    ],
+    [
+     "stalk",
+     "no spines",
+     "often a pair of spines beside it"
+    ],
+    [
+     "fruit",
+     "one seed with a big flat wing",
+     "flat pod, 5-10 cm, 3-10 seeds"
+    ],
+    [
+     "flower",
+     "yellow to orange",
+     "white, very fragrant"
+    ],
+    [
+     "twig",
+     "red sticky sap when cut",
+     "no red sap"
+    ]
+   ]
+  },
+  {
+   "a": "Tipuana tipu",
+   "b": "Gleditsia triacanthos",
+   "differences": [
+    [
+     "shape",
+     "one leaflet at the tip; divided once",
+     "no leaflet at the tip; some leaves divided twice"
+    ],
+    [
+     "edge",
+     "smooth, tip often notched",
+     "fine, distant teeth"
+    ],
+    [
+     "fruit",
+     "winged, 4-7 cm",
+     "twisted pod, 20-45 cm"
+    ],
+    [
+     "flower",
+     "yellow, showy",
+     "tiny, greenish"
+    ]
+   ]
+  }
+ ]
+}

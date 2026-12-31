@@ -1,0 +1,443 @@
+{
+ "genus": "Robinia",
+ "note": "Almost every wild-looking tree is R. pseudoacacia. The pink ones are garden plants, hybrids among them, and only flowers or pods settle the name. A few forms of R. pseudoacacia also have pink flowers, but smooth pods.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Robinia pseudoacacia and R. viscosa",
+   "url": "https://treatment.plazi.org/id/03B0402CFFBDE314F89AF4E3D074F180"
+  },
+  {
+   "name": "Go Botany (Native Plant Trust): key to Robinia",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/robinia/"
+  },
+  {
+   "name": "Atlas of Florida Plants: key to Robinia",
+   "url": "https://florida.plantatlas.usf.edu/genus/1057"
+  },
+  {
+   "name": "Flora of New South Wales (PlantNET): Robinia pseudoacacia",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Robinia~pseudoacacia"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Robinia pseudoacacia",
+   "url": "https://plants.ces.ncsu.edu/plants/robinia-pseudoacacia/"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Robinia hispida",
+   "url": "https://treatment.plazi.org/id/03B0402CFFBDE314F898F184D119F03C"
+  }
+ ],
+ "species": {
+  "Robinia pseudoacacia": {
+   "shape": "Compound, once divided like a feather: 7-21 leaflets in facing pairs plus one at the tip; leaflets oval, 2.5-4.5 cm long, 1-2.5 cm wide",
+   "edge": "Smooth, no teeth; leaflet tip rounded or slightly notched, often with a tiny bristle",
+   "stalk": "2-4 cm, hairless or nearly; its base hides the bud; usually a pair of sharp spines beside it, 0.5-2.5 cm",
+   "detail": "Leaflets thin, soft blue-green, almost hairless below",
+   "fruit": "Flat brown pod, 5-10 cm long, about 1 cm wide, smooth, with 3-10 seeds; hangs into winter",
+   "flower": "White pea flowers, yellow spot at the base, 1.5-2 cm, very fragrant, in dense hanging bunches of 10-20 cm; late spring",
+   "bark": "Brown to grey, deeply furrowed, with criss-crossing ridges",
+   "other": "Round-headed street trees (Umbraculifera) have no spines and rarely flower; some garden forms have few large leaflets or yellow leaves",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "Robinia hispida": {
+   "shape": "Compound, once divided like a feather: 7-13 (rarely 17) leaflets; leaflets broad, oval to almost round, 2-5 cm long",
+   "edge": "Smooth; leaflet tip blunt, with a tiny bristle",
+   "stalk": "Usually set with stiff reddish bristles, like the twigs; spines beside it missing or weak",
+   "detail": "Leaflets dark green, almost hairless below when mature",
+   "fruit": "Pod 5-8 cm, thickly covered with sticky bristles; rarely formed in gardens",
+   "flower": "Deep rose-pink pea flowers, the largest of the genus, 2-2.5 cm, only 3-11 in a loose cluster; late spring",
+   "bark": "Mostly smooth, with small breathing pores, or bristly",
+   "other": "A suckering shrub of 1-3 m, often grafted as a small round tree. The form macrophylla has almost no bristles",
+   "from": [
+    0,
+    6,
+    7,
+    2,
+    3
+   ]
+  },
+  "Robinia viscosa": {
+   "shape": "Compound, once divided like a feather: 13-25 leaflets; leaflets egg-shaped, 2.5-4 cm long",
+   "edge": "Smooth; leaflet tip blunt or pointed",
+   "stalk": "Covered with sticky glands, like the dark red-brown twigs; spines beside it small or missing",
+   "detail": "Leaflets keep short, flat-lying hairs below",
+   "fruit": "Narrow pod, 5-8 cm, with scattered sticky bristles",
+   "flower": "Pink pea flowers with a yellow blotch, about 2 cm, scentless, 6-20 in short dense bunches of 5-8 cm; calyx dark red; June",
+   "bark": null,
+   "other": "Small tree, up to 12 m; the stickiness varies and may be hard to feel",
+   "from": [
+    0,
+    6,
+    1,
+    2
+   ]
+  },
+  "Robinia × ambigua": {
+   "shape": "Compound, once divided like a feather: 13-21 leaflets",
+   "edge": "Smooth, no teeth",
+   "stalk": "Only slightly sticky, like the twigs, which carry small spines",
+   "detail": null,
+   "fruit": null,
+   "flower": "Light pink pea flowers; larger and deeper pink in the form Bella-rosea",
+   "bark": null,
+   "other": "Garden hybrid of R. pseudoacacia and R. viscosa: a tree, between its parents in everything",
+   "from": [
+    0
+   ]
+  },
+  "Robinia × margaretta": {
+   "shape": "Compound, once divided like a feather",
+   "edge": "Smooth, no teeth",
+   "stalk": null,
+   "detail": "Leaflets finely hairy below",
+   "fruit": "Pod with a rough surface",
+   "flower": "Light pink pea flowers of about 2 cm, on finely hairy, slightly sticky stalks",
+   "bark": null,
+   "other": "Hybrid of R. pseudoacacia and R. hispida; a shrub in the wild. Purple-pink garden trees such as Casque Rouge are usually placed here",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Robinia pseudoacacia",
+   "b": "Styphnolobium japonicum",
+   "differences": [
+    [
+     "shape",
+     "leaflets oval, blunt or notched at the tip",
+     "leaflets egg-shaped, tapering to a pointed tip"
+    ],
+    [
+     "stalk",
+     "usually a pair of sharp spines beside it",
+     "never any spines"
+    ],
+    [
+     "detail",
+     "soft blue-green, almost hairless below",
+     "dark, glossy above; greyish below with fine flat hairs"
+    ],
+    [
+     "fruit",
+     "flat, brown, dry pod",
+     "green, fleshy pod pinched in like a string of beads"
+    ],
+    [
+     "flower",
+     "white, in hanging bunches in late spring",
+     "creamy, in upright branched sprays in late summer"
+    ],
+    [
+     "twig",
+     "brown, with spines",
+     "green for some years, with pale dots"
+    ]
+   ]
+  },
+  {
+   "a": "Robinia pseudoacacia",
+   "b": "Gleditsia triacanthos",
+   "differences": [
+    [
+     "shape",
+     "7-21 leaflets, always one at the tip; leaves divided once",
+     "14-32 small leaflets, none at the tip; some leaves divided twice"
+    ],
+    [
+     "edge",
+     "leaflets with smooth edges",
+     "leaflets with fine, shallow, distant teeth"
+    ],
+    [
+     "detail",
+     "leaflets 1-2.5 cm wide",
+     "leaflets narrow, 0.5-1.2 cm wide"
+    ],
+    [
+     "fruit",
+     "pod 5-10 cm, straight",
+     "pod 20-45 cm, leathery, dark brown, twisted"
+    ],
+    [
+     "flower",
+     "showy, white, fragrant",
+     "tiny, greenish"
+    ],
+    [
+     "bark",
+     "deep criss-cross furrows",
+     "long flat plates; often big thorns on the trunk"
+    ],
+    [
+     "twig",
+     "spines in pairs beside the leaves",
+     "thorns single, often three-forked, above the leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Robinia pseudoacacia",
+   "b": "Robinia viscosa",
+   "differences": [
+    [
+     "shape",
+     "7-21 leaflets",
+     "13-25 leaflets"
+    ],
+    [
+     "stalk",
+     "not sticky; strong spines in pairs",
+     "sticky; spines tiny or missing"
+    ],
+    [
+     "detail",
+     "almost hairless below",
+     "short flat hairs below"
+    ],
+    [
+     "fruit",
+     "pod smooth",
+     "pod with sticky bristles"
+    ],
+    [
+     "flower",
+     "white, very fragrant, in long hanging bunches",
+     "pink, scentless, in short dense bunches"
+    ]
+   ]
+  },
+  {
+   "a": "Robinia pseudoacacia",
+   "b": "Robinia hispida",
+   "differences": [
+    [
+     "shape",
+     "oval leaflets",
+     "7-13 broad, often almost round leaflets"
+    ],
+    [
+     "stalk",
+     "smooth, with a pair of spines beside it",
+     "covered with stiff bristles, like the twigs"
+    ],
+    [
+     "fruit",
+     "pod smooth, common",
+     "pod bristly, rarely formed"
+    ],
+    [
+     "flower",
+     "white, 1.5-2 cm, many together",
+     "deep pink, 2-2.5 cm, few together"
+    ],
+    [
+     "habit",
+     "tall tree",
+     "shrub, or a small round tree grafted on a stem"
+    ]
+   ]
+  },
+  {
+   "a": "Robinia pseudoacacia",
+   "b": "Robinia × ambigua",
+   "differences": [
+    [
+     "stalk",
+     "not sticky; strong spines",
+     "slightly sticky; small spines"
+    ],
+    [
+     "flower",
+     "white",
+     "light pink"
+    ]
+   ]
+  },
+  {
+   "a": "Robinia pseudoacacia",
+   "b": "Cladrastis kentukea",
+   "differences": [
+    [
+     "shape",
+     "leaflets facing in pairs, 2.5-4.5 cm",
+     "7-11 leaflets, set alternately, 7-10 cm, the one at the tip largest"
+    ],
+    [
+     "stalk",
+     "spines in pairs beside it",
+     "no spines; swollen base hides the bud"
+    ],
+    [
+     "fruit",
+     "pod 5-10 cm, 1 cm wide",
+     "thin flat pod 6-10 cm, 1-1.3 cm wide"
+    ],
+    [
+     "flower",
+     "in simple hanging bunches of 10-20 cm",
+     "in branched hanging sprays of 20-40 cm"
+    ],
+    [
+     "bark",
+     "brown, deeply furrowed",
+     "grey, smooth like beech"
+    ]
+   ]
+  },
+  {
+   "a": "Robinia viscosa",
+   "b": "Robinia hispida",
+   "differences": [
+    [
+     "shape",
+     "13-25 leaflets",
+     "7-13 leaflets, broad and round"
+    ],
+    [
+     "stalk",
+     "sticky",
+     "stiff bristles"
+    ],
+    [
+     "detail",
+     "short flat hairs below",
+     "almost hairless below when mature"
+    ],
+    [
+     "flower",
+     "about 2 cm, 6-20 in a dense bunch",
+     "2-2.5 cm, 3-11 in a loose cluster"
+    ]
+   ]
+  },
+  {
+   "a": "Robinia viscosa",
+   "b": "Robinia × ambigua",
+   "differences": [
+    [
+     "stalk",
+     "very sticky; spines tiny or missing",
+     "slightly sticky; small spines"
+    ],
+    [
+     "flower",
+     "pink with a yellow blotch, short dense bunches",
+     "light pink"
+    ]
+   ]
+  },
+  {
+   "a": "Robinia pseudoacacia",
+   "b": "Robinia × margaretta",
+   "differences": [
+    [
+     "detail",
+     "leaflets almost hairless below",
+     "leaflets finely hairy below"
+    ],
+    [
+     "fruit",
+     "pod smooth",
+     "pod rough"
+    ],
+    [
+     "flower",
+     "white",
+     "light pink to purple-pink"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "stalk",
+    "Leaf stalks and young twigs smooth or finely downy: neither sticky nor bristly",
+    "2"
+   ],
+   [
+    "stalk",
+    "Leaf stalks and young twigs sticky to the touch, or set with stiff bristles",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "flower",
+    "Flowers white, or pod quite smooth",
+    [
+     "Robinia pseudoacacia"
+    ]
+   ],
+   [
+    "flower",
+    "Flowers pink or lilac, and pod rough or bristly",
+    "4"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "7-13 (rarely 17) broad, almost round leaflets; twigs with stiff bristles",
+    [
+     "Robinia hispida"
+    ]
+   ],
+   [
+    "shape",
+    "13-25 oval leaflets; twigs with sticky glands, no stiff bristles",
+    "5"
+   ]
+  ],
+  "4": [
+   [
+    "flower",
+    "3-11 deep rose-pink flowers in a loose cluster, each 2-2.5 cm",
+    [
+     "Robinia hispida"
+    ]
+   ],
+   [
+    "flower",
+    "Many light pink flowers in a dense bunch, each about 2 cm",
+    [
+     "Robinia × ambigua",
+     "Robinia × margaretta"
+    ]
+   ]
+  ],
+  "5": [
+   [
+    "stalk",
+    "Leaf stalks and twigs strongly sticky, dark red-brown; spines tiny or missing",
+    [
+     "Robinia viscosa"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalks and twigs only faintly sticky; small spines beside the leaves",
+    [
+     "Robinia × ambigua"
+    ]
+   ]
+  ]
+ }
+}

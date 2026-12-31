@@ -1,0 +1,53 @@
+{
+ "genus": "Tara",
+ "note": null,
+ "sources": [
+  {
+   "name": "Agroforestree Database: Caesalpinia spinosa",
+   "url": "https://apps.worldagroforestry.org/treedb/AFTPDFS/Caesalpinia_spinosa.PDF"
+  }
+ ],
+ "species": {
+  "Tara spinosa": {
+   "shape": "Compound, divided twice: 2-3 pairs of side parts, each with about 8 pairs of oblong leaflets, about 2.5 cm long, 1 cm wide",
+   "edge": "Smooth; leaflet tip rounded, base lopsided",
+   "stalk": "Smooth, or with a few short prickles",
+   "detail": "Firm, hairless, with a clear net of veins; evergreen",
+   "fruit": "Pod about 10 cm long, 2.5 cm wide, flat, red, with 4-7 large round seeds",
+   "flower": "Reddish yellow, small, in narrow clusters of 8-12 cm",
+   "bark": "Grey",
+   "other": "Shrub or small tree up to 5 m; branches with hooked prickles",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Tara spinosa",
+   "b": "Gleditsia triacanthos",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "fine, distant teeth"
+    ],
+    [
+     "detail",
+     "firm, evergreen",
+     "thin, shed in autumn"
+    ],
+    [
+     "fruit",
+     "red, about 10 cm",
+     "dark brown, twisted, 20-45 cm"
+    ],
+    [
+     "twig",
+     "small hooked prickles",
+     "long, straight, often three-forked thorns"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "genus": "Styphnolobium",
+ "note": null,
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Sophora japonica",
+   "url": "https://treatment.plazi.org/id/03B0402CFFAAE303F91CFB10D04AF995"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Styphnolobium japonicum",
+   "url": "https://plants.ces.ncsu.edu/plants/styphnolobium-japonicum/"
+  }
+ ],
+ "species": {
+  "Styphnolobium japonicum": {
+   "shape": "Compound, once divided like a feather, 15-25 cm: 7-17 leaflets, one at the tip; leaflets egg-shaped, 2.5-5 cm long, 1.2-2 cm wide",
+   "edge": "Smooth; leaflet tip pointed",
+   "stalk": "Swollen at the base, where it hides the dark bud; never spines beside it",
+   "detail": "Dark, glossy green above; greyish below with fine flat hairs; stays green late into autumn",
+   "fruit": "Pod 5-8 cm, sometimes longer, smooth, green and fleshy, pinched in between the 1-6 seeds like a string of beads",
+   "flower": "Creamy white pea flowers, 1-1.5 cm, in loose upright sprays of 15-30 cm at the twig tips; July to September",
+   "bark": "Grey-brown, with deep furrows and ridges, rather like an ash",
+   "other": "Twigs stay green for several years. Weeping form Pendula, with twisted branches, is common in parks",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Styphnolobium japonicum",
+   "b": "Gleditsia triacanthos",
+   "differences": [
+    [
+     "shape",
+     "7-17 leaflets, always one at the tip; divided once",
+     "14-32 leaflets, none at the tip; some leaves divided twice"
+    ],
+    [
+     "edge",
+     "smooth, tip pointed",
+     "fine, shallow, distant teeth; tip mostly blunt"
+    ],
+    [
+     "fruit",
+     "green, fleshy, like a string of beads, 5-8 cm",
+     "flat, leathery, dark brown, twisted, 20-45 cm"
+    ],
+    [
+     "flower",
+     "creamy sprays in late summer",
+     "tiny, greenish, in late spring"
+    ],
+    [
+     "bark",
+     "furrowed like an ash",
+     "long flat plates; often big thorns"
+    ],
+    [
+     "twig",
+     "green, never thorny",
+     "brown, zigzag, often thorny"
+    ]
+   ]
+  },
+  {
+   "a": "Styphnolobium japonicum",
+   "b": "Maackia amurensis",
+   "differences": [
+    [
+     "shape",
+     "leaflets 2.5-5 cm",
+     "7-11 leaflets, 5-8 cm"
+    ],
+    [
+     "stalk",
+     "base hides the bud",
+     "bud quite visible above it"
+    ],
+    [
+     "detail",
+     "glossy above, greyish with flat hairs below",
+     "dark green above, paler below"
+    ],
+    [
+     "fruit",
+     "fleshy, like a string of beads",
+     "flat, dry, 3.5-7 cm"
+    ],
+    [
+     "flower",
+     "loose, wide sprays",
+     "stiff, dense, upright spikes"
+    ],
+    [
+     "bark",
+     "grey-brown, furrowed",
+     "bronze-brown, peeling"
+    ]
+   ]
+  },
+  {
+   "a": "Styphnolobium japonicum",
+   "b": "Tipuana tipu",
+   "differences": [
+    [
+     "shape",
+     "leaflets pointed",
+     "11 or more leaflets, rounded and often notched at the tip"
+    ],
+    [
+     "fruit",
+     "fleshy, like a string of beads",
+     "one-seeded, with a big flat wing, like a maple key"
+    ],
+    [
+     "flower",
+     "creamy white",
+     "yellow to orange"
+    ],
+    [
+     "place",
+     "streets and parks everywhere",
+     "only in frost-free places round the Mediterranean"
+    ]
+   ]
+  },
+  {
+   "a": "Styphnolobium japonicum",
+   "b": "Fraxinus excelsior",
+   "differences": [
+    [
+     "shape",
+     "leaves one by one along the twig",
+     "leaves in facing pairs"
+    ],
+    [
+     "edge",
+     "leaflets with smooth edges",
+     "leaflets with fine teeth"
+    ],
+    [
+     "fruit",
+     "pod like a string of beads",
+     "bunches of flat winged keys"
+    ],
+    [
+     "bud",
+     "small, hidden by the leaf stalk",
+     "big, black, in facing pairs"
+    ]
+   ]
+  }
+ ]
+}

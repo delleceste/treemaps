@@ -1,0 +1,105 @@
+{
+ "genus": "Paraserianthes",
+ "note": null,
+ "sources": [
+  {
+   "name": "Flora of New South Wales (PlantNET): Paraserianthes lophantha",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Paraserianthes~lophantha"
+  },
+  {
+   "name": "Flora of New Zealand: Paraserianthes lophantha",
+   "url": "https://www.nzflora.info/factsheet/taxon/Paraserianthes-lophantha.html"
+  }
+ ],
+ "species": {
+  "Paraserianthes lophantha": {
+   "shape": "Compound, divided twice like a fern, 15-30 cm: 8-15 pairs of side parts, each with 15-40 pairs of leaflets, 4-10 mm long, 1-4 mm wide",
+   "edge": "Smooth; leaflet lopsided, pointed",
+   "stalk": "3-8 cm, finely hairy, with one clear gland about halfway",
+   "detail": "Midrib close to one edge of the leaflet; evergreen",
+   "fruit": "Pod 8-15 cm long, 1.2-2.5 cm wide, flat, straight, hairless, with a thick rim and black seeds across it",
+   "flower": "Greenish yellow bottlebrushes, 4-8 cm long, often in pairs; winter to spring",
+   "bark": null,
+   "other": "Fast-growing shrub or small tree up to 8 m, from Australia; mild coasts only. Twigs ribbed, finely hairy",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Paraserianthes lophantha",
+   "b": "Acacia mearnsii",
+   "differences": [
+    [
+     "shape",
+     "leaflets 4-10 mm long, 1-4 mm wide",
+     "leaflets 1.5-4 mm long, under 1 mm wide"
+    ],
+    [
+     "stalk",
+     "one big gland halfway",
+     "small glands along the whole leaf axis"
+    ],
+    [
+     "fruit",
+     "1.2-2.5 cm wide",
+     "under 1 cm wide, pinched between the seeds"
+    ],
+    [
+     "flower",
+     "bottlebrushes of 4-8 cm",
+     "sprays of tiny pale yellow balls"
+    ]
+   ]
+  },
+  {
+   "a": "Paraserianthes lophantha",
+   "b": "Acacia dealbata",
+   "differences": [
+    [
+     "shape",
+     "leaflets 4-10 mm long, 1-4 mm wide",
+     "leaflets 2-5 mm long, under 1 mm wide"
+    ],
+    [
+     "detail",
+     "fresh green",
+     "silvery grey-green"
+    ],
+    [
+     "fruit",
+     "1.2-2.5 cm wide",
+     "about 1 cm wide"
+    ],
+    [
+     "flower",
+     "greenish yellow bottlebrushes",
+     "sprays of tiny bright yellow balls"
+    ]
+   ]
+  },
+  {
+   "a": "Paraserianthes lophantha",
+   "b": "Leucaena leucocephala",
+   "differences": [
+    [
+     "shape",
+     "8-15 pairs of side parts",
+     "2-6 pairs of side parts; leaflets 7-15 mm"
+    ],
+    [
+     "fruit",
+     "single or few",
+     "many in a bundle, 8-18 cm"
+    ],
+    [
+     "flower",
+     "bottlebrushes of 4-8 cm",
+     "round creamy balls, 1.5-2 cm"
+    ]
+   ]
+  }
+ ]
+}

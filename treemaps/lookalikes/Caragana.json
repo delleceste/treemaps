@@ -1,0 +1,125 @@
+{
+ "genus": "Caragana",
+ "note": null,
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Caragana arborescens",
+   "url": "https://treatment.plazi.org/id/03B0402CFF43E3EAFEA2F61BD847F40C"
+  }
+ ],
+ "species": {
+  "Caragana arborescens": {
+   "shape": "Compound, once divided, 4-8 cm: 8-14 leaflets in facing pairs, none at the tip; leaflets oval, 1-3.5 cm long, 0.5-1.3 cm wide",
+   "edge": "Smooth; leaflet tip rounded, with a tiny bristle",
+   "stalk": "The leaf axis ends in a small bristle and falls with the leaf; pair of small stiff spines at the base",
+   "detail": "Fresh green, almost hairless when mature; several leaves in a tuft on old twigs",
+   "fruit": "Thin, round pod, 3-6 cm long, 3-5 mm wide, pointed, brown; twists and snaps open in summer",
+   "flower": "Yellow pea flowers, 1.5-2.2 cm, each on its own thin stalk, 2-5 from one tuft; May",
+   "bark": "Olive-green to grey, smooth",
+   "other": "Upright shrub up to 6 m; hedges and shelter belts of northern and eastern Europe",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Caragana decorticans": {
+   "shape": "Compound, once divided, short: 6-12 leaflets in facing pairs, none at the tip; leaflets oval, 0.6-1.5 cm long",
+   "edge": "Smooth; leaflet ends in a small spine",
+   "stalk": "Leaf axis only 1-3 cm, ending in a spine; pair of brown spines of 3-8 mm at the base",
+   "detail": "Finely hairy, with a clear net of veins",
+   "fruit": "Pod 3-4 cm",
+   "flower": "Yellow pea flowers, 2.5 cm, on thin stalks of up to 2 cm; June",
+   "bark": "Greenish",
+   "other": "Rare, in collections; from Afghanistan",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Caragana arborescens",
+   "b": "Caragana decorticans",
+   "differences": [
+    [
+     "shape",
+     "leaflets 1-3.5 cm",
+     "leaflets 0.6-1.5 cm"
+    ],
+    [
+     "edge",
+     "leaflet ends in a soft bristle",
+     "leaflet ends in a small spine"
+    ],
+    [
+     "stalk",
+     "leaf axis 3-8 cm",
+     "leaf axis 1-3 cm, spiny at the end"
+    ],
+    [
+     "detail",
+     "almost hairless",
+     "finely hairy, clear net of veins"
+    ]
+   ]
+  },
+  {
+   "a": "Caragana arborescens",
+   "b": "Robinia pseudoacacia",
+   "differences": [
+    [
+     "shape",
+     "8-14 leaflets, none at the tip",
+     "7-21 leaflets, always one at the tip"
+    ],
+    [
+     "fruit",
+     "thin and round, 3-5 mm wide",
+     "flat, about 1 cm wide"
+    ],
+    [
+     "flower",
+     "yellow, each on its own stalk",
+     "white, in hanging bunches"
+    ],
+    [
+     "bark",
+     "smooth, greenish",
+     "deeply furrowed"
+    ],
+    [
+     "habit",
+     "shrub",
+     "tall tree"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaflets 1-3.5 cm long, on a leaf axis of 3-8 cm",
+    [
+     "Caragana arborescens"
+    ]
+   ],
+   [
+    "shape",
+    "Leaflets 0.6-1.5 cm long, on a leaf axis of only 1-3 cm",
+    [
+     "Caragana decorticans"
+    ]
+   ]
+  ]
+ }
+}

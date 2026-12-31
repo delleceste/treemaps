@@ -1,0 +1,115 @@
+{
+ "genus": "Gymnocladus",
+ "note": null,
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  }
+ ],
+ "species": {
+  "Gymnocladus dioicus": {
+   "shape": "Huge, 30-90 cm, divided twice: 3-7 pairs of side parts, the lowest reduced to single leaflets, the others with 6-14 egg-shaped leaflets, 4-8 cm",
+   "edge": "Smooth; leaflet tip pointed",
+   "stalk": "4-6 cm",
+   "detail": "Pinkish when unfolding; hairy below when young; the leaflets fall first and leave the bare leaf axis on the twig",
+   "fruit": "Pod 15-25 cm long, 4-5 cm wide, thick, heavy, brown, with a few large round seeds; hangs all winter",
+   "flower": "Greenish white, about 1.2 cm, five equal petals, in upright clusters up to 25 cm on female trees, shorter on male ones; June",
+   "bark": null,
+   "other": "Few, very thick, blunt twigs, grey, without thorns: gaunt in winter. Comes into leaf late",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Gymnocladus dioicus",
+   "b": "Koelreuteria paniculata",
+   "differences": [
+    [
+     "shape",
+     "leaf 30-90 cm, twice divided",
+     "leaf up to about 35 cm, once divided, partly twice at the base"
+    ],
+    [
+     "edge",
+     "leaflets with smooth edges",
+     "leaflets deeply and unevenly toothed or lobed"
+    ],
+    [
+     "fruit",
+     "thick, brown, heavy pod",
+     "papery bladder, like a lantern"
+    ],
+    [
+     "flower",
+     "greenish white",
+     "yellow, in big sprays"
+    ]
+   ]
+  },
+  {
+   "a": "Gymnocladus dioicus",
+   "b": "Aralia elata",
+   "differences": [
+    [
+     "shape",
+     "leaflets 4-8 cm",
+     "leaflets up to about 12 cm"
+    ],
+    [
+     "edge",
+     "smooth",
+     "toothed"
+    ],
+    [
+     "stalk",
+     "no prickles",
+     "often with prickles"
+    ],
+    [
+     "fruit",
+     "heavy brown pod",
+     "small black berries"
+    ],
+    [
+     "twig",
+     "thick, not prickly",
+     "thick, set with prickles"
+    ]
+   ]
+  },
+  {
+   "a": "Gymnocladus dioicus",
+   "b": "Juglans nigra",
+   "differences": [
+    [
+     "shape",
+     "divided twice",
+     "divided once, 11-23 leaflets"
+    ],
+    [
+     "edge",
+     "smooth",
+     "finely toothed"
+    ],
+    [
+     "detail",
+     "no special smell",
+     "strong smell when crushed"
+    ],
+    [
+     "fruit",
+     "flat, heavy pod",
+     "round green ball with a nut inside"
+    ]
+   ]
+  }
+ ]
+}

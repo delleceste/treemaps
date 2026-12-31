@@ -1,0 +1,291 @@
+{
+ "genus": "Gleditsia",
+ "note": "In streets and hedges it is almost always G. triacanthos, often without thorns. The three Asian species stand in botanical gardens and are often mislabelled; ripe pods are needed to be sure.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Gleditsia triacanthos",
+   "url": "https://treatment.plazi.org/id/03B0402CFFABE302FEABFB6DD950F89B"
+  },
+  {
+   "name": "Flora of New South Wales (PlantNET): Gleditsia triacanthos",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Gleditsia~triacanthos"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Gleditsia triacanthos",
+   "url": "https://plants.ces.ncsu.edu/plants/gleditsia-triacanthos/"
+  }
+ ],
+ "species": {
+  "Gleditsia triacanthos": {
+   "shape": "Compound, 14-20 cm, divided once (14-32 leaflets, none at the tip) or twice (8-14 side parts) on the same tree; leaflets narrow, 2-3.5 cm, 0.5-1.2 cm wide",
+   "edge": "Fine, shallow, distant teeth; leaflet tip mostly blunt",
+   "stalk": "3-5 cm, finely hairy like the whole leaf axis",
+   "detail": "Leaflets glossy dark green, hairy only on the midrib below; clear yellow in autumn",
+   "fruit": "Pod 20-45 cm long, 2.5-4 cm wide, flat, leathery, dark shining brown, curved and twisted; many seeds; hangs into winter",
+   "flower": "Tiny, greenish, in narrow clusters of 5-10 cm; late spring",
+   "bark": "Dark grey-brown; long, narrow, flat plates with lifting edges",
+   "other": "Trunk and branches with stiff thorns, single or three-forked, 5-10 cm or more; common street forms (inermis, Sunburst) have none and rarely fruit",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "Gleditsia caspica": {
+   "shape": "Compound, 15-25 cm, divided once (12-20 leaflets, none at the tip) or twice (6-8 side parts); leaflets egg-shaped to oval, 2-5 cm, 1-2 cm wide",
+   "edge": "Shallow, rounded teeth; leaflet tip rounded, with a minute bristle",
+   "stalk": "Finely hairy along the upper side, like the tiny leaflet stalks",
+   "detail": "Leaflets shining green, larger and broader than in the honey locust",
+   "fruit": "Pod about 20 cm long, 2.5-3 cm wide, thin, curved like a sabre",
+   "flower": "Green, almost stalkless, crowded in clusters of 5-10 cm",
+   "bark": null,
+   "other": "Trunk extremely thorny: branched, slightly flattened thorns of 15 cm or more. Young twigs green",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Gleditsia sinensis": {
+   "shape": "Compound, 12-18 cm, divided only once: 8-14 (rarely 18) leaflets, none at the tip; leaflets oval to egg-shaped, 3-8 cm",
+   "edge": "Shallow, rounded teeth; leaflet tip blunt or barely pointed",
+   "stalk": "Finely hairy along the groove",
+   "detail": "Dull yellowish green above, with a clear net of veins below",
+   "fruit": "Pod 12-25 cm long, 2-3 cm wide, almost straight, not twisted, thick, with hard woody walls",
+   "flower": "Small, on stalks of 3-5 mm, in slender clusters",
+   "bark": null,
+   "other": "Thorns round in section, stout, often branched. Many trees so labelled in parks are G. caspica",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Gleditsia japonica": {
+   "shape": "Compound, 20-30 cm, divided once (14-24 leaflets, none at the tip) or twice (2-12 side parts); leaflets egg-shaped to narrow, 2-4 cm",
+   "edge": "Smooth, or a few faint, distant teeth; leaflet tip blunt to pointed",
+   "stalk": "Finely hairy along the groove",
+   "detail": "Leaflets glossy above, often uneven on the two sides of the midrib",
+   "fruit": "Pod 20-30 cm long, 2.5-4 cm wide, twisted and blistered",
+   "flower": "Small, short-stalked, in slender clusters",
+   "bark": null,
+   "other": "Young twigs shining purplish brown; thorns slightly flattened, branched, 5-10 cm",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Gleditsia triacanthos",
+   "b": "Albizia julibrissin",
+   "differences": [
+    [
+     "shape",
+     "leaves divided once, or twice into 8-14 parts",
+     "always divided twice, 8-24 side parts, each with 40-60 leaflets"
+    ],
+    [
+     "edge",
+     "leaflets even-sided, finely toothed",
+     "leaflets lopsided: the midrib runs along one edge; no teeth"
+    ],
+    [
+     "fruit",
+     "leathery, brown, twisted, 20-45 cm",
+     "papery, straw-coloured, flat, 10-20 cm"
+    ],
+    [
+     "flower",
+     "tiny, greenish",
+     "pink silky brushes, in summer"
+    ],
+    [
+     "bark",
+     "dark plates, often big thorns",
+     "smooth, light grey-brown; never thorns"
+    ]
+   ]
+  },
+  {
+   "a": "Gleditsia triacanthos",
+   "b": "Gleditsia caspica",
+   "differences": [
+    [
+     "shape",
+     "14-32 narrow leaflets, up to 1.2 cm wide",
+     "12-20 broader leaflets, up to 2 cm wide"
+    ],
+    [
+     "edge",
+     "fine, distant teeth",
+     "shallow, rounded teeth; tip rounded with a bristle"
+    ],
+    [
+     "fruit",
+     "20-45 cm, twisted",
+     "about 20 cm, thin, curved but not twisted"
+    ],
+    [
+     "twig",
+     "brownish",
+     "green when young; trunk more thorny"
+    ]
+   ]
+  },
+  {
+   "a": "Gleditsia triacanthos",
+   "b": "Gleditsia japonica",
+   "differences": [
+    [
+     "shape",
+     "leaf 14-20 cm; leaflets narrow",
+     "leaf 20-30 cm; leaflets egg-shaped, often uneven"
+    ],
+    [
+     "edge",
+     "fine, distant teeth",
+     "smooth or nearly so"
+    ],
+    [
+     "fruit",
+     "leathery, twisted, smooth",
+     "twisted and blistered"
+    ],
+    [
+     "twig",
+     "brownish",
+     "shining purplish brown"
+    ]
+   ]
+  },
+  {
+   "a": "Gleditsia caspica",
+   "b": "Gleditsia sinensis",
+   "differences": [
+    [
+     "shape",
+     "12-20 leaflets; some leaves divided twice",
+     "8-14 leaflets; leaves divided only once"
+    ],
+    [
+     "detail",
+     "shining green",
+     "dull yellowish green, with a clear net of veins below"
+    ],
+    [
+     "fruit",
+     "thin, curved like a sabre",
+     "thick, woody, almost straight"
+    ],
+    [
+     "twig",
+     "thorns slightly flattened",
+     "thorns round in section"
+    ]
+   ]
+  },
+  {
+   "a": "Gleditsia caspica",
+   "b": "Gleditsia japonica",
+   "differences": [
+    [
+     "edge",
+     "shallow rounded teeth",
+     "smooth or nearly so"
+    ],
+    [
+     "fruit",
+     "thin, curved, not twisted",
+     "twisted and blistered"
+    ],
+    [
+     "twig",
+     "green when young",
+     "shining purplish brown"
+    ]
+   ]
+  },
+  {
+   "a": "Gleditsia triacanthos",
+   "b": "Gymnocladus dioicus",
+   "differences": [
+    [
+     "shape",
+     "leaf 14-20 cm; leaflets 1-3.5 cm",
+     "leaf 30-90 cm, always divided twice; leaflets 4-8 cm, egg-shaped"
+    ],
+    [
+     "edge",
+     "fine teeth, tip blunt",
+     "smooth, tip pointed"
+    ],
+    [
+     "fruit",
+     "thin, twisted, 20-45 cm",
+     "thick, heavy, 15-25 cm, 4-5 cm wide"
+    ],
+    [
+     "twig",
+     "slender, often thorny",
+     "very thick, never thorny"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves divided only once, with 8-14 (rarely 18) dull leaflets, most of them 3-8 cm long",
+    [
+     "Gleditsia sinensis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaflets glossy, mostly under 4 cm; some leaves usually divided twice",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaflets narrow, about three times as long as wide, usually more than 20 on leaves divided once",
+    [
+     "Gleditsia triacanthos"
+    ]
+   ],
+   [
+    "shape",
+    "Leaflets egg-shaped to oval, about twice as long as wide, usually 20 or fewer on leaves divided once",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "edge",
+    "Leaflets with shallow, rounded teeth all along the edge; young twigs green",
+    [
+     "Gleditsia caspica"
+    ]
+   ],
+   [
+    "edge",
+    "Leaflets with smooth edges or a few faint teeth; young twigs purplish brown",
+    [
+     "Gleditsia japonica"
+    ]
+   ]
+  ]
+ }
+}

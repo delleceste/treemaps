@@ -1,0 +1,84 @@
+{
+ "genus": "Ceratonia",
+ "note": null,
+ "sources": [
+  {
+   "name": "Flora Europaea, vol. 2: Ceratonia siliqua",
+   "url": "https://treatment.plazi.org/id/03B0402CFFA4E302F92BF102DE7AFDFE"
+  },
+  {
+   "name": "Flora of New South Wales (PlantNET): Ceratonia siliqua",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Ceratonia~siliqua"
+  }
+ ],
+ "species": {
+  "Ceratonia siliqua": {
+   "shape": "Compound, once divided, 4-15 cm: 4-10 (rarely 12) leaflets, none at the tip; leaflets broad oval to almost round, 3-7 cm long, 3-4.5 cm wide",
+   "edge": "Smooth, often a little wavy; leaflet tip rounded or notched",
+   "stalk": "1-4 cm, hairless",
+   "detail": "Thick and leathery, dark shining green above, pale below; evergreen",
+   "fruit": "Pod 10-25 cm long, 1.5-2.5 cm wide, thick, hanging, violet-brown, sweet inside; does not open",
+   "flower": "Tiny, greenish or reddish, without petals, in short clusters directly on old branches; late summer and autumn",
+   "bark": null,
+   "other": "Low, broad, dense tree near the Mediterranean coast, male and female trees separate",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Ceratonia siliqua",
+   "b": "Pistacia terebinthus",
+   "differences": [
+    [
+     "shape",
+     "4-10 leaflets, none at the tip",
+     "3-11 leaflets, one at the tip"
+    ],
+    [
+     "edge",
+     "leaflet tip rounded or notched",
+     "leaflet tip mostly with a small point"
+    ],
+    [
+     "detail",
+     "thick, evergreen; no special smell",
+     "thinner, shed in autumn; smells of resin when crushed"
+    ],
+    [
+     "fruit",
+     "long, thick, brown pod",
+     "clusters of pea-sized berries, red then brown"
+    ]
+   ]
+  },
+  {
+   "a": "Ceratonia siliqua",
+   "b": "Tara spinosa",
+   "differences": [
+    [
+     "shape",
+     "divided once; leaflets 3-7 cm",
+     "divided twice; leaflets about 2.5 cm"
+    ],
+    [
+     "fruit",
+     "violet-brown, 10-25 cm",
+     "red, flat, about 10 cm"
+    ],
+    [
+     "flower",
+     "tiny, on old branches",
+     "reddish yellow, in clusters of 8-12 cm"
+    ],
+    [
+     "twig",
+     "no prickles",
+     "with hooked prickles"
+    ]
+   ]
+  }
+ ]
+}

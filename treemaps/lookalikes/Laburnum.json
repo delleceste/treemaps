@@ -1,0 +1,205 @@
+{
+ "genus": "Laburnum",
+ "note": "Young leaves and ripe pods tell the two wild species apart. In gardens the hybrid L. × watereri is very common and stands between them: without pods the name often stays open.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Laburnum anagyroides",
+   "url": "https://treatment.plazi.org/id/03B0402CFFA9E300FEC1FB43DEBAF857"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Laburnum alpinum",
+   "url": "https://treatment.plazi.org/id/03B0402CFFA9E300FEC0F7C2D8E7F678"
+  }
+ ],
+ "species": {
+  "Laburnum anagyroides": {
+   "shape": "Three leaflets, like clover; leaflets oval, 3-8 cm long",
+   "edge": "Smooth; leaflet tip usually blunt, with a tiny point",
+   "stalk": "2-7 cm, with flat silky hairs",
+   "detail": "Grey-green; silky below with flat-lying hairs, above all when young",
+   "fruit": "Pod 4-6 cm, silky when young; upper seam thick, but without a wing; seeds black",
+   "flower": "Golden yellow, about 2 cm, in rather loose hanging bunches of 10-30 cm with silky stalks; May",
+   "bark": null,
+   "other": "Young twigs grey-green, with flat silky hairs. Very poisonous, above all the seeds",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Laburnum alpinum": {
+   "shape": "Three leaflets, like clover; leaflets longish oval, 3-8 cm, up to 10 cm",
+   "edge": "Smooth, fringed with fine hairs; leaflet tip more or less pointed",
+   "stalk": "2.5-5 cm, hairless or nearly",
+   "detail": "Fresh green, lighter below; hairless or with a few scattered hairs",
+   "fruit": "Pod 4-7 cm, hairless; upper seam drawn out into a thin, knife-like wing of 1-2 mm; seeds brown",
+   "flower": "Yellow, 1.5-2 cm, in slender hanging bunches of 15-40 cm; two to three weeks later, in June",
+   "bark": null,
+   "other": "Young twigs green, soon hairless. Mountain woods. Very poisonous, above all the seeds",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Laburnum × watereri": {
+   "shape": "Three leaflets, like clover",
+   "edge": "Smooth, no teeth",
+   "stalk": null,
+   "detail": "Leaflets thinly hairy below, between the two parents",
+   "fruit": "Few pods or none; narrow wing along the upper seam, a few flat hairs, few seeds",
+   "flower": "Yellow, in very long, slender hanging bunches, thinly hairy",
+   "bark": null,
+   "other": "Garden hybrid of the other two, usually sold as Vossii; the usual laburnum of modern gardens and arches. Poisonous",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Laburnum anagyroides",
+   "b": "Laburnum alpinum",
+   "differences": [
+    [
+     "edge",
+     "leaflet tip mostly blunt",
+     "leaflet tip more pointed, edge fringed with fine hairs"
+    ],
+    [
+     "stalk",
+     "silky",
+     "hairless or nearly"
+    ],
+    [
+     "detail",
+     "grey-green, silky below",
+     "fresh green on both sides, almost hairless"
+    ],
+    [
+     "fruit",
+     "silky when young; seam thick, no wing; seeds black",
+     "hairless; seam with a thin wing of 1-2 mm; seeds brown"
+    ],
+    [
+     "flower",
+     "bunches 10-30 cm, silky stalk; May",
+     "slender bunches 15-40 cm, almost hairless stalk; June"
+    ],
+    [
+     "twig",
+     "grey-green, silky",
+     "green, soon hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Laburnum anagyroides",
+   "b": "Laburnum × watereri",
+   "differences": [
+    [
+     "detail",
+     "silky below when young",
+     "only thinly hairy below"
+    ],
+    [
+     "fruit",
+     "many pods; seam without a wing",
+     "few pods or none; narrow wing on the seam"
+    ],
+    [
+     "flower",
+     "rather loose bunches of 10-30 cm",
+     "very long, slender bunches"
+    ]
+   ]
+  },
+  {
+   "a": "Laburnum alpinum",
+   "b": "Laburnum × watereri",
+   "differences": [
+    [
+     "detail",
+     "almost hairless below",
+     "thinly hairy below"
+    ],
+    [
+     "fruit",
+     "many hairless pods; wing 1-2 mm",
+     "few pods or none, with some flat hairs; narrow wing"
+    ],
+    [
+     "place",
+     "also wild in mountain woods",
+     "planted only"
+    ]
+   ]
+  },
+  {
+   "a": "Laburnum anagyroides",
+   "b": "Anagyris foetida",
+   "differences": [
+    [
+     "detail",
+     "leaves fall in autumn; no bad smell",
+     "foul smell when crushed; leaves out in winter, shed in summer"
+    ],
+    [
+     "fruit",
+     "4-6 cm, narrow",
+     "10-20 cm, 1.5-2 cm wide, curved"
+    ],
+    [
+     "flower",
+     "long hanging bunches, late spring",
+     "short clusters in winter, top petal much shorter, often with a dark spot"
+    ],
+    [
+     "place",
+     "mountains and gardens",
+     "dry places near the Mediterranean"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaflets grey-green, silky below with flat-lying hairs; young twigs silky",
+    [
+     "Laburnum anagyroides"
+    ]
+   ],
+   [
+    "detail",
+    "Leaflets green below, hairless or with few hairs",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "fruit",
+    "Many hairless pods, with a thin wing of 1-2 mm along the upper seam",
+    [
+     "Laburnum alpinum"
+    ]
+   ],
+   [
+    "fruit",
+    "Few pods or none; those with a very narrow wing and some flat hairs",
+    [
+     "Laburnum × watereri"
+    ]
+   ]
+  ]
+ }
+}

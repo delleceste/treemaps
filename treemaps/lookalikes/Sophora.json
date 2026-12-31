@@ -1,0 +1,140 @@
+{
+ "genus": "Sophora",
+ "note": "Look at adult branches: young plants of S. microphylla carry only a few tiny round leaflets. The pagoda tree, once Sophora japonica, is now Styphnolobium japonicum.",
+ "sources": [
+  {
+   "name": "Flora of New Zealand: Sophora tetraptera",
+   "url": "https://www.nzflora.info/factsheet/taxon/Sophora-tetraptera.html"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Flora of New Zealand: Sophora microphylla",
+   "url": "https://www.nzflora.info/factsheet/taxon/Sophora-microphylla.html"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Sophora tetraptera": {
+   "shape": "Compound, once divided, up to 15 cm or more: about 21-41 leaflets, one at the tip; leaflets oval to oblong, 1.5-3.5 cm long, 5-8 mm wide",
+   "edge": "Smooth",
+   "stalk": null,
+   "detail": "Silky with flat hairs above and below",
+   "fruit": "Pod up to 20 cm, with four broad wings, pinched between the seeds",
+   "flower": "Golden yellow, up to 5 cm, almost tubular, hanging, 4-10 together; spring",
+   "bark": null,
+   "other": "Tree up to 12 m; young plants are not a tangle of twigs",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Sophora microphylla": {
+   "shape": "Compound, once divided, up to 15 cm: 30-50 tiny leaflets, set apart from each other; leaflets oval to round, 0.5-1.2 cm long, 2-6 mm wide",
+   "edge": "Smooth; leaflet tip rounded or notched",
+   "stalk": null,
+   "detail": "Light green, thinly to moderately covered with flat hairs",
+   "fruit": "Pod with four wings, pinched between the seeds",
+   "flower": "Yellow, 2-5 cm, almost tubular, hanging, up to 7 together; spring",
+   "bark": null,
+   "other": "Tree; young plants are a tangle of zigzag, yellow-brown twigs with a few tiny round leaflets",
+   "from": [
+    2
+   ]
+  },
+  "Sophora davidii": {
+   "shape": "Compound, once divided, only 2-6 cm: 13-19 oval leaflets, one at the tip, 0.6-1 cm long",
+   "edge": "Smooth; leaflet tip blunt, with a tiny bristle",
+   "stalk": null,
+   "detail": "Silky below or almost hairless",
+   "fruit": "Pod 5-6 cm, with 1-4 seeds and a long beak, almost hairless",
+   "flower": "Blue-violet to whitish pea flowers, 1.5-2 cm, 6-12 on short twigs; calyx violet; June",
+   "bark": null,
+   "other": "Spreading, thorny shrub up to 2.5 m",
+   "from": [
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Sophora tetraptera",
+   "b": "Sophora microphylla",
+   "differences": [
+    [
+     "shape",
+     "leaflets 1.5-3.5 cm long",
+     "leaflets 0.5-1.2 cm long, set apart"
+    ],
+    [
+     "detail",
+     "silky above and below",
+     "thinly hairy, light green"
+    ],
+    [
+     "flower",
+     "up to 5 cm, 4-10 together",
+     "2-5 cm, up to 7 together"
+    ],
+    [
+     "habit",
+     "young plants grow straight",
+     "young plants form a tangle of zigzag twigs"
+    ]
+   ]
+  },
+  {
+   "a": "Sophora davidii",
+   "b": "Caragana decorticans",
+   "differences": [
+    [
+     "shape",
+     "13-19 leaflets, one at the tip",
+     "6-12 leaflets, none at the tip"
+    ],
+    [
+     "flower",
+     "blue-violet to whitish",
+     "yellow"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaf only 2-6 cm long, with 13-19 leaflets; twigs end in thorns",
+    [
+     "Sophora davidii"
+    ]
+   ],
+   [
+    "shape",
+    "Adult leaf up to 15 cm long, with more than 20 leaflets; no thorns",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaflets 1.5-3.5 cm long, silky on both sides",
+    [
+     "Sophora tetraptera"
+    ]
+   ],
+   [
+    "shape",
+    "Leaflets 0.5-1.2 cm long, set apart from each other",
+    [
+     "Sophora microphylla"
+    ]
+   ]
+  ]
+ }
+}

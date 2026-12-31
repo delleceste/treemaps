@@ -1,0 +1,130 @@
+{
+ "genus": "Maackia",
+ "note": null,
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Maackia amurensis",
+   "url": "https://plants.ces.ncsu.edu/plants/maackia-amurensis/"
+  }
+ ],
+ "species": {
+  "Maackia amurensis": {
+   "shape": "Compound, once divided, 20-30 cm: 7-11 egg-shaped leaflets in facing pairs plus one at the tip, 4-8 cm",
+   "edge": "Smooth; leaflet tip blunt or shortly pointed",
+   "stalk": "Slightly swollen at the base, but the bud stays visible above it",
+   "detail": "Dark green above, paler below; hairless, or finely hairy below in the Japanese form; no autumn colour",
+   "fruit": "Pod 3.5-7.5 cm long, about 1 cm wide, flat, slightly winged along the seam",
+   "flower": "Dull white pea flowers, under 1 cm, crowded in stiff upright spikes of 10-20 cm; July and August",
+   "bark": "Bronze to light brown, peeling",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Maackia hupehensis": {
+   "shape": "Compound, once divided: 11-13 egg-shaped to oval leaflets in facing pairs plus one at the tip, 2-6 cm",
+   "edge": "Smooth; leaflet tip blunt",
+   "stalk": null,
+   "detail": "Leaflets hairy below",
+   "fruit": null,
+   "flower": "White pea flowers, about 1 cm, in dense upright spikes; summer",
+   "bark": null,
+   "other": "Rare, in collections; older books call it M. chinensis",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Maackia amurensis",
+   "b": "Maackia hupehensis",
+   "differences": [
+    [
+     "shape",
+     "7-11 leaflets, 4-8 cm",
+     "11-13 leaflets, 2-6 cm"
+    ],
+    [
+     "detail",
+     "mostly hairless below",
+     "hairy below"
+    ]
+   ]
+  },
+  {
+   "a": "Maackia hupehensis",
+   "b": "Styphnolobium japonicum",
+   "differences": [
+    [
+     "edge",
+     "leaflet tip blunt",
+     "leaflet tip pointed"
+    ],
+    [
+     "stalk",
+     "bud visible above it",
+     "base hides the bud"
+    ],
+    [
+     "flower",
+     "dense upright spikes",
+     "loose, wide sprays"
+    ]
+   ]
+  },
+  {
+   "a": "Maackia amurensis",
+   "b": "Robinia pseudoacacia",
+   "differences": [
+    [
+     "shape",
+     "7-11 leaflets, 4-8 cm",
+     "7-21 leaflets, 2.5-4.5 cm"
+    ],
+    [
+     "stalk",
+     "bud visible above it; no spines",
+     "base hides the bud; often a pair of spines"
+    ],
+    [
+     "flower",
+     "dull white, stiff upright spikes, summer",
+     "white, hanging bunches, late spring"
+    ],
+    [
+     "bark",
+     "peeling",
+     "deeply furrowed"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "7-11 leaflets, most of them 5-8 cm long",
+    [
+     "Maackia amurensis"
+    ]
+   ],
+   [
+    "shape",
+    "11-13 leaflets, 2-6 cm long, hairy below",
+    [
+     "Maackia hupehensis"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "genus": "Senna",
+ "note": "Garden sennas are often sold under wrong names, above all S. corymbosa and S. × floribunda. Look for the tiny raised glands between the leaflets. The entries for S. × floribunda and S. alexandrina were not checked against a flora.",
+ "sources": [
+  {
+   "name": "Atlas of Florida Plants: key to Senna",
+   "url": "https://florida.plantatlas.usf.edu/genus/1122"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Senna marilandica",
+   "url": "https://plants.ces.ncsu.edu/plants/senna-marilandica/"
+  },
+  {
+   "name": "Flora of New South Wales (PlantNET): Senna didymobotrya",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Senna~didymobotrya"
+  }
+ ],
+ "species": {
+  "Senna corymbosa": {
+   "shape": "Compound, once divided: only 2-3 pairs of narrow leaflets, none at the tip",
+   "edge": "Smooth; leaflet tip mostly pointed, widest near the middle or below",
+   "stalk": null,
+   "detail": "One small peg-like gland between the lowest two leaflets",
+   "fruit": "Round pod, straight or slightly curved",
+   "flower": "Bright yellow, open, five petals, in clusters near the twig tips; summer to autumn",
+   "bark": null,
+   "other": "Garden shrub of mild places, from South America",
+   "from": [
+    0
+   ]
+  },
+  "Senna marilandica": {
+   "shape": "Compound, once divided: 6-8 (up to 12) pairs of oval leaflets, none at the tip; leaflets 1-3 cm wide",
+   "edge": "Smooth",
+   "stalk": "One round gland, about 1 mm, near its base",
+   "detail": "Dull green above, much paler below",
+   "fruit": "Flat pod, about 10 cm long, 1.2 cm wide, dark brown, with 10-18 sections",
+   "flower": "Butter yellow, open, turning paler, with dark brown stamens, in clusters; mid to late summer",
+   "bark": null,
+   "other": "Not a real tree: a tall plant of 1-2 m, woody at most at the base",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Senna didymobotrya": {
+   "shape": "Compound, once divided, 12-35 cm: 7-18 pairs of oblong leaflets, none at the tip; the largest 1.5-6 cm long, 0.6-2 cm wide",
+   "edge": "Smooth; leaflet tip rounded, with a tiny bristle",
+   "stalk": "2-8 cm, without glands",
+   "detail": "Hairy below; strong smell when rubbed",
+   "fruit": "Flat pod, 7-10 cm long, 1.5-2 cm wide, sunken between the seeds",
+   "flower": "Yellow, in stiff upright spikes of 10-40 cm, black-brown at the tip from the scales round the buds",
+   "bark": null,
+   "other": "Spreading shrub of 2-3 m",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Senna × floribunda": {
+   "shape": "Compound, once divided: about 4-6 pairs of narrow oval leaflets, none at the tip",
+   "edge": "Smooth; leaflet tip long-pointed",
+   "stalk": null,
+   "detail": "Small glands between the lower pairs of leaflets",
+   "fruit": "Round pod",
+   "flower": "Golden yellow, open, in rich clusters; summer to autumn",
+   "bark": null,
+   "other": "Garden hybrid, often sold as Senna or Cassia corymbosa",
+   "from": []
+  },
+  "Senna alexandrina": {
+   "shape": "Compound, once divided: about 4-8 pairs of narrow leaflets, none at the tip",
+   "edge": "Smooth; leaflet tip pointed",
+   "stalk": "Without glands",
+   "detail": "Greyish green, stiff",
+   "fruit": "Pod flat, broad and papery, only two or three times as long as wide",
+   "flower": "Yellow, open, in upright clusters",
+   "bark": null,
+   "other": "Low shrub of hot, dry countries, grown for senna tea; rarely outdoors in Europe",
+   "from": []
+  }
+ },
+ "similar": [
+  {
+   "a": "Senna corymbosa",
+   "b": "Senna × floribunda",
+   "differences": [
+    [
+     "shape",
+     "2-3 pairs of leaflets",
+     "about 4-6 pairs of leaflets"
+    ],
+    [
+     "detail",
+     "one gland, between the lowest pair",
+     "glands between several of the lower pairs"
+    ]
+   ]
+  },
+  {
+   "a": "Senna corymbosa",
+   "b": "Senna didymobotrya",
+   "differences": [
+    [
+     "shape",
+     "2-3 pairs of leaflets",
+     "7-18 pairs of leaflets"
+    ],
+    [
+     "edge",
+     "leaflet tip mostly pointed",
+     "leaflet tip rounded with a tiny bristle"
+    ],
+    [
+     "detail",
+     "one gland between the lowest pair",
+     "no glands"
+    ],
+    [
+     "flower",
+     "loose clusters",
+     "stiff spikes, black-brown at the tip"
+    ]
+   ]
+  },
+  {
+   "a": "Senna didymobotrya",
+   "b": "Senna marilandica",
+   "differences": [
+    [
+     "stalk",
+     "no glands",
+     "one round gland near the base"
+    ],
+    [
+     "detail",
+     "hairy below",
+     "much paler below"
+    ],
+    [
+     "flower",
+     "stiff upright spikes of 10-40 cm",
+     "loose clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Senna didymobotrya",
+   "b": "Robinia pseudoacacia",
+   "differences": [
+    [
+     "shape",
+     "7-18 pairs of leaflets, none at the tip",
+     "7-21 leaflets, one at the tip"
+    ],
+    [
+     "flower",
+     "yellow, open",
+     "white pea flowers"
+    ],
+    [
+     "twig",
+     "no spines",
+     "often pairs of spines"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Only 2-3 pairs of leaflets",
+    [
+     "Senna corymbosa"
+    ]
+   ],
+   [
+    "shape",
+    "4 or more pairs of leaflets",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "No small raised gland on the leaf stalk or between the leaflets",
+    "3"
+   ],
+   [
+    "detail",
+    "One or more small raised glands on the leaf stalk or between the lower leaflets",
+    "4"
+   ]
+  ],
+  "3": [
+   [
+    "edge",
+    "Leaflets rounded at the tip, with a tiny bristle; flower spikes black-brown at the tip",
+    [
+     "Senna didymobotrya"
+    ]
+   ],
+   [
+    "edge",
+    "Leaflets narrow, tapering to a point, grey-green; pod broad, flat and papery",
+    [
+     "Senna alexandrina"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "stalk",
+    "One round gland near the base of the leaf stalk; leaflets much paler below",
+    [
+     "Senna marilandica"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk itself without a gland; glands sit between the lower pairs of leaflets",
+    [
+     "Senna × floribunda"
+    ]
+   ]
+  ]
+ }
+}
