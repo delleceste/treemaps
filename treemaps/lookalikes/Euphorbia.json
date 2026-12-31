@@ -1,0 +1,141 @@
+{
+ "genus": "Euphorbia",
+ "note": "All these spurges have a white milky sap that burns skin and can blind: do not break them. Euphorbia ingens and Euphorbia candelabrum are close relatives; without a specialist they cannot be told apart, and park labels are unsure.",
+ "sources": [
+  {
+   "name": "Flora of Zimbabwe: Euphorbia ingens",
+   "url": "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=136070"
+  },
+  {
+   "name": "Flora of Zimbabwe: Euphorbia tirucalli",
+   "url": "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=136400"
+  }
+ ],
+ "species": {
+  "Euphorbia ingens": {
+   "shape": "No real leaves: thick upright green branches with usually 4 wing-like ribs, waisted at intervals",
+   "edge": "Ribs wavy; spines in pairs, very short, often missing on old branches",
+   "stalk": null,
+   "detail": "Dark green, thick and fleshy; white milky sap, poisonous, burns skin and eyes",
+   "fruit": "Small round capsule with three faint lobes",
+   "flower": "Tiny, yellow, on the ribs near the branch tips",
+   "bark": "Short grey trunk, no spines when old",
+   "other": "Tree up to 10 m with one trunk. Euphorbia canariensis is a clump of columns rising from the ground, with short dark hooked spines",
+   "from": [
+    0
+   ]
+  },
+  "Euphorbia virosa": {
+   "shape": "No real leaves: upright or spreading branches with 5-8 ribs, waisted into short segments",
+   "edge": "Ribs with strong paired spines standing on one continuous horny strip",
+   "stalk": null,
+   "detail": "Blue-green to grey-green; white milky sap, very poisonous",
+   "fruit": null,
+   "flower": "Tiny, yellow-green, on the ribs near the branch tips",
+   "bark": "Only a very short twisted trunk",
+   "other": "Bush, 1-3 m, branching from the foot; from Namibia and the Cape",
+   "from": []
+  },
+  "Euphorbia tirucalli": {
+   "shape": "Almost leafless: bunches of smooth, round, pencil-like twigs about 7 mm thick; tiny narrow leaves only on new growth, soon falling",
+   "edge": "Leaves smooth-edged; no spines at all",
+   "stalk": "None",
+   "detail": "Twigs green with fine whitish lines, brittle; white milky sap, poisonous, burns skin and eyes",
+   "fruit": "Round capsule about 8 mm, on a hairy stalk",
+   "flower": "Tiny, yellow, crowded at the twig ends; plants usually male or female",
+   "bark": "Brown-grey, on old plants a real trunk",
+   "other": "Bush up to 5 m, or a small tree up to 12 m; orange-red twigs in the garden form 'Sticks on Fire'",
+   "from": [
+    1
+   ]
+  },
+  "Euphorbia candelabrum": {
+   "shape": "No real leaves: thick upright green branches with 3-5 wing-like ribs, waisted at intervals",
+   "edge": "Ribs wavy; spines in pairs, short",
+   "stalk": null,
+   "detail": "Green, fleshy; white milky sap, poisonous, burns skin and eyes",
+   "fruit": "Small capsule with three lobes",
+   "flower": "Tiny, yellow, on the ribs near the branch tips",
+   "bark": "Thick grey trunk",
+   "other": "Tree with a candelabra crown; very close to Euphorbia ingens",
+   "from": []
+  }
+ },
+ "similar": [
+  {
+   "a": "Euphorbia ingens",
+   "b": "Cereus jamacaru",
+   "differences": [
+    [
+     "edge",
+     "spines tiny, in pairs",
+     "clusters of 5-10 sharp spines"
+    ],
+    [
+     "detail",
+     "white milky sap",
+     "clear watery sap; stems more blue-green"
+    ],
+    [
+     "flower",
+     "tiny, yellow",
+     "huge, white, at night"
+    ]
+   ]
+  },
+  {
+   "a": "Euphorbia ingens",
+   "b": "Euphorbia virosa",
+   "differences": [
+    [
+     "shape",
+     "usually 4 ribs",
+     "5-8 ribs"
+    ],
+    [
+     "edge",
+     "spines tiny or missing",
+     "strong paired spines on a continuous horny strip"
+    ],
+    [
+     "habit",
+     "tree with one trunk",
+     "bush branching from the foot, 1-3 m"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Twigs round, smooth, pencil-thin, without ribs or spines",
+    [
+     "Euphorbia tirucalli"
+    ]
+   ],
+   [
+    "shape",
+    "Branches thick, with 3-8 ribs",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "5-8 ribs with strong paired spines on one continuous horny strip; bush branching from the foot",
+    [
+     "Euphorbia virosa"
+    ]
+   ],
+   [
+    "shape",
+    "3-5 wing-like ribs with very short spines; tree with a trunk",
+    [
+     "Euphorbia ingens",
+     "Euphorbia candelabrum"
+    ]
+   ]
+  ]
+ }
+}

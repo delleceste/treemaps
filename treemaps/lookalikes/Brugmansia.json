@@ -1,0 +1,167 @@
+{
+ "genus": "Brugmansia",
+ "note": "Leaves hardly help here: look at the calyx, the green sheath around the base of the flower. Most garden angel's trumpets are crosses, and labels are often wrong. All parts are very poisonous.",
+ "sources": [
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 2: Datura (with Brugmansia)",
+   "url": "https://archive.org/details/standardcycloped02bailrich"
+  }
+ ],
+ "species": {
+  "Brugmansia suaveolens": {
+   "shape": "Simple, oval to oblong, 15-30 cm × 6-10 cm",
+   "edge": "Smooth, no teeth",
+   "stalk": "Several cm long",
+   "detail": "Almost hairless; base often lopsided; smells unpleasant when rubbed",
+   "fruit": "Long narrow green spindle, 10-20 cm, seldom formed in Europe",
+   "flower": "White to pink trumpet, 20-30 cm, half hanging, rim with 5 short points; calyx with 5 small teeth; anthers stuck together",
+   "bark": "Pale brown, slightly corky",
+   "other": "Shrub or small tree, 2-5 m",
+   "from": [
+    0
+   ]
+  },
+  "Brugmansia arborea": {
+   "shape": "Simple, oval to lance-shaped, 10-20 cm, often in pairs, one a third shorter than the other",
+   "edge": "Smooth on grown plants; young plants may have coarse teeth",
+   "stalk": "2.5 cm or more",
+   "detail": "Softly downy on both sides",
+   "fruit": "Thick egg-shaped green fruit, about 6 cm",
+   "flower": "White, only 12-17 cm long, hanging, musk-scented, rim with 5 very long tails; calyx slit down one side to a long point; anthers free",
+   "bark": null,
+   "other": "Shrub, 2-4 m; the smallest flowers of the group; rare, and the name is often used for other species",
+   "from": [
+    0
+   ]
+  },
+  "Brugmansia × candida": {
+   "shape": "Simple, oval to elliptic, 15-40 cm",
+   "edge": "Smooth, or with some coarse teeth on young growth",
+   "stalk": "Several cm long",
+   "detail": "Finely downy at least when young",
+   "fruit": "Narrow spindle, seldom formed",
+   "flower": "White, pink or yellowish trumpet, 20-30 cm, hanging straight down, often double, rim with long tails bent back; calyx slit on one side; anthers free",
+   "bark": null,
+   "other": "Garden cross of Brugmansia aurea and Brugmansia versicolor, 2-5 m",
+   "from": []
+  },
+  "Brugmansia aurea": {
+   "shape": "Simple, oval, 10-30 cm",
+   "edge": "Smooth, or coarsely toothed on young plants",
+   "stalk": "Several cm long",
+   "detail": "Almost hairless to finely downy",
+   "fruit": "Smooth, egg-shaped to oblong, green",
+   "flower": "Yellow, golden or white trumpet, 15-25 cm, nodding to hanging, rim wide with long tails bent back; calyx with 2-5 teeth; anthers free",
+   "bark": null,
+   "other": "Shrub or small tree, up to 5 m or more; from the Andes",
+   "from": []
+  }
+ },
+ "similar": [
+  {
+   "a": "Brugmansia suaveolens",
+   "b": "Brugmansia × candida",
+   "differences": [
+    [
+     "detail",
+     "almost hairless",
+     "finely downy at least when young"
+    ],
+    [
+     "flower",
+     "half hanging; short points on the rim; calyx with 5 teeth",
+     "hanging straight down; long bent tails; calyx slit on one side"
+    ]
+   ]
+  },
+  {
+   "a": "Brugmansia arborea",
+   "b": "Brugmansia × candida",
+   "differences": [
+    [
+     "flower",
+     "only 12-17 cm long, always white",
+     "20-30 cm long, white, pink or yellowish, often double"
+    ]
+   ]
+  },
+  {
+   "a": "Brugmansia × candida",
+   "b": "Brugmansia aurea",
+   "differences": [
+    [
+     "flower",
+     "calyx slit on one side; mostly white or pink, 20-30 cm",
+     "calyx with 2-5 teeth; yellow or white, 15-25 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Brugmansia suaveolens",
+   "b": "Brugmansia arborea",
+   "differences": [
+    [
+     "shape",
+     "15-30 cm long, almost hairless",
+     "10-20 cm long, downy"
+    ],
+    [
+     "fruit",
+     "long narrow spindle",
+     "thick, egg-shaped"
+    ],
+    [
+     "flower",
+     "20-30 cm, short points on the rim, calyx with 5 teeth",
+     "12-17 cm, very long tails on the rim, calyx slit on one side"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "flower",
+    "Calyx slit down one side, like a sheath with one long point",
+    "2"
+   ],
+   [
+    "flower",
+    "Calyx ends in 2-5 teeth",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "flower",
+    "Trumpet only 12-17 cm long, always white",
+    [
+     "Brugmansia arborea"
+    ]
+   ],
+   [
+    "flower",
+    "Trumpet 20-30 cm long, white, pink or yellowish, often double",
+    [
+     "Brugmansia × candida"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "flower",
+    "Rim with 5 short points; anthers stuck together in a tube; flower white to pink",
+    [
+     "Brugmansia suaveolens"
+    ]
+   ],
+   [
+    "flower",
+    "Rim with long tails bent back; anthers free; flower yellow, golden or white",
+    [
+     "Brugmansia aurea"
+    ]
+   ]
+  ]
+ }
+}

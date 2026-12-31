@@ -1,0 +1,374 @@
+{
+ "genus": "Opuntia",
+ "note": "Prickly pears vary and cross, for instance Opuntia ficus-indica with robusta and with tomentosa. Whether Opuntia maxima is a species of its own is disputed, so the two end together here. Here 'shape' describes the pads and 'edge' the spines.",
+ "sources": [
+  {
+   "name": "Verloove et al. 2018, Haseltonia 25: key to the opuntioid cacti of the Canary Islands",
+   "url": "https://descargas.grancanaria.com/jardincanario/documentosweb/publicaciones-herbario/2018.%20Verloove%20et%20al%20New%20Cactus%20Records,%20Haseltonia-25.pdf"
+  },
+  {
+   "name": "Britton & Rose, The Cactaceae, vol. 1 (1919-1920)",
+   "url": "https://archive.org/details/cactaceaedescrip01brit"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Opuntia ficus-indica",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Opuntia~ficus-indica"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Opuntia monacantha",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Opuntia~monacantha"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Opuntia robusta",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Opuntia~robusta"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Opuntia elatior",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Opuntia~elatior"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Opuntia tomentosa",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Opuntia~tomentosa"
+  },
+  {
+   "name": "Verloove et al. 2020, Mediterranean Botany 41: Opuntia with hairy or many-spined pads in Spain",
+   "url": "https://revistas.ucm.es/index.php/MBOT/article/view/62978"
+  }
+ ],
+ "species": {
+  "Opuntia ficus-indica": {
+   "shape": "Flat pads, egg-shaped to oblong, clearly longer than wide, 30-50 cm × 10-20 cm, thick",
+   "edge": "Spines none, or 1-2, seldom more, at a point, white, up to 2 cm; tiny yellow bristles that soon fall",
+   "stalk": null,
+   "detail": "Pads dull green to slightly blue-green with a waxy bloom, hairless",
+   "fruit": "Prickly pear 5-9 cm long, egg-shaped with a hollow top, red, orange or yellow, sweet",
+   "flower": "Bright yellow, sometimes orange, 7-10 cm across",
+   "bark": "Old plants have a woody, grey-brown trunk",
+   "other": "Up to 5 m, bushy or tree-like",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Opuntia maxima": {
+   "shape": "Flat pads, spoon-shaped to oblong, clearly longer than wide, 35 cm or more × 10-12 cm, wedge-shaped at the base",
+   "edge": "Spines none, or 1-2 at a point in the original description, short and white; tiny yellow to brown bristles",
+   "stalk": null,
+   "detail": "Pads pale green, hairless, points small and far apart",
+   "fruit": "Long, 7-8 cm, with many large tufts of bristles",
+   "flower": "Orange-red, about 8 cm across",
+   "bark": null,
+   "other": "Many botanists see in it only a form of Opuntia ficus-indica; in Spain the name is mostly given to the spiny plants",
+   "from": [
+    1
+   ]
+  },
+  "Opuntia monacantha": {
+   "shape": "Flat pads, oblong to egg-shaped, narrow at the base, 12-30 cm long, thin; the upper ones often hang",
+   "edge": "Spines 1-2 at a point, 1-4 cm, whitish or yellowish to red-brown; many more on the trunk",
+   "stalk": null,
+   "detail": "Pads glossy light green, thin, without a waxy bloom, hairless",
+   "fruit": "Pear-shaped, 5-7 cm long, red-purple; often stays green for long and sprouts new pads",
+   "flower": "Yellow, the outer petals often striped with red, 3-6 cm or more across",
+   "bark": "A clear trunk, very spiny",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Opuntia robusta": {
+   "shape": "Flat pads, almost round, 20-30 cm or more across, very thick and heavy",
+   "edge": "Spines none, or up to 12 at a point, white with a brown or yellowish base, up to 5 cm",
+   "stalk": null,
+   "detail": "Pads strikingly blue-grey, with a thick waxy bloom, hairless",
+   "fruit": "Round to egg-shaped, 7-9 cm, deep red to purple",
+   "flower": "Yellow, about 5 cm across",
+   "bark": null,
+   "other": "Usually 1-2 m, seldom up to 4-5 m",
+   "from": [
+    0,
+    1,
+    4
+   ]
+  },
+  "Opuntia elatior": {
+   "shape": "Flat pads, egg-shaped to almost round, 10-20 cm, seldom 40 cm long",
+   "edge": "Spines 2-8 at a point, thin and round, mostly 2-4 cm, dark brown with age",
+   "stalk": null,
+   "detail": "Pads bright to olive green, without a waxy bloom, hairless",
+   "fruit": "Egg-shaped with a flat top, reddish, flesh dark red",
+   "flower": "Dark yellow striped with red, to salmon or deep red, 3-5 cm across; stamens pink to red",
+   "bark": null,
+   "other": "Dense bush up to 4-5 m",
+   "from": [
+    0,
+    1,
+    5
+   ]
+  },
+  "Opuntia leucotricha": {
+   "shape": "Flat pads, oblong to almost round, 14-28 cm × 11-15 cm",
+   "edge": "1-3 thin, bendable white spines at each point, up to 3 cm; points very close, at most 1 cm apart",
+   "stalk": null,
+   "detail": "Pads velvety, covered with fine short hairs",
+   "fruit": "4-6 cm long, whitish to pale yellow, seldom red, scented",
+   "flower": "Yellow, 4-5 cm long, with a red style",
+   "bark": "Trunk and old pads bearded with long white bristles",
+   "other": "3-5 m, with a broad crown",
+   "from": [
+    0,
+    1,
+    7
+   ]
+  },
+  "Opuntia tomentosa": {
+   "shape": "Flat pads, narrow, oblong to egg-shaped, 15-30 cm × 6-12 cm",
+   "edge": "Usually without spines, at most some on young pads; points at least 2 cm apart; yellow bristles 1-2.5 mm",
+   "stalk": null,
+   "detail": "Pads velvety, covered with fine short hairs, dull green",
+   "fruit": "About 5 cm long, egg-shaped with a hollow top, velvety, red",
+   "flower": "Orange, 4-5 cm across",
+   "bark": "A clear trunk without long bristles",
+   "other": "Tree-like, 2-6 m",
+   "from": [
+    0,
+    6
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Opuntia ficus-indica",
+   "b": "Opuntia maxima",
+   "differences": [
+    [
+     "shape",
+     "pads 10-20 cm wide",
+     "pads 10-12 cm wide, spoon-shaped"
+    ],
+    [
+     "fruit",
+     "5-9 cm, with few bristles",
+     "7-8 cm, long, with many large tufts of bristles"
+    ],
+    [
+     "flower",
+     "mostly bright yellow",
+     "orange-red"
+    ]
+   ]
+  },
+  {
+   "a": "Opuntia ficus-indica",
+   "b": "Opuntia monacantha",
+   "differences": [
+    [
+     "shape",
+     "pads 30-50 cm, thick",
+     "pads 12-30 cm, thin, the upper ones often hanging"
+    ],
+    [
+     "edge",
+     "spines none or few, short and white",
+     "1-2 stout spines up to 4 cm at a point"
+    ],
+    [
+     "detail",
+     "dull, waxy, green to blue-green",
+     "glossy light green, no wax"
+    ],
+    [
+     "fruit",
+     "does not sprout",
+     "often stays green and sprouts new pads"
+    ]
+   ]
+  },
+  {
+   "a": "Opuntia ficus-indica",
+   "b": "Opuntia robusta",
+   "differences": [
+    [
+     "shape",
+     "pads clearly longer than wide",
+     "pads almost round"
+    ],
+    [
+     "detail",
+     "green to slightly blue-green",
+     "strikingly blue-grey with a thick waxy bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Opuntia ficus-indica",
+   "b": "Opuntia tomentosa",
+   "differences": [
+    [
+     "detail",
+     "pads hairless, waxy",
+     "pads velvety with fine short hairs"
+    ],
+    [
+     "fruit",
+     "hairless",
+     "velvety"
+    ],
+    [
+     "flower",
+     "mostly bright yellow, 7-10 cm",
+     "orange, 4-5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Opuntia leucotricha",
+   "b": "Opuntia tomentosa",
+   "differences": [
+    [
+     "shape",
+     "pads 11-15 cm wide",
+     "pads 6-12 cm wide"
+    ],
+    [
+     "edge",
+     "1-3 thin white spines at each point, points at most 1 cm apart",
+     "usually no spines, points at least 2 cm apart"
+    ],
+    [
+     "fruit",
+     "whitish to pale yellow, seldom red",
+     "red"
+    ],
+    [
+     "flower",
+     "yellow",
+     "orange"
+    ],
+    [
+     "bark",
+     "trunk bearded with long white bristles",
+     "trunk without long bristles"
+    ]
+   ]
+  },
+  {
+   "a": "Opuntia elatior",
+   "b": "Opuntia monacantha",
+   "differences": [
+    [
+     "edge",
+     "2-8 dark brown spines at a point",
+     "1-2 pale to red-brown spines at a point"
+    ],
+    [
+     "detail",
+     "pads bright to olive green, not hanging",
+     "pads thin, glossy, the upper ones often hanging"
+    ],
+    [
+     "flower",
+     "dark yellow with red to deep red; stamens pink to red",
+     "yellow, outer petals striped with red; stamens greenish to yellow"
+    ]
+   ]
+  },
+  {
+   "a": "Opuntia elatior",
+   "b": "Opuntia ficus-indica",
+   "differences": [
+    [
+     "edge",
+     "2-8 dark brown spines at a point",
+     "spines none or few, short and white"
+    ],
+    [
+     "detail",
+     "bright to olive green, no wax",
+     "dull green to blue-green, waxy"
+    ],
+    [
+     "flower",
+     "dark yellow with red to deep red, 3-5 cm",
+     "mostly bright yellow, 7-10 cm"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Pads almost round, very thick, strikingly blue-grey with a waxy bloom",
+    [
+     "Opuntia robusta"
+    ]
+   ],
+   [
+    "shape",
+    "Pads longer than wide, or green rather than blue-grey",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Pads velvety: covered with fine short hairs",
+    "3"
+   ],
+   [
+    "detail",
+    "Pads hairless",
+    "4"
+   ]
+  ],
+  "3": [
+   [
+    "edge",
+    "1-3 thin white spines at every point; trunk bearded with long white bristles",
+    [
+     "Opuntia leucotricha"
+    ]
+   ],
+   [
+    "edge",
+    "Usually no spines; trunk without long bristles",
+    [
+     "Opuntia tomentosa"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "edge",
+    "2-8 spines at most points, dark brown when old, 2-4 cm long",
+    [
+     "Opuntia elatior"
+    ]
+   ],
+   [
+    "edge",
+    "Spines none or 1-2 at a point, white, yellowish or red-brown",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Pads thin, glossy light green, the upper ones often hanging",
+    [
+     "Opuntia monacantha"
+    ]
+   ],
+   [
+    "detail",
+    "Pads thick, dull, waxy, 30-50 cm long",
+    [
+     "Opuntia ficus-indica",
+     "Opuntia maxima"
+    ]
+   ]
+  ]
+ }
+}

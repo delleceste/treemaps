@@ -1,0 +1,104 @@
+{
+ "genus": "Annona",
+ "sources": [
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 1: Annona",
+   "url": "https://archive.org/details/standardcycloped01bailrich"
+  }
+ ],
+ "species": {
+  "Annona cherimola": {
+   "shape": "Simple, oval to broadly lance-shaped, 8-20 cm long, in two rows on the twig",
+   "edge": "Smooth; tip blunt or shortly pointed, base rounded",
+   "stalk": "Short, about 1 cm, velvety; its hollow base hides the bud",
+   "detail": "Dull green, sparsely hairy above; soft and velvety below, all summer long",
+   "fruit": "Heart-shaped to round, 8-15 cm, green, with a pattern like flat scales or fingerprints, or with low bumps; white sweet flesh, black seeds",
+   "flower": "Three narrow, fleshy petals 2-3 cm long, greenish yellow to rusty outside, scented, hanging, usually single",
+   "bark": "Smooth to slightly rough, grey",
+   "other": "Small tree, 5-8 m; young twigs with rusty felt; grown in southern Spain, Sicily and Calabria",
+   "from": [
+    0
+   ]
+  },
+  "Annona muricata": {
+   "shape": "Simple, oblong to inverted egg-shaped, 8-15 cm long",
+   "edge": "Smooth; tip sharp or suddenly pointed",
+   "stalk": "Short, under 1 cm",
+   "detail": "Leathery, glossy dark green above, soon hairless below, with an unpleasant smell when crushed; tiny pockets in the vein corners below",
+   "fruit": "Very large, up to 20-30 cm, egg- to heart-shaped, dark green, set with soft curved spines",
+   "flower": "Large, thick, almost round heart-shaped petals, yellowish green, often straight on the trunk or branches",
+   "bark": "Smooth, grey-brown",
+   "other": "Small evergreen tree; hardly survives outdoors in Europe",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Annona cherimola",
+   "b": "Annona muricata",
+   "differences": [
+    [
+     "edge",
+     "tip blunt or shortly pointed",
+     "tip sharp"
+    ],
+    [
+     "detail",
+     "dull, soft and velvety below",
+     "glossy and leathery, hairless below, smells bad when crushed"
+    ],
+    [
+     "fruit",
+     "with flat scale-like pattern or low bumps",
+     "set with soft curved spines"
+    ],
+    [
+     "flower",
+     "three narrow petals, 2-3 cm",
+     "broad, heart-shaped, thick petals"
+    ]
+   ]
+  },
+  {
+   "a": "Annona cherimola",
+   "b": "Persea americana",
+   "differences": [
+    [
+     "stalk",
+     "about 1 cm, its hollow base hides the bud",
+     "1.5-5 cm, bud visible"
+    ],
+    [
+     "detail",
+     "soft and velvety below, in two rows",
+     "leathery, blue-green below, crowded at the twig ends"
+    ],
+    [
+     "fruit",
+     "green with a scale-like pattern, many black seeds",
+     "smooth or warty pear with one large stone"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves dull, soft and velvety below; fruit without spines",
+    [
+     "Annona cherimola"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves glossy, leathery, hairless below, with a bad smell when crushed; fruit with soft spines",
+    [
+     "Annona muricata"
+    ]
+   ]
+  ]
+ }
+}

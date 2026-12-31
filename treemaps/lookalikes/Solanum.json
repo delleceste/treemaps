@@ -1,0 +1,372 @@
+{
+ "genus": "Solanum",
+ "note": "Look at the hairs, the prickles and the fruit together: leaves of one plant vary much, and those of young shoots are larger, more lobed and more prickly. Solanum torvum is described from general knowledge.",
+ "sources": [
+  {
+   "name": "NSW Flora Online (PlantNET): Solanum mauritianum",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Solanum~mauritianum"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Solanum betaceum",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Solanum~betaceum"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Solanum chrysotrichum",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Solanum~chrysotrichum"
+  },
+  {
+   "name": "Flora of Zimbabwe: Solanum aculeastrum",
+   "url": "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=150570"
+  },
+  {
+   "name": "Flora of Zimbabwe: Solanum giganteum",
+   "url": "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=150650"
+  },
+  {
+   "name": "Flora of Zimbabwe: Solanum mauritianum",
+   "url": "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=150690"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 6: Solanum",
+   "url": "https://archive.org/details/standardcycloped06bailrich"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 2: Cyphomandra (Solanum betaceum)",
+   "url": "https://archive.org/details/standardcycloped02bailrich"
+  }
+ ],
+ "species": {
+  "Solanum mauritianum": {
+   "shape": "Simple, elliptic, pointed at both ends, 10-30 cm × 4-14 cm",
+   "edge": "Smooth, slightly wavy, no lobes",
+   "stalk": "3-9 cm, felted; at its foot 1-2 small ear-like leaves without a stalk, clasping the twig",
+   "detail": "Soft and velvety with star-shaped hairs, grey-green above, paler whitish felt below; smells unpleasant when rubbed",
+   "fruit": "Round berry 1-1.5 cm, dull yellow, downy at first, in dense upright clusters",
+   "flower": "Violet-blue star, 1.5-2.5 cm across, many together in flat-topped heads on a long stalk",
+   "bark": "Smooth, grey-green to brown; twigs with whitish felt",
+   "other": "No prickles; shrub or small tree, 2-5 m",
+   "from": [
+    0,
+    5
+   ]
+  },
+  "Solanum betaceum": {
+   "shape": "Simple, broad, heart-shaped, 15-35 cm × 12-30 cm",
+   "edge": "Smooth, no lobes; tip shortly pointed, deep notch at the base",
+   "stalk": "5-15 cm long",
+   "detail": "Soft, finely hairy, thin; smells strong and unpleasant when rubbed",
+   "fruit": "Egg-shaped, 5-7 cm, smooth, dull dark red or orange, faintly striped, hanging on long stalks: the tree tomato",
+   "flower": "Pinkish white, fleshy, about 2 cm across, scented, in hanging clusters",
+   "bark": null,
+   "other": "No prickles; small tree, 2-4 m, with an umbrella-shaped crown",
+   "from": [
+    1,
+    7
+   ]
+  },
+  "Solanum crispum": {
+   "shape": "Simple, oval to lance-shaped, 7-10 cm long",
+   "edge": "Smooth but wavy or crisped, no lobes; base rounded to slightly heart-shaped",
+   "stalk": "Clearly stalked, thin",
+   "detail": "Thin, green, almost hairless when grown; veins stand out below",
+   "fruit": "Round berry the size of a pea, pale yellow",
+   "flower": "Pale violet star with a yellow beak, 2-3 cm across, scented, in large loose bunches",
+   "bark": null,
+   "other": "No prickles; scrambling shrub on walls, long thin green twigs, up to 4-6 m",
+   "from": [
+    6
+   ]
+  },
+  "Solanum chrysotrichum": {
+   "shape": "Simple, lobed, broadly oval, 17-30 cm or more × 12-20 cm or more",
+   "edge": "Deeply cut into several broad, pointed lobes; base lopsided",
+   "stalk": "3-7 cm, rusty-hairy, often with prickles",
+   "detail": "Rough and densely hairy with star-shaped hairs, more so below; prickles on the veins",
+   "fruit": "Round berry 1-1.5 cm, yellow to orange-yellow",
+   "flower": "White star, deeply cut, 3-4.5 cm across, up to 50 in a branched bunch",
+   "bark": null,
+   "other": "Young stems with rusty felt and few curved prickles 3-9 mm long; shrub, 3-4 m",
+   "from": [
+    2
+   ]
+  },
+  "Solanum aculeastrum": {
+   "shape": "Simple, lobed, broadly elliptic, 6-15 cm long",
+   "edge": "Shallow to deep, rather blunt lobes",
+   "stalk": "Short, felted, often with strong spines",
+   "detail": "Leathery, glossy green above, white and velvety below, often strong spines along the midrib",
+   "fruit": "Round berry, up to 5 cm, green, then yellow, finally brown to black; very poisonous",
+   "flower": "White to pale mauve, 2-3 cm across, few together in the leaf corners, with yellow stamens",
+   "bark": null,
+   "other": "Twigs woolly, with sharp curved thorns; shrub or small tree used as a hedge in South Africa",
+   "from": [
+    3
+   ]
+  },
+  "Solanum giganteum": {
+   "shape": "Simple, elliptic to lance-shaped, 5-30 cm long",
+   "edge": "Smooth, no lobes; tip pointed",
+   "stalk": "1-8 cm, white-felted; sometimes 1-2 small leaves at its foot",
+   "detail": "Glossy dark green above when grown, brilliant white felt below",
+   "fruit": "Many round, shiny red berries, about 1 cm or less, in large flat-topped heads",
+   "flower": "Pale blue to lilac or violet, small, nodding, in dense broad heads",
+   "bark": null,
+   "other": "White-felted twigs with many short, flat prickles, 1-5 mm; shrub or small tree, up to 5 m",
+   "from": [
+    4
+   ]
+  },
+  "Solanum torvum": {
+   "shape": "Simple, oval, 7-20 cm long, with shallow lobes, on older twigs almost without",
+   "edge": "5-7 shallow, blunt to pointed lobes, or only wavy; base lopsided",
+   "stalk": "2-5 cm, with star-shaped hairs, sometimes a prickle",
+   "detail": "Dull green, covered with fine star-shaped hairs, paler and softer below; few prickles on the midrib",
+   "fruit": "Round berry 1-1.5 cm, green, then yellowish, in dense clusters",
+   "flower": "White, about 2-2.5 cm across, lobes broad, in dense branched bunches",
+   "bark": null,
+   "other": "Twigs with fine grey to yellowish felt and few stout, slightly curved prickles; shrub, 2-4 m",
+   "from": []
+  }
+ },
+ "similar": [
+  {
+   "a": "Solanum mauritianum",
+   "b": "Solanum giganteum",
+   "differences": [
+    [
+     "stalk",
+     "1-2 ear-like leaves clasp the twig at its foot",
+     "at most small leaves at its foot"
+    ],
+    [
+     "detail",
+     "velvety on both sides, grey-green above",
+     "glossy dark green above, brilliant white below"
+    ],
+    [
+     "fruit",
+     "dull yellow, 1-1.5 cm",
+     "shiny red, about 1 cm or less"
+    ],
+    [
+     "twig",
+     "no prickles",
+     "many short flat prickles"
+    ]
+   ]
+  },
+  {
+   "a": "Solanum mauritianum",
+   "b": "Solanum betaceum",
+   "differences": [
+    [
+     "shape",
+     "elliptic, narrowed to the base",
+     "broad, heart-shaped"
+    ],
+    [
+     "stalk",
+     "ear-like small leaves at its foot",
+     "no small leaves at its foot"
+    ],
+    [
+     "detail",
+     "thick velvet of star-shaped hairs, whitish below",
+     "thin, finely hairy, green on both sides"
+    ],
+    [
+     "fruit",
+     "round, 1-1.5 cm, yellow, in upright clusters",
+     "egg-shaped, 5-7 cm, red or orange, hanging"
+    ],
+    [
+     "flower",
+     "violet-blue",
+     "pinkish white"
+    ]
+   ]
+  },
+  {
+   "a": "Solanum mauritianum",
+   "b": "Nicotiana glauca",
+   "differences": [
+    [
+     "detail",
+     "soft velvet, grey-green",
+     "hairless, smooth, blue-grey with a waxy bloom"
+    ],
+    [
+     "fruit",
+     "round yellow berry",
+     "dry capsule, about 1 cm"
+    ],
+    [
+     "flower",
+     "violet-blue star",
+     "narrow yellow tube, 3-4 cm long"
+    ]
+   ]
+  },
+  {
+   "a": "Solanum chrysotrichum",
+   "b": "Solanum torvum",
+   "differences": [
+    [
+     "shape",
+     "17-30 cm long or more",
+     "7-20 cm long"
+    ],
+    [
+     "edge",
+     "deeply cut into pointed lobes",
+     "only shallow lobes, or wavy"
+    ],
+    [
+     "detail",
+     "young stems and leaf stalks with rusty hairs",
+     "fine grey to yellowish hairs"
+    ],
+    [
+     "flower",
+     "3-4.5 cm across, narrow lobes",
+     "about 2-2.5 cm across, broad lobes"
+    ]
+   ]
+  },
+  {
+   "a": "Solanum aculeastrum",
+   "b": "Solanum chrysotrichum",
+   "differences": [
+    [
+     "shape",
+     "6-15 cm long",
+     "17-30 cm long or more"
+    ],
+    [
+     "detail",
+     "glossy above, white velvet below",
+     "dull, rough hairs on both sides"
+    ],
+    [
+     "fruit",
+     "up to 5 cm",
+     "1-1.5 cm"
+    ],
+    [
+     "flower",
+     "few together, 2-3 cm",
+     "up to 50 together, 3-4.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Solanum betaceum",
+   "b": "Brugmansia suaveolens",
+   "differences": [
+    [
+     "shape",
+     "broad, deeply heart-shaped",
+     "oval to oblong, base rounded and lopsided"
+    ],
+    [
+     "fruit",
+     "egg-shaped tomato, 5-7 cm",
+     "long green spindle, seldom seen"
+    ],
+    [
+     "flower",
+     "small, pinkish, about 2 cm",
+     "huge white trumpet, 20-30 cm"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "edge",
+    "Leaves clearly lobed or with a wavy, lobed outline; stems with prickles or thorns",
+    "2"
+   ],
+   [
+    "edge",
+    "Leaves without lobes",
+    "4"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Leaves glossy above and white-velvety below, 6-15 cm; fruit up to 5 cm",
+    [
+     "Solanum aculeastrum"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves dull and hairy above, not white below; fruit 1-1.5 cm",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "edge",
+    "Deep pointed lobes; blade 17-30 cm long or more; young stems with rusty hairs",
+    [
+     "Solanum chrysotrichum"
+    ]
+   ],
+   [
+    "edge",
+    "Shallow lobes or only wavy; blade 7-20 cm long; young stems with grey to yellowish hairs",
+    [
+     "Solanum torvum"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Leaves broad and deeply heart-shaped, 15-35 cm; fruit egg-shaped, 5-7 cm",
+    [
+     "Solanum betaceum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves elliptic to lance-shaped, at most slightly heart-shaped at the base",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Leaves thin, green, almost hairless, 7-10 cm; scrambling shrub",
+    [
+     "Solanum crispum"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves with white or grey felt below, mostly longer than 10 cm",
+    "6"
+   ]
+  ],
+  "6": [
+   [
+    "detail",
+    "Velvety above too, grey-green; small ear-like leaves at the foot of the stalk; no prickles; berries yellow",
+    [
+     "Solanum mauritianum"
+    ]
+   ],
+   [
+    "detail",
+    "Glossy dark green above, brilliant white below; twigs with short prickles; berries red",
+    [
+     "Solanum giganteum"
+    ]
+   ]
+  ]
+ }
+}

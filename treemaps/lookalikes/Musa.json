@@ -1,0 +1,226 @@
+{
+ "genus": "Musa",
+ "note": "Eating bananas are all crosses or forms of Musa acuminata and Musa balbisiana: the name in the record often only means 'a banana'. Where winters are cold it is nearly always Musa basjoo.",
+ "sources": [
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 4: Musa",
+   "url": "https://archive.org/details/standardcycloped04bailrich"
+  }
+ ],
+ "species": {
+  "Musa acuminata": {
+   "shape": "Simple, huge, oblong, 1.5-3 m × 40-60 cm, soon torn across by the wind",
+   "edge": "Smooth; tip rounded",
+   "stalk": "Long and thick, with an open groove above; its edges stand up or spread outwards",
+   "detail": "Often waxy; young leaves in many forms blotched or tinged with red below",
+   "fruit": "Curved bananas in hands on a hanging stalk; seedless in garden forms, with hard black seeds in wild ones",
+   "flower": "Under large, narrow, pointed, dull purple to red bracts that roll back when they open",
+   "bark": "No real trunk: rolled leaf bases, usually heavily blotched with brown or black",
+   "from": []
+  },
+  "Musa basjoo": {
+   "shape": "Simple, huge, oblong, thin, 1.8-2.7 m × 45-75 cm, soon torn across by the wind",
+   "edge": "Smooth; tip rounded, base straight across to slightly wedge-shaped",
+   "stalk": "About 30 cm long, stout",
+   "detail": "Bright green on both sides, without red blotches",
+   "fruit": "Small bananas about 7-8 cm long, three-angled, with few black seeds; not eaten",
+   "flower": "Under broad, dull yellowish brown bracts; the lower ones 20-30 cm long",
+   "bark": "No real trunk: green rolled leaf bases, 1.8-2.7 m high and only 15-20 cm thick",
+   "other": "The hardy banana of cooler gardens: dies down in frost and sprouts again",
+   "from": [
+    0
+   ]
+  },
+  "Musa × paradisiaca": {
+   "shape": "Simple, huge, oblong, 1.5-3 m × 50-70 cm, soon torn across by the wind",
+   "edge": "Smooth; tip rounded",
+   "stalk": "Long and thick; edges of the groove more or less curved inwards",
+   "detail": "Green, often slightly waxy below",
+   "fruit": "Yellow or red bananas, 8-30 cm, seedless, three- to five-angled, in large hanging bunches",
+   "flower": "Under large oval purple bracts, waxy outside, that lift and more or less roll back",
+   "bark": "No real trunk: thick rolled leaf bases, green, often with some dark blotches; whole plant 3-9 m high",
+   "other": "The eating and cooking bananas; a group of crosses between Musa acuminata and Musa balbisiana",
+   "from": [
+    0
+   ]
+  },
+  "Musa balbisiana": {
+   "shape": "Simple, huge, oblong, up to 3 m × 60 cm, soon torn across by the wind",
+   "edge": "Smooth; tip rounded",
+   "stalk": "Long and thick; edges of the groove curl in until they almost touch",
+   "detail": "Green, waxy white below, without red blotches",
+   "fruit": "Short stout bananas, about 7-10 cm, angled, full of hard black seeds",
+   "flower": "Under broad oval bracts, purple outside and bright red inside, that lift without rolling back",
+   "bark": "No real trunk: tall green rolled leaf bases with hardly any dark blotches",
+   "from": []
+  }
+ },
+ "similar": [
+  {
+   "a": "Musa basjoo",
+   "b": "Musa × paradisiaca",
+   "differences": [
+    [
+     "shape",
+     "thin, on a slender stem 15-20 cm thick",
+     "firmer, on a stem 20-40 cm thick"
+    ],
+    [
+     "fruit",
+     "7-8 cm, with black seeds, rarely ripe in Europe",
+     "8-30 cm, seedless, edible"
+    ],
+    [
+     "flower",
+     "bracts dull yellowish brown",
+     "bracts purple"
+    ],
+    [
+     "habit",
+     "survives frost at the root, grows in cooler gardens",
+     "only where there is hardly any frost"
+    ]
+   ]
+  },
+  {
+   "a": "Musa acuminata",
+   "b": "Musa × paradisiaca",
+   "differences": [
+    [
+     "stalk",
+     "groove open, its edges spreading or upright",
+     "edges of the groove more or less curved inwards"
+    ],
+    [
+     "flower",
+     "bracts narrow, pointed, roll back tightly",
+     "bracts oval, lift and roll back only partly"
+    ],
+    [
+     "bark",
+     "heavily blotched with brown or black",
+     "green with some blotches"
+    ]
+   ]
+  },
+  {
+   "a": "Musa × paradisiaca",
+   "b": "Ensete ventricosum",
+   "differences": [
+    [
+     "shape",
+     "spreading, on a long stalk",
+     "in an upright, funnel-like rosette, very short-stalked, up to 6 m"
+    ],
+    [
+     "detail",
+     "midrib green or slightly red",
+     "midrib broad, usually red"
+    ],
+    [
+     "fruit",
+     "fleshy, edible, in hanging bunches",
+     "dry, leathery, with a few large black seeds"
+    ],
+    [
+     "habit",
+     "makes shoots around the foot",
+     "a single plant with a swollen foot, no shoots"
+    ]
+   ]
+  },
+  {
+   "a": "Musa × paradisiaca",
+   "b": "Strelitzia nicolai",
+   "differences": [
+    [
+     "shape",
+     "leaves in a spiral around the stem",
+     "leaves in two flat rows, like a fan"
+    ],
+    [
+     "fruit",
+     "bananas",
+     "dry woody capsule, seeds with an orange tuft"
+    ],
+    [
+     "flower",
+     "hanging bunch with purple bracts",
+     "beak-like, dark, with white and blue flowers standing up"
+    ],
+    [
+     "bark",
+     "soft rolled leaf bases",
+     "real woody trunk with leaf scars, in clumps"
+    ]
+   ]
+  },
+  {
+   "a": "Musa acuminata",
+   "b": "Musa balbisiana",
+   "differences": [
+    [
+     "stalk",
+     "groove open, its edges spreading or upright",
+     "edges of the groove curl in until they almost touch"
+    ],
+    [
+     "flower",
+     "bracts narrow and pointed, roll back",
+     "bracts broad and blunt, lift without rolling back"
+    ],
+    [
+     "bark",
+     "heavily blotched with brown or black",
+     "green, hardly blotched"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves thin, bright green, on a slender stem 15-20 cm thick and 2-3 m high; small seedy fruits 7-8 cm; stands some frost",
+    [
+     "Musa basjoo"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves firm and larger, on a thicker stem; does not stand frost",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "stalk",
+    "Edges of the groove on the leaf stalk stand up or spread outwards; stem usually heavily blotched with brown or black",
+    [
+     "Musa acuminata"
+    ]
+   ],
+   [
+    "stalk",
+    "Edges of the groove on the leaf stalk curl inwards over the groove",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "fruit",
+    "Fruits seedless, fleshy, edible",
+    [
+     "Musa × paradisiaca"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruits short and stout, full of hard black seeds",
+    [
+     "Musa balbisiana"
+    ]
+   ]
+  ]
+ }
+}

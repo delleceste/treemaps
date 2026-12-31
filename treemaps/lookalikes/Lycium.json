@@ -1,0 +1,67 @@
+{
+ "genus": "Lycium",
+ "note": "Lycium barbarum and Lycium chinense have leaves widest at or below the middle, often over 1 cm wide, and purple flowers with lobes as long as the tube. Lycium intricatum is a low tangled bush with leaves under 1.5 cm. Lycium ferocissimum, from South Africa, has fleshy leaves and a calyx of 4-7 mm.",
+ "sources": [
+  {
+   "name": "Flora Europaea 3: key to Lycium (on Plazi)",
+   "url": "https://tb.plazi.org/GgServer/xml/03C287E6FF5255C6E70F67B5F9A9120E"
+  },
+  {
+   "name": "Flowers of Crete: Lycium europaeum",
+   "url": "https://www.cretanflora.com/lycium_europaeum_text.html"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 4: Lycium",
+   "url": "https://archive.org/details/standardcycloped04bailrich"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Lycium ferocissimum",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Lycium~ferocissimum"
+  }
+ ],
+ "species": {
+  "Lycium europaeum": {
+   "shape": "Simple, narrow, widest above the middle, 2-5 cm × 0.3-1 cm, often in small tufts",
+   "edge": "Smooth; tip blunt to pointed, narrowed to the base",
+   "stalk": "Almost none; the blade tapers into the twig",
+   "detail": "Grey-green, rather thin to slightly thick, one visible vein",
+   "fruit": "Round berry under 1 cm, reddish to orange",
+   "flower": "Narrow funnel, 1-1.4 cm, white to pale pink or lilac; its lobes only 3-4 mm, much shorter than the tube; calyx 2-3 mm",
+   "bark": "Pale grey twigs",
+   "other": "Shrub, 1-4 m, with straight, stiff, stout thorns; hedges, dunes and roadsides near the Mediterranean",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Lycium europaeum",
+   "b": "Rhamnus lycioides",
+   "differences": [
+    [
+     "shape",
+     "2-5 cm × 0.3-1 cm, widest above the middle",
+     "1-3 cm × 0.1-0.5 cm, very narrow, blunt"
+    ],
+    [
+     "detail",
+     "grey-green, thin to slightly thick",
+     "green, leathery"
+    ],
+    [
+     "fruit",
+     "reddish to orange berry with many tiny seeds",
+     "black, 4-6 mm, with 2-3 stones"
+    ],
+    [
+     "flower",
+     "narrow funnel, 1-1.4 cm, whitish to lilac",
+     "tiny, yellowish green"
+    ]
+   ]
+  }
+ ]
+}

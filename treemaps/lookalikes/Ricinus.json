@@ -1,0 +1,104 @@
+{
+ "genus": "Ricinus",
+ "sources": [
+  {
+   "name": "NSW Flora Online (PlantNET): Ricinus communis",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Ricinus~communis"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 5: Ricinus",
+   "url": "https://archive.org/details/standardcycloped05bailrich"
+  }
+ ],
+ "species": {
+  "Ricinus communis": {
+   "shape": "Simple, cut like a hand into 7-9, sometimes 5-12, pointed lobes; 10-40 cm across, or more",
+   "edge": "Lobes cut to about the middle or deeper, pointed, all sharply and irregularly toothed",
+   "stalk": "Up to twice as long as the blade, attached inside the blade and not at its edge, with clear glands",
+   "detail": "Often glossy, green to dark red or bronze; hairless; watery sap, not milky",
+   "fruit": "Capsule 1.5-2.5 cm, three-lobed, usually covered with soft spines, green or red; three smooth, marbled seeds like fat ticks",
+   "flower": "In upright spikes: female ones with red feathery styles above, male ones with cream stamens below",
+   "bark": "Smooth, green to red, often with a waxy bloom, with leaf-scar rings",
+   "other": "Seeds are deadly poisonous",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Ricinus communis",
+   "b": "Manihot esculenta",
+   "differences": [
+    [
+     "edge",
+     "lobes toothed",
+     "lobes smooth-edged, lance-shaped, cut almost to the base"
+    ],
+    [
+     "stalk",
+     "attached inside the blade, with glands",
+     "attached at or very near the edge, without glands"
+    ],
+    [
+     "detail",
+     "watery sap",
+     "white milky sap"
+    ],
+    [
+     "fruit",
+     "with soft spines",
+     "smooth, with six narrow wings"
+    ]
+   ]
+  },
+  {
+   "a": "Ricinus communis",
+   "b": "Fatsia japonica",
+   "differences": [
+    [
+     "edge",
+     "lobes toothed all round, thin",
+     "lobes toothed, very thick and leathery"
+    ],
+    [
+     "stalk",
+     "attached inside the blade",
+     "attached at the edge of the blade"
+    ],
+    [
+     "fruit",
+     "spiny capsule",
+     "small black berries in round heads"
+    ]
+   ]
+  },
+  {
+   "a": "Ricinus communis",
+   "b": "Jatropha curcas",
+   "differences": [
+    [
+     "shape",
+     "7-9 long pointed lobes",
+     "3-5 short, shallow lobes, or almost none"
+    ],
+    [
+     "edge",
+     "sharply toothed",
+     "smooth"
+    ],
+    [
+     "detail",
+     "watery sap",
+     "sticky, milky to clear sap"
+    ],
+    [
+     "fruit",
+     "with soft spines",
+     "smooth, like a small walnut"
+    ]
+   ]
+  }
+ ]
+}

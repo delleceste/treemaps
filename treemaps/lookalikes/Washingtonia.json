@@ -1,0 +1,62 @@
+{
+ "genus": "Washingtonia",
+ "note": "The Mexican Washingtonia robusta is very common in parks near the Mediterranean, and the two cross. A tall, slender trunk with a swollen foot and a dense bright green crown is that species, not this one.",
+ "sources": [
+  {
+   "name": "Identifying Commonly Cultivated Palms (USDA ITP): Washingtonia filifera",
+   "url": "https://idtools.org/palm_id/index.cfm?packageID=1109&entityID=3257"
+  },
+  {
+   "name": "Identifying Commonly Cultivated Palms (USDA ITP): Washingtonia robusta",
+   "url": "https://idtools.org/palm_id/index.cfm?packageID=1109&entityID=3258"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 6: Washingtonia",
+   "url": "https://archive.org/details/standardcycloped06bailrich"
+  },
+  {
+   "name": "Identifying Commonly Cultivated Palms (USDA ITP): Trachycarpus fortunei",
+   "url": "https://idtools.org/palm_id/index.cfm?packageID=1109&entityID=3253"
+  }
+ ],
+ "species": {
+  "Washingtonia filifera": {
+   "shape": "Fan-shaped, 1-1.5 m across, cut to about the middle into many narrow segments; the stalk runs on into the blade as a short rib",
+   "edge": "Segments with drooping tips and many long white threads along the edges",
+   "stalk": "0.6-1.5 m long, split at its base; strong hooked spines on the lower half, few or none towards the blade",
+   "detail": "Grey-green; the crown is open, with long stalks showing",
+   "fruit": "Round to pear-shaped, up to 1 cm, brown-black",
+   "flower": "Small, white, on long arching stalks that reach out beyond the leaves",
+   "bark": "One thick column, up to 15 m tall and about 1 m across, hardly narrower at the top; dead leaves hang around it like a skirt, below them smooth and grey with close rings",
+   "other": "Washingtonia robusta has a slender trunk up to 25-30 m, about twice as wide at the foot as above, and glossy green leaves on shorter reddish stalks in a dense crown",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Washingtonia filifera",
+   "b": "Brahea armata",
+   "differences": [
+    [
+     "edge",
+     "many long white threads",
+     "few threads"
+    ],
+    [
+     "detail",
+     "grey-green",
+     "silvery blue, waxy"
+    ],
+    [
+     "flower",
+     "stalks a little longer than the leaves",
+     "stalks arch far out of the crown and hang down, up to 4-5 m"
+    ]
+   ]
+  }
+ ]
+}

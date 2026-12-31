@@ -1,0 +1,83 @@
+{
+ "genus": "Duranta",
+ "sources": [
+  {
+   "name": "NSW Flora Online (PlantNET): Duranta erecta",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Duranta~erecta"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 2: Duranta",
+   "url": "https://archive.org/details/standardcycloped02bailrich"
+  }
+ ],
+ "species": {
+  "Duranta erecta": {
+   "shape": "Simple, in pairs or threes, oval to inverted egg-shaped, 2-7.5 cm × 1.5-5 cm",
+   "edge": "Smooth, or coarsely toothed in the upper half",
+   "stalk": "Short, the blade narrows into it",
+   "detail": "Light green, golden or white-edged in garden forms, almost hairless",
+   "fruit": "Round, 0.7-1.4 cm, golden orange, wrapped in the calyx, which ends in a small beak; in long hanging chains, poisonous",
+   "flower": "Lilac-blue to violet, often with a white edge, about 1-1.8 cm, in loose bunches 10-30 cm long",
+   "bark": "Pale grey; twigs four-angled, hanging, with or without thorns",
+   "other": "Shrub or small tree, 2-6 m",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Duranta erecta",
+   "b": "Ligustrum sinense",
+   "differences": [
+    [
+     "edge",
+     "often toothed in the upper half",
+     "always smooth"
+    ],
+    [
+     "fruit",
+     "golden orange, wrapped in the calyx",
+     "black-blue, bare"
+    ],
+    [
+     "flower",
+     "lilac-blue, in long loose bunches",
+     "white, in dense upright bunches"
+    ],
+    [
+     "twig",
+     "four-angled, often with thorns",
+     "round, downy, no thorns"
+    ]
+   ]
+  },
+  {
+   "a": "Duranta erecta",
+   "b": "Citharexylum spinosum",
+   "differences": [
+    [
+     "shape",
+     "2-7.5 cm long",
+     "7-20 cm long"
+    ],
+    [
+     "stalk",
+     "short, green",
+     "orange to reddish, with two glands at its top"
+    ],
+    [
+     "fruit",
+     "golden orange, wrapped in the calyx",
+     "orange to black, sitting in a small cup"
+    ],
+    [
+     "flower",
+     "lilac-blue",
+     "white, scented"
+    ]
+   ]
+  }
+ ]
+}

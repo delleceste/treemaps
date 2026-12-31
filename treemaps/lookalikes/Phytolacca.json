@@ -1,0 +1,73 @@
+{
+ "genus": "Phytolacca",
+ "note": "The only tree among the pokeweeds seen in Europe; the others, such as Phytolacca americana, are herbs that die down in winter and have upright or nodding bunches of black berries. The swollen foot is decisive.",
+ "sources": [
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 5: Phytolacca",
+   "url": "https://archive.org/details/standardcycloped05bailrich"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Phytolacca octandra",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Phytolacca~octandra"
+  }
+ ],
+ "species": {
+  "Phytolacca dioica": {
+   "shape": "Simple, elliptic to oval, 6-15 cm long",
+   "edge": "Smooth; tip pointed, with the midrib running out as a tiny point",
+   "stalk": "Slender, 2-7 cm, often reddish",
+   "detail": "Hairless, slightly fleshy, clear green with a pale or reddish midrib",
+   "fruit": "Flattened round berry of 7-10 segments, about 1 cm, yellowish to dark, in hanging bunches; only on female trees",
+   "flower": "Small, whitish, in hanging catkin-like bunches up to 15 cm; male ones with 20-30 stamens; separate male and female trees",
+   "bark": "Pale grey-brown; the enormously swollen foot spreads over the ground like melted wax; the wood is soft and spongy",
+   "other": "The ombú: thick short trunk and a very broad crown, up to 15 m or more",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Phytolacca dioica",
+   "b": "Persea americana",
+   "differences": [
+    [
+     "detail",
+     "slightly fleshy, green on both sides, no smell",
+     "leathery, blue-green below, faint smell of anise in some"
+    ],
+    [
+     "fruit",
+     "small berries of 7-10 segments, in bunches",
+     "large green pear with one stone"
+    ],
+    [
+     "bark",
+     "foot enormously swollen, wood spongy",
+     "normal trunk, finely cracked"
+    ]
+   ]
+  },
+  {
+   "a": "Phytolacca dioica",
+   "b": "Ficus rubiginosa",
+   "differences": [
+    [
+     "detail",
+     "watery sap; slightly fleshy",
+     "white milky sap; leathery, often rusty below"
+    ],
+    [
+     "fruit",
+     "berries in hanging bunches",
+     "small figs sitting on the twigs"
+    ],
+    [
+     "bark",
+     "foot swollen like melted wax",
+     "trunk with aerial roots or flat root ribs"
+    ]
+   ]
+  }
+ ]
+}

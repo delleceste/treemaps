@@ -1,0 +1,272 @@
+{
+ "genus": "Dracaena",
+ "note": "Outdoors in Europe nearly every large tree of this genus is the dragon tree, Dracaena draco. The others are house plants that survive only in the mildest gardens and are often mislabelled. For Dracaena reflexa sizes are from general knowledge.",
+ "sources": [
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 2: Dracaena",
+   "url": "https://archive.org/details/standardcycloped02bailrich"
+  },
+  {
+   "name": "Flora of Zimbabwe: Dracaena fragrans",
+   "url": "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=114620"
+  }
+ ],
+ "species": {
+  "Dracaena draco": {
+   "shape": "Simple, sword-shaped, straight and stiff, about 45-60 cm × 3-4 cm, in dense rosettes at the branch ends",
+   "edge": "Smooth; tip long and pointed, but not a dangerous spine",
+   "stalk": "None; the leaf clasps the branch with a slightly wider, reddish base",
+   "detail": "Grey-green to blue-green, thick; no raised midrib",
+   "fruit": "Round berry 1-1.5 cm, orange-red",
+   "flower": "Small, greenish white, in large branched bunches above the leaves",
+   "bark": "Smooth and silver-grey with leaf scars; bleeds dark red resin when cut",
+   "other": "Thick trunk that forks again and again after flowering into an umbrella-shaped crown; wild in the Canaries and Madeira",
+   "from": [
+    0
+   ]
+  },
+  "Dracaena fragrans": {
+   "shape": "Simple, strap-shaped, widest above the middle, soft and arching, 45-90 cm × 6-10 cm",
+   "edge": "Smooth, often wavy; tip pointed",
+   "stalk": "None; narrows gently to the base",
+   "detail": "Glossy green, in garden forms with a yellow stripe down the middle or yellow edges; midrib faint",
+   "fruit": "Berry, orange-red",
+   "flower": "Yellowish to purplish white, 1.5-2 cm, in round clusters along a long stalk; strongly scented at night",
+   "bark": "Slender upright canes with ring-shaped leaf scars",
+   "other": "In Europe a house plant; outdoors only where there is no frost",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Dracaena reflexa": {
+   "shape": "Simple, strap- to lance-shaped, very variable: short and broad, or in the common garden form ('marginata') long and only 1-2 cm wide",
+   "edge": "Smooth; edges often lined with red in the narrow garden form, or with yellow in 'Song of India'",
+   "stalk": "None or a short narrowed base",
+   "detail": "Glossy, thin but firm, often bent backwards, all along the twigs or in tufts at their ends",
+   "fruit": "Small round berry, orange-red",
+   "flower": "Small, whitish, in loose branched bunches",
+   "bark": "Thin, grey, bent stems marked with diamond-shaped leaf scars",
+   "other": "In Europe mostly a pot plant; outdoors only where there is no frost",
+   "from": []
+  },
+  "Dracaena aletriformis": {
+   "shape": "Simple, strap-shaped, 60-75 cm or more × 4-5 cm, bent outwards, in dense tufts",
+   "edge": "Smooth, with a narrow whitish translucent line along the edge; long-pointed tip",
+   "stalk": "None; hardly narrower at the base",
+   "detail": "Glossy dark green, leathery; midrib seen on the lower side only near the base",
+   "fruit": "Round berry, orange to red",
+   "flower": "Greenish white, 2.5-3 cm, in a tall branched bunch; open at night",
+   "bark": "Slender, pale grey-brown, little branched",
+   "from": [
+    0
+   ]
+  },
+  "Dracaena umbraculifera": {
+   "shape": "Simple, narrow, sword-shaped, 60-100 cm × 3-5 cm, very many in one wide umbrella-shaped tuft",
+   "edge": "Smooth, clearly wavy near the base; long-pointed tip",
+   "stalk": "None; hardly narrower at the base",
+   "detail": "Glossy green on both sides, bent outwards; midrib visible on both sides",
+   "fruit": null,
+   "flower": "White tinged with red, about 5 cm long, in a cluster sitting among the leaves",
+   "bark": "Slender single stem, 1-3 m tall",
+   "other": "From Mauritius or Madagascar; in Europe only in collections",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Dracaena draco",
+   "b": "Cordyline australis",
+   "differences": [
+    [
+     "shape",
+     "45-60 cm × 3-4 cm, thick and stiff",
+     "30-100 cm × 3-6 cm, thinner, the outer ones hanging"
+    ],
+    [
+     "detail",
+     "grey-green to blue-green, thick, reddish at the base",
+     "green, with many fine parallel veins"
+    ],
+    [
+     "fruit",
+     "orange-red berry, 1-1.5 cm",
+     "whitish berry, 4-7 mm"
+    ],
+    [
+     "bark",
+     "smooth, silver-grey, with red resin",
+     "rough, corky, cracked; no red resin"
+    ],
+    [
+     "habit",
+     "thick branches fork regularly, umbrella-shaped crown",
+     "several round tufts on slender upright branches"
+    ]
+   ]
+  },
+  {
+   "a": "Dracaena draco",
+   "b": "Yucca gigantea",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "finely rough like a file"
+    ],
+    [
+     "detail",
+     "grey-green to blue-green",
+     "glossy green"
+    ],
+    [
+     "flower",
+     "small, greenish white",
+     "large white bells, 4-6 cm"
+    ],
+    [
+     "bark",
+     "smooth, silver-grey, with red resin",
+     "rough and brown, no red resin; foot swollen"
+    ]
+   ]
+  },
+  {
+   "a": "Dracaena draco",
+   "b": "Yucca aloifolia",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "finely toothed"
+    ],
+    [
+     "detail",
+     "tip pointed but harmless",
+     "tip a hard, dangerous spine 1-2 cm long"
+    ],
+    [
+     "flower",
+     "small, greenish white",
+     "large white bells, about 5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Dracaena fragrans",
+   "b": "Cordyline fruticosa",
+   "differences": [
+    [
+     "shape",
+     "strap-shaped, narrowing gently to the base",
+     "elliptic, on a clear stalk"
+    ],
+    [
+     "stalk",
+     "none",
+     "10-15 cm long, deeply grooved"
+    ],
+    [
+     "detail",
+     "green, often striped with yellow",
+     "green, or red to purple in most garden forms"
+    ]
+   ]
+  },
+  {
+   "a": "Dracaena fragrans",
+   "b": "Dracaena aletriformis",
+   "differences": [
+    [
+     "shape",
+     "widest above the middle, 6-10 cm wide, soft",
+     "equally wide for most of its length, 4-5 cm, leathery"
+    ],
+    [
+     "edge",
+     "without a pale line, often wavy",
+     "with a narrow whitish translucent line"
+    ]
+   ]
+  },
+  {
+   "a": "Dracaena reflexa",
+   "b": "Dracaena fragrans",
+   "differences": [
+    [
+     "shape",
+     "mostly much shorter or narrower, 1-4 cm wide",
+     "45-90 cm × 6-10 cm"
+    ],
+    [
+     "detail",
+     "firm, often edged with red or yellow",
+     "soft, arching, often with a yellow stripe in the middle"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves grey-green to blue-green, thick and stiff, in dense rosettes on thick forking branches",
+    [
+     "Dracaena draco"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves glossy green, or striped with yellow or red; stems slender",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves 6-10 cm wide, clearly widest above the middle, soft and arching",
+    [
+     "Dracaena fragrans"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves up to 5 cm wide, not clearly wider above the middle",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaves up to about 45 cm long, or only 1-2 cm wide and often edged with red",
+    [
+     "Dracaena reflexa"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 60-100 cm long and 3-5 cm wide",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "edge",
+    "Edge with a narrow whitish translucent line, flat",
+    [
+     "Dracaena aletriformis"
+    ]
+   ],
+   [
+    "edge",
+    "Edge without a pale line, clearly wavy near the base; very many leaves in one umbrella-shaped tuft",
+    [
+     "Dracaena umbraculifera"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "genus": "Nicotiana",
+ "sources": [
+  {
+   "name": "NSW Flora Online (PlantNET): Nicotiana glauca",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Nicotiana~glauca"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 4: Nicotiana",
+   "url": "https://archive.org/details/standardcycloped04bailrich"
+  }
+ ],
+ "species": {
+  "Nicotiana glauca": {
+   "shape": "Simple, oval to elliptic, up to 13 cm × 5 cm, on young shoots larger",
+   "edge": "Smooth; tip pointed, base rounded",
+   "stalk": "Clear, slender stalk",
+   "detail": "Strikingly blue-grey with a waxy bloom, thick, completely hairless and not sticky",
+   "fruit": "Dry egg-shaped capsule, 0.7-1.3 cm, sitting in the papery calyx, with dust-fine seeds",
+   "flower": "Narrow yellow tube, 2-4 cm long, hardly widened at the mouth, in loose bunches, nearly all year",
+   "bark": "Smooth, green to grey-brown; young stems with a blue bloom",
+   "other": "Thin, loose shrub or small tree, up to 6 m, on rubble, walls and roadsides; poisonous",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Nicotiana glauca",
+   "b": "Eucalyptus globulus",
+   "differences": [
+    [
+     "shape",
+     "one leaf at a time along the twig, stalked",
+     "young leaves in pairs, without a stalk; later ones long sickles"
+    ],
+    [
+     "detail",
+     "no smell of eucalyptus",
+     "strong smell of eucalyptus when crushed"
+    ],
+    [
+     "fruit",
+     "small dry capsule in a papery calyx",
+     "hard woody, warty top, 1.5-3 cm"
+    ],
+    [
+     "flower",
+     "yellow tubes",
+     "tufts of cream-white stamens"
+    ]
+   ]
+  },
+  {
+   "a": "Nicotiana glauca",
+   "b": "Cestrum parqui",
+   "differences": [
+    [
+     "shape",
+     "oval, up to 5 cm wide",
+     "narrow, lance-shaped, 1-3 cm wide"
+    ],
+    [
+     "detail",
+     "blue-grey, waxy, no strong smell",
+     "green, with a bad smell when rubbed"
+    ],
+    [
+     "fruit",
+     "dry capsule",
+     "small black berry"
+    ],
+    [
+     "flower",
+     "yellow tube, 2-4 cm, rim almost closed",
+     "greenish yellow tube, 2-2.5 cm, star-shaped rim, scented at night"
+    ]
+   ]
+  }
+ ]
+}

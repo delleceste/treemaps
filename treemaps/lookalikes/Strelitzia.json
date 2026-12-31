@@ -1,0 +1,52 @@
+{
+ "genus": "Strelitzia",
+ "sources": [
+  {
+   "name": "Flora of Zimbabwe: Strelitzia nicolai",
+   "url": "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=211270"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 6: Strelitzia",
+   "url": "https://archive.org/details/standardcycloped06bailrich"
+  }
+ ],
+ "species": {
+  "Strelitzia nicolai": {
+   "shape": "Simple, very large, oblong, blade up to 2 m long, in two flat rows like a fan",
+   "edge": "Smooth, but soon torn across by the wind; base rounded",
+   "stalk": "Long, 1-2 m, with a deep groove, clasping the stem",
+   "detail": "Glossy green, leathery, with many close parallel side veins",
+   "fruit": "Woody capsule in three parts; black seeds with a bright orange woolly tuft",
+   "flower": "Several beak-like dark sheaths, one growing out of the other; sepals white, petals blue",
+   "bark": "Real woody trunks with ring-shaped leaf scars, in clumps, up to 12 m",
+   "other": "The common bird-of-paradise flower, Strelitzia reginae, has orange and blue flowers and no trunk",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Strelitzia nicolai",
+   "b": "Ensete ventricosum",
+   "differences": [
+    [
+     "shape",
+     "leaves in two flat rows, on long stalks",
+     "leaves in a dense spiral, almost without a stalk"
+    ],
+    [
+     "detail",
+     "midrib pale green",
+     "midrib broad, usually red"
+    ],
+    [
+     "bark",
+     "slender woody trunks in a clump",
+     "single thick stem of soft leaf bases, swollen at the foot"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "genus": "Alsophila",
+ "sources": [
+  {
+   "name": "NSW Flora Online (PlantNET): Cyathea australis (= Alsophila australis)",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Cyathea~australis"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Dicksonia antarctica",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Dicksonia~antarctica"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 1: Alsophila",
+   "url": "https://archive.org/details/standardcycloped01bailrich"
+  }
+ ],
+ "species": {
+  "Alsophila australis": {
+   "shape": "Fern frond, 2-3 m long, mostly divided three times, in one wide crown on top of the trunk",
+   "edge": "Last segments shallowly toothed or scalloped",
+   "stalk": "Up to 60 cm long; dark brown base with cone-shaped spines and stiff, shiny red-brown scales 2-5 cm long",
+   "detail": "Dark green above, paler below; base of the stalk rough and scaly, without soft hairs",
+   "fruit": "No fruit: round spore patches below, away from the edge of the segment, without a real cover",
+   "flower": null,
+   "bark": "Trunk 2.5-20 m high, 16-40 cm thick, covered above with the bases of old stalks and scales",
+   "from": [
+    0,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Alsophila australis",
+   "b": "Dicksonia antarctica",
+   "differences": [
+    [
+     "stalk",
+     "up to 60 cm, with cone-shaped spines at the base",
+     "up to 30 cm, almost smooth"
+    ],
+    [
+     "detail",
+     "base of the stalk with stiff, shiny, flat scales",
+     "base of the stalk and crown with soft red-brown hairs"
+    ],
+    [
+     "fruit",
+     "round spore patches, not at the edge, no cover",
+     "spore patches at the edge of the segment, under a small flap"
+    ],
+    [
+     "bark",
+     "covered with rough stalk bases above",
+     "very thick, matted with fibrous brown roots"
+    ]
+   ]
+  },
+  {
+   "a": "Alsophila australis",
+   "b": "Sphaeropteris cooperi",
+   "differences": [
+    [
+     "stalk",
+     "dark brown base with cone-shaped spines, red-brown scales",
+     "brownish base with small warts, long whitish scales"
+    ],
+    [
+     "bark",
+     "rough with the bases of old stalks",
+     "old stalks fall off and leave clear oval, coin-like scars"
+    ]
+   ]
+  }
+ ]
+}

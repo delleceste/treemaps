@@ -1,0 +1,35 @@
+{
+ "genus": "Cylindropuntia",
+ "sources": [
+  {
+   "name": "Verloove et al. 2018, Haseltonia 25: key to the opuntioid cacti of the Canary Islands",
+   "url": "https://descargas.grancanaria.com/jardincanario/documentosweb/publicaciones-herbario/2018.%20Verloove%20et%20al%20New%20Cactus%20Records,%20Haseltonia-25.pdf"
+  },
+  {
+   "name": "Britton & Rose, The Cactaceae, vol. 1 (1919-1920)",
+   "url": "https://archive.org/details/cactaceaedescrip01brit"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Cylindropuntia imbricata",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Cylindropuntia~imbricata"
+  }
+ ],
+ "species": {
+  "Cylindropuntia imbricata": {
+   "shape": "No flat pads: round, rope-like joints up to 40 cm long and 2-5 cm thick, growing at all angles, firmly attached",
+   "edge": "8-30 spines at a point, 2-3 cm long, brown, each in a loose papery sheath; they do not hide the stem",
+   "stalk": null,
+   "detail": "Joints knobbly, with high, narrow knobs 2-2.5 cm long, flattened from the sides; round leaves 1-2.5 cm long on young joints, soon falling",
+   "fruit": "Yellow, 3-5 cm, very knobbly, without spines, single, dry-looking",
+   "flower": "Pink-purple, 4-9 cm across, at the branch ends",
+   "bark": "Woody trunk; dead joints leave a wooden tube full of holes",
+   "other": "2-4 m. Other chollas break off at a touch or are low bushes; Austrocylindropuntia subulata has green leaves up to 12 cm and spines without a sheath",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "similar": []
+}

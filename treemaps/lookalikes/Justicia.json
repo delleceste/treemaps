@@ -1,0 +1,45 @@
+{
+ "genus": "Justicia",
+ "sources": [],
+ "species": {
+  "Justicia adhatoda": {
+   "shape": "Simple, in pairs, elliptic to lance-shaped, 10-20 cm long",
+   "edge": "Smooth; pointed at both ends",
+   "stalk": "1-3 cm",
+   "detail": "Dark green, thin to leathery, almost hairless, with a strong unpleasant smell when rubbed; 8-12 pairs of curved side veins",
+   "fruit": "Small dry club-shaped capsule, 2-3 cm, with 4 seeds",
+   "flower": "White, two-lipped, 2.5-3 cm, with purple stripes on the lower lip, in dense spikes with leaf-like green bracts",
+   "bark": "Smooth, pale grey-brown; young stems swollen at the joints",
+   "other": "Evergreen shrub, 1.5-4 m, from southern Asia, used in old gardens and hedges",
+   "from": []
+  }
+ },
+ "similar": [
+  {
+   "a": "Justicia adhatoda",
+   "b": "Laurus nobilis",
+   "differences": [
+    [
+     "shape",
+     "leaves in pairs",
+     "one leaf at a time"
+    ],
+    [
+     "detail",
+     "thin, unpleasant smell when rubbed",
+     "leathery, spicy bay smell"
+    ],
+    [
+     "fruit",
+     "dry capsule",
+     "black berry"
+    ],
+    [
+     "flower",
+     "white, two-lipped, in leafy spikes",
+     "small, yellowish, in tufts"
+    ]
+   ]
+  }
+ ]
+}

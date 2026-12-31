@@ -1,0 +1,161 @@
+{
+ "genus": "Aloe",
+ "note": "Aloes cross easily in gardens. On the Mediterranean coast nearly every large bush with orange-red winter flowers is Aloe arborescens.",
+ "sources": [
+  {
+   "name": "NSW Flora Online (PlantNET): Aloe arborescens",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Aloe~arborescens"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 1: Aloe",
+   "url": "https://archive.org/details/standardcycloped01bailrich"
+  },
+  {
+   "name": "Flora of Zimbabwe: Aloe arborescens",
+   "url": "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=113740"
+  }
+ ],
+ "species": {
+  "Aloe arborescens": {
+   "shape": "Simple, fleshy, narrow, curved like a sickle, 50-60 cm × 4-7 cm, in many loose rosettes",
+   "edge": "Regular pale teeth 3-5 mm long, all pointing forwards, fairly soft",
+   "stalk": "None; the leaf clasps the stem",
+   "detail": "Dull grey-green to blue-green, no spots, no prickles on the faces; clear bitter sap",
+   "fruit": "Dry narrow capsule, 1-1.4 cm",
+   "flower": "Tubes 3-4 cm long, orange-red, seldom yellow, in simple cone-shaped spikes, several to a rosette; mostly in winter",
+   "bark": "Thin woody stems, covered with dry leaves below the rosettes",
+   "other": "A many-stemmed bush, 2-3 m, wider than tall",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Aloe ferox": {
+   "shape": "Simple, very fleshy, broad and lance-shaped, about 70 cm × 10-13 cm, in one big rosette",
+   "edge": "Stout red-brown teeth",
+   "stalk": "None; broad clasping base",
+   "detail": "Dull grey-green, reddish with age or drought; often scattered prickles on both faces; dark bitter sap",
+   "fruit": "Dry capsule",
+   "flower": "Tubes about 3 cm long, orange-red to yellowish, in one large upright candelabra of 5-10 dense spikes",
+   "bark": "One thick stem wrapped in old dry leaves",
+   "other": "Single-stemmed, usually 2-3 m",
+   "from": [
+    1
+   ]
+  },
+  "Aloe thraskii": {
+   "shape": "Simple, very fleshy, long, deeply channelled, up to about 1.6 m × 20 cm, curving back so far that the tips point to the trunk",
+   "edge": "Small reddish teeth on a thin red edge",
+   "stalk": "None; broad clasping base",
+   "detail": "Olive-green to grey-green; faces smooth, at most a few prickles on the lower one",
+   "fruit": null,
+   "flower": "Yellow to pale orange, in a candelabra of several short, dense, stout spikes",
+   "bark": "One stem wrapped in a skirt of old dry leaves",
+   "other": "Single-stemmed, 2-4 m; from the dunes of Natal",
+   "from": []
+  }
+ },
+ "similar": [
+  {
+   "a": "Aloe arborescens",
+   "b": "Aloe ferox",
+   "differences": [
+    [
+     "shape",
+     "narrow, 4-7 cm wide, many rosettes",
+     "broad, 10-13 cm wide, one big rosette"
+    ],
+    [
+     "edge",
+     "pale teeth 3-5 mm",
+     "stout red-brown teeth"
+    ],
+    [
+     "detail",
+     "no prickles on the faces",
+     "often prickles on both faces"
+    ],
+    [
+     "flower",
+     "single cone-shaped spikes",
+     "one candelabra of 5-10 spikes"
+    ],
+    [
+     "habit",
+     "many-stemmed bush",
+     "one thick stem"
+    ]
+   ]
+  },
+  {
+   "a": "Aloe ferox",
+   "b": "Aloe thraskii",
+   "differences": [
+    [
+     "shape",
+     "about 70 cm long, rising or spreading",
+     "up to 1.6 m long, deeply channelled, curving back to the trunk"
+    ],
+    [
+     "edge",
+     "stout red-brown teeth",
+     "small reddish teeth"
+    ],
+    [
+     "flower",
+     "long dense spikes, mostly orange-red",
+     "short stout spikes, yellow to pale orange"
+    ]
+   ]
+  },
+  {
+   "a": "Aloe arborescens",
+   "b": "Aloidendron barberae",
+   "differences": [
+    [
+     "shape",
+     "4-7 cm wide, curved like a sickle",
+     "7-9 cm wide, deeply channelled, up to 90 cm"
+    ],
+    [
+     "habit",
+     "bush with many thin stems, 2-3 m",
+     "real tree with a thick smooth trunk that forks again and again"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves narrow, 4-7 cm wide, curved like a sickle, in many rosettes on a bush",
+    [
+     "Aloe arborescens"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves broad, 10 cm or more, in one big rosette on a single stem",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves about 70 cm long, rising or spreading; stout red-brown teeth, often prickles on the faces",
+    [
+     "Aloe ferox"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves up to about 1.6 m long, deeply channelled, bent back so that the tips point to the trunk; teeth small",
+    [
+     "Aloe thraskii"
+    ]
+   ]
+  ]
+ }
+}

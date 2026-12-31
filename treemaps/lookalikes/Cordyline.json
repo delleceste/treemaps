@@ -1,0 +1,171 @@
+{
+ "genus": "Cordyline",
+ "sources": [
+  {
+   "name": "NSW Flora Online (PlantNET): Cordyline australis",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Cordyline~australis"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Cordyline stricta",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Cordyline~stricta"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 2: Cordyline",
+   "url": "https://archive.org/details/standardcycloped02bailrich"
+  },
+  {
+   "name": "New Zealand Plant Conservation Network: Cordyline australis",
+   "url": "https://www.nzpcn.org.nz/flora/species/cordyline-australis/"
+  }
+ ],
+ "species": {
+  "Cordyline australis": {
+   "shape": "Simple, narrow, sword-shaped, 30-100 cm × 3-6 cm, in dense round tufts at the branch ends",
+   "edge": "Smooth; long pointed tip without a hard spine",
+   "stalk": "None; only slightly narrower towards the base",
+   "detail": "Green on both sides, purple in some garden forms; many fine parallel veins, midrib hardly visible; dead leaves hang below the tuft",
+   "fruit": "Round berry about 4-7 mm, white to bluish white",
+   "flower": "Small, white, scented, 5-6 mm, in much-branched bunches 60-150 cm long",
+   "bark": "Rough, corky, grey-brown, cracked",
+   "other": "Palm-like tree, up to 12 m or more. The rarer Cordyline indivisa has much broader leaves, blue-grey below, usually in one huge tuft",
+   "from": [
+    0,
+    2,
+    3
+   ]
+  },
+  "Cordyline fruticosa": {
+   "shape": "Simple, elliptic to lance-shaped, 30-75 cm × 5-12 cm, in loose tufts",
+   "edge": "Smooth; tip pointed",
+   "stalk": "10-15 cm long, deeply grooved, clearly set off from the blade",
+   "detail": "Green, or more often red, purple or striped; clear midrib with slanting side veins",
+   "fruit": "Berry, red",
+   "flower": "Small, white, lilac or reddish, in branched bunches",
+   "bark": "Thin stems with ring-shaped scars, 1-3 m tall",
+   "other": "In Europe mostly indoors",
+   "from": [
+    2
+   ]
+  },
+  "Cordyline stricta": {
+   "shape": "Simple, very narrow, 30-50 cm × 1-2 cm, arching",
+   "edge": "Smooth, or fraying irregularly near the base with age; tip pointed",
+   "stalk": "None; the blade is hardly narrower towards the base",
+   "detail": "Green on both sides, more or less flat",
+   "fruit": "Round berry 1-1.5 cm, purple to black",
+   "flower": "Bluish to lilac, 4-9.5 mm, in bunches 20-40 cm long",
+   "bark": "Thin cane-like stems, up to 5 m, often several together",
+   "from": [
+    1,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Cordyline australis",
+   "b": "Yucca aloifolia",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "finely toothed"
+    ],
+    [
+     "detail",
+     "bends easily, tip harmless",
+     "stiff, tip a hard spine 1-2 cm long"
+    ],
+    [
+     "fruit",
+     "tiny whitish berries",
+     "fleshy, 6-8 cm long, purplish"
+    ],
+    [
+     "flower",
+     "tiny, 5-6 mm, in airy bunches",
+     "large white bells, about 5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Cordyline australis",
+   "b": "Yucca gigantea",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "finely rough like a file"
+    ],
+    [
+     "flower",
+     "tiny, 5-6 mm, in airy bunches",
+     "large white bells, 4-6 cm"
+    ],
+    [
+     "bark",
+     "slender trunk, foot not swollen",
+     "thick trunk with a swollen foot"
+    ]
+   ]
+  },
+  {
+   "a": "Cordyline australis",
+   "b": "Cordyline stricta",
+   "differences": [
+    [
+     "shape",
+     "3-6 cm wide",
+     "only 1-2 cm wide"
+    ],
+    [
+     "fruit",
+     "whitish, 4-7 mm",
+     "purple to black, 1-1.5 cm"
+    ],
+    [
+     "flower",
+     "white, in bunches 60-150 cm long",
+     "bluish to lilac, in bunches 20-40 cm long"
+    ],
+    [
+     "habit",
+     "tree with a corky trunk",
+     "shrub with thin canes, up to 5 m"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "stalk",
+    "Leaves on a clear, grooved stalk 10-15 cm long, blade 5-12 cm wide, often red or purple",
+    [
+     "Cordyline fruticosa"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaves narrow and sword-shaped, without a stalk",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves 3-6 cm wide, 30-100 cm long, in dense round tufts",
+    [
+     "Cordyline australis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves only 1-2 cm wide, 30-50 cm long, on thin canes",
+    [
+     "Cordyline stricta"
+    ]
+   ]
+  ]
+ }
+}

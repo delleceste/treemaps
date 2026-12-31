@@ -1,0 +1,109 @@
+{
+ "genus": "Yucca",
+ "sources": [
+  {
+   "name": "NSW Flora Online (PlantNET): Yucca aloifolia",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Yucca~aloifolia"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 6: Yucca",
+   "url": "https://archive.org/details/standardcycloped06bailrich"
+  }
+ ],
+ "species": {
+  "Yucca aloifolia": {
+   "shape": "Simple, narrow, dagger-shaped, straight and stiff, up to 70-100 cm × 3-5 cm, all along the upper stem",
+   "edge": "Very finely toothed, rough to the touch; no loose threads",
+   "stalk": "None; the leaf sits on the stem with a broad base",
+   "detail": "Dark or bluish green, thick; tip a hard, dangerous spine 1-2 cm long",
+   "fruit": "Fleshy, hanging, oblong, 6-8 cm long, purplish, with black seeds; does not open",
+   "flower": "White bells, about 5 cm long, in a dense upright bunch just above the leaves",
+   "bark": "Slender stems with leaf scars or dead leaves, not swollen at the foot",
+   "other": "1.5-5 m, often a leaning clump; forms with yellow-edged leaves are common. Yucca gloriosa has almost smooth leaf edges and a short thick stem",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Yucca gigantea": {
+   "shape": "Simple, narrow, sword-shaped, bending outwards, 50-100 cm × 5-8 cm, in tufts at the branch ends",
+   "edge": "Finely rough like a file; no loose threads",
+   "stalk": "None; slightly narrower just above the broad base",
+   "detail": "Glossy green, fairly soft; the tip is not a spine and does not hurt",
+   "fruit": "Fleshy, oblong, yellowish",
+   "flower": "White bells, about 4-6 cm, in a dense upright bunch above the leaves",
+   "bark": "Rough, brown; trunk thick, with a swollen foot like an elephant's in old plants",
+   "other": "The largest yucca in gardens, up to 8-10 m; also sold as a house plant",
+   "from": [
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Yucca aloifolia",
+   "b": "Yucca gigantea",
+   "differences": [
+    [
+     "shape",
+     "stiff and straight, 3-5 cm wide",
+     "bends outwards, 5-8 cm wide"
+    ],
+    [
+     "detail",
+     "tip a hard spine 1-2 cm long",
+     "tip soft, harmless"
+    ],
+    [
+     "fruit",
+     "purplish",
+     "yellowish"
+    ],
+    [
+     "bark",
+     "slender stems, foot not swollen",
+     "thick trunk with a swollen foot"
+    ]
+   ]
+  },
+  {
+   "a": "Yucca gigantea",
+   "b": "Beaucarnea recurvata",
+   "differences": [
+    [
+     "shape",
+     "5-8 cm wide, sword-shaped",
+     "only 1-2 cm wide, long and hanging like hair"
+    ],
+    [
+     "flower",
+     "large white bells",
+     "tiny, cream-coloured, in airy bunches"
+    ],
+    [
+     "bark",
+     "foot swollen but trunk-like",
+     "foot swollen like a huge bottle or ball"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaf stiff, ending in a hard dangerous spine 1-2 cm long; blade 3-5 cm wide",
+    [
+     "Yucca aloifolia"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf fairly soft, tip harmless; blade 5-8 cm wide",
+    [
+     "Yucca gigantea"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "genus": "Passiflora",
+ "note": "The common passion flower of European walls is not this one but Passiflora caerulea, with 5 to 7 lobes without teeth, evergreen leaves and orange fruits. Many records of Passiflora incarnata may well be that species.",
+ "sources": [
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 5: Passiflora",
+   "url": "https://archive.org/details/standardcycloped05bailrich"
+  }
+ ],
+ "species": {
+  "Passiflora incarnata": {
+   "shape": "Simple, cut into 3 lobes to about half its depth, broadly heart-shaped in outline, 6-15 cm",
+   "edge": "3 pointed lobes with fine sharp teeth all round",
+   "stalk": "Several cm, with 2 glands at its top, right under the blade",
+   "detail": "Thin, dull green, almost hairless",
+   "fruit": "Oval berry about 5 cm long, green to yellow, hollow-sounding",
+   "flower": "About 5-7 cm across, white to pale lilac, with a crown of wavy purple threads",
+   "bark": "No bark to speak of: thin green stems with tendrils",
+   "other": "A climber, not a tree; dies back to the ground in winter and sprouts from the root",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": []
+}

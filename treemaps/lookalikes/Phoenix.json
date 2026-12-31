@@ -1,0 +1,316 @@
+{
+ "genus": "Phoenix",
+ "note": "All these palms cross freely when planted together, so park trees may be in between. A massive trunk with a dense green crown is safe for the Canary palm. Without fruit, the Cretan and the common date palm can hardly be told apart, except by where they grow.",
+ "sources": [
+  {
+   "name": "Identifying Commonly Cultivated Palms (USDA ITP): Phoenix canariensis",
+   "url": "https://idtools.org/palm_id/index.cfm?packageID=1109&entityID=3226"
+  },
+  {
+   "name": "Identifying Commonly Cultivated Palms (USDA ITP): Phoenix dactylifera",
+   "url": "https://idtools.org/palm_id/index.cfm?packageID=1109&entityID=3227"
+  },
+  {
+   "name": "Identifying Commonly Cultivated Palms (USDA ITP): Phoenix reclinata",
+   "url": "https://idtools.org/palm_id/index.cfm?packageID=1109&entityID=3228"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Phoenix canariensis",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Phoenix~canariensis"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 5: Phoenix",
+   "url": "https://archive.org/details/standardcycloped05bailrich"
+  },
+  {
+   "name": "EUFORGEN: Phoenix theophrasti",
+   "url": "https://www.euforgen.org/species/phoenix-theophrasti"
+  },
+  {
+   "name": "Flora of Zimbabwe: Phoenix reclinata",
+   "url": "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=111930"
+  }
+ ],
+ "species": {
+  "Phoenix canariensis": {
+   "shape": "Feather-shaped, 5-7 m long, up to about 100 in a very dense round crown; leaflets up to 40 cm × 3 cm, folded lengthwise into a V",
+   "edge": "Leaflets stiff, pointed, with smooth edges",
+   "stalk": "Very short; the lowest leaflets are turned into long, thick, extremely sharp spines",
+   "detail": "Plain deep green, not blue-grey; leaflets set close together, almost in one plane, on an arching, twisted midrib",
+   "fruit": "Oval date 1.5-2.3 cm long, yellow to orange-red, with thin flesh",
+   "flower": "Small, yellowish, on much-branched orange stalks 1-2 m long; male and female trees",
+   "bark": "One massive trunk, up to 1 m or more thick, with wide diamond-shaped leaf scars, often a bulge like a pineapple under the crown",
+   "other": "Never makes suckers at the foot",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Phoenix dactylifera": {
+   "shape": "Feather-shaped, up to 6 m long, fewer and more upright in an open crown; leaflets 20-40 cm long, folded lengthwise into a V",
+   "edge": "Leaflets very stiff, pointed, with smooth edges",
+   "stalk": "Short; the lowest leaflets are turned into sharp, thin spines",
+   "detail": "Grey-green to blue-green with a whitish bloom; leaflets set in irregular groups that point in several directions",
+   "fruit": "Fleshy sweet date 3-4 cm long or more, yellow, red or brown, in heavy hanging bunches",
+   "flower": "Small, cream-white, on branched orange stalks 1-2 m long; male and female trees",
+   "bark": "Slender trunk up to 45 cm thick and 25 m tall, rough with spiralling raised stubs of old leaves",
+   "other": "Makes suckers at the foot, unless they are cut away",
+   "from": [
+    1,
+    4
+   ]
+  },
+  "Phoenix theophrasti": {
+   "shape": "Feather-shaped, up to about 4 m long, in an open crown; leaflets narrow, folded lengthwise into a V",
+   "edge": "Leaflets very stiff, ending in a hard needle-sharp point",
+   "stalk": "Short; the lowest leaflets are turned into sharp spines",
+   "detail": "Grey-green to silvery; leaflets point in several directions, so that the leaf looks bristly",
+   "fruit": "Small date about 1.5 cm × 1 cm, yellow-brown to blackish, with thin, fibrous, hardly sweet flesh, in short upright bunches",
+   "flower": "Small, cream-white, on short, more or less upright stalks; male and female trees",
+   "bark": "Several slender trunks from one foot, rough with the stubs of old leaves; up to about 15-17 m",
+   "other": "Wild only on Crete, a few other places in Greece, and south-western Turkey",
+   "from": [
+    5
+   ]
+  },
+  "Phoenix reclinata": {
+   "shape": "Feather-shaped, 3-5 m long, curving strongly outwards; leaflets about 30 cm × 2.5 cm, folded lengthwise into a V",
+   "edge": "Leaflets pointed, with smooth edges",
+   "stalk": "Short; the lowest leaflets are turned into sharp, thin spines",
+   "detail": "Glossy bright to dark green, not blue-grey; leaflets partly in small groups pointing in several directions",
+   "fruit": "Oval, 1-2.5 cm long, orange to red-brown, with thin flesh",
+   "flower": "Small, cream-coloured, on orange stalks up to 1 m long; male and female trees",
+   "bark": "A clump of slender, often leaning trunks only 15-18 cm thick, up to 10 m tall, with crowded ring scars and brown fibres",
+   "from": [
+    2,
+    4,
+    6
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Phoenix canariensis",
+   "b": "Phoenix dactylifera",
+   "differences": [
+    [
+     "shape",
+     "crown very dense and round, leaves 5-7 m, arching",
+     "crown open, fewer leaves up to 6 m, more upright"
+    ],
+    [
+     "detail",
+     "deep green; leaflets close and regular, almost in one plane",
+     "grey-green to blue-green; leaflets in irregular groups, pointing in several directions"
+    ],
+    [
+     "fruit",
+     "1.5-2.3 cm, thin dry flesh",
+     "3-4 cm or more, thick sweet flesh"
+    ],
+    [
+     "bark",
+     "trunk up to 1 m thick, wide diamond-shaped scars",
+     "trunk up to 45 cm thick, spiralling raised stubs"
+    ],
+    [
+     "habit",
+     "always a single trunk",
+     "suckers at the foot unless removed"
+    ]
+   ]
+  },
+  {
+   "a": "Phoenix dactylifera",
+   "b": "Phoenix theophrasti",
+   "differences": [
+    [
+     "shape",
+     "leaves up to 6 m long",
+     "leaves up to about 4 m long"
+    ],
+    [
+     "edge",
+     "leaflets stiff and pointed",
+     "leaflets very stiff, with needle-sharp tips"
+    ],
+    [
+     "fruit",
+     "3-4 cm or more, fleshy and sweet, in long hanging bunches",
+     "about 1.5 cm, thin fibrous flesh, in short upright bunches"
+    ],
+    [
+     "bark",
+     "trunks up to 45 cm thick, often single in parks",
+     "several slender trunks, usually a clump"
+    ],
+    [
+     "place",
+     "planted, now and then self-sown",
+     "wild near the coast of Crete and in a few places in the Aegean and Turkey"
+    ]
+   ]
+  },
+  {
+   "a": "Phoenix canariensis",
+   "b": "Phoenix theophrasti",
+   "differences": [
+    [
+     "shape",
+     "5-7 m long, in a dense round crown",
+     "up to about 4 m long, in an open crown"
+    ],
+    [
+     "detail",
+     "deep green; leaflets regular",
+     "grey-green to silvery; leaflets pointing in several directions"
+    ],
+    [
+     "bark",
+     "one massive trunk, up to 1 m thick",
+     "several slender trunks from one foot"
+    ]
+   ]
+  },
+  {
+   "a": "Phoenix canariensis",
+   "b": "Phoenix reclinata",
+   "differences": [
+    [
+     "shape",
+     "5-7 m long",
+     "3-5 m long, curving strongly outwards"
+    ],
+    [
+     "detail",
+     "dull deep green, leaflets almost in one plane",
+     "glossy green, leaflets partly in groups at different angles"
+    ],
+    [
+     "bark",
+     "one massive trunk, up to 1 m thick",
+     "clump of leaning trunks 15-18 cm thick"
+    ]
+   ]
+  },
+  {
+   "a": "Phoenix dactylifera",
+   "b": "Phoenix reclinata",
+   "differences": [
+    [
+     "detail",
+     "grey-green with a whitish bloom",
+     "glossy green, no bloom"
+    ],
+    [
+     "fruit",
+     "3-4 cm or more, thick flesh",
+     "1-2.5 cm, thin flesh"
+    ],
+    [
+     "bark",
+     "upright trunks up to 45 cm thick, stubs of old leaves",
+     "leaning trunks 15-18 cm thick, crowded rings"
+    ]
+   ]
+  },
+  {
+   "a": "Phoenix canariensis",
+   "b": "Butia odorata",
+   "differences": [
+    [
+     "shape",
+     "arching, 5-7 m long",
+     "strongly curved back towards the trunk, 2-3 m long"
+    ],
+    [
+     "stalk",
+     "long sharp spines made of the lowest leaflets",
+     "short teeth along both edges of the leaf stalk"
+    ],
+    [
+     "detail",
+     "deep green; leaflets folded like a V",
+     "blue-grey; leaflets folded like an upside-down V"
+    ],
+    [
+     "fruit",
+     "like a small date, one long grooved stone",
+     "round, yellow to orange, juicy, smelling of apricot"
+    ]
+   ]
+  },
+  {
+   "a": "Phoenix canariensis",
+   "b": "Jubaea chilensis",
+   "differences": [
+    [
+     "stalk",
+     "long sharp spines at the foot of the leaf",
+     "no spines"
+    ],
+    [
+     "detail",
+     "leaflets folded like a V",
+     "leaflets folded like an upside-down V"
+    ],
+    [
+     "fruit",
+     "like a small date",
+     "like a tiny coconut, 3-4 cm"
+    ],
+    [
+     "bark",
+     "rough with diamond-shaped scars",
+     "smooth and grey, extremely thick"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves plain green, dull or glossy, without a grey-blue bloom",
+    "2"
+   ],
+   [
+    "detail",
+    "Leaves grey-green, blue-green or silvery",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves 5-7 m long, in a dense round crown on one massive trunk, up to 1 m thick",
+    [
+     "Phoenix canariensis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 3-5 m long, curving outwards, on slender, often leaning trunks 15-18 cm thick, usually in a clump",
+    [
+     "Phoenix reclinata"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "fruit",
+    "Dates 3-4 cm long or more, fleshy, in long hanging bunches; leaves up to 6 m long",
+    [
+     "Phoenix dactylifera"
+    ]
+   ],
+   [
+    "fruit",
+    "Dates only about 1.5 cm long, with thin fibrous flesh, in short upright bunches; leaves up to about 4 m long",
+    [
+     "Phoenix theophrasti"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "genus": "Trachycarpus",
+ "sources": [
+  {
+   "name": "Identifying Commonly Cultivated Palms (USDA ITP): Trachycarpus fortunei",
+   "url": "https://idtools.org/palm_id/index.cfm?packageID=1109&entityID=3253"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 6: Trachycarpus",
+   "url": "https://archive.org/details/standardcycloped06bailrich"
+  },
+  {
+   "name": "Identifying Commonly Cultivated Palms (USDA ITP): Chamaerops humilis",
+   "url": "https://idtools.org/palm_id/index.cfm?packageID=1109&entityID=3203"
+  },
+  {
+   "name": "Identifying Commonly Cultivated Palms (USDA ITP): Washingtonia filifera",
+   "url": "https://idtools.org/palm_id/index.cfm?packageID=1109&entityID=3257"
+  }
+ ],
+ "species": {
+  "Trachycarpus fortunei": {
+   "shape": "Fan-shaped, almost a full circle, up to 1 m across, cut far below the middle, often almost to the base, into many narrow segments",
+   "edge": "Segments with a tiny split at the tip, up to 1 cm deep; tips stiff or drooping; no threads between them",
+   "stalk": "Longer than the blade; its edges only have fine blunt teeth or bumps, no real spines",
+   "detail": "Dark green above, silvery green below; a small raised triangular to round flap where stalk and blade meet",
+   "fruit": "Kidney-shaped, 1-1.5 cm, blue-black with a waxy bloom",
+   "flower": "Tiny, yellow, in dense much-branched bunches up to 50 cm long among the leaves; male and female trees",
+   "bark": "One slender trunk, up to 12 m tall and 30 cm thick, wrapped in matted brown fibres and stubs of old leaves",
+   "other": "Chamaerops humilis, the Mediterranean dwarf fan palm, has long sharp spines along the leaf stalk and is usually a low clump of several trunks",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Trachycarpus fortunei",
+   "b": "Washingtonia filifera",
+   "differences": [
+    [
+     "shape",
+     "up to 1 m across, cut far below the middle",
+     "1-1.5 m across, cut to about the middle"
+    ],
+    [
+     "edge",
+     "no threads",
+     "many long white threads between the segments"
+    ],
+    [
+     "stalk",
+     "only fine blunt teeth",
+     "strong hooked spines"
+    ],
+    [
+     "fruit",
+     "kidney-shaped, 1-1.5 cm",
+     "almost round, up to 1 cm"
+    ],
+    [
+     "bark",
+     "slender trunk wrapped in brown fibres",
+     "thick column up to 1 m or more, without fibres; often a skirt of dead leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Trachycarpus fortunei",
+   "b": "Livistona chinensis",
+   "differences": [
+    [
+     "edge",
+     "tips stiff or slightly bent",
+     "tips split deeply into two long, hanging ribbons"
+    ],
+    [
+     "stalk",
+     "fine blunt teeth",
+     "sharp backward spines on the lower half"
+    ],
+    [
+     "bark",
+     "wrapped in brown fibres",
+     "bare, ringed, grey-brown"
+    ]
+   ]
+  }
+ ]
+}

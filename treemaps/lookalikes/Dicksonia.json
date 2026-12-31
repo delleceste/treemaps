@@ -1,0 +1,72 @@
+{
+ "genus": "Dicksonia",
+ "sources": [
+  {
+   "name": "NSW Flora Online (PlantNET): Dicksonia antarctica",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Dicksonia~antarctica"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 2: Dicksonia",
+   "url": "https://archive.org/details/standardcycloped02bailrich"
+  },
+  {
+   "name": "NSW Flora Online (PlantNET): Cyathea australis (= Alsophila australis)",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Cyathea~australis"
+  }
+ ],
+ "species": {
+  "Dicksonia antarctica": {
+   "shape": "Fern frond, 1-3 m long or more, divided three times, in one wide crown on top of the trunk",
+   "edge": "Last segments small, cut into teeth, their edges rolled under where there are spores",
+   "stalk": "Short, up to 30 cm, green to yellow-brown, almost smooth",
+   "detail": "Leathery, glossy dark green above, paler below; soft red-brown hairs at the base of the stalk, no scales",
+   "fruit": "No fruit: spore patches about 1 mm wide at the edge of the segments, each under a small flap",
+   "flower": null,
+   "bark": "Trunk very thick, often 30 cm or more, up to about 5 m, matted with coarse brown roots, dark red-brown hairs near the crown",
+   "other": "By far the commonest tree fern in European gardens",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Dicksonia antarctica",
+   "b": "Sphaeropteris cooperi",
+   "differences": [
+    [
+     "stalk",
+     "short, with red-brown hairs",
+     "long, with whitish scales"
+    ],
+    [
+     "bark",
+     "thick, matted with brown roots",
+     "slender, with clear oval, coin-like scars"
+    ]
+   ]
+  },
+  {
+   "a": "Dicksonia antarctica",
+   "b": "Cycas revoluta",
+   "differences": [
+    [
+     "shape",
+     "divided three times into tiny segments, soft",
+     "divided once into stiff narrow leaflets"
+    ],
+    [
+     "edge",
+     "small teeth",
+     "leaflets smooth, rolled under, with a sharp tip"
+    ],
+    [
+     "detail",
+     "young fronds uncurl like a bishop's staff",
+     "leaflets hard and glossy, only their tips curled when young"
+    ]
+   ]
+  }
+ ]
+}

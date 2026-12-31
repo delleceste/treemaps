@@ -1,0 +1,108 @@
+{
+ "genus": "Manihot",
+ "note": "The number and shape of the lobes vary, even on one plant, so look at several leaves and at the fruit. The description of Manihot grahamii rests on general knowledge.",
+ "sources": [
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 4: Manihot",
+   "url": "https://archive.org/details/standardcycloped04bailrich"
+  }
+ ],
+ "species": {
+  "Manihot esculenta": {
+   "shape": "Simple, cut like a hand into 3-7 lobes almost to the base; lobes lance-shaped, 8-20 cm long",
+   "edge": "Lobes long-pointed, widest near or above the middle, their edges smooth and even",
+   "stalk": "Long, often red, attached at or very near the edge of the blade",
+   "detail": "Dark green above, pale blue-green below; white milky sap",
+   "fruit": "Round capsule about 1.5 cm with six narrow wings",
+   "flower": "Small, yellowish to reddish bells without petals, in loose bunches",
+   "bark": "Slender knotty stems with raised leaf scars",
+   "other": "Shrub of 1-3 m with thick starchy roots; grown as cassava in warm countries",
+   "from": [
+    0
+   ]
+  },
+  "Manihot grahamii": {
+   "shape": "Simple, cut like a hand almost to the base into about 7-11 lobes, spread like a wheel",
+   "edge": "Lobes wider above the middle, narrowed and often waisted below, with a short pointed tip and otherwise smooth edges",
+   "stalk": "Long, slender, attached at or near the edge of the blade",
+   "detail": "Green above, pale blue-green below; white milky sap",
+   "fruit": "Round capsule without wings",
+   "flower": "Greenish yellow bells, often tinged with purple, in hanging bunches",
+   "bark": "Smooth grey-brown",
+   "other": "Small tree up to 5-7 m; stands some frost, planted for its leaves",
+   "from": []
+  }
+ },
+ "similar": [
+  {
+   "a": "Manihot esculenta",
+   "b": "Manihot grahamii",
+   "differences": [
+    [
+     "shape",
+     "3-7 lobes",
+     "about 7-11 lobes, spread like a wheel"
+    ],
+    [
+     "edge",
+     "lobes lance-shaped, with even edges",
+     "lobes wider above the middle, often waisted below"
+    ],
+    [
+     "fruit",
+     "capsule with six narrow wings",
+     "capsule without wings"
+    ],
+    [
+     "habit",
+     "shrub, 1-3 m, dies in frost",
+     "small tree, up to 5-7 m, stands some frost"
+    ]
+   ]
+  },
+  {
+   "a": "Manihot grahamii",
+   "b": "Ricinus communis",
+   "differences": [
+    [
+     "edge",
+     "lobes smooth-edged, cut almost to the base",
+     "lobes sharply toothed, cut to about the middle or deeper"
+    ],
+    [
+     "stalk",
+     "attached at or near the edge of the blade",
+     "attached well inside the blade"
+    ],
+    [
+     "detail",
+     "white milky sap",
+     "watery sap"
+    ],
+    [
+     "fruit",
+     "smooth",
+     "with soft spines"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "edge",
+    "3-7 lance-shaped lobes with even edges, not waisted",
+    [
+     "Manihot esculenta"
+    ]
+   ],
+   [
+    "edge",
+    "About 7-11 lobes, wider above the middle and often waisted below",
+    [
+     "Manihot grahamii"
+    ]
+   ]
+  ]
+ }
+}

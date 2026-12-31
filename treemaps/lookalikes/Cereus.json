@@ -1,0 +1,61 @@
+{
+ "genus": "Cereus",
+ "note": "Column cacti in parks are often mislabelled. Look for milky sap first: a column with white milk is a spurge (Euphorbia), not a cactus. Do not touch the milk.",
+ "sources": [
+  {
+   "name": "Britton & Rose, The Cactaceae, vol. 2 (1919-1920)",
+   "url": "https://archive.org/details/cactaceaedescrip02brit"
+  },
+  {
+   "name": "Flora of Zimbabwe: Cereus jamacaru",
+   "url": "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=169160"
+  },
+  {
+   "name": "Flora of Zimbabwe: Euphorbia ingens",
+   "url": "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=136070"
+  }
+ ],
+ "species": {
+  "Cereus repandus": {
+   "shape": "No leaves: thick upright green columns, 10-20 cm across, with a much-branched top",
+   "edge": "Usually 9-10 low ribs about 1 cm high, with many thin grey spines in clusters, the longest up to 5 cm",
+   "stalk": null,
+   "detail": "Grey-green, with a narrowing about every 20 cm; no milky sap",
+   "fruit": "Oblong, 3-4 cm, dark red, with white flesh and black seeds",
+   "flower": "White inside, funnel-shaped, 7-8 cm long, open only at night",
+   "bark": "Woody grey trunk up to 40 cm thick in old plants",
+   "other": "Garden plants under this name, or as 'Cereus peruvianus', often belong to another species, with 4-9 high ribs, short spines and flowers about 15 cm long",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Cereus repandus",
+   "b": "Euphorbia ingens",
+   "differences": [
+    [
+     "edge",
+     "9-10 low ribs, spines in clusters of many",
+     "usually 4 wing-like ribs, spines tiny, in pairs"
+    ],
+    [
+     "detail",
+     "clear watery sap",
+     "white milky sap that burns skin and eyes"
+    ],
+    [
+     "fruit",
+     "fleshy, 3-4 cm",
+     "small capsule with three lobes"
+    ],
+    [
+     "flower",
+     "large and white, at night",
+     "tiny and yellow, on the ribs near the tips"
+    ]
+   ]
+  }
+ ]
+}

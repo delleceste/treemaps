@@ -1,0 +1,68 @@
+{
+ "genus": "Dahlia",
+ "sources": [
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 2: Dahlia",
+   "url": "https://archive.org/details/standardcycloped02bailrich"
+  }
+ ],
+ "species": {
+  "Dahlia imperialis": {
+   "shape": "Compound, two to three times feather-divided, up to 60-90 cm long, in pairs; leaflets oval, long-pointed",
+   "edge": "Leaflets toothed",
+   "stalk": "Long, thick, clasping the stem with its base",
+   "detail": "Green, with few short scattered hairs",
+   "fruit": null,
+   "flower": "Hanging heads, 10-18 cm across, with pointed white to pale lilac rays, reddish at the base; late autumn",
+   "bark": "No bark: thick, knotty, bamboo-like stems with 4-6 edges",
+   "other": "Giant herb, 2-5.5 m, many unbranched stems from one root; dies down with the first frost",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Dahlia imperialis",
+   "b": "Sambucus nigra",
+   "differences": [
+    [
+     "shape",
+     "divided two to three times, up to 60-90 cm",
+     "divided once, 5-7 leaflets, up to 30 cm"
+    ],
+    [
+     "flower",
+     "huge hanging lilac to white heads",
+     "flat plates of tiny cream flowers"
+    ],
+    [
+     "bark",
+     "green to reddish, knotty, bamboo-like stems",
+     "grey-brown, corky, furrowed"
+    ]
+   ]
+  },
+  {
+   "a": "Dahlia imperialis",
+   "b": "Melia azedarach",
+   "differences": [
+    [
+     "detail",
+     "leaves in pairs on the stem",
+     "leaves one at a time, crowded at the twig ends"
+    ],
+    [
+     "fruit",
+     "dry seed heads",
+     "round yellow berries that stay through winter"
+    ],
+    [
+     "bark",
+     "green, bamboo-like stems, dying in winter",
+     "woody trunk, furrowed"
+    ]
+   ]
+  }
+ ]
+}

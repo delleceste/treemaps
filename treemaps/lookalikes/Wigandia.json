@@ -1,0 +1,79 @@
+{
+ "genus": "Wigandia",
+ "note": "Wigandia caracasana, with leaves white-felted below and up to 45 cm long, is often joined to this species; both forms are planted on warm coasts.",
+ "sources": [
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 6: Wigandia",
+   "url": "https://archive.org/details/standardcycloped06bailrich"
+  }
+ ],
+ "species": {
+  "Wigandia urens": {
+   "shape": "Simple, very large, broadly oval, 20-45 cm × 15-25 cm",
+   "edge": "Coarsely and doubly toothed, teeth irregular and blunt; tip blunt, base straight or heart-shaped",
+   "stalk": "Short to fairly long, thick, bristly",
+   "detail": "Rough and wrinkled, whitish or grey felt below; stiff hairs that can sting and give a rash",
+   "fruit": "Small dry capsule, about as long as the calyx or shorter",
+   "flower": "Violet to blue with a white tube, 1.5-2 cm across, in one-sided rolled-up spikes forming a large bunch",
+   "bark": "Thick, soft, bristly stems",
+   "other": "Coarse shrub, 2-4 m; do not touch without gloves",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Wigandia urens",
+   "b": "Solanum mauritianum",
+   "differences": [
+    [
+     "edge",
+     "coarsely toothed",
+     "smooth"
+    ],
+    [
+     "detail",
+     "rough, with stiff stinging hairs",
+     "soft velvet"
+    ],
+    [
+     "fruit",
+     "dry capsule",
+     "yellow berries"
+    ],
+    [
+     "flower",
+     "in one-sided rolled-up spikes",
+     "in flat-topped heads"
+    ]
+   ]
+  },
+  {
+   "a": "Wigandia urens",
+   "b": "Paulownia tomentosa",
+   "differences": [
+    [
+     "shape",
+     "one leaf at a time, longer than wide",
+     "leaves in pairs, heart-shaped, about as wide as long"
+    ],
+    [
+     "edge",
+     "coarsely toothed",
+     "smooth or with a few large shallow lobes"
+    ],
+    [
+     "detail",
+     "rough, stinging hairs",
+     "soft, slightly sticky hairs"
+    ],
+    [
+     "habit",
+     "coarse shrub, 2-4 m",
+     "tree with a trunk, up to 15 m"
+    ]
+   ]
+  }
+ ]
+}

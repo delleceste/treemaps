@@ -1,0 +1,100 @@
+{
+ "genus": "Tecoma",
+ "note": "Two climbing or scrambling relatives look similar without being trees: Tecomaria capensis has orange-red, strongly curved narrow flowers and small rounded leaflets, Campsis radicans climbs with roots and has large orange-red trumpets.",
+ "sources": [
+  {
+   "name": "NSW Flora Online (PlantNET): Tecoma stans",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Tecoma~stans"
+  },
+  {
+   "name": "L. H. Bailey, The Standard Cyclopedia of Horticulture, vol. 6: Tecoma and Tecomaria",
+   "url": "https://archive.org/details/standardcycloped06bailrich"
+  }
+ ],
+ "species": {
+  "Tecoma stans": {
+   "shape": "Compound, feather-shaped, in pairs, 8-25 cm long; 3-13, mostly 5-7 leaflets, lance-shaped, 2.5-10 cm, the end one largest",
+   "edge": "Leaflets long-pointed, with sharp saw teeth all round",
+   "stalk": "1-6 cm; leaflets almost without a stalk",
+   "detail": "Bright green, thin, almost hairless",
+   "fruit": "Narrow hanging pod, 10-22 cm × 0.5-2 cm, with many flat winged seeds",
+   "flower": "Bright yellow trumpet, 3.5-5 cm, with faint red lines in the throat, in bunches at the twig ends",
+   "bark": "Pale grey-brown, finely cracked",
+   "other": "Upright shrub or small tree, 2-5 m",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Tecoma stans",
+   "b": "Jacaranda mimosifolia",
+   "differences": [
+    [
+     "shape",
+     "divided once, 3-13 leaflets",
+     "divided twice into many tiny leaflets"
+    ],
+    [
+     "fruit",
+     "narrow pod",
+     "flat, round, woody disc"
+    ],
+    [
+     "flower",
+     "yellow",
+     "violet-blue"
+    ]
+   ]
+  },
+  {
+   "a": "Tecoma stans",
+   "b": "Tipuana tipu",
+   "differences": [
+    [
+     "shape",
+     "leaves in pairs, leaflets pointed",
+     "one leaf at a time, 11-29 leaflets with a rounded, notched tip"
+    ],
+    [
+     "edge",
+     "sharp saw teeth",
+     "smooth"
+    ],
+    [
+     "fruit",
+     "long narrow pod",
+     "single-winged key, like a maple's"
+    ],
+    [
+     "flower",
+     "trumpet, 3.5-5 cm",
+     "small, pea-like, orange-yellow"
+    ]
+   ]
+  },
+  {
+   "a": "Tecoma stans",
+   "b": "Fraxinus excelsior",
+   "differences": [
+    [
+     "shape",
+     "3-13 leaflets, end one largest",
+     "7-15 leaflets, all alike"
+    ],
+    [
+     "fruit",
+     "long narrow pod",
+     "single-winged keys in bunches"
+    ],
+    [
+     "flower",
+     "bright yellow trumpets",
+     "tiny, without petals, before the leaves"
+    ]
+   ]
+  }
+ ]
+}
