@@ -42,3 +42,13 @@ export function drawDetail(c, { box, layers }, colour, halo, size, edge) {
     else if (kind === 'shine') fill(path, 'rgba(255,255,255,.55)');
   }
 }
+
+// The mark of an introduced tree where all leaves have one colour: an arrow on a disc, in the lower left corner, as the fruits are on the right.
+export function drawMark(c, colour, halo, size) {
+  const r = size * 0.125, x = r * 1.2, y = size - r * 1.2, a = r * 0.42;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  Object.assign(c, { fillStyle: colour, strokeStyle: halo, lineWidth: r * 0.4, lineJoin: 'round', lineCap: 'round' });
+  c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); c.fill();
+  c.lineWidth = r * 0.28;
+  c.beginPath(); c.moveTo(x - a, y + a); c.lineTo(x + a, y - a); c.moveTo(x - a * 0.6, y - a); c.lineTo(x + a, y - a); c.lineTo(x + a, y + a * 0.6); c.stroke();
+}

@@ -289,6 +289,7 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
   with room beside it for other species sharing the same square.
   There, squares with free space around them get a leaf too, even if the same species has one nearby, so dots and circles remain only where they are close together. A species shown alone gets leaves as if the others did not exist. The menu (⋮) of the map can draw the leaves of
   all-tree maps in one colour, dark on a light map and light on a dark one, instead of green for native and brown for introduced trees.
+  Introduced trees then have a small arrow in the corner, and those the checklist does not list for the place are grey.
 - Place names give way to leaves, but cities, and towns from zoom 9, are written over them.
 - "Trees here" has leaves from zoom 5, a scale of about 100 km, and one genus from zoom 8, as further out they would hide its dots. Before zoom 10 the
   density squares are larger, 2 km at zoom 9 and twice as wide with each step out. Each leaf still sits on a recorded 1 km square

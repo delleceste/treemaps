@@ -67,10 +67,9 @@ export function bindLegend({ $, el, map, lang, context }) {
         if (records && source === 'live') notes.push('Observation dots group records within map cells.');
       } else if (mode === 'place' || mode === 'view') {
         if (mode === 'place' && nearby && active('place-line')) entries.push(key('ring', 'Nearby search radius', accent));
-        if (leaves && leafColour) entries.push(key('leaf', 'Leaf markers for recorded species', leafColour));
-        else if (leaves) {
-          entries.push(key('leaf', 'Native', statusColours?.native));
-          if (mode === 'view' || !nativeOnly) entries.push(key('leaf', 'Introduced', statusColours?.introduced),
+        if (leaves) {
+          entries.push(key('leaf', 'Native', leafColour ?? statusColours?.native));
+          if (mode === 'view' || !nativeOnly) entries.push(leafColour ? key('mark', 'Introduced', leafColour) : key('leaf', 'Introduced', statusColours?.introduced),
             key('leaf', 'Other or unknown checklist status', grey));
         }
         if (coverageVisible) entries.push(
@@ -101,12 +100,12 @@ export function bindLegend({ $, el, map, lang, context }) {
         group.length > 1 ? 'Other visible species' : group[0].name, colour));
     }
     box.hidden = !entries.length && !notes.length;
-    content.replaceChildren(
+    content.replaceChildren(...[
       entries.length ? el('ul', { className: 'legend-keys' }, ...entries) : null,
       names.length ? el('h3', { textContent: label('Species colours') }) : null,
       names.length ? el('ul', { className: 'legend-keys legend-species' }, ...names) : null,
       notes.length ? el('p', { textContent: notes.map(label).join(' ') }) : null,
-    );
+    ].filter(Boolean));
   }
   map.on('zoomend', sync);
   map.on('idle', sync);

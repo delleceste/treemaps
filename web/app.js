@@ -9,7 +9,7 @@ import { bindForests } from './forests.js';
 import { bindPictures } from './pictures.js';
 import { bindSimilar } from './similar.js';
 import { api } from './api.js';
-import { detailOf, drawDetail } from './leafdetail.js';
+import { detailOf, drawDetail, drawMark } from './leafdetail.js';
 import { bindIdentification } from './identification.js';
 import { italian, localizeItalian } from './italian.js';
 import * as maplibregl from './vendor/maplibre-gl.mjs';
@@ -43,13 +43,13 @@ function setColours() {   // of what is drawn on the map; the panel takes its ow
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
 }
 setColours();
-// The colour of the leaves where every tree is shown: by native status, or one colour for all, which says less but is calmer.
+// The colour of the leaves where every tree is shown: by native status, or one colour, with a mark on introduced trees and grey for those not listed.
 const TINTS = {
   status: ['Native and introduced', 'Autoctone e introdotte'], ink: ['One colour', 'Un colore'], soft: ['One soft colour', 'Un colore tenue'],
 };
 let tint = recall('leaf-tint');
 if (!Object.hasOwn(TINTS, tint)) tint = 'status';
-const oneColour = (name = tint) => name === 'ink' ? (dark ? '#ececec' : '#262626') : name === 'soft' ? (dark ? '#93a89d' : '#5c7066') : null;
+const oneColour = (name = tint) => name === 'ink' ? (dark ? '#ececec' : '#262626') : name === 'soft' ? (dark ? '#8fb3d1' : '#41688a') : null;
 const EUROPE = [-32, 27, 50, 72];
 const LANGS = ['it', 'en', 'de', 'fr', 'es'];
 const lang = LANGS.find(l => navigator.language.toLowerCase().startsWith(l)) ?? 'en';
@@ -205,7 +205,7 @@ function leafIcon(name) {
 
 // The map asks for each picture when it first needs it: "leaf|shape|colour|pixels", and waits for it to be added.
 map.setMissingStyleImageResolver(async id => {
-  const [kind, shape, colour, across] = id.split('|');
+  const [kind, shape, paint, across] = id.split('|'), marked = paint?.endsWith('~'), colour = marked ? paint.slice(0, -1) : paint;
   if (kind !== 'leaf' || !leaves || map.hasImage(id)) return;
   const ratio = Math.max(1, devicePixelRatio), size = Math.round(across * ratio), edge = Math.max(1.5, size / 16);
   const canvas = Object.assign(document.createElement('canvas'), { width: size, height: size }), c = canvas.getContext('2d');
@@ -219,6 +219,7 @@ map.setMissingStyleImageResolver(async id => {
     c.stroke(path);
     c.fill(path);
   }
+  if (marked) drawMark(c, colour, HALO, size);
   map.addImage(id, c.getImageData(0, 0, size, size), { pixelRatio: size / across });
 });
 
@@ -269,13 +270,15 @@ function syncLeaves(shown) {
     addTowns(layer.minzoom);
     sourceUrls.leaves = url;
   }
-  const colours = place ? oneColour() ?? ['match', ['get', 'status'], ...Object.entries(STATUS_COLOURS).flat(), GREY]
+  const ink = oneColour(), byStatus = colours => ['match', ['get', 'status'], ...Object.entries(colours).flat(), GREY];
+  const colours = place ? byStatus(ink ? { native: ink, introduced: ink } : STATUS_COLOURS)
     : ['match', ['get', 'species'], ...shown.flatMap(s => [s.name, colour(s.name)]), GREY];
+  const paint = place && ink ? byStatus({ native: ink, introduced: ink + '~' }) : colours;   // ~ asks for the mark
   const filter = !place ? ['in', ['get', 'species'], ['literal', shown.map(s => s.name)]] : state.mode === 'place' && $('native-only').checked ? ['==', ['get', 'status'], 'native'] : null;
   for (const id of ['leaf-names', 'leaves']) { map.setFilter(id, filter); map.moveLayer(id); }
   if (map.getLayer('towns')) map.moveLayer('towns');
   measureLeaves();
-  map.setLayoutProperty('leaves', 'icon-image', ['concat', 'leaf|', ['get', 'leaf'], '|', colours, '|', ['to-string', leafImage()]]);
+  map.setLayoutProperty('leaves', 'icon-image', ['concat', 'leaf|', ['get', 'leaf'], '|', paint, '|', ['to-string', leafImage()]]);
   map.setLayoutProperty('leaves', 'icon-size', byZoom(times => ['/', drawn(times), leafImage()]));
   map.setLayoutProperty('leaf-names', 'text-offset', byZoom(times => ['interpolate', ['linear'], drawn(['*', 2, times]), 20, ['literal', [1.2, 0]], 128, ['literal', [5.7, 0]]]));
   const known = place && $('common').checked ? leafData().species.filter(s => s.common_name).flatMap(s => [s.name, s.common_name]) : [];
