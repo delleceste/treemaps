@@ -137,13 +137,13 @@ class MainActivity : ComponentActivity() {
 
     /** Under a long press on the app's icon. Not a static shortcut: Android would close the page to open it. */
     private fun addShortcut() {
-        ShortcutManagerCompat.setDynamicShortcuts(this, listOf(
+        ShortcutManagerCompat.pushDynamicShortcut(this,
             ShortcutInfoCompat.Builder(this, "servers")
                 .setShortLabel(getString(R.string.servers))
                 .setLongLabel(getString(R.string.change_server))
                 .setIcon(IconCompat.createWithResource(this, R.drawable.ic_shortcut_servers))
                 .setIntent(Intent(ACTION_SERVERS, null, this, MainActivity::class.java))
-                .build()))
+                .build())
     }
 
     // ---- the page ---------------------------------------------------------
@@ -155,6 +155,7 @@ class MainActivity : ComponentActivity() {
         server = address
         val view = WebView(this)
         web = view
+        view.clearSslPreferences()                               // the store alone remembers certificates
         view.settings.javaScriptEnabled = true
         view.settings.domStorageEnabled = true
         view.settings.setGeolocationEnabled(true)
@@ -171,7 +172,8 @@ class MainActivity : ComponentActivity() {
 
     private fun close() {
         status.removeCallbacks(tooLate)
-        certificateQuestion?.dismiss()
+        certificateQuestion?.drop()
+        certificateQuestion = null
         filesAnswer?.onReceiveValue(null)
         filesAnswer = null
         locationAnswer = null
@@ -263,7 +265,13 @@ class MainActivity : ComponentActivity() {
     /** One question at a time. Other requests that meet the same certificate meanwhile wait for the same answer. */
     private class CertificateQuestion(val fingerprint: String, val dialog: AlertDialog) {
         val waiting = mutableListOf<SslErrorHandler>()
-        fun dismiss() = dialog.dismiss()
+
+        /** The server is no longer wanted: no answer is needed. */
+        fun drop() {
+            dialog.setOnDismissListener(null)
+            dialog.dismiss()
+            waiting.forEach(SslErrorHandler::cancel)
+        }
     }
 
     private fun askAboutCertificate(handler: SslErrorHandler, error: SslError, shown: String, accepted: String?) {
@@ -296,11 +304,11 @@ class MainActivity : ComponentActivity() {
             certificateQuestion = null
             if (trusted) {
                 store.accept(asked, shown)
-                status.postDelayed(tooLate, TIMEOUT_MS)
+                if (status.isVisible) status.postDelayed(tooLate, TIMEOUT_MS)
                 question.waiting.forEach(SslErrorHandler::proceed)
             } else {
                 question.waiting.forEach(SslErrorHandler::cancel)
-                if (web != null) fail(getString(R.string.not_trusted), getString(R.string.certificate_refused))
+                fail(getString(R.string.not_trusted), getString(R.string.certificate_refused))
             }
         }
         dialog.show()
@@ -367,10 +375,10 @@ class MainActivity : ComponentActivity() {
 
     /** The bridge exists only in pages of this server: the WebView itself sees to that, frame by frame. */
     private fun allowDownloads(view: WebView) {
-        if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) || !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return
         val only = setOf(server.origin)
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return
         WebViewCompat.addWebMessageListener(view, BRIDGE, only) { _, message, _, isMainFrame, _ -> if (isMainFrame) message.data?.let(::receiveDownload) }
-        WebViewCompat.addDocumentStartJavaScript(view, DOWNLOAD_SCRIPT, only)
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) WebViewCompat.addDocumentStartJavaScript(view, DOWNLOAD_SCRIPT, only)
     }
 
     private fun receiveDownload(message: String) {

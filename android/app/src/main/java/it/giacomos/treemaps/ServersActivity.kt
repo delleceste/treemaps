@@ -82,13 +82,13 @@ class ServersActivity : ComponentActivity() {
         val https = view.findViewById<RadioButton>(R.id.https)
         val httpNote = view.findViewById<View>(R.id.http_note)
         host.setText(old?.host)
-        port.setText((old?.port ?: HTTPS_PORT).toString())
+        port.setText(old?.port?.toString() ?: HTTPS_PORT)
         (if (old?.secure == false) view.findViewById(R.id.http) else https).isChecked = true
         httpNote.isVisible = !https.isChecked
         https.setOnCheckedChangeListener { _, secure ->
             httpNote.isVisible = !secure
             // The port goes along, unless the user typed another one.
-            if (port.text.toString() == (if (secure) HTTP_PORT else HTTPS_PORT).toString()) port.setText((if (secure) HTTPS_PORT else HTTP_PORT).toString())
+            if (port.text.toString() == (if (secure) HTTP_PORT else HTTPS_PORT)) port.setText(if (secure) HTTPS_PORT else HTTP_PORT)
         }
 
         val dialog = AlertDialog.Builder(this)
@@ -131,7 +131,7 @@ class ServersActivity : ComponentActivity() {
 
     private companion object {
         // The ports in the project's README.
-        const val HTTPS_PORT = 8443
-        const val HTTP_PORT = 8000
+        const val HTTPS_PORT = "8443"
+        const val HTTP_PORT = "8000"
     }
 }

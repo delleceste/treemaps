@@ -38,7 +38,7 @@
     <string name="remove_question">Rimuovere %1$s?</string>
     <string name="remove_note">Gli alberi e le osservazioni salvati lì vengono nascosti, e tornano se aggiungi di nuovo lo stesso indirizzo.</string>
     <string name="save">Salva</string>
-    <string name="host">Indirizzo IP o nome</string>
+    <string name="host">Indirizzo IP o nome, come 192.168.1.10</string>
     <string name="port">Porta</string>
     <string name="error_host">Scrivi un indirizzo come 192.168.1.10 o un nome come dal.local, senza spazi né percorso.</string>
     <string name="error_port">Scrivi un numero da 1 a 65535.</string>

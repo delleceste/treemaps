@@ -19,6 +19,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    lint {
+        // The SDK installed for this build is 35, and the libraries are the newest known to work with it.
+        disable += listOf("OldTargetApi", "GradleDependency", "AndroidGradlePluginVersion")
+        warningsAsErrors = true
+    }
+
     androidResources {
         localeFilters += listOf("en", "it")
     }
