@@ -4,6 +4,9 @@ Run:  .venv/bin/uvicorn treemaps.app:app --port 8000      (API docs at /docs)
 """
 
 import asyncio
+import base64
+import binascii
+import json
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -137,6 +140,11 @@ async def merge(request, area, counts, inventory, limit, lang, include=None):
 async def own_rows(request, area, squares, limit, lang, include=None):
     """One row per species from our own copy, those found in most squares first; `include` is listed even if it is too rare."""
     names = sorted(squares, key=lambda n: (-squares[n][0], n))
+    if include and include not in squares:
+        store = request.app.state.store
+        accepted = store.resolve(include)
+        if accepted:
+            include = next((name for name in names if store.resolve(name) == accepted), None)
     if include in names[limit:]:
         names.remove(include)
         names.insert(limit, include)
@@ -190,18 +198,33 @@ def health(request: Request):
 
 @app.post("/api/v1/identify")
 async def identify(request: Request, lang: Lang = "en"):
-    """Send one JPEG (raw body, up to 8 MiB) to Pl@ntNet for species suggestions."""
+    """Identify one raw JPEG or a JSON array of up to five base64 JPEGs (8 MiB total)."""
     key = os.getenv("PLANTNET_API_KEY", "").strip()
     if not key:
         raise HTTPException(503, "The server needs a Pl@ntNet API key to identify photos.")
-    if request.headers.get("content-type") != "image/jpeg":
-        raise HTTPException(415, "Send a JPEG photo.")
-    photo = bytearray()
+    mime = request.headers.get("content-type")
+    if mime not in ("image/jpeg", "application/json"):
+        raise HTTPException(415, "Send a JPEG or a JSON array of base64 JPEGs.")
+    body = bytearray()
+    max_bytes = 8 * 1024 * 1024
+    limit = max_bytes if mime == "image/jpeg" else (max_bytes * 4 // 3) + 32
     async for chunk in request.stream():
-        if len(photo) + len(chunk) > 8 * 1024 * 1024:
-            raise HTTPException(413, "The photo is larger than 8 MiB.")
-        photo.extend(chunk)
-    if not photo.startswith(b"\xff\xd8\xff"):
+        if len(body) + len(chunk) > limit:
+            raise HTTPException(413, "The photos are larger than 8 MiB in total.")
+        body.extend(chunk)
+    try:
+        if mime == "image/jpeg":
+            photos = [bytes(body)]
+        else:
+            encoded = json.loads(body)
+            if not isinstance(encoded, list) or not 1 <= len(encoded) <= 5:
+                raise ValueError()
+            photos = [base64.b64decode(item, validate=True) for item in encoded]
+    except (ValueError, TypeError, binascii.Error):
+        raise HTTPException(400, "Send one to five JPEG photos.") from None
+    if sum(map(len, photos)) > max_bytes:
+        raise HTTPException(413, "The photos are larger than 8 MiB in total.")
+    if any(not photo.startswith(b"\xff\xd8\xff") for photo in photos):
         raise HTTPException(400, "Invalid JPEG photo.")
 
     try:
@@ -209,8 +232,8 @@ async def identify(request: Request, lang: Lang = "en"):
             reply = await client.post(
                 "https://my-api.plantnet.org/v2/identify/all",
                 params={"api-key": key, "lang": lang, "nb-results": 5},
-                files={"images": ("tree.jpg", bytes(photo), "image/jpeg")},
-                data={"organs": "auto"},
+                files=[("images", (f"tree-{i}.jpg", photo, "image/jpeg")) for i, photo in enumerate(photos)],
+                data={"organs": ["auto"] * len(photos)},
             )
         if reply.status_code == 404:
             return []
@@ -236,6 +259,12 @@ def areas():
 def genera(request: Request, area: Area = "IT"):
     """Tree genera listed in an area, with the number of tree species of each."""
     return request.app.state.store.genera(check_area(area))
+
+
+@app.get("/api/v1/search")
+def search(request: Request, q: Annotated[str, Query(min_length=2, max_length=100)], lang: Lang = "en"):
+    """Match tree species by scientific name, synonym or available common names."""
+    return request.app.state.store.search(q, lang)
 
 
 @app.get("/api/v1/genera/{genus}/species")

@@ -4,8 +4,9 @@ import math
 import re
 import sqlite3
 import threading
+import unicodedata
 from collections import Counter
-from functools import lru_cache
+from functools import cached_property, lru_cache
 
 from . import mvt
 from .areas import AREAS, inside
@@ -79,6 +80,37 @@ class Store:
             it, en = GENUS_NAMES.get(genus, (None, None))
             out.append(dict(genus=genus, family=family, tree_species=n, name_it=it, name_en=en))
         return out
+
+    @staticmethod
+    def _search_key(name):
+        return "".join(c for c in unicodedata.normalize("NFKD", name.casefold()) if not unicodedata.combining(c))
+
+    @cached_property
+    def search_names(self):
+        names = {}
+        for genus, name, alias in self.rows(
+            "SELECT s.genus, s.name, n.name FROM species s JOIN names n ON s.id = n.species_id WHERE s.is_tree"
+        ):
+            names.setdefault((genus, name), set()).update((self._search_key(name), self._search_key(alias)))
+        common = {}
+        if self.records_uri:
+            common = {name: values for name, *values in self.rows("SELECT species, it, en, de, fr, es FROM own.common_names")}
+        return [(genus, name, aliases, common.get(name, (None,) * 5)) for (genus, name), aliases in names.items()]
+
+    def search(self, query, lang):
+        q = self._search_key(" ".join(query.split()))
+        if len(q) < 2:
+            return []
+        idx = ("it", "en", "de", "fr", "es").index(lang)
+        hits = []
+        for genus, name, aliases, common in self.search_names:
+            keys = (*aliases, *(self._search_key(label) for label in common if label))
+            rank = min((0 if q == key else 1 if key.startswith(q) else 2
+                        for key in keys if q in key), default=3)
+            if rank < 3:
+                hits.append((rank, name, genus, common[idx] or common[1]))
+        return [dict(name=name, genus=genus, common_name=label)
+                for _, name, genus, label in sorted(hits)[:20]]
 
     def _resolve(self, name):
         """(species id, accepted name, is_tree) for a scientific name, or None if absent or ambiguous."""

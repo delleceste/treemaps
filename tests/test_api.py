@@ -1,4 +1,5 @@
 import asyncio
+import base64
 import dataclasses
 import io
 import json
@@ -11,6 +12,8 @@ import shutil
 import struct
 import subprocess
 import zipfile
+from email import policy
+from email.parser import BytesParser
 from functools import partial
 
 import httpx
@@ -103,6 +106,39 @@ def test_identify_photo(client, monkeypatch):
     assert client.post(url, content=photo, headers=headers).json() == [
         dict(name="Quercus ilex", common_names=["Leccio"], score=0.85)
     ]
+
+
+def test_identify_multiple_photos_sends_one_request(client, monkeypatch):
+    photos = [b"\xff\xd8\xffleaf", b"\xff\xd8\xffbark"]
+    encoded = [base64.b64encode(photo).decode() for photo in photos]
+    monkeypatch.setenv("PLANTNET_API_KEY", "test-key")
+    requests = []
+
+    def plantnet(request):
+        requests.append(request)
+        return httpx.Response(200, json={"results": [
+            {"species": {"scientificNameWithoutAuthor": "Quercus ilex"}, "score": 0.9}
+        ]})
+
+    monkeypatch.setattr(httpx, "AsyncClient", partial(httpx.AsyncClient, transport=httpx.MockTransport(plantnet)))
+    url = "/api/v1/identify"
+    assert client.post(url, json=encoded + ["bad"]).status_code == 400
+    assert client.post(url, json=encoded * 3).status_code == 400
+    assert client.post(url, json=encoded).json() == [{"name": "Quercus ilex", "common_names": [], "score": 0.9}]
+    assert len(requests) == 1
+    request = requests[0]
+    content_type = request.headers["Content-Type"]
+    parts = BytesParser(policy=policy.default).parsebytes(
+        f"Content-Type: {content_type}\r\n\r\n".encode() + request.content
+    ).iter_parts()
+    assert [(part.get_param("name", header="content-disposition"), part.get_payload(decode=True)) for part in parts] == [
+        ("organs", b"auto"), ("organs", b"auto"), ("images", photos[0]), ("images", photos[1]),
+    ]
+
+
+def test_search_matches_scientific_synonyms_without_records(client):
+    reply = client.get("/api/v1/search", params={"q": "QUERCUS  conferta"})
+    assert reply.json() == [{"name": "Quercus frainetto", "genus": "Quercus", "common_name": None}]
 
 
 def species(client, **params):
@@ -237,6 +273,13 @@ def own(tmp_path, client):
     ])
     assert (result["records"], result["left_out"], result["to_review"]) == (367, 1000, ["d2"])
     return client
+
+
+def test_search_matches_common_names(own, tmp_path):
+    with sqlite3.connect(tmp_path / "records.sqlite") as db:
+        db.execute("INSERT INTO common_names(species, it, en) VALUES ('Quercus ilex', 'leccio', 'holm oak')")
+    reply = own.get("/api/v1/search", params={"q": "léccio", "lang": "en"})
+    assert reply.json() == [{"name": "Quercus ilex", "genus": "Quercus", "common_name": "holm oak"}]
 
 
 def test_a_square_counts_once_and_inventories_win(own, fake):

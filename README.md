@@ -85,21 +85,30 @@ A page can be linked directly: `/?genus=Pinus&area=EUROPE`.
 
 To add a country, follow [ADD_COUNTRY.md](ADD_COUNTRY.md).
 
-## Identify a tree from a photo
+## Search and discover trees
 
-Open **Tree photo** and choose **Take a picture** or **Upload a picture**. On phones the browser asks for the native camera
+Search by genus, scientific species name, synonym or available common name. Species search uses the global checklist,
+with common names from the local occurrence database when installed. Select a species to open its map. Copy the address
+to share it, for example `/?genus=Quercus&area=IT&species=Quercus%20ilex`. Change the area if you want to check another region.
+
+**Trees here** opens as a ranked list. Use **My location** or move the map and press **Search this map area**.
+You can still switch to the name cloud. The primary controls use Italian when the browser prefers Italian.
+
+## Identify a tree from photos
+
+Open **Tree photo** and take or upload up to five photos of the same tree. On phones the browser asks for the native camera
 with the rear lens preferred. The browser and operating system decide which camera or picker opens. Desktop webcam capture
-needs HTTPS or localhost. A close-up of a leaf, flower or fruit works best.
+needs HTTPS or localhost. Try combining a leaf close-up with bark, flowers or fruit.
 
-Review the picture and press **Send to Pl@ntNet** to identify it. The browser strips embedded metadata including GPS, resizes
-the image to at most 1800 pixels on its longest side and sends a JPEG through Treemaps. Treemaps forwards it in memory.
-The results show up to five suggestions in Pl@ntNet score order. Select one to open its map.
+Review the previews and press **Send to Pl@ntNet**. The browser removes embedded metadata including GPS, resizes each JPEG
+to at most 1500 pixels on its longest side, and sends the photos as one identification request through Treemaps.
+Select a suggestion to open its map. **Photo results** returns to the same candidates without another request.
+**Start over** clears the current photos and results.
 
-With **Compare with trees near my current location** checked, the browser asks for location permission if needed.
-Treemaps uses the device's current coordinates rounded to three decimal places to check **Trees here** records.
-Pl@ntNet receives only the photo and language preference. **Recorded nearby** marks suggestions found in local records
-within the displayed radius. This leaves the image scores intact. For a photo taken elsewhere, uncheck the option.
-Identification also works when location is denied or local records are unavailable.
+Compare with nearby records using the device's current location or a point you choose on the map. You can also choose
+**Without location**. Treemaps rounds the selected coordinates to three decimal places and uses them to query **Trees here**.
+Pl@ntNet receives the photos and language preference. **Recorded nearby** marks suggestions found within the displayed
+radius and leaves the image scores intact. Photo identification still works if nearby records or location permission are unavailable.
 
 Create a [Pl@ntNet API key](https://my.plantnet.org/) and set `PLANTNET_API_KEY` in the server environment before starting
 Uvicorn. Keep the key out of source control and browser code. Without a key, capture and preview still work.
@@ -112,7 +121,8 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 
 | Endpoint | Returns |
 |---|---|
-| `POST /api/v1/identify?lang=en` | raw `image/jpeg` body up to 8 MiB, returns a list of suggestions with name, common_names and score |
+| `POST /api/v1/identify?lang=en` | one raw `image/jpeg` or a JSON array of 1–5 base64 JPEG strings, up to 8 MiB decoded, returns suggestions with name, common_names and score |
+| `GET /api/v1/search?q=holm+oak&lang=en` | tree species matching a scientific name, synonym or available common name |
 | `GET /api/v1/areas` | the world, Europe and its countries, China, Canada and Russia, with bounding boxes |
 | `GET /api/v1/genera?area=IT` | tree genera in the area, with Italian and English names |
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |

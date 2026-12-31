@@ -197,7 +197,7 @@ dialog form button { min-height: 44px; padding: 0 20px; border: 1px solid var(--
 .photo-actions button {
   min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
 }
-#photo-preview, #photo-video { display: block; max-width: 100%; max-height: 32dvh; margin: 12px auto; border-radius: 8px; }
+#photo-video { display: block; max-width: 100%; max-height: 32dvh; margin: 12px auto; border-radius: 8px; }
 #photo-send { background: var(--accent); color: var(--surface); }
 #photo-results button {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; min-height: 44px;
@@ -228,4 +228,20 @@ body:has(#panel.closed) :is(.maplibregl-ctrl-bottom-left, .maplibregl-ctrl-botto
   .maplibregl-ctrl-top-right { top: 0; }
   .maplibregl-ctrl-bottom-left { left: 400px; }
   .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right { bottom: 0 !important; }
+}
+
+
+#photo-previews { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+#photo-previews:empty { display: none; }
+#photo-previews figure { display: grid; width: 76px; margin: 0; gap: 4px; }
+#photo-previews img { width: 76px; height: 76px; object-fit: cover; border-radius: 6px; }
+#photo-previews button { min-height: 36px; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; }
+#photo-point-controls {
+  position: fixed; z-index: 8; top: calc(60px + env(safe-area-inset-top)); left: 50%;
+  transform: translateX(-50%); display: flex; gap: 6px; white-space: nowrap;
+}
+#photo-point-controls button { min-height: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+body:has(#photo-point-controls:not([hidden])) #map::after {
+  content: '＋'; position: absolute; z-index: 1; pointer-events: none; left: 50%; top: 50%;
+  transform: translate(-50%, -50%); color: var(--accent); background: var(--surface); border-radius: 50%; padding: 0 5px;
 }
