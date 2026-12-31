@@ -1,3 +1,4 @@
+import { bindForests } from './forests.js';
 import { api } from './api.js';
 import { bindIdentification } from './identification.js';
 import { italian, localizeItalian } from './italian.js';
@@ -52,7 +53,7 @@ const state = {
   hue: new Map(),      // species name -> index in HUES; kept while the species stays listed
   chosen: new Map(),   // species name -> on/off, when the user decided
   solo: null,
-  mode: 'genus',       // or 'place': every tree around a point
+  mode: 'genus',       // genus, place or forest
   place: null,         // the last answer about a point
   pinned: false,       // the genus map was opened from that point, and still shows it
 };
@@ -231,7 +232,7 @@ function noteLeaves() {
   const place = state.mode === 'place', first = leaves && (place ? state.place : state.data)?.layers?.leaves?.minzoom;
   const far = first != null && map.getZoom() < first;
   $('too-far').hidden = !(place && far);
-  if (!place && far && hadLeaves && $('show-records').checked) hint('Zoom in to see the leaves', 4000);
+  if (state.mode === 'genus' && far && hadLeaves && $('show-records').checked) hint('Zoom in to see the leaves', 4000);
   hadLeaves = first != null && !far;
 }
 map.on('zoom', noteLeaves);
@@ -485,6 +486,7 @@ function syncMap() {
     map.moveLayer(id);
   }
   syncLeaves(shown);
+  forests.sync();
 }
 
 // Woods with the species among their main trees, as pale areas under the dots; only for a single species, as several would mix.
@@ -542,6 +544,7 @@ function syncPoints(id, layer, on, names, colourProperty, paint, kinds) {
 map.on('click', async e => {
   const open = card?.isOpen();   // this tap closes it
   if (press.done) { press.done = false; return; }   // the end of a long press
+  if (state.mode === 'forest') { forests.click(e); return; }
   const leaf = leafAt(e.point);
   if (leaf) { showTree(leaf); return; }
   if (state.mode === 'place') { if (!open) hint('Press and hold to move the area here'); return; }
@@ -760,12 +763,13 @@ if (matchMedia('(hover: hover)').matches) {
 
 function setMode(mode) {
   if (mode === state.mode) return;
+  if (state.mode === 'forest') forests.leave();
   state.mode = mode;
-  for (const m of ['genus', 'place']) {
+  for (const m of ['genus', 'place', 'forest']) {
     $(`mode-${m}`).ariaPressed = String(m === mode);
     $(`by-${m}`).hidden = m !== mode;
   }
-  if (mode === 'place' && sheet.compact) { setPanel({ compact: false }); map.easeTo({ padding: framing(), duration: 200 }); }
+  if (mode !== 'genus' && sheet.compact) { setPanel({ compact: false }); map.easeTo({ padding: framing(), duration: 200 }); }
   message(null);
   hint(null);
   document.querySelectorAll('.maplibregl-popup-close-button').forEach(b => b.click());
@@ -784,7 +788,7 @@ function circle([lon, lat], km) {
 }
 
 function drawPlace() {
-  const on = point && (state.mode === 'place' || state.pinned);
+  const on = point && (state.mode === 'place' || (state.mode === 'genus' && state.pinned));
   if (on) marker.setLngLat(point).addTo(map); else marker.remove();
   if (changing) return;
   const data = { type: 'FeatureCollection', features: on && state.place ? [circle([state.place.lon, state.place.lat], state.place.radius_km)] : [] };
@@ -965,6 +969,24 @@ async function findMe() {
   $('content').scrollTop = 0;
 }
 
+const forests = bindForests({
+  $, el, map, tr, fmt, showCredits,
+  active: () => state.mode === 'forest',
+  syncMap: () => mapReady.then(syncMap),
+  openSpecies(name, area) {
+    if (state.areas.some(item => item.code === area)) {
+      state.area = $('area').value = area;
+      loadGenera();
+    }
+    $('show-inventory').checked = true;
+    choose(name.split(' ')[0], name);
+  },
+  nearby(point) {
+    setMode('place');
+    lookAround(...point, { frame: true, whose: tr('the selected forest') });
+  },
+});
+$('mode-forest').onclick = () => { setMode('forest'); forests.enter(); };
 $('mode-genus').onclick = () => { setMode('genus'); if (state.data) renderList(); else load({ frame: true }); };
 $('mode-place').onclick = () => { setMode('place'); if (state.place) renderPlace(); else locate(false); };
 $('locate').onclick = () => locate();
@@ -1163,7 +1185,19 @@ input.onkeydown = e => {
 async function loadGenera() {
   try { state.genera = await api(`genera?area=${state.area}`); } catch { state.genera = []; }
 }
-$('area').onchange = () => { state.area = $('area').value; $('in-view').checked = false; unpin(); setMode('genus'); loadGenera(); load({ frame: true, solo: state.solo }); };
+$('area').onchange = () => {
+  state.area = $('area').value;
+  $('in-view').checked = false;
+  unpin();
+  loadGenera();
+  if (state.mode === 'forest') {
+    map.fitBounds(state.areas.find(area => area.code === state.area).bbox, { padding: 18, duration: 600 });
+    state.data = null; // Load this area when the genus mode is opened.
+    return;
+  }
+  setMode('genus');
+  load({ frame: true, solo: state.solo });
+};
 $('in-view').onchange = () => load();
 $('show-records').onchange = $('show-inventory').onchange = async () => { await mapReady; syncMap(); };
 

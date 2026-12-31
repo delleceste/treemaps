@@ -27,7 +27,7 @@ from .densest import densest
 from .regions import describe as region_names, region_at, regions
 from .licences import ALWAYS, INVENTORY, OBSERVATIONS, credit, with_terms, wood_credit
 from .store import LEAF_FORMAT, Store
-from .woods import LEVELS, Woods
+from .woods import FOREST_LEVELS, LEVELS, Woods
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 # Radii tried in turn around a point, until there are enough species, and the commonest is in enough squares to tell common
@@ -571,6 +571,43 @@ class WebFiles(StaticFiles):
         response = super().file_response(*args, **kwargs)
         response.headers["Cache-Control"] = "no-cache"
         return response
+
+
+@app.get("/api/v1/forests")
+def forest_maps(request: Request):
+    """Coverage and the outline layer for Forest mode."""
+    woods = request.app.state.woods
+    sources = woods.sources().values()
+    credits = [wood_credit(s["credit"], s["url"], s["region"]) for s in sources]
+    layer = dict(tiles=f"/api/v1/forests/tiles/{{z}}/{{x}}/{{y}}.mvt?v={woods.version}",
+                 minzoom=FOREST_LEVELS[0], maxzoom=FOREST_LEVELS[-1]) if sources else None
+    return dict(layer=layer, regions=woods.regions("WORLD"), **with_terms(*credits))
+
+
+@app.get("/api/v1/forests/at")
+def forest_at(request: Request, lat: Annotated[float, Query(ge=-90, le=90)], lon: Annotated[float, Query(ge=-180, le=180)]):
+    """Forest mapped at this location, if any."""
+    return request.app.state.woods.forest_at(lat, lon)
+
+
+@app.get("/api/v1/forests/{wood}")
+def forest(request: Request, wood: int):
+    """Details of a polygon from the forest outline layer."""
+    found = request.app.state.woods.forest(wood)
+    if found is None:
+        raise HTTPException(404, "Forest not found")
+    return found
+
+
+@app.get("/api/v1/forests/tiles/{z}/{x}/{y}.mvt")
+def forest_tile(request: Request, z: int, x: int, y: int):
+    """Outlines of all mapped woods at zooms 10–13."""
+    woods = request.app.state.woods
+    if not (z in FOREST_LEVELS and 0 <= x < 2**z and 0 <= y < 2**z) or not woods.version:
+        raise HTTPException(404, "No such tile")
+    data = woods.forest_tile(z, x, y)
+    return Response(data, 200 if data else 204, media_type="application/vnd.mapbox-vector-tile",
+                    headers={"Cache-Control": "public, max-age=86400"})
 
 
 @app.get("/api/v1/woods/{z}/{x}/{y}.mvt")

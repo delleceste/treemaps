@@ -94,6 +94,16 @@ to share it, for example `/?genus=Quercus&area=IT&species=Quercus%20ilex`. Chang
 **Trees here** opens as a ranked list. Use **My location** or move the map and press **Search this map area**.
 You can still switch to the name cloud. The primary controls use Italian when the browser prefers Italian.
 
+## Explore forests
+
+Open **Forests** and zoom in to see the woodland outlines from the installed maps. Tap a shaded area or use
+**Inspect map centre**. A selection shows the forest type, source, mapped area and any main species named by the source.
+Select a species to see its distribution, or use **Trees recorded nearby** to look up trees around the selected point.
+
+**Mapped regions** lists the available maps. Coverage and detail vary by source. Some maps describe a forest type
+without naming any species. On a server without woodland maps, install the desired regional data with
+`python -m treemaps.import_woods` and restart the service.
+
 ## Identify a tree from photos
 
 Open **Tree photo** and take or upload up to five photos of the same tree. On phones the browser asks for the native camera
@@ -123,6 +133,9 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 |---|---|
 | `POST /api/v1/identify?lang=en` | one raw `image/jpeg` or a JSON array of 1–5 base64 JPEG strings, up to 8 MiB decoded, returns suggestions with name, common_names and score |
 | `GET /api/v1/search?q=holm+oak&lang=en` | tree species matching a scientific name, synonym or available common name |
+| `GET /api/v1/forests` | available forest maps, attribution, and the outline tile template |
+| `GET /api/v1/forests/at?lat=43.77&lon=11.25` | the mapped forest at a point, or null |
+| `GET /api/v1/forests/{wood}` | details for a woodland polygon selected from the outline tiles |
 | `GET /api/v1/areas` | the world, Europe and its countries, China, Canada and Russia, with bounding boxes |
 | `GET /api/v1/genera?area=IT` | tree genera in the area, with Italian and English names |
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |

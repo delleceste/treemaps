@@ -923,6 +923,28 @@ def test_species_with_woods_say_so(wooded):
     assert "woods" not in species(wooded, area="ES")[0]["layers"]
 
 
+def test_explore_forest_outlines_and_details(wooded):
+    maps = wooded.get("/api/v1/forests").json()
+    assert maps["regions"][0]["name"] == FRIULI.region
+    z = maps["layer"]["minzoom"]
+    x, y = (int(value * 2**z) for value in build_data.mercator(11.005, 43.005))
+    tile = wooded.get(maps["layer"]["tiles"].format(z=z, x=x, y=y))
+    features = mapbox_vector_tile.decode(tile.content)["forests"]["features"]
+    wood = wooded.get("/api/v1/forests/at", params=dict(lon=11.005, lat=43.005)).json()
+    assert wood["id"] in {feature["properties"]["wood"] for feature in features}
+    assert wooded.get(f"/api/v1/forests/{wood['id']}").json() == wood
+    assert wood["species"] == ["Pinus nigra", "Quercus ilex"]
+    assert wood["hectares"] == 30
+    assert wooded.get("/api/v1/forests/at", params=dict(lon=11.015, lat=43.015)).json() is None
+
+
+def test_forest_mode_without_maps(own):
+    maps = own.get("/api/v1/forests").json()
+    assert maps["layer"] is None
+    assert maps["regions"] == []
+    assert own.get("/api/v1/forests/1").status_code == 404
+
+
 def test_wood_tiles_keep_clearings_and_parts(wooded):
     layer = species(wooded)[0]["layers"]["woods"]
     n = 2**11

@@ -15,6 +15,7 @@ EXTENT = 4096
 MARGIN = 64  # around a tile, in its own units, so that outlines are not drawn along tile edges
 STORED = range(7, 10)  # zooms whose tiles are in the file: they cover whole regions, and drawing one can take seconds
 LEVELS = range(7, 14)  # zooms with an outline of their own; maps enlarge the last one
+FOREST_LEVELS = range(10, LEVELS[-1] + 1)
 WORLD = 1 << 26  # coordinates are whole numbers of 1/WORLD of the world's width, about 0.4 m in Italy
 FINEST = 14  # the level at which a tile has a grid line for each coordinate: 4096 of them in 1/2**14 of the world
 FORMAT = 2  # raise when the content of the tiles changes
@@ -134,6 +135,7 @@ class Woods:
         self.version = f"{FORMAT}-{int(path.stat().st_mtime)}" if self.uri else None
         self.local = threading.local()
         self.tile = lru_cache(maxsize=2000)(self._tile)
+        self.forest_tile = lru_cache(maxsize=256)(self._forest_tile)
         self.hectares = lru_cache(maxsize=1)(self._hectares)
         self.sources = lru_cache(maxsize=1)(self._sources)
 
@@ -167,18 +169,38 @@ class Woods:
         """The regions of the area whose woods are mapped, of whatever trees, with the page of each map."""
         return sorted((dict(name=s["region"], url=s["url"]) for s in self.sources().values() if within(s["area"], area)), key=lambda r: r["name"])
 
-    def at(self, lat, lon):
-        """The wood a point is in, or None."""
+    def _at(self, lat, lon):
         x, y = (round(v * WORLD) for v in mercator(lon, max(-85, min(85, lat))))
         for wood, kind, category, source, blob in self.rows(
                 """SELECT w.id, w.type, w.category, w.source, g.rings FROM boxes b JOIN woods w ON w.id = b.wood
-                   JOIN shapes g ON g.wood = w.id AND g.level = ?
+                   JOIN shapes g ON g.wood = b.wood AND g.level = ?
                    WHERE b.x0 <= ? AND b.x1 >= ? AND b.y0 <= ? AND b.y1 >= ? ORDER BY b.wood""", (LEVELS[-1], x, x, y, y)):
             if inside(unpack(blob), x, y):
-                species = [s for s, in self.rows("SELECT species FROM trees WHERE wood = ? ORDER BY 1", (wood,))]
-                s = self.sources()[source]
-                return dict(type=kind, category=category, species=species, region=s["region"], credit=s["credit"], url=s["url"])
+                return wood, kind, category, source
         return None
+
+    def forest(self, wood):
+        row = self.rows("""SELECT w.id, w.type, w.category, w.hectares, s.region, s.area, s.credit, s.url, s.year
+                           FROM woods w JOIN sources s ON s.id = w.source WHERE w.id = ?""", (wood,))
+        if not row:
+            return None
+        found = dict(zip(("id", "type", "category", "hectares", "region", "area", "credit", "url", "year"), row[0]))
+        found["species"] = [s for s, in self.rows("SELECT species FROM trees WHERE wood = ? ORDER BY 1", (wood,))]
+        return found
+
+    def forest_at(self, lat, lon):
+        row = self._at(lat, lon)
+        return self.forest(row[0]) if row else None
+
+    def at(self, lat, lon):
+        """The wood a point is in, or None."""
+        row = self._at(lat, lon)
+        if row is None:
+            return None
+        wood, kind, category, source = row
+        species = [s for s, in self.rows("SELECT species FROM trees WHERE wood = ? ORDER BY 1", (wood,))]
+        s = self.sources()[source]
+        return dict(type=kind, category=category, species=species, region=s["region"], credit=s["credit"], url=s["url"])
 
     def around(self, lat, lon, km):
         """What the woods within km of a point consist of: ({species: share of the area in woods that name it}, the same for genera, the sources
@@ -214,6 +236,23 @@ class Woods:
                CROSS JOIN shapes g ON g.level = ?5 AND g.wood = b.wood CROSS JOIN woods w ON w.id = b.wood
                WHERE b.x1 >= ?1 AND b.x0 <= ?2 AND b.y1 >= ?3 AND b.y0 <= ?4 ORDER BY w.type, w.id""",   # CROSS: first what is in the tile
             (left - pad, left + size + pad, top - pad, top + size + pad, z, species))
+        return self._polygons(rows, z, left, top, scale, "woods", "type")
+
+    def _forest_tile(self, z, x, y):
+        """All mapped wood outlines, keyed by polygon ID for selection."""
+        if z not in FOREST_LEVELS:
+            return b""
+        size = WORLD >> z
+        left, top, scale, pad = x * size, y * size, EXTENT / size, size * MARGIN // EXTENT
+        rows = self.rows(
+            """SELECT b.wood, g.rings, b.x0 >= ?1 AND b.x1 <= ?2 AND b.y0 >= ?3 AND b.y1 <= ?4
+               FROM boxes b CROSS JOIN shapes g ON g.wood = b.wood AND g.level = ?5
+               WHERE b.x1 >= ?1 AND b.x0 <= ?2 AND b.y1 >= ?3 AND b.y0 <= ?4 ORDER BY b.wood""",
+            (left - pad, left + size + pad, top - pad, top + size + pad, z))
+        return self._polygons(rows, z, left, top, scale, "forests", "wood")
+
+    @staticmethod
+    def _polygons(rows, z, left, top, scale, layer, key):
         grid = EXTENT // 512 if z in STORED else 1   # a pixel: the woods of a region are many and tiny, and this halves the heaviest tiles
         features = {}
         for kind, blob, whole in rows:
@@ -228,4 +267,4 @@ class Woods:
                         features.setdefault(kind, []).append(ring)
                     elif i == 0:
                         break   # nothing left of the outer ring, so nothing of its holes
-        return mvt.encode("woods", ((dict(type=k), rings) for k, rings in features.items()), EXTENT, mvt.POLYGON)
+        return mvt.encode(layer, (({key: k}, rings) for k, rings in features.items()), EXTENT, mvt.POLYGON)

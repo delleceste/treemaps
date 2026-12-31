@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <div id="map"></div>
@@ -33,6 +33,7 @@
     <div class="modes" role="group" aria-label="What to show">
       <button id="mode-genus" type="button" aria-pressed="true">One genus</button>
       <button id="mode-place" type="button" aria-pressed="false">Trees here</button>
+      <button id="mode-forest" type="button" aria-pressed="false">Forests</button>
     </div>
     <p id="message" role="status" hidden></p>
     <div id="by-genus">
@@ -61,6 +62,18 @@
       <ul id="cloud" class="cloud"></ul>
       <ul id="place-list" hidden></ul>
       <p id="place-note"></p>
+    </div>
+    <div id="by-forest" hidden>
+      <p id="forest-status" role="status"></p>
+      <div class="chips">
+        <button id="forest-zoom" type="button" class="link" hidden>Zoom to forest outlines</button>
+        <button id="forest-center" type="button" class="link" hidden>Inspect map centre</button>
+      </div>
+      <section id="forest-details" hidden></section>
+      <details id="forest-coverage" hidden>
+        <summary>Mapped regions</summary>
+        <ul id="forest-regions"></ul>
+      </details>
     </div>
     <button id="about-open" type="button" class="link">About the data, and what the map cannot tell you</button>
     <section id="credits">
@@ -175,6 +188,6 @@
 </dialog>
 
 <noscript>This map needs JavaScript.</noscript>
-<script type="module" src="app.js?v=21"></script>
+<script type="module" src="app.js?v=22"></script>
 </body>
 </html>
