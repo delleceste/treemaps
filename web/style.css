@@ -198,6 +198,11 @@ dialog form button { min-height: 44px; padding: 0 20px; border: 1px solid var(--
   min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
 }
 #photo-preview, #photo-video { display: block; max-width: 100%; max-height: 32dvh; margin: 12px auto; border-radius: 8px; }
+#photo-send { background: var(--accent); color: var(--surface); }
+#photo-results button {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; min-height: 44px;
+  background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; color: var(--accent);
+}
 #photo-status:empty { display: none; }
 #photo form { margin-top: 12px; }
 

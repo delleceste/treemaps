@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Literal
 
+import httpx
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
@@ -185,6 +186,44 @@ def health(request: Request):
     """`https_port`: where the same pages are served over HTTPS, which browsers want before they tell a location; null if nowhere."""
     port = os.environ.get("TREEMAPS_HTTPS_PORT", "")
     return dict(ok=True, https_port=int(port) if port.isdigit() else None, inventory_records=request.app.state.store.rows("SELECT count(*) FROM inventory")[0][0])
+
+
+@app.post("/api/v1/identify")
+async def identify(request: Request, lang: Lang = "en"):
+    """Send one JPEG (raw body, up to 8 MiB) to Pl@ntNet for species suggestions."""
+    key = os.getenv("PLANTNET_API_KEY", "").strip()
+    if not key:
+        raise HTTPException(503, "The server needs a Pl@ntNet API key to identify photos.")
+    if request.headers.get("content-type") != "image/jpeg":
+        raise HTTPException(415, "Send a JPEG photo.")
+    photo = bytearray()
+    async for chunk in request.stream():
+        if len(photo) + len(chunk) > 8 * 1024 * 1024:
+            raise HTTPException(413, "The photo is larger than 8 MiB.")
+        photo.extend(chunk)
+    if not photo.startswith(b"\xff\xd8\xff"):
+        raise HTTPException(400, "Invalid JPEG photo.")
+
+    try:
+        async with httpx.AsyncClient(timeout=20) as client:
+            reply = await client.post(
+                "https://my-api.plantnet.org/v2/identify/all",
+                params={"api-key": key, "lang": lang, "nb-results": 5},
+                files={"images": ("tree.jpg", bytes(photo), "image/jpeg")},
+                data={"organs": "auto"},
+            )
+        if reply.status_code == 404:
+            return []
+        if reply.status_code == 429:
+            raise HTTPException(429, "Pl@ntNet’s request limit has been reached. Try again later.")
+        reply.raise_for_status()
+        return [
+            dict(name=item["species"]["scientificNameWithoutAuthor"],
+                 common_names=item["species"].get("commonNames") or [], score=item["score"])
+            for item in reply.json()["results"][:5]
+        ]
+    except (httpx.HTTPError, ValueError, KeyError, TypeError):
+        raise HTTPException(502, "Pl@ntNet could not process this photo. Try again later.") from None
 
 
 @app.get("/api/v1/areas")

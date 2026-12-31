@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <div id="map"></div>
@@ -99,7 +99,7 @@
 <dialog id="photo" aria-labelledby="photo-title">
   <h2 id="photo-title">Tree photo</h2>
   <p>Photograph a leaf, flower or fruit up close. Bark can help when the tree has no leaves.</p>
-  <p>Photos stay in this browser. Automatic identification is currently unavailable.</p>
+  <p>Only “Send to Pl@ntNet” shares the photo for identification. Treemaps removes embedded metadata first.</p>
   <div class="photo-actions">
     <button id="photo-take" type="button">Take a picture</button>
     <button id="photo-upload" type="button">Upload a picture</button>
@@ -109,6 +109,10 @@
   <input id="photo-file" type="file" accept="image/*" hidden>
   <video id="photo-video" aria-label="Live camera preview" autoplay muted playsinline hidden></video>
   <img id="photo-preview" alt="Selected tree photo" hidden>
+  <p><label><input id="photo-location" type="checkbox" checked> Compare with trees near my current location</label><br>
+    <small>Only Treemaps receives your location. Turn this off for photos taken elsewhere.</small></p>
+  <div class="photo-actions"><button id="photo-send" type="button" hidden>Send to Pl@ntNet</button></div>
+  <div id="photo-results"></div>
   <p id="photo-status" role="status"></p>
   <form method="dialog"><button>Close</button></form>
 </dialog>
@@ -157,6 +161,6 @@
 </dialog>
 
 <noscript>This map needs JavaScript.</noscript>
-<script type="module" src="app.js?v=19"></script>
+<script type="module" src="app.js?v=20"></script>
 </body>
 </html>

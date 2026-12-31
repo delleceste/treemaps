@@ -85,12 +85,34 @@ A page can be linked directly: `/?genus=Pinus&area=EUROPE`.
 
 To add a country, follow [ADD_COUNTRY.md](ADD_COUNTRY.md).
 
+## Identify a tree from a photo
+
+Open **Tree photo** and choose **Take a picture** or **Upload a picture**. On phones the browser asks for the native camera
+with the rear lens preferred. The browser and operating system decide which camera or picker opens. Desktop webcam capture
+needs HTTPS or localhost. A close-up of a leaf, flower or fruit works best.
+
+Review the picture and press **Send to Pl@ntNet** to identify it. The browser strips embedded metadata including GPS, resizes
+the image to at most 1800 pixels on its longest side and sends a JPEG through Treemaps. Treemaps forwards it in memory.
+The results show up to five suggestions in Pl@ntNet score order. Select one to open its map.
+
+With **Compare with trees near my current location** checked, the browser asks for location permission if needed.
+Treemaps uses the device's current coordinates rounded to three decimal places to check **Trees here** records.
+Pl@ntNet receives only the photo and language preference. **Recorded nearby** marks suggestions found in local records
+within the displayed radius. This leaves the image scores intact. For a photo taken elsewhere, uncheck the option.
+Identification also works when location is denied or local records are unavailable.
+
+Create a [Pl@ntNet API key](https://my.plantnet.org/) and set `PLANTNET_API_KEY` in the server environment before starting
+Uvicorn. Keep the key out of source control and browser code. Without a key, capture and preview still work.
+The [free plan](https://my.plantnet.org/pricing) allows commercial use up to 500 identifications per day across the account.
+Higher commercial volumes require a [paid agreement](https://my.plantnet.org/terms_of_use).
+
 ## API
 
 Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Kotlin client) at `/openapi.json`.
 
 | Endpoint | Returns |
 |---|---|
+| `POST /api/v1/identify?lang=en` | raw `image/jpeg` body up to 8 MiB, returns a list of suggestions with name, common_names and score |
 | `GET /api/v1/areas` | the world, Europe and its countries, China, Canada and Russia, with bounding boxes |
 | `GET /api/v1/genera?area=IT` | tree genera in the area, with Italian and English names |
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |

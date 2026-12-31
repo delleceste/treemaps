@@ -81,6 +81,30 @@ def client(tmp_path, monkeypatch, fake):
         yield c
 
 
+def test_identify_photo(client, monkeypatch):
+    photo = b"\xff\xd8\xfftest"
+    url = "/api/v1/identify?lang=it"
+    headers = {"Content-Type": "image/jpeg"}
+    monkeypatch.delenv("PLANTNET_API_KEY", raising=False)
+    assert client.post(url, content=photo, headers=headers).status_code == 503
+    monkeypatch.setenv("PLANTNET_API_KEY", "test-key")
+    assert client.post(url, content=b"invalid", headers=headers).status_code == 400
+    assert client.post(url, content=photo).status_code == 415
+
+    def plantnet(request):
+        assert request.url.host == "my-api.plantnet.org"
+        assert request.url.params["lang"] == "it"
+        assert request.url.params["api-key"] == "test-key"
+        assert photo in request.content
+        species = dict(scientificNameWithoutAuthor="Quercus ilex", commonNames=["Leccio"])
+        return httpx.Response(200, json={"results": [dict(species=species, score=0.85)]})
+
+    monkeypatch.setattr(httpx, "AsyncClient", partial(httpx.AsyncClient, transport=httpx.MockTransport(plantnet)))
+    assert client.post(url, content=photo, headers=headers).json() == [
+        dict(name="Quercus ilex", common_names=["Leccio"], score=0.85)
+    ]
+
+
 def species(client, **params):
     r = client.get("/api/v1/genera/quercus/species", params=dict(area="IT", lang="it") | params)
     assert r.status_code == 200, r.text

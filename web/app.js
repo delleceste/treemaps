@@ -116,8 +116,8 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-async function api(path) {
-  const r = await fetch('/api/v1/' + path);
+async function api(path, options) {
+  const r = await fetch('/api/v1/' + path, options);
   const body = await r.json().catch(() => ({}));
   if (!r.ok) throw Error(typeof body.detail === 'string' ? body.detail : `The server answered ${r.status}`);
   return body;
@@ -1069,13 +1069,15 @@ function clearPhoto() {
   photoUrl = null;
   photoPreview.removeAttribute('src');
   photoPreview.hidden = true;
+  $('photo-send').hidden = true;
+  $('photo-results').replaceChildren();
   $('photo-status').textContent = '';
 }
 
 $('photo-open').onclick = () => photoDialog.showModal();
 photoDialog.onclose = () => { stopCamera(); clearPhoto(); };
 $('photo-take').onclick = async () => {
-  if (!navigator.mediaDevices?.getUserMedia || matchMedia('(pointer: coarse)').matches) {
+  if (navigator.maxTouchPoints || navigator.userAgentData?.mobile || !navigator.mediaDevices?.getUserMedia) {
     $('photo-camera').click();
     return;
   }
@@ -1123,6 +1125,67 @@ function previewPhoto(file) {
   photoPreview.src = photoUrl;
   photoPreview.hidden = false;
 }
+photoPreview.onload = () => {
+  $('photo-send').hidden = $('photo-send').disabled = false;
+};
+async function nearbyPhotoTrees(selected) {
+  try {
+    const [lon, lat] = await whereAmI();
+    if (selected !== photoUrl || !photoDialog.open) return null;
+    const query = new URLSearchParams({ lat: lat.toFixed(3), lon: lon.toFixed(3), lang });
+    return await api('trees?' + query);
+  } catch {
+    return null;  // Identification also works without location permission or a local export.
+  }
+}
+
+$('photo-send').onclick = async () => {
+  const selected = photoUrl, status = $('photo-status');
+  $('photo-send').disabled = true;
+  status.textContent = 'Identifying…';
+  try {
+    // Re-encode just the pixels, dropping EXIF and bounding the upload size.
+    const { naturalWidth: width, naturalHeight: height } = photoPreview;
+    const scale = Math.min(1, 1800 / Math.max(width, height));
+    const canvas = el('canvas', { width: Math.round(width * scale), height: Math.round(height * scale) });
+    canvas.getContext('2d').drawImage(photoPreview, 0, 0, canvas.width, canvas.height);
+    const body = await new Promise(done => canvas.toBlob(done, 'image/jpeg', 0.9));
+    if (selected !== photoUrl || !photoDialog.open) return;
+    if (!body) throw Error('Could not prepare this photo. Try a different picture.');
+    const compare = $('photo-location').checked;
+    const [matches, nearby] = await Promise.all([
+      api('identify?lang=' + lang, { method: 'POST', body }),
+      compare ? nearbyPhotoTrees(selected) : null,
+    ]);
+    if (selected !== photoUrl || !photoDialog.open) return;
+    status.textContent = matches.length ? 'Select a suggestion to see its map.' : 'No match. Try a closer photo.';
+    if (matches.length && compare) {
+      status.textContent += nearby?.species.length
+        ? ` Compared with records within ${nearby.radius_km} km of you.`
+        : ' Nearby records unavailable.';
+    }
+    $('photo-send').hidden = true;
+    $('photo-results').replaceChildren(...matches.map(({ name, common_names, score }) => {
+      const local = nearby?.species.find(s => s.name === name || s.accepted_name === name);
+      return el('button', { type: 'button', onclick: () => {
+        photoDialog.close();
+        $('in-view').checked = false;
+        $('show-records').checked = $('show-inventory').checked = true;
+        if (local) {
+          state.area = $('area').value = nearby.area.code;
+          loadGenera();
+        }
+        const target = local?.name ?? name;
+        choose(target.split(' ')[0], target);
+      } }, leafIcon(name), el('em', { textContent: name }), common_names[0], percent.format(score),
+      local && el('strong', { textContent: 'Recorded nearby' }));
+    }));
+  } catch (error) {
+    if (selected !== photoUrl) return;
+    status.textContent = error.message;
+    $('photo-send').disabled = false;
+  }
+};
 photoPreview.onerror = () => {
   clearPhoto();
   $('photo-status').textContent = 'This photo could not be opened. Try a JPEG or PNG.';
@@ -1149,14 +1212,14 @@ function open(on) {
   input.ariaExpanded = String(on);
 }
 function dismiss() { open(false); input.value = state.genus; input.blur(); }
-function choose(genus) {
+function choose(genus, solo = null) {
   open(false);
   input.value = genus;
   input.blur();
   state.genus = genus;
   unpin();
   setMode('genus');
-  load({ frame: true });
+  load({ frame: true, solo });
 }
 
 input.onfocus = () => { input.select(); const typed = input.value; input.value = ''; suggest(); input.value = typed; input.select(); };
