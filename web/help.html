@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Treemaps: help</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=10">
+<style>
+  html, body { height: auto; overflow: visible; }
+  html { scroll-behavior: smooth; }
+  main { max-width: 760px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 16px 48px; }
+  h1 { margin: 0 0 8px; font-size: 24px; } h2 { margin: 36px 0 4px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 21px; }
+  h3 { margin: 22px 0 4px; font-size: 16px; } p { margin: 6px 0; }
+  a { color: var(--accent); }
+  nav ul { margin: 8px 0; padding: 0; list-style: none; } nav li { padding: 5px 0; } nav small a { margin-right: 10px; line-height: 1.9; white-space: nowrap; }
+  ul { margin: 4px 0; padding-left: 20px; } li { padding: 2px 0; }
+  table { width: 100%; margin: 6px 0; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 6px 12px 6px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { width: 36%; font-weight: 400; } td { padding-right: 0; }
+  code { font-size: 13px; overflow-wrap: anywhere; }
+  .quiet { color: var(--ink-2); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">‹ Back to the map</a></p>
+<h1>Help</h1>
+<nav aria-label="Contents">
+  <ul>
+    <li><a href="#use">Use</a></li>
+    <li><a href="#options">Options</a><br><small><a href="#controls">Controls</a> <a href="#addresses">Addresses</a></small></li>
+    <li><a href="#how">How it works</a><br><small><a href="#sources">Sources</a> <a href="#counting">Counting</a> <a href="#leaves">Leaves</a> <a href="#status">Status</a>
+      <a href="#woods">Woods</a> <a href="#look-alikes">Similar trees</a> <a href="#files">Files</a> <a href="#modules">Modules</a> <a href="#commands">Commands</a> <a href="#api">API</a> <a href="#limits">Limits</a></small></li>
+  </ul>
+</nav>
+<p class="quiet">What the map cannot tell you: “About the data and its limits”, at the bottom of the panel. Credits and licences are below it.</p>
+
+<h2 id="use">Use</h2>
+<table>
+  <tr><th>Map and list</th><td>Move or zoom: the list follows what is on screen. Larger name = more widespread there. Green: native; orange: introduced; grey: not listed or unknown.</td></tr>
+  <tr><th>One genus</th><td>Type it at the top, in Latin, Italian or English. Each species gets a colour. Dots: observations; rings: forest surveys.</td></tr>
+  <tr><th>One species</th><td>Tap its name in the list. Pale areas: woods where it is a main tree.</td></tr>
+  <tr><th>All trees again</th><td>✕ in the box at the top, or “Back to all trees”.</td></tr>
+  <tr><th>Tap a leaf</th><td>Card: names, status, records, native range, links. Below, others of its genus: tap one to go where it is most recorded within its native range.</td></tr>
+  <tr><th>Tap elsewhere</th><td>With a genus on the map: its species around that point.</td></tr>
+  <tr><th>Similar trees</th><td>From the card of a leaf.<br><b>Compare</b>: differences side by side: leaf, fruit, flower, bark.<br><b>Step by step</b>: choose one of two answers until a name is left. Tap an earlier answer to change it.</td></tr>
+  <tr><th>Areas</th><td>The menu at the top right moves the map. What is shown stays.</td></tr>
+  <tr><th>Simple view</th><td>Names only, around you, or around the middle of the map if your location is unknown. Tap a genus for its species, a species for its map.</td></tr>
+  <tr><th>Themes</th><td>Layers button on the map: Like the device, Light, Streets, Nature, Blue, Black.</td></tr>
+  <tr><th>Location</th><td>Round button on the map. Works only over HTTPS or on localhost.</td></tr>
+</table>
+<p class="quiet">The place, genus, theme, common names, panel height and Simple view are remembered in this browser only.</p>
+
+<h2 id="options">Options</h2>
+<h3 id="controls">Controls</h3>
+<table>
+  <tr><th data-id="genus">Box at the top left</th><td>Genus filter. Arrows, Enter and Esc work.</td></tr>
+  <tr><th data-id="genus-close">✕ in it</th><td>Empties the box; again: all trees.</td></tr>
+  <tr><th data-id="area">Menu at the top right</th><td>World, Europe, 37 European countries, Canada, China, Russia. A country chosen here also decides the status, until you move the map.</td></tr>
+  <tr><th>+ and −</th><td>Zoom.</td></tr>
+  <tr><th data-id="find-me"><b>Find my location</b></th><td>Moves the map there.</td></tr>
+  <tr><th data-id="theme-open"><b>Map theme</b></th><td>Background map. The panel turns light or dark with it.</td></tr>
+  <tr><th data-id="too-far"><b>Too far out for leaves</b></th><td>Tap: zooms in to the first leaves.</td></tr>
+  <tr><th data-id="handle">Top of the panel</th><td>Tap: hide or show. On a phone, drag: height.</td></tr>
+  <tr><th data-id="restore">Pill at the bottom</th><td>On a phone: brings the panel back.</td></tr>
+  <tr><th data-id="native-only"><b>Native only</b></th><td>All trees: hides introduced and unlisted ones, on the map too.</td></tr>
+  <tr><th data-id="as-list"><b>As a list</b></th><td>Rows with numbers, up to 300 species instead of 60.</td></tr>
+  <tr><th data-id="common"><b>Common names</b></th><td>In the browser's language (Italian, German, French, Spanish, else English), where there is one.</td></tr>
+  <tr><th data-id="simple-open"><b>Simple view</b></th><td>Opens it.</td></tr>
+  <tr><th data-id="all-trees"><b>Back to all trees</b></th><td>Ends the genus filter.</td></tr>
+  <tr><th data-id="show-records"><b>Observations</b></th><td>One genus: dots and leaves on or off.</td></tr>
+  <tr><th data-id="show-inventory"><b>Forest surveys</b></th><td>One genus: rings and woods on or off. Off also shows the other sightings in surveyed squares.</td></tr>
+  <tr><th data-id="species">Circle before a species</th><td>Shows or hides it. The 8 commonest have a colour, others are grey.</td></tr>
+  <tr><th data-id="about-open"><b>About the data and its limits</b></th><td>What the map cannot tell. With a genus: also its datasets.</td></tr>
+  <tr><th data-id="credits-line"><b>Credits and terms</b></th><td>Sources of what is in view.</td></tr>
+  <tr><th data-id="similar-planted"><b>I'm in a park, garden or street</b></th><td>Similar trees: adds those planted in the country. Ticked already if the tree is not native there.</td></tr>
+  <tr><th data-id="simple-genera"><b>Genera</b>, <b>Species</b></th><td>Simple view: what the names are of.</td></tr>
+  <tr><th data-id="simple-locate"><b>My location</b></th><td>Simple view: looks for you again.</td></tr>
+  <tr><th data-id="simple-map"><b>Map</b></th><td>Simple view: leaves it, for the map around the same point.</td></tr>
+</table>
+
+<h3 id="addresses">Addresses</h3>
+<table>
+  <tr><th><code>/?genus=Pinus</code></th><td>One genus, where the map was last.</td></tr>
+  <tr><th><code>/?area=FR</code></th><td>Starts there: a country code, <code>EUROPE</code> or <code>WORLD</code>. Can be joined: <code>/?genus=Pinus&amp;area=FR</code></td></tr>
+  <tr><th><code>/?simple=1</code></th><td>Simple view.</td></tr>
+  <tr><th><code>/?here=1</code></th><td>Map at your location.</td></tr>
+</table>
+<p class="quiet">Without any: where you left it; the first time, Italy.</p>
+
+<h2 id="how">How it works</h2>
+<h3 id="sources">Sources</h3>
+<table>
+  <tr><th>GBIF, own copy</th><td>Observations for Europe (225 genera) and China. Only CC0 and CC BY.</td></tr>
+  <tr><th>GBIF, live</th><td>World, Canada, all of Russia, genera not in the copy. Same filters; answers kept 1 day.</td></tr>
+  <tr><th>EU-Forest</th><td>588,983 forest inventory records on a 1 km grid.</td></tr>
+  <tr><th>National inventories</th><td>France, Finland, Portugal, Sweden, inside GBIF: count as surveys.</td></tr>
+  <tr><th>WCVP, Kew</th><td>Accepted names, synonyms, native regions, what is a tree.</td></tr>
+  <tr><th>Forest maps</th><td>Official outlines of woods: see <a href="#woods">Woods</a>.</td></tr>
+  <tr><th>OpenFreeMap</th><td>Background map.</td></tr>
+</table>
+
+<h3 id="counting">Counting</h3>
+<ul>
+  <li>Unit: square of 0.01°, about 1 km. A species counts once per square; a survey outranks sightings.</li>
+  <li>Wide views: squares of 2, 4, 8, 16 or 32 km, the smallest of which at most 20,000 fit in the view.</li>
+  <li>Size of a name: the larger of two shares: squares with the species among squares with any tree; part of the view in woods where it is a main tree (asked at 144 points).</li>
+  <li>All trees: records placed more vaguely than 2 km are left out. One genus: kept.</li>
+  <li>Simple view: widens from 2 to 5, 10, 20 km until it has 10 species and the commonest is in 5 squares.</li>
+</ul>
+
+<h3 id="leaves">Leaves</h3>
+<ul>
+  <li>From zoom 5 for all trees, 8 for one genus; names from 13.</li>
+  <li>Before zoom 10 they come from larger squares: 2 km at zoom 9, doubling with each step out to 32.</li>
+  <li>Size: area grows with the share of the squares within about 125 pixels that have the species.</li>
+  <li>Densest first, always in a square with the species; none touch; the same species again only 250 pixels away. Then each grows into the free space.</li>
+  <li>Worked out for each zoom: zoom in and rarer species find room.</li>
+  <li>236 shapes; a species without its own has that of its genus.</li>
+</ul>
+
+<h3 id="status">Status</h3>
+<ul>
+  <li>From WCVP: <b>native</b>, <b>introduced</b>, <b>not listed</b>, or name not in the checklist.</li>
+  <li>List: for the country chosen, or the one with at least 60% of the records in view, else Europe. Leaf: for the country of its square.</li>
+  <li>Some countries share a region: former Yugoslavia, the Baltic States, Czechia and Slovakia, Belgium and Luxembourg, Ukraine and Moldova.</li>
+</ul>
+
+<h3 id="woods">Woods</h3>
+<ul>
+  <li>France, Spain, Slovakia, Finland, Norway, Sweden, Germany, Québec, parts of Romania, and in Italy Friuli Venezia Giulia, Veneto, Trentino, Lombardia, Piemonte, Liguria, Emilia-Romagna, Lazio.</li>
+  <li>Main trees only, read from the forest type; unclear types name none.</li>
+  <li>Drawn from zoom 7, for a single species.</li>
+</ul>
+
+<h3 id="look-alikes">Similar trees</h3>
+<ul>
+  <li>Candidates: species easily confused with it, of any genus, and all of its genus on record within 20 km.</li>
+  <li>Order: on record within 20 km; planted (in the country, not native); native in the country; elsewhere (folded away).</li>
+  <li>Step by step: the key of the genus, cut to the species around you. Questions with one answer left are skipped.</li>
+  <li>Texts: written by AI agents from floras and monographs, listed under “Sources”. Where none was read, <code>checked</code> is false and the page says “From general knowledge”.</li>
+  <li>Aim: trees in at least 3 squares of Europe: 1,369 species, 219 genera. Without a text yet, the page says so.</li>
+  <li><b>China is not covered</b>, on purpose, for now.</li>
+  <li>Canada, Asian Russia and other places without an own copy: native trees count as nearby, introduced ones as planted.</li>
+</ul>
+
+<h3 id="files">Files in <code>data/</code></h3>
+<table>
+  <tr><th><code>trees.sqlite</code></th><td>Checklist and EU-Forest, 0.14 GB. The only one required.</td></tr>
+  <tr><th><code>records.sqlite</code></th><td>Own copy of GBIF, by squares, 5.8 GB. Without it: genera live, no list of all trees.</td></tr>
+  <tr><th><code>wide.sqlite</code></th><td>Larger squares and ready leaves, 0.6 GB. Without it: leaves from zoom 10.</td></tr>
+  <tr><th><code>woods.sqlite</code></th><td>Woods, 12 GB. Without it: none.</td></tr>
+  <tr><th><code>gbif-cache.sqlite</code></th><td>Answers of GBIF. Makes itself.</td></tr>
+  <tr><th><code>maps/</code>, <code>gbif-exports/</code></th><td>Downloads. Not used by the service; can be deleted.</td></tr>
+</table>
+<p class="quiet">In git: <code>treemaps/lookalikes/&lt;Genus&gt;.json</code>, the similar trees (format: <code>docs/LOOKALIKES.md</code>).</p>
+
+<h3 id="modules">Modules in <code>treemaps/</code></h3>
+<table>
+  <tr><th><code>app</code></th><td>Service: API, tiles, these pages.</td></tr>
+  <tr><th><code>store</code>, <code>woods</code></th><td>Read the data files.</td></tr>
+  <tr><th><code>gbif</code>, <code>densest</code></th><td>Ask GBIF; where a species is most recorded.</td></tr>
+  <tr><th><code>similar</code></th><td>Similar trees: reads, cuts and checks the files.</td></tr>
+  <tr><th><code>scatter</code>, <code>wide</code></th><td>Place leaves; prepare wide zooms.</td></tr>
+  <tr><th><code>leaves</code>, <code>leaf_shapes</code></th><td>Which leaf for which tree; the drawings.</td></tr>
+  <tr><th><code>areas</code>, <code>regions</code></th><td>Countries; botanical regions and outlines.</td></tr>
+  <tr><th><code>surveys</code>, <code>licences</code>, <code>common_names</code></th><td>Datasets that are inventories; credits and terms; names of genera.</td></tr>
+  <tr><th><code>build_data</code>, <code>import_gbif</code>, <code>import_woods</code></th><td>Build the data files.</td></tr>
+  <tr><th><code>woods_sources</code>, <code>raster_woods</code></th><td>The forest maps and their words; satellite maps to outlines.</td></tr>
+  <tr><th><code>export_query</code>, <code>data_sources</code></th><td>Queries for GBIF exports; list and fetch downloads.</td></tr>
+  <tr><th><code>mvt</code></th><td>Vector tiles.</td></tr>
+</table>
+<p class="quiet">Page: <code>web/index.html</code>, <code>app.js</code>, <code>style.css</code>, with MapLibre GL JS.</p>
+
+<h3 id="commands">Commands</h3>
+<p>Each after <code>.venv/bin/python -m</code>:</p>
+<table>
+  <tr><th><code>treemaps.<wbr>build_data</code></th><td>Makes <code>trees.sqlite</code>.</td></tr>
+  <tr><th><code>treemaps.<wbr>import_gbif KEY</code></th><td>Loads a GBIF export; also makes <code>wide.sqlite</code>.</td></tr>
+  <tr><th><code>treemaps.<wbr>import_woods [map …]</code></th><td>Loads all forest maps, or these.</td></tr>
+  <tr><th><code>treemaps.<wbr>wide</code></th><td>Makes <code>wide.sqlite</code> again.</td></tr>
+  <tr><th><code>treemaps.<wbr>leaves</code></th><td>Makes <code>web/leaves.json</code>.</td></tr>
+  <tr><th><code>treemaps.<wbr>export_query EUROPE folder</code></th><td>Queries for a new export; or <code>CA</code>, <code>CN</code>, <code>RU</code>, <code>WORLD</code>.</td></tr>
+  <tr><th><code>treemaps.<wbr>data_sources [--fetch]</code></th><td>Lists the downloads, or fetches missing ones.</td></tr>
+  <tr><th><code>treemaps.<wbr>similar todo [Genus]</code></th><td>Species without a text.</td></tr>
+  <tr><th><code>treemaps.<wbr>similar check [Genus]</code></th><td>Mistakes in the texts.</td></tr>
+  <tr><th><code>pytest -q</code></th><td>Tests.</td></tr>
+  <tr><th><code>uvicorn treemaps.<wbr>app:app --port&nbsp;8000</code></th><td>Runs the service.</td></tr>
+</table>
+<ul>
+  <li>Restart the service after new data.</li>
+  <li><code>TREEMAPS_HTTPS_PORT</code>: port of the same pages over HTTPS; the plain page then links to it for your location. The only environment variable.</li>
+  <li>Certificate, exports, adding a country: <code>README.md</code>, <code>ADD_COUNTRY.md</code>.</li>
+</ul>
+
+<h3 id="api">API</h3>
+<p>Try it: <a href="/docs">/docs</a>. All are <code>GET</code>, under <code>/api/v1/</code>.</p>
+<table>
+  <tr><th><code data-api>trees</code></th><td>Every tree species in a box or around a point.</td></tr>
+  <tr><th><code data-api>tree</code></th><td>One species, and its records at a point.</td></tr>
+  <tr><th><code data-api>similar</code></th><td>Similar trees and the keys.</td></tr>
+  <tr><th><code data-api>near</code></th><td>Species of a genus around a point.</td></tr>
+  <tr><th><code data-api>densest</code></th><td>Where a species is most recorded.</td></tr>
+  <tr><th><code data-api>areas</code></th><td>Areas and their boxes.</td></tr>
+  <tr><th><code data-api>genera</code></th><td>Tree genera of an area.</td></tr>
+  <tr><th><code data-api>genera/{genus}/species</code></th><td>Species with counts, status, tiles.</td></tr>
+  <tr><th><code data-api>genera/{genus}/relatives</code></th><td>Its tree species in the world.</td></tr>
+  <tr><th><code data-api>genera/{genus}/sources</code></th><td>Datasets to credit.</td></tr>
+  <tr><th><code data-api>leaves/{z}/{x}/{y}.mvt</code></th><td>Tiles: leaves.</td></tr>
+  <tr><th><code data-api>records/{z}/{x}/{y}.mvt</code></th><td>Tiles: squares of the own copy.</td></tr>
+  <tr><th><code data-api>inventory/{z}/{x}/{y}.mvt</code></th><td>Tiles: EU-Forest.</td></tr>
+  <tr><th><code data-api>woods/{z}/{x}/{y}.mvt</code></th><td>Tiles: woods of a species.</td></tr>
+  <tr><th><code data-api>health</code></th><td>Is it running; HTTPS port.</td></tr>
+</table>
+
+<h3 id="limits">Limits</h3>
+<table>
+  <tr><th>Widest view counted</th><td>4,000 square degrees</td></tr>
+  <tr><th>Names</th><td>60 in the cloud, 300 as a list, 40 in the Simple view, 30 species of a genus</td></tr>
+  <tr><th>Around a point</th><td>All trees: 1 to 20 km. One genus: up to 50 km</td></tr>
+  <tr><th>GBIF</th><td>4 requests at a time, 4 tries; kept 1 day, tiles 30, names 90</td></tr>
+  <tr><th>Tiles</th><td>Zoom 0 to 14; browsers keep them 1 day</td></tr>
+</table>
+<p><a href="./">‹ Back to the map</a></p>
+</main>
+</body>
+</html>

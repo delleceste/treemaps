@@ -508,7 +508,7 @@ def similar_trees(
 
     `others` are the species easily confused with it, and the rest of its genus around there. `where` says how relevant each is: "near", on record
     within 20 km (in so many `squares`); "planted", introduced or not listed in the country, but on record in it, so possible in parks and gardens; "country", native and on record in it,
-    but not near; "elsewhere". `differences` are [part, how the species is, how the other is], or null where nothing singles the two out: compare their
+    but not near; "elsewhere". Where we have no copy of the records (`recorded` is false), native trees count as "near" and introduced ones as "planted". `differences` are [part, how the species is, how the other is], or null where nothing singles the two out: compare their
     descriptions: `shape`, `edge`, `stalk` and `detail` of the leaf, `fruit`, `flower`, `bark`. `checked` tells whether a source was read for a description.
     `keys` lead to a name by questions with two answers, {choices: [{part, text, next}]} until {species: [...]}: `near` among the species of the genus around there, `planted` also
     among those that may be planted. Null where there is nothing to choose. `undescribed` are trees of the genus near there that we cannot describe."""
@@ -516,26 +516,30 @@ def similar_trees(
     known = store.resolve(name)
     name = known[1] if known else name
     genus, region = name.partition(" ")[0], area_at(lat, lon)
-    region = "EUROPE" if region == "WORLD" else region
+    recorded = region != "WORLD" and store.export(genus, region) is not None
     code = region_at(lon, lat)
-    country = country_of(code) if code else None
+    country = (recorded and store.country_at(lat, lon)) or (country_of(code) if code else None)
+    country = country if country in AREAS else None
     file, pairs = similar.genus_file(genus) or {}, similar.pairs(name)
     if not pairs and name not in file.get("species", {}):
         raise HTTPException(404, f"No description of {name} yet")
     near, there = {}, {}
     for g in {genus, *(other.partition(" ")[0] for other in pairs)}:
-        if store.export(g, region):
+        if recorded and store.export(g, region):
             for found, rows in ((near, store.squares_near(g, lat, lon, LOOK_AROUND, region)), (there, store.squares(g, country) if country else {})):
-                for recorded, (squares, *_) in rows.items():
-                    accepted = store.resolve(recorded)
-                    key = accepted[1] if accepted else recorded
+                for used, (squares, *_) in rows.items():
+                    accepted = store.resolve(used)
+                    key = accepted[1] if accepted else used
                     found[key] = found.get(key, 0) + squares
 
     def about(other):
         described = (similar.genus_file(other.partition(" ")[0]) or {}).get("species", {}).get(other)
         accepted = store.resolve(other)
-        status = store.status(accepted[0], country or "EUROPE") if accepted else "unknown"
-        where = "near" if near.get(other) else "elsewhere" if not there.get(other) else "country" if status == "native" else "planted"
+        if recorded or not code:
+            status = store.status(accepted[0], country or "EUROPE") if accepted else "unknown"
+        else:
+            status = store.status_there(accepted[0], [code]) if accepted else "unknown"
+        where = {"native": "near", "introduced": "planted"}.get(status, "elsewhere") if not recorded else "near" if near.get(other) else "elsewhere" if not there.get(other) else "country" if status == "native" else "planted"
         return dict(name=other, status=status, where=where, squares=near.get(other, 0), checked=bool(described and described["from"]),
                     **{part: described.get(part) if described else None for part in (*similar.MAIN, "other")})
 
@@ -552,7 +556,7 @@ def similar_trees(
         path = similar.prune(file["key"], wanted) if file.get("key") else None
         keys[kind] = path if path and "choices" in path else None
     sources = [s for g in dict.fromkeys([genus, *(r["name"].partition(" ")[0] for r in others)]) for s in (similar.genus_file(g) or {}).get("sources", [])]
-    return dict(name=name, genus=genus, place=AREAS[country or "EUROPE"]["name"], radius_km=LOOK_AROUND, note=file.get("note"),
+    return dict(name=name, genus=genus, place=regions()[code]["name"] if code and not recorded else AREAS[country or "EUROPE"]["name"], recorded=recorded, radius_km=LOOK_AROUND, note=file.get("note"),
                 this=about(name) | dict(common_name=common.get(name)), others=others, keys=keys,
                 undescribed=sorted(n for n in near if n.startswith(genus + " ") and n != name and n not in rows), sources=list({s["url"]: s for s in sources}.values()))
 

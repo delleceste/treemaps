@@ -1339,3 +1339,33 @@ def test_mistakes_in_a_file_are_found():
 def test_the_files_on_similar_trees_are_right():
     for path in similar.FILES.glob("*.json"):
         assert similar.mistakes(path.stem, similar.genus_file(path.stem)) == [], path.name
+
+
+def test_the_help_page_names_what_there_is(client):
+    r = client.get("/help.html")
+    assert r.status_code == 200 and "text/html" in r.headers["content-type"]
+    page, script = (client.get(f"/{f}").text for f in ("index.html", "app.js"))
+    ids = set(re.findall(r'\bid="([\w-]+)"', page)) | set(re.findall(r"\bid: '([\w-]+)'", script))
+    controls = re.findall(r'<th data-id="([\w-]+)">(.*?)</th>', r.text)
+    assert len(controls) > 20 and {i for i, _ in controls} <= ids
+    labels = [label for _, text in controls for label in re.findall("<b>(.*?)</b>", text)]
+    assert [label for label in labels if label not in page + script] == []
+    endpoints = {route.path.removeprefix("/api/v1/") for route in service.app.routes if route.path.startswith("/api/v1/")}
+    assert set(re.findall("<code data-api>(.*?)</code>", r.text)) == endpoints
+    anchors = set(re.findall(r'\bid="([\w-]+)"', r.text))
+    assert set(re.findall('href="#(.*?)"', r.text)) <= anchors
+
+
+def test_similar_trees_where_countries_share_a_region_of_the_checklist(client, tmp_path, monkeypatch):
+    """Slovenia and Croatia are one region there, so the country comes from the records."""
+    use_own_copy(tmp_path, [world_row("Quercus ilex", 45.8, 14.5, countrycode="SI"), world_row("Quercus trojana", 46.5, 16.0, countrycode="SI")])
+    (tmp_path / "keys").mkdir()
+    (tmp_path / "keys" / "Quercus.json").write_text(json.dumps(OAKS))
+    monkeypatch.setattr(similar, "FILES", tmp_path / "keys")
+    similar.genus_file.cache_clear()
+    d = client.get("/api/v1/similar", params=dict(name="Quercus ilex", lat=45.81, lon=14.51)).json()
+    assert d["place"] == "Slovenia" and d["recorded"] is True and d["keys"]["near"] is None
+    assert [c["next"] for c in d["keys"]["planted"]["choices"]] == [dict(species=["Quercus ilex"]), dict(species=["Quercus trojana"])]
+    away = client.get("/api/v1/similar", params=dict(name="Quercus ilex", lat=40.0, lon=-80.0)).json()
+    assert not away["recorded"] and away["place"] not in ("Europe", "Slovenia") and {o["where"] for o in away["others"]} == {"elsewhere"}
+    similar.genus_file.cache_clear()

@@ -811,7 +811,7 @@ function renderView() {
     pick.className += ` ${s.status}`;
     pick.onclick = () => show(s.genus, s.name);
     return el('li', {}, pick, el('span', { className: 'counts' }, el('b', { textContent: s.squares ? `${fmt.format(s.squares)} of ${fmt.format(d.squares)}` : inWoods(s) }),
-      [s.surveyed && `${fmt.format(s.surveyed)} surveyed`, s.squares && s.woods_share && inWoods(s)].filter(Boolean).join(' · ')));
+      s.squares && s.woods_share ? inWoods(s) : ''));
   }));
   const notes = [];
   if (!asList && listed.length > CLOUD) notes.push(`${fmt.format(listed.length - CLOUD)} rarer species are left out: tick “As a list”${listed.length > ROWS ? ', and zoom in,' : ''} to see them.`);
@@ -900,7 +900,7 @@ function renderSimilar() {
   $('similar-content').replaceChildren(...(alike.steps ? stepByStep(a) : comparisons(a)), ...sourcesOf(a));
 }
 
-const whereabouts = (a, o) => ({
+const whereabouts = (a, o) => !a.recorded ? `${{ native: 'Native in', introduced: 'Introduced in' }[o.status] ?? 'Not listed for'} ${a.place}` : ({
   near: `On record in ${fmt.format(o.squares)} square${o.squares === 1 ? '' : 's'} within ${a.radius_km} km${o.status === 'native' ? '' : ', planted or introduced'}`,
   planted: `Planted or introduced in ${a.place}, not on record nearby`,
   country: `Native in ${a.place}, not on record nearby`,
@@ -943,7 +943,7 @@ function stepByStep(a) {
     trail.push(el('li', {}, el('button', { type: 'button', title: 'Change this answer', onclick: () => { alike.path.length = i; renderSimilar(); } }, el('b', { textContent: PART_NAMES[part] }), ` ${text}`)));
     at = next;
   });
-  const past = trail.length ? [el('ol', { className: 'trail' }, ...trail)] : [el('p', { className: 'note' }, 'Look at the tree and choose what fits. The questions only tell apart the ', el('em', { textContent: a.genus }), ` on record ${$('similar-planted').checked ? `within ${a.radius_km} km or planted in ${a.place}` : `within ${a.radius_km} km`}.`)];
+  const past = trail.length ? [el('ol', { className: 'trail' }, ...trail)] : [el('p', { className: 'note' }, 'Look at the tree and choose what fits. The questions only tell apart the ', el('em', { textContent: a.genus }), ` ${!a.recorded ? `native in ${a.place}${$('similar-planted').checked ? ' or introduced there' : ''}` : 'on record '}${!a.recorded ? '' : $('similar-planted').checked ? `within ${a.radius_km} km or planted in ${a.place}` : `within ${a.radius_km} km`}.`)];
   if (at.choices) return [...past, el('div', { className: 'choices' }, ...at.choices.map(({ part, text }, i) =>
     el('button', { type: 'button', onclick: () => { alike.path.push(i); renderSimilar(); } }, el('b', { textContent: PART_NAMES[part] }), text)))];
   const found = at.species.map(name => name === a.name ? a.this : a.others.find(o => o.name === name) ?? { name, checked: true });

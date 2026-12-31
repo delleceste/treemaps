@@ -51,7 +51,7 @@
       <ul id="place-list" hidden></ul>
       <p id="place-note"></p>
     </div>
-    <button id="about-open" type="button" class="link">About the data, and what the map cannot tell you</button>
+    <button id="about-open" type="button" class="link">About the data and its limits</button> · <a href="help.html" class="link">Help</a>
     <section id="credits">
       <h2>Credits and terms of use: <span id="credits-area"></span></h2>
       <ul id="sources"></ul>
@@ -74,7 +74,7 @@
     <button id="simple-back" type="button" class="link" hidden></button>
     <ul id="simple-cloud" class="cloud"></ul>
     <p id="simple-note"></p>
-    <div class="chips"><label><input type="checkbox" id="simple-common"> Common names</label></div>
+    <div class="chips"><label><input type="checkbox" id="simple-common"> Common names</label> <a href="help.html" class="link" style="align-self: center">Help</a></div>
   </div>
   <footer>
     <button id="simple-locate" type="button">My location</button>
@@ -102,6 +102,7 @@
 
 <dialog id="about">
   <h2>About the data</h2>
+  <p>How to use the map, every option, and how it works: <a href="help.html">Help</a>.</p>
   <p>The map shows <b>where a species was found, not how many trees there are</b>.</p>
   <p><b>Rings</b> are official forest inventories: EU-Forest, and for some countries the national inventory itself. Surveyors
      visited places chosen in advance, so they are the most reliable source. They cover forests only, and EU-Forest dates from 2017 or earlier.</p>
@@ -120,18 +121,11 @@
     <li><b>Romania</b>: only some protected areas, about 15% of its forest.</li>
   </ul>
   <p>The maps differ in age and detail, so woods may change at a border where nothing changes on the ground.</p>
-  <p><b>The list</b> follows the map: every tree species on record in what you see, including tall shrubs and planted trees. The larger the name, the
-     more of the squares in view it was found in: squares of 1 km close up, of up to 32 km over whole countries. That separates common from rare, but it also depends on where people looked, so
-     it is not the chance of meeting the tree. Records placed too vaguely are left out. Tap a name, or type a genus, to see only that; ✕ brings all trees back.</p>
-  <p><b>Tap a leaf</b> on the map for details of that tree, for <b>similar trees</b> and how to tell them apart, and for the others of its genus; tapping one of those goes to where in the world it is most recorded within its native range.</p>
-  <p>Where a forest map covers the area, a name also grows with the share of the area in woods where that tree is a main one. In towns, garden and street trees
-     come first, as people often photograph them. <b>Simple view</b> shows just the names, largest first.</p>
-  <p><b>Leaves</b> appear on the map as you zoom in. Each stands for its surroundings: the larger it is, the more of the 1 km squares around have the
-     species on record. Zoom in and it splits into smaller areas, with room for rarer species. They show the kind of leaf a genus has, and are not
-     meant for identifying a tree. Records say only which square a tree is in: each leaf is drawn somewhere in such a square.</p>
-  <p><b>Where the two overlap, the inventory is trusted.</b> Each species
-     counts once per square of about 1 km, however often it was reported, and a square with an inventory is a ring. Switch the forest
-     surveys off to see the other sightings there.</p>
+  <p><b>The list</b> separates common trees from rare ones, but it also depends on where people looked: the size of a name is
+     <b>not the chance of meeting the tree</b>. In towns, garden and street trees come first, as people often photograph them. Tall shrubs and planted trees count too.</p>
+  <p><b>Leaves</b> show the kind of leaf a genus has, and are not meant for identifying a tree. Records say only which square of about 1 km a tree is in:
+     each leaf is drawn somewhere in such a square.</p>
+  <p><b>Where surveys and sightings overlap, the inventory is trusted.</b> Each species counts once per square, however often it was reported.</p>
   <p>Canada, Russia, the whole world, and a few genera missing from our own copy are read live from GBIF. For them the numbers count reports, not places, a dot covers a cell of about
      28 × 20 km on a country map, and dots may repeat what the rings show.</p>
   <p><b>Native, introduced, not listed</b> come from Kew's World Checklist. “Not listed” means the checklist does not

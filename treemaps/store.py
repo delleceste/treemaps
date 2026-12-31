@@ -212,6 +212,13 @@ class Store:
             (*lats, lon - dlon, lon + dlon, max(km, 2) * 1000))
         return self.tally(r for r in rows if distance_km(lat, lon, r[4], r[3]) <= km and self.is_tree(r[1]))
 
+    def country_at(self, lat, lon):
+        """The country of the nearest square with a tree on record, within some 10 km. The checklist's regions join some countries."""
+        lats = [round(i / 100, 2) for i in range(math.floor(lat * 100) - 10, math.ceil(lat * 100) + 11)]
+        rows = self.rows(f"SELECT DISTINCT country, lon, lat FROM own.squares WHERE lat IN ({marks(len(lats))}) AND lon BETWEEN ? AND ? AND species != '' AND accuracy <= 2000",
+                         (*lats, lon - 0.15, lon + 0.15))
+        return min(rows, key=lambda r: distance_km(lat, lon, r[2], r[1]))[0] if rows else None
+
     def trees_in(self, west, south, east, north):
         """The same for a box of any size, before it the side of the squares counted, in hundredths of a degree: the larger the box, the larger they are.
         Larger squares do not know which of them were surveyed."""
