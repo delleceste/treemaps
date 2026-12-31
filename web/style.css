@@ -268,7 +268,7 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
 #photo-results .photo-evidence { margin: 4px 0 8px; padding-left: 24px; color: var(--ink-2); font-size: .9rem; }
 
 #field-guide { margin-top: 10px; }
-#guide-search {
+#guide-search, #view-search {
   width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px;
   background: var(--surface); font-size: 16px;
 }

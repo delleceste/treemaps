@@ -1,5 +1,5 @@
 import { bindSheet, bindFollow } from './mobile.js';
-import { bindExplore } from './explore.js?v=2';
+import { bindExplore } from './explore.js?v=3';
 import { bindLegend } from './legend.js';
 import { bindPlaceComparison } from './compare.js';
 import { bindObservations } from './observations.js';

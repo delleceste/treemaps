@@ -3,11 +3,15 @@ import { api } from './api.js';
 export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply, select, details }) {
   const it = lang === 'it';
   const list = $('view-list'), status = $('view-status');
-  const more = $('view-more');
-  if (it) more.textContent = 'Mostra altri alberi';
+  const more = $('view-more'), search = $('view-search');
+  if (it) {
+    more.textContent = 'Mostra altri alberi';
+    search.placeholder = 'Filtra per nome';
+    search.ariaLabel = 'Filtra gli alberi nella mappa';
+  }
   const label = it ? 'Alberi nella mappa' : 'Trees in view';
   $('all-trees').textContent = it ? 'Tutti gli alberi nella mappa' : 'All trees in view';
-  let timer, controller, previous, reveal = () => {};
+  let timer, controller, previous, data, reveal = () => {};
 
   function stop() {
     clearTimeout(timer);
@@ -15,14 +19,26 @@ export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply,
     previous = null;
   }
 
+  const normalized = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase(lang);
+
+  search.addEventListener('input', () => { if (data) render(data); });
+
   function render(data) {
-    const rows = data.species;
-    $('summary').textContent = label + ' · ' + fmt.format(rows.length);
+    const terms = normalized(search.value.trim()).split(/\s+/).filter(Boolean);
+    const total = data.species.length;
+    const rows = terms.length ? data.species.filter(({ name, common_name }) => {
+      const names = normalized([name, common_name].join(' '));
+      return terms.every(term => names.includes(term));
+    }) : data.species;
+    const countLabel = terms.length ? fmt.format(rows.length) + ' / ' + fmt.format(total) : fmt.format(total);
+    $('summary').textContent = label + ' · ' + countLabel;
     status.textContent = !data.step
       ? (it ? 'Ingrandisci per vedere le specie.' : 'Zoom in to list species.')
-      : !rows.length
+      : !total
         ? (it ? 'Nessuna segnalazione locale in questa vista.' : 'No local records in this view.')
-        : (it ? 'Celle con segnalazioni per specie' : 'Recorded cells per species') + ' · ' + fmt.format(data.step / 100) + '°';
+        : !rows.length
+          ? (it ? 'Nessun albero corrisponde al filtro.' : 'No trees match this filter.')
+          : (it ? 'Celle con segnalazioni per specie' : 'Recorded cells per species') + ' · ' + fmt.format(data.step / 100) + '°';
     let count = 0;
     list.replaceChildren();
     function nextPage() {
@@ -53,11 +69,13 @@ export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply,
     controller = new AbortController();
     const { signal } = controller;
     $('summary').textContent = label;
+    data = null;
     status.textContent = it ? 'Ricerca…' : 'Looking for trees…';
     timer = setTimeout(async () => {
       try {
-        const data = await api('view?' + new URLSearchParams({ bbox, lang }), { signal });
+        const result = await api('view?' + new URLSearchParams({ bbox, lang }), { signal });
         if (signal.aborted || !active()) return;
+        data = result;
         render(data);
         apply(data);
       } catch (error) {
