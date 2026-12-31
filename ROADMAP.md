@@ -42,9 +42,6 @@ The [lookalike descriptions](docs/LOOKALIKES.md) still need botanical review and
 Leaf comparisons are available all year. **Fallen leaves** puts the leaf edge first and suggests a check on the tree
 itself, such as the buds of [beech and hornbeam](treemaps/lookalikes/Fagus.json).
 
-The [flowering calendar](web/flowering.js) starts with ten species from the University of Trieste’s regional flora.
-Extend it to more species, regions and fruiting periods where published sources support them. The current [GBIF exports](docs/gbif-export/europe.sql) lack the month and the stage of flowering or fruiting.
-
 ## Walk planning
 
 - **Route guides.** Draw a walk or import a GPX track, see which trees are recorded along each section and download the guide. Show the extent of each recording cell so walkers can judge how close the record is to the path.

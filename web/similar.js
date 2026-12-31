@@ -1,4 +1,3 @@
-import { floweringNote } from './flowering.js';
 // How to tell a tree from similar ones: those on record around a place first. The answers come from /api/v1/similar.
 import { api } from './api.js';
 import { keyProgress, orderClues } from './clues.js';
@@ -157,7 +156,6 @@ export function bindSimilar({ $, el, leafIcon, lang, fmt, pictures }) {
     const list = rows => el('ul', { className: 'versus' }, ...rows.map(o => versus(a, o)));
     return [
       sight === 'fallen' && el('p', { className: 'fallen-note', textContent: tr('A fallen leaf may come from a neighbouring tree. Compare the leaf, then check buds, twigs or bark on the tree itself.') }),
-      floweringNote(el, lang, a.name),
       el('section', { className: 'self' }, pictures(a.name), describeTree(a.this), unchecked(a.this)),
       a.note && el('p', { className: 'note', textContent: a.note }),
       el('h4', { textContent: tr(alikeHere.length ? 'Easily confused with, around here' : 'No tree on record around here is easily confused with it') }), list(alikeHere),

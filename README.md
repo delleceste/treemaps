@@ -118,14 +118,6 @@ The descriptions in [treemaps/lookalikes](treemaps/lookalikes) are in English on
 [docs/LOOKALIKES.md](docs/LOOKALIKES.md) for the format, sources and gaps. They were written with the aid of AI
 and no botanist has checked them yet.
 
-## Regional flowering calendar
-
-For points in and around Friuli Venezia Giulia, open **Nearby → Flowering** to see published flowering periods
-for matching trees in the filtered list. The first ten species have [source links](web/flowering.js) to the
-University of Trieste’s regional flora. Tap a month range to open the species entry.
-**Details** and **Similar trees** also show these regional reference dates wherever you browse.
-Elevation and weather can shift flowering. A missing entry means we have no calendar data for that species.
-
 ## Plan a walk and record a sighting
 
 Open a species profile to find the nearest recorded squares to the current map centre. The search uses the local

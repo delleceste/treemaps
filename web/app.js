@@ -1,4 +1,3 @@
-import { nearbyFlowering } from './flowering.js';
 import { bindSheet, bindFollow } from './mobile.js';
 import { bindExplore } from './explore.js?v=4';
 import { bindLegend } from './legend.js?v=2';
@@ -1015,8 +1014,6 @@ function renderPlace({ guideOnly = false } = {}) {
     (!$('native-only').checked || s.status === 'native') &&
     (!$('guide-woods').checked || s.woods_share > 0) &&
     (!words.length || words.every(word => key([s.name, s.accepted_name, s.common_name].filter(Boolean).join(' ')).includes(word))));
-  const calendar = nearbyFlowering(el, lang, d, listed);
-  $('guide-flowering').replaceChildren(...(calendar ? [calendar] : []));
   const total = fmt.format(d.species.length);
   $('summary').replaceChildren(el('b', { textContent: listed.length === d.species.length ? total : `${fmt.format(listed.length)} / ${total}` }),
     ` ${tr('tree species')} · ${fmt.format(d.radius_km)} km`);

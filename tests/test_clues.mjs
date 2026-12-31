@@ -51,18 +51,3 @@ test('skipping every question ends with every species once, including grouped re
   assert.equal(question, undefined);
   assert.deepEqual(names, ['A', 'B', 'C', 'D']);
 });
-
-import { flowering, nearbyFlowering } from '../web/flowering.js';
-
-test('flowering ranges are localised, sourced and limited to covered species', () => {
-  assert.equal(flowering('Fagus sylvatica', 'en').range, 'May');
-  assert.equal(flowering('Carpinus betulus', 'it').range, 'maggio–giugno');
-  assert.match(flowering('Carpinus betulus', 'it').url, /FVG.*id=253&/);
-  assert.equal(flowering('Unknown', 'en'), null);
-  const el = (tag, props, ...children) => ({ tag, props, children });
-  const trees = [{ name: 'Fagus sylvatica' }, { name: 'Unknown' }];
-  const trieste = { lon: 13.77, lat: 45.65 };
-  assert.equal(nearbyFlowering(el, 'en', { lon: 0, lat: 51 }, trees), null);
-  assert.equal(nearbyFlowering(el, 'en', trieste, []), null);
-  assert.equal(nearbyFlowering(el, 'en', trieste, trees).children.length, 3);
-});

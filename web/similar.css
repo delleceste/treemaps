@@ -46,8 +46,3 @@
 #picture { width: fit-content; max-width: min(1000px, 100vw); max-height: 100dvh; padding: 10px; }
 #picture img { display: block; max-width: 100%; max-height: calc(100dvh - 170px); min-width: 200px; min-height: 120px; margin: 0 auto; }
 #picture p { margin: 8px 0; font-size: 14px; } #picture div { display: flex; gap: 8px; } #picture button { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--hover); cursor: pointer; } #picture button:disabled { opacity: .4; }
-
-.flowering { margin: 8px 0; font-size: 14px; }
-.flowering a, .flowering summary { color: var(--accent); }
-.flowering summary { cursor: pointer; padding: 6px 0; }
-.flowering p { margin: 6px 0; }
