@@ -1,0 +1,3180 @@
+{
+ "genus": "Salix",
+ "note": "Willows cross freely and vary a lot, so many plants cannot be named for sure: take the short list the key ends in as the answer. Look at full-grown leaves on normal side twigs in summer, not on strong young shoots. All willows have buds covered by one single scale, like a cap. A peeled 2-year-old twig (smooth wood or ridged) helps with the broad-leaved ones.",
+ "sources": [
+  {
+   "name": "Skvortsov 1999, Willows of Russia and Adjacent Countries",
+   "url": "https://shipunov.depo.msu.ru/shipunov/school/books/skvortsov1999_willows_of_russia.pdf"
+  },
+  {
+   "name": "Lautenschlager 1979, key to the wild willows of Switzerland, Bauhinia 6",
+   "url": "https://www.botges.ch/bauhinia/Bauhinia_6_0331-0352.pdf"
+  },
+  {
+   "name": "Eversham 2025, Willows, sallows and osiers, Wildlife Trust BCN",
+   "url": "https://www.wildlifebcn.org/sites/default/files/2025-08/Salix%20notes%2C%20key%20and%20illustrations%202025%20%20Key%20v.%203.1%20%20.pdf"
+  },
+  {
+   "name": "Glenny 2022, Flora of New Zealand: Salix (CC BY 4.0)",
+   "url": "https://nzflora.info/factsheet/Taxon/Salix.html"
+  },
+  {
+   "name": "Flora of China 4: Salix (1999)",
+   "url": "https://www.iplant.cn/foc/pdf/Salix.pdf"
+  },
+  {
+   "name": "De Wilgenzoeker, willow key for the Low Countries",
+   "url": "https://sites.google.com/view/de-wilgenzoeker"
+  },
+  {
+   "name": "Kuzovkina & Belyaeva 2018, Name change: Salix gmelinii, University of Connecticut",
+   "url": "https://salix-psla.media.uconn.edu/wp-content/uploads/sites/3416/2021/11/Name-Change-Salix-Gmelinii-Pall.pdf"
+  },
+  {
+   "name": "Argus, Guide to Salix in the Canadian Atlantic Maritime",
+   "url": "https://accs.uaa.alaska.edu/wp-content/uploads/GuideSalixCanadianAtlanticMaritime.pdf"
+  },
+  {
+   "name": "Argus, Guide to Salix in Alaska, Yukon and adjacent regions",
+   "url": "https://accs.uaa.alaska.edu/wp-content/uploads/GuideSalixAlaskaYukon.pdf"
+  },
+  {
+   "name": "Rehder 1940, Manual of Cultivated Trees and Shrubs",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Salix caprea": {
+   "shape": "simple, broad ellipse or egg shape, 5-12 cm long and 2.5-8 cm wide, only about twice as long as wide; round base, short tip often twisted",
+   "edge": "wavy, with weak, blunt, uneven teeth",
+   "stalk": "1-2 cm",
+   "detail": "dark green and almost hairless above; underside pale, soft as velvet, with a raised net of veins",
+   "fruit": "narrow grey-hairy capsules up to 9 mm on short stalks, shedding white fluff in May",
+   "flower": "fat silky catkins well before the leaves, March-April; male ones bright yellow",
+   "bark": "smooth and grey with diamond-shaped pores, later with broad furrows",
+   "other": "Thick knobbly twigs, soon hairless. Wood under the peeled bark of a 2-year-old twig is smooth. Often a small tree, also in dry places.",
+   "from": [
+    2,
+    3,
+    5,
+    9
+   ]
+  },
+  "Salix cinerea": {
+   "shape": "simple, 4.5-10 cm long and 1.5-4.5 cm wide, 2-3 times as long as wide, widest above the middle; blunt or short tip",
+   "edge": "slightly wavy or finely blunt-toothed",
+   "stalk": "0.5-1.5 cm",
+   "detail": "matt grey-green above with fine hairs, ash-grey and downy below, no rusty hairs; small leafy ears often stay",
+   "fruit": "grey-hairy stalked capsules",
+   "flower": "silky catkins before the leaves, March-April",
+   "bark": "grey, smooth for long",
+   "other": "Twigs grey and velvety into their second year; wood under the peeled bark has many long sharp ridges. Broad shrub of wet ground.",
+   "from": [
+    0,
+    2,
+    3,
+    5,
+    9
+   ]
+  },
+  "Salix aurita": {
+   "shape": "simple, small, 1.5-5 cm long and 0.7-3.5 cm wide, widest near the top; wedge base, round end with a short twisted tip",
+   "edge": "coarse, uneven, wavy teeth",
+   "stalk": "very short, 2-6 mm",
+   "detail": "strongly wrinkled, dull green above, grey-hairy below; two ear-shaped leaflets at the stalk stay and are often longer than it",
+   "fruit": "small grey-hairy stalked capsules",
+   "flower": "small catkins just before the leaves, April",
+   "bark": "grey-brown, smooth",
+   "other": "Low shrub, 1-2.5 m, with thin reddish twigs set at wide angles. Bogs and wet acid ground.",
+   "from": [
+    1,
+    2,
+    5,
+    9
+   ]
+  },
+  "Salix atrocinerea": {
+   "shape": "simple, narrowly egg-shaped upside down, 4-9 cm long and 1.2-3.5 cm wide, usually 2.5-4.5 times as long as wide",
+   "edge": "almost smooth or finely toothed, slightly rolled",
+   "stalk": "0.6-1.2 cm",
+   "detail": "dark and slightly shiny above; bluish below with scattered rust-coloured hairs along the veins from July",
+   "fruit": "grey-hairy stalked capsules",
+   "flower": "silky catkins before or with the first leaves, March-April",
+   "bark": "grey, smooth, later furrowed",
+   "other": "Twigs soon hairless and reddish; ridges under the bark present but faint. Shrub or tree to 10-15 m, western Europe.",
+   "from": [
+    0,
+    2,
+    3,
+    5
+   ]
+  },
+  "Salix alba": {
+   "shape": "simple, lance-shaped, 5-12 cm long and 1-2.5 cm wide, 5-8 times as long as wide, pointed at both ends",
+   "edge": "fine even teeth all along",
+   "stalk": "short, 0.2-1.8 cm",
+   "detail": "silver silky hairs on both sides, denser below, lasting all summer; ears narrow and soon gone",
+   "fruit": "hairless capsules, 4-5 mm, almost without stalk",
+   "flower": "slim catkins with the leaves, April-May; 2 stamens",
+   "bark": "grey, deeply furrowed in a net",
+   "other": "The crown looks silvery from far away. Twigs bend without snapping; some planted forms have yellow or red twigs.",
+   "from": [
+    0,
+    2,
+    3,
+    5,
+    9
+   ]
+  },
+  "Salix × fragilis": {
+   "shape": "simple, lance-shaped, 6-20 cm long and 1.5-4.8 cm wide, with a long, often sideways point",
+   "edge": "clear teeth, coarser and less even than in white willow",
+   "stalk": "0.6-3 cm, with small glands at the top",
+   "detail": "silky only when young; by summer green and slightly shiny above, bluish and nearly hairless below",
+   "fruit": "hairless short-stalked capsules",
+   "flower": "catkins with the leaves, April-May; usually 2 stamens",
+   "bark": "grey-brown, thick, coarsely furrowed",
+   "other": "Cross of white willow and Salix euxina; most \"crack willows\" are this. Twigs snap at the base with a click. The true Salix euxina is hairless and much rarer.",
+   "from": [
+    2,
+    3,
+    5,
+    9
+   ]
+  },
+  "Salix triandra": {
+   "shape": "simple, narrow oblong to lance-shaped, 5-12 cm long and 1-4 cm wide",
+   "edge": "fine even teeth",
+   "stalk": "1-3.7 cm, with 2-4 glands at the top",
+   "detail": "hairless, green or bluish below; two large ear-shaped toothed leaflets stay at the stalk",
+   "fruit": "hairless stalked capsules",
+   "flower": "slim catkins with the leaves; 3 stamens in each flower",
+   "bark": "flakes off like a plane tree, leaving orange-brown patches",
+   "other": "Shrub or small tree, 4-10 m, on river banks.",
+   "from": [
+    0,
+    2,
+    3,
+    5,
+    9
+   ]
+  },
+  "Salix pentandra": {
+   "shape": "simple, elliptic to egg-shaped, 5-12 cm long and 2-5 cm wide, like a bay leaf; short point",
+   "edge": "fine, even teeth ending in glands, sticky when young",
+   "stalk": "0.5-1.4 cm, with a cluster of glands at the top",
+   "detail": "thick, very glossy dark green above, paler green (not bluish) below, hairless, scented when crushed",
+   "fruit": "hairless capsules up to 9 mm, hanging on the tree into autumn or winter",
+   "flower": "latest willow, May-June, with the leaves; 5-12 yellow stamens in each flower",
+   "bark": "grey, furrowed",
+   "other": "Twigs look varnished.",
+   "from": [
+    0,
+    2,
+    3,
+    5,
+    9
+   ]
+  },
+  "Salix viminalis": {
+   "shape": "simple, very long and narrow, 7-20 cm by 0.5-2 cm, tapering to a long point",
+   "edge": "smooth or wavy, rolled under; no teeth",
+   "stalk": "0.3-1.2 cm",
+   "detail": "dull green above; underside shining silver with silk lying parallel to the side veins",
+   "fruit": "hairy capsules almost without stalk",
+   "flower": "catkins before the leaves, February-April",
+   "bark": "grey-brown, lightly furrowed",
+   "other": "Long, straight, flexible twigs used for baskets; tall shrub, rarely a tree to 10 m.",
+   "from": [
+    0,
+    2,
+    3,
+    5,
+    9
+   ]
+  },
+  "Salix eleagnos": {
+   "shape": "simple, very narrow, 5-15 cm long and 0.3-1.5 cm wide, like a rosemary leaf",
+   "edge": "strongly rolled under; fine teeth hard to see",
+   "stalk": "2-8 mm",
+   "detail": "dark green above; underside matt white, covered by a cobweb-like felt; no ears at the stalk",
+   "fruit": "hairless short-stalked capsules",
+   "flower": "slim catkins with pale scales, with the first leaves, April",
+   "bark": "grey, smooth, later furrowed",
+   "other": "Shrub or tree to 6-15 m on river gravel in the Alps, Pyrenees and Apennines; also in gardens.",
+   "from": [
+    1,
+    3,
+    5,
+    9
+   ]
+  },
+  "Salix purpurea": {
+   "shape": "simple, narrow, 2-12 cm long and 0.5-3 cm wide, widest in the upper third",
+   "edge": "fine teeth only toward the tip",
+   "stalk": "2-8 mm, rarely more",
+   "detail": "hairless, dull bluish green, paler blue below; some leaves in opposite pairs; no ears; turns black when dried",
+   "fruit": "small egg-shaped hairy capsules without stalk",
+   "flower": "slim, often curved catkins before the leaves, March-April; anthers red-purple, the 2 stamens joined as one",
+   "bark": "grey and smooth; inner bark bright yellow",
+   "other": "Shrub to 5-6 m with thin, tough, often purple twigs; bark very bitter.",
+   "from": [
+    0,
+    2,
+    3,
+    5,
+    9
+   ]
+  },
+  "Salix appendiculata": {
+   "shape": "simple, large, often over 10 cm, lance-shaped to upside-down egg shape, widest above the middle; shape changes along one shoot",
+   "edge": "coarse and uneven, as if gnawed",
+   "stalk": "up to 1 cm",
+   "detail": "rich green and wrinkled above; pale bluish below with a dense, strongly raised net of veins; ears large",
+   "fruit": "hairy capsules on long stalks",
+   "flower": "catkins with the leaves, April-June",
+   "bark": "grey, smooth",
+   "other": "Tall shrub of mountain woods and slopes: Alps, Jura, northern Apennines. Few or no ridges under the bark.",
+   "from": [
+    1,
+    9
+   ]
+  },
+  "Salix silesiaca": {
+   "shape": "simple, elliptic or upside-down egg shape, up to 14 cm long; same shape along the whole shoot",
+   "edge": "fine blunt teeth",
+   "stalk": null,
+   "detail": "young leaves bright red; later green on both sides, almost hairless, with a net of veins below",
+   "fruit": "capsules usually hairless, on long stalks",
+   "flower": "catkins with or just before the leaves; anthers rust-red",
+   "bark": null,
+   "other": "Shrub 1-4 m, in the spruce zone of the Sudetes, Carpathians and Balkans.",
+   "from": [
+    0,
+    9
+   ]
+  },
+  "Salix laggeri": {
+   "shape": "simple, elliptic to lance-shaped, like large-leaved willow but thinner",
+   "edge": null,
+   "stalk": null,
+   "detail": "smooth, not wrinkled above; veins raised on both sides; downy at first, later hairy only on the veins; ears very small",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Shrub 2-3 m with blackish twigs, downy when young. Very rare, Alps above about 1500 m.",
+   "from": [
+    1
+   ]
+  },
+  "Salix daphnoides": {
+   "shape": "simple, lance-shaped to narrow egg shape, 5-12 cm long and 1-3.5 cm wide, 2.5-6 times as long as wide",
+   "edge": "fine even teeth ending in glands",
+   "stalk": "0.3-1.6 cm",
+   "detail": "shiny dark green above, bluish below, soon hairless; the ears are joined to the base of the stalk",
+   "fruit": "flattened hairless capsules",
+   "flower": "large silky catkins long before the leaves, February-April",
+   "bark": "grey, smooth; inner bark yellow",
+   "other": "Purple-red twigs covered with a white-blue bloom that wipes off. Tree to 10-12 m, mountain rivers and gardens.",
+   "from": [
+    0,
+    1,
+    3,
+    9
+   ]
+  },
+  "Salix acutifolia": {
+   "shape": "simple, narrow lance shape, 5-15 cm long and 0.6-2 cm wide, 5-15 times as long as wide, with a long fine point",
+   "edge": "fine teeth all along",
+   "stalk": "longer than in violet willow",
+   "detail": "hairless, shiny above, bluish below; ears narrow, lance-shaped",
+   "fruit": null,
+   "flower": "silky catkins before the leaves",
+   "bark": "grey, smooth",
+   "other": "Thin arching violet or red-brown twigs (1-2 mm thick) with a white-blue bloom. Sandy river banks of eastern Europe; planted elsewhere.",
+   "from": [
+    0,
+    9
+   ]
+  },
+  "Salix myrsinifolia": {
+   "shape": "simple, very variable: oval, round or oblong, 2-7 cm (rarely 10) long and 1.5-3.5 cm wide; thin",
+   "edge": "fine, blunt, uneven teeth",
+   "stalk": "0.7-2 cm, hairy",
+   "detail": "dark, slightly shiny above; bluish below but green near the tip; turns black when dried or bruised; ear-shaped leaflets often stay",
+   "fruit": "hairless capsules on clear stalks",
+   "flower": "catkins with the first leaves, April-June",
+   "bark": "grey-brown, smooth",
+   "other": "Shrub to 4-5 m with dull, downy twigs; northern Europe and mountains.",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    9
+   ]
+  },
+  "Salix glabra": {
+   "shape": "simple, elliptic or upside-down egg shape, 2-6 cm long, stiff",
+   "edge": "even fine teeth",
+   "stalk": null,
+   "detail": "hairless from the start; shines like lacquer above, blue-white and matt below",
+   "fruit": "hairless capsules, 6-8 mm",
+   "flower": "catkins with the leaves",
+   "bark": null,
+   "other": "Low shrub to 1.5-2 m, on limestone in the eastern Alps.",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Salix gmelinii": {
+   "shape": "simple, 5-20 cm long and 1.5-3.5 cm wide, widest at or above the middle",
+   "edge": "almost smooth, slightly wavy",
+   "stalk": null,
+   "detail": "dull green above, grey and silky below; two pointed ears up to 1 cm long stay at the stalk",
+   "fruit": "hairy capsules",
+   "flower": "large catkins before the leaves",
+   "bark": "grey, smooth",
+   "other": "Thick, densely hairy twigs. Shrub or tree to 10 m, rarely more; long known as Salix dasyclados. North-eastern Europe; planted for wood fuel.",
+   "from": [
+    0,
+    5,
+    6,
+    9
+   ]
+  },
+  "Salix udensis": {
+   "shape": "simple, lance-shaped, 6-15 cm long and 1.5-3.5 cm wide",
+   "edge": "smooth or very weak blunt teeth",
+   "stalk": "short, often pink",
+   "detail": "shiny dark green above; bluish below with only sparse hairs",
+   "fruit": null,
+   "flower": "silky catkins before the leaves",
+   "bark": null,
+   "other": "From eastern Asia. The garden form 'Sekka' has twigs flattened like ribbons and curled.",
+   "from": [
+    0,
+    4,
+    9
+   ]
+  },
+  "Salix schwerinii": {
+   "shape": "simple, very long and narrow, often 15-20 cm",
+   "edge": "smooth, slightly rolled",
+   "stalk": null,
+   "detail": "darker and shinier above than common osier; the silk below runs parallel to the midrib; ears stay",
+   "fruit": null,
+   "flower": "catkins before the leaves",
+   "bark": null,
+   "other": "Yellow-brown twigs. From eastern Asia, planted for wood fuel and crossed with common osier.",
+   "from": [
+    0,
+    5
+   ]
+  },
+  "Salix babylonica": {
+   "shape": "simple, narrow, 8-16 cm long and 0.5-1.5 cm wide, with a very long point",
+   "edge": "fine sharp teeth",
+   "stalk": "3-10 mm",
+   "detail": "dark green above, grey-green below; hairless or nearly so",
+   "fruit": "hairless capsules, 3-4 mm, without stalk",
+   "flower": "small curved catkins with the leaves, up to 2-4 cm",
+   "bark": "grey-brown, furrowed",
+   "other": "Thin brown or greenish twigs, hanging straight down in weeping forms, curled like a corkscrew in 'Tortuosa'.",
+   "from": [
+    0,
+    4,
+    9
+   ]
+  },
+  "Salix × pendulina": {
+   "shape": "simple, lance-shaped, 8-17 cm long and 1.5-3.5 cm wide, long-pointed",
+   "edge": "fine teeth",
+   "stalk": "0.5-1.7 cm",
+   "detail": "silky when young, later green above and bluish below",
+   "fruit": null,
+   "flower": "catkins with the leaves, 2-3 cm, often male and female flowers mixed",
+   "bark": "grey-brown, furrowed",
+   "other": "The common weeping willow of parks: long hanging twigs, yellow in the most planted form. Tree to about 15 m.",
+   "from": [
+    3,
+    9
+   ]
+  },
+  "Salix × hermaphroditica": {
+   "shape": "simple, lance-shaped to narrow ellipse, 5-14 cm long and 1.5-3 cm wide, long-pointed",
+   "edge": "uneven teeth, coarser than in bay willow",
+   "stalk": "with 4-12 glands at the top",
+   "detail": "glossy above, paler or slightly bluish below, hairless",
+   "fruit": null,
+   "flower": "catkins with the leaves; usually 4 stamens, sometimes 3 or 5",
+   "bark": "grey, furrowed",
+   "other": "Cross of bay willow with crack willow: glossy leaf, but narrower, and twigs that snap easily. Winter buds blackish.",
+   "from": [
+    5,
+    9
+   ]
+  },
+  "Salix × hexandra": {
+   "shape": "simple, narrow ellipse to oblong, 6-10 cm long and 1.3-2.5 cm wide, slender point",
+   "edge": "fine low teeth",
+   "stalk": null,
+   "detail": "silky at first, then shiny green above and green below",
+   "fruit": null,
+   "flower": "catkins with the leaves; usually 4 stamens",
+   "bark": null,
+   "other": "Cross of white willow and bay willow, tree to 10-15 m.",
+   "from": [
+    5,
+    9
+   ]
+  },
+  "Salix pentandrifolia": {
+   "shape": "simple, elliptic to egg-shaped, much like bay willow",
+   "edge": null,
+   "stalk": null,
+   "detail": "glossy, the same green on both sides",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Buds egg-shaped and blunt. Caucasus and Turkey.",
+   "from": [
+    0
+   ]
+  },
+  "Salix pseudopentandra": {
+   "shape": "simple, elliptic, much like bay willow",
+   "edge": null,
+   "stalk": null,
+   "detail": "glossy and hairless",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Buds narrow and pointed. Small tree, 2-5 m, from Siberia and the Far East.",
+   "from": [
+    0
+   ]
+  },
+  "Salix lucida": {
+   "shape": "simple, lance-shaped to narrow egg shape, 5-13 cm long and 1-4 cm wide, with a very long point",
+   "edge": "fine teeth ending in glands",
+   "stalk": "0.5-1.3 cm, with a cluster of glands at the top",
+   "detail": "very glossy above, green below; ear-shaped leaflets with glands usually stay",
+   "fruit": "hairless capsules, 5-7 mm",
+   "flower": "catkins with the leaves; 3-6 stamens",
+   "bark": null,
+   "other": "North American shrub or small tree, 4-6 m; twigs yellow-brown and shining.",
+   "from": [
+    7,
+    9
+   ]
+  },
+  "Salix excelsa": {
+   "shape": "simple, lance-shaped, as in white willow",
+   "edge": "fine teeth",
+   "stalk": null,
+   "detail": "silky, silvery hairs, as in white willow",
+   "fruit": "capsules 5-7 mm, a little larger than in white willow",
+   "flower": null,
+   "bark": null,
+   "other": "Western and central Asia. So close to white willow that some botanists join the two.",
+   "from": [
+    0
+   ]
+  },
+  "Salix × speciosa": {
+   "shape": "simple, narrow, 8-16 cm long and 1.5-2.2 cm wide, with a long curved tip",
+   "edge": "teeth 2-4 mm apart",
+   "stalk": "about 2 cm, red-brown",
+   "detail": "dark green above, green or bluish below, with a red midrib; ears stay at the stalk",
+   "fruit": null,
+   "flower": "2-3 stamens in each flower",
+   "bark": null,
+   "other": "Cross of almond willow with Salix euxina; twigs break easily.",
+   "from": [
+    5,
+    9
+   ]
+  },
+  "Salix × eriophora": {
+   "shape": "simple, lance-shaped",
+   "edge": "rather fine, uneven teeth",
+   "stalk": null,
+   "detail": "grey-green with sparse hairs",
+   "fruit": null,
+   "flower": "2-3 stamens in each flower",
+   "bark": "does not flake",
+   "other": "Cross of white willow and almond willow.",
+   "from": [
+    5
+   ]
+  },
+  "Salix × mollissima": {
+   "shape": "simple, narrow lance shape, up to 10-12 cm long and 1.5-2 cm wide, long-pointed",
+   "edge": "fine or wavy teeth",
+   "stalk": null,
+   "detail": "thinly grey-downy below for long, sometimes nearly hairless; ears at the stalk",
+   "fruit": null,
+   "flower": "catkins with or just before the leaves",
+   "bark": "flakes in patches",
+   "other": "Cross of almond willow and common osier, once grown for baskets.",
+   "from": [
+    5,
+    9
+   ]
+  },
+  "Salix × krausei": {
+   "shape": "simple; as a cross, expected between grey willow and almond willow, so narrower than grey willow",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Cross of grey willow and almond willow: expect a leaf between the two, narrower than grey willow and less hairy. Not safely named without a specialist.",
+   "from": []
+  },
+  "Salix × margaretae": {
+   "shape": "simple and narrow, as in all three of its parents",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Cross with white, crack and purple willow as parents; no description found. Not safely named without a specialist.",
+   "from": []
+  },
+  "Salix nigra": {
+   "shape": "simple, very narrow, 6-12 cm long and 0.6-2.3 cm wide, 6-13 times as long as wide, often curved like a sickle",
+   "edge": "fine teeth all along",
+   "stalk": "3-10 mm",
+   "detail": "shiny above and green (not bluish) below; ears often stay",
+   "fruit": "hairless stalked capsules",
+   "flower": "catkins with the leaves; 3-7 stamens",
+   "bark": "dark brown, rough and scaly",
+   "other": "North American tree; twigs snap easily at the base.",
+   "from": [
+    7,
+    9
+   ]
+  },
+  "Salix amygdaloides": {
+   "shape": "simple, lance-shaped to narrow egg shape, 8-12 cm long, with a long drawn-out tip",
+   "edge": "fine sharp teeth",
+   "stalk": "0.6-1.5 cm, without glands",
+   "detail": "whitish below, soon hairless",
+   "fruit": "hairless capsules on long stalks, in very loose catkins",
+   "flower": "catkins with the leaves; 5-9 stamens",
+   "bark": null,
+   "other": "North American tree with shining red-brown or orange twigs.",
+   "from": [
+    9
+   ]
+  },
+  "Salix exigua": {
+   "shape": "simple, extremely narrow, 4-16 cm long and usually under 1 cm wide",
+   "edge": "nearly smooth, or tiny teeth set far apart",
+   "stalk": "almost none, under 5 mm",
+   "detail": "silvery-silky, more so when young; no clear ears",
+   "fruit": null,
+   "flower": "catkins on leafy side twigs, with the leaves",
+   "bark": null,
+   "other": "North American; spreads by root shoots into silver thickets.",
+   "from": [
+    8,
+    9
+   ]
+  },
+  "Salix wilhelmsiana": {
+   "shape": "simple, tiny and narrow, 1-6 cm long and 2-7 mm wide",
+   "edge": "small teeth set apart, or smooth",
+   "stalk": "1-3 mm",
+   "detail": "dull green, silky when young",
+   "fruit": "silky-hairy capsules",
+   "flower": "thin catkins on leafy stalks",
+   "bark": null,
+   "other": "Thin reddish twigs; looks like sea buckthorn without thorns. Shrub to 4-6 m, Caucasus to central Asia.",
+   "from": [
+    0,
+    4,
+    9
+   ]
+  },
+  "Salix microstachya": {
+   "shape": "simple, tiny and narrow, 1.5-6 cm long and 2-6 mm wide",
+   "edge": null,
+   "stalk": null,
+   "detail": "silky at first, later hairless",
+   "fruit": "hairless capsules",
+   "flower": "small thin catkins",
+   "bark": null,
+   "other": "Shrub or small tree from Siberia and Mongolia.",
+   "from": [
+    0,
+    9
+   ]
+  },
+  "Salix irrorata": {
+   "shape": "simple, oblong to narrow lance shape, 6-10 cm long",
+   "edge": "smooth or with a few distant teeth",
+   "stalk": "3-10 mm, usually yellow",
+   "detail": "firm, shiny green above, bluish below, hairless",
+   "fruit": null,
+   "flower": "short dense silky catkins, 1.5-2.5 cm, before the leaves",
+   "bark": null,
+   "other": "Upright shrub to 3 m from south-western North America; purple twigs with a strong white bloom.",
+   "from": [
+    9
+   ]
+  },
+  "Salix × calliantha": {
+   "shape": "simple, lance-shaped, smaller than in violet willow",
+   "edge": null,
+   "stalk": null,
+   "detail": "bluish below, downy only when young",
+   "fruit": null,
+   "flower": "silky catkins, 2-3.5 cm; the 2 stamens joined at the base",
+   "bark": null,
+   "other": "Cross of violet willow and purple willow; twigs without bloom.",
+   "from": [
+    9
+   ]
+  },
+  "Salix × rubra": {
+   "shape": "simple, narrow, 4-14 cm long and 0.6-1.5 cm wide",
+   "edge": "flat or slightly rolled, weak teeth near the tip",
+   "stalk": null,
+   "detail": "soon nearly hairless, green above, a little bluish below",
+   "fruit": null,
+   "flower": "catkins before the leaves; stamens partly joined, anthers reddish at first",
+   "bark": null,
+   "other": "Cross of purple willow and common osier; long twigs, bitter bark.",
+   "from": [
+    5,
+    9
+   ]
+  },
+  "Salix × forbyana": {
+   "shape": "simple, narrow, between purple willow and common osier but a little broader",
+   "edge": null,
+   "stalk": null,
+   "detail": "nearly hairless when mature",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Triple cross of purple willow, common osier and rusty sallow, once grown for baskets.",
+   "from": [
+    5
+   ]
+  },
+  "Salix × fruticosa": {
+   "shape": "simple, lance-shaped, 4-10 cm long and 0.7-2 cm wide",
+   "edge": "wavy, with uneven teeth",
+   "stalk": "up to 6 mm",
+   "detail": "dull dark green and slightly wrinkled above, ash-grey and hairy below; pointed ears stay",
+   "fruit": null,
+   "flower": "catkins before the leaves",
+   "bark": null,
+   "other": "Cross of eared willow and common osier; shrub to about 3 m.",
+   "from": [
+    5,
+    9
+   ]
+  },
+  "Salix × atroelaeagnos": {
+   "shape": "simple; as a cross, expected narrower than in rusty sallow and broader than in rosemary willow",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Cross of rusty sallow and rosemary willow: expect a narrow leaf with pale felt below. Not safely named without a specialist.",
+   "from": []
+  },
+  "Salix vinogradovii": {
+   "shape": "simple, narrow, much like purple willow",
+   "edge": null,
+   "stalk": null,
+   "detail": "hairless and bluish, as in purple willow",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Shrub 1-4 m on steppe rivers of Russia and Ukraine. Best told from purple willow by where it grows.",
+   "from": [
+    0
+   ]
+  },
+  "Salix elbrusensis": {
+   "shape": "simple, narrow, much like purple willow",
+   "edge": null,
+   "stalk": null,
+   "detail": "hairless and bluish, as in purple willow",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Taller than purple willow, to 8-10 m; Caucasus and Iran.",
+   "from": [
+    0
+   ]
+  },
+  "Salix × lambertiana": {
+   "shape": "simple, elliptic to lance-shaped, broader than in purple willow, widest above the middle",
+   "edge": "teeth mostly in the upper half",
+   "stalk": null,
+   "detail": "bluish, with a net of veins below and often a few rusty hairs; some leaves in opposite pairs",
+   "fruit": null,
+   "flower": "catkins before the leaves; stamens partly joined",
+   "bark": null,
+   "other": "Cross of rusty sallow and purple willow. Old records may mean a broad-leaved purple willow that carried the same name.",
+   "from": []
+  },
+  "Salix × austriaca": {
+   "shape": "simple, lance-shaped, broader toward the tip, wider than in purple willow",
+   "edge": null,
+   "stalk": null,
+   "detail": "nearly hairless above, bluish and thinly silky below",
+   "fruit": null,
+   "flower": "catkins before the leaves; stamens about half joined, anthers reddish at first",
+   "bark": null,
+   "other": "Cross of grey willow and purple willow.",
+   "from": [
+    9
+   ]
+  },
+  "Salix × reichardtii": {
+   "shape": "simple, 6-11 cm long and 2-4.5 cm wide, 1.8-3 times as long as wide",
+   "edge": "uneven blunt teeth or wavy",
+   "stalk": "0.7-1.7 cm",
+   "detail": "slightly shiny and wrinkled above; grey-hairy below, less velvety than goat willow",
+   "fruit": null,
+   "flower": "catkins before or with the first leaves, March-April",
+   "bark": "grey, smooth",
+   "other": "Very common cross of goat willow and grey willow, with every step between them; a few short ridges under the bark.",
+   "from": [
+    3,
+    5
+   ]
+  },
+  "Salix × multinervis": {
+   "shape": "simple, short, 3-5 cm long, widest above the middle, tip often twisted",
+   "edge": "wavy, uneven teeth",
+   "stalk": "3-6 mm",
+   "detail": "slightly wrinkled above, grey-hairy below; ears stay",
+   "fruit": null,
+   "flower": "catkins before the leaves",
+   "bark": null,
+   "other": "Very common cross of eared willow and grey willow, to 5 m; twigs hairy, long ridges under the bark.",
+   "from": [
+    5,
+    9
+   ]
+  },
+  "Salix × capreola": {
+   "shape": "simple, 1.5-8 cm long and 0.8-5 cm wide, tip twisted",
+   "edge": "wavy, uneven teeth",
+   "stalk": null,
+   "detail": "a little wrinkled above, softly hairy below; ears stay",
+   "fruit": null,
+   "flower": "catkins before the leaves",
+   "bark": null,
+   "other": "Cross of eared willow and goat willow; few ridges under the bark.",
+   "from": [
+    5
+   ]
+  },
+  "Salix × charrieri": {
+   "shape": "simple, short, widest above the middle, tip often twisted",
+   "edge": "wavy, uneven teeth",
+   "stalk": "short",
+   "detail": "slightly wrinkled; grey hairs below mixed with some rusty ones; ears stay",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Cross of eared willow and rusty sallow.",
+   "from": [
+    5
+   ]
+  },
+  "Salix × guinieri": {
+   "shape": "simple, between grey willow and rusty sallow",
+   "edge": null,
+   "stalk": null,
+   "detail": "grey hairs below mixed with some rust-coloured ones",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Cross of rusty sallow and grey willow; long ridges under the bark. Common where both grow.",
+   "from": [
+    5
+   ]
+  },
+  "Salix × quercifolia": {
+   "shape": "simple, broad, between goat willow and rusty sallow",
+   "edge": null,
+   "stalk": null,
+   "detail": "softly hairy below with some rust-coloured hairs",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Cross of rusty sallow and goat willow, often tree-like.",
+   "from": [
+    5
+   ]
+  },
+  "Salix × latifolia": {
+   "shape": "simple, broad ellipse to oblong, often widest above the middle",
+   "edge": null,
+   "stalk": null,
+   "detail": "silky below at first, later nearly hairless; blackens when dried",
+   "fruit": "silky or nearly hairless capsules on stalks",
+   "flower": "catkins on short leafy stalks",
+   "bark": null,
+   "other": "Cross of goat willow and dark-leaved willow.",
+   "from": [
+    9
+   ]
+  },
+  "Salix × strepida": {
+   "shape": "simple, elliptic or widest above the middle, as in its two parents",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Cross of grey willow and dark-leaved willow: expect grey hairs below and some blackening when dried. Not safely named without a specialist.",
+   "from": []
+  },
+  "Salix × tetrapla": {
+   "shape": "simple, oval to elliptic, as in its two parents",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Cross of dark-leaved willow and tea-leaved willow (Salix phylicifolia): expect a nearly hairless leaf, bluish below. Not safely named without a specialist.",
+   "from": []
+  },
+  "Salix × onusta": {
+   "shape": "simple and small, as in its two parents",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Cross of eared willow and swamp willow (Salix myrtilloides); a low bog shrub. Not safely named without a specialist.",
+   "from": []
+  },
+  "Salix × nobrei": {
+   "shape": "simple, narrow, widest above the middle, as in its two parents",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Cross of rusty sallow and sage-leaved willow, Iberia. Look for felt as in the second and rusty hairs as in the first.",
+   "from": []
+  },
+  "Salix salviifolia": {
+   "shape": "simple, narrow, widest above the middle",
+   "edge": "smooth or finely toothed",
+   "stalk": null,
+   "detail": "underside evenly covered with dense white-grey felt",
+   "fruit": null,
+   "flower": "catkins before or with the leaves",
+   "bark": null,
+   "other": "Shrub or small tree of stream banks in Portugal and western and central Spain.",
+   "from": [
+    0
+   ]
+  },
+  "Salix pedicellata": {
+   "shape": "simple, firm, elliptic to upside-down egg shape; shape changes along one shoot",
+   "edge": "wavy or blunt teeth",
+   "stalk": null,
+   "detail": "more or less hairless above; whitish hairs below, mostly in the middle part",
+   "fruit": "hairless capsules on long stalks, 2-5 mm",
+   "flower": "catkins before or with the leaves",
+   "bark": null,
+   "other": "Shrub or tree to 6-8 m by Mediterranean streams: southern Spain, Sicily, Sardinia. Ridges under the bark.",
+   "from": [
+    0
+   ]
+  },
+  "Salix cantabrica": {
+   "shape": "simple, elliptic to lance-shaped",
+   "edge": null,
+   "stalk": null,
+   "detail": "silky, with shining hairs lying flat",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Shrub of mountain streams in northern Spain only.",
+   "from": []
+  },
+  "Salix aegyptiaca": {
+   "shape": "simple, 5-15 cm long and 2-5 cm wide, widest near the middle",
+   "edge": "wavy, with uneven teeth",
+   "stalk": "up to 2 cm",
+   "detail": "nearly hairless above when mature, grey and thinly hairy below",
+   "fruit": "hairy capsules, in thick catkins up to 9 cm",
+   "flower": "thick catkins very early, in late winter",
+   "bark": null,
+   "other": "Thick hairy twigs with many ridges under the bark. Tree to 8-10 m from the Caucasus and Iran, planted.",
+   "from": [
+    0,
+    9
+   ]
+  },
+  "Salix pseudomedemii": {
+   "shape": "simple, lance-shaped, broader or narrower",
+   "edge": "teeth down to the base",
+   "stalk": null,
+   "detail": "dark green and hairless above, bluish below; young leaves blacken when dried",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Shrub 1.5-5 m, Caucasus and Turkey.",
+   "from": [
+    0
+   ]
+  },
+  "Salix bebbiana": {
+   "shape": "simple, elliptic to upside-down egg shape, 2-9 cm long and 1-4.5 cm wide",
+   "edge": "smooth or with weak uneven teeth",
+   "stalk": "2-13 mm",
+   "detail": "dull green with a fine sunken net above; bluish and softly hairy below, less so with age",
+   "fruit": "very narrow capsules with a long beak, 5-9 mm, on thin stalks 2-6 mm long: loose catkins",
+   "flower": "catkins with the first leaves; scales pale",
+   "bark": "reddish brown to grey",
+   "other": "Shrub or small tree to 8-10 m; northern Scandinavia, Siberia and North America.",
+   "from": [
+    0,
+    7,
+    8,
+    9
+   ]
+  },
+  "Salix pseudodepressa": {
+   "shape": "simple, much like the northern Bebb willow",
+   "edge": null,
+   "stalk": null,
+   "detail": null,
+   "fruit": "long narrow capsules on stalks 1.5-2.5 mm long",
+   "flower": null,
+   "bark": null,
+   "other": "Low or medium shrub, Caucasus at 1600-2300 m.",
+   "from": [
+    0
+   ]
+  },
+  "Salix discolor": {
+   "shape": "simple, elliptic to upside-down lance shape, 3-10 cm long and 1.2-3.3 cm wide, about 3 times as long as wide",
+   "edge": "uneven blunt teeth, wavy, or smooth",
+   "stalk": "0.6-2.5 cm",
+   "detail": "green above, bluish and nearly hairless below when mature; side veins widely and unevenly spaced",
+   "fruit": "hairy stalked capsules with a beak, 6-11 mm",
+   "flower": "silky catkins before the leaves",
+   "bark": null,
+   "other": "The North American pussy willow; ridges under the bark absent or short.",
+   "from": [
+    7,
+    9
+   ]
+  },
+  "Salix planifolia": {
+   "shape": "simple, narrow ellipse, 2-6.5 cm long and 0.5-2.2 cm wide",
+   "edge": "smooth, or a few tiny teeth",
+   "stalk": "2-13 mm",
+   "detail": "very glossy above, bluish below with few hairs; side veins straight, close and even",
+   "fruit": "short-stalked silky capsules, about 6 mm",
+   "flower": "dense catkins before the leaves",
+   "bark": null,
+   "other": "North American shrub, rarely a small tree.",
+   "from": [
+    7,
+    8
+   ]
+  },
+  "Salix hookeriana": {
+   "shape": "simple, broad, 4-11 cm (rarely 16) long and 2-5.5 cm wide; base rounded or slightly heart-shaped",
+   "edge": "coarse uneven blunt teeth, or smooth",
+   "stalk": "0.6-2.9 cm",
+   "detail": "shiny above; bluish below with woolly hairs",
+   "fruit": "capsules 5-10 mm, hairless or woolly",
+   "flower": "long stout catkins before or with the leaves",
+   "bark": null,
+   "other": "North American, from Pacific coast dunes; twigs densely woolly and brittle.",
+   "from": [
+    8,
+    9
+   ]
+  },
+  "Salix alaxensis": {
+   "shape": "simple, elliptic to upside-down egg shape, 5-11 cm long and 1.3-3.5 cm wide",
+   "edge": "smooth, rolled under",
+   "stalk": "0.3-2 cm, woolly",
+   "detail": "dull bright green above; underside hidden by dense white wool; midrib yellowish",
+   "fruit": "hairy capsules, 4-5 mm",
+   "flower": "large catkins without stalk, before the leaves",
+   "bark": null,
+   "other": "Arctic shrub or small tree of Alaska and Siberia with white-woolly twigs.",
+   "from": [
+    0,
+    8
+   ]
+  },
+  "Salix jenisseensis": {
+   "shape": "simple, elliptic to egg-shaped, 5-10 cm long",
+   "edge": null,
+   "stalk": null,
+   "detail": "hairless; ears 3-5 mm",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Shrub or tree to 4-5 m on lime-rich soil, north-eastern Russia and Siberia.",
+   "from": [
+    0
+   ]
+  },
+  "Salix pyrolifolia": {
+   "shape": "simple, round to egg-shaped, 2-8 cm long and 1.5-6 cm wide; base rounded or heart-shaped",
+   "edge": "fine teeth",
+   "stalk": "2-7 mm",
+   "detail": "hairless, whitish below with clear veins; large kidney-shaped ears",
+   "fruit": "hairless capsules, 6-7 mm",
+   "flower": null,
+   "bark": null,
+   "other": "Northern Finland to Siberia.",
+   "from": [
+    0
+   ]
+  },
+  "Salix magnifica": {
+   "shape": "simple, huge, 10-20 cm long and up to 11 cm wide, like a magnolia leaf",
+   "edge": "smooth or almost",
+   "stalk": "1-4 cm, reddish",
+   "detail": "leathery, hairless, dull bluish green above, paler blue below",
+   "fruit": "fruiting catkins 18-30 cm long",
+   "flower": "catkins with the leaves, very long, 10-18 cm or more",
+   "bark": null,
+   "other": "Shrub or small tree to 6 m with purple shoots and buds; China, in gardens.",
+   "from": [
+    4,
+    9
+   ]
+  },
+  "Salix caesia": {
+   "shape": "simple, small ellipse, 1-4 cm long and up to 1 cm wide, with a fine point",
+   "edge": "smooth",
+   "stalk": "very short, 2-3 mm",
+   "detail": "hairless and blue-green on both sides",
+   "fruit": "hairy capsules without stalk",
+   "flower": "tiny catkins, about 1 cm, with the leaves; anthers violet",
+   "bark": null,
+   "other": "Low shrub, up to about 1 m, by mountain streams; rare in the Alps.",
+   "from": [
+    0,
+    1,
+    9
+   ]
+  },
+  "Salix gracilistyla": {
+   "shape": "simple, ellipse to oblong, 5-12 cm long and 1.5-3.5 cm wide, rounded base",
+   "edge": "fine teeth",
+   "stalk": "4-8 mm, hairy",
+   "detail": "many close, parallel, raised side veins; silky grey below; ears 8-10 mm long stay",
+   "fruit": "silky capsules without stalk",
+   "flower": "silky catkins very early, 2.5-4.7 cm; the 2 stamens joined",
+   "bark": null,
+   "other": "Garden shrub from eastern Asia, to 3 m, velvety twigs; 'Melanostachys' has black catkins.",
+   "from": [
+    3,
+    4,
+    9
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Salix caprea",
+   "b": "Salix cinerea",
+   "differences": [
+    [
+     "shape",
+     "broad, about twice as long as wide",
+     "2-3 times as long as wide, widest above the middle"
+    ],
+    [
+     "detail",
+     "soft velvet below",
+     "grey, short down below; not velvety"
+    ],
+    [
+     "bark",
+     "wood under the peeled bark of a twig smooth",
+     "wood under the peeled bark with many long ridges"
+    ],
+    [
+     "twig",
+     "thick, soon hairless",
+     "grey and velvety into the second year"
+    ],
+    [
+     "habit",
+     "often a small tree",
+     "broad shrub"
+    ],
+    [
+     "place",
+     "also dry woods and clearings",
+     "wet ground"
+    ]
+   ]
+  },
+  {
+   "a": "Salix caprea",
+   "b": "Salix × reichardtii",
+   "differences": [
+    [
+     "shape",
+     "about twice as long as wide, round base",
+     "often narrower, up to 3 times as long as wide"
+    ],
+    [
+     "detail",
+     "dense velvet below",
+     "thinner hair below"
+    ],
+    [
+     "bark",
+     "wood under the peeled bark smooth",
+     "a few short ridges on the wood"
+    ]
+   ]
+  },
+  {
+   "a": "Salix caprea",
+   "b": "Salix aurita",
+   "differences": [
+    [
+     "shape",
+     "large, 5-12 cm",
+     "small, 1.5-5 cm, widest near the top"
+    ],
+    [
+     "stalk",
+     "1-2 cm",
+     "2-6 mm"
+    ],
+    [
+     "detail",
+     "hardly wrinkled; ears soon gone",
+     "strongly wrinkled; ears stay"
+    ],
+    [
+     "twig",
+     "thick",
+     "thin, reddish"
+    ],
+    [
+     "habit",
+     "tall shrub or tree",
+     "low shrub, 1-2.5 m"
+    ]
+   ]
+  },
+  {
+   "a": "Salix caprea",
+   "b": "Salix atrocinerea",
+   "differences": [
+    [
+     "shape",
+     "broad, about twice as long as wide",
+     "narrower, usually 2.5-4.5 times as long as wide"
+    ],
+    [
+     "detail",
+     "white velvet below",
+     "thin hair below, some of it rust-coloured"
+    ],
+    [
+     "bark",
+     "wood under the peeled bark smooth",
+     "ridges on the wood"
+    ]
+   ]
+  },
+  {
+   "a": "Salix caprea",
+   "b": "Salix appendiculata",
+   "differences": [
+    [
+     "shape",
+     "widest near the middle, round base",
+     "widest above the middle, narrower base"
+    ],
+    [
+     "detail",
+     "velvet below",
+     "bluish below, hairy mostly on a strongly raised net of veins"
+    ],
+    [
+     "flower",
+     "well before the leaves",
+     "with the leaves"
+    ],
+    [
+     "place",
+     "lowland to mountains",
+     "mountain woods and slopes"
+    ]
+   ]
+  },
+  {
+   "a": "Salix caprea",
+   "b": "Salix aegyptiaca",
+   "differences": [
+    [
+     "shape",
+     "5-12 cm, about twice as long as wide",
+     "up to 15 cm, often narrower"
+    ],
+    [
+     "detail",
+     "velvet below",
+     "thin grey hair below"
+    ],
+    [
+     "flower",
+     "March-April",
+     "late winter, even earlier"
+    ],
+    [
+     "bark",
+     "wood under the peeled bark smooth",
+     "many ridges on the wood"
+    ],
+    [
+     "twig",
+     "soon hairless",
+     "hairy for long"
+    ]
+   ]
+  },
+  {
+   "a": "Salix cinerea",
+   "b": "Salix atrocinerea",
+   "differences": [
+    [
+     "shape",
+     "2-3 times as long as wide",
+     "usually narrower, 2.5-4.5 times as long as wide"
+    ],
+    [
+     "detail",
+     "matt, ash-grey below, no rusty hairs",
+     "slightly shiny above; rusty hairs on the veins below from July"
+    ],
+    [
+     "twig",
+     "grey and velvety into the second year",
+     "soon hairless, reddish"
+    ],
+    [
+     "habit",
+     "broad shrub, 4-6 m",
+     "shrub or tree to 10-15 m"
+    ],
+    [
+     "place",
+     "most of Europe",
+     "western Europe, near the Atlantic"
+    ]
+   ]
+  },
+  {
+   "a": "Salix cinerea",
+   "b": "Salix aurita",
+   "differences": [
+    [
+     "shape",
+     "4.5-10 cm long",
+     "1.5-5 cm long, tip twisted"
+    ],
+    [
+     "stalk",
+     "0.5-1.5 cm",
+     "2-6 mm"
+    ],
+    [
+     "detail",
+     "not or hardly wrinkled",
+     "strongly wrinkled; ears often longer than the stalk"
+    ],
+    [
+     "twig",
+     "rather thick, grey and velvety",
+     "thin, reddish, soon hairless"
+    ],
+    [
+     "habit",
+     "4-6 m",
+     "1-2.5 m"
+    ]
+   ]
+  },
+  {
+   "a": "Salix cinerea",
+   "b": "Salix × reichardtii",
+   "differences": [
+    [
+     "shape",
+     "2-3 times as long as wide, widest above the middle",
+     "often broader, widest nearer the middle"
+    ],
+    [
+     "bark",
+     "many long ridges under the peeled bark",
+     "fewer, short ridges"
+    ],
+    [
+     "twig",
+     "velvety for two years",
+     "less hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Salix cinerea",
+   "b": "Salix × multinervis",
+   "differences": [
+    [
+     "shape",
+     "4.5-10 cm long",
+     "3-5 cm long, tip often twisted"
+    ],
+    [
+     "stalk",
+     "0.5-1.5 cm",
+     "3-6 mm"
+    ],
+    [
+     "detail",
+     "not wrinkled",
+     "slightly wrinkled; ears stay"
+    ]
+   ]
+  },
+  {
+   "a": "Salix cinerea",
+   "b": "Salix myrsinifolia",
+   "differences": [
+    [
+     "detail",
+     "ash-grey hair below; dries grey-green",
+     "bluish below with a green tip; turns black when dried"
+    ],
+    [
+     "fruit",
+     "hairy capsules",
+     "hairless capsules"
+    ],
+    [
+     "flower",
+     "before the leaves",
+     "with the leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Salix aurita",
+   "b": "Salix × multinervis",
+   "differences": [
+    [
+     "shape",
+     "1.5-5 cm",
+     "3-5 cm, less broad at the end"
+    ],
+    [
+     "detail",
+     "strongly wrinkled",
+     "slightly wrinkled"
+    ],
+    [
+     "twig",
+     "thin, soon hairless",
+     "thicker, hairy for long"
+    ],
+    [
+     "habit",
+     "1-2.5 m",
+     "up to 5 m"
+    ]
+   ]
+  },
+  {
+   "a": "Salix aurita",
+   "b": "Salix × capreola",
+   "differences": [
+    [
+     "shape",
+     "up to 5 cm",
+     "up to 8 cm, broader"
+    ],
+    [
+     "detail",
+     "strongly wrinkled",
+     "little wrinkled, softer below"
+    ],
+    [
+     "habit",
+     "low shrub",
+     "often taller"
+    ]
+   ]
+  },
+  {
+   "a": "Salix aurita",
+   "b": "Salix × onusta",
+   "differences": [
+    [
+     "detail",
+     "grey-hairy below, strongly wrinkled",
+     "expect fewer hairs and wrinkles"
+    ],
+    [
+     "place",
+     "bogs and wet acid ground, common",
+     "bogs of northern and eastern Europe, very rare"
+    ]
+   ]
+  },
+  {
+   "a": "Salix atrocinerea",
+   "b": "Salix × guinieri",
+   "differences": [
+    [
+     "detail",
+     "thin rusty hairs below",
+     "grey hairs with some rusty ones, denser"
+    ],
+    [
+     "twig",
+     "soon hairless",
+     "hairy for longer"
+    ]
+   ]
+  },
+  {
+   "a": "Salix atrocinerea",
+   "b": "Salix salviifolia",
+   "differences": [
+    [
+     "detail",
+     "bluish below, thinly hairy, some hairs rusty",
+     "dense white-grey felt below"
+    ],
+    [
+     "place",
+     "western Europe",
+     "Portugal, western and central Spain"
+    ]
+   ]
+  },
+  {
+   "a": "Salix atrocinerea",
+   "b": "Salix pedicellata",
+   "differences": [
+    [
+     "detail",
+     "rusty hairs below",
+     "whitish hairs below, mostly in the middle part"
+    ],
+    [
+     "fruit",
+     "hairy capsules",
+     "hairless capsules on long stalks"
+    ],
+    [
+     "place",
+     "western Europe",
+     "southern Spain, Sicily, Sardinia, North Africa"
+    ]
+   ]
+  },
+  {
+   "a": "Salix atrocinerea",
+   "b": "Salix × lambertiana",
+   "differences": [
+    [
+     "detail",
+     "leaves all alternate",
+     "some leaves in opposite pairs, bluish"
+    ],
+    [
+     "flower",
+     "2 separate stamens",
+     "stamens partly joined"
+    ]
+   ]
+  },
+  {
+   "a": "Salix aurita",
+   "b": "Salix × charrieri",
+   "differences": [
+    [
+     "detail",
+     "grey hairs only",
+     "some rust-coloured hairs below; less wrinkled"
+    ]
+   ]
+  },
+  {
+   "a": "Salix × reichardtii",
+   "b": "Salix × quercifolia",
+   "differences": [
+    [
+     "detail",
+     "white or grey hairs only",
+     "some rust-coloured hairs below"
+    ]
+   ]
+  },
+  {
+   "a": "Salix appendiculata",
+   "b": "Salix laggeri",
+   "differences": [
+    [
+     "detail",
+     "wrinkled above, net of veins strongly raised below; large ears",
+     "smooth above, veins raised on both sides; tiny ears"
+    ],
+    [
+     "place",
+     "common in the Alps",
+     "very rare, above about 1500 m"
+    ]
+   ]
+  },
+  {
+   "a": "Salix appendiculata",
+   "b": "Salix silesiaca",
+   "differences": [
+    [
+     "shape",
+     "changes along one shoot",
+     "the same along the shoot"
+    ],
+    [
+     "detail",
+     "bluish below, strongly raised net",
+     "young leaves bright red; green below"
+    ],
+    [
+     "fruit",
+     "hairy capsules",
+     "usually hairless capsules"
+    ],
+    [
+     "place",
+     "Alps, Jura, northern Apennines",
+     "Sudetes, Carpathians, Balkans"
+    ]
+   ]
+  },
+  {
+   "a": "Salix caprea",
+   "b": "Salix silesiaca",
+   "differences": [
+    [
+     "detail",
+     "velvet below",
+     "almost hairless, young leaves bright red"
+    ],
+    [
+     "fruit",
+     "hairy capsules",
+     "usually hairless capsules"
+    ],
+    [
+     "flower",
+     "well before the leaves",
+     "with or just before the leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Salix myrsinifolia",
+   "b": "Salix glabra",
+   "differences": [
+    [
+     "detail",
+     "slightly shiny; turns black when dried; green tip below",
+     "shines like lacquer; blue-white below"
+    ],
+    [
+     "twig",
+     "downy",
+     "hairless"
+    ],
+    [
+     "habit",
+     "to 4-5 m",
+     "to 1.5-2 m"
+    ],
+    [
+     "place",
+     "northern Europe and mountains",
+     "limestone of the eastern Alps"
+    ]
+   ]
+  },
+  {
+   "a": "Salix myrsinifolia",
+   "b": "Salix pyrolifolia",
+   "differences": [
+    [
+     "shape",
+     "oval to oblong, seldom heart-shaped at the base",
+     "round to egg-shaped, base often heart-shaped"
+    ],
+    [
+     "stalk",
+     "0.7-2 cm",
+     "2-7 mm"
+    ],
+    [
+     "detail",
+     "green tip below",
+     "whitish below, large kidney-shaped ears"
+    ]
+   ]
+  },
+  {
+   "a": "Salix alba",
+   "b": "Salix × fragilis",
+   "differences": [
+    [
+     "shape",
+     "5-12 cm, up to 2.5 cm wide",
+     "6-20 cm, often wider, with a longer point"
+    ],
+    [
+     "edge",
+     "fine even teeth",
+     "coarser, uneven teeth"
+    ],
+    [
+     "detail",
+     "silver-silky all summer",
+     "green, nearly hairless by summer"
+    ],
+    [
+     "twig",
+     "bends",
+     "snaps at the base with a click"
+    ],
+    [
+     "habit",
+     "silvery crown, rising branches",
+     "green, broad crown"
+    ]
+   ]
+  },
+  {
+   "a": "Salix alba",
+   "b": "Salix excelsa",
+   "differences": [
+    [
+     "fruit",
+     "capsules 4-5 mm",
+     "capsules 5-7 mm"
+    ],
+    [
+     "place",
+     "Europe to central Asia",
+     "western and central Asia"
+    ]
+   ]
+  },
+  {
+   "a": "Salix alba",
+   "b": "Salix viminalis",
+   "differences": [
+    [
+     "shape",
+     "lance-shaped, 5-8 times as long as wide",
+     "very narrow, often over 10 times as long as wide"
+    ],
+    [
+     "edge",
+     "fine teeth",
+     "no teeth, rolled under"
+    ],
+    [
+     "detail",
+     "silky on both sides",
+     "green above, silver silk below"
+    ],
+    [
+     "flower",
+     "with the leaves",
+     "before the leaves"
+    ],
+    [
+     "habit",
+     "large tree",
+     "tall shrub"
+    ]
+   ]
+  },
+  {
+   "a": "Salix alba",
+   "b": "Pyrus salicifolia",
+   "differences": [
+    [
+     "shape",
+     "5-12 cm",
+     "3-9 cm, narrow"
+    ],
+    [
+     "edge",
+     "fine teeth",
+     "usually smooth"
+    ],
+    [
+     "fruit",
+     "dry capsules with white fluff",
+     "small hard green pears"
+    ],
+    [
+     "flower",
+     "catkins",
+     "white, 5 petals"
+    ],
+    [
+     "bud",
+     "one scale like a cap",
+     "several overlapping scales"
+    ]
+   ]
+  },
+  {
+   "a": "Salix alba",
+   "b": "Salix × pendulina",
+   "differences": [
+    [
+     "shape",
+     "5-12 cm",
+     "8-17 cm, long-pointed"
+    ],
+    [
+     "detail",
+     "silver-silky all summer",
+     "silky only when young"
+    ],
+    [
+     "twig",
+     "drooping only at the tips",
+     "long, hanging straight down, often yellow"
+    ]
+   ]
+  },
+  {
+   "a": "Salix babylonica",
+   "b": "Salix × pendulina",
+   "differences": [
+    [
+     "shape",
+     "0.5-1.5 cm wide",
+     "1.5-3.5 cm wide"
+    ],
+    [
+     "detail",
+     "hairless or nearly so",
+     "silky when young"
+    ],
+    [
+     "twig",
+     "brown or greenish",
+     "often yellow; the usual park tree"
+    ]
+   ]
+  },
+  {
+   "a": "Salix × fragilis",
+   "b": "Salix × pendulina",
+   "differences": [
+    [
+     "edge",
+     "coarse teeth",
+     "fine teeth"
+    ],
+    [
+     "twig",
+     "spreading or slightly drooping",
+     "long, hanging straight down"
+    ]
+   ]
+  },
+  {
+   "a": "Salix × fragilis",
+   "b": "Salix triandra",
+   "differences": [
+    [
+     "edge",
+     "coarse uneven teeth",
+     "fine even teeth"
+    ],
+    [
+     "detail",
+     "ears soon gone",
+     "two large ears stay at the stalk"
+    ],
+    [
+     "flower",
+     "usually 2 stamens",
+     "3 stamens"
+    ],
+    [
+     "bark",
+     "thick, furrowed",
+     "flakes off like a plane tree"
+    ],
+    [
+     "habit",
+     "large tree",
+     "shrub or small tree"
+    ]
+   ]
+  },
+  {
+   "a": "Salix × fragilis",
+   "b": "Salix × hermaphroditica",
+   "differences": [
+    [
+     "stalk",
+     "few small glands",
+     "4-12 glands at the top"
+    ],
+    [
+     "detail",
+     "slightly shiny, bluish below",
+     "very glossy, paler green below"
+    ],
+    [
+     "flower",
+     "usually 2 stamens",
+     "usually 4 stamens"
+    ]
+   ]
+  },
+  {
+   "a": "Salix pentandra",
+   "b": "Salix × hermaphroditica",
+   "differences": [
+    [
+     "shape",
+     "2-5 cm wide, short point",
+     "1.5-3 cm wide, long point"
+    ],
+    [
+     "edge",
+     "fine even teeth",
+     "coarser, uneven teeth"
+    ],
+    [
+     "flower",
+     "5-12 stamens",
+     "usually 4 stamens"
+    ],
+    [
+     "twig",
+     "bends",
+     "snaps easily"
+    ]
+   ]
+  },
+  {
+   "a": "Salix pentandra",
+   "b": "Salix lucida",
+   "differences": [
+    [
+     "shape",
+     "short point",
+     "very long point"
+    ],
+    [
+     "detail",
+     "ears small or missing",
+     "ears usually stay"
+    ],
+    [
+     "place",
+     "Europe and western Asia",
+     "North America, planted"
+    ]
+   ]
+  },
+  {
+   "a": "Salix pentandra",
+   "b": "Laurus nobilis",
+   "differences": [
+    [
+     "edge",
+     "fine teeth with glands",
+     "smooth, often wavy"
+    ],
+    [
+     "detail",
+     "thin leather, falls in autumn",
+     "stiff, evergreen, smells of the kitchen herb"
+    ],
+    [
+     "fruit",
+     "dry capsules with white fluff",
+     "black berries"
+    ],
+    [
+     "bud",
+     "one scale like a cap",
+     "several overlapping scales"
+    ]
+   ]
+  },
+  {
+   "a": "Salix × hermaphroditica",
+   "b": "Salix × hexandra",
+   "differences": [
+    [
+     "edge",
+     "uneven coarser teeth",
+     "fine low teeth"
+    ],
+    [
+     "detail",
+     "hairless from the start",
+     "silky when young"
+    ],
+    [
+     "twig",
+     "snaps easily",
+     "bends more"
+    ]
+   ]
+  },
+  {
+   "a": "Salix triandra",
+   "b": "Salix × speciosa",
+   "differences": [
+    [
+     "shape",
+     "widest near the middle, short point",
+     "long curved tip"
+    ],
+    [
+     "edge",
+     "fine even teeth",
+     "teeth 2-4 mm apart"
+    ],
+    [
+     "twig",
+     "bends",
+     "breaks easily"
+    ]
+   ]
+  },
+  {
+   "a": "Salix triandra",
+   "b": "Salix × mollissima",
+   "differences": [
+    [
+     "shape",
+     "1-4 cm wide",
+     "up to 2 cm wide"
+    ],
+    [
+     "detail",
+     "hairless",
+     "downy below for long"
+    ]
+   ]
+  },
+  {
+   "a": "Salix nigra",
+   "b": "Salix triandra",
+   "differences": [
+    [
+     "stalk",
+     "3-10 mm",
+     "1-3.7 cm"
+    ],
+    [
+     "detail",
+     "green below, very narrow leaf",
+     "often bluish below, broader leaf"
+    ],
+    [
+     "flower",
+     "3-7 stamens",
+     "3 stamens"
+    ],
+    [
+     "bark",
+     "dark, rough and scaly",
+     "flakes in smooth orange-brown patches"
+    ]
+   ]
+  },
+  {
+   "a": "Salix viminalis",
+   "b": "Salix eleagnos",
+   "differences": [
+    [
+     "detail",
+     "shining silver silk below",
+     "matt white felt below"
+    ],
+    [
+     "fruit",
+     "hairy capsules",
+     "hairless capsules"
+    ],
+    [
+     "flower",
+     "before the leaves",
+     "with the first leaves"
+    ],
+    [
+     "place",
+     "lowland rivers",
+     "mountain river gravel, gardens"
+    ]
+   ]
+  },
+  {
+   "a": "Salix viminalis",
+   "b": "Salix gmelinii",
+   "differences": [
+    [
+     "shape",
+     "under 2 cm wide, widest below the middle",
+     "up to 3.5 cm wide, widest at or above the middle"
+    ],
+    [
+     "detail",
+     "ears soon gone",
+     "large pointed ears stay"
+    ],
+    [
+     "twig",
+     "slim, soon hairless",
+     "thick, densely hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Salix viminalis",
+   "b": "Salix schwerinii",
+   "differences": [
+    [
+     "detail",
+     "dull above; silk below parallel to the side veins",
+     "shinier above; silk below parallel to the midrib; ears stay"
+    ],
+    [
+     "place",
+     "native in Europe",
+     "eastern Asia, planted"
+    ]
+   ]
+  },
+  {
+   "a": "Salix viminalis",
+   "b": "Salix × rubra",
+   "differences": [
+    [
+     "edge",
+     "no teeth, rolled under",
+     "weak teeth near the tip, flat or slightly rolled"
+    ],
+    [
+     "detail",
+     "silver silk below",
+     "nearly hairless below"
+    ]
+   ]
+  },
+  {
+   "a": "Salix viminalis",
+   "b": "Salix × fruticosa",
+   "differences": [
+    [
+     "shape",
+     "7-20 cm",
+     "4-10 cm"
+    ],
+    [
+     "detail",
+     "smooth above, shining silk below",
+     "slightly wrinkled above, ash-grey below; ears stay"
+    ]
+   ]
+  },
+  {
+   "a": "Salix eleagnos",
+   "b": "Hippophae rhamnoides",
+   "differences": [
+    [
+     "detail",
+     "dark green above, white felt below",
+     "silvery-brown round scales below (use a lens)"
+    ],
+    [
+     "fruit",
+     "dry capsules with white fluff",
+     "bright orange berries packed along the twigs"
+    ],
+    [
+     "twig",
+     "without thorns",
+     "thorny"
+    ]
+   ]
+  },
+  {
+   "a": "Salix wilhelmsiana",
+   "b": "Hippophae rhamnoides",
+   "differences": [
+    [
+     "detail",
+     "silky hairs when young",
+     "silvery-brown round scales"
+    ],
+    [
+     "fruit",
+     "dry capsules with white fluff",
+     "bright orange berries"
+    ],
+    [
+     "twig",
+     "thin, without thorns",
+     "thorny"
+    ]
+   ]
+  },
+  {
+   "a": "Salix wilhelmsiana",
+   "b": "Salix microstachya",
+   "differences": [
+    [
+     "fruit",
+     "silky capsules",
+     "hairless capsules"
+    ],
+    [
+     "place",
+     "Caucasus to central Asia",
+     "Siberia and Mongolia"
+    ]
+   ]
+  },
+  {
+   "a": "Salix purpurea",
+   "b": "Salix × rubra",
+   "differences": [
+    [
+     "shape",
+     "widest in the upper third",
+     "about equally wide along most of its length"
+    ],
+    [
+     "detail",
+     "some leaves in opposite pairs",
+     "leaves mostly alternate"
+    ],
+    [
+     "flower",
+     "2 stamens fully joined as one",
+     "stamens only partly joined"
+    ]
+   ]
+  },
+  {
+   "a": "Salix purpurea",
+   "b": "Salix × lambertiana",
+   "differences": [
+    [
+     "shape",
+     "narrow",
+     "broader"
+    ],
+    [
+     "detail",
+     "hairless",
+     "often hairy on the veins below, with a net of veins"
+    ],
+    [
+     "flower",
+     "2 stamens fully joined as one",
+     "stamens partly joined"
+    ]
+   ]
+  },
+  {
+   "a": "Salix purpurea",
+   "b": "Salix vinogradovii",
+   "differences": [
+    [
+     "place",
+     "most of Europe",
+     "steppe rivers of Russia and Ukraine"
+    ]
+   ]
+  },
+  {
+   "a": "Salix purpurea",
+   "b": "Salix elbrusensis",
+   "differences": [
+    [
+     "habit",
+     "shrub to 5-6 m",
+     "to 8-10 m"
+    ],
+    [
+     "place",
+     "most of Europe",
+     "Caucasus and Iran"
+    ]
+   ]
+  },
+  {
+   "a": "Salix daphnoides",
+   "b": "Salix acutifolia",
+   "differences": [
+    [
+     "shape",
+     "2.5-6 times as long as wide",
+     "5-15 times as long as wide, long fine point"
+    ],
+    [
+     "twig",
+     "upright, about 2 mm thick",
+     "thinner, arching"
+    ],
+    [
+     "place",
+     "mountain rivers",
+     "sandy rivers of eastern Europe"
+    ]
+   ]
+  },
+  {
+   "a": "Salix daphnoides",
+   "b": "Salix irrorata",
+   "differences": [
+    [
+     "edge",
+     "fine teeth all along",
+     "smooth or few distant teeth"
+    ],
+    [
+     "habit",
+     "tree to 10-12 m",
+     "shrub to 3 m"
+    ]
+   ]
+  },
+  {
+   "a": "Salix daphnoides",
+   "b": "Salix × calliantha",
+   "differences": [
+    [
+     "flower",
+     "stamens separate",
+     "stamens joined at the base"
+    ],
+    [
+     "twig",
+     "with white-blue bloom",
+     "without bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Salix discolor",
+   "b": "Salix planifolia",
+   "differences": [
+    [
+     "shape",
+     "3-10 cm",
+     "2-6.5 cm"
+    ],
+    [
+     "detail",
+     "dull; side veins curved, widely and unevenly spaced",
+     "very glossy; side veins straight, close and even"
+    ]
+   ]
+  },
+  {
+   "a": "Salix cinerea",
+   "b": "Salix discolor",
+   "differences": [
+    [
+     "detail",
+     "ash-grey hair below",
+     "nearly hairless below when mature"
+    ],
+    [
+     "bark",
+     "many long ridges under the peeled bark",
+     "ridges absent or short"
+    ],
+    [
+     "place",
+     "native in Europe",
+     "North America, planted"
+    ]
+   ]
+  },
+  {
+   "a": "Salix bebbiana",
+   "b": "Salix pseudodepressa",
+   "differences": [
+    [
+     "fruit",
+     "capsule stalks 2-6 mm",
+     "capsule stalks 1.5-2.5 mm"
+    ],
+    [
+     "place",
+     "northern Scandinavia, Siberia, North America",
+     "Caucasus, 1600-2300 m"
+    ]
+   ]
+  },
+  {
+   "a": "Salix cinerea",
+   "b": "Salix bebbiana",
+   "differences": [
+    [
+     "edge",
+     "finely blunt-toothed or wavy",
+     "often smooth"
+    ],
+    [
+     "detail",
+     "ash-grey down below",
+     "thin soft hair below, less with age"
+    ],
+    [
+     "fruit",
+     "dense catkins",
+     "loose catkins, long-stalked thin capsules"
+    ],
+    [
+     "place",
+     "most of Europe",
+     "northern Scandinavia, Siberia, North America"
+    ]
+   ]
+  },
+  {
+   "a": "Salix udensis",
+   "b": "Salix schwerinii",
+   "differences": [
+    [
+     "shape",
+     "1.5-3.5 cm wide",
+     "longer and narrower"
+    ],
+    [
+     "detail",
+     "thinly hairy, bluish below",
+     "silky below"
+    ]
+   ]
+  },
+  {
+   "a": "Salix pentandra",
+   "b": "Salix pentandrifolia",
+   "differences": [
+    [
+     "detail",
+     "paler green below",
+     "the same green on both sides"
+    ],
+    [
+     "place",
+     "most of Europe",
+     "Caucasus and Turkey"
+    ]
+   ]
+  },
+  {
+   "a": "Salix pentandra",
+   "b": "Salix pseudopentandra",
+   "differences": [
+    [
+     "bud",
+     "rather broad",
+     "narrow and pointed"
+    ],
+    [
+     "habit",
+     "tree to about 16 m",
+     "small tree, 2-5 m"
+    ],
+    [
+     "place",
+     "Europe to western Siberia",
+     "Siberia and the Far East"
+    ]
+   ]
+  },
+  {
+   "a": "Salix exigua",
+   "b": "Salix eleagnos",
+   "differences": [
+    [
+     "edge",
+     "flat, nearly smooth or with distant tiny teeth",
+     "strongly rolled under"
+    ],
+    [
+     "detail",
+     "silver-silky",
+     "matt white felt below, dark green above"
+    ],
+    [
+     "habit",
+     "spreads by root shoots",
+     "single shrub or tree"
+    ]
+   ]
+  },
+  {
+   "a": "Salix amygdaloides",
+   "b": "Salix nigra",
+   "differences": [
+    [
+     "shape",
+     "broader, lance-shaped to narrow egg shape",
+     "very narrow, often curved like a sickle"
+    ],
+    [
+     "stalk",
+     "0.6-1.5 cm",
+     "3-10 mm"
+    ],
+    [
+     "detail",
+     "whitish below",
+     "green below"
+    ]
+   ]
+  },
+  {
+   "a": "Salix × austriaca",
+   "b": "Salix × lambertiana",
+   "differences": [
+    [
+     "detail",
+     "grey or white hairs below",
+     "often a few rusty hairs below"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves narrow: most are at least 4 times as long as wide",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaves broader: most are less than 4 times as long as wide",
+    "20"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Leaf edge smooth or only wavy, often rolled under; no clear row of teeth",
+    "3"
+   ],
+   [
+    "edge",
+    "Leaf edge with clear small teeth, along the whole edge or at least toward the tip",
+    "8"
+   ]
+  ],
+  "3": [
+   [
+    "detail",
+    "Underside white or silver-grey, covered by hairs",
+    "4"
+   ],
+   [
+    "detail",
+    "Underside green or bluish, with few hairs or none",
+    "7"
+   ]
+  ],
+  "4": [
+   [
+    "detail",
+    "Underside matt white, like felt or cobweb; hairs tangled",
+    [
+     "Salix eleagnos",
+     "Salix × atroelaeagnos"
+    ]
+   ],
+   [
+    "detail",
+    "Underside shining or grey with silky hairs lying one way",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "stalk",
+    "Leaves almost without stalk and under 1 cm wide, silvery on both sides at least when young",
+    [
+     "Salix exigua",
+     "Salix wilhelmsiana",
+     "Salix microstachya"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaves with a clear stalk, green and nearly hairless above",
+    "6"
+   ]
+  ],
+  "6": [
+   [
+    "detail",
+    "No leafy ears at the stalk in summer; twigs slim, soon hairless; leaf under 2 cm wide",
+    [
+     "Salix viminalis"
+    ]
+   ],
+   [
+    "detail",
+    "Two pointed leafy ears stay at the base of the stalk on strong shoots",
+    [
+     "Salix gmelinii",
+     "Salix schwerinii",
+     "Salix × fruticosa"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "twig",
+    "Twigs with a white-blue bloom that wipes off",
+    [
+     "Salix irrorata"
+    ]
+   ],
+   [
+    "twig",
+    "Twigs without bloom",
+    [
+     "Salix × rubra",
+     "Salix udensis",
+     "Salix × forbyana",
+     "Salix purpurea"
+    ]
+   ]
+  ],
+  "8": [
+   [
+    "twig",
+    "Twigs hang straight down like curtains, or are curled like corkscrews",
+    "9"
+   ],
+   [
+    "twig",
+    "Twigs upright or spreading, at most drooping at the tips",
+    "10"
+   ]
+  ],
+  "9": [
+   [
+    "shape",
+    "Leaf 1.5-3.5 cm wide; twigs often yellow; the usual weeping willow of parks",
+    [
+     "Salix × pendulina"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf at most 1.5 cm wide; twigs brown or greenish, or curled",
+    [
+     "Salix babylonica"
+    ]
+   ]
+  ],
+  "10": [
+   [
+    "twig",
+    "Twigs with a white-blue bloom that wipes off",
+    "11"
+   ],
+   [
+    "twig",
+    "Twigs without bloom",
+    "12"
+   ]
+  ],
+  "11": [
+   [
+    "shape",
+    "Leaf at most 6 times as long as wide; twigs upright, about 2 mm thick",
+    [
+     "Salix daphnoides"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf narrower, mostly over 6 times as long as wide",
+    [
+     "Salix acutifolia",
+     "Salix irrorata"
+    ]
+   ]
+  ],
+  "12": [
+   [
+    "shape",
+    "Leaves tiny: under 8 mm wide and mostly under 6 cm long, or silvery and almost without stalk",
+    [
+     "Salix wilhelmsiana",
+     "Salix microstachya",
+     "Salix exigua"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves larger, with a clear stalk",
+    "13"
+   ]
+  ],
+  "13": [
+   [
+    "shape",
+    "Leaf widest in the upper third, teeth only toward the tip; often some leaves in opposite pairs",
+    "14"
+   ],
+   [
+    "shape",
+    "Leaf widest near or below the middle, teeth along the whole edge; leaves never opposite",
+    "15"
+   ]
+  ],
+  "14": [
+   [
+    "detail",
+    "Mature leaf hairless on both sides, dull and bluish",
+    [
+     "Salix purpurea",
+     "Salix vinogradovii",
+     "Salix elbrusensis",
+     "Salix × calliantha",
+     "Salix × rubra"
+    ]
+   ],
+   [
+    "detail",
+    "Some hairs stay below, at least on the veins",
+    [
+     "Salix × lambertiana",
+     "Salix × austriaca",
+     "Salix × forbyana",
+     "Salix × margaretae"
+    ]
+   ]
+  ],
+  "15": [
+   [
+    "detail",
+    "Underside silver-silky all summer; the crown looks silvery",
+    [
+     "Salix alba",
+     "Salix excelsa"
+    ]
+   ],
+   [
+    "detail",
+    "Underside hairless or thinly hairy by summer; the crown looks green",
+    "16"
+   ]
+  ],
+  "16": [
+   [
+    "detail",
+    "Two leafy ears stay at the base of the stalk on strong shoots",
+    "17"
+   ],
+   [
+    "detail",
+    "No leafy ears in summer",
+    "18"
+   ]
+  ],
+  "17": [
+   [
+    "bark",
+    "Bark flakes off in thin plates like a plane tree, leaving orange-brown patches",
+    [
+     "Salix triandra",
+     "Salix × mollissima",
+     "Salix × krausei"
+    ]
+   ],
+   [
+    "bark",
+    "Bark furrowed or scaly, without smooth orange-brown patches",
+    [
+     "Salix × speciosa",
+     "Salix × eriophora",
+     "Salix nigra",
+     "Salix lucida"
+    ]
+   ]
+  ],
+  "18": [
+   [
+    "detail",
+    "Leaf very glossy above, green rather than bluish below; a cluster of glands at the top of the stalk",
+    [
+     "Salix × hermaphroditica",
+     "Salix × hexandra",
+     "Salix pentandra"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf dull or slightly shiny, bluish or whitish below; few glands or none",
+    "19"
+   ]
+  ],
+  "19": [
+   [
+    "twig",
+    "Twigs snap cleanly at the base with a light push",
+    [
+     "Salix × fragilis",
+     "Salix × margaretae"
+    ]
+   ],
+   [
+    "twig",
+    "Twigs bend and do not snap easily",
+    [
+     "Salix alba",
+     "Salix × fragilis",
+     "Salix excelsa",
+     "Salix amygdaloides",
+     "Salix × eriophora"
+    ]
+   ]
+  ],
+  "20": [
+   [
+    "shape",
+    "Leaf huge, 10-20 cm long and up to 11 cm wide, leathery, like a magnolia leaf",
+    [
+     "Salix magnifica"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf smaller, not like a magnolia leaf",
+    "21"
+   ]
+  ],
+  "21": [
+   [
+    "detail",
+    "Mature leaf hairless below, or with a few hairs on the main veins only",
+    "22"
+   ],
+   [
+    "detail",
+    "Mature leaf clearly hairy below",
+    "30"
+   ]
+  ],
+  "22": [
+   [
+    "detail",
+    "Leaf very glossy above and green below, with a cluster of glands at the top of the stalk",
+    "23"
+   ],
+   [
+    "detail",
+    "Leaf bluish or whitish below, or not glossy; no cluster of glands",
+    "24"
+   ]
+  ],
+  "23": [
+   [
+    "shape",
+    "Leaf broad like a bay leaf, with a short point",
+    [
+     "Salix pentandra",
+     "Salix pentandrifolia",
+     "Salix pseudopentandra"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf narrower, with a long drawn-out point",
+    [
+     "Salix × hermaphroditica",
+     "Salix × hexandra",
+     "Salix lucida"
+    ]
+   ]
+  ],
+  "24": [
+   [
+    "edge",
+    "Edge smooth; small leaf, 1-4 cm, blue-green on both sides; shrub up to about 1 m",
+    [
+     "Salix caesia"
+    ]
+   ],
+   [
+    "edge",
+    "Edge toothed, or leaf larger, or not blue-green above",
+    "25"
+   ]
+  ],
+  "25": [
+   [
+    "twig",
+    "Twigs with a white-blue bloom that wipes off",
+    [
+     "Salix daphnoides"
+    ]
+   ],
+   [
+    "twig",
+    "Twigs without bloom",
+    "26"
+   ]
+  ],
+  "26": [
+   [
+    "shape",
+    "Leaf round to egg-shaped, base often heart-shaped, stalk under 1 cm, large kidney-shaped ears",
+    [
+     "Salix pyrolifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf longer than that, base narrowed or simply rounded",
+    "27"
+   ]
+  ],
+  "27": [
+   [
+    "detail",
+    "Some leaves in opposite pairs; leaf dull and bluish, widest in the upper third",
+    [
+     "Salix purpurea",
+     "Salix vinogradovii",
+     "Salix elbrusensis",
+     "Salix × calliantha",
+     "Salix × lambertiana"
+    ]
+   ],
+   [
+    "detail",
+    "All leaves alternate",
+    "28"
+   ]
+  ],
+  "28": [
+   [
+    "detail",
+    "Leaf stiff and shining like lacquer above, blue-white below",
+    [
+     "Salix glabra",
+     "Salix jenisseensis",
+     "Salix planifolia"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf thin, or only slightly shiny",
+    "29"
+   ]
+  ],
+  "29": [
+   [
+    "detail",
+    "Leaf bluish below, often green near the tip; turns black when dried",
+    [
+     "Salix myrsinifolia",
+     "Salix × tetrapla",
+     "Salix pseudomedemii",
+     "Salix × latifolia"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf does not turn black when dried",
+    [
+     "Salix silesiaca",
+     "Salix laggeri",
+     "Salix discolor",
+     "Salix pedicellata"
+    ]
+   ]
+  ],
+  "30": [
+   [
+    "detail",
+    "Leaf turns black when dried or bruised; bluish below but green near the tip",
+    [
+     "Salix myrsinifolia",
+     "Salix × strepida",
+     "Salix × latifolia"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf does not turn black; same colour below up to the tip",
+    "31"
+   ]
+  ],
+  "31": [
+   [
+    "detail",
+    "Leaf small, mostly under 5 cm, wrinkled above, stalk under 7 mm; two leafy ears stay",
+    "32"
+   ],
+   [
+    "detail",
+    "Leaf larger, or smooth above with a longer stalk",
+    "33"
+   ]
+  ],
+  "32": [
+   [
+    "twig",
+    "Twigs thin, reddish, soon hairless; low shrub to 2.5 m; leaf strongly wrinkled",
+    [
+     "Salix aurita",
+     "Salix × onusta"
+    ]
+   ],
+   [
+    "twig",
+    "Twigs thicker or hairy for long; taller shrub; leaf less wrinkled",
+    [
+     "Salix × multinervis",
+     "Salix × capreola",
+     "Salix × charrieri"
+    ]
+   ]
+  ],
+  "33": [
+   [
+    "detail",
+    "Underside so densely covered with velvet, wool, felt or silk that its surface is hidden",
+    "34"
+   ],
+   [
+    "detail",
+    "Underside thinly or shortly hairy; its surface shows between the hairs",
+    "37"
+   ]
+  ],
+  "34": [
+   [
+    "shape",
+    "Leaf broad, about twice as long as wide, soft as velvet below",
+    "35"
+   ],
+   [
+    "shape",
+    "Leaf narrower, mostly 2.5-4 times as long as wide",
+    "36"
+   ]
+  ],
+  "35": [
+   [
+    "twig",
+    "Twigs soon hairless; edge wavy and uneven",
+    [
+     "Salix caprea",
+     "Salix × reichardtii",
+     "Salix × quercifolia"
+    ]
+   ],
+   [
+    "twig",
+    "Twigs stay densely woolly",
+    [
+     "Salix hookeriana",
+     "Salix alaxensis"
+    ]
+   ]
+  ],
+  "36": [
+   [
+    "detail",
+    "Underside matt, white or grey, like felt or wool",
+    [
+     "Salix cinerea",
+     "Salix salviifolia",
+     "Salix × nobrei",
+     "Salix alaxensis",
+     "Salix × atroelaeagnos"
+    ]
+   ],
+   [
+    "detail",
+    "Underside silky, with shining hairs lying flat",
+    [
+     "Salix gmelinii",
+     "Salix gracilistyla",
+     "Salix cantabrica"
+    ]
+   ]
+  ],
+  "37": [
+   [
+    "detail",
+    "Some rust-coloured hairs along the veins below (use a lens, from July)",
+    "38"
+   ],
+   [
+    "detail",
+    "Hairs below only white or grey",
+    "39"
+   ]
+  ],
+  "38": [
+   [
+    "shape",
+    "Leaf mostly over 2.5 times as long as wide, slightly shiny above, thinly hairy below",
+    [
+     "Salix atrocinerea",
+     "Salix × lambertiana",
+     "Salix × nobrei",
+     "Salix discolor"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf broader, or clearly grey-hairy below",
+    [
+     "Salix × guinieri",
+     "Salix × quercifolia",
+     "Salix × charrieri"
+    ]
+   ]
+  ],
+  "39": [
+   [
+    "place",
+    "Wild in mountain woods and slopes; leaf often over 8 cm, with a net of veins standing out below",
+    "40"
+   ],
+   [
+    "place",
+    "Lowlands, wet ground, stream banks or gardens",
+    "41"
+   ]
+  ],
+  "40": [
+   [
+    "detail",
+    "Leaf wrinkled above, edge as if gnawed, large ears at the stalk",
+    [
+     "Salix appendiculata"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf smooth above; ears small or missing",
+    [
+     "Salix laggeri",
+     "Salix silesiaca",
+     "Salix pseudodepressa"
+    ]
+   ]
+  ],
+  "41": [
+   [
+    "twig",
+    "Twigs grey and velvety, also last year's; many ridges on the wood under the peeled bark",
+    "42"
+   ],
+   [
+    "twig",
+    "Twigs soon hairless, or wood under the bark almost smooth",
+    "43"
+   ]
+  ],
+  "42": [
+   [
+    "shape",
+    "Leaf 4-10 cm, matt grey-green, widest above the middle; native shrub of wet ground",
+    [
+     "Salix cinerea",
+     "Salix × reichardtii",
+     "Salix × multinervis",
+     "Salix × strepida",
+     "Salix × austriaca",
+     "Salix × krausei"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf up to 15 cm, widest near the middle; planted, flowers in late winter",
+    [
+     "Salix aegyptiaca"
+    ]
+   ]
+  ],
+  "43": [
+   [
+    "edge",
+    "Edge smooth or nearly so; capsules very thin, long-stalked, in loose catkins; far north",
+    [
+     "Salix bebbiana"
+    ]
+   ],
+   [
+    "edge",
+    "Edge wavy or toothed; not a tree of the far north",
+    [
+     "Salix × reichardtii",
+     "Salix × capreola",
+     "Salix pedicellata",
+     "Salix discolor",
+     "Salix × austriaca"
+    ]
+   ]
+  ]
+ }
+}
