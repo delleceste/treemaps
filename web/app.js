@@ -1053,6 +1053,81 @@ window.onpopstate = e => {
 
 // ---- controls ------------------------------------------------------------
 
+const photoDialog = $('photo'), photoPreview = $('photo-preview'), photoVideo = $('photo-video');
+let photoUrl, cameraRequest = 0;
+
+function stopCamera() {
+  cameraRequest++;
+  photoVideo.srcObject?.getTracks().forEach(track => track.stop());
+  photoVideo.srcObject = null;
+  photoVideo.hidden = $('photo-shutter').hidden = true;
+  $('photo-take').disabled = false;
+}
+
+function clearPhoto() {
+  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  photoUrl = null;
+  photoPreview.removeAttribute('src');
+  photoPreview.hidden = true;
+  $('photo-status').textContent = '';
+}
+
+$('photo-open').onclick = () => photoDialog.showModal();
+photoDialog.onclose = () => { stopCamera(); clearPhoto(); };
+$('photo-take').onclick = async () => {
+  if (!navigator.mediaDevices?.getUserMedia || matchMedia('(pointer: coarse)').matches) {
+    $('photo-camera').click();
+    return;
+  }
+  stopCamera();
+  clearPhoto();
+  const mine = cameraRequest;
+  $('photo-take').disabled = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    if (mine !== cameraRequest || !photoDialog.open) {
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
+    photoVideo.srcObject = stream;
+    photoVideo.hidden = $('photo-shutter').hidden = false;
+  } catch {
+    if (mine !== cameraRequest || !photoDialog.open) return;
+    $('photo-take').disabled = false;
+    $('photo-status').textContent = 'Could not open the camera. Check camera permissions or upload a picture.';
+  }
+};
+$('photo-shutter').onclick = () => {
+  if (!photoVideo.videoWidth) return;
+  const canvas = el('canvas', { width: photoVideo.videoWidth, height: photoVideo.videoHeight });
+  canvas.getContext('2d').drawImage(photoVideo, 0, 0);
+  stopCamera();
+  const mine = cameraRequest;
+  canvas.toBlob(file => {
+    if (file && mine === cameraRequest && photoDialog.open) previewPhoto(file);
+  }, 'image/jpeg', 0.9);
+};
+$('photo-upload').onclick = () => $('photo-file').click();
+for (const id of ['photo-camera', 'photo-file']) {
+  $(id).onchange = e => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    stopCamera();
+    previewPhoto(file);
+  };
+}
+function previewPhoto(file) {
+  clearPhoto();
+  photoUrl = URL.createObjectURL(file);
+  photoPreview.src = photoUrl;
+  photoPreview.hidden = false;
+}
+photoPreview.onerror = () => {
+  clearPhoto();
+  $('photo-status').textContent = 'This photo could not be opened. Try a JPEG or PNG.';
+};
+
 const input = $('genus'), list = $('suggestions');
 let active = -1;
 

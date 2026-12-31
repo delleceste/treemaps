@@ -26,7 +26,7 @@ header {
   position: fixed; z-index: 3; display: flex; gap: 8px;
   top: calc(8px + env(safe-area-inset-top)); left: 8px; right: 8px;
 }
-header input, header select {
+header input, header select, #photo-open {
   height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px;
   background: var(--surface); box-shadow: 0 1px 4px #0003;
 }
@@ -192,6 +192,14 @@ dialog::backdrop { background: #0008; }
 dialog h2 { margin-top: 0; }
 dialog a { color: var(--accent); }
 dialog form button { min-height: 44px; padding: 0 20px; border: 1px solid var(--line); border-radius: 8px; background: none; }
+#photo { width: min(440px, calc(100% - 24px)); }
+.photo-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.photo-actions button {
+  min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+}
+#photo-preview, #photo-video { display: block; max-width: 100%; max-height: 32dvh; margin: 12px auto; border-radius: 8px; }
+#photo-status:empty { display: none; }
+#photo form { margin-top: 12px; }
 
 .maplibregl-popup-content { background: var(--surface); color: var(--ink); border-radius: 8px; padding: 12px 28px 12px 14px; max-height: 40dvh; overflow: auto; }
 .maplibregl-popup-content ul { margin: 4px 0 0; padding: 0; list-style: none; }

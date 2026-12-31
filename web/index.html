@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <div id="map"></div>
@@ -24,6 +24,7 @@
     <ul id="suggestions" role="listbox" hidden></ul>
   </div>
   <select id="area" aria-label="Area"></select>
+  <button id="photo-open" type="button" aria-haspopup="dialog">Tree photo</button>
 </header>
 
 <section id="panel" aria-label="Species">
@@ -95,6 +96,23 @@
 <fieldset id="themes" hidden></fieldset>
 <button id="restore" type="button" title="Show the panel"></button>
 
+<dialog id="photo" aria-labelledby="photo-title">
+  <h2 id="photo-title">Tree photo</h2>
+  <p>Photograph a leaf, flower or fruit up close. Bark can help when the tree has no leaves.</p>
+  <p>Photos stay in this browser. Automatic identification is currently unavailable.</p>
+  <div class="photo-actions">
+    <button id="photo-take" type="button">Take a picture</button>
+    <button id="photo-upload" type="button">Upload a picture</button>
+    <button id="photo-shutter" type="button" hidden>Capture photo</button>
+  </div>
+  <input id="photo-camera" type="file" accept="image/*" capture="environment" hidden>
+  <input id="photo-file" type="file" accept="image/*" hidden>
+  <video id="photo-video" aria-label="Live camera preview" autoplay muted playsinline hidden></video>
+  <img id="photo-preview" alt="Selected tree photo" hidden>
+  <p id="photo-status" role="status"></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
 <dialog id="about">
   <h2>About the data</h2>
   <p>The map shows <b>where a species was found, not how many trees there are</b>.</p>
@@ -139,6 +157,6 @@
 </dialog>
 
 <noscript>This map needs JavaScript.</noscript>
-<script type="module" src="app.js?v=18"></script>
+<script type="module" src="app.js?v=19"></script>
 </body>
 </html>
