@@ -80,60 +80,49 @@ const map = new maplibregl.Map({
   dragRotate: false, pitchWithRotate: false, touchPitch: false,
 });
 map.touchZoomRotate.disableRotation();
-map.addControl({
-  onAdd() {
-    const menu = el('details', { id: 'map-menu' });
-    const trigger = el('summary', { textContent: '⋮', ariaLabel: lang === 'it' ? 'Menu della mappa' : 'Map menu' });
-    const follow = el('button', { id: 'follow-me', type: 'button' });
-    const countries = el('details', {},
-      el('summary', { textContent: lang === 'it' ? 'Paese' : 'Country' }),
-      el('div', { id: 'country-options' }));
-    menu.append(trigger, el('div', { className: 'map-menu-panel' }, follow, countries));
-    countries.addEventListener('toggle', () => {
-      if (!countries.open) return;
-      for (const option of $('country-options').children) {
-        option.ariaCurrent = option.dataset.area === state.area ? 'true' : null;
-      }
-    });
-    function close() {
-      menu.open = false;
-      countries.open = false;
+{
+  const menu = el('details', { id: 'map-menu' });
+  const trigger = el('summary', { textContent: '⋮', ariaLabel: lang === 'it' ? 'Menu della mappa' : 'Map menu' });
+  const follow = el('button', { id: 'follow-me', type: 'button' });
+  const countries = el('details', {},
+    el('summary', { textContent: lang === 'it' ? 'Paese' : 'Country' }),
+    el('div', { id: 'country-options' }));
+  const themes = el('details', {},
+    el('summary', { textContent: lang === 'it' ? 'Tema della mappa' : 'Map theme' }),
+    el('fieldset', { id: 'themes' }));
+  themes.addEventListener('toggle', () => { if (themes.open) renderThemes(); });
+  menu.append(trigger, el('div', { className: 'map-menu-panel' }, follow, countries, themes));
+  countries.addEventListener('toggle', () => {
+    if (!countries.open) return;
+    for (const option of $('country-options').querySelectorAll('button[data-area]')) {
+      option.ariaCurrent = option.dataset.area === state.area ? 'true' : null;
     }
-    menu.addEventListener('toggle', () => { if (!menu.open) countries.open = false; });
-    follow.addEventListener('click', () => { close(); trigger.focus(); });
-    this.dismiss = event => { if (!menu.contains(event.target)) close(); };
-    document.addEventListener('pointerdown', this.dismiss);
-    menu.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || !menu.open) return;
-      event.stopPropagation();
-      if (countries.open && countries.contains(event.target)) {
-        countries.open = false;
-        countries.querySelector('summary').focus();
-      } else {
-        close();
-        trigger.focus();
-      }
-    });
-    this.box = el('div', { className: 'maplibregl-ctrl' }, menu);
-    return this.box;
-  },
-  onRemove() {
-    document.removeEventListener('pointerdown', this.dismiss);
-    this.box.remove();
-  },
-}, 'top-right');
+  });
+  function close() {
+    menu.open = false;
+    for (const section of menu.querySelectorAll('details[open]')) section.open = false;
+  }
+  menu.addEventListener('toggle', () => { if (!menu.open) close(); });
+  follow.addEventListener('click', () => { close(); trigger.focus(); });
+  document.addEventListener('pointerdown', event => { if (!menu.contains(event.target)) close(); });
+  menu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    event.stopPropagation();
+    const section = event.target.closest('details[open]');
+    if (section && section !== menu) {
+      section.open = false;
+      section.querySelector('summary').focus();
+    } else {
+      close();
+      trigger.focus();
+    }
+  });
+  document.querySelector('header').append(menu);
+}
 map.addControl({
   onAdd() {
     const button = el('button', { id: 'find-me', type: 'button', title: 'Find my location', ariaLabel: 'Find my location', onclick: () => findMe() });
     button.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>';
-    return this.box = el('div', { className: 'maplibregl-ctrl maplibregl-ctrl-group' }, button);
-  },
-  onRemove() { this.box.remove(); },
-}, 'top-right');
-map.addControl({
-  onAdd() {
-    const button = el('button', { id: 'theme-open', type: 'button', title: 'Map theme', ariaLabel: 'Map theme', ariaExpanded: 'false', onclick: () => showThemes($('themes').hidden) });
-    button.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 3 2.5 8 12 13l9.5-5zM2.5 12 12 17l9.5-5M2.5 16 12 21l9.5-5"/></svg>';
     return this.box = el('div', { className: 'maplibregl-ctrl maplibregl-ctrl-group' }, button);
   },
   onRemove() { this.box.remove(); },
@@ -330,7 +319,7 @@ function lightenNames() {
 async function setTheme(name) {
   const mine = ++themeRequest;
   theme = name;
-  showThemes(!$('themes').hidden);
+  renderThemes();
   if (styleName() === shownStyle) { remember('map-theme', theme); return; }
   let style;
   try {
@@ -338,7 +327,7 @@ async function setTheme(name) {
     if (!answer.ok) throw Error();
     style = await answer.json();
   } catch {
-    if (mine === themeRequest) { theme = recall('map-theme') ?? 'auto'; showThemes(!$('themes').hidden); hint('That map theme cannot be loaded now'); }
+    if (mine === themeRequest) { theme = recall('map-theme') ?? 'auto'; renderThemes(); hint('That map theme cannot be loaded now'); }
     return;
   }
   if (mine !== themeRequest) return;
@@ -361,19 +350,16 @@ async function setTheme(name) {
 }
 darkDevice.onchange = () => { if (theme === 'auto') setTheme('auto'); };
 
-function showThemes(on) {
-  $('themes').hidden = !on;
-  $('theme-open').ariaExpanded = String(on);
-  if (!on) return;
-  $('themes').replaceChildren(el('legend', { textContent: 'Map theme' }), ...Object.entries(THEMES).map(([key, [name, , sample]]) => {
+function renderThemes() {
+  const box = $('themes');
+  const focused = box.contains(document.activeElement);
+  box.replaceChildren(...Object.entries(THEMES).map(([key, [name, , sample]]) => {
     const swatch = el('i', { className: 'sample' });
     if (sample) swatch.style.background = sample;
     return el('label', {}, el('input', { type: 'radio', name: 'theme', value: key, checked: key === theme, onchange: () => setTheme(key) }), swatch, name);
   }));
-  $('themes').querySelector(':checked')?.focus({ preventScroll: true });
+  if (focused) box.querySelector(':checked')?.focus({ preventScroll: true });
 }
-addEventListener('pointerdown', e => { if (!$('themes').hidden && !e.target.closest('#themes, #theme-open')) showThemes(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('themes').hidden) { showThemes(false); $('theme-open').focus(); } });
 
 // ---- data ----------------------------------------------------------------
 
@@ -1666,7 +1652,7 @@ async function loadGenera() {
   const genera = await api(`genera?area=${area}`).catch(() => []);
   if (state.area === area) state.genera = genera;
 }
-function chooseArea(area) {
+function chooseArea(area, bounds) {
   state.area = area;
   state.square = null;
   $('in-view').checked = false;
@@ -1674,12 +1660,13 @@ function chooseArea(area) {
   loadGenera();
   if (state.mode === 'forest' || state.mode === 'view') {
     if (state.mode === 'view') allTrees();
-    map.fitBounds(state.areas.find(area => area.code === state.area).bbox, { padding: 18, duration: 600 });
+    map.fitBounds(bounds ?? state.areas.find(area => area.code === state.area).bbox, { padding: 18, duration: 600 });
     state.data = null; // Load this area when the genus mode is opened.
     return;
   }
   setMode('genus');
-  load({ frame: true, solo: state.solo });
+  if (bounds) map.fitBounds(bounds, { padding: 18, duration: 600 });
+  load({ frame: !bounds, solo: state.solo });
 }
 $('in-view').onchange = () => load();
 $('show-records').onchange = $('show-inventory').onchange = async () => { await mapReady; syncMap(); };
@@ -1719,15 +1706,29 @@ try {
   state.areas = await api('areas');
   const [world, europe, ...countries] = state.areas;
   countries.sort((a, b) => a.name.localeCompare(b.name));
-  $('country-options').replaceChildren(...[world, europe, ...countries].map(({ code, name }) => {
+  function areaOption(code, name, bounds) {
     const button = el('button', { type: 'button', textContent: name, onclick: () => {
       $('map-menu').open = false;
       $('map-menu').querySelector('summary').focus();
-      chooseArea(code);
+      chooseArea(code, bounds);
     } });
-    button.dataset.area = code;
+    if (!bounds) button.dataset.area = code;
     return button;
-  }));
+  }
+  const continents = [
+    ['Africa', 'Africa', [-26, -36, 57, 38]],
+    ['Asia', 'Asia', [26, -11, 190, 78]],
+    ['North America', 'America del Nord', [-168, 7, -52, 83]],
+    ['South America', 'America del Sud', [-82, -56, -34, 13]],
+    ['Oceania', 'Oceania', [110, -55, 180, 0]],
+  ];
+  $('country-options').replaceChildren(
+    el('details', {}, el('summary', { textContent: lang === 'it' ? 'Mondo' : world.name }),
+      el('div', { className: 'continent-options' },
+        areaOption(world.code, lang === 'it' ? 'Tutto il mondo' : 'Whole world'),
+        areaOption(europe.code, lang === 'it' ? 'Europa' : europe.name),
+        ...continents.map(([name, italianName, bounds]) => areaOption(world.code, lang === 'it' ? italianName : name, bounds)))),
+    ...countries.map(({ code, name }) => areaOption(code, name)));
   if (!state.areas.some(a => a.code === state.area)) { state.area = 'IT'; last = null; }
   loadGenera();
   if (initialSpecies || params.has('genus')) {
