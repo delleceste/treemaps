@@ -180,6 +180,7 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
   zoom (`treemaps/scatter.py`), so zooming in splits the large leaves and makes room for more species; names appear at 13.
 - Leaves then grow into the free space around them, until they would touch: on a computer screen to 76 pixels for a scattered species and 120 for one that is
   everywhere, on a phone to 40 and 80. Where species are crowded they stay small. In the map of one genus a leaf stands on the dot of its square.
+- Place names give way to leaves, but cities, and towns from zoom 9, are written over them.
 - "Trees here" has leaves from zoom 5, a scale of about 100 km, and one genus from zoom 8, as further out they would hide its dots. Before zoom 10 the
   squares are larger, 2 km at zoom 9 and twice as wide with each step out, and density is the part of those. They are prepared in `data/wide.sqlite`:
   importing an export does it, or run `python -m treemaps.wide` and restart the service. Without that file leaves start at zoom 10.

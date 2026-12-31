@@ -156,12 +156,12 @@ const leafImage = () => ['step', drawn(['case', ['<', ['get', 'zoom'], 14], 2, 4
 const STATUS_COLOURS = dark ? { native: '#7fd095', introduced: '#f0ae70' } : { native: '#17703a', introduced: '#a04a00' };
 
 // Leaves for one genus in the colours of its species, or for every tree around in those of the tag cloud. The server gives each a
-// size and a place where it touches no other (treemaps/scatter.py), so all are drawn, and place names give way to them.
+// size and a place where it touches no other (treemaps/scatter.py), so all are drawn, and place names give way to them, but for the main towns.
 function syncLeaves(shown) {
   const place = state.mode === 'place';
   const layer = leaves && (place ? state.place : state.data)?.layers?.leaves, wanted = layer && (place || (shown.length > 0 && $('show-records').checked));
   const url = layer && location.origin + layer.tiles;
-  if (map.getSource('leaves') && (!wanted || sourceUrls.leaves !== url)) { map.removeLayer('leaves'); map.removeLayer('leaf-names'); map.removeSource('leaves'); }
+  if (map.getSource('leaves') && (!wanted || sourceUrls.leaves !== url)) { for (const id of ['leaves', 'leaf-names', 'towns']) if (map.getLayer(id)) map.removeLayer(id); map.removeSource('leaves'); }
   if (!wanted) return;
   if (!map.getSource('leaves')) {
     map.addSource('leaves', { type: 'vector', tiles: [url], minzoom: layer.minzoom, maxzoom: 14 });
@@ -180,12 +180,14 @@ function syncLeaves(shown) {
       },
       paint: { 'text-halo-color': HALO, 'text-halo-width': 1.5 },
     });
+    addTowns(layer.minzoom);
     sourceUrls.leaves = url;
   }
   const colours = place ? ['match', ['get', 'status'], ...Object.entries(STATUS_COLOURS).flat(), GREY]
     : ['match', ['get', 'species'], ...shown.flatMap(s => [s.name, colour(s.name)]), GREY];
   const filter = !place ? ['in', ['get', 'species'], ['literal', shown.map(s => s.name)]] : $('native-only').checked ? ['==', ['get', 'status'], 'native'] : null;
   for (const id of ['leaf-names', 'leaves']) { map.setFilter(id, filter); map.moveLayer(id); }
+  if (map.getLayer('towns')) map.moveLayer('towns');
   measureLeaves();
   map.setLayoutProperty('leaves', 'icon-image', ['concat', 'leaf|', ['get', 'leaf'], '|', colours, '|', ['to-string', leafImage()]]);
   map.setLayoutProperty('leaves', 'icon-size', byZoom(times => ['/', drawn(times), leafImage()]));
@@ -194,6 +196,22 @@ function syncLeaves(shown) {
   const name = known.length ? ['match', ['get', 'species'], ...known, ['get', 'species']] : ['get', 'species'];
   map.setLayoutProperty('leaf-names', 'text-field', name);
   map.setPaintProperty('leaf-names', 'text-color', colours);
+}
+
+// The main towns, written over the leaves. The map places the names of the top layer first, so its own name of the same town then finds no room.
+function addTowns(minzoom) {
+  const own = map.getStyle().layers.find(l => l.type === 'symbol' && l['source-layer'] === 'place' && /city/.test(l.id));
+  if (!own) return;   // the background map did not load, or has changed
+  const city = ['==', ['get', 'class'], 'city'];
+  map.addLayer({
+    id: 'towns', source: own.source, 'source-layer': 'place', type: 'symbol', minzoom,
+    filter: ['any', city, ['all', ['==', ['get', 'class'], 'town'], ['>=', ['zoom'], 9]]],
+    layout: {
+      'text-field': own.layout['text-field'], 'text-font': ['Noto Sans Bold'], 'text-size': ['case', city, 14, 12], 'text-max-width': 8,
+      'text-padding': ['interpolate', ['linear'], ['zoom'], 5, 30, 10, 12], 'symbol-sort-key': ['+', ['case', city, 0, 100], ['coalesce', ['get', 'rank'], 50]],
+    },
+    paint: { 'text-color': dark ? '#f2f2f2' : '#111111', 'text-halo-color': dark ? '#000000' : '#ffffff', 'text-halo-width': 2 },
+  });
 }
 
 // ---- data ----------------------------------------------------------------
