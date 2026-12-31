@@ -1,0 +1,103 @@
+{
+ "genus": "Baccharis",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Flora of New South Wales: Baccharis halimifolia",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Baccharis~halimifolia"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Baccharis halimifolia",
+   "url": "https://plants.ces.ncsu.edu/plants/baccharis-halimifolia/"
+  }
+ ],
+ "species": {
+  "Baccharis halimifolia": {
+   "shape": "Simple, diamond-shaped to elliptic or widest above the middle, 2-7 cm by 1-4 cm, wedge-shaped base",
+   "edge": "A few coarse teeth in the upper half; leaves near the flowers smooth-edged and smaller",
+   "stalk": "Short, up to about 1.5 cm",
+   "detail": "Grey-green, a little sticky, with resin dots on both sides; hangs on long into winter",
+   "fruit": "Tiny seeds with white silky hairs, 0.8-1.2 cm: female bushes look covered in white brushes in autumn",
+   "flower": "Whitish to yellowish heads, 3-6 mm, without rays, in large leafy bunches; August-October",
+   "bark": null,
+   "other": "Twigs angular, hairless; bush to 4 m in salt marshes and wet ground near the Atlantic, also the Mediterranean",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Baccharis halimifolia",
+   "b": "Salix atrocinerea",
+   "differences": [
+    [
+     "shape",
+     "diamond-shaped to elliptic, up to 4 cm wide",
+     "2.5-4.5 times as long as wide"
+    ],
+    [
+     "edge",
+     "a few coarse teeth in the upper half",
+     "almost smooth or finely toothed"
+    ],
+    [
+     "detail",
+     "same grey-green on both sides, sticky, resin dots",
+     "bluish below, rust-coloured hairs along the veins"
+    ],
+    [
+     "fruit",
+     "white silky brushes in autumn",
+     "hairy capsules with cotton, spring"
+    ],
+    [
+     "flower",
+     "small heads in autumn",
+     "silky catkins in early spring"
+    ]
+   ]
+  },
+  {
+   "a": "Baccharis halimifolia",
+   "b": "Hippophae rhamnoides",
+   "differences": [
+    [
+     "shape",
+     "diamond-shaped to elliptic, 1-4 cm wide",
+     "very narrow, under 1 cm wide"
+    ],
+    [
+     "edge",
+     "coarse teeth",
+     "smooth"
+    ],
+    [
+     "detail",
+     "grey-green, sticky",
+     "silvery scales, mainly below"
+    ],
+    [
+     "fruit",
+     "white silky brushes",
+     "orange berries packed along the twigs"
+    ],
+    [
+     "twig",
+     "without thorns",
+     "thorny"
+    ]
+   ]
+  }
+ ]
+}

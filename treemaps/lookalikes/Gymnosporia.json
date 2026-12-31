@@ -1,0 +1,97 @@
+{
+ "genus": "Gymnosporia",
+ "sources": [],
+ "species": {
+  "Gymnosporia senegalensis": {
+   "shape": "Simple, widest near the rounded or notched tip, narrowing to the stalk, small, mostly 1-5 cm in Spain",
+   "edge": "Low, blunt teeth, or almost smooth",
+   "stalk": "Short",
+   "detail": "Leathery, hairless, grey-green to bluish green; one by one on long twigs, in tufts on short shoots",
+   "fruit": "Small dry capsule, about 5 mm, reddish, opening mostly in two; brown seeds partly in a pale fleshy coat",
+   "flower": "Small, whitish, five petals, in small bunches in the leaf angles",
+   "bark": null,
+   "other": "Stout thorns, often with leaves on them. In Europe only on the hot coast of south-eastern Spain, as a dense shrub",
+   "from": []
+  }
+ },
+ "similar": [
+  {
+   "a": "Gymnosporia senegalensis",
+   "b": "Ziziphus lotus",
+   "differences": [
+    [
+     "shape",
+     "widest near the tip",
+     "egg-shaped, widest below the middle, 1-2 cm"
+    ],
+    [
+     "detail",
+     "one midrib; stays green for long",
+     "three main veins from the base; falls in autumn"
+    ],
+    [
+     "fruit",
+     "dry capsule, opens",
+     "juicy, round, 1-1.5 cm, yellow to brown, does not open"
+    ],
+    [
+     "twig",
+     "straight thorns, often with leaves on them",
+     "zigzag, whitish; thorns in pairs, one straight, one hooked"
+    ]
+   ]
+  },
+  {
+   "a": "Gymnosporia senegalensis",
+   "b": "Rhamnus lycioides",
+   "differences": [
+    [
+     "shape",
+     "widest near the tip, up to 5 cm by over 1 cm",
+     "very narrow, 1-3 cm by a few mm"
+    ],
+    [
+     "edge",
+     "low blunt teeth",
+     "smooth"
+    ],
+    [
+     "fruit",
+     "reddish dry capsule",
+     "round, black, juicy, 4-6 mm"
+    ],
+    [
+     "flower",
+     "whitish, five petals",
+     "yellowish green, tiny"
+    ]
+   ]
+  },
+  {
+   "a": "Gymnosporia senegalensis",
+   "b": "Pistacia lentiscus",
+   "differences": [
+    [
+     "shape",
+     "a single blade",
+     "4-12 leaflets in pairs, no end leaflet"
+    ],
+    [
+     "detail",
+     "no smell",
+     "strong smell of resin"
+    ],
+    [
+     "fruit",
+     "reddish dry capsule",
+     "round, red, then black, 4-5 mm"
+    ],
+    [
+     "twig",
+     "thorny",
+     "without thorns"
+    ]
+   ]
+  }
+ ]
+}

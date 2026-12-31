@@ -1,0 +1,57 @@
+{
+ "genus": "Brachyglottis",
+ "sources": [
+  {
+   "name": "New Zealand Plant Conservation Network: Brachyglottis repanda",
+   "url": "https://www.nzpcn.org.nz/flora/species/brachyglottis-repanda/"
+  }
+ ],
+ "species": {
+  "Brachyglottis repanda": {
+   "shape": "Simple, very large, broadly egg-shaped to oblong, 5-25 cm (to 30 cm) long and up to 20 cm wide, base unequal, heart-shaped or straight",
+   "edge": "Wavy, with shallow, distant, tooth-like lobes",
+   "stalk": "Stout, grooved, 8-10 cm",
+   "detail": "Soft yet leathery, dark to pale green above; snow-white fine felt below",
+   "fruit": "Tiny seeds with 2-3 mm yellowish hairs",
+   "flower": "Tiny scented cream to yellow heads, 5 mm, without rays, hundreds in big loose sprays; spring",
+   "bark": "Somewhat corky",
+   "other": "Thick, brittle twigs, white to buff felted when young; shrub or small tree to 6 m",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Brachyglottis repanda",
+   "b": "Populus alba",
+   "differences": [
+    [
+     "shape",
+     "5-25 cm, broad, only shallow lobes",
+     "4-12 cm, on long shoots 3-5 clear lobes like a maple"
+    ],
+    [
+     "stalk",
+     "8-10 cm, thick, grooved",
+     "shorter than the blade, white-felted"
+    ],
+    [
+     "detail",
+     "evergreen",
+     "falls in autumn"
+    ],
+    [
+     "flower",
+     "big sprays of tiny cream heads",
+     "hanging catkins before the leaves"
+    ],
+    [
+     "habit",
+     "shrub or small tree to 6 m",
+     "tall tree"
+    ]
+   ]
+  }
+ ]
+}

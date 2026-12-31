@@ -1,0 +1,88 @@
+{
+ "genus": "Coprosma",
+ "sources": [
+  {
+   "name": "New Zealand Plant Conservation Network: Coprosma repens",
+   "url": "https://www.nzpcn.org.nz/flora/species/coprosma-repens/"
+  },
+  {
+   "name": "Flora of New South Wales: Coprosma repens",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Coprosma~repens"
+  }
+ ],
+ "species": {
+  "Coprosma repens": {
+   "shape": "Simple, broadly oblong to almost round, 2-9 cm by 1-6 cm, tip rounded, cut off or notched",
+   "edge": "Smooth edge, often rolled under",
+   "stalk": "0.5-1.6 cm, somewhat fleshy",
+   "detail": "In facing pairs; evergreen, thick, dark green and as glossy as if varnished; paler and dull below, with small pits in the vein corners",
+   "fruit": "Juicy, egg-shaped to round, about 1 cm, orange to orange-red; only on female plants",
+   "flower": "Tiny, greenish, funnel- or tube-shaped, in dense heads in the leaf angles",
+   "bark": "Light to dark brown",
+   "other": "Three-cornered, dark-tipped flaps between the leaf stalks; low and spreading in sea wind",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Coprosma repens",
+   "b": "Euonymus japonicus",
+   "differences": [
+    [
+     "shape",
+     "broadly oblong to almost round",
+     "elliptic or widest above the middle"
+    ],
+    [
+     "edge",
+     "smooth, rolled under",
+     "blunt teeth, flat"
+    ],
+    [
+     "stalk",
+     "dark-tipped flap between each pair of stalks",
+     "no flap"
+    ],
+    [
+     "detail",
+     "pits in the vein corners below",
+     "no pits"
+    ],
+    [
+     "fruit",
+     "orange, juicy",
+     "pinkish dry capsule, opens to show orange seeds"
+    ]
+   ]
+  },
+  {
+   "a": "Coprosma repens",
+   "b": "Metrosideros excelsa",
+   "differences": [
+    [
+     "shape",
+     "broadly oblong to almost round",
+     "elliptic to oblong"
+    ],
+    [
+     "detail",
+     "hairless, dull green below",
+     "white felt below on grown trees"
+    ],
+    [
+     "fruit",
+     "orange, juicy",
+     "dry, woolly capsule"
+    ],
+    [
+     "flower",
+     "tiny, greenish",
+     "brush of long crimson stamens"
+    ]
+   ]
+  }
+ ]
+}

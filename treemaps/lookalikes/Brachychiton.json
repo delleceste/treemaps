@@ -1,0 +1,201 @@
+{
+ "genus": "Brachychiton",
+ "note": "Leaves change a lot with age: young trees have deeper and narrower lobes, and lobed and unlobed leaves can hang on one tree. Hybrids are planted too.",
+ "sources": [
+  {
+   "name": "Flora of New South Wales: Brachychiton populneus",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Brachychiton~populneus"
+  },
+  {
+   "name": "Bailey, Manual of Cultivated Plants (1924)",
+   "url": "https://archive.org/details/manualofcultivat24bail"
+  },
+  {
+   "name": "Flora of New South Wales: Brachychiton discolor",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Brachychiton~discolor"
+  },
+  {
+   "name": "Flora of New South Wales: Brachychiton acerifolius",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Brachychiton~acerifolius"
+  }
+ ],
+ "species": {
+  "Brachychiton populneus": {
+   "shape": "Simple, egg- to lance-shaped, 5-10 cm, long-pointed, or cut into 3-5 very narrow lobes; both kinds on one tree",
+   "edge": "Smooth edge",
+   "stalk": "5-10 cm, slender",
+   "detail": "Evergreen, hairless, shiny; trembles in the wind like a poplar",
+   "fruit": "Woody, boat-shaped pod, 2-7 cm, hairless, on a stalk of 2-5 cm; seeds among irritating hairs",
+   "flower": "Cream bells, 1-2 cm, speckled dark red inside, among the leaves; early summer",
+   "bark": null,
+   "other": "Thick, tapering trunk",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Brachychiton discolor": {
+   "shape": "Simple, about as wide as long, 8-18 cm, heart-shaped base, mostly 5 (3-7) shallow lobes, long-pointed; deeper on young trees",
+   "edge": "Smooth edge",
+   "stalk": "8-18 cm, hairless",
+   "detail": "Dense whitish velvet below, green above; falls before or at flowering",
+   "fruit": "Boat-shaped pod, 10-15 cm by 3-5 cm, on a stalk of only 1-2 cm",
+   "flower": "Pink to red bells, 4-6 cm, velvety outside, on the bare tree; summer",
+   "bark": null,
+   "from": [
+    2
+   ]
+  },
+  "Brachychiton acerifolius": {
+   "shape": "Simple, 10-30 cm, not lobed or with 3-5 broad lobes; deeply 5- to 7-lobed on young trees",
+   "edge": "Smooth edge",
+   "stalk": "10-20 cm",
+   "detail": "Hairless and shiny on both sides; falls before flowering",
+   "fruit": "Boat-shaped pod, about 10 cm, hairless, on a stalk of 6-8 cm",
+   "flower": "Bright coral-red bells, 1-2 cm, hairless, in large bunches on the bare tree; spring to early summer",
+   "bark": null,
+   "from": [
+    3,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Brachychiton populneus",
+   "b": "Brachychiton acerifolius",
+   "differences": [
+    [
+     "shape",
+     "5-10 cm; lobes, if any, very narrow",
+     "10-30 cm; lobes broad"
+    ],
+    [
+     "stalk",
+     "5-10 cm",
+     "10-20 cm"
+    ],
+    [
+     "fruit",
+     "2-7 cm",
+     "about 10 cm"
+    ],
+    [
+     "flower",
+     "cream, speckled inside, among leaves",
+     "coral-red, on bare branches"
+    ]
+   ]
+  },
+  {
+   "a": "Brachychiton discolor",
+   "b": "Brachychiton acerifolius",
+   "differences": [
+    [
+     "detail",
+     "dense whitish velvet below",
+     "hairless on both sides"
+    ],
+    [
+     "fruit",
+     "stalk 1-2 cm",
+     "stalk 6-8 cm"
+    ],
+    [
+     "flower",
+     "pink to red, 4-6 cm, velvety outside",
+     "coral-red, 1-2 cm, hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Brachychiton populneus",
+   "b": "Populus nigra",
+   "differences": [
+    [
+     "shape",
+     "egg- to lance-shaped or with narrow lobes",
+     "diamond-shaped to triangular, never lobed"
+    ],
+    [
+     "edge",
+     "smooth",
+     "fine, regular, blunt teeth"
+    ],
+    [
+     "stalk",
+     "round",
+     "flattened sideways like a knife"
+    ],
+    [
+     "detail",
+     "evergreen",
+     "falls in autumn"
+    ],
+    [
+     "fruit",
+     "woody boat-shaped pod",
+     "hanging catkins with cottony seeds"
+    ]
+   ]
+  },
+  {
+   "a": "Brachychiton acerifolius",
+   "b": "Firmiana simplex",
+   "differences": [
+    [
+     "shape",
+     "lobes often shallow or missing, on some leaves",
+     "nearly always 3-5 clear pointed lobes, base deeply heart-shaped"
+    ],
+    [
+     "fruit",
+     "closed woody pod",
+     "opens early into thin leaf-like parts with round seeds on their edges"
+    ],
+    [
+     "flower",
+     "coral-red bells",
+     "small, greenish yellow, in upright bunches"
+    ],
+    [
+     "bark",
+     "grey-brown",
+     "smooth and green, at least when young"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Dense whitish velvet on the underside of the leaf",
+    [
+     "Brachychiton discolor"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf hairless on both sides",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Blade 5-10 cm, narrow or with very narrow lobes; evergreen; leaf stalk 5-10 cm",
+    [
+     "Brachychiton populneus"
+    ]
+   ],
+   [
+    "shape",
+    "Blade 10-30 cm, broad or with broad lobes; leaf stalk 10-20 cm",
+    [
+     "Brachychiton acerifolius"
+    ]
+   ]
+  ]
+ }
+}

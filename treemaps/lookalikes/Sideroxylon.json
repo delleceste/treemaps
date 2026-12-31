@@ -1,0 +1,19 @@
+{
+ "genus": "Sideroxylon",
+ "note": "A tree that grows wild only on the island of Réunion: it is hardly to be expected in Europe, and records there need checking.",
+ "sources": [],
+ "species": {
+  "Sideroxylon borbonicum": {
+   "shape": "Simple, elliptic to widest above the middle",
+   "edge": "Smooth edge",
+   "stalk": null,
+   "detail": "One by one, crowded at the twig ends; leathery, evergreen; milky sap in cut twigs",
+   "fruit": "Small, juicy, one large hard shiny seed",
+   "flower": "Small, in clusters on the twig below or among the leaves",
+   "bark": null,
+   "other": "Very hard wood; known on Réunion as bois de fer bâtard",
+   "from": []
+  }
+ },
+ "similar": []
+}

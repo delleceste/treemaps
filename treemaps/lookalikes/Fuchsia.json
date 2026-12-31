@@ -1,0 +1,113 @@
+{
+ "genus": "Fuchsia",
+ "sources": [
+  {
+   "name": "Flora of New Zealand: Fuchsia boliviana",
+   "url": "https://nzflora.info/factsheet/Taxon/Fuchsia-boliviana.html"
+  },
+  {
+   "name": "Smithsonian, Onagraceae: Fuchsia paniculata",
+   "url": "https://naturalhistory2.si.edu/botany/onagraceae/speciesdescr.cfm?myID=3679"
+  }
+ ],
+ "species": {
+  "Fuchsia boliviana": {
+   "shape": "Simple, elliptic, large, 10-20 cm (to 25 cm) by up to 10 cm, pointed",
+   "edge": "Tiny distant teeth hidden among hairs",
+   "stalk": "Up to 8 cm, stout, reddish",
+   "detail": "In facing pairs, soft, hairy on both sides",
+   "fruit": "Oblong, about 2 cm, shiny black-purple, juicy",
+   "flower": "Red to crimson, with a slender tube 5-6 cm long, many in hanging bunches at the twig ends",
+   "bark": null,
+   "other": "Twigs hairy, green; shrub to 3 m or more",
+   "from": [
+    0
+   ]
+  },
+  "Fuchsia paniculata": {
+   "shape": "Simple, elliptic to widest above the middle, 5-15.5 cm by 2-5.5 cm, pointed at both ends",
+   "edge": "Fine to coarse teeth",
+   "stalk": "0.8-2.6 cm",
+   "detail": "In facing pairs or rings of 3-4; leathery, shiny dark green above, paler below",
+   "fruit": null,
+   "flower": "Small, rose-purple with lilac petals, tube only 0.4-0.8 cm, hundreds upright in broad bunches 10-14 cm long, like lilac",
+   "bark": null,
+   "other": "Shrub or small tree",
+   "from": [
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Fuchsia boliviana",
+   "b": "Fuchsia paniculata",
+   "differences": [
+    [
+     "shape",
+     "10-20 cm, up to 10 cm wide",
+     "5-15.5 cm, up to 5.5 cm wide"
+    ],
+    [
+     "stalk",
+     "up to 8 cm, reddish",
+     "0.8-2.6 cm"
+    ],
+    [
+     "detail",
+     "soft, hairy",
+     "leathery, shiny"
+    ],
+    [
+     "flower",
+     "hanging, crimson, tube 5-6 cm",
+     "upright, rose-purple, tube under 1 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Fuchsia paniculata",
+   "b": "Syringa vulgaris",
+   "differences": [
+    [
+     "shape",
+     "tapering at both ends",
+     "heart-shaped or straight base"
+    ],
+    [
+     "edge",
+     "toothed",
+     "smooth"
+    ],
+    [
+     "detail",
+     "evergreen, often in rings of 3-4",
+     "falls in autumn, only in pairs"
+    ],
+    [
+     "flower",
+     "rose-purple tube, four sepals and four lilac petals",
+     "four lobes, strongly scented, May"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves soft and hairy; leaf stalk reddish, up to 8 cm; flowers hang, tube 5-6 cm",
+    [
+     "Fuchsia boliviana"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves leathery, shiny; leaf stalk under 3 cm; flowers small, upright, in broad bunches",
+    [
+     "Fuchsia paniculata"
+    ]
+   ]
+  ]
+ }
+}

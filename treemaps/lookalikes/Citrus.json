@@ -1,0 +1,403 @@
+{
+ "genus": "Citrus",
+ "note": "Citrus trees are old hybrids and hundreds of garden forms exist, so ripe fruit is the best proof. The leaf stalk is the best leaf character: look at its wings and at the joint under the blade. Citrus × aurantium here takes in both the sour and the sweet orange; many mandarins sold today are crosses with it.",
+ "sources": [
+  {
+   "name": "Bailey, Manual of Cultivated Plants (1924)",
+   "url": "https://archive.org/details/manualofcultivat24bail"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Citrus x aurantium",
+   "url": "https://plants.ces.ncsu.edu/plants/citrus-x-aurantium/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Citrus x limon",
+   "url": "https://plants.ces.ncsu.edu/plants/citrus-x-limon/"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Citrus trifoliata",
+   "url": "https://plants.ces.ncsu.edu/plants/citrus-trifoliata/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Citrus x aurantiifolia",
+   "url": "https://plants.ces.ncsu.edu/plants/citrus-x-aurantiifolia/"
+  }
+ ],
+ "species": {
+  "Citrus × aurantium": {
+   "shape": "Seems simple: one egg-shaped to oblong blade, 7-10 cm in the sour orange, short blunt point",
+   "edge": "Smooth to slightly wavy or with low round teeth",
+   "stalk": "Clear joint under the blade; wings very broad in the sour orange, narrow or just a rim in the sweet orange",
+   "detail": "Evergreen, dark green, hairless; dotted with oil glands, scented when crushed",
+   "fruit": "Round orange, about 7-8 cm; sour orange rough, bitter and hollow in the middle when ripe; sweet orange with tight peel and solid middle",
+   "flower": "White, also in bud, very fragrant, single or a few together",
+   "bark": "Smooth, brown",
+   "other": "Sour orange with long, not very sharp thorns; sweet orange with few or none",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Citrus × limon": {
+   "shape": "Seems simple: one oblong to elliptic blade, 6-10 cm, short point or blunt",
+   "edge": "Low, round teeth",
+   "stalk": "Short, with a mere rim and hardly any wing; clear joint under the blade",
+   "detail": "Evergreen, pale green, hairless; young leaves reddish; lemon smell when crushed",
+   "fruit": "Lemon, longer than wide, 7-12 cm, light yellow, with a nipple at the end",
+   "flower": "White inside, pink to purple outside; buds reddish",
+   "bark": "Dark brown",
+   "other": "Stout, stiff thorns",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Citrus trifoliata": {
+   "shape": "Compound: three leaflets, the middle one largest, 2.5-6 cm, broadest above the middle",
+   "edge": "Low, round teeth; tip blunt or notched",
+   "stalk": "0.8-2.5 cm, winged; the leaflets themselves have no stalks",
+   "detail": "The only citrus here that drops its leaves in autumn, after turning yellow; side leaflets very lopsided at the base",
+   "fruit": "Round, 3.5-5 cm, dull yellow, finely downy, scented, full of seeds",
+   "flower": "White, 3.5-5 cm, single, before the leaves in April-May",
+   "bark": "Green with pale stripes",
+   "other": "Green, flattened, angular twigs with stout thorns up to 7 cm long",
+   "from": [
+    3,
+    4
+   ]
+  },
+  "Citrus reticulata": {
+   "shape": "Seems simple: one narrow, lance-shaped to egg-shaped blade, small, often only about 4 cm",
+   "edge": "Smooth or with very fine low teeth",
+   "stalk": "Short and thin, with barely a rim; jointed under the blade",
+   "detail": "Evergreen, hairless; mandarin smell when crushed",
+   "fruit": "Mandarin: flattened at both ends, 5-7.5 cm, orange to red-orange, shiny; peel very loose, segments fall apart",
+   "flower": "White, also in bud",
+   "bark": null,
+   "other": "Slender, thorny branches",
+   "from": [
+    0
+   ]
+  },
+  "Citrus medica": {
+   "shape": "Simple: one large, oblong blade, 10-18 cm, blunt or with a short blunt point",
+   "edge": "Toothed",
+   "stalk": "Without wings and without a visible joint: the stalk runs straight into the blade",
+   "detail": "Evergreen, leathery",
+   "fruit": "Citron: oval or oblong, 15-25 cm, lemon-yellow, rough and very thick-skinned, with little flesh; strongly scented",
+   "flower": "White inside, purplish outside, 4 cm or more across",
+   "bark": null,
+   "other": "Short, stiff thorns",
+   "from": [
+    0
+   ]
+  },
+  "Citrus maxima": {
+   "shape": "Seems simple: one large, oval to broadly egg-shaped blade, 10-20 cm, tip rounded or even notched",
+   "edge": "Wavy to low round teeth",
+   "stalk": "Broadly winged, the wing heart-shaped like a second small leaf; jointed under the blade",
+   "detail": "Evergreen; underside with sparse hairs, at least on the veins",
+   "fruit": "Pomelo: round or flattened, 10-15 cm, pale yellow, mostly smooth, borne singly",
+   "flower": "White, large, with broad petals",
+   "bark": null,
+   "other": "Young twigs hairy; thorns slender or missing",
+   "from": [
+    0
+   ]
+  },
+  "Citrus × aurantiifolia": {
+   "shape": "Seems simple: one small elliptic to oblong blade, 5-8 cm, blunt or rounded tip",
+   "edge": "Low, fine round teeth",
+   "stalk": "Short, clearly but narrowly winged; jointed under the blade",
+   "detail": "Evergreen, leathery, paler below; young leaves pale purplish; lime smell when crushed",
+   "fruit": "Lime: round to oval, about 3-6 cm, thin-skinned, green, then yellow, very sour, sometimes with a small nipple",
+   "flower": "Small, about 2.5 cm across or less, white",
+   "bark": "Smooth, dark brown",
+   "other": "Stiff, sharp thorns",
+   "from": [
+    0,
+    5
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Citrus × aurantium",
+   "b": "Citrus × limon",
+   "differences": [
+    [
+     "stalk",
+     "wings broad to narrow",
+     "only a rim, hardly any wing"
+    ],
+    [
+     "detail",
+     "dark green; orange-leaf smell",
+     "paler green, young leaves reddish; lemon smell"
+    ],
+    [
+     "fruit",
+     "round, orange",
+     "longer than wide, yellow, with a nipple"
+    ],
+    [
+     "flower",
+     "pure white, buds white",
+     "pink to purple outside, buds reddish"
+    ]
+   ]
+  },
+  {
+   "a": "Citrus × aurantium",
+   "b": "Citrus reticulata",
+   "differences": [
+    [
+     "shape",
+     "egg-shaped to oblong, 7-10 cm",
+     "narrow, lance-shaped, often much smaller"
+    ],
+    [
+     "stalk",
+     "winged, at least narrowly",
+     "barely a rim"
+    ],
+    [
+     "fruit",
+     "round, peel tight",
+     "flattened, peel loose, segments fall apart"
+    ]
+   ]
+  },
+  {
+   "a": "Citrus × aurantium",
+   "b": "Citrus maxima",
+   "differences": [
+    [
+     "shape",
+     "7-10 cm, short point",
+     "10-20 cm, tip rounded or notched"
+    ],
+    [
+     "detail",
+     "hairless",
+     "sparse hairs on the veins below"
+    ],
+    [
+     "fruit",
+     "orange, 7-8 cm",
+     "pale yellow, 10-15 cm"
+    ],
+    [
+     "twig",
+     "hairless",
+     "hairy when young"
+    ]
+   ]
+  },
+  {
+   "a": "Citrus × limon",
+   "b": "Citrus medica",
+   "differences": [
+    [
+     "shape",
+     "6-10 cm",
+     "10-18 cm, tip blunter"
+    ],
+    [
+     "stalk",
+     "a clear joint where it meets the blade",
+     "no joint, stalk runs straight into the blade"
+    ],
+    [
+     "fruit",
+     "7-12 cm, thin to medium peel, juicy",
+     "15-25 cm, very thick rough peel, little juice"
+    ]
+   ]
+  },
+  {
+   "a": "Citrus × limon",
+   "b": "Citrus × aurantiifolia",
+   "differences": [
+    [
+     "shape",
+     "6-10 cm, short point",
+     "5-8 cm, blunt or rounded tip"
+    ],
+    [
+     "stalk",
+     "only a rim",
+     "narrow but clear wings"
+    ],
+    [
+     "fruit",
+     "7-12 cm, yellow, with a nipple",
+     "3-6 cm, round, thin-skinned, green to yellow"
+    ],
+    [
+     "flower",
+     "pink to purple outside",
+     "white"
+    ]
+   ]
+  },
+  {
+   "a": "Citrus × aurantium",
+   "b": "Citrus × aurantiifolia",
+   "differences": [
+    [
+     "shape",
+     "7-10 cm, short point",
+     "5-8 cm, blunt or rounded tip"
+    ],
+    [
+     "detail",
+     "orange-leaf smell",
+     "lime smell; young leaves purplish"
+    ],
+    [
+     "fruit",
+     "orange, 7-8 cm",
+     "green to yellow, 3-6 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Citrus trifoliata",
+   "b": "Citrus × limon",
+   "differences": [
+    [
+     "shape",
+     "three leaflets",
+     "a single blade"
+    ],
+    [
+     "detail",
+     "falls in autumn",
+     "evergreen"
+    ],
+    [
+     "fruit",
+     "round, 3.5-5 cm, downy",
+     "long, 7-12 cm, hairless, with a nipple"
+    ],
+    [
+     "flower",
+     "white, before the leaves",
+     "purplish outside, among the leaves"
+    ],
+    [
+     "twig",
+     "green, flattened, thorns to 7 cm",
+     "round-angled, shorter thorns"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaf of three leaflets; bare in winter; green twigs with long stout thorns",
+    [
+     "Citrus trifoliata"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf of a single blade; evergreen",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "stalk",
+    "Leaf stalk without wings, running into the blade without a joint; blade 10-18 cm",
+    [
+     "Citrus medica"
+    ]
+   ],
+   [
+    "stalk",
+    "A clear joint, like a small notch, where leaf stalk and blade meet",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "stalk",
+    "Leaf stalk with broad wings, like a small second leaf under the blade",
+    "4"
+   ],
+   [
+    "stalk",
+    "Leaf stalk with narrow wings or a mere rim",
+    "5"
+   ]
+  ],
+  "4": [
+   [
+    "detail",
+    "Sparse hairs on the veins below and on young twigs; blade 10-20 cm, tip rounded or notched; fruit huge, pale yellow",
+    [
+     "Citrus maxima"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves and twigs hairless; blade about 7-10 cm with a short point; fruit orange",
+    [
+     "Citrus × aurantium"
+    ]
+   ]
+  ],
+  "5": [
+   [
+    "fruit",
+    "Ripe fruit yellow or greenish yellow; buds or young leaves often purplish",
+    "6"
+   ],
+   [
+    "fruit",
+    "Ripe fruit orange; buds white",
+    "7"
+   ]
+  ],
+  "6": [
+   [
+    "stalk",
+    "Leaf stalk with a mere rim; fruit longer than wide, 7-12 cm, with a nipple",
+    [
+     "Citrus × limon"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk with narrow but clear wings; blade 5-8 cm, blunt; fruit round, 3-6 cm, thin-skinned",
+    [
+     "Citrus × aurantiifolia"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "shape",
+    "Blade narrow, lance-shaped, small; fruit flattened, with a loose peel",
+    [
+     "Citrus reticulata"
+    ]
+   ],
+   [
+    "shape",
+    "Blade egg-shaped to oblong; fruit round, with a tight peel",
+    [
+     "Citrus × aurantium"
+    ]
+   ]
+  ]
+ }
+}

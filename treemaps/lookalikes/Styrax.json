@@ -1,0 +1,234 @@
+{
+ "genus": "Styrax",
+ "sources": [
+  {
+   "name": "Lobdell, thesis on Styrax, University of Delaware",
+   "url": "https://canr.udel.edu/wp-content/uploads/sites/16/2018/03/Thesis_Final_Matt_Lobdell.pdf"
+  },
+  {
+   "name": "Cretan Flora: Styrax officinalis",
+   "url": "https://www.cretanflora.com/styrax_officinalis_text.html"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Styrax japonicus",
+   "url": "https://plants.ces.ncsu.edu/plants/styrax-japonicus/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Styrax obassia",
+   "url": "https://plants.ces.ncsu.edu/plants/styrax-obassia/"
+  }
+ ],
+ "species": {
+  "Styrax officinalis": {
+   "shape": "Simple, broadly egg-shaped to elliptic, 3-9.5 cm by up to 6.5 cm, base rounded",
+   "edge": "Smooth edge; tip blunt or short",
+   "stalk": "0.5-1 cm",
+   "detail": "Whitish down of star-shaped hairs, dense below",
+   "fruit": "Round, dry, 1-1.4 cm, covered in dense grey-white felt, sitting on the woolly calyx; opens in 3",
+   "flower": "White, fragrant, about 2 cm, with 5-8 narrow lobes; 3-6 in hanging bunches, spring",
+   "bark": "Brown, smooth",
+   "other": "Only wild species: central Italy eastwards to the Near East",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Styrax japonicus": {
+   "shape": "Simple, elliptic to oblong, 3-11 cm by 2-5 cm, pointed, wedge-shaped base",
+   "edge": "Small, distant, shallow teeth towards the tip, some leaves almost smooth",
+   "stalk": "0.4-1 cm",
+   "detail": "Glossy dark green; hairless but for tufts in the vein corners below",
+   "fruit": "Egg-shaped, 0.8-1.5 cm, grey-green, felted, with a sharp tip, hanging",
+   "flower": "White bells, hanging on slender stalks 1.5-3.5 cm long, a few together, below the leaves; May-July",
+   "bark": "Grey-brown, smooth, with orange-brown fissures when old",
+   "other": "Slender, spreading, zigzag twigs",
+   "from": [
+    0,
+    3,
+    4
+   ]
+  },
+  "Styrax obassia": {
+   "shape": "Simple, almost round to broadest above the middle, 7-20 cm, with a sudden short point",
+   "edge": "Small distant teeth above the middle, sometimes three points at the tip",
+   "stalk": "0.6-2 cm; its swollen base hides the bud",
+   "detail": "Deep green above, dense soft down below, arching veins",
+   "fruit": "Egg-shaped, 1.4-2 cm, with pale felt",
+   "flower": "White, about 2 cm, 10-20 along a slender bunch 10-20 cm long, partly hidden by the leaves; May-June",
+   "bark": "Smooth, grey to grey-brown, with shallow orange-brown cracks",
+   "from": [
+    0,
+    3,
+    5
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Styrax officinalis",
+   "b": "Cydonia oblonga",
+   "differences": [
+    [
+     "detail",
+     "star-shaped hairs under a lens",
+     "simple woolly hairs"
+    ],
+    [
+     "fruit",
+     "dry, 1-1.4 cm, grey-white felt",
+     "quince: large, yellow, scented, woolly down that rubs off"
+    ],
+    [
+     "flower",
+     "several, hanging, white, 5-8 narrow lobes",
+     "single, upright, white or pale pink, five round petals"
+    ]
+   ]
+  },
+  {
+   "a": "Styrax officinalis",
+   "b": "Styrax japonicus",
+   "differences": [
+    [
+     "shape",
+     "broad, base rounded",
+     "narrower, base wedge-shaped"
+    ],
+    [
+     "edge",
+     "smooth",
+     "small distant teeth towards the tip"
+    ],
+    [
+     "detail",
+     "whitish felt below",
+     "hairless but for tufts in the vein corners"
+    ],
+    [
+     "fruit",
+     "round",
+     "egg-shaped, pointed"
+    ]
+   ]
+  },
+  {
+   "a": "Styrax japonicus",
+   "b": "Styrax obassia",
+   "differences": [
+    [
+     "shape",
+     "3-11 cm, elliptic",
+     "7-20 cm, almost round"
+    ],
+    [
+     "stalk",
+     "does not hide the bud",
+     "swollen base hides the bud"
+    ],
+    [
+     "detail",
+     "hairless below but for small tufts",
+     "soft down below"
+    ],
+    [
+     "flower",
+     "a few together on long slender stalks",
+     "10-20 along a bunch 10-20 cm long"
+    ]
+   ]
+  },
+  {
+   "a": "Styrax japonicus",
+   "b": "Halesia carolina",
+   "differences": [
+    [
+     "shape",
+     "3-11 cm",
+     "larger, mostly over 8 cm"
+    ],
+    [
+     "detail",
+     "hairless below but for small tufts",
+     "softly hairy below, at least when young"
+    ],
+    [
+     "fruit",
+     "egg-shaped, felted, no wings",
+     "long, with four wings"
+    ],
+    [
+     "flower",
+     "open bells with five deep lobes, among the leaves",
+     "closed bells with four short lobes, before or with the young leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Styrax obassia",
+   "b": "Corylus avellana",
+   "differences": [
+    [
+     "edge",
+     "small distant teeth, only above the middle",
+     "coarse double teeth all round"
+    ],
+    [
+     "stalk",
+     "swollen base hides the bud",
+     "0.6-1.2 cm, stiff gland-tipped hairs, bud visible"
+    ],
+    [
+     "fruit",
+     "egg-shaped, felted, 1.4-2 cm",
+     "nut in a ragged green husk"
+    ],
+    [
+     "flower",
+     "white, in hanging bunches in May-June",
+     "yellow catkins in winter"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "edge",
+    "Leaf edge smooth; underside with whitish felt",
+    [
+     "Styrax officinalis"
+    ]
+   ],
+   [
+    "edge",
+    "Small distant teeth, at least towards the tip; underside green or softly downy",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaf elliptic, 3-11 cm, wedge-shaped base; hairless below but for small tufts",
+    [
+     "Styrax japonicus"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf almost round, 7-20 cm; dense soft down below",
+    [
+     "Styrax obassia"
+    ]
+   ]
+  ]
+ }
+}

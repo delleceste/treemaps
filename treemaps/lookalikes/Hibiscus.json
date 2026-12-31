@@ -1,0 +1,149 @@
+{
+ "genus": "Hibiscus",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Hibiscus syriacus",
+   "url": "https://plants.ces.ncsu.edu/plants/hibiscus-syriacus/"
+  },
+  {
+   "name": "Bailey, Manual of Cultivated Plants (1924)",
+   "url": "https://archive.org/details/manualofcultivat24bail"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Hibiscus mutabilis",
+   "url": "https://plants.ces.ncsu.edu/plants/hibiscus-mutabilis/"
+  }
+ ],
+ "species": {
+  "Hibiscus syriacus": {
+   "shape": "Simple, egg- to diamond-shaped, 5-10 cm, usually with three shallow to deep lobes, wedge-shaped base",
+   "edge": "Coarse teeth, rounded or slightly pointed",
+   "stalk": "0.5-1.5 cm",
+   "detail": "Falls in autumn; hairless but for a few hairs on the veins below; three main veins from the base",
+   "fruit": "Dry capsule, about 2 cm, opens in 5; stays on through winter",
+   "flower": "White, pink, red, violet or blue, often with a dark red eye, 5-10 cm, single or double; July-September",
+   "bark": null,
+   "other": "Young twigs hairy, later bare; upright, much-branched shrub or small tree to 6 m",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Hibiscus mutabilis": {
+   "shape": "Simple, broad, almost round in outline, 10-20 cm, heart-shaped base, 3-5 triangular lobes cut to halfway or less",
+   "edge": "Shallow, round to pointed teeth",
+   "stalk": null,
+   "detail": "Falls in autumn; a few hairs above, dense soft or tawny hairs below",
+   "fruit": "Round, hairy capsule, about 2.5 cm",
+   "flower": "White or pink in the morning, deep red by night, 7-10 cm, outside hairy; late summer to autumn",
+   "bark": null,
+   "other": "Twigs hairy; large shrub or small tree",
+   "from": [
+    2,
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Hibiscus syriacus",
+   "b": "Hibiscus mutabilis",
+   "differences": [
+    [
+     "shape",
+     "5-10 cm, wedge-shaped base",
+     "10-20 cm, heart-shaped base"
+    ],
+    [
+     "detail",
+     "almost hairless",
+     "soft or tawny hairs below"
+    ],
+    [
+     "fruit",
+     "almost 2 cm, short hairs",
+     "about 2.5 cm, hairy"
+    ],
+    [
+     "flower",
+     "keeps its colour",
+     "turns from white or pink to deep red in a day"
+    ]
+   ]
+  },
+  {
+   "a": "Hibiscus syriacus",
+   "b": "Morus alba",
+   "differences": [
+    [
+     "shape",
+     "5-10 cm, wedge-shaped base",
+     "6-18 cm, base rounded to slightly heart-shaped"
+    ],
+    [
+     "stalk",
+     "0.5-1.5 cm",
+     "1-5.5 cm"
+    ],
+    [
+     "fruit",
+     "dry capsule, opens in 5",
+     "juicy, like a small blackberry"
+    ],
+    [
+     "flower",
+     "large and showy, July-September",
+     "tiny, in catkins, spring"
+    ]
+   ]
+  },
+  {
+   "a": "Hibiscus syriacus",
+   "b": "Acer campestre",
+   "differences": [
+    [
+     "shape",
+     "wedge-shaped base, 3 lobes",
+     "heart-shaped base, 5 lobes with rounded tips"
+    ],
+    [
+     "edge",
+     "coarse teeth",
+     "lobes smooth-edged or with a few blunt teeth"
+    ],
+    [
+     "detail",
+     "one by one along the twig",
+     "in facing pairs; milky sap in the leaf stalk"
+    ],
+    [
+     "fruit",
+     "dry capsule",
+     "pairs of wings spread in a straight line"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaf 5-10 cm, wedge-shaped at the base, almost hairless",
+    [
+     "Hibiscus syriacus"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf 10-20 cm, heart-shaped at the base, soft or tawny hairs below",
+    [
+     "Hibiscus mutabilis"
+    ]
+   ]
+  ]
+ }
+}

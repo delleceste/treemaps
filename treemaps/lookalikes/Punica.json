@@ -1,0 +1,129 @@
+{
+ "genus": "Punica",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Flora of New South Wales: Punica granatum",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Punica~granatum"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Punica granatum",
+   "url": "https://plants.ces.ncsu.edu/plants/punica-granatum/"
+  }
+ ],
+ "species": {
+  "Punica granatum": {
+   "shape": "Simple, narrow, oblong to widest above the middle, 2-8 cm long, 0.8-2 cm wide",
+   "edge": "Smooth edge; tip blunt or slightly pointed",
+   "stalk": "Very short",
+   "detail": "Falls in autumn; shiny bright green above, hairless; in facing pairs or in tufts on short side shoots",
+   "fruit": "Pomegranate: round, 6-8 cm, leathery, yellow-brown flushed red, crowned by the dry calyx; many seeds in juicy red pulp",
+   "flower": "Scarlet, about 3 cm, with crumpled petals and a thick, fleshy red calyx; May-June",
+   "bark": "Light brown to grey, smooth",
+   "other": "Twigs angled, often ending in a thorn; some garden forms have double, white or yellow flowers",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Punica granatum",
+   "b": "Myrtus communis",
+   "differences": [
+    [
+     "shape",
+     "blunt or slightly pointed, 2-8 cm",
+     "sharply pointed, 2-5 cm"
+    ],
+    [
+     "detail",
+     "no smell, thin, falls in autumn; often in tufts",
+     "strong scent when crushed, see-through dots, evergreen"
+    ],
+    [
+     "fruit",
+     "6-8 cm, leathery, with a crown",
+     "blue-black berry, about 1 cm"
+    ],
+    [
+     "flower",
+     "scarlet, crumpled petals",
+     "white, with many long stamens"
+    ],
+    [
+     "twig",
+     "often ending in a thorn",
+     "without thorns"
+    ]
+   ]
+  },
+  {
+   "a": "Punica granatum",
+   "b": "Lagerstroemia indica",
+   "differences": [
+    [
+     "shape",
+     "narrow, 2-8 cm",
+     "broader, elliptic to rounded, 2-7 cm"
+    ],
+    [
+     "detail",
+     "shiny; in tufts on short shoots",
+     "in two rows along the twig; red or orange in autumn"
+    ],
+    [
+     "fruit",
+     "large, leathery, with a crown",
+     "small dry capsule, about 1 cm"
+    ],
+    [
+     "flower",
+     "scarlet, single or few",
+     "pink, red, white or purple, in big bunches at the twig ends"
+    ],
+    [
+     "bark",
+     "grey-brown, not peeling in patches",
+     "peels in patches, very smooth, mottled"
+    ]
+   ]
+  },
+  {
+   "a": "Punica granatum",
+   "b": "Ligustrum ovalifolium",
+   "differences": [
+    [
+     "shape",
+     "narrow, 2-8 cm, often in tufts",
+     "elliptic to egg-shaped, 3-6 cm, only in pairs"
+    ],
+    [
+     "detail",
+     "falls in autumn",
+     "many leaves stay in winter"
+    ],
+    [
+     "fruit",
+     "6-8 cm, leathery",
+     "round black berry, 5-7 mm"
+    ],
+    [
+     "flower",
+     "scarlet, 3 cm",
+     "small, cream-white, in dense heads"
+    ],
+    [
+     "twig",
+     "often ending in a thorn",
+     "without thorns"
+    ]
+   ]
+  }
+ ]
+}

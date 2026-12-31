@@ -1,0 +1,104 @@
+{
+ "genus": "Escallonia",
+ "note": "Escallonias in gardens and hedges are often hybrids, with smaller leaves and paler flowers. The large-leaved seaside form, long called Escallonia macrantha, is counted here under Escallonia rubra.",
+ "sources": [
+  {
+   "name": "Flora of New Zealand: Escallonia rubra",
+   "url": "https://nzflora.info/factsheet/Taxon/Escallonia-rubra.html"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Bailey, Manual of Cultivated Plants (1924)",
+   "url": "https://archive.org/details/manualofcultivat24bail"
+  }
+ ],
+ "species": {
+  "Escallonia rubra": {
+   "shape": "Simple, elliptic to broadest above the middle, 2.5-9 cm by 1.5-4.5 cm, pointed or blunt",
+   "edge": "Toothed, often doubly; tapering at the base",
+   "stalk": "Very short",
+   "detail": "Evergreen, glossy dark green above; paler below and dotted with resin glands; sticky and scented of resin",
+   "fruit": "Small top-shaped dry capsule, 3-5 mm, crowned by the dry calyx",
+   "flower": "Red to pink, 1.2-1.8 cm, the petals forming a tube 6-10 mm long, in loose bunches at the twig ends; June onwards",
+   "bark": "Grey, peeling on older branches",
+   "other": "Young twigs sticky, with short hairs and stalked glands. Very common as a hedge near the sea",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Escallonia rubra",
+   "b": "Arbutus unedo",
+   "differences": [
+    [
+     "shape",
+     "2.5-9 cm, broad",
+     "5-11 cm, narrower"
+    ],
+    [
+     "stalk",
+     "very short",
+     "about 1 cm, often reddish"
+    ],
+    [
+     "detail",
+     "sticky, resin smell, glands below",
+     "not sticky, no resin smell"
+    ],
+    [
+     "fruit",
+     "dry capsule, 3-5 mm",
+     "round, warty, 1.5-2 cm, yellow, then red"
+    ],
+    [
+     "flower",
+     "red to pink, summer",
+     "white to pink, urn-shaped, hanging, autumn"
+    ]
+   ]
+  },
+  {
+   "a": "Escallonia rubra",
+   "b": "Euonymus japonicus",
+   "differences": [
+    [
+     "shape",
+     "one by one along the twig",
+     "in facing pairs"
+    ],
+    [
+     "stalk",
+     "very short",
+     "6-12 mm"
+    ],
+    [
+     "detail",
+     "sticky, resin dots below",
+     "not sticky, no dots"
+    ],
+    [
+     "fruit",
+     "dry brown capsule, 3-5 mm",
+     "pinkish, 8 mm, opens to show orange seeds"
+    ],
+    [
+     "flower",
+     "red to pink tubes",
+     "greenish white, four petals"
+    ],
+    [
+     "twig",
+     "hairy, sticky",
+     "green, hairless"
+    ]
+   ]
+  }
+ ]
+}

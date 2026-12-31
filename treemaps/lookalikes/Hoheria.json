@@ -1,0 +1,106 @@
+{
+ "genus": "Hoheria",
+ "note": "Hoherias cross easily in gardens. Hoheria sexstylosa, also planted, has narrower leaves with finer teeth than Hoheria populnea and usually 6 instead of 5 winged parts in the fruit.",
+ "sources": [
+  {
+   "name": "New Zealand Plant Conservation Network: Hoheria populnea",
+   "url": "https://www.nzpcn.org.nz/flora/species/hoheria-populnea/"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "New Zealand Plant Conservation Network: Hoheria glabrata",
+   "url": "https://www.nzpcn.org.nz/flora/species/hoheria-glabrata/"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Hoheria populnea": {
+   "shape": "Simple, broadly egg-shaped to elliptic, 7-14 cm by 4-6 cm, long-pointed",
+   "edge": "Large, sharp, uneven teeth",
+   "stalk": "Up to 2 cm",
+   "detail": "Evergreen, leathery, glossy; often purple below or with darker veins",
+   "fruit": "Dry, splitting into about 5 winged parts",
+   "flower": "White, 2-2.5 cm, in many clusters in the leaf angles, late summer to autumn",
+   "bark": "Dark grey-brown, tough and stringy",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Hoheria glabrata": {
+   "shape": "Simple, egg-shaped to elliptic, 5-18 cm by 2.5-8 cm, long-pointed, heart-shaped base",
+   "edge": "Blunt, often double teeth; young plants with deep lobes",
+   "stalk": "2.5-8.5 cm, slender",
+   "detail": "Falls in autumn; thin, sparse star-shaped hairs or almost bare",
+   "fruit": "Flattened, dry, splitting into 10-15 parts with narrow wings or none",
+   "flower": "White, 2.5-4 cm, cup-shaped, 1-5 on slender stalks; June-July",
+   "bark": null,
+   "from": [
+    2,
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Hoheria populnea",
+   "b": "Hoheria glabrata",
+   "differences": [
+    [
+     "shape",
+     "base rounded to wedge-shaped",
+     "base heart-shaped"
+    ],
+    [
+     "edge",
+     "sharp, large teeth",
+     "blunt, often double teeth"
+    ],
+    [
+     "stalk",
+     "up to 2 cm",
+     "2.5-8.5 cm"
+    ],
+    [
+     "detail",
+     "evergreen, leathery, glossy",
+     "thin, falls in autumn"
+    ],
+    [
+     "fruit",
+     "about 5 clearly winged parts",
+     "10-15 parts, wings narrow or missing"
+    ],
+    [
+     "flower",
+     "late summer to autumn",
+     "June-July"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "stalk",
+    "Leaf stalk up to 2 cm; leaf leathery, evergreen, with sharp teeth",
+    [
+     "Hoheria populnea"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk 2.5 cm or more; leaf thin, falling in autumn, with blunt teeth and a heart-shaped base",
+    [
+     "Hoheria glabrata"
+    ]
+   ]
+  ]
+ }
+}

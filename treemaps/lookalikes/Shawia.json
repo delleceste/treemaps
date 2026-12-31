@@ -1,0 +1,326 @@
+{
+ "genus": "Shawia",
+ "note": "Long known as Olearia, the daisy bushes, and still sold under that name. Shawia × macrodonta is a natural hybrid of two New Zealand species, and planted ones vary. Several other daisy bushes are grown in mild coastal gardens.",
+ "sources": [
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "New Zealand Plant Conservation Network: Olearia traversiorum",
+   "url": "https://www.nzpcn.org.nz/flora/species/olearia-traversiorum/"
+  },
+  {
+   "name": "Flora of New Zealand: Olearia traversii",
+   "url": "https://floraseries.landcareresearch.co.nz/taxa/2d9152ba-8c6b-4d09-aa79-192c4cb1cfae"
+  },
+  {
+   "name": "New Zealand Plant Conservation Network: Olearia paniculata",
+   "url": "https://www.nzpcn.org.nz/flora/species/olearia-paniculata/"
+  },
+  {
+   "name": "Flora of New Zealand: Olearia avicenniifolia",
+   "url": "https://floraseries.landcareresearch.co.nz/taxa/48614ed6-f755-478d-a356-f7319b0d5b3f"
+  },
+  {
+   "name": "New Zealand Plant Conservation Network: Olearia avicenniifolia",
+   "url": "https://www.nzpcn.org.nz/flora/species/olearia-avicenniifolia/"
+  }
+ ],
+ "species": {
+  "Shawia × macrodonta": {
+   "shape": "Simple, egg-shaped to narrow oval, 5-13 cm by 2.5-5 cm, pointed, base rounded or tapering",
+   "edge": "Wavy, with coarse, sharp, holly-like teeth and rounded bays between them",
+   "stalk": "About 1-2 cm",
+   "detail": "One by one; evergreen, stiff, glossy dark green above, close silvery-white felt below; musky smell when crushed",
+   "fruit": "Small seeds with a tuft of hairs",
+   "flower": "Daisies about 1 cm across, ten or more white rays, few reddish or yellow centre flowers, in clusters 8-15 cm wide; early summer",
+   "bark": "Peels in long strips",
+   "other": "Young twigs angled, downy",
+   "from": [
+    0
+   ]
+  },
+  "Shawia traversiorum": {
+   "shape": "Simple, broadly elliptic to egg-shaped, 1.5-8 cm by 1-4.5 cm, blunt or with a tiny point",
+   "edge": "Smooth, flat edge",
+   "stalk": "0.5-1 cm, felted",
+   "detail": "In facing pairs; evergreen, glossy dark green above with a raised midrib, dense silky off-white felt below",
+   "fruit": "Small seeds with a tuft of hairs",
+   "flower": "Small cream to brownish heads, 6-7 mm, without rays, in bunches in the leaf angles; early summer",
+   "bark": "Pale grey, fibrous, deeply cracked on old trunks",
+   "other": "Twigs four-angled, silky-felted; can grow to a real tree",
+   "from": [
+    1,
+    2
+   ]
+  },
+  "Shawia paniculata": {
+   "shape": "Simple, oval to oblong, 3-10 cm by 2-4 cm, blunt",
+   "edge": "Smooth but very wavy edge",
+   "stalk": null,
+   "detail": "One by one; evergreen, yellowish to mid green above, white felt below",
+   "fruit": "Small seeds with a tuft of hairs",
+   "flower": "Small cream heads, scented, without rays, in clusters in the leaf angles; autumn",
+   "bark": null,
+   "other": "Twigs reddish, grooved and angled. Used for seaside hedges",
+   "from": [
+    3
+   ]
+  },
+  "Shawia avicenniifolia": {
+   "shape": "Simple, elliptic to oblong lance-shaped, 5-10 cm by 3-5 cm, pointed at both ends",
+   "edge": "Smooth, flat edge",
+   "stalk": "Up to 5 mm",
+   "detail": "One by one; evergreen, leathery, hairless above when grown, dense pressed white to buff felt below",
+   "fruit": "Small seeds with a tuft of hairs",
+   "flower": "Many small heads, 6 mm, 2-3 flowers each, with at most 2 white rays, in long-stalked clusters; late summer",
+   "bark": null,
+   "other": "Twigs angled, white-felted",
+   "from": [
+    4,
+    5
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Shawia × macrodonta",
+   "b": "Ilex aquifolium",
+   "differences": [
+    [
+     "shape",
+     "5-13 cm, narrower",
+     "5-8 cm, broad oval"
+    ],
+    [
+     "edge",
+     "many even teeth, all in one plane or a little wavy",
+     "few large spines pointing up and down; smooth on old trees"
+    ],
+    [
+     "detail",
+     "silvery-white felt below, musky smell",
+     "green and hairless below, no smell"
+    ],
+    [
+     "fruit",
+     "dry seeds with hairs",
+     "shiny red berries"
+    ],
+    [
+     "flower",
+     "daisies, white, in big clusters",
+     "small, white, four petals"
+    ],
+    [
+     "bark",
+     "peels in strips",
+     "smooth, grey"
+    ]
+   ]
+  },
+  {
+   "a": "Shawia × macrodonta",
+   "b": "Quercus ilex",
+   "differences": [
+    [
+     "edge",
+     "sharp teeth on all leaves",
+     "spiny teeth only on young trees and low shoots, otherwise smooth"
+    ],
+    [
+     "detail",
+     "silvery-white felt below, musky smell",
+     "grey to tawny felt below, no smell"
+    ],
+    [
+     "fruit",
+     "dry seeds with hairs",
+     "acorn"
+    ],
+    [
+     "flower",
+     "white daisies",
+     "yellow hanging catkins"
+    ],
+    [
+     "bark",
+     "peels in long strips",
+     "grey-black, small square plates"
+    ]
+   ]
+  },
+  {
+   "a": "Shawia paniculata",
+   "b": "Pittosporum tenuifolium",
+   "differences": [
+    [
+     "detail",
+     "white felt below",
+     "green and hairless below"
+    ],
+    [
+     "fruit",
+     "dry seeds with hairs",
+     "woody capsule, 1.2 cm, sticky black seeds"
+    ],
+    [
+     "flower",
+     "small cream heads in clusters, autumn",
+     "dark purple, single, spring"
+    ],
+    [
+     "twig",
+     "reddish, grooved, angled",
+     "almost black, round"
+    ]
+   ]
+  },
+  {
+   "a": "Shawia traversiorum",
+   "b": "Shawia avicenniifolia",
+   "differences": [
+    [
+     "shape",
+     "in facing pairs, blunt",
+     "one by one, pointed at both ends"
+    ],
+    [
+     "stalk",
+     "0.5-1 cm",
+     "up to 5 mm"
+    ],
+    [
+     "flower",
+     "no rays, early summer",
+     "often 1-2 white rays, late summer"
+    ],
+    [
+     "twig",
+     "four-angled",
+     "angled, white-felted"
+    ]
+   ]
+  },
+  {
+   "a": "Shawia traversiorum",
+   "b": "Shawia paniculata",
+   "differences": [
+    [
+     "shape",
+     "in facing pairs",
+     "one by one"
+    ],
+    [
+     "edge",
+     "flat",
+     "very wavy"
+    ],
+    [
+     "flower",
+     "early summer",
+     "autumn"
+    ]
+   ]
+  },
+  {
+   "a": "Shawia paniculata",
+   "b": "Shawia avicenniifolia",
+   "differences": [
+    [
+     "shape",
+     "oval, blunt",
+     "pointed at both ends"
+    ],
+    [
+     "edge",
+     "very wavy",
+     "flat"
+    ],
+    [
+     "flower",
+     "no rays, autumn",
+     "often 1-2 white rays, late summer"
+    ],
+    [
+     "twig",
+     "reddish, grooved",
+     "white-felted"
+    ]
+   ]
+  },
+  {
+   "a": "Shawia traversiorum",
+   "b": "Feijoa sellowiana",
+   "differences": [
+    [
+     "shape",
+     "1.5-8 cm",
+     "3-7 cm"
+    ],
+    [
+     "fruit",
+     "dry seeds with hairs",
+     "green, egg-shaped, 3-8 cm, scented"
+    ],
+    [
+     "flower",
+     "tiny heads in bunches",
+     "large, white and pink fleshy petals, many crimson stamens"
+    ],
+    [
+     "twig",
+     "four-angled",
+     "round"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "edge",
+    "Leaf edge with coarse, sharp, holly-like teeth",
+    [
+     "Shawia × macrodonta"
+    ]
+   ],
+   [
+    "edge",
+    "Leaf edge without teeth",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves in facing pairs",
+    [
+     "Shawia traversiorum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves one by one along the twig",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "edge",
+    "Leaf edge very wavy; tip blunt; twigs reddish, grooved",
+    [
+     "Shawia paniculata"
+    ]
+   ],
+   [
+    "edge",
+    "Leaf edge flat; leaf pointed at both ends; twigs white-felted",
+    [
+     "Shawia avicenniifolia"
+    ]
+   ]
+  ]
+ }
+}

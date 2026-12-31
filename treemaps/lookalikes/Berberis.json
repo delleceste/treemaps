@@ -1,0 +1,88 @@
+{
+ "genus": "Berberis",
+ "sources": [
+  {
+   "name": "New Zealand Plant Conservation Network: Berberis glaucocarpa",
+   "url": "https://www.nzpcn.org.nz/flora/species/berberis-glaucocarpa/"
+  }
+ ],
+ "species": {
+  "Berberis glaucocarpa": {
+   "shape": "Simple, widest above the middle, narrowing to the stalk, up to 7.5 cm by 2.5 cm, very variable on one plant",
+   "edge": "A few spiny teeth, or smooth",
+   "stalk": "Up to 5 mm",
+   "detail": "In tufts above the thorns; shiny green above; evergreen or losing part of the leaves in winter",
+   "fruit": "Berry, 7-12 mm, reddish black with a thick white-blue bloom, in hanging bunches; dark red juice",
+   "flower": "Yellow, sometimes flushed red, in bunches up to 6 cm long; late spring",
+   "bark": null,
+   "other": "Thorns single or in threes, up to 2.3 cm; the wood is yellow inside; shrub to 7 m",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Berberis glaucocarpa",
+   "b": "Ilex aquifolium",
+   "differences": [
+    [
+     "shape",
+     "in tufts, narrowing to the stalk, up to 2.5 cm wide",
+     "single, oval, 2.5-5 cm wide"
+    ],
+    [
+     "edge",
+     "small spines, flat",
+     "large spines, edge strongly wavy; smooth on old trees"
+    ],
+    [
+     "detail",
+     "thin to leathery",
+     "thick and stiff"
+    ],
+    [
+     "fruit",
+     "reddish black with a bloom",
+     "shiny red"
+    ],
+    [
+     "flower",
+     "yellow",
+     "white"
+    ],
+    [
+     "twig",
+     "thorns, often in threes",
+     "no thorns"
+    ]
+   ]
+  },
+  {
+   "a": "Berberis glaucocarpa",
+   "b": "Crataegus monogyna",
+   "differences": [
+    [
+     "shape",
+     "not lobed, in tufts",
+     "deeply lobed"
+    ],
+    [
+     "fruit",
+     "blackish with a bloom, in hanging bunches",
+     "red, 6-10 mm"
+    ],
+    [
+     "flower",
+     "yellow, in hanging bunches",
+     "white, in flat clusters"
+    ],
+    [
+     "twig",
+     "thorns often in threes, wood yellow inside",
+     "single woody thorns"
+    ]
+   ]
+  }
+ ]
+}

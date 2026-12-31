@@ -1,0 +1,145 @@
+{
+ "genus": "Nerium",
+ "sources": [
+  {
+   "name": "Flora of New South Wales: Nerium oleander",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Nerium~oleander"
+  },
+  {
+   "name": "Bailey, Manual of Cultivated Plants (1924)",
+   "url": "https://archive.org/details/manualofcultivat24bail"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Nerium oleander",
+   "url": "https://plants.ces.ncsu.edu/plants/nerium-oleander/"
+  }
+ ],
+ "species": {
+  "Nerium oleander": {
+   "shape": "Simple, narrow, lance-shaped, 6-20 cm by 1-3 cm, tapering at both ends",
+   "edge": "Smooth edge, sharp tip",
+   "stalk": "Short",
+   "detail": "In rings of three, seldom in twos or fours; stiff, leathery, evergreen; dark green above, paler below; strong midrib with more than 30 straight side veins on each side",
+   "fruit": "Two narrow pods, 8-15 cm long, 0.5-1 cm thick, red-brown; seeds with a tuft of hairs",
+   "flower": "Pink, red, white, also yellowish, 3-5 cm or more across, with a fringed throat, in bunches, all summer",
+   "bark": "Smooth, later furrowed",
+   "other": "Many stems from the ground; sap mostly clear, not milky. All parts are very poisonous",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Nerium oleander",
+   "b": "Cascabela thevetia",
+   "differences": [
+    [
+     "shape",
+     "1-3 cm wide",
+     "very narrow, up to about 1 cm wide"
+    ],
+    [
+     "stalk",
+     "short but clear",
+     "almost none"
+    ],
+    [
+     "detail",
+     "in rings of three, dull, many straight side veins",
+     "one by one all around the twig, shiny, only the midrib shows; much milky sap"
+    ],
+    [
+     "fruit",
+     "two long narrow pods",
+     "broad, three-cornered, fleshy, 2.5 cm or more, green, then black"
+    ],
+    [
+     "flower",
+     "pink, red or white, opening flat, with a fringe",
+     "yellow to apricot, funnel-shaped, not opening flat, 5-8 cm long"
+    ]
+   ]
+  },
+  {
+   "a": "Nerium oleander",
+   "b": "Salix alba",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "fine even teeth"
+    ],
+    [
+     "detail",
+     "stiff, evergreen, in rings of three, hairless",
+     "soft, falls in autumn, one by one, silver silky hairs"
+    ],
+    [
+     "fruit",
+     "pods 8-15 cm",
+     "small capsules in catkins, cottony seeds"
+    ],
+    [
+     "flower",
+     "large, pink, red or white",
+     "catkins"
+    ]
+   ]
+  },
+  {
+   "a": "Nerium oleander",
+   "b": "Eucalyptus camaldulensis",
+   "differences": [
+    [
+     "detail",
+     "in rings of three, dark green, no scent",
+     "one by one, hanging, grey-green, eucalyptus smell when crushed"
+    ],
+    [
+     "fruit",
+     "long pods",
+     "small hard woody cups, under 1 cm"
+    ],
+    [
+     "flower",
+     "large, coloured",
+     "small, white, brush-like"
+    ],
+    [
+     "bark",
+     "dark, on thin stems",
+     "smooth, white and grey, peeling in patches"
+    ]
+   ]
+  },
+  {
+   "a": "Nerium oleander",
+   "b": "Vitex agnus-castus",
+   "differences": [
+    [
+     "shape",
+     "a single blade",
+     "5-7 narrow leaflets spread like a hand"
+    ],
+    [
+     "detail",
+     "evergreen, stiff, hairless",
+     "falls in autumn; grey felt below; pepper-like smell"
+    ],
+    [
+     "fruit",
+     "pods 8-15 cm",
+     "round, 3-4 mm, peppery"
+    ],
+    [
+     "flower",
+     "large, pink, red or white, in loose bunches",
+     "tiny, lilac, in long narrow spikes"
+    ]
+   ]
+  }
+ ]
+}

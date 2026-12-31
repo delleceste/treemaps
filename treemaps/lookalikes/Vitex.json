@@ -1,0 +1,88 @@
+{
+ "genus": "Vitex",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Vitex agnus castus",
+   "url": "https://plants.ces.ncsu.edu/plants/vitex-agnus-castus/"
+  }
+ ],
+ "species": {
+  "Vitex agnus-castus": {
+   "shape": "Compound, like a hand: 5-7 (to 9) narrow, lance-shaped leaflets, 5-10 cm long, all from one point",
+   "edge": "Smooth edge or a few coarse teeth",
+   "stalk": "1.5-5 cm; leaflets with short stalks",
+   "detail": "In facing pairs; falls in autumn; grey-green above, grey felt below; strong peppery smell",
+   "fruit": "Round, 3-4 mm, dry, peppery",
+   "flower": "Small, lilac to pale violet, also white or pink, scented, in dense spikes 10-18 cm long at the twig ends; June-September",
+   "bark": "Grey, smooth, later furrowed",
+   "other": "Young twigs four-angled, grey-felted; grows on stream beds and near the sea",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Vitex agnus-castus",
+   "b": "Buddleja alternifolia",
+   "differences": [
+    [
+     "shape",
+     "5-7 leaflets spread like a hand",
+     "a single narrow blade"
+    ],
+    [
+     "detail",
+     "in facing pairs, strong peppery smell",
+     "one by one, no strong smell"
+    ],
+    [
+     "flower",
+     "spikes at the twig ends, from June",
+     "round clusters all along last year's hanging branches, June"
+    ],
+    [
+     "habit",
+     "upright branches",
+     "long, arching, hanging branches"
+    ]
+   ]
+  },
+  {
+   "a": "Vitex agnus-castus",
+   "b": "Aesculus hippocastanum",
+   "differences": [
+    [
+     "shape",
+     "narrow leaflets, 5-10 cm",
+     "very large leaflets, 10-25 cm, broadest near the tip"
+    ],
+    [
+     "edge",
+     "smooth or a few teeth",
+     "double teeth all round"
+    ],
+    [
+     "detail",
+     "grey felt below, peppery smell",
+     "green below, no smell"
+    ],
+    [
+     "fruit",
+     "3-4 mm",
+     "large, green, spiny, with shiny brown seeds"
+    ],
+    [
+     "flower",
+     "small, lilac, summer",
+     "white with yellow or red spots, May"
+    ]
+   ]
+  }
+ ]
+}

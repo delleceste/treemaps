@@ -1,0 +1,187 @@
+{
+ "genus": "Buddleja",
+ "note": "The common butterfly bush, Buddleja davidii, is counted as a shrub and is not in this guide: it has long, narrow, toothed leaves in facing pairs, white-felted below, and long, dense, lilac to purple flower spikes at the twig ends in summer.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Buddleja globosa",
+   "url": "https://plants.ces.ncsu.edu/plants/buddleja-globosa/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Buddleja alternifolia",
+   "url": "https://plants.ces.ncsu.edu/plants/buddleja-alternifolia/"
+  },
+  {
+   "name": "Flora of New Zealand: Buddleja madagascariensis",
+   "url": "https://nzflora.info/factsheet/Taxon/Buddleja-madagascariensis.html"
+  }
+ ],
+ "species": {
+  "Buddleja globosa": {
+   "shape": "Simple, lance-shaped to narrow egg-shaped, 8-20 cm, about a quarter as wide, long-pointed",
+   "edge": "Round, low teeth",
+   "stalk": "Very short, up to about 1 cm",
+   "detail": "In facing pairs, partly evergreen; dark green, wrinkled and hairless above, tawny to yellowish felt below",
+   "fruit": "Small capsules in round heads",
+   "flower": "Bright orange-yellow, scented, in stalked balls 2 cm across, 8-10 of them at each twig end; June",
+   "bark": "Grey, cracked",
+   "other": "Young twigs angled, with tawny felt",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Buddleja alternifolia": {
+   "shape": "Simple, narrow, lance-shaped, 3-10 cm",
+   "edge": "Smooth edge",
+   "stalk": "0.5-2 cm",
+   "detail": "One by one along the twig; falls in autumn; dull dark green above, grey-white scurfy felt below",
+   "fruit": "Small smooth capsules, 4 mm",
+   "flower": "Bright lilac-purple, scented, in round clusters 1-2 cm wide all along last year's branches; June",
+   "bark": "Smooth, brown",
+   "other": "Long, arching, hanging branches",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Buddleja madagascariensis": {
+   "shape": "Simple, lance-shaped to narrow egg-shaped, 6-14 cm by 1.7-5.5 cm, pointed, base rounded",
+   "edge": "Smooth, or with very low round teeth on strong shoots",
+   "stalk": "1-2.5 cm",
+   "detail": "In facing pairs, evergreen; soon hairless above, white to pale brownish felt below",
+   "fruit": null,
+   "flower": "Pale yellow, turning orange, scented, in narrow bunches up to 25 cm long",
+   "bark": null,
+   "other": "Sprawling or climbing shrub to 5 m",
+   "from": [
+    4
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Buddleja alternifolia",
+   "b": "Salix viminalis",
+   "differences": [
+    [
+     "shape",
+     "3-10 cm",
+     "7-20 cm, very narrow"
+    ],
+    [
+     "edge",
+     "flat",
+     "rolled under"
+    ],
+    [
+     "detail",
+     "grey-white scurfy felt below",
+     "underside shining silver with silky hairs"
+    ],
+    [
+     "flower",
+     "lilac clusters along the branches, June",
+     "catkins before the leaves, February-April"
+    ]
+   ]
+  },
+  {
+   "a": "Buddleja alternifolia",
+   "b": "Elaeagnus angustifolia",
+   "differences": [
+    [
+     "stalk",
+     "0.5-2 cm, not silvery",
+     "5-8 mm, silvery"
+    ],
+    [
+     "detail",
+     "grey-white felt below",
+     "silvery scales below and on the twigs"
+    ],
+    [
+     "fruit",
+     "dry capsules, 4 mm",
+     "oval, 1-2 cm, yellowish, mealy"
+    ],
+    [
+     "flower",
+     "lilac, in round clusters",
+     "yellow inside, silvery outside, 1-3 together"
+    ]
+   ]
+  },
+  {
+   "a": "Buddleja globosa",
+   "b": "Buddleja madagascariensis",
+   "differences": [
+    [
+     "shape",
+     "8-20 cm, narrowed to the stalk",
+     "6-14 cm, base rounded"
+    ],
+    [
+     "edge",
+     "round, low teeth",
+     "smooth or nearly so"
+    ],
+    [
+     "stalk",
+     "very short, up to about 1 cm",
+     "1-2.5 cm"
+    ],
+    [
+     "detail",
+     "wrinkled above; tawny felt below",
+     "white to pale brownish felt below"
+    ],
+    [
+     "flower",
+     "in stalked balls",
+     "in long narrow bunches"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves one by one along hanging branches, 3-10 cm; edge smooth",
+    [
+     "Buddleja alternifolia"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves in facing pairs",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Leaf edge with round, low teeth; tawny felt below; leaf stalk very short; flowers in balls",
+    [
+     "Buddleja globosa"
+    ]
+   ],
+   [
+    "edge",
+    "Leaf edge smooth or nearly so; white to pale brownish felt below; leaf stalk 1-2.5 cm; flowers in long bunches",
+    [
+     "Buddleja madagascariensis"
+    ]
+   ]
+  ]
+ }
+}

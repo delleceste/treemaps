@@ -1,0 +1,88 @@
+{
+ "genus": "Myrsine",
+ "sources": [
+  {
+   "name": "Useful Trees and Shrubs for Kenya: Myrsine africana",
+   "url": "https://apps.worldagroforestry.org/usefultrees/pdflib/Myrsine_africana_KEN.pdf"
+  }
+ ],
+ "species": {
+  "Myrsine africana": {
+   "shape": "Simple, small, almost round to narrow oval, 0.5-2 cm, tip often notched, base wedge-shaped",
+   "edge": "Tiny sharp teeth, often only near the tip",
+   "stalk": "Almost none",
+   "detail": "One by one, crowded along the twig; evergreen, leathery, shiny green; young leaves reddish",
+   "fruit": "Round, about 5 mm, pink to purple, one seed, close to the twig; female plants only",
+   "flower": "About 3 mm, greenish white to pink, with purple anthers, in tufts in the leaf angles",
+   "bark": "Red-brown, rough",
+   "other": "Young twigs densely hairy. Shrub, rarely a small tree to 5 m; wild on the Azores",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Myrsine africana",
+   "b": "Buxus sempervirens",
+   "differences": [
+    [
+     "shape",
+     "one by one along the twig",
+     "in facing pairs"
+    ],
+    [
+     "edge",
+     "tiny sharp teeth near the tip",
+     "smooth"
+    ],
+    [
+     "detail",
+     "same green on both sides; young leaves reddish",
+     "dark above, yellowish green below; peculiar smell"
+    ],
+    [
+     "fruit",
+     "round, pink to purple, 5 mm",
+     "dry capsule with three horns"
+    ],
+    [
+     "flower",
+     "greenish to pink, purple anthers",
+     "yellowish tufts"
+    ]
+   ]
+  },
+  {
+   "a": "Myrsine africana",
+   "b": "Myrtus communis",
+   "differences": [
+    [
+     "shape",
+     "0.5-2 cm, tip often notched, one by one",
+     "2-5 cm, sharply pointed, in facing pairs"
+    ],
+    [
+     "edge",
+     "tiny teeth near the tip",
+     "smooth"
+    ],
+    [
+     "detail",
+     "no scent",
+     "strong scent when crushed"
+    ],
+    [
+     "fruit",
+     "5 mm, pink to purple, against the twig",
+     "about 1 cm, blue-black, on a stalk"
+    ],
+    [
+     "flower",
+     "3 mm",
+     "2-3 cm, white, many stamens"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "genus": "Myrica",
+ "sources": [],
+ "species": {
+  "Myrica faya": {
+   "shape": "Simple, narrow, widest above the middle, 4-11 cm by 1-3 cm, tapering into the stalk, blunt or short-pointed",
+   "edge": "Smooth or with a few blunt teeth, edge slightly rolled under",
+   "stalk": "Short",
+   "detail": "Evergreen, dark green, shiny above, one by one along the twig, crowded at its end; scented when crushed",
+   "fruit": "Like a small rough blackberry, about 5 mm, dark red to black, close to the twig",
+   "flower": "Tiny, in short catkins among the leaves; male and female mostly on different trees; spring",
+   "bark": "Grey-brown, rough on old trunks",
+   "other": "Wild on the Azores, Madeira and the Canary Islands, often with tree heath",
+   "from": []
+  }
+ },
+ "similar": [
+  {
+   "a": "Myrica faya",
+   "b": "Laurus azorica",
+   "differences": [
+    [
+     "shape",
+     "narrow, 1-3 cm wide, widest above the middle",
+     "broad, up to 8 cm wide, widest at or below the middle"
+    ],
+    [
+     "edge",
+     "often a few blunt teeth",
+     "smooth"
+    ],
+    [
+     "detail",
+     "hairless or almost so",
+     "young leaves and twigs brown-hairy below; spicy smell"
+    ],
+    [
+     "fruit",
+     "rough, 5 mm, like a small blackberry",
+     "smooth, egg-shaped, black, over 1 cm"
+    ],
+    [
+     "flower",
+     "catkins",
+     "small yellowish flowers in round clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Myrica faya",
+   "b": "Persea indica",
+   "differences": [
+    [
+     "shape",
+     "4-11 cm",
+     "10-20 cm"
+    ],
+    [
+     "edge",
+     "often a few blunt teeth",
+     "smooth"
+    ],
+    [
+     "detail",
+     "old leaves without bright red",
+     "old leaves turn red-orange"
+    ],
+    [
+     "fruit",
+     "rough, 5 mm",
+     "smooth, egg-shaped, about 2 cm, blue-black"
+    ]
+   ]
+  },
+  {
+   "a": "Myrica faya",
+   "b": "Picconia excelsa",
+   "differences": [
+    [
+     "shape",
+     "one by one along the twig",
+     "in facing pairs"
+    ],
+    [
+     "fruit",
+     "rough, 5 mm, dark red to black",
+     "like a small olive, 1-2 cm"
+    ],
+    [
+     "flower",
+     "catkins",
+     "small, white, four petals"
+    ],
+    [
+     "bark",
+     "grey-brown",
+     "pale, whitish grey"
+    ]
+   ]
+  },
+  {
+   "a": "Myrica faya",
+   "b": "Ilex canariensis",
+   "differences": [
+    [
+     "shape",
+     "widest above the middle, tapering into the stalk",
+     "egg-shaped, widest below the middle"
+    ],
+    [
+     "edge",
+     "a few blunt teeth or none",
+     "smooth, or with a few spines on young plants"
+    ],
+    [
+     "fruit",
+     "rough, dark red to black",
+     "smooth, shiny red"
+    ],
+    [
+     "flower",
+     "catkins",
+     "small, white, four petals"
+    ]
+   ]
+  }
+ ]
+}

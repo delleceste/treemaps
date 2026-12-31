@@ -1,0 +1,145 @@
+{
+ "genus": "Griselinia",
+ "sources": [
+  {
+   "name": "New Zealand Plant Conservation Network: Griselinia littoralis",
+   "url": "https://www.nzpcn.org.nz/flora/species/griselinia-littoralis/"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  }
+ ],
+ "species": {
+  "Griselinia littoralis": {
+   "shape": "Simple, oval to egg-shaped, 3-10 cm by 2-5 cm, blunt or rounded tip",
+   "edge": "Smooth edge",
+   "stalk": "About 1-2 cm, yellowish",
+   "detail": "Evergreen, thick, leathery, shiny apple-green to yellowish green, hairless; the two sides of the base slightly unequal; veins hardly visible",
+   "fruit": "Dark purple, egg-shaped, 6-7 mm, with a small ring at the tip; only on female trees",
+   "flower": "Tiny, yellowish green, in bunches of 2.5-5 cm in the leaf angles; May",
+   "bark": "Dark, rough",
+   "other": "Twigs yellowish green, hairless",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Griselinia littoralis",
+   "b": "Euonymus japonicus",
+   "differences": [
+    [
+     "shape",
+     "one by one along the twig, 3-10 cm",
+     "in facing pairs, 3-10 cm"
+    ],
+    [
+     "edge",
+     "smooth",
+     "blunt teeth"
+    ],
+    [
+     "detail",
+     "apple-green to yellowish, base unequal",
+     "dark green, base equal"
+    ],
+    [
+     "fruit",
+     "dark purple berry",
+     "pinkish capsule that opens to show orange seeds"
+    ]
+   ]
+  },
+  {
+   "a": "Griselinia littoralis",
+   "b": "Prunus laurocerasus",
+   "differences": [
+    [
+     "shape",
+     "oval, blunt, 3-10 cm",
+     "oblong, pointed, 5-15 cm or more"
+    ],
+    [
+     "edge",
+     "quite smooth",
+     "often a few shallow teeth"
+    ],
+    [
+     "detail",
+     "no smell; no glands",
+     "bitter almond smell when crushed; flat round glands below near the stalk"
+    ],
+    [
+     "fruit",
+     "dark purple, 6-7 mm, seldom seen",
+     "black-purple, 0.8-1.2 cm, in upright spikes"
+    ],
+    [
+     "flower",
+     "tiny, yellowish green",
+     "white, in upright spikes"
+    ]
+   ]
+  },
+  {
+   "a": "Griselinia littoralis",
+   "b": "Coprosma repens",
+   "differences": [
+    [
+     "shape",
+     "one by one along the twig",
+     "in facing pairs"
+    ],
+    [
+     "stalk",
+     "without flaps between the leaves",
+     "small three-cornered flaps between each pair of leaf stalks"
+    ],
+    [
+     "detail",
+     "shiny, no pits below",
+     "very shiny, as if varnished; small pits below in the vein corners"
+    ],
+    [
+     "fruit",
+     "dark purple",
+     "orange to orange-red"
+    ]
+   ]
+  },
+  {
+   "a": "Griselinia littoralis",
+   "b": "Ligustrum ovalifolium",
+   "differences": [
+    [
+     "shape",
+     "one by one along the twig, blunt",
+     "in facing pairs, pointed, 3-6 cm"
+    ],
+    [
+     "stalk",
+     "1-2 cm",
+     "3-4 mm"
+    ],
+    [
+     "detail",
+     "thick, apple-green, always green",
+     "thinner, loses part of its leaves in winter"
+    ],
+    [
+     "fruit",
+     "dark purple, seldom seen",
+     "shiny black, 5-7 mm"
+    ],
+    [
+     "flower",
+     "tiny, yellowish green, May",
+     "cream-white, dense heads, July"
+    ]
+   ]
+  }
+ ]
+}

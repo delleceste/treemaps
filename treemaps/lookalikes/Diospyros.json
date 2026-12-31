@@ -1,0 +1,257 @@
+{
+ "genus": "Diospyros",
+ "note": "The first three drop their leaves and are easily told by fruit and bark; without fruit, kaki and date-plum can be hard to tell apart, and kaki is often grafted on the date-plum. Diospyros multiflora is a tropical tree of the Philippines: records in Europe are probably mistakes.",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Bailey, Manual of Cultivated Plants (1924)",
+   "url": "https://archive.org/details/manualofcultivat24bail"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Diospyros kaki",
+   "url": "https://plants.ces.ncsu.edu/plants/diospyros-kaki/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Diospyros virginiana",
+   "url": "https://plants.ces.ncsu.edu/plants/diospyros-virginiana/"
+  },
+  {
+   "name": "Hiern, A Monograph of Ebenaceae",
+   "url": "https://archive.org/details/monographofebena00hierrich"
+  }
+ ],
+ "species": {
+  "Diospyros lotus": {
+   "shape": "Simple, elliptic to oblong, 6-12 cm, long pointed tip, base rounded to broadly wedge-shaped",
+   "edge": "Smooth edge",
+   "stalk": "1-1.5 cm",
+   "detail": "Dark green above; greyish or bluish below and hairy at least on the veins",
+   "fruit": "Round berry, about 1.5 cm, yellow, then blue-black, often with a bloom, sitting in a four-lobed cup",
+   "flower": "Small bells, 5-10 mm, reddish or greenish white, almost without stalk, June",
+   "bark": "Furrowed",
+   "other": "Winter buds pointed, hairless; twigs grey-brown",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Diospyros kaki": {
+   "shape": "Simple, broadly elliptic to egg-shaped, 6-18 cm, pointed, base usually wedge-shaped",
+   "edge": "Smooth edge",
+   "stalk": "1-1.5 cm, hairy",
+   "detail": "Shiny dark green above, hairy below; orange to red in autumn",
+   "fruit": "Persimmon: 3.5-7 cm or more, orange to yellow-red, on the bare tree into winter, in a four-lobed cup",
+   "flower": "Yellowish white bells, 1-1.8 cm, June",
+   "bark": "Scaly, grey-brown, breaking into small plates",
+   "other": "Young twigs with brown hairs; winter buds blunt, hairy",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Diospyros virginiana": {
+   "shape": "Simple, egg-shaped to elliptic, 6-15 cm, pointed, base usually rounded",
+   "edge": "Smooth edge",
+   "stalk": "1.5-2 cm",
+   "detail": "Shiny dark green above, paler and usually hairless below when grown; some trees stay hairy; yellow to purplish in autumn",
+   "fruit": "Round berry, 2-3.5 cm, pale orange, often with a red cheek and a bloom, in a four-lobed cup",
+   "flower": "Greenish yellow bells, 1-1.5 cm, May-June",
+   "bark": "Dark grey, thick, cut into square blocks like a chequerboard or crocodile skin",
+   "other": "Twigs hairy at least when young",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Diospyros multiflora": {
+   "shape": "Simple, long and narrow, oblong to lance-shaped, 15-20 cm by 4-6 cm, blunt or rounded tip",
+   "edge": "Smooth edge, rolled under",
+   "stalk": null,
+   "detail": "Leathery; veins sunken and hardly visible above; underside finely felted, later almost bare",
+   "fruit": null,
+   "flower": "Rust-coloured hairs outside, tubular, about 8 together without stalks (male)",
+   "bark": null,
+   "other": "Tropical tree of the Philippines",
+   "from": [
+    4
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Diospyros lotus",
+   "b": "Diospyros kaki",
+   "differences": [
+    [
+     "shape",
+     "6-12 cm, narrower",
+     "6-18 cm, broader"
+    ],
+    [
+     "detail",
+     "greyish or bluish below",
+     "shiny above; orange to red in autumn"
+    ],
+    [
+     "fruit",
+     "1.5 cm, yellow, then blue-black",
+     "3.5-7 cm or more, orange"
+    ],
+    [
+     "flower",
+     "5-10 mm, reddish or greenish",
+     "1-1.8 cm, yellowish white"
+    ],
+    [
+     "bark",
+     "furrowed",
+     "scaly"
+    ],
+    [
+     "twig",
+     "grey-brown, soon bare",
+     "brown hairs"
+    ],
+    [
+     "bud",
+     "pointed, hairless",
+     "blunt, hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Diospyros lotus",
+   "b": "Diospyros virginiana",
+   "differences": [
+    [
+     "stalk",
+     "1-1.5 cm",
+     "1.5-2 cm"
+    ],
+    [
+     "detail",
+     "greyish below, hairs on the veins",
+     "pale green below, usually hairless"
+    ],
+    [
+     "fruit",
+     "1.5 cm, yellow, then blue-black",
+     "2-3.5 cm, pale orange"
+    ],
+    [
+     "flower",
+     "5-10 mm, reddish or greenish white",
+     "1-1.5 cm, greenish yellow"
+    ],
+    [
+     "bark",
+     "furrowed",
+     "thick square blocks"
+    ]
+   ]
+  },
+  {
+   "a": "Diospyros kaki",
+   "b": "Diospyros virginiana",
+   "differences": [
+    [
+     "shape",
+     "base usually wedge-shaped",
+     "base usually rounded"
+    ],
+    [
+     "stalk",
+     "1-1.5 cm, hairy",
+     "1.5-2 cm"
+    ],
+    [
+     "detail",
+     "hairy below",
+     "usually hairless below"
+    ],
+    [
+     "fruit",
+     "3.5-7 cm or more, orange to red-orange",
+     "2-3.5 cm, pale orange"
+    ],
+    [
+     "bark",
+     "small scaly plates",
+     "thick, dark square blocks"
+    ]
+   ]
+  },
+  {
+   "a": "Diospyros virginiana",
+   "b": "Nyssa sylvatica",
+   "differences": [
+    [
+     "shape",
+     "usually widest below the middle",
+     "usually widest above the middle"
+    ],
+    [
+     "detail",
+     "yellow to purplish in autumn",
+     "brilliant red in autumn"
+    ],
+    [
+     "fruit",
+     "orange, 2-3.5 cm, in a four-lobed cup",
+     "blue-black, about 1 cm, on a long stalk, no cup"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves leathery, 15-20 cm, narrow, blunt; edge rolled under; veins sunken",
+    [
+     "Diospyros multiflora"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves thinner, pointed, falling in autumn",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Underside green and hairless when grown, or trunk with thick square blocks of bark; leaf stalk 1.5-2 cm; fruit pale orange, 2-3.5 cm",
+    [
+     "Diospyros virginiana"
+    ]
+   ],
+   [
+    "detail",
+    "Underside hairy, at least on the veins; leaf stalk 1-1.5 cm; bark furrowed or scaly",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "fruit",
+    "Fruit about 1.5 cm, yellow, then blue-black; winter buds pointed, hairless",
+    [
+     "Diospyros lotus"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit 3.5 cm or more, orange; young twigs with brown hairs, winter buds blunt and hairy",
+    [
+     "Diospyros kaki"
+    ]
+   ]
+  ]
+ }
+}

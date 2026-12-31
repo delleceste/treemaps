@@ -1,0 +1,114 @@
+{
+ "genus": "Clerodendrum",
+ "sources": [
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Clerodendrum trichotomum",
+   "url": "https://plants.ces.ncsu.edu/plants/clerodendrum-trichotomum/"
+  }
+ ],
+ "species": {
+  "Clerodendrum trichotomum": {
+   "shape": "Simple, egg-shaped to elliptic, 10-20 cm, pointed, base wedge-shaped to straight; rarely three-lobed",
+   "edge": "Smooth edge, sometimes a few distant teeth",
+   "stalk": "3-10 cm, hairy",
+   "detail": "In facing pairs; softly hairy below; crushed leaves smell unpleasant, like stale peanut butter",
+   "fruit": "Bright blue, shiny, 6-8 mm, sitting on a crimson, star-shaped calyx; September-October",
+   "flower": "White, scented, 3 cm, with a narrow tube and long stamens, out of a reddish calyx; August-September",
+   "bark": null,
+   "other": "Shrub or small tree to 8 m, often with suckers around it",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Clerodendrum trichotomum",
+   "b": "Catalpa bignonioides",
+   "differences": [
+    [
+     "shape",
+     "base wedge-shaped to straight, 10-20 cm",
+     "heart-shaped base, 10-25 cm, often three leaves together"
+    ],
+    [
+     "stalk",
+     "3-10 cm",
+     "8-16 cm"
+    ],
+    [
+     "fruit",
+     "blue berry on a crimson star",
+     "hanging pod, 20-40 cm"
+    ],
+    [
+     "flower",
+     "3 cm, narrow tube, reddish calyx, August-September",
+     "4-5 cm, purple and yellow marks in the throat, June-July"
+    ]
+   ]
+  },
+  {
+   "a": "Clerodendrum trichotomum",
+   "b": "Paulownia tomentosa",
+   "differences": [
+    [
+     "shape",
+     "10-20 cm, base wedge-shaped to straight",
+     "12-25 cm or far more, heart-shaped"
+    ],
+    [
+     "stalk",
+     "3-10 cm",
+     "8-20 cm"
+    ],
+    [
+     "detail",
+     "softly hairy; unpleasant smell",
+     "velvety above, thick soft felt below"
+    ],
+    [
+     "fruit",
+     "blue berry on a crimson star",
+     "woody pointed capsule, 3-4 cm"
+    ],
+    [
+     "flower",
+     "white, August-September",
+     "violet bells, 5-6 cm, April-May, before the leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Clerodendrum trichotomum",
+   "b": "Syringa vulgaris",
+   "differences": [
+    [
+     "shape",
+     "10-20 cm",
+     "5-12 cm, heart-shaped or straight base"
+    ],
+    [
+     "detail",
+     "hairy below, unpleasant smell",
+     "hairless, no smell"
+    ],
+    [
+     "fruit",
+     "blue berry on a crimson star",
+     "dry, flat, pointed brown capsule"
+    ],
+    [
+     "flower",
+     "white, loose, August-September",
+     "lilac or white, dense upright bunches, May"
+    ]
+   ]
+  }
+ ]
+}

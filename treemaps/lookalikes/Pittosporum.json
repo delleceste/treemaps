@@ -1,0 +1,316 @@
+{
+ "genus": "Pittosporum",
+ "note": "Garden forms of Pittosporum tenuifolium vary much: leaves may be silvery, purple or edged with white. Pittosporum tobira is a garden shrub that seldom becomes a tree, but it is so common around the Mediterranean that it is described here.",
+ "sources": [
+  {
+   "name": "New Zealand Plant Conservation Network: Pittosporum tenuifolium",
+   "url": "https://www.nzpcn.org.nz/flora/species/pittosporum-tenuifolium/"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Bailey, Manual of Cultivated Plants (1924)",
+   "url": "https://archive.org/details/manualofcultivat24bail"
+  },
+  {
+   "name": "Flora of New South Wales: Pittosporum undulatum",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Pittosporum~undulatum"
+  },
+  {
+   "name": "New Zealand Plant Conservation Network: Pittosporum undulatum",
+   "url": "https://www.nzpcn.org.nz/flora/species/pittosporum-undulatum/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Pittosporum tobira",
+   "url": "https://plants.ces.ncsu.edu/plants/pittosporum-tobira/"
+  }
+ ],
+ "species": {
+  "Pittosporum tenuifolium": {
+   "shape": "Simple, oblong to elliptic, thin, mostly 2-6 cm, 0.5-2 cm wide",
+   "edge": "Smooth, wavy edge",
+   "stalk": "Short, somewhat fleshy",
+   "detail": "Evergreen, pale shiny green, hairless when grown; strong contrast with the dark twigs",
+   "fruit": "Nearly round, about 1.2 cm, woody, wrinkled, black when ripe; opens in 2-3 parts, black seeds in sticky pulp",
+   "flower": "Dark purple to almost black, about 1.2 cm, mostly single in the leaf angles; honey scent in the evening; spring",
+   "bark": "Dark grey to black-brown",
+   "other": "Young twigs almost black",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Pittosporum undulatum": {
+   "shape": "Simple, laurel-like, oblong to lance-shaped or elliptic, 6-15 cm by 1.5-5 cm, pointed at both ends",
+   "edge": "Smooth, usually clearly wavy edge",
+   "stalk": "1.2-1.5 cm, often purplish",
+   "detail": "Evergreen, thin, shiny dark green above, paler below, hairless; crowded at the twig ends",
+   "fruit": "Nearly round, 1-1.5 cm, orange to yellow-brown, smooth; opens in 2, many red-brown seeds in very sticky pulp",
+   "flower": "White to cream, petals 1-1.2 cm, very fragrant, in clusters at the twig ends; spring",
+   "bark": null,
+   "from": [
+    3,
+    4,
+    1
+   ]
+  },
+  "Pittosporum tobira": {
+   "shape": "Simple, widest near the rounded tip, tapering to the stalk, 4-10 cm by 2-4 cm",
+   "edge": "Smooth edge, rolled under",
+   "stalk": "Short",
+   "detail": "Evergreen, very thick and leathery, dark shiny green with a pale midrib, hairless; in rosettes at the twig ends",
+   "fruit": "Pear-shaped, angled, about 1.2 cm, finely hairy, green, then brown; opens in 3, seeds in sticky pulp",
+   "flower": "Creamy white, later yellowish, 2.5 cm, orange-blossom scent, in clusters at the twig ends; from April",
+   "bark": null,
+   "from": [
+    1,
+    2,
+    5
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Pittosporum tobira",
+   "b": "Laurus nobilis",
+   "differences": [
+    [
+     "shape",
+     "widest near the rounded tip",
+     "widest in the middle, pointed at both ends"
+    ],
+    [
+     "edge",
+     "rolled under, not wavy",
+     "often finely wavy, not rolled"
+    ],
+    [
+     "detail",
+     "in rosettes at the twig ends; no kitchen smell",
+     "spread along the twig; bay-leaf smell when crushed"
+    ],
+    [
+     "fruit",
+     "dry, opens in 3, sticky seeds",
+     "black, shiny, juicy, 1-1.5 cm"
+    ],
+    [
+     "flower",
+     "creamy white, 2.5 cm, orange-blossom scent",
+     "small, yellowish, in small round clusters in the leaf angles"
+    ]
+   ]
+  },
+  {
+   "a": "Pittosporum undulatum",
+   "b": "Pittosporum tobira",
+   "differences": [
+    [
+     "shape",
+     "pointed, 6-15 cm",
+     "rounded tip, 4-10 cm"
+    ],
+    [
+     "edge",
+     "wavy, flat",
+     "not wavy, rolled under"
+    ],
+    [
+     "detail",
+     "thin",
+     "very thick, stiff"
+    ],
+    [
+     "fruit",
+     "orange, smooth, opens in 2",
+     "green to brown, finely hairy, opens in 3"
+    ]
+   ]
+  },
+  {
+   "a": "Pittosporum undulatum",
+   "b": "Laurus nobilis",
+   "differences": [
+    [
+     "shape",
+     "6-15 cm, crowded at the twig ends",
+     "5-12 cm, spread along the twig"
+    ],
+    [
+     "edge",
+     "strong, wide waves",
+     "fine waves or none"
+    ],
+    [
+     "detail",
+     "no bay-leaf smell",
+     "bay-leaf smell when crushed"
+    ],
+    [
+     "fruit",
+     "orange, opens and shows sticky red-brown seeds",
+     "black, juicy, one seed"
+    ],
+    [
+     "flower",
+     "white, 1-1.2 cm petals, at the twig ends",
+     "small, yellowish, in the leaf angles"
+    ]
+   ]
+  },
+  {
+   "a": "Pittosporum undulatum",
+   "b": "Laurus azorica",
+   "differences": [
+    [
+     "shape",
+     "lance-shaped to elliptic, thin",
+     "broader, more leathery"
+    ],
+    [
+     "edge",
+     "strong waves",
+     "flat or nearly so"
+    ],
+    [
+     "detail",
+     "hairless below; no spicy smell",
+     "young leaves and twigs brown-hairy below; spicy smell when crushed"
+    ],
+    [
+     "fruit",
+     "orange, opens in 2, sticky seeds",
+     "black, juicy, one seed"
+    ],
+    [
+     "flower",
+     "white, 1-1.2 cm petals",
+     "small, yellowish"
+    ]
+   ]
+  },
+  {
+   "a": "Pittosporum undulatum",
+   "b": "Persea indica",
+   "differences": [
+    [
+     "shape",
+     "6-15 cm",
+     "10-20 cm"
+    ],
+    [
+     "edge",
+     "wavy",
+     "flat"
+    ],
+    [
+     "detail",
+     "old leaves without red",
+     "old leaves turn red-orange; spicy smell when crushed"
+    ],
+    [
+     "fruit",
+     "orange, round, opens",
+     "blue-black, egg-shaped, about 2 cm, does not open"
+    ]
+   ]
+  },
+  {
+   "a": "Pittosporum tenuifolium",
+   "b": "Pittosporum undulatum",
+   "differences": [
+    [
+     "shape",
+     "mostly 2-6 cm, blunt or short-pointed",
+     "6-15 cm, long-pointed"
+    ],
+    [
+     "stalk",
+     "short",
+     "1.2-1.5 cm, often purplish"
+    ],
+    [
+     "fruit",
+     "black, wrinkled",
+     "orange, smooth"
+    ],
+    [
+     "flower",
+     "dark purple to black, mostly single",
+     "white, in clusters"
+    ],
+    [
+     "twig",
+     "almost black",
+     "green to brown"
+    ]
+   ]
+  },
+  {
+   "a": "Pittosporum tenuifolium",
+   "b": "Ligustrum ovalifolium",
+   "differences": [
+    [
+     "shape",
+     "one by one along the twig",
+     "in facing pairs"
+    ],
+    [
+     "edge",
+     "wavy",
+     "flat"
+    ],
+    [
+     "fruit",
+     "woody capsule, 1.2 cm",
+     "round shiny black berry, 5-7 mm"
+    ],
+    [
+     "flower",
+     "dark purple, single",
+     "cream-white, in dense heads"
+    ],
+    [
+     "twig",
+     "almost black",
+     "pale brown to green"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaf tip rounded, widest near the tip; blade thick, edge rolled under",
+    [
+     "Pittosporum tobira"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf pointed or blunt, widest near the middle; blade thin, edge wavy",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves mostly 2-6 cm; young twigs almost black; flowers dark purple",
+    [
+     "Pittosporum tenuifolium"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 6-15 cm, long-pointed; flowers white; fruit orange",
+    [
+     "Pittosporum undulatum"
+    ]
+   ]
+  ]
+ }
+}

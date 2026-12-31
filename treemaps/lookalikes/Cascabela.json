@@ -1,0 +1,31 @@
+{
+ "genus": "Cascabela",
+ "note": "Every part of this tree is very poisonous.",
+ "sources": [
+  {
+   "name": "Bailey, Manual of Cultivated Plants (1924)",
+   "url": "https://archive.org/details/manualofcultivat24bail"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Cascabela thevetia",
+   "url": "https://plants.ces.ncsu.edu/plants/cascabela-thevetia/"
+  }
+ ],
+ "species": {
+  "Cascabela thevetia": {
+   "shape": "Simple, very narrow, 8-18 cm long, about 1 cm wide or less, tapering at both ends",
+   "edge": "Smooth edge, rolled under",
+   "stalk": "Almost none",
+   "detail": "One by one all around the twig, crowded; evergreen, shiny dark green; only the midrib shows; milky sap",
+   "fruit": "Fleshy, broader than long, three-cornered, 2.5 cm or more, green, then red to black, with a hard stone",
+   "flower": "Yellow to apricot funnels, 5-8 cm long, scented, a few at the twig ends, summer to autumn",
+   "bark": null,
+   "other": "Twigs green, then silver-grey",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": []
+}

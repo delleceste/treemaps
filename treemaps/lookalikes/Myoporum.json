@@ -1,0 +1,166 @@
+{
+ "genus": "Myoporum",
+ "note": "Names are muddled. Most plants called Myoporum tenuifolium in Europe are Myoporum laetum, and Flora Iberica, as quoted by the Spanish ministry, does not separate the two. A record of either name may mean the other.",
+ "sources": [
+  {
+   "name": "New Zealand Plant Conservation Network: Myoporum laetum",
+   "url": "https://www.nzpcn.org.nz/flora/species/myoporum-laetum/"
+  },
+  {
+   "name": "Flora of New Zealand: Myoporum",
+   "url": "https://floraseries.landcareresearch.co.nz/taxa/61c1c849-03c5-4191-891b-d712c9cea389"
+  },
+  {
+   "name": "Bailey, Manual of Cultivated Plants (1924)",
+   "url": "https://archive.org/details/manualofcultivat24bail"
+  },
+  {
+   "name": "Spanish catalogue of invasive species: Myoporum laetum",
+   "url": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/conservacion-de-especies/mtjmyoporumlaetum_tcm30-201346.pdf"
+  },
+  {
+   "name": "Flora of New Zealand: Myoporum insulare",
+   "url": "https://nzflora.info/factsheet/Taxon/Myoporum-insulare.html"
+  },
+  {
+   "name": "Flora of New South Wales: Myoporum insulare",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Myoporum~insulare"
+  }
+ ],
+ "species": {
+  "Myoporum tenuifolium": {
+   "shape": "Simple, lance-shaped to elliptic, long-pointed",
+   "edge": "Smooth or almost smooth edge",
+   "stalk": null,
+   "detail": "Evergreen, hairless; clear dots when held to the light",
+   "fruit": "Small, round to egg-shaped, juicy",
+   "flower": "Small, white, in the leaf angles",
+   "bark": null,
+   "from": []
+  },
+  "Myoporum laetum": {
+   "shape": "Simple, lance-shaped to oblong or widest above the middle, 4-12 cm by 1-4 cm, pointed",
+   "edge": "Very fine teeth in the upper third to half",
+   "stalk": "Flattened, up to about 3 cm",
+   "detail": "Evergreen, a little fleshy, bright green; full of large clear dots when held to the light",
+   "fruit": "Narrow egg-shaped, 6-9 mm, pale to dark reddish purple",
+   "flower": "White with purple spots, about 1-1.5 cm, hairy inside, 2-6 together in the leaf angles",
+   "bark": "Light grey to brown, thick, corky, furrowed",
+   "other": "Leaf buds nearly black and very sticky",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Myoporum insulare": {
+   "shape": "Simple, narrow to broad elliptic or lance-shaped, 3-12 cm by 0.7-3 cm, pointed",
+   "edge": "Fine teeth in the upper half, sometimes smooth",
+   "stalk": "About 1 cm, passing gradually into the blade",
+   "detail": "Evergreen, thick and half fleshy, same green on both sides; only fine clear dots",
+   "fruit": "Round, 5-9 mm, about as wide as long, shiny deep purple to black",
+   "flower": "White with fine purple dots, 6-8 mm, bearded inside, 1-8 together",
+   "bark": "Coarsely cracked on old trunks",
+   "other": "Leaf buds green, only a little sticky",
+   "from": [
+    4,
+    5
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Myoporum laetum",
+   "b": "Myoporum insulare",
+   "differences": [
+    [
+     "shape",
+     "up to 4 cm wide, thinner",
+     "up to 3 cm wide, thick, half fleshy"
+    ],
+    [
+     "detail",
+     "large clear dots, seen at once against the light",
+     "fine dots, less easy to see"
+    ],
+    [
+     "fruit",
+     "narrow egg-shaped, reddish purple",
+     "round, deep purple to black"
+    ],
+    [
+     "flower",
+     "1-1.5 cm across",
+     "6-8 mm across"
+    ],
+    [
+     "bud",
+     "nearly black, very sticky",
+     "green, a little sticky"
+    ]
+   ]
+  },
+  {
+   "a": "Myoporum laetum",
+   "b": "Myoporum tenuifolium",
+   "differences": [
+    [
+     "edge",
+     "very fine teeth in the upper part",
+     "smooth or almost smooth"
+    ]
+   ]
+  },
+  {
+   "a": "Myoporum laetum",
+   "b": "Laurus nobilis",
+   "differences": [
+    [
+     "edge",
+     "very fine teeth in the upper part, flat",
+     "smooth, often finely wavy"
+    ],
+    [
+     "detail",
+     "large clear dots against the light; no bay-leaf smell",
+     "no large dots; bay-leaf smell when crushed"
+    ],
+    [
+     "fruit",
+     "reddish purple, 6-9 mm",
+     "black, 1-1.5 cm"
+    ],
+    [
+     "flower",
+     "white with purple spots",
+     "small, yellowish, no spots"
+    ],
+    [
+     "bud",
+     "nearly black, very sticky",
+     "small, greenish or reddish, dry"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaf full of large clear dots when held to the light; blade not very thick; leaf buds nearly black, very sticky",
+    [
+     "Myoporum laetum",
+     "Myoporum tenuifolium"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf thick, half fleshy, with only fine dots; leaf buds green; fruit round, deep purple to black",
+    [
+     "Myoporum insulare"
+    ]
+   ]
+  ]
+ }
+}

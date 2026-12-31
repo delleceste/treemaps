@@ -1,0 +1,221 @@
+{
+ "genus": "Clethra",
+ "sources": [
+  {
+   "name": "invasoras.pt: Clethra arborea",
+   "url": "https://invasoras.pt/en/node/25543"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs, 2nd ed. (1940)",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Clethra barbinervis",
+   "url": "https://plants.ces.ncsu.edu/plants/clethra-barbinervis/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Clethra acuminata",
+   "url": "https://plants.ces.ncsu.edu/plants/clethra-acuminata/"
+  }
+ ],
+ "species": {
+  "Clethra arborea": {
+   "shape": "Simple, widest above the middle, 9-12 cm by 4-5 cm, pointed",
+   "edge": "Toothed",
+   "stalk": "1-2 cm, reddish, hairy",
+   "detail": "Evergreen, glossy above, hairy below; crowded at the twig ends",
+   "fruit": "Small dry capsules in long bunches",
+   "flower": "White, scented, cup-shaped, nodding, in long bunches like lily-of-the-valley; late summer",
+   "bark": null,
+   "other": "Young shoots reddish and hairy. Wild on Madeira, spreading on the Azores",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Clethra barbinervis": {
+   "shape": "Simple, widest above the middle, 6-12 cm, pointed, wedge-shaped base",
+   "edge": "Sharp teeth",
+   "stalk": "0.6-1.5 cm",
+   "detail": "Falls in autumn, turning red; hairy at least on the veins below; crowded at the twig ends",
+   "fruit": "Round capsules, 4 mm, stay into winter",
+   "flower": "White, scented, in several hairy bunches 10-15 cm long side by side; July-September",
+   "bark": "Smooth, polished, brown to cinnamon, peeling in patches",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Clethra acuminata": {
+   "shape": "Simple, oval, usually broadest at or below the middle, 8-20 cm, long drawn-out tip, base rounded or broadly wedge-shaped",
+   "edge": "Fine teeth, mostly towards the tip",
+   "stalk": "Up to about 4 cm",
+   "detail": "Falls in autumn, turning yellow; downy below; crowded at the twig ends",
+   "fruit": "Egg-shaped, nodding capsules, 5 mm",
+   "flower": "White, in usually single hairy bunches 8-20 cm long; July-September",
+   "bark": "Peeling, cinnamon-coloured underneath",
+   "from": [
+    2,
+    1,
+    4
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Clethra arborea",
+   "b": "Myrica faya",
+   "differences": [
+    [
+     "shape",
+     "9-12 cm by 4-5 cm",
+     "narrower, about 4-11 cm by 1-3 cm"
+    ],
+    [
+     "edge",
+     "teeth all along",
+     "almost smooth or a few blunt teeth"
+    ],
+    [
+     "stalk",
+     "reddish, hairy, 1-2 cm",
+     "short, green"
+    ],
+    [
+     "fruit",
+     "dry capsules in long bunches",
+     "dark red to black, rough, berry-like, about 5 mm"
+    ],
+    [
+     "flower",
+     "white, scented, in long bunches",
+     "tiny catkins"
+    ]
+   ]
+  },
+  {
+   "a": "Clethra arborea",
+   "b": "Persea indica",
+   "differences": [
+    [
+     "shape",
+     "9-12 cm",
+     "longer, 10-20 cm"
+    ],
+    [
+     "edge",
+     "toothed",
+     "smooth"
+    ],
+    [
+     "detail",
+     "stays green, hairy below",
+     "old leaves turn red-orange; spicy smell when crushed"
+    ],
+    [
+     "fruit",
+     "small dry capsules",
+     "egg-shaped, about 2 cm, blue-black"
+    ],
+    [
+     "flower",
+     "white bells in long bunches",
+     "small, whitish, in loose heads on long stalks"
+    ]
+   ]
+  },
+  {
+   "a": "Clethra arborea",
+   "b": "Prunus lusitanica",
+   "differences": [
+    [
+     "shape",
+     "widest above the middle",
+     "oblong, widest at or below the middle"
+    ],
+    [
+     "stalk",
+     "reddish, hairy",
+     "dark red, hairless"
+    ],
+    [
+     "detail",
+     "hairy below",
+     "hairless below"
+    ],
+    [
+     "fruit",
+     "dry capsules",
+     "egg-shaped, juicy, purple-black, 0.8-1.3 cm"
+    ],
+    [
+     "flower",
+     "nodding cups",
+     "open stars, about 1 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Clethra barbinervis",
+   "b": "Clethra acuminata",
+   "differences": [
+    [
+     "shape",
+     "widest above the middle, wedge-shaped base",
+     "widest at or below the middle, rounded base, long drawn-out tip"
+    ],
+    [
+     "edge",
+     "sharp teeth all along",
+     "fine teeth, mostly towards the tip"
+    ],
+    [
+     "detail",
+     "red in autumn",
+     "yellow in autumn"
+    ],
+    [
+     "flower",
+     "several bunches side by side",
+     "usually one bunch"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Evergreen, glossy; leaf stalk reddish and hairy",
+    [
+     "Clethra arborea"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves thin, falling in autumn",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaf widest above the middle, wedge-shaped at the base; sharp teeth",
+    [
+     "Clethra barbinervis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf widest at or below the middle, with a long drawn-out tip and a rounded base",
+    [
+     "Clethra acuminata"
+    ]
+   ]
+  ]
+ }
+}

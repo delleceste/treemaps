@@ -1,0 +1,147 @@
+{
+ "genus": "Hypericum",
+ "note": "Tree-like St John's worts. Hypericum canariense is wild on the Canary Islands and Madeira. Hypericum revolutum belongs to the mountains of Africa and Arabia, Hypericum lanceolatum to Réunion and the Comoros; they were long mixed up, and only the open flower tells them apart with any certainty.",
+ "sources": [
+  {
+   "name": "Flora of New Zealand: Hypericum canariense",
+   "url": "https://nzflora.info/factsheet/Taxon/Hypericum-canariense.html"
+  },
+  {
+   "name": "Robson, Studies in the genus Hypericum 3, Bull. Br. Mus. nat. Hist. (Bot.) 12",
+   "url": "https://archive.org/details/bulletinofbritis12brinhm"
+  }
+ ],
+ "species": {
+  "Hypericum canariense": {
+   "shape": "Simple, narrow, lance-shaped to oblong, 3.5-7 cm by 0.5-1.6 cm, pointed with a tiny bristle",
+   "edge": "Smooth, flat edge; base long tapering",
+   "stalk": "None",
+   "detail": "In facing pairs, thin, hairless; clear dots against the light, no black dots",
+   "fruit": "Dry capsule",
+   "flower": "Yellow, about 2 cm, 3-21 together at the twig ends; summer",
+   "bark": null,
+   "other": "Twigs flattened, with two ridges; shrub 1-4 m",
+   "from": [
+    0
+   ]
+  },
+  "Hypericum lanceolatum": {
+   "shape": "Simple, narrow, lance-shaped to elliptic, 1.7-5 cm by 0.3-1 cm, pointed or rounded",
+   "edge": "Smooth edge, flat or slightly rolled under",
+   "stalk": "None; the base clasps the twig with small ears bent back",
+   "detail": "In crowded facing pairs, much longer than the gaps between them; paler below; clear lines against the light",
+   "fruit": "Dry, pointed egg-shaped capsule, 1.2-1.4 cm",
+   "flower": "Golden yellow, single, (3.5-) 4-7 cm; petals without red outside; sepals upright in bud",
+   "bark": "Red-brown to grey",
+   "other": "Shrub or small tree of Réunion and the Comoros",
+   "from": [
+    1
+   ]
+  },
+  "Hypericum revolutum": {
+   "shape": "Simple, narrow, elliptic to oblong, 1.5-4.5 cm by 0.2-1.2 cm, pointed",
+   "edge": "Smooth edge, flat or rolled under",
+   "stalk": "None; the base clasps the twig with small ears bent back",
+   "detail": "In very crowded facing pairs, much longer than the gaps between them; paler below, sometimes bluish; clear lines and dots against the light",
+   "fruit": "Dry, egg-shaped to round capsule, 0.9-1.5 cm",
+   "flower": "Golden to orange-yellow, single, 3.5-8 cm; petals flushed red or orange outside; sepals soon bent outwards",
+   "bark": "Dark brown to grey",
+   "other": "Shrub or tree to 10 m, mountains of Africa and Arabia; young twigs red to yellow-brown",
+   "from": [
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Hypericum canariense",
+   "b": "Hypericum revolutum",
+   "differences": [
+    [
+     "shape",
+     "3.5-7 cm",
+     "1.5-4.5 cm, very crowded"
+    ],
+    [
+     "stalk",
+     "base long tapering",
+     "base clasps the twig with small ears"
+    ],
+    [
+     "flower",
+     "about 2 cm, 3-21 together",
+     "3.5-8 cm, single"
+    ]
+   ]
+  },
+  {
+   "a": "Hypericum lanceolatum",
+   "b": "Hypericum revolutum",
+   "differences": [
+    [
+     "fruit",
+     "1.2-1.4 cm, pointed",
+     "0.9-1.5 cm, rounder"
+    ],
+    [
+     "flower",
+     "no red outside; sepals upright in bud",
+     "flushed red or orange outside; sepals bent outwards"
+    ]
+   ]
+  },
+  {
+   "a": "Hypericum canariense",
+   "b": "Hypericum lanceolatum",
+   "differences": [
+    [
+     "shape",
+     "3.5-7 cm",
+     "1.7-5 cm, crowded"
+    ],
+    [
+     "stalk",
+     "base long tapering",
+     "base clasps the twig with small ears"
+    ],
+    [
+     "flower",
+     "about 2 cm, 3-21 together",
+     "4-7 cm, single"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "stalk",
+    "Leaf base long and tapering, not clasping the twig; flowers about 2 cm, several together",
+    [
+     "Hypericum canariense"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf base clasps the twig with small ears bent back; flowers single, mostly over 4 cm",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "flower",
+    "Petals flushed red or orange outside; sepals soon bent outwards",
+    [
+     "Hypericum revolutum"
+    ]
+   ],
+   [
+    "flower",
+    "Petals plain yellow outside; sepals upright in bud",
+    [
+     "Hypericum lanceolatum"
+    ]
+   ]
+  ]
+ }
+}
