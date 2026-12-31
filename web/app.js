@@ -679,17 +679,17 @@ async function showTree({ name, size, at: [lon, lat], densest = null }) {
   const only = el('button', { type: 'button', textContent: 'Show only this tree' });
   const others = el('div', { className: 'relatives', hidden: true });
   only.onclick = () => show(d.genus, name);
-  const alike = el('button', { type: 'button', className: 'main', textContent: 'Similar trees' });
+  const alike = el('button', { type: 'button', className: 'main', textContent: 'Similar trees: tell them apart' });
   alike.onclick = () => openSimilar(name, lon, lat);
   const plain = d.common_names[lang] ?? d.common_names.en, kind = [d.family, d.lifeform].filter(Boolean).join(', ');
   box.classList.add(d.status);
   box.replaceChildren(el('header', {}, leafIcon(name), el('div', {}, el('h3', { textContent: name }),
     plain ? el('p', { textContent: plain }) : null, kind ? el('p', { className: 'kind', textContent: kind }) : null,
     el('p', { className: 'status', textContent: status }))),
-    others,
+    alike, others,
     d.native_in.length ? el('p', { className: 'range', textContent: `Native to ${some(d.native_in, 3)}` }) : '',
     el('dl', {}, ...facts.flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })])),
-    el('footer', {}, alike, state.genus && state.solo === name ? null : only, link('Wikipedia', `https://${lang}.wikipedia.org/w/index.php?search=${query}`), link('GBIF', `https://www.gbif.org/species/search?q=${query}`)));
+    el('footer', {}, state.genus && state.solo === name ? null : only, link('Wikipedia', `https://${lang}.wikipedia.org/w/index.php?search=${query}`), link('GBIF', `https://www.gbif.org/species/search?q=${query}`)));
   const settle = () => {   // now that the size is known
     if (!popup.isOpen()) return;
     // Above or below the leaf, wherever the map has to move less to show all of the card.
