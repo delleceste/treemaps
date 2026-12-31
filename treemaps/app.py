@@ -4,6 +4,7 @@ Run:  .venv/bin/uvicorn treemaps.app:app --port 8000      (API docs at /docs)
 """
 
 import asyncio
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Literal
@@ -17,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from . import gbif
 from .areas import AREAS, ELSEWHERE
 from .build_data import DATA
+from .common_names import GENUS_NAMES
 from .densest import densest
 from .regions import describe as region_names, region_at, regions
 from .licences import ALWAYS, INVENTORY, OBSERVATIONS, credit, with_terms, wood_credit
@@ -27,6 +29,7 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 # Radii tried in turn around a point, until there are enough species, and the commonest is in enough squares to tell common
 # from rare. The data is in squares of about 1 km, so a smaller radius makes no sense.
 RADII, ENOUGH_SPECIES, ENOUGH_SQUARES = (2, 5, 10, 20), 10, 5
+ENOUGH_WOODS = 0.1   # or, without any records, until one tree is a main one in the woods of this part of the area
 
 Area = Annotated[str, Query(description="WORLD, EUROPE or an ISO country code, see /api/v1/areas")]
 Lang = Literal["it", "en", "de", "fr", "es"]
@@ -179,7 +182,9 @@ def add_woods(woods, answer):
 
 @app.get("/api/v1/health")
 def health(request: Request):
-    return dict(ok=True, inventory_records=request.app.state.store.rows("SELECT count(*) FROM inventory")[0][0])
+    """`https_port`: where the same pages are served over HTTPS, which browsers want before they tell a location; null if nowhere."""
+    port = os.environ.get("TREEMAPS_HTTPS_PORT", "")
+    return dict(ok=True, https_port=int(port) if port.isdigit() else None, inventory_records=request.app.state.store.rows("SELECT count(*) FROM inventory")[0][0])
 
 
 @app.get("/api/v1/areas")
@@ -294,6 +299,37 @@ async def near(
     return dict(genus=genus, lat=lat, lon=lon, radius_km=radius_km, source="live", records=total, species=rows, others=others)
 
 
+def country_of(code):
+    """The area whose checklist has the region of this code to itself, or None."""
+    return next((c for c, a in AREAS.items() if c not in ("WORLD", "EUROPE") and code in a["l3"] and not a.get("coarse")), None)
+
+
+def add_from_woods(store, found, in_woods):
+    """Give each tree found nearby its `woods_share`, and add those that only the maps of woods have. The maps may use another name of a species."""
+    key = lambda name: (store.resolve(name) or [name])[0]
+    known = {key(tree["name"]): tree for tree in found}
+    for tree in found:
+        tree["woods_share"] = 0
+    for name, share in in_woods.items():
+        if key(name) not in known:
+            known[key(name)] = dict(name=name, genus=name.split()[0], squares=0, surveyed=0, records=0, countries=[], woods_share=0)
+            found.append(known[key(name)])
+        tree = known[key(name)]
+        tree["woods_share"] = round(max(tree["woods_share"], share), 4)
+
+
+def genera_of(found, records, squares, in_woods, lang):
+    """The genera of the trees found nearby, the most widespread first. The status is that of its best placed species: native before introduced."""
+    order, out = ["native", "introduced", "unlisted", "unknown"], []
+    for genus in dict.fromkeys(tree["genus"] for tree in found):
+        species = [tree for tree in found if tree["genus"] == genus]
+        likely = max(records.get(genus, 0) / squares if squares else 0, in_woods.get(genus, 0), *(tree["likely"] for tree in species))
+        names = dict(zip(("it", "en"), GENUS_NAMES.get(genus, (None, None))))
+        out.append(dict(name=genus, common_name=names.get(lang), species=len(species), likely=round(likely, 4),
+                        status=min((tree["status"] or "unknown" for tree in species), key=order.index)))
+    return sorted(out, key=lambda g: (-g["likely"], g["name"]))
+
+
 @app.get("/api/v1/trees")
 def trees(
     request: Request,
@@ -302,34 +338,45 @@ def trees(
     radius_km: Annotated[float | None, Query(ge=1, le=20, description="leave out to widen the search until enough is found")] = None,
     lang: Lang = "en",
 ):
-    """Every tree species recorded around a point, of any genus, from our own copy only.
+    """Every tree species around a point, of any genus, the most widespread first: from our own copy of the records and the maps of woods.
 
-    `share` is the part of the squares (about 1 km, with any tree on record) where the species was found. It tells common
-    from rare nearby, but it depends on where people looked: it is not the chance of meeting the tree.
+    `share` is the part of the squares (about 1 km, with any tree on record) where the species was found, and `woods_share` the part of the area
+    in woods that name it as a main tree. `likely`, the larger of the two, tells common from rare nearby, but it depends on where people
+    looked: it is not the chance of meeting the tree. `genera` has the same for each genus.
     `wood` is the mapped wood the point itself is in, with the main trees its forest type states, or null."""
     store = request.app.state.store
     if not store.records_uri:
         raise HTTPException(503, "This needs our own copy of the records: see import_gbif in the README")
+    woods = request.app.state.woods
     for km in [radius_km] if radius_km else RADII:
-        found, squares, country = store.trees_near(lat, lon, km)
+        found, squares, country, genera = store.trees_near(lat, lon, km)
         if len(found) >= ENOUGH_SPECIES and found[0]["squares"] >= ENOUGH_SQUARES:
             break
+        if not squares and max(woods.around(lat, lon, km)[0].values(), default=0) >= ENOUGH_WOODS:
+            break
+    in_woods, genera_in_woods, maps = woods.around(lat, lon, km)
+    if not country and (code := region_at(lon, lat)):
+        country = country_of(code)
     area = country if country in AREAS else "EUROPE"
+    add_from_woods(store, found, in_woods)
     common = store.common_names([t["name"] for t in found], lang)
     for tree in found:
         accepted = store.resolve(tree["name"])
         tree |= dict(
-            share=round(tree["squares"] / squares, 4),
+            share=round(tree["squares"] / squares, 4) if squares else 0,
+            likely=round(max(tree["squares"] / squares if squares else 0, tree["woods_share"]), 4),
             common_name=common.get(tree["name"]),
             accepted_name=accepted[1] if accepted else None,
             status=store.status(accepted[0], area) if accepted else "unknown",
         )
+    found.sort(key=lambda t: -t["likely"])   # stable: equals stay in the order of the records
     credits = [export_credit(e) for e in store.exports()]
-    wood, wood_credits = request.app.state.woods.at(lat, lon), []
+    wood = woods.at(lat, lon)
+    wood_credits = [wood_credit(w["credit"], w["url"], w["region"]) for w in {w["region"]: w for w in [*maps, *([wood] if wood else [])]}.values()]
     if wood:
-        wood_credits = [wood_credit(wood["credit"], wood.pop("url"), wood["region"])]
+        del wood["url"]
     return dict(lat=lat, lon=lon, radius_km=km, area=dict(code=area, name=AREAS[area]["name"]), checklist_note=AREAS[area].get("coarse"),
-                squares=squares, species=found, covers=store.covers(), wood=wood, layers=dict(leaves=leaf_layer(store)), **with_terms(*credits, *basics(area), *wood_credits))
+                squares=squares, species=found, genera=genera_of(found, genera, squares, genera_in_woods, lang), covers=store.covers(), wood=wood, layers=dict(leaves=leaf_layer(store)), **with_terms(*credits, *basics(area), *wood_credits))
 
 
 @app.get("/api/v1/tree")
@@ -357,7 +404,7 @@ async def tree(
             pass
     accepted = store.resolve(name)
     if not found["here"] and (code := region_at(lon, lat)):
-        country = next((c for c, a in AREAS.items() if c not in ("WORLD", "EUROPE") and code in a["l3"] and not a.get("coarse")), None)
+        country = country_of(code)
         return found | dict(status=store.status_there(accepted[0], [code]) if accepted else "unknown",
                             area=dict(code=country, name=regions()[code]["name"]), checklist_note=None)
     area = found["here"]["country"] if found["here"] and found["here"]["country"] in AREAS else "EUROPE"

@@ -12,7 +12,7 @@ const HALO = dark ? '#191919' : '#ffffff';
 const EUROPE = [-32, 27, 50, 72];
 const LANGS = ['it', 'en', 'de', 'fr', 'es'];
 const lang = LANGS.find(l => navigator.language.toLowerCase().startsWith(l)) ?? 'en';
-const fmt = new Intl.NumberFormat(navigator.language);
+const fmt = new Intl.NumberFormat(navigator.language), percent = new Intl.NumberFormat(navigator.language, { style: 'percent' });
 
 const params = new URLSearchParams(location.search);
 // What the map showed last time in this browser. A link to another genus or area starts afresh, as the view would not fit it.
@@ -98,10 +98,14 @@ async function api(path) {
 function remember(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* not remembered */ } }
 function recall(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } }
 
-function message(text) {
-  $('message').textContent = text ?? '';
-  $('message').hidden = !text;
+// Shown in the panel and in the simple view, whichever is open.
+function message(...parts) {
+  for (const id of ['message', 'simple-message']) {
+    $(id).replaceChildren(...parts.filter(Boolean).map(p => p.cloneNode?.(true) ?? p));
+    $(id).hidden = !$(id).hasChildNodes();
+  }
 }
+function busy(on) { for (const id of ['panel', 'simple']) $(id).classList.toggle('busy', on); }
 
 // ---- leaves --------------------------------------------------------------
 
@@ -182,7 +186,7 @@ async function load({ frame = false, solo = null } = {}) {
   const inView = $('in-view').checked;
   if (inView) query.set('bbox', visibleBox());
   if (solo) query.set('include', solo);   // it may be a rare one
-  history.replaceState(null, '', '?' + new URLSearchParams({ genus: state.genus, area: state.area }));
+  history.replaceState(history.state, '', '?' + new URLSearchParams({ genus: state.genus, area: state.area }));
   $('panel').classList.add('busy');
   if (frame) $('summary').textContent = `Loading ${state.genus}…`;
   try {
@@ -646,25 +650,26 @@ function drawPlace() {
   map.addLayer({ id: 'place-line', source: 'place', type: 'line', paint: { 'line-color': color, 'line-width': 2 } });
 }
 
-async function lookAround(lon, lat, { frame = false } = {}) {
+// `whose`: what the point is, as the simple view calls it.
+async function lookAround(lon, lat, { frame = false, whose = 'the place you tapped last' } = {}) {
   const mine = ++placeRequest;
   point = [lon, lat];
   keepView();
-  $('panel').classList.add('busy');
-  $('summary').textContent = 'Looking for trees…';
+  busy(true);
+  $('summary').textContent = $('simple-where').textContent = 'Looking for trees…';
   message(null);
   try {
     const query = new URLSearchParams({ lat: lat.toFixed(4), lon: lon.toFixed(4), lang });
     if ($('radius').value) query.set('radius_km', $('radius').value);
     const place = await api(`trees?${query}`);
     if (mine !== placeRequest) return;
-    state.place = place;
+    state.place = Object.assign(place, { whose });
   } catch (e) {
     if (mine !== placeRequest) return;
     state.place = null;
     message(e.message);
   } finally {
-    if (mine === placeRequest) $('panel').classList.remove('busy');
+    if (mine === placeRequest) busy(false);
   }
   if (state.mode !== 'place') return;
   await leavesReady;
@@ -680,7 +685,9 @@ function framePlace() {
   map.fitBounds([Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)], { duration: 600 });
 }
 
-const foundIn = (s, d) => `found in ${fmt.format(s.squares)} of ${fmt.format(d.squares)} squares${s.surveyed ? `, ${fmt.format(s.surveyed)} surveyed` : ''}`;
+const inWoods = s => `${percent.format(Math.max(s.woods_share, 0.01))} in woods`;
+const foundIn = (s, d) => [s.squares && `found in ${fmt.format(s.squares)} of ${fmt.format(d.squares)} squares${s.surveyed ? `, ${fmt.format(s.surveyed)} surveyed` : ''}`,
+  s.woods_share && `a main tree in woods on ${percent.format(Math.max(s.woods_share, 0.01))} of the area`].filter(Boolean).join('; ');
 
 // The mapped wood that the pin is in, if any.
 function renderWood(wood) {
@@ -689,8 +696,12 @@ function renderWood(wood) {
     ...(wood.species.length ? ['. Main trees: ', el('em', { textContent: wood.species.join(', ') })] : []));
 }
 
+// Latin names, unless common ones are asked for. Two trees can share a common name: the one found more often gets it.
+const commonName = (s, all) => $('common').checked && s.common_name && all.find(o => o.common_name === s.common_name) === s ? s.common_name : null;
+
 function renderPlace() {
   const d = state.place, asList = $('as-list').checked;
+  renderSimple();
   $('cloud').hidden = $('common-label').hidden = asList;   // the list always has both names
   $('place-list').hidden = !asList;
   renderWood(d?.wood);
@@ -702,20 +713,18 @@ function renderPlace() {
   const listed = d.species.filter(s => !$('native-only').checked || s.status === 'native');
   $('summary').replaceChildren(el('b', { textContent: `${fmt.format(listed.length)} tree species` }), ` recorded within ${d.radius_km} km`);
   $('place-help').replaceChildren(...(listed.length ? [
-    asList ? '' : 'Larger: found in more of the 1 km squares around. ',
+    asList ? '' : 'Larger: found in more of the 1 km squares around, or a main tree in more of the woods. ',
     el('b', { className: 'native', textContent: 'Native' }), ', ', el('b', { className: 'introduced', textContent: 'introduced' }),
     ` or not listed in ${d.area.name}. Tap a name for its map, or a leaf on the map for its details; press and hold the map to move the area. A larger leaf means more of the squares around it have the species; zoom in for more.`,
-  ] : [`Nothing on record. That does not prove there are no trees: press and hold the map to look elsewhere, or choose a larger distance.${d.covers.length ? ` "Trees here" knows only ${d.covers.join(' and ')} so far.` : ''}`]));
+  ] : [`Nothing on record. That does not prove there are no trees: press and hold the map to look elsewhere, or choose a larger distance.${d.covers.length ? ` Our records cover only ${d.covers.join(' and ')} so far, and forest maps only some countries.` : ''}`]));
 
-  const top = Math.max(...listed.map(s => s.share));
+  const top = Math.max(...listed.map(s => s.likely));
   const byName = new Intl.Collator(lang).compare;
-  // Latin names, unless common ones are asked for. Two species can share a common name: the one found more often gets it.
-  const plain = s => $('common').checked && s.common_name && d.species.find(o => o.common_name === s.common_name) === s ? s.common_name : null;
-  const label = s => plain(s) ?? s.name;
+  const plain = s => commonName(s, d.species), label = s => plain(s) ?? s.name;
   $('cloud').replaceChildren(...listed.slice(0, CLOUD).sort((a, b) => byName(label(a), label(b))).map(s => {
     const tag = el('button', { type: 'button', className: s.status, title: `${[s.name, s.common_name].filter(Boolean).join(', ')}: ${foundIn(s, d)}` },
       leafIcon(s.name), plain(s) ?? el('em', { textContent: s.name }));
-    tag.style.fontSize = `${(13 + 21 * s.share / top).toFixed(1)}px`;
+    tag.style.fontSize = `${(13 + 21 * s.likely / top).toFixed(1)}px`;
     tag.onclick = () => showSpecies(s);
     return el('li', {}, tag);
   }));
@@ -726,8 +735,8 @@ function renderPlace() {
     pick.prepend(leafIcon(s.name));
     pick.className += ` ${s.status}`;
     pick.onclick = () => showSpecies(s);
-    return el('li', {}, pick, el('span', { className: 'counts' }, el('b', { textContent: `${fmt.format(s.squares)} of ${fmt.format(d.squares)}` }),
-      s.surveyed ? `${fmt.format(s.surveyed)} surveyed` : null));
+    return el('li', {}, pick, el('span', { className: 'counts' }, el('b', { textContent: s.squares ? `${fmt.format(s.squares)} of ${fmt.format(d.squares)}` : inWoods(s) }),
+      [s.surveyed && `${fmt.format(s.surveyed)} surveyed`, s.squares && s.woods_share && inWoods(s)].filter(Boolean).join(' · ')));
   }));
   const notes = [];
   if (!asList && listed.length > CLOUD) notes.push(`${fmt.format(listed.length - CLOUD)} rarer species are only in the list.`);
@@ -754,14 +763,19 @@ async function showSpecies(s, { frame = true } = {}) {
   if (frame) mapReady.then(framePlace);
   await load({ solo: s.name });
   if (s.squares && state.mode === 'genus' && state.solo === s.name && state.pinned) {
-    message(`${s.name}: ${foundIn(s, d)} within ${d.radius_km} km of the pin. Each mark is the middle of a 1 km square, not a tree.`);
+    message(`${s.name}: ${foundIn(s, d)}, within ${d.radius_km} km of the pin. Each mark is the middle of a 1 km square, not a tree.`);
   }
 }
 
 // [lon, lat] of the device. Fails with an error that says what the user can do about it.
-function whereAmI() {
+// On a page without HTTPS the error has a `link` to the same page with it, if the server has one.
+async function whereAmI() {
+  if (!window.isSecureContext) {
+    const { https_port: port } = await api('health').catch(() => ({}));
+    throw Object.assign(Error('Browsers give your location only to HTTPS pages, and this page is not one.'), {
+      link: port && el('a', { href: `https://${location.hostname}:${port}/?${$('simple').hidden ? 'here' : 'simple'}=1`, textContent: 'Open the HTTPS page' }) });
+  }
   return new Promise((found, fail) => {
-    if (!window.isSecureContext) return fail(Error('Browsers give your location only to HTTPS pages, and this page is not one.'));
     if (!navigator.geolocation) return fail(Error('This browser cannot tell your location.'));
     navigator.geolocation.getCurrentPosition(
       p => found([p.coords.longitude, p.coords.latitude]),
@@ -773,15 +787,15 @@ function whereAmI() {
 // Trees around the device or, if that fails, around the point tapped last, or else the middle of the map.
 // `asked`: the user wants the device's location, so say why there is none.
 async function locate(asked = true) {
-  $('summary').textContent = 'Finding you…';
-  let here, why;
-  try { here = await whereAmI(); } catch (e) { why = e.message; }
+  $('summary').textContent = $('simple-where').textContent = 'Finding you…';
+  let here, why, link;
+  try { here = await whereAmI(); } catch (e) { why = e.message; link = e.link; }
   if (state.mode !== 'place') return;
   const last = recall('last-tap');
-  await lookAround(...(here ?? last ?? map.getCenter().wrap().toArray()), { frame: true });
+  await lookAround(...(here ?? last ?? map.getCenter().wrap().toArray()), { frame: true, whose: here ? 'you' : last ? undefined : 'the middle of the map' });
   if (!why || !state.place || state.mode !== 'place') return;   // without an answer, lookAround has said what went wrong
-  if (last) message(`${asked ? `${why} ` : ''}Showing the place you tapped last.`);
-  else message(`${why} Showing the middle of the map: press and hold it to choose a place.`);
+  if (last) message(`${asked ? `${why} ` : ''}Showing the place you tapped last. `, asked && link);
+  else message(`${why} Showing the middle of the map: press and hold it to choose a place. `, link);
 }
 
 // The button on the map. MapLibre's own one goes dead, without a word, once the location is refused.
@@ -797,7 +811,7 @@ async function findMe() {
       message(null);
     }
   } catch (e) {
-    message(`${e.message} You can move the map by hand.`);
+    message(`${e.message} You can move the map by hand. `, e.link);
   } finally {
     $('find-me').classList.remove('busy');
   }
@@ -814,6 +828,90 @@ $('native-only').onchange = () => { renderPlace(); mapReady.then(syncMap); };
 $('as-list').onchange = renderPlace;
 $('common').checked = Boolean(recall('common-names'));
 $('common').onchange = () => { remember('common-names', $('common').checked); renderPlace(); mapReady.then(syncMap); };
+
+// ---- simple view ---------------------------------------------------------
+
+// Only names over the whole screen: the genera or species around, the most widespread first. It shows state.place, as "Trees here" does.
+const NAMES = 40, simple = { kind: recall('simple-kind') === 'species' ? 'species' : 'genera', genus: null };   // `genus`: only its species
+
+function showSimple(on) {
+  $('simple').hidden = !on;
+  for (const part of [$('map'), $('panel'), document.querySelector('header')]) part.inert = on;
+  $(on ? 'simple-content' : 'content').append($('credits'));
+  $(on ? 'simple' : 'panel').append($('credits-line'));
+}
+
+function openSimple({ genus = null } = {}) {
+  showSimple(true);
+  remember('simple', true);
+  simple.genus = genus;
+  history.replaceState({ simple: true, genus }, '', location.pathname);   // no genus in the address, or a reload would ask for its map
+  card?.remove();
+  state.pinned = false;
+  setMode('place');
+  if (state.place) renderPlace(); else locate();
+}
+
+// The map, with a step back to the names for the browser's back button.
+function leaveSimple() {
+  showSimple(false);
+  history.pushState(null, '');
+  map.resize();
+  map.setPadding(framing());
+}
+
+function pickName(s) {
+  if (s.genus) { leaveSimple(); showSpecies(s); return; }
+  const species = state.place.species.filter(o => o.genus === s.name);
+  if (species.length === 1) { pickName(species[0]); return; }
+  simple.genus = s.name;
+  history.pushState({ simple: true, genus: s.name }, '');
+  renderSimple();
+  $('simple-content').scrollTop = 0;
+}
+
+function renderSimple() {
+  if ($('simple').hidden) return;
+  const d = state.place, genera = simple.kind === 'genera' && !simple.genus;
+  $('simple-genera').ariaPressed = String(genera);
+  $('simple-species').ariaPressed = String(!genera);
+  $('simple-common').checked = $('common').checked;
+  $('simple-back').hidden = !simple.genus;
+  $('simple-back').replaceChildren('‹ All names · only ', el('em', { textContent: simple.genus ?? '' }), ' shown');
+  $('simple-where').textContent = d ? `Within ${d.radius_km} km of ${d.whose}` : '';
+  const all = !d ? [] : genera ? d.genera : d.species, rows = all.filter(s => !simple.genus || s.genus === simple.genus), shown = rows.slice(0, NAMES);
+  $('simple-cloud').replaceChildren(...shown.map(s => {
+    const plain = commonName(s, all);
+    const tag = el('button', { type: 'button', className: s.status, title: [s.name, s.common_name].filter(Boolean).join(', ') }, leafIcon(s.name), plain ?? el('em', { textContent: s.name }));
+    tag.style.fontSize = `${(14 + 28 * Math.sqrt(s.likely / shown[0].likely)).toFixed(1)}px`;
+    tag.onclick = () => pickName(s);
+    return el('li', {}, tag);
+  }));
+  $('simple-note').replaceChildren(...(shown.length ? [
+    d.wood ? `The forest map of ${d.wood.region} has a wood right here: ${d.wood.type}. ` : '',
+    'The larger a name, the more widespread it is around here, as far as records and forest maps tell. ',
+    el('b', { className: 'native', textContent: 'Native' }), ', ', el('b', { className: 'introduced', textContent: 'introduced' }), ` or not listed in ${d.area.name}. `,
+    rows.length > shown.length ? `${fmt.format(rows.length - shown.length)} rarer ones are under “Trees here” on the map.` : '',
+  ] : d ? ['Nothing on record. That does not prove there are no trees: choose another place on the map.'] : []));
+}
+
+for (const kind of ['genera', 'species']) {
+  $(`simple-${kind}`).onclick = () => {
+    Object.assign(simple, { kind, genus: null });
+    remember('simple-kind', kind);
+    history.replaceState({ simple: true }, '');
+    renderSimple();
+  };
+}
+$('simple-back').onclick = () => history.back();
+$('simple-common').onchange = () => { $('common').checked = $('simple-common').checked; $('common').onchange(); };
+$('simple-locate').onclick = () => { simple.genus = null; locate(); };
+$('simple-map').onclick = () => { remember('simple', false); leaveSimple(); if (state.place) framePlace(); };
+$('simple-open').onclick = () => { history.pushState({ simple: true }, ''); openSimple(); };
+window.onpopstate = e => {
+  if (e.state?.simple) openSimple({ genus: e.state.genus });
+  else if (!$('simple').hidden) showSimple(false);
+};
 
 // ---- controls ------------------------------------------------------------
 
@@ -854,7 +952,9 @@ input.onblur = () => setTimeout(() => { open(false); input.value = state.genus; 
 // Keep the focus, so that blur does not close the list before the tap is complete.
 list.onpointerdown = $('backdrop').onpointerdown = $('genus-close').onpointerdown = e => e.preventDefault();
 // The backdrop catches taps outside the list: the map would neither close it nor ignore them.
-$('backdrop').onclick = $('genus-close').onclick = dismiss;
+$('backdrop').onclick = dismiss;
+// Empties the box, ready for another name; when it is empty already, closes the list.
+$('genus-close').onclick = () => { if (!input.value) { dismiss(); return; } input.value = ''; input.focus(); suggest(); };
 input.onclick = () => { if (list.hidden) input.onfocus(); };   // still focused after a phone's keyboard was put away
 list.onclick = e => { const li = e.target.closest('li'); if (li) choose(li.dataset.genus); };
 input.onkeydown = e => {
@@ -933,6 +1033,9 @@ async function listDatasets() {
 }
 
 input.value = state.genus;
+// The simple view comes back if it was the last one used, unless a link asks for a genus.
+const startSimple = params.has('simple') || (recall('simple') === true && (last || !params.get('genus')) && !params.has('here'));
+if (startSimple) { history.replaceState({ simple: true }, ''); showSimple(true); $('simple-where').textContent = 'Finding you…'; }
 try {
   state.areas = await api('areas');
   const [world, europe, ...countries] = state.areas;
@@ -943,7 +1046,9 @@ try {
   loadGenera();
   await load({ frame: !last });
   input.value = state.genus;
-  if (Array.isArray(last?.point) && last.point.every(Number.isFinite) && state.mode === 'genus') { setMode('place'); lookAround(...last.point); }
+  if (startSimple) openSimple();
+  else if (params.has('here')) { setMode('place'); locate(); }
+  else if (Array.isArray(last?.point) && last.point.every(Number.isFinite) && state.mode === 'genus') { setMode('place'); lookAround(...last.point); }
 } catch (e) {
   $('summary').textContent = 'Treemaps';
   message(`Cannot reach the server: ${e.message}`);

@@ -1133,3 +1133,26 @@ def test_corners_keeps_only_real_ones():
     assert sorted(corners([(0, 0), (8, 0), (8, 0), (16, 0), (16, 16), (8, 16), (0, 16)])) == [(0, 0), (0, 16), (16, 0), (16, 16)]
     assert sorted(corners([(0, 0), (8, 0), (8, 8), (16, 8), (8, 8), (0, 8)])) == sorted(square)   # a spike
     assert corners([(0, 0), (8, 0), (16, 0)]) == corners([(0, 0), (8, 8)]) == corners([]) == []
+
+
+def test_trees_ranks_by_records_and_woods(wooded):
+    data, rows = trees(wooded, lat=43.005, lon=11.005, radius_km=2)
+    ilex, nigra = rows["Quercus ilex"], rows["Pinus nigra"]   # both main trees of the wood; only the oak is on record
+    assert ilex["squares"] == 1 and ilex["share"] == ilex["likely"] == 1 and 0 < ilex["woods_share"] < 1
+    assert (nigra["squares"], nigra["share"], nigra["countries"]) == (0, 0, []) and nigra["likely"] == nigra["woods_share"] > 0
+    assert [t["likely"] for t in data["species"]] == sorted((t["likely"] for t in data["species"]), reverse=True)
+    genera = {g["name"]: g for g in data["genera"]}
+    assert list(genera) == ["Quercus", "Pinus"] and genera["Quercus"]["species"] == 2 and genera["Quercus"]["status"] == "native"
+    assert genera["Quercus"]["common_name"] == "quercia" and genera["Pinus"]["likely"] == nigra["likely"]
+    assert any("Friuli" in a["short"] for a in data["attribution"])   # its map is credited even where the point is in no wood
+
+
+def test_trees_from_woods_alone(wooded):
+    data, rows = trees(wooded, lat=43.005, lon=11.105, radius_km=1)
+    assert data["squares"] == 0 and rows and all(t["share"] == 0 and t["likely"] > 0 for t in rows.values())
+
+
+def test_health_names_the_https_port(client, monkeypatch):
+    assert client.get("/api/v1/health").json()["https_port"] is None
+    monkeypatch.setenv("TREEMAPS_HTTPS_PORT", "8443")
+    assert client.get("/api/v1/health").json()["https_port"] == 8443

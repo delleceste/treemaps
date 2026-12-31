@@ -46,8 +46,25 @@ map of Russia needs the whole country. Once Russia's own export is loaded it tak
 Europe shows Russia as far as 67° E.
 
 To open it from a phone on the same network, add `--host 0.0.0.0` and browse to this computer's address.
-The "find me" button needs HTTPS there, because browsers allow location only on HTTPS or localhost.
-Without it, "Trees here" opens at the point you tapped last.
+Browsers tell a page your location only over HTTPS or on localhost. For a phone, make a certificate of your own (put in this computer's address) and serve
+the same pages on a second port. `TREEMAPS_HTTPS_PORT`, set for both services, lets the plain page link to the secure one:
+
+```sh
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 825 -subj "/CN=Treemaps" \
+  -addext "subjectAltName=DNS:localhost,IP:192.168.1.10" -keyout data/https.key -out data/https.crt
+chmod 600 data/https.key
+export TREEMAPS_HTTPS_PORT=8443
+.venv/bin/uvicorn treemaps.app:app --host 0.0.0.0 --port 8000 &
+.venv/bin/uvicorn treemaps.app:app --host 0.0.0.0 --port 8443 --ssl-keyfile data/https.key --ssl-certfile data/https.crt &
+```
+
+The browser warns once that it does not know who made the certificate. A public site needs one from a recognised authority instead.
+Without a location, "Trees here" and the simple view open at the point you tapped last.
+
+**The simple view** shows only names over the whole screen: the genera or species around you, the most widespread first. Tap a genus for its species, and a
+species for its map; the browser's back button returns to the names. Open it from "Trees here" or with `/?simple=1`. It comes back next time, until you
+press "Map". Names are ranked by the larger of two shares: of the 1 km squares nearby with the tree on record, and of the area in mapped woods where it is
+a main tree. This says how widespread a tree is, not the chance of meeting it, and in towns garden trees come first, as people often photograph them.
 
 The page opens where you left it: same genus, area, centre and zoom, and the same point if "Trees here" was on. This is remembered in the browser only,
 so each browser or phone has its own. A link to another genus or area starts with the whole area.
