@@ -83,32 +83,92 @@ class Store:
 
     @staticmethod
     def _search_key(name):
-        return "".join(c for c in unicodedata.normalize("NFKD", name.casefold()) if not unicodedata.combining(c))
+        plain = "".join(c for c in unicodedata.normalize("NFKD", name.casefold()) if not unicodedata.combining(c))
+        return " ".join(re.findall(r"[^\W_]+", plain))
+
+    @staticmethod
+    def _one_edit(a, b):
+        """One insertion, deletion, substitution or adjacent transposition."""
+        if abs(len(a) - len(b)) > 1:
+            return False
+        if len(a) > len(b):
+            a, b = b, a
+        first = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), len(a))
+        if len(a) != len(b):
+            return a[first:] == b[first + 1:]
+        return first < len(a) and (
+            a[first + 1:] == b[first + 1:]
+            or a[first:first + 2] == b[first:first + 2][::-1] and a[first + 2:] == b[first + 2:]
+        )
+
+    @staticmethod
+    def _search_words(query, words, fuzzy=False):
+        """Match every query word to a distinct word in one name."""
+        if len(query) > len(words):
+            return False
+        available = list(words)
+        unmatched = []
+        for token in query:
+            index = next((i for i, word in enumerate(available) if word.startswith(token)), None)
+            if index is None:
+                unmatched.append(token)
+            else:
+                available.pop(index)
+        if fuzzy:
+            return len(unmatched) == 1 and len(unmatched[0]) >= 4 and any(
+                Store._one_edit(unmatched[0], word) for word in available
+            )
+        return not unmatched
 
     @cached_property
     def search_names(self):
         names = {}
-        for genus, name, alias in self.rows(
-            "SELECT s.genus, s.name, n.name FROM species s JOIN names n ON s.id = n.species_id WHERE s.is_tree"
+        for genus, name, family, alias in self.rows(
+            "SELECT s.genus, s.name, s.family, n.name FROM species s JOIN names n ON s.id = n.species_id WHERE s.is_tree"
         ):
-            names.setdefault((genus, name), set()).update((self._search_key(name), self._search_key(alias)))
+            names.setdefault((genus, name), set()).update(filter(None, (name, family, alias)))
         common = {}
         if self.records_uri:
             common = {name: values for name, *values in self.rows("SELECT species, it, en, de, fr, es FROM own.common_names")}
-        return [(genus, name, aliases, common.get(name, (None,) * 5)) for (genus, name), aliases in names.items()]
+        out = []
+        for (genus, name), aliases in names.items():
+            labels = common.get(name, (None,) * 5)
+            keys = {self._search_key(alias) for alias in aliases.union(filter(None, labels))}
+            out.append((genus, name, tuple((key, tuple(key.split())) for key in keys if key), labels))
+        return out
 
     def search(self, query, lang):
-        q = self._search_key(" ".join(query.split()))
+        q = self._search_key(query)
         if len(q) < 2:
             return []
         idx = ("it", "en", "de", "fr", "es").index(lang)
+        tokens = sorted(q.split(), key=len, reverse=True)
+
+        def rank(keys):
+            best = 5
+            for key, words in keys:
+                if q == key:
+                    return 0
+                if key.startswith(q):
+                    best = 1
+                elif best > 2 and f" {q}" in f" {key}":
+                    best = 2
+                elif best > 3 and len(tokens) > 1 and self._search_words(tokens, words):
+                    best = 3
+                elif best > 4 and q in key:
+                    best = 4
+            return best
+
         hits = []
-        for genus, name, aliases, common in self.search_names:
-            keys = (*aliases, *(self._search_key(label) for label in common if label))
-            rank = min((0 if q == key else 1 if key.startswith(q) else 2
-                        for key in keys if q in key), default=3)
-            if rank < 3:
-                hits.append((rank, name, genus, common[idx] or common[1]))
+        for genus, name, keys, common in self.search_names:
+            score = rank(keys)
+            if score < 5:
+                hits.append((score, name, genus, common[idx] or common[1]))
+        if not hits and len(tokens[0]) >= 4:
+            for genus, name, keys, common in self.search_names:
+                extra_words = [len(words) - len(tokens) for _, words in keys if self._search_words(tokens, words, fuzzy=True)]
+                if extra_words:
+                    hits.append((5 + min(extra_words), name, genus, common[idx] or common[1]))
         return [dict(name=name, genus=genus, common_name=label)
                 for _, name, genus, label in sorted(hits)[:20]]
 

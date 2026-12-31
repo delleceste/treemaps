@@ -86,10 +86,12 @@ header select { max-width: 40%; }
   position: absolute; top: 48px; left: 0; min-width: 100%; width: min(360px, 100vw - 16px); max-height: 50dvh; overflow: auto; margin: 0; padding: 4px;
   list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 16px #0004;
 }
-#suggestions li { display: flex; gap: 8px; align-items: baseline; padding: 10px 8px; border-radius: 6px; cursor: pointer; }
-#suggestions li[aria-selected="true"], #suggestions li:hover { background: var(--hover); }
+#suggestions ul { margin: 0; padding: 0; list-style: none; }
+#suggestions [role="option"] { display: flex; gap: 8px; align-items: center; padding: 8px; min-height: 44px; border-radius: 6px; cursor: pointer; }
+#suggestions [role="option"][aria-selected="true"], #suggestions [role="option"]:hover { background: var(--hover); }
 #suggestions small { color: var(--ink-2); }
-#suggestions small:last-child { margin-left: auto; white-space: nowrap; }
+.search-group-label, .search-empty { display: block; padding: 6px 8px; color: var(--ink-2); font-size: 0.875rem; }
+.search-group-label { font-weight: 650; }
 
 #panel {
   position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; height: var(--panel-h); display: flex; flex-direction: column;
@@ -241,9 +243,15 @@ body:has(#panel.closed) :is(.maplibregl-ctrl-bottom-left, .maplibregl-ctrl-botto
   transform: translateX(-50%); display: flex; gap: 6px; white-space: nowrap;
 }
 #photo-point-controls button { min-height: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
-body:has(#photo-point-controls:not([hidden])) #map::after {
-  content: '＋'; position: absolute; z-index: 1; pointer-events: none; left: 50%; top: 50%;
+#photo-point-marker {
+  display: none; position: fixed; z-index: 1; pointer-events: none; left: 50%;
+  top: calc((100% + 60px - var(--panel-h) - var(--nav-h)) / 2);
   transform: translate(-50%, -50%); color: var(--accent); background: var(--surface); border-radius: 50%; padding: 0 5px;
+}
+body:has(#photo-point-controls:not([hidden])) #photo-point-marker { display: block; }
+body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 2); }
+@media (min-width: 800px) {
+  #photo-point-marker, body:has(#panel.closed) #photo-point-marker { left: calc((100% + 400px) / 2); top: 50%; }
 }
 
 
@@ -254,3 +262,59 @@ body:has(#photo-point-controls:not([hidden])) #map::after {
 #forest-details .link { min-height: 36px; text-align: left; }
 #forest-coverage { margin: 10px 0; }
 #forest-coverage summary { cursor: pointer; }
+
+#photo-results > ul { list-style: none; margin: 4px 0 0; padding: 0; }
+#photo-results label select { margin: 4px 0; min-height: 36px; }
+#photo-results .photo-evidence { margin: 4px 0 8px; padding-left: 24px; color: var(--ink-2); font-size: .9rem; }
+
+#field-guide { margin-top: 10px; }
+#guide-search {
+  width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px;
+  background: var(--surface); font-size: 16px;
+}
+#place-list li { flex-wrap: wrap; }
+#place-list .guide-evidence { display: flex; flex-wrap: wrap; width: 100%; gap: 2px 12px; padding: 0 4px 8px; color: var(--ink-2); }
+.guide-details { min-height: 44px; }
+#place-shapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 8px; list-style: none; padding: 0; }
+#place-shapes li { display: grid; grid-template-rows: 1fr auto; border: 1px solid var(--line); border-radius: 8px; }
+#place-shapes .pick {
+  display: grid; align-content: start; width: 100%; height: 100%; padding: 8px;
+  border-radius: 8px; overflow-wrap: anywhere;
+}
+#place-shapes .leaf { float: none; justify-self: center; width: 56px; height: 56px; margin: 0; color: var(--c, var(--accent)); }
+
+:root { --nav-h: calc(50px + env(safe-area-inset-bottom)); }
+#main-nav {
+  position: fixed; z-index: 3; bottom: 0; left: 0; right: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); min-height: var(--nav-h);
+  padding: 0 2px env(safe-area-inset-bottom); background: var(--surface); border-top: 1px solid var(--line);
+}
+#main-nav button {
+  min-height: 48px; padding: 3px 1px; border: 0; background: none; cursor: pointer; font-size: clamp(.72rem, 3.2vw, .92rem);
+}
+#main-nav button[aria-pressed=true] {
+  background: var(--hover); color: var(--accent); font-weight: 650; box-shadow: inset 0 3px var(--accent);
+}
+#main-nav button:focus-visible { outline-offset: -3px; }
+#main-nav #photo-open { box-shadow: none; height: auto; border-radius: 0; background: none; }
+#saved { width: min(440px, calc(100% - 24px)); }
+#saved-list { list-style: none; margin: 0 0 12px; padding: 0; }
+#saved-list button {
+  min-height: 44px; width: 100%; padding: 4px; background: none; color: var(--accent);
+  border: 0; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left;
+}
+#species .species-info { min-height: 44px; padding: 0 6px; flex-shrink: 0; }
+@media (max-width: 799.9px) {
+  #panel { bottom: var(--nav-h); }
+  #panel.closed ~ #restore { bottom: calc(10px + var(--nav-h)); }
+  .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right { bottom: calc(var(--panel-h) + var(--nav-h)); }
+  body:has(#panel.closed) :is(.maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right) { bottom: calc(56px + var(--nav-h)); }
+}
+@media (min-width: 800px) {
+  #main-nav { left: 8px; right: auto; bottom: 8px; width: 384px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  #panel { bottom: calc(16px + var(--nav-h)); }
+  #panel.closed { bottom: auto; }
+}
+
+#photo-results .photo-species-details { width: auto; margin: 0 0 6px 6px; min-height: 36px; border: 0; }
+.tree footer { flex-wrap: wrap; }

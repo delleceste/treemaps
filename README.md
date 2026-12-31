@@ -85,14 +85,25 @@ A page can be linked directly: `/?genus=Pinus&area=EUROPE`.
 
 To add a country, follow [ADD_COUNTRY.md](ADD_COUNTRY.md).
 
+## Main navigation
+
+The main navigation opens **Explore**, **Nearby**, **Forests**, **Identify** and **Saved**. Open a species' **Details**
+to see its checklist names, range, local records when available, and mapped woodland evidence. Copy the species link
+or save the species on this device to find it under **Saved**.
+
 ## Search and discover trees
 
-Search by genus, scientific species name, synonym or available common name. Species search uses the global checklist,
+Search by genus, family, scientific species name, synonym, available common name or supported map area. Search handles accents, partial words and many one-letter typos. Species search uses the global checklist,
 with common names from the local occurrence database when installed. Select a species to open its map. Copy the address
 to share it, for example `/?genus=Quercus&area=IT&species=Quercus%20ilex`. Change the area if you want to check another region.
 
-**Trees here** opens as a ranked list. Use **My location** or move the map and press **Search this map area**.
-You can still switch to the name cloud. The primary controls use Italian when the browser prefers Italian.
+In **Nearby**, use **My location** or move the map and press **Search this map area**. The field guide opens as a ranked
+list, with leaf illustrations and the name cloud also available. Filter the list by common or scientific name,
+native status, or trees identified as main species in mapped woods.
+
+The list shows recorded squares and the estimated share of the search area where mapped woods name the species as a
+main tree. Open a species' map by selecting its name, or choose **Details** for its field guide entry.
+The primary controls use Italian when the browser prefers Italian.
 
 ## Explore forests
 
@@ -106,7 +117,7 @@ without naming any species. On a server without woodland maps, install the desir
 
 ## Identify a tree from photos
 
-Open **Tree photo** and take or upload up to five photos of the same tree. On phones the browser asks for the native camera
+Open **Identify** and take or upload up to five photos of the same tree. On phones the browser asks for the native camera
 with the rear lens preferred. The browser and operating system decide which camera or picker opens. Desktop webcam capture
 needs HTTPS or localhost. Try combining a leaf close-up with bark, flowers or fruit.
 
@@ -116,9 +127,11 @@ Select a suggestion to open its map. **Photo results** returns to the same candi
 **Start over** clears the current photos and results.
 
 Compare with nearby records using the device's current location or a point you choose on the map. You can also choose
-**Without location**. Treemaps rounds the selected coordinates to three decimal places and uses them to query **Trees here**.
-Pl@ntNet receives the photos and language preference. **Recorded nearby** marks suggestions found within the displayed
-radius and leaves the image scores intact. Photo identification still works if nearby records or location permission are unavailable.
+**Without location**. Treemaps rounds the coordinates to three decimal places for the nearby records lookup.
+Pl@ntNet receives the photos and language preference. Each suggestion keeps its photo score and shows any geographic
+evidence available, including recorded squares, mapped woodland share, and whether the selected stand names the species.
+You can sort by photo score or nearby evidence. Photo identification also works when nearby records or location
+permission are unavailable.
 
 Create a [Pl@ntNet API key](https://my.plantnet.org/) and set `PLANTNET_API_KEY` in the server environment before starting
 Uvicorn. Keep the key out of source control and browser code. Without a key, capture and preview still work.
@@ -143,6 +156,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/records/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | our own copy as vector tiles |
 | `GET /api/v1/leaves/{z}/{x}/{y}.mvt` | one point per species and neighbourhood with its `size` and `room`, from zoom 5 (one genus: 8), for drawing leaves; add `genus=Quercus&area=IT` for one genus |
 | `GET /api/v1/trees?lat=43.77&lon=11.25&lang=it` | every tree species around a point, of any genus; `radius_km` is chosen if left out |
+| `GET /api/v1/species/profile?name=Quercus+ilex&area=IT` | checklist-backed species details, synonyms, native range and mapped woods |
 | `GET /api/v1/tree?name=Quercus ilex&lat=45.65&lon=13.78` | one species: names, family, squares per country, and its records in the square around a point |
 | `GET /api/v1/genera/{genus}/relatives?of=Larix decidua` | the tree species of a genus in the whole world, most recorded first, and where each is native |
 | `GET /api/v1/densest?name=Larix sibirica` | the place in the world where a species is most recorded, within its native range |

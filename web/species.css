@@ -1,0 +1,22 @@
+#species-profile { width: min(36rem, calc(100% - 24px)); }
+#species-heading { display: flex; align-items: center; gap: 12px; }
+#species-heading .leaf { flex: 0 0 32px; width: 32px; height: 32px; }
+#species-heading h2, #species-heading p { margin: 0; overflow-wrap: anywhere; }
+#species-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 8px; }
+#species-actions form { margin: 0; }
+#species-actions button {
+  min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); cursor: pointer;
+}
+#species-actions #species-show-map { background: var(--accent); color: var(--surface); }
+#species-save[aria-pressed="true"] { border-color: var(--accent); }
+#species-share-address { width: 100%; }
+#species-profile-status:empty { display: none; }
+#species-profile-content section { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; }
+#species-profile-content h3 { margin: 0; font-size: 1rem; }
+#species-profile-content p { margin: 6px 0 0; }
+#species-profile-content dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 10px; }
+#species-profile-content dt { color: var(--ink-2); }
+#species-profile-content dd { margin: 0; }
+#species-profile-content details { margin-top: 12px; }
+#species-profile-content summary { cursor: pointer; color: var(--accent); }

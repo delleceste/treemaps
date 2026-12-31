@@ -1,3 +1,4 @@
+import { bindSpecies } from './species.js';
 import { bindForests } from './forests.js';
 import { api } from './api.js';
 import { bindIdentification } from './identification.js';
@@ -105,7 +106,8 @@ function setPanel({ open = true, compact = sheet.compact } = {}) {
 }
 
 function framing() {
-  const covered = $('panel').classList.contains('closed') ? 60 : panelHeight() + 8;
+  const nav = $('main-nav').offsetHeight;
+  const covered = nav + ($('panel').classList.contains('closed') ? 60 : panelHeight() + 8);
   return wide.matches ? { top: 20, bottom: 20, left: 410, right: 60 } : { top: 64, bottom: covered, left: 8, right: 8 };
 }
 
@@ -428,6 +430,8 @@ function renderList() {
     const swatch = el('span', { className: 'swatch' });
     const row = el('li', { className: state.solo === s.name ? 'solo' : '' },
       el('label', {}, box, swatch), pick,
+      el('button', { type: 'button', className: 'link species-info', textContent: tr('Details'),
+        ariaLabel: `${tr('Species details')} · ${s.name}`, onclick: () => speciesDetails.open(s.accepted_name ?? s.name) }),
       el('span', { className: 'counts' }, el('b', { textContent: fmt.format(s.squares ?? s.records) }),
         s.surveyed ? `${fmt.format(s.surveyed)} surveyed` : s.inventory ? `${fmt.format(s.inventory)} plots` : null));
     row.style.setProperty('--c', colour(s.name));
@@ -626,7 +630,7 @@ async function showTree({ name, size, at: [lon, lat], densest = null }) {
     others,
     d.native_in.length ? el('p', { className: 'range', textContent: `Native to ${some(d.native_in, 3)}` }) : '',
     el('dl', {}, ...facts.flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })])),
-    el('footer', {}, state.mode === 'genus' && state.solo === name ? null : only, link('Wikipedia', `https://${lang}.wikipedia.org/w/index.php?search=${query}`), link('GBIF', `https://www.gbif.org/species/search?q=${query}`)));
+    el('footer', {}, el('button', { type: 'button', textContent: tr('Species details'), onclick: () => speciesDetails.open(d.accepted_name ?? name) }), state.mode === 'genus' && state.solo === name ? null : only, link('Wikipedia', `https://${lang}.wikipedia.org/w/index.php?search=${query}`), link('GBIF', `https://www.gbif.org/species/search?q=${query}`)));
   const settle = () => {   // now that the size is known
     if (!popup.isOpen()) return;
     // Above or below the leaf, wherever the map has to move less to show all of the card.
@@ -834,7 +838,6 @@ function framePlace() {
   map.fitBounds([Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)], { duration: 600 });
 }
 
-const inWoods = s => `${percent.format(Math.max(s.woods_share, 0.01))} in woods`;
 const foundIn = (s, d) => [s.squares && `found in ${fmt.format(s.squares)} of ${fmt.format(d.squares)} squares${s.surveyed ? `, ${fmt.format(s.surveyed)} surveyed` : ''}`,
   s.woods_share && `a main tree in woods on ${percent.format(Math.max(s.woods_share, 0.01))} of the area`].filter(Boolean).join('; ');
 
@@ -848,50 +851,79 @@ function renderWood(wood) {
 // Latin names, unless common ones are asked for. Two trees can share a common name: the one found more often gets it.
 const commonName = (s, all) => $('common').checked && s.common_name && all.find(o => o.common_name === s.common_name) === s ? s.common_name : null;
 
-function renderPlace() {
-  const d = state.place, asList = $('as-list').checked;
-  renderSimple();
-  $('cloud').hidden = $('common-label').hidden = asList;   // the list always has both names
-  $('place-list').hidden = !asList;
-  renderWood(d?.wood);
+const guideViews = { list: 'place-list', shapes: 'place-shapes', cloud: 'cloud' };
+const savedGuideView = recall('field-guide-view');
+let guideView = Object.hasOwn(guideViews, savedGuideView) ? savedGuideView : recall('nearby-list') === false ? 'cloud' : 'list';
+
+function renderPlace({ guideOnly = false } = {}) {
+  const d = state.place;
+  if (!guideOnly) {
+    renderSimple();
+    renderWood(d?.wood);
+  }
+  $('field-guide').hidden = !d?.species.length;
+  $('common-label').hidden = guideView !== 'cloud';
+  for (const [view, content] of Object.entries(guideViews)) {
+    $(`guide-${view}`).ariaPressed = String(guideView === view);
+    $(content).hidden = view !== guideView;
+    $(content).replaceChildren();
+  }
   if (!d) {
-    $('summary').textContent = 'Trees here';
-    for (const id of ['cloud', 'place-list', 'place-help', 'place-note']) $(id).replaceChildren();
+    $('summary').textContent = tr('Trees here');
+    $('place-help').textContent = $('place-note').textContent = '';
     return;
   }
-  const listed = d.species.filter(s => !$('native-only').checked || s.status === 'native');
-  $('summary').replaceChildren(el('b', { textContent: `${fmt.format(listed.length)} tree species` }), ` recorded within ${d.radius_km} km`);
-  $('place-help').replaceChildren(...(listed.length ? [
-    asList ? '' : 'Larger: found in more of the 1 km squares around, or a main tree in more of the woods. ',
-    el('b', { className: 'native', textContent: 'Native' }), ', ', el('b', { className: 'introduced', textContent: 'introduced' }),
-    ` or not listed in ${d.area.name}. Tap a name for its map, or a leaf on the map for its details; press and hold the map to move the area. Where there is room, a larger leaf means more of the squares around it have the species; zoom in for more.`,
-  ] : [`Nothing on record. That does not prove there are no trees: press and hold the map to look elsewhere, or choose a larger distance.${d.covers.length ? ` Our records cover only ${d.covers.join(' and ')} so far, and forest maps only some countries.` : ''}`]));
+  const key = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase();
+  const words = key($('guide-search').value.trim()).split(/\s+/).filter(Boolean);
+  const listed = d.species.filter(s =>
+    (!$('native-only').checked || s.status === 'native') &&
+    (!$('guide-woods').checked || s.woods_share > 0) &&
+    (!words.length || words.every(word => key([s.name, s.accepted_name, s.common_name].filter(Boolean).join(' ')).includes(word))));
+  const total = fmt.format(d.species.length);
+  $('summary').replaceChildren(el('b', { textContent: listed.length === d.species.length ? total : `${fmt.format(listed.length)} / ${total}` }),
+    ` ${tr('tree species')} · ${fmt.format(d.radius_km)} km`);
 
-  const top = Math.max(...listed.map(s => s.likely));
-  const byName = new Intl.Collator(lang).compare;
-  const plain = s => commonName(s, d.species), label = s => plain(s) ?? s.name;
-  $('cloud').replaceChildren(...listed.slice(0, CLOUD).sort((a, b) => byName(label(a), label(b))).map(s => {
-    const tag = el('button', { type: 'button', className: s.status, title: `${[s.name, s.common_name].filter(Boolean).join(', ')}: ${foundIn(s, d)}` },
-      leafIcon(s.name), plain(s) ?? el('em', { textContent: s.name }));
-    tag.style.fontSize = `${(13 + 21 * s.likely / top).toFixed(1)}px`;
-    tag.onclick = () => showSpecies(s);
-    return el('li', {}, tag);
-  }));
-  $('place-list').replaceChildren(...listed.map(s => {
-    const status = { native: 'native', introduced: 'introduced', unlisted: `not listed for ${d.area.name}`, unknown: 'name not in the checklist' }[s.status];
-    const pick = el('button', { type: 'button', className: 'pick', title: 'Show its map' },
-      el('em', { textContent: s.common_name || s.name }), el('small', { textContent: [s.common_name && s.name, status].filter(Boolean).join(' · ') }));
-    pick.prepend(leafIcon(s.name));
-    pick.className += ` ${s.status}`;
-    pick.onclick = () => showSpecies(s);
-    return el('li', {}, pick, el('span', { className: 'counts' }, el('b', { textContent: s.squares ? `${fmt.format(s.squares)} of ${fmt.format(d.squares)}` : inWoods(s) }),
-      [s.surveyed && `${fmt.format(s.surveyed)} surveyed`, s.squares && s.woods_share && inWoods(s)].filter(Boolean).join(' · ')));
-  }));
   const notes = [];
-  if (!asList && listed.length > CLOUD) notes.push(`${fmt.format(listed.length - CLOUD)} rarer species are only in the list.`);
-  if (d.checklist_note) notes.push(`Native status is for ${d.checklist_note} as a whole.`);
+  if (d.checklist_note) notes.push(`${tr('Native status applies to this whole region')}: ${d.checklist_note}.`);
+  if (!listed.length) {
+    $('place-help').textContent = d.species.length
+      ? tr('No trees match these filters.')
+      : tr('No trees are on record here. Try a larger distance or another area.');
+    if (!d.species.length && d.covers.length) notes.push(`${tr('Occurrence records cover')}: ${d.covers.join(', ')}.`);
+  } else if (guideView === 'cloud') {
+    $('place-help').textContent = tr('Larger names have more records across the area or are main trees in more of its mapped woods.');
+    const top = Math.max(...listed.map(s => s.likely));
+    const byName = new Intl.Collator(lang).compare;
+    const common = s => commonName(s, d.species), label = s => common(s) ?? s.name;
+    $('cloud').append(...listed.slice(0, CLOUD).sort((a, b) => byName(label(a), label(b))).map(s => {
+      const tag = el('button', { type: 'button', className: s.status, title: `${s.name} · ${foundIn(s, d)}`, onclick: () => showSpecies(s) },
+        leafIcon(s.name), common(s) ?? el('em', { textContent: s.name }));
+      tag.style.fontSize = `${(top ? 13 + 21 * s.likely / top : 13).toFixed(1)}px`;
+      return el('li', {}, tag);
+    }));
+    if (listed.length > CLOUD) notes.push(tr('Open List to see every result.'));
+  } else {
+    const shapes = guideView === 'shapes';
+    $('place-help').textContent = shapes
+      ? tr('Leaf illustrations show typical shapes. Some represent the genus as a whole.')
+      : tr('Ranked by the greater of recorded-square share or estimated area where each species is a main tree in mapped woods.');
+    $(guideViews[guideView]).append(...listed.map(s => {
+      const status = tr({ native: 'Native', introduced: 'Introduced', unlisted: 'Unlisted locally', unknown: 'Checklist status unknown' }[s.status] ?? 'Checklist status unknown');
+      const pick = el('button', { type: 'button', className: `pick ${s.status ?? ''}`, onclick: () => showSpecies(s) },
+        leafIcon(s.name), el(s.common_name ? 'strong' : 'em', { textContent: s.common_name || s.name }),
+        el('small', { textContent: [s.common_name && s.name, status].filter(Boolean).join(' · ') }));
+      const details = el('button', { type: 'button', className: 'link guide-details', textContent: tr('Details'),
+        ariaLabel: `${tr('Details')}: ${s.common_name || s.name}`, onclick: () => speciesDetails.open(s.accepted_name ?? s.name) });
+      if (shapes) return el('li', {}, pick, details);
+      const evidence = el('small', { className: 'guide-evidence' },
+        s.squares ? el('span', { textContent: `${fmt.format(s.squares)} / ${fmt.format(d.squares)} ${tr('recorded squares')}` +
+          (s.surveyed ? ` (${fmt.format(s.surveyed)} ${tr('from forest surveys')})` : '') }) : null,
+        s.woods_share ? el('span', { textContent: `${s.woods_share < 0.01 ? '<' + percent.format(0.01) : percent.format(s.woods_share)} ${tr('of the area as a main tree in mapped woods')}` }) : null);
+      return el('li', {}, pick, details, evidence);
+    }));
+  }
   $('place-note').textContent = notes.join(' ');
-  showCredits(d);
+  if (!guideOnly) showCredits(d);
 }
 
 // The map of one species, still around the point, so that what the list counted can be seen.
@@ -986,6 +1018,13 @@ const forests = bindForests({
     lookAround(...point, { frame: true, whose: tr('the selected forest') });
   },
 });
+for (const mode of ['genus', 'place', 'forest']) {
+  $('mode-' + mode).addEventListener('click', () => {
+    if (!$('panel').classList.contains('closed')) return;
+    setPanel();
+    map.setPadding(framing());
+  });
+}
 $('mode-forest').onclick = () => { setMode('forest'); forests.enter(); };
 $('mode-genus').onclick = () => { setMode('genus'); if (state.data) renderList(); else load({ frame: true }); };
 $('mode-place').onclick = () => { setMode('place'); if (state.place) renderPlace(); else locate(false); };
@@ -996,8 +1035,14 @@ $('nearby-center').onclick = () => {
 };
 $('radius').onchange = () => { if (point) lookAround(...point, { frame: true }); };
 $('native-only').onchange = () => { renderPlace(); mapReady.then(syncMap); };
-$('as-list').checked = recall('nearby-list') ?? true;
-$('as-list').onchange = () => { remember('nearby-list', $('as-list').checked); renderPlace(); };
+for (const view of Object.keys(guideViews)) {
+  $(`guide-${view}`).onclick = () => {
+    guideView = view;
+    remember('field-guide-view', view);
+    renderPlace({ guideOnly: true });
+  };
+}
+$('guide-search').oninput = $('guide-woods').onchange = () => renderPlace({ guideOnly: true });
 $('common').checked = Boolean(recall('common-names'));
 $('common').onchange = () => { remember('common-names', $('common').checked); renderPlace(); mapReady.then(syncMap); };
 
@@ -1008,6 +1053,7 @@ const NAMES = 40, simple = { kind: recall('simple-kind') === 'species' ? 'specie
 
 function showSimple(on) {
   $('simple').hidden = !on;
+  $('main-nav').hidden = on;
   for (const part of [$('map'), $('panel'), document.querySelector('header')]) part.inert = on;
   $(on ? 'simple-content' : 'content').append($('credits'));
   $(on ? 'simple' : 'panel').append($('credits-line'));
@@ -1075,7 +1121,12 @@ for (const kind of ['genera', 'species']) {
     renderSimple();
   };
 }
-$('simple-back').onclick = () => history.back();
+$('simple-back').onclick = () => {
+  simple.genus = null;
+  history.replaceState({ simple: true }, '');
+  renderSimple();
+  $('simple-genera').focus();
+};
 $('simple-common').onchange = () => { $('common').checked = $('simple-common').checked; $('common').onchange(); };
 $('simple-locate').onclick = () => { simple.genus = null; locate(); };
 $('simple-map').onclick = () => { remember('simple', false); leaveSimple(); if (state.place) framePlace(); };
@@ -1087,11 +1138,50 @@ window.onpopstate = e => {
 
 // ---- controls ------------------------------------------------------------
 
+const saved = new Map((recall('saved-species') ?? []).map(tree => [tree.name, tree]));
+const speciesDetails = bindSpecies({
+  $, el, tr, fmt, percent, leafIcon, lang,
+  area: () => state.area,
+  nearby: () => state.place,
+  isSaved: name => saved.has(name),
+  toggleSaved(tree) {
+    if (saved.has(tree.name)) saved.delete(tree.name);
+    else saved.set(tree.name, tree);
+    remember('saved-species', [...saved.values()]);
+    renderSaved();
+    return saved.has(tree.name);
+  },
+  showMap(name, genus, area) {
+    if (state.areas.some(item => item.code === area)) {
+      state.area = $('area').value = area;
+      loadGenera();
+    }
+    choose(genus, name);
+  },
+});
+
+function renderSaved() {
+  $('saved-empty').hidden = !!saved.size;
+  $('saved-list').replaceChildren(...Array.from(saved.values(), ({ name, common_name }) =>
+    el('li', {}, el('button', { type: 'button', onclick: () => {
+      $('saved').close();
+      speciesDetails.open(name, { onClose: () => $('saved').showModal() });
+    } }, leafIcon(name), el('em', { textContent: name }), common_name ? ` · ${common_name}` : null))));
+}
+
+$('saved-open').onclick = () => {
+  renderSaved();
+  $('saved').showModal();
+};
+
 bindIdentification({
-  $, el, leafIcon, lang, tr, percent, whereAmI,
+  $, el, leafIcon, lang, tr, fmt, percent, whereAmI,
+  openDetails(name, nearby, onClose) { speciesDetails.open(name, { nearby, onClose }); },
   mapCentre() {
-    const canvas = map.getCanvas();
-    return map.unproject([canvas.clientWidth / 2, canvas.clientHeight / 2]).wrap();
+    const canvas = map.getCanvas().getBoundingClientRect();
+    const marker = $('photo-point-marker').getBoundingClientRect();
+    return map.unproject([marker.left + marker.width / 2 - canvas.left,
+      marker.top + marker.height / 2 - canvas.top]).wrap();
   },
   openCandidate(name, area) {
     $('show-records').checked = $('show-inventory').checked = true;
@@ -1104,44 +1194,132 @@ bindIdentification({
 });
 
 const input = $('genus'), list = $('suggestions');
-let active = -1, searchTimer, searchRevision = 0;
+const regionNames = new Intl.DisplayNames(lang, { type: 'region' });
+let active = -1, searchTimer, searchRevision = 0, searchPending = false, confirmRevision = null;
+
+const searchKey = value => value.toLocaleLowerCase().normalize('NFD')
+  .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+function localMatches(text, candidates) {
+  const keys = candidates.filter(Boolean).map(searchKey);
+  const tokens = text.split(' ');
+  return keys.some(key => tokens.every(token => key.split(' ').some(word => word.startsWith(token))));
+}
+
+function searchOptions() {
+  return [...list.querySelectorAll('[role="option"]')];
+}
+
+function searchChoice(pick) {
+  if (pick?.area) {
+    dismiss();
+    const area = $('area');
+    area.value = pick.area;
+    area.dispatchEvent(new Event('change'));
+    return;
+  }
+  if (pick) {
+    const recent = recentTrees().filter(saved => saved.genus !== pick.genus || saved.species !== pick.species);
+    remember('recent-tree-searches', [{ genus: pick.genus, species: pick.species }, ...recent].slice(0, 5));
+    choose(pick.genus, pick.species);
+  }
+}
+
+function recentTrees() {
+  const rows = recall('recent-tree-searches');
+  return Array.isArray(rows) ? rows.filter(row => typeof row?.genus === 'string' &&
+    (row.species == null || typeof row.species === 'string')).slice(0, 5) : [];
+}
 
 function suggest(query = input.value) {
   clearTimeout(searchTimer);
   const revision = ++searchRevision;
-  const normal = value => value.toLocaleLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-  const q = normal(query.trim());
-  const genera = state.genera.filter(g => [g.genus, g.name_it, g.name_en].filter(Boolean).some(name =>
-    normal(name).split(/\s+/).some(word => word.startsWith(q)))).slice(0, q ? 10 : 30);
-  function render(species = []) {
-    const rows = [...species, ...genera.map(g => ({ genus: g.genus, common_name: g[lang === 'it' ? 'name_it' : 'name_en'] }))];
-    active = -1;
-    list.replaceChildren(...rows.map((hit, i) => {
-      const row = el('li', { id: `tree-suggestion-${i}`, role: 'option' }, leafIcon(hit.name || hit.genus),
-        el('em', { textContent: hit.name || hit.genus }), el('small', { textContent: hit.common_name || '' }),
-        el('small', { textContent: tr(hit.name ? 'Species' : 'Genus') }));
-      row.dataset.genus = hit.genus;
-      if (hit.name) row.dataset.species = hit.name;
-      return row;
+  const q = searchKey(query);
+  const genera = state.genera.filter(g => !q || localMatches(q, [g.genus, g.name_it, g.name_en, g.family]))
+    .slice(0, q ? 10 : 20).map(g => ({
+      genus: g.genus, label: g.genus, extra: [g[lang === 'it' ? 'name_it' : 'name_en'], q && g.family].filter(Boolean).join(' · '),
     }));
-    input.removeAttribute('aria-activedescendant');
-    open(rows.length > 0);
+  const places = q.length < 2 ? [] : state.areas.flatMap(area => {
+    const label = /^[A-Z]{2}$/.test(area.code) ? regionNames.of(area.code) : area.name;
+    return localMatches(q, [area.name, label]) ? [{ label, area: area.code }] : [];
+  }).slice(0, 8);
+  const recent = q ? [] : recentTrees().map(row => ({ ...row, label: row.species || row.genus }));
+
+  function render(species = []) {
+    const speciesGroup = ['Species', species.map(hit => ({
+      genus: hit.genus, label: hit.name, species: hit.name, extra: hit.common_name,
+    }))];
+    const globalGenera = new Set(species.map(hit => hit.genus));
+    const otherGenera = [...globalGenera].filter(genus => searchKey(genus).startsWith(q) &&
+      !genera.some(hit => hit.genus === genus)).slice(0, 5);
+    const genusGroup = ['Genera', [...genera, ...otherGenera.map(genus => ({ genus, label: genus }))]];
+    const placeGroup = ['Places', places];
+    const exactGenusOrFamily = otherGenera.some(genus => searchKey(genus) === q) ||
+      state.genera.some(g => [g.genus, g.family].some(name => name && searchKey(name) === q));
+    const groups = [['Recent trees', recent]];
+    if (places.some(place => searchKey(place.label) === q)) groups.push(placeGroup);
+    if (exactGenusOrFamily) groups.push(genusGroup, speciesGroup);
+    else groups.push(speciesGroup, genusGroup);
+    if (!groups.includes(placeGroup)) groups.push(placeGroup);
+    const previous = searchOptions()[active]?.dataset;
+    const previouslySelected = previous && [previous.genus, previous.species, previous.area].join('|');
+    let index = 0;
+    active = -1;
+    list.replaceChildren(...groups.filter(([, hits]) => hits.length).map(([label, hits]) => {
+      const options = hits.map(hit => {
+        const selected = active < 0 && previouslySelected &&
+          [hit.genus, hit.species, hit.area].join('|') === previouslySelected;
+        if (selected) active = index;
+        const row = el('li', {
+          id: `tree-suggestion-${index++}`, role: 'option', ariaSelected: String(Boolean(selected)),
+        }, hit.genus && leafIcon(hit.label),
+        el(hit.genus ? 'em' : 'span', { textContent: hit.label }), hit.extra && el('small', { textContent: hit.extra }));
+        if (hit.genus) row.dataset.genus = hit.genus;
+        if (hit.species) row.dataset.species = hit.species;
+        if (hit.area) row.dataset.area = hit.area;
+        return row;
+      });
+      return el('li', { role: 'presentation' },
+        el('span', { className: 'search-group-label', ariaHidden: 'true', textContent: tr(label) }),
+        el('ul', { role: 'group', ariaLabel: tr(label) }, ...options));
+    }));
+    if (active >= 0) input.setAttribute('aria-activedescendant', searchOptions()[active].id);
+    else input.removeAttribute('aria-activedescendant');
+    if (!index && q.length >= 2) {
+      list.append(el('li', { role: 'presentation', className: 'search-empty' },
+        el('span', { role: 'status', textContent: tr(searchPending ? 'Searching trees…' : 'No matching trees or places.') })));
+    }
+    open(index > 0 || q.length >= 2);
   }
+
+  searchPending = q.length >= 2;
   render();
-  if (q.length < 2) return;
+  if (!searchPending) return;
   searchTimer = setTimeout(async () => {
+    let hits = [];
     try {
-      const hits = await api('search?' + new URLSearchParams({ q: query.trim().slice(0, 100), lang }));
-      if (revision === searchRevision && document.activeElement === input) render(hits);
-    } catch { /* Genus suggestions are still available. */ }
+      hits = await api('search?' + new URLSearchParams({ q: query.trim().slice(0, 100), lang }));
+    } catch { /* Local results still work when the species search is unavailable. */ }
+    if (revision !== searchRevision || document.activeElement !== input) return;
+    searchPending = false;
+    render(hits);
+    if (confirmRevision === revision) searchChoice(searchOptions()[0]?.dataset);
   }, 160);
 }
+
 function open(on) {
-  list.hidden = $('backdrop').hidden = $('genus-close').hidden = !on;
+  list.hidden = $('backdrop').hidden = !on;
+  $('genus-close').hidden = !on && !input.value;
   input.ariaExpanded = String(on);
   if (!on) input.removeAttribute('aria-activedescendant');
 }
-function dismiss() { open(false); input.value = state.genus; input.blur(); }
+
+function dismiss() {
+  ++searchRevision;
+  open(false);
+  input.value = state.solo || state.genus;
+  input.blur();
+}
 function choose(genus, solo = null) {
   ++searchRevision;
   open(false);
@@ -1156,34 +1334,49 @@ function choose(genus, solo = null) {
 }
 
 input.onfocus = () => { input.select(); suggest(''); };
-input.oninput = () => suggest();
-input.onblur = () => setTimeout(() => { if (document.activeElement !== input) { open(false); input.value = state.solo || state.genus; } }, 150);
-// Keep the focus, so that blur does not close the list before the tap is complete.
+input.oninput = e => { if (!e.isComposing) suggest(); };
+input.oncompositionend = () => suggest();
+input.onblur = () => setTimeout(() => {
+  if (document.activeElement !== input) {
+    open(false);
+    input.value = state.solo || state.genus;
+    $('genus-close').hidden = true;
+  }
+}, 150);
+// Keep focus through pointer selection so blur cannot hide the options first.
 list.onpointerdown = $('backdrop').onpointerdown = $('genus-close').onpointerdown = e => e.preventDefault();
-// The backdrop catches taps outside the list: the map would neither close it nor ignore them.
 $('backdrop').onclick = dismiss;
-// Empties the box, ready for another name; when it is empty already, closes the list.
 $('genus-close').onclick = () => { if (!input.value) { dismiss(); return; } input.value = ''; input.focus(); suggest(); };
-input.onclick = () => { if (list.hidden) input.onfocus(); };   // still focused after a phone's keyboard was put away
-list.onclick = e => { const li = e.target.closest('li'); if (li) choose(li.dataset.genus, li.dataset.species); };
+input.onclick = () => { if (list.hidden) input.onfocus(); };
+list.onclick = e => {
+  const option = e.target.closest('[role="option"]');
+  if (option) searchChoice(option.dataset);
+};
 input.onkeydown = e => {
-  const items = [...list.children];
+  if (e.isComposing) return;
+  const items = searchOptions();
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault();
     if (!items.length) return;
-    active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
-    items.forEach((li, i) => { li.ariaSelected = String(i === active); });
+    const next = e.key === 'ArrowDown' ? active + 1 : active < 0 ? items.length - 1 : active - 1;
+    active = (next + items.length) % items.length;
+    items.forEach((item, i) => { item.ariaSelected = String(i === active); });
     input.setAttribute('aria-activedescendant', items[active].id);
     items[active].scrollIntoView({ block: 'nearest' });
   } else if (e.key === 'Enter') {
-    const pick = (items[active] ?? items[0])?.dataset;
-    if (pick) choose(pick.genus, pick.species);
-    else if (/^[A-Za-z]+$/.test(input.value.trim())) choose(input.value.trim());
-  } else if (e.key === 'Escape') input.blur();
+    e.preventDefault();
+    if (!items.length && searchPending) confirmRevision = searchRevision;
+    else searchChoice((items[active] ?? items[0])?.dataset);
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    dismiss();
+  }
 };
 
 async function loadGenera() {
-  try { state.genera = await api(`genera?area=${state.area}`); } catch { state.genera = []; }
+  const area = state.area;
+  const genera = await api(`genera?area=${area}`).catch(() => []);
+  if (state.area === area) state.genera = genera;
 }
 $('area').onchange = () => {
   state.area = $('area').value;
@@ -1257,7 +1450,7 @@ async function listDatasets() {
 
 input.value = state.genus;
 // The simple view comes back if it was the last one used, unless a link asks for a genus.
-const startSimple = !initialSpecies && (params.has('simple') || (recall('simple') === true && (last || !params.get('genus')) && !params.has('here')));
+const startSimple = !initialSpecies && !params.has('details') && (params.has('simple') || (recall('simple') === true && (last || !params.get('genus')) && !params.has('here')));
 if (startSimple) { history.replaceState({ simple: true }, ''); showSimple(true); $('simple-where').textContent = 'Finding you…'; }
 try {
   state.areas = await api('areas');
@@ -1269,7 +1462,8 @@ try {
   loadGenera();
   await load({ frame: !last, solo: initialSpecies });
   input.value = state.solo || state.genus;
-  if (startSimple) openSimple();
+  if (params.get('details')) speciesDetails.open(params.get('details'));
+  else if (startSimple) openSimple();
   else if (params.has('here')) { setMode('place'); locate(); }
   else if (!initialSpecies && Array.isArray(last?.point) && last.point.every(Number.isFinite) && state.mode === 'genus') { setMode('place'); lookAround(...last.point); }
 } catch (e) {

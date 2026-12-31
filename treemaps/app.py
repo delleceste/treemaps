@@ -25,7 +25,7 @@ from .build_data import DATA
 from .common_names import GENUS_NAMES
 from .densest import densest
 from .regions import describe as region_names, region_at, regions
-from .licences import ALWAYS, INVENTORY, OBSERVATIONS, credit, with_terms, wood_credit
+from .licences import ALWAYS, CHECKLIST, INVENTORY, OBSERVATIONS, credit, with_terms, wood_credit
 from .store import LEAF_FORMAT, Store
 from .woods import FOREST_LEVELS, LEVELS, Woods
 
@@ -445,6 +445,54 @@ def trees(
         del wood["url"]
     return dict(lat=lat, lon=lon, radius_km=km, area=dict(code=area, name=AREAS[area]["name"]), checklist_note=AREAS[area].get("coarse"),
                 squares=squares, species=found, genera=genera_of(found, genera, squares, genera_in_woods, lang), covers=store.covers(), wood=wood, layers=dict(leaves=leaf_layer(store)), **with_terms(*credits, *basics(area), *wood_credits))
+
+
+@app.get("/api/v1/species/profile")
+def species_profile(
+    request: Request,
+    name: Annotated[str, Query(min_length=1, max_length=100)],
+    area: Area = "IT",
+):
+    """Checklist, native range and mapped woods for a species or an unambiguous synonym."""
+    store = request.app.state.store
+    area = check_area(area)
+    found = store.resolve(name.strip())
+    if not found or not found[2]:
+        raise HTTPException(404, "No checklist profile for this tree species.")
+
+    species_id, accepted, _ = found
+    genus, family, lifeform = store.rows(
+        "SELECT genus, family, lifeform FROM species WHERE id = ?", (species_id,)
+    )[0]
+    synonyms = [alias for alias, in store.rows(
+        "SELECT DISTINCT name FROM names WHERE species_id = ? AND NOT accepted ORDER BY name",
+        (species_id,),
+    ) if alias != accepted]
+    introduced = [code for code, in store.rows(
+        "SELECT DISTINCT area FROM range WHERE species_id = ? AND introduced = 1 ORDER BY area",
+        (species_id,),
+    )]
+    common_names = {}
+    if store.records_uri:
+        for lang in gbif.LANGUAGES:
+            local = store.common_names([accepted, name], lang)
+            if label := local.get(accepted) or local.get(name):
+                common_names[lang] = label
+
+    sources = [CHECKLIST]
+    mapped_woods = None
+    woods = request.app.state.woods
+    if found_woods := woods.of(accepted, area) or (woods.of(name, area) if name != accepted else None):
+        hectares, maps = found_woods
+        mapped_woods = dict(hectares=hectares, regions=[s["region"] for s in maps])
+        sources.extend(wood_credit(s["credit"], s["url"], s["region"]) for s in maps)
+
+    return dict(name=accepted, requested_name=name, genus=genus, family=family, lifeform=lifeform,
+                synonyms=synonyms, common_names=common_names,
+                area=dict(code=area, name=AREAS[area]["name"]), status=store.status(species_id, area),
+                native_in=region_names(store.native_in(species_id)), introduced_in=region_names(introduced),
+                mapped_woods=mapped_woods,
+                **with_terms(*sources))
 
 
 @app.get("/api/v1/tree")

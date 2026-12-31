@@ -1,6 +1,6 @@
 import { api } from './api.js';
 
-export function bindIdentification({ $, el, leafIcon, lang, tr, percent, whereAmI, mapCentre, openCandidate }) {
+export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, whereAmI, mapCentre, openCandidate, openDetails }) {
   const photoDialog = $('photo'), photoVideo = $('photo-video');
   const photoFiles = [];
   let cameraRequest = 0, photoRevision = 0, photoPoint = null;
@@ -20,7 +20,7 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, percent, whereAm
     $('photo-clear').disabled = !photoFiles.length;
     $('photo-results').replaceChildren();
     $('photo-status').textContent = '';
-    $('photo-open').textContent = tr('Tree photo');
+    $('photo-open').textContent = tr('Identify');
   }
 
   function renderPhotos() {
@@ -148,6 +148,47 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, percent, whereAm
     }
   }
 
+  function showMatches(matches, nearby) {
+    const results = $('photo-results');
+    const choices = matches.map(match => {
+      const local = nearby?.species.find(tree => tree.name === match.name || tree.accepted_name === match.name);
+      const inStand = [match.name, local?.name].some(name => name && nearby?.wood?.species.includes(name));
+      return { match, local, inStand };
+    });
+    const sort = el('select', { ariaLabel: tr('Sort suggestions') },
+      el('option', { value: 'photo', textContent: tr('Photo score') }),
+      el('option', { value: 'nearby', textContent: tr('Nearby evidence') }));
+    const rows = el('ul');
+    function render() {
+      const ordered = sort.value === 'nearby' ? [...choices].sort((a, b) =>
+        Number(b.inStand) - Number(a.inStand) || (b.local?.likely ?? 0) - (a.local?.likely ?? 0)) : choices;
+      rows.replaceChildren(...ordered.map(({ match: { name, common_names, score }, local, inStand }) => {
+        const evidence = [
+          inStand && tr('Main species in the mapped stand at the selected point'),
+          local?.squares > 0 && `${tr('Recorded squares')} ${fmt.format(local.squares)} / ${fmt.format(nearby.squares)}`,
+          local?.woods_share > 0 && `${tr('Area in woods naming this species')} ${percent.format(local.woods_share)}`,
+          local?.status === 'native' && tr('Native in this region'),
+          local?.status === 'introduced' && tr('Introduced in this region'),
+          nearby?.species.length && !local && !inStand && tr('No matching species in the nearby data'),
+        ].filter(Boolean);
+        return el('li', {}, el('button', { type: 'button', onclick: () => {
+          photoDialog.close();
+          openCandidate(local?.name ?? name, local ? nearby.area.code : null);
+        } }, leafIcon(name), el('em', { textContent: name }), common_names[0],
+        el('span', { textContent: `${tr('Photo score')} ${percent.format(score)}` })),
+        evidence.length ? el('ul', { className: 'photo-evidence' }, ...evidence.map(text => el('li', { textContent: text }))) : null,
+        el('button', { type: 'button', className: 'photo-species-details', textContent: tr('Species details'),
+          ariaLabel: tr('Species details') + ' · ' + name, onclick: () => {
+            photoDialog.close();
+            openDetails(local?.accepted_name ?? name, nearby, () => photoDialog.showModal());
+          } }));
+      }));
+    }
+    sort.onchange = render;
+    render();
+    results.replaceChildren(nearby?.species.length ? el('label', {}, tr('Sort suggestions'), ' ', sort) : null, rows);
+  }
+
   $('photo-send').onclick = async () => {
     const position = $('photo-position').value, status = $('photo-status');
     if (position === 'map' && !photoPoint) {
@@ -180,14 +221,7 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, percent, whereAm
       $('photo-send').disabled = false;
       $('photo-send').hidden = !!matches.length;
       if (matches.length) $('photo-open').textContent = tr('Photo results');
-      $('photo-results').replaceChildren(...matches.map(({ name, common_names, score }) => {
-        const local = nearby?.species.find(s => s.name === name || s.accepted_name === name);
-        return el('button', { type: 'button', onclick: () => {
-          photoDialog.close();
-          openCandidate(local?.name ?? name, local ? nearby.area.code : null);
-        } }, leafIcon(name), el('em', { textContent: name }), common_names[0], percent.format(score),
-        local && el('strong', { textContent: tr('Recorded nearby') }));
-      }));
+      showMatches(matches, nearby);
     } catch (error) {
       if (revision !== photoRevision) return;
       status.textContent = error.message;

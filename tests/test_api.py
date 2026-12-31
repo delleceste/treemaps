@@ -141,6 +141,22 @@ def test_search_matches_scientific_synonyms_without_records(client):
     assert reply.json() == [{"name": "Quercus frainetto", "genus": "Quercus", "common_name": None}]
 
 
+@pytest.mark.parametrize(("query", "name"), [
+    ("frainetto quercus", "Quercus frainetto"),
+    ("querucs ilex", "Quercus ilex"),
+    ("quercus × hispanica", "Quercus × hispanica"),
+])
+def test_search_matches_tokens_typos_and_hybrids(client, query, name):
+    rows = client.get("/api/v1/search", params={"q": query}).json()
+    assert [row["name"] for row in rows] == [name]
+
+
+def test_search_matches_family(client):
+    rows = client.get("/api/v1/search", params={"q": "Fagaceae"}).json()
+    assert len(rows) == 5
+    assert {row["genus"] for row in rows} == {"Quercus"}
+
+
 def species(client, **params):
     r = client.get("/api/v1/genera/quercus/species", params=dict(area="IT", lang="it") | params)
     assert r.status_code == 200, r.text

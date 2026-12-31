@@ -10,7 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="species.css">
 </head>
 <body>
 <div id="map"></div>
@@ -18,23 +19,17 @@
 <div id="backdrop" hidden></div>
 <header>
   <div class="search">
-    <input id="genus" type="text" inputmode="search" enterkeyhint="search" role="combobox" aria-label="Search trees" aria-expanded="false" aria-controls="suggestions"
-           placeholder="Search trees" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <input id="genus" type="text" inputmode="search" enterkeyhint="search" role="combobox" aria-label="Search trees and places" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"
+           placeholder="Tree, family or place" autocomplete="off" autocapitalize="off" spellcheck="false">
     <button id="genus-close" type="button" aria-label="Clear" hidden>✕</button>
     <ul id="suggestions" role="listbox" hidden></ul>
   </div>
   <select id="area" aria-label="Area"></select>
-  <button id="photo-open" type="button" aria-haspopup="dialog">Tree photo</button>
 </header>
 
 <section id="panel" aria-label="Species">
   <button id="handle" type="button" aria-expanded="true" aria-controls="content" title="Tap to hide, drag to resize"><span id="summary">Loading…</span></button>
   <div id="content">
-    <div class="modes" role="group" aria-label="What to show">
-      <button id="mode-genus" type="button" aria-pressed="true">One genus</button>
-      <button id="mode-place" type="button" aria-pressed="false">Trees here</button>
-      <button id="mode-forest" type="button" aria-pressed="false">Forests</button>
-    </div>
     <p id="message" role="status" hidden></p>
     <div id="by-genus">
     <div class="chips">
@@ -50,17 +45,28 @@
         <label>Within <select id="radius">
           <option value="">auto</option><option value="2">2 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="20">20 km</option>
         </select></label>
-        <label><input type="checkbox" id="native-only"> Native only</label>
-        <label><input type="checkbox" id="as-list" checked> As a list</label>
-        <label id="common-label"><input type="checkbox" id="common"> Common names</label>
         <button id="locate" type="button" class="link">My location</button>
         <button id="nearby-center" type="button" class="link">Search this map area</button>
         <button id="simple-open" type="button" class="link">Simple view</button>
       </div>
       <p id="wood" hidden></p>
+      <div id="field-guide" hidden>
+        <div class="modes" role="group" aria-label="Field guide view">
+          <button id="guide-list" type="button" aria-pressed="true" aria-controls="place-list">List</button>
+          <button id="guide-shapes" type="button" aria-pressed="false" aria-controls="place-shapes">Leaf shapes</button>
+          <button id="guide-cloud" type="button" aria-pressed="false" aria-controls="cloud">Cloud</button>
+        </div>
+        <div class="chips">
+          <input id="guide-search" type="search" aria-label="Filter trees here" placeholder="Filter by tree name">
+          <label><input type="checkbox" id="native-only"> Native only</label>
+          <label><input type="checkbox" id="guide-woods"> Main trees of mapped woods</label>
+          <label id="common-label" hidden><input type="checkbox" id="common"> Common names</label>
+        </div>
+      </div>
       <p id="place-help"></p>
       <ul id="cloud" class="cloud"></ul>
       <ul id="place-list" hidden></ul>
+      <ul id="place-shapes" hidden></ul>
       <p id="place-note"></p>
     </div>
     <div id="by-forest" hidden>
@@ -86,6 +92,19 @@
   </div>
   <button id="credits-line" type="button" title="Show the credits and terms of use"></button>
 </section>
+<nav id="main-nav" aria-label="Explore trees">
+  <button id="mode-genus" type="button" aria-pressed="true">Explore</button>
+  <button id="mode-place" type="button" aria-pressed="false">Nearby</button>
+  <button id="mode-forest" type="button" aria-pressed="false">Forests</button>
+  <button id="photo-open" type="button" aria-haspopup="dialog">Identify</button>
+  <button id="saved-open" type="button" aria-haspopup="dialog">Saved</button>
+</nav>
+<dialog id="saved" aria-labelledby="saved-title">
+  <h2 id="saved-title">Saved trees</h2>
+  <p id="saved-empty">Save a species from its details to find it here.</p>
+  <ul id="saved-list"></ul>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
 <section id="simple" aria-label="Trees around here" hidden>
   <div id="simple-content">
     <h1>Trees around here</h1>
@@ -110,6 +129,7 @@
 <fieldset id="themes" hidden></fieldset>
 <button id="restore" type="button" title="Show the panel"></button>
 
+<div id="photo-point-marker" aria-hidden="true">＋</div>
 <div id="photo-point-controls" hidden>
   <button id="photo-use-center" type="button">Use map centre</button>
   <button id="photo-point-cancel" type="button">Cancel</button>
@@ -142,6 +162,19 @@
   <div id="photo-results"></div>
   <p id="photo-status" role="status"></p>
   <form method="dialog"><button>Close</button> <button id="photo-clear" type="button">Start over</button></form>
+</dialog>
+
+<dialog id="species-profile" aria-labelledby="species-title">
+  <div id="species-heading"><h2 id="species-title"></h2></div>
+  <div id="species-actions">
+    <button id="species-show-map" type="button">Show map</button>
+    <button id="species-save" type="button" aria-pressed="false" hidden>Save species</button>
+    <button id="species-share" type="button">Copy link</button>
+    <form method="dialog"><button id="species-profile-close">Close</button></form>
+  </div>
+  <input id="species-share-address" type="url" aria-label="Species link" readonly hidden>
+  <p id="species-profile-status" role="status"></p>
+  <div id="species-profile-content"></div>
 </dialog>
 
 <dialog id="about">
@@ -188,6 +221,6 @@
 </dialog>
 
 <noscript>This map needs JavaScript.</noscript>
-<script type="module" src="app.js?v=22"></script>
+<script type="module" src="app.js?v=23"></script>
 </body>
 </html>

@@ -1,4 +1,25 @@
 const labels = {
+  'Recent trees': 'Alberi cercati di recente',
+  'Places': 'Luoghi',
+  'Searching trees…': 'Ricerca degli alberi…',
+  'No matching trees or places.': 'Nessun albero o luogo corrispondente.',
+  'Explore': 'Esplora',
+  'Nearby': 'In zona',
+  'Identify': 'Identifica',
+  'Saved': 'Salvati',
+  'Saved trees': 'Alberi salvati',
+  'Save a species from its details to find it here.': 'Salva una specie dalla sua scheda per ritrovarla qui.',
+  'Species details': 'Scheda della specie',
+  'Details': 'Scheda',
+  'Sort suggestions': 'Ordina i risultati',
+  'Photo score': 'Punteggio foto',
+  'Nearby evidence': 'Dati locali',
+  'Main species in the mapped stand at the selected point': 'Specie principale nel bosco cartografato nel punto scelto',
+  'Recorded squares': 'Quadrati con segnalazioni',
+  'Area in woods naming this species': 'Area dei boschi con questa specie tra le principali',
+  'Native in this region': 'Autoctona nella regione',
+  'Introduced in this region': 'Introdotta nella regione',
+  'No matching species in the nearby data': 'Specie non presente nei dati locali',
   'Forests': 'Boschi',
   'Forest maps': 'Carte forestali',
   'Mapped forest': 'Bosco cartografato',
@@ -43,6 +64,29 @@ const labels = {
   'Show cloud': 'Mostra la nuvola di nomi',
   'Name cloud': 'Nuvola di nomi',
   'Common names': 'Nomi comuni',
+  'List': 'Elenco',
+  'Leaf shapes': 'Forme delle foglie',
+  'Cloud': 'Nuvola',
+  'Main trees of mapped woods': 'Specie principali dei boschi cartografati',
+  'tree species': 'specie arboree',
+  'Native status applies to this whole region': 'Lo stato di autoctonia vale per l’intera regione',
+  'No trees match these filters.': 'Nessun albero corrisponde a questi filtri.',
+  'No trees are on record here. Try a larger distance or another area.': 'Qui non risultano segnalazioni di alberi. Aumenta la distanza o prova un’altra zona.',
+  'Occurrence records cover': 'Le segnalazioni coprono',
+  'Larger names have more records across the area or are main trees in more of its mapped woods.':
+    'I nomi più grandi indicano specie segnalate in più quadrati o principali in una parte maggiore dei boschi cartografati.',
+  'Open List to see every result.': 'Apri l’elenco per vedere tutti i risultati.',
+  'Leaf illustrations show typical shapes. Some represent the genus as a whole.':
+    'Le illustrazioni mostrano le forme tipiche delle foglie. Alcune rappresentano l’intero genere.',
+  'Ranked by the greater of recorded-square share or estimated area where each species is a main tree in mapped woods.':
+    'L’ordine segue il valore maggiore tra la quota di quadrati con segnalazioni e la quota stimata dell’area in cui la specie è principale nei boschi cartografati.',
+  'Native': 'Autoctona',
+  'Introduced': 'Introdotta',
+  'Unlisted locally': 'Assente dalla lista locale',
+  'Checklist status unknown': 'Stato sconosciuto',
+  'recorded squares': 'quadrati con segnalazioni',
+  'from forest surveys': 'da rilievi forestali',
+  'of the area as a main tree in mapped woods': 'dell’area come specie principale nei boschi cartografati',
   'My location': 'La mia posizione',
   'Search this map area': 'Cerca in questa zona',
   'Simple view': 'Vista semplice',
@@ -98,6 +142,7 @@ const attributes = {
   'aria-label': {
     'Tree genus': 'Genere dell’albero',
     'Search trees': 'Cerca alberi',
+    'Search trees and places': 'Cerca alberi e luoghi',
     'Clear': 'Cancella',
     'Area': 'Area',
     'Species': 'Specie',
@@ -105,11 +150,15 @@ const attributes = {
     'What to show': 'Cosa mostrare',
     'Names of': 'Nomi di',
     'Live camera preview': 'Anteprima della fotocamera',
+    'Field guide view': 'Vista della guida locale',
+    'Filter trees here': 'Filtra gli alberi in zona',
   },
   placeholder: {
     'Genus, e.g. Quercus': 'Genere, ad es. Quercus',
     'Search trees': 'Cerca alberi',
     'Species, genus or common name': 'Specie, genere o nome comune',
+    'Tree, family or place': 'Albero, famiglia o luogo',
+    'Filter by tree name': 'Filtra per nome dell’albero',
   },
   title: {
     'Tap to hide, drag to resize': 'Tocca per nascondere, trascina per ridimensionare',
@@ -126,7 +175,7 @@ export function italian(text) {
 export function localizeItalian() {
   // Translate direct text nodes so controls retain their inputs, icons and event listeners.
   const scope = document.querySelectorAll(
-    'body > header *, #panel *, #simple *, #photo *, #photo-point-controls *, #too-far, #restore',
+    'body > header *, #main-nav *, #saved *, #panel *, #simple *, #photo *, #photo-point-controls *, #too-far, #restore',
   );
   for (const element of scope) {
     for (const node of element.childNodes) {
