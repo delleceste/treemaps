@@ -83,8 +83,7 @@ export function bindLegend({ $, el, map, lang, context }) {
         notes.push('Leaf size reflects local records across the map grid.');
         if (zoom < 10) notes.push('Larger areas are grouped at low zoom.');
       } else if (layers.has('leaves')) notes.push('Zoom in to see leaf markers.');
-      const localSquares = mode === 'place' ? leaves || coverageVisible
-        : source === 'own' && (records || survey || leaves);
+      const localSquares = coverageVisible || (mode === 'place' ? leaves : source === 'own' && (records || survey || leaves));
       if (localSquares || square) {
         notes.push('Recorded squares are about 1 km across. Markers show approximate recording areas.');
       }

@@ -1,10 +1,17 @@
 import { api } from './api.js';
 
-export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply, select, details }) {
+export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply, select, details, isSaved, clearCoverage }) {
   const it = lang === 'it';
   const list = $('view-list'), status = $('view-status');
   const more = $('view-more'), search = $('view-search');
+  const coverage = $('view-coverage'), saved = $('view-saved'), sort = $('view-sort');
+  const byName = new Intl.Collator(lang, { sensitivity: 'base' });
   if (it) {
+    coverage.nextElementSibling.textContent = 'Copertura delle segnalazioni';
+    saved.nextElementSibling.textContent = 'Solo salvati';
+    sort.previousElementSibling.textContent = 'Ordina per';
+    sort.options[0].textContent = 'Celle con segnalazioni';
+    sort.options[1].textContent = 'Nome A–Z';
     more.textContent = 'Mostra altri alberi';
     search.placeholder = 'Filtra per nome';
     search.ariaLabel = 'Filtra gli alberi nella mappa';
@@ -21,16 +28,26 @@ export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply,
 
   const normalized = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase(lang);
 
-  search.addEventListener('input', () => { if (data) render(data); });
+  function updateList() {
+    if (active() && data) render(data);
+  }
+  search.addEventListener('input', updateList);
+  saved.addEventListener('change', updateList);
+  sort.addEventListener('change', updateList);
+  coverage.addEventListener('change', refresh);
 
   function render(data) {
     const terms = normalized(search.value.trim()).split(/\s+/).filter(Boolean);
     const total = data.species.length;
-    const rows = terms.length ? data.species.filter(({ name, common_name }) => {
-      const names = normalized([name, common_name].join(' '));
+    const filtered = terms.length || saved.checked;
+    const rows = data.species.filter(tree => {
+      if (saved.checked && !isSaved(tree.name) && !isSaved(tree.accepted_name)) return false;
+      const names = normalized([tree.name, tree.common_name].join(' '));
       return terms.every(term => names.includes(term));
-    }) : data.species;
-    const countLabel = terms.length ? fmt.format(rows.length) + ' / ' + fmt.format(total) : fmt.format(total);
+    });
+    if (sort.value === 'name') rows.sort((a, b) =>
+      byName.compare(a.common_name || a.name, b.common_name || b.name) || byName.compare(a.name, b.name));
+    const countLabel = filtered ? fmt.format(rows.length) + ' / ' + fmt.format(total) : fmt.format(total);
     $('summary').textContent = label + ' · ' + countLabel;
     status.textContent = !data.step
       ? (it ? 'Ingrandisci per vedere le specie.' : 'Zoom in to list species.')
@@ -63,9 +80,13 @@ export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply,
   function refresh() {
     if (!active()) return;
     const bbox = bounds();
-    if (previous === bbox) return;
+    const query = new URLSearchParams({ bbox, lang });
+    if (coverage.checked) query.set('coverage', 'true');
+    const key = query.toString();
+    if (previous === key) return;
     stop();
-    previous = bbox;
+    previous = key;
+    clearCoverage();
     controller = new AbortController();
     const { signal } = controller;
     $('summary').textContent = label;
@@ -73,7 +94,7 @@ export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply,
     status.textContent = it ? 'Ricerca…' : 'Looking for trees…';
     timer = setTimeout(async () => {
       try {
-        const result = await api('view?' + new URLSearchParams({ bbox, lang }), { signal });
+        const result = await api('view?' + query, { signal });
         if (signal.aborted || !active()) return;
         data = result;
         render(data);
@@ -88,5 +109,5 @@ export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply,
       }
     }, 300);
   }
-  return { refresh, stop, reveal: name => reveal(name) };
+  return { refresh, stop, updateList, reveal: name => reveal(name) };
 }

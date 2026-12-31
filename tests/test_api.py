@@ -527,13 +527,18 @@ def trees(client, **params):
 
 
 def test_viewport_follows_visible_bounds(own):
-    def view(box):
-        return own.get("/api/v1/view", params={"bbox": box}).json()
+    def view(box, **params):
+        return own.get("/api/v1/view", params={"bbox": box, **params}).json()
     data = view("10.95,42.98,11.02,43.04")
     assert data["step"] == 1
     assert {row["name"] for row in data["species"]} == {"Quercus ilex", "Quercus conferta"}
     assert view("10.95,43.001,11.02,43.04")["species"] == []
+    assert "coverage" not in data
+    assert view("10.95,42.98,11.02,43.04", coverage=True)["coverage"] == [[11, 43, True]]
+    assert view("10.95,43.98,11.02,44.04", coverage=True)["coverage"] == [[11, 44, False]]
+    assert view("10.95,43.001,11.02,43.04", coverage=True)["coverage"] == []
     assert view("-90,0,90,60")["step"] is None
+    assert view("-90,0,90,60", coverage=True)["coverage"] is None
     assert own.get("/api/v1/view?bbox=0,0,0,0").status_code == 422
 
 

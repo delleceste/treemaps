@@ -1,6 +1,6 @@
 import { bindSheet, bindFollow } from './mobile.js';
-import { bindExplore } from './explore.js?v=3';
-import { bindLegend } from './legend.js';
+import { bindExplore } from './explore.js?v=4';
+import { bindLegend } from './legend.js?v=2';
 import { bindPlaceComparison } from './compare.js';
 import { bindObservations } from './observations.js';
 import { downloadFieldGuide } from './offline-guide.js';
@@ -895,15 +895,25 @@ async function lookAround(lon, lat, { frame = false, whose = 'the place you tapp
 
 function syncCoverage() {
   const id = coverage.layer;
-  const cells = state.place?.coverage;
-  const show = state.mode === 'place' && $('show-coverage').checked && cells;
-  $('coverage-note').hidden = !show;
+  const nearby = state.mode === 'place' && $('show-coverage').checked;
+  const exploring = state.mode === 'view' && $('view-coverage').checked;
+  const cells = nearby ? state.place?.coverage : exploring ? state.view?.coverage : null;
+  const show = Array.isArray(cells);
+  const explanation = tr('Blue cells contain sightings. Amber cells include a survey. Blank cells have no matching records.');
+  $('coverage-note').hidden = !nearby || !show;
+  $('coverage-note').textContent = explanation;
+  const viewNote = $('view-coverage-note');
+  viewNote.hidden = !exploring;
+  if (exploring) {
+    if (show) viewNote.textContent = explanation;
+    else if (cells === null) viewNote.textContent = lang === 'it' ? 'Ingrandisci per vedere le celle di rilevamento.' : 'Zoom in to see recording cells.';
+    else viewNote.hidden = true;
+  }
   if (!show) {
     if (map.getLayer(id)) map.removeLayer(id);
     if (map.getSource(id)) map.removeSource(id);
     return;
   }
-  $('coverage-note').textContent = tr('Blue cells contain sightings. Amber cells include a survey. Blank cells have no matching records.');
   const features = cells.map(([x, y, survey]) => {
     const w = x - 0.005, e = x + 0.005, n = y + 0.005, s = y - 0.005;
     return { type: 'Feature', properties: { survey }, geometry: {
@@ -1135,6 +1145,12 @@ const explore = bindExplore({
   $, el, lang, fmt, leafIcon, bounds: visibleBox,
   active: () => state.mode === 'view',
   select: focusTree,
+  isSaved: name => saved.has(name),
+  clearCoverage() {
+    if (!state.view || state.view.coverage === undefined) return;
+    delete state.view.coverage;
+    mapReady.then(syncCoverage);
+  },
   details: name => speciesDetails.open(name, { nearby: null }),
   apply(data) {
     state.view = data;
@@ -1366,6 +1382,7 @@ const speciesDetails = bindSpecies({
     if (saved.has(tree.name)) saved.delete(tree.name);
     else saved.set(tree.name, tree);
     remember('saved-species', [...saved.values()]);
+    explore.updateList();
     renderSaved();
     return saved.has(tree.name);
   },

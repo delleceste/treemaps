@@ -336,22 +336,34 @@ class Store:
         closest = sorted(found.values(), key=lambda s: (s["distance_km"], s["lat"], s["lon"]))[:limit]
         return [s | {"distance_km": round(s["distance_km"], 2)} for s in closest]
 
-    def viewport(self, west, south, east, north, lang):
+    def viewport(self, west, south, east, north, lang, coverage=False):
         """Count distinct cells for each tree using the existing multi-resolution leaf grids."""
         size = (east - west) * (north - south) * 10000
         steps = (1, *STEPS) if self.wide_uri else (1,)
         step = next((n for n in steps if size <= 20000 * n * n), None)
         if not step:
-            return None, []
+            return None, [], None
         cells, countries = {}, {}
-        for name, country, x, y in self._leaf_rows(step, west, south, east, north, None, "EUROPE"):
+        recorded = {} if coverage and step == 1 else None
+        bounds = west, south, east, north
+        rows = (self._precise_tree_rows(*bounds) if step == 1
+                else ((*row, False) for row in self._leaf_rows(step, *bounds, None, "EUROPE")))
+        for name, country, x, y, surveyed in rows:
             if step == 1 and not (west <= x <= east and south <= y <= north):
                 continue
             cells.setdefault(name, set()).add((x, y))
             countries.setdefault(name, Counter())[country] += 1
+            if recorded is not None:
+                recorded[x, y] = bool(surveyed) or recorded.get((x, y), False)
         names = sorted(cells, key=lambda name: (-len(cells[name]), name))
         common = self.common_names(names, lang) if names else {}
-        return step, [dict(name=name, common_name=common.get(name), squares=len(cells[name]), country=countries[name].most_common(1)[0][0]) for name in names]
+        species = []
+        for name in names:
+            accepted = self.resolve(name)
+            species.append(dict(name=name, accepted_name=accepted[1] if accepted else None,
+                                common_name=common.get(name), squares=len(cells[name]),
+                                country=countries[name].most_common(1)[0][0]))
+        return step, species, None if recorded is None else [[x, y, survey] for (x, y), survey in recorded.items()]
 
     def trees_near(self, lat, lon, km):
         """Every tree species of our own copy found within km of a point, in most squares first.
@@ -424,8 +436,11 @@ class Store:
             right, bottom = mercator(east, south)
             return self.rows(f"SELECT species, country, lon, lat FROM own.squares WHERE {where} AND species != '' AND mx BETWEEN ? AND ? AND my BETWEEN ? AND ?",
                              (*args, left, right, top, bottom))
+        return [row[:4] for row in self._precise_tree_rows(west, south, east, north)]
+
+    def _precise_tree_rows(self, west, south, east, north):
         lats = [round(i / 100, 2) for i in range(math.floor(south * 100), math.ceil(north * 100) + 1)]
-        rows = self.rows(f"SELECT species, country, lon, lat FROM own.squares WHERE lat IN ({marks(len(lats))}) AND lon BETWEEN ? AND ? AND species != '' AND accuracy <= 2000",
+        rows = self.rows(f"SELECT species, country, lon, lat, surveyed FROM own.squares WHERE lat IN ({marks(len(lats))}) AND lon BETWEEN ? AND ? AND species != '' AND accuracy <= 2000",
                          (*lats, west, east))
         return [r for r in rows if self.is_tree(r[0])]
 

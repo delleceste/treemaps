@@ -346,3 +346,9 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
   .maplibregl-ctrl-top-right .maplibregl-ctrl-group { display: flex; }
   .maplibregl-ctrl-top-right .maplibregl-ctrl-group button + button { border-top: 0; }
 }
+
+#by-view .chips select { font: inherit; max-width: 100%; }
+#view-coverage-note { font-size: .9rem; color: var(--ink-2); }
+@media (max-width: 799.9px) {
+  #by-view .chips label { min-height: 44px; }
+}

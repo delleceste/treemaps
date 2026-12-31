@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <link rel="stylesheet" href="species.css?v=2">
 <link rel="stylesheet" href="observations.css">
 <link rel="stylesheet" href="legend.css">
@@ -40,6 +40,17 @@
     </details>
     <div id="by-view" hidden>
       <input id="view-search" type="search" aria-label="Filter trees in view" placeholder="Filter by tree name">
+      <div class="chips">
+        <label><input id="view-coverage" type="checkbox"> <span>Record coverage</span></label>
+        <label><input id="view-saved" type="checkbox"> <span>Saved only</span></label>
+        <label><span>Sort by</span>
+          <select id="view-sort">
+            <option value="records">Recorded cells</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+      </div>
+      <p id="view-coverage-note" role="status" hidden></p>
       <p id="view-status" role="status"></p>
       <ul id="view-list"></ul>
       <button id="view-more" class="link" type="button" hidden>Show more trees</button>
@@ -268,6 +279,6 @@
 </dialog>
 
 <noscript>This map needs JavaScript.</noscript>
-<script type="module" src="app.js?v=29"></script>
+<script type="module" src="app.js?v=30"></script>
 </body>
 </html>
