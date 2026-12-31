@@ -33,8 +33,6 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 # Radii tried in turn around a point, until there are enough species, and the commonest is in enough squares to tell common
 # from rare. The data is in squares of about 1 km, so a smaller radius makes no sense.
 RADII, ENOUGH_SPECIES, ENOUGH_SQUARES = (2, 5, 10, 20), 10, 5
-WIDEST_VIEW = 4000   # square degrees of a box whose trees are counted
-MOST = 0.6   # of the squares in a view must be in one country for it to be about that country, and not about Europe
 LOOK_AROUND = 20   # km: trees on record so near count as growing "here" when telling similar ones apart
 ENOUGH_WOODS = 0.1   # or, without any records, until one tree is a main one in the woods of this part of the area
 
@@ -91,14 +89,6 @@ def area_at(lat, lon):
     if code in EUROPE_L3 or (code is None and EUROPE_BBOX[0] <= lon <= EUROPE_BBOX[2] and EUROPE_BBOX[1] <= lat <= EUROPE_BBOX[3]):
         return "EUROPE"
     return next((a for a in ELSEWHERE if code in AREAS[a]["l3"]), "WORLD")
-
-
-def main_country(countries):
-    """The country with most of the squares, if any has: what is native is said for it."""
-    if not countries:
-        return None
-    country, n = countries.most_common(1)[0]
-    return country if country in AREAS and n >= MOST * countries.total() else None
 
 
 def leaf_layer(store, genus=None, area="EUROPE"):
@@ -196,14 +186,14 @@ def add_woods(woods, answer):
     """Say which species have woods drawn in the area, where the tiles are, and whom to credit. Changes nothing without any."""
     credits = {}
     for row in answer["species"]:
-        if found := woods.of(row["name"], answer["place"]["code"]):
+        if found := woods.of(row["name"], answer["area"]["code"]):
             row["woods_ha"] = found[0]
             row["woods_in"] = sorted(source["region"] for source in found[1])
             credits |= {source["credit"]: wood_credit(source["credit"], source["url"], source["region"]) for source in found[1]}
     if credits:
         answer["layers"]["woods"] = dict(
             tiles=f"/api/v1/woods/{{z}}/{{x}}/{{y}}.mvt?species={{species}}&v={woods.version}",
-            source_layer="woods", minzoom=LEVELS[0], maxzoom=LEVELS[-1], regions=woods.regions(answer["place"]["code"]))
+            source_layer="woods", minzoom=LEVELS[0], maxzoom=LEVELS[-1], regions=woods.regions(answer["area"]["code"]))
         answer |= with_terms(*answer["attribution"], *credits.values())
     return answer
 
@@ -290,11 +280,10 @@ def search(request: Request, q: Annotated[str, Query(min_length=2, max_length=10
 async def species(
     request: Request,
     genus: str,
-    area: Annotated[str, Query(description="as elsewhere, or HERE: what a map of the box `bbox` should show")] = "IT",
+    area: Area = "IT",
     bbox: Annotated[str | None, Query(description="west,south,east,north: count only inside this box")] = None,
     limit: Annotated[int, Query(ge=1, le=60)] = 30,
     include: Annotated[str | None, Query(description="a species to list even if it is beyond the limit")] = None,
-    country: Annotated[str | None, Query(description="with area=HERE: the country that `status` is about, instead of the main one in the box")] = None,
     lang: Lang = "en",
 ):
     """Species of a genus in an area, commonest first, with the tile layers that draw them.
@@ -303,31 +292,18 @@ async def species(
     `surveyed` those confirmed by an official forest inventory, `records` the other sightings.
     It is "live" for the rest: `records` are GBIF's, `inventory` the EU-Forest plots, and the two may overlap.
     `woods_ha`, where present, is the area of mapped woods with the species among the main trees, in the regions `woods_in`.
-    `layers.woods` draws them; its `regions` are all those with a map of woods.
-
-    With `area=HERE` the layers go on beyond the box, and `area` is Europe, another area with its own copy, or the world, by where the middle of the
-    box is. `place` is the area that `status` and `woods_ha` are about: the country with most of the squares in the box, if there is one."""
+    `layers.woods` draws them; its `regions` are all those with a map of woods."""
     store, client = request.app.state.store, request.app.state.gbif
-    genus, here = check_genus(store, genus), area.upper() == "HERE"
+    genus, area = check_genus(store, genus), check_area(area)
     box = parse_bbox(bbox) if bbox else None
-    if here:
-        if not box:
-            raise HTTPException(422, "area=HERE needs a bbox")
-        area = area_at((box[1] + box[3]) / 2, (box[0] + box[2]) / 2)
-        if include and store.export(genus, area) and include not in store.squares(genus, area):
-            area = "WORLD"   # our own copy does not have it there
-    else:
-        area = check_area(area)
-    place = (here and country and check_area(country)) or (here and store.export(genus, area) and main_country(store.countries(genus, area, box))) or area
     answer = dict(
         genus=genus,
         area=dict(code=area, name=AREAS[area]["name"], bbox=AREAS[area]["bbox"], in_europe=AREAS[area]["region"] == "EUROPE"),
-        place=dict(code=place, name=AREAS[place]["name"]),
-        checklist_note=AREAS[place].get("coarse"),
+        checklist_note=AREAS[area].get("coarse"),
     )
     if export := store.export(genus, area):
         squares = store.squares(genus, area, box)
-        rows, others = await own_rows(request, place, squares, limit, lang, include)
+        rows, others = await own_rows(request, area, squares, limit, lang, include)
         tiles = f"/api/v1/records/{{z}}/{{x}}/{{y}}.mvt?genus={genus}&area={area}&v={store.version}"
         return add_woods(request.app.state.woods, answer | dict(
             source="own",
@@ -431,33 +407,15 @@ def genera_of(found, records, squares, in_woods, lang):
     return sorted(out, key=lambda g: (-g["likely"], g["name"]))
 
 
-def around(store, woods, lat, lon, radius_km=None):
-    """(species, squares, country, genera, km) from store.trees_near, within the distance asked for or the smallest with enough trees."""
-    for km in [radius_km] if radius_km else RADII:
-        found, squares, countries, genera = store.trees_near(lat, lon, km)
-        if len(found) >= ENOUGH_SPECIES and found[0]["squares"] >= ENOUGH_SQUARES:
-            break
-        if not squares and max(woods.around(lat, lon, km)[0].values(), default=0) >= ENOUGH_WOODS:
-            break
-    country = countries.most_common(1)[0][0] if countries else None
-    if not country and (code := region_at(lon, lat)):
-        country = country_of(code)
-    return found, squares, country, genera, km
-
-
 @app.get("/api/v1/trees")
 def trees(
     request: Request,
-    lat: Annotated[float | None, Query(ge=-90, le=90)] = None,
-    lon: Annotated[float | None, Query(ge=-180, le=180)] = None,
+    lat: Annotated[float, Query(ge=-90, le=90)],
+    lon: Annotated[float, Query(ge=-180, le=180)],
     radius_km: Annotated[float | None, Query(ge=1, le=20, description="leave out to widen the search until enough is found")] = None,
-    bbox: Annotated[str | None, Query(description="west,south,east,north: the trees in this box, instead of around a point")] = None,
-    country: Annotated[str | None, Query(description="with bbox: the country that `status` is about, instead of the main one in the box")] = None,
     lang: Lang = "en",
 ):
-    """Every tree species around a point or in a box, of any genus, the most widespread first: from our own copy of the records and the maps of woods.
-
-    Squares are of about 1 km around a point and in a small box, and up to 32 km in a large one: see `square_km`. In a box, `surveyed` and `records` are not counted.
+    """Every tree species around a point, of any genus, the most widespread first: from our own copy of the records and the maps of woods.
 
     `share` is the part of the squares (about 1 km, with any tree on record) where the species was found, and `woods_share` the part of the area
     in woods that name it as a main tree. `likely`, the larger of the two, tells common from rare nearby, but it depends on where people
@@ -466,24 +424,16 @@ def trees(
     store = request.app.state.store
     if not store.records_uri:
         raise HTTPException(503, "This needs our own copy of the records: see import_gbif in the README")
-    woods, box = request.app.state.woods, parse_bbox(bbox) if bbox else None
-    if not box and (lat is None or lon is None):
-        raise HTTPException(422, "Give lat and lon, or bbox")
-    if box:
-        if (box[2] - box[0]) * (box[3] - box[1]) > WIDEST_VIEW:
-            raise HTTPException(422, "The box is too large: zoom in")
-        lat, lon = (box[1] + box[3]) / 2, (box[0] + box[2]) / 2
-        step, found, squares, countries, genera = store.trees_in(*box)
-        chosen, country = country and check_area(country), main_country(countries)
-        extent = dict(bbox=box, square_km=step)
-        in_woods, genera_in_woods, maps = woods.across(*box)
-        if not countries and (code := region_at(lon, lat)):
-            country = country_of(code)
-        country = chosen or country
-    else:
-        found, squares, country, genera, km = around(store, woods, lat, lon, radius_km)
-        extent = dict(radius_km=km, square_km=1)
-        in_woods, genera_in_woods, maps = woods.around(lat, lon, km)
+    woods = request.app.state.woods
+    for km in [radius_km] if radius_km else RADII:
+        found, squares, country, genera = store.trees_near(lat, lon, km)
+        if len(found) >= ENOUGH_SPECIES and found[0]["squares"] >= ENOUGH_SQUARES:
+            break
+        if not squares and max(woods.around(lat, lon, km)[0].values(), default=0) >= ENOUGH_WOODS:
+            break
+    in_woods, genera_in_woods, maps = woods.around(lat, lon, km)
+    if not country and (code := region_at(lon, lat)):
+        country = country_of(code)
     area = country if country in AREAS else "EUROPE"
     add_from_woods(store, found, in_woods)
     common = store.common_names([t["name"] for t in found], lang)
@@ -498,11 +448,11 @@ def trees(
         )
     found.sort(key=lambda t: -t["likely"])   # stable: equals stay in the order of the records
     credits = [export_credit(e) for e in store.exports()]
-    wood = None if box else woods.at(lat, lon)
+    wood = woods.at(lat, lon)
     wood_credits = [wood_credit(w["credit"], w["url"], w["region"]) for w in {w["region"]: w for w in [*maps, *([wood] if wood else [])]}.values()]
     if wood:
         del wood["url"]
-    return dict(lat=lat, lon=lon, **extent, area=dict(code=area, name=AREAS[area]["name"]), checklist_note=AREAS[area].get("coarse"),
+    return dict(lat=lat, lon=lon, radius_km=km, area=dict(code=area, name=AREAS[area]["name"]), checklist_note=AREAS[area].get("coarse"),
                 squares=squares, species=found, genera=genera_of(found, genera, squares, genera_in_woods, lang), covers=store.covers(), wood=wood, layers=dict(leaves=leaf_layer(store)), **with_terms(*credits, *basics(area), *wood_credits))
 
 

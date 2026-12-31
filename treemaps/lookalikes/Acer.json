@@ -1,0 +1,4290 @@
+{
+ "genus": "Acer",
+ "note": "Maples have opposite leaves: check this first, as planes and sweetgums have similar leaves set singly. Look at several leaves from the crown; strong young shoots differ. Break a leaf stalk to see if the sap is milky. The southern maples (opalus, obtusatum, hyrcanum, granatense) run into each other and cross with monspessulanum; garden trees are often hybrids.",
+ "sources": [
+  {
+   "name": "De Langhe & Crowley (2018): Acer and Dipteronia, vegetative key to species in cultivation",
+   "url": "https://www.arboretumwespelaar.be/UserFiles/file/SleutelsPDF/Key_Acer_JDL.pdf"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Acer, key",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC1E268FCB0FE96DD67F52E"
+  },
+  {
+   "name": "Flora of China, vol. 11: Acer",
+   "url": "http://www.iplant.cn/foc/pdf/Acer.pdf"
+  },
+  {
+   "name": "Bean: Trees and Shrubs Hardy in the British Isles, vol. 1 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy01bean"
+  },
+  {
+   "name": "de Boissieu: Un Acer hybride nouveau pour la flore française (1912)",
+   "url": "https://archive.org/details/biostor-157161"
+  },
+  {
+   "name": "Li: Acer in Formosa",
+   "url": "https://archive.org/details/biostor-234360"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Acer opalus",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC0E269FF2FFAF0DF62F9FE"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Acer obtusatum",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC0E269FF2FF947D91EF845"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Acer granatense",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC0E269FF2BF7D7D9E7F622"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Acer hyrcanum",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC0E269FF34F659D2C6FD8F"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Acer monspessulanum",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC0E269F923FC4AD234F93C"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Acer sempervirens",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC0E269F92DF931D2F0F7BC"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Acer campestre",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC1E268FEBCF120D0D7FBB5"
+  },
+  {
+   "name": "Flora Europaea, vol. 2: Acer heldreichii",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC1E268F8B1F68ED2E4F546"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer pseudoplatanus",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-pseudoplatanus/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer campestre",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-campestre/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer platanoides",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-platanoides/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer negundo",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-negundo/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer monspessulanum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-monspessulanum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer opalus",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-opalus/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer tataricum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-tataricum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer saccharinum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-saccharinum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer cappadocicum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-cappadocicum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer palmatum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-palmatum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer granatense",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-granatense/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer rubrum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-rubrum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer heldreichii",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-heldreichii/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer sempervirens",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-sempervirens/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer lobelii",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-lobelii/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer hyrcanum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-hyrcanum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer saccharum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-saccharum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer japonicum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-japonicum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer circinatum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-circinatum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer pensylvanicum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-pensylvanicum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer davidii",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-davidii/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer griseum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-griseum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer rufinerve",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-rufinerve/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer obtusifolium",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-obtusifolium/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer pictum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-pictum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer spicatum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-spicatum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer cissifolium",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-cissifolium/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer × coriaceum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-x-coriaceum/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Acer macrophyllum",
+   "url": "https://www.treesandshrubsonline.org/articles/acer/acer-macrophyllum/"
+  }
+ ],
+ "species": {
+  "Acer pseudoplatanus": {
+   "shape": "Simple, five-lobed (rarely three), five-sided in outline, heart-shaped base; 6-20 × 6-23 cm",
+   "edge": "Lobes egg-shaped, cut about halfway, short-pointed; many coarse, rather blunt teeth close together; bays narrow and sharp",
+   "stalk": "6-20 cm (to 30), green or red, faintly grooved; no milky sap",
+   "detail": "Dark green and dull above, paler below, hairy at most along the veins; feels thick",
+   "fruit": "Winged pair, each to 4.5 cm, wings at a sharp angle or somewhat wider; nutlets round",
+   "flower": "Yellow-green, 25-150 in long narrow hanging clusters of 10-25 cm, after the leaves",
+   "bark": "Grey, then pale brown, coming off in broad plates on old trees",
+   "other": "Large green buds",
+   "from": [
+    0,
+    1,
+    14
+   ]
+  },
+  "Acer campestre": {
+   "shape": "Simple, (three-) five-lobed, five-sided in outline, heart-shaped base; small, 3-8.5 × 3-8 cm",
+   "edge": "Lobes blunt or rounded, with smooth or wavy edges or a few blunt teeth; bays wide",
+   "stalk": "To 5 cm, hairy, green or red above; milky sap when broken",
+   "detail": "Rather thick; edge fringed with fine hairs; pale green and often hairy below",
+   "fruit": "Winged pair, each 2-3.5 cm, wings spread in one straight line; nutlets flat, usually downy",
+   "flower": "Yellow-green, about ten in small upright clusters, with or after the leaves",
+   "bark": "Grey to pale brown, with shallow cracks along the trunk",
+   "other": "Twigs often grow corky ridges; often a hedge tree",
+   "from": [
+    0,
+    1,
+    12,
+    15
+   ]
+  },
+  "Acer platanoides": {
+   "shape": "Simple, five- to seven-lobed, broadly five-sided; 10-25 × 7-16 cm",
+   "edge": "Lobes and their few large teeth drawn out into fine, almost thread-like points; edges smooth between the teeth; bays round",
+   "stalk": "6-20 cm, green, hairless; milky sap when broken",
+   "detail": "Bright green on both sides, glossy below, hairless but for tufts in the vein corners; thin",
+   "fruit": "Winged pair, each 3.5-5 cm, wings spread almost in a straight line; nutlets flat",
+   "flower": "Yellow-green, 10-30 in upright clusters, in April before the leaves unfold",
+   "bark": "Greenish grey, later darker with close, shallow cracks along the trunk; does not come off in plates",
+   "other": "Buds reddish; twigs hairless",
+   "from": [
+    0,
+    1,
+    16
+   ]
+  },
+  "Acer negundo": {
+   "shape": "Compound: 3-7 (rarely 9) leaflets in a row on each side of the stalk with one at the tip; leaflets 4-13.5 × 3-8 cm",
+   "edge": "Leaflets pointed, with a few irregular coarse teeth, the end one often cut into three lobes",
+   "stalk": "4.5-10.5 cm, green to red; leaflets on stalklets of 1-28 mm",
+   "detail": "Leaves opposite; light green, hairless to downy below; bases of the side leaflets often lopsided",
+   "fruit": "Winged pair, each 0.9-4.5 cm, wings at a sharp angle; many in long hanging strings, often staying into winter",
+   "flower": "Male trees with hanging tufts, female ones with hanging strings; no petals; before the leaves",
+   "bark": "Green when young, then grey with cracks along the trunk",
+   "other": "Young twigs green or purplish, often with a bluish-white bloom",
+   "from": [
+    0,
+    1,
+    2,
+    17
+   ]
+  },
+  "Acer monspessulanum": {
+   "shape": "Simple, three-lobed (now and then five), base straight or rounded; small, 1.5-4.5 × 2-6.5 cm, at most 8 cm",
+   "edge": "Lobes egg-shaped, about equal, blunt or short-pointed, edges smooth or wavy; the side ones spread wide",
+   "stalk": "1.5-7 cm, often as long as the blade or longer, soon hairless; no milky sap",
+   "detail": "Leathery, shiny above, paler and somewhat bluish below, hairless or with tufts in the vein corners",
+   "fruit": "Winged pair, each 2-2.5 cm, wings almost parallel or even crossing; often reddish",
+   "flower": "Yellow-green, on long slender hanging stalks, with or before the leaves",
+   "bark": "Grey to pale brown, cracking with age",
+   "other": "Falls in autumn; dry sunny slopes of the south",
+   "from": [
+    0,
+    1,
+    10,
+    18
+   ]
+  },
+  "Acer opalus": {
+   "shape": "Simple, five-lobed (rarely three), broadly five-sided, heart-shaped base; 7-12 × 8-16 cm",
+   "edge": "Lobes shallow, broad and short, short-pointed or bluntish; edge with few, shallow, blunt teeth",
+   "stalk": "About as long as the blade, green or red, faintly grooved; no milky sap",
+   "detail": "Rather thin to slightly leathery; paler below, hairy mostly along the veins",
+   "fruit": "Winged pair, each 2.5-5 cm, wings at a sharp to right angle; nutlets round",
+   "flower": "Yellow, 6-16 in hanging clusters, showy in March-April, before or with the leaves",
+   "bark": "Grey, then pale brown to orange-grey, coming off in broad plates",
+   "from": [
+    0,
+    1,
+    6,
+    19
+   ]
+  },
+  "Acer tataricum": {
+   "shape": "Simple; in the European form unlobed or with shallow side lobes, oval; in the planted Amur maple (subsp. ginnala) three-lobed with a long middle lobe; 5-15 × 3-9 cm",
+   "edge": "Irregular, often double teeth all round; tip pointed",
+   "stalk": "1-5 cm, green or reddish",
+   "detail": "No milky sap; light to mid green, paler below, hairless or downy; 5-10 pairs of bud scales",
+   "fruit": "Winged pair, each 2.5-4 cm, wings from nearly parallel to a wide angle; often red in summer",
+   "flower": "Whitish or yellowish, many in upright clusters, May-June, after the leaves",
+   "bark": "Grey to dark brown, not striped, somewhat rough",
+   "other": "Shrub or small tree, often with several stems",
+   "from": [
+    0,
+    1,
+    2,
+    20
+   ]
+  },
+  "Acer saccharinum": {
+   "shape": "Simple, five-lobed, five-sided, base heart-shaped to straight; 14-20 × 10-18 cm",
+   "edge": "Lobes cut deeper than halfway, long-pointed; middle lobe narrowed at its foot; edges sharply and doubly toothed; bays U-shaped",
+   "stalk": "4-10 cm, slender, green or reddish, hairless; no milky sap",
+   "detail": "Bright green above, silvery white below, flashing in the wind",
+   "fruit": "Winged pair, each 3-7.5 cm, wings at a right angle or wider; ripe and falling already in April-May",
+   "flower": "Greenish to pinkish red, tiny, in dense tufts on the bare twigs in January-March; no petals",
+   "bark": "Grey and smooth, later cracked and coming off in long shaggy strips",
+   "from": [
+    0,
+    1,
+    21
+   ]
+  },
+  "Acer cappadocicum": {
+   "shape": "Simple, five- to seven-lobed, broadly five-sided, heart-shaped base; 4-10 × 6-20 cm",
+   "edge": "Lobes cut to halfway or less, triangular, drawn out to a fine point; edges quite smooth, without teeth",
+   "stalk": "3-12 cm, green to red, hairless; milky sap when broken",
+   "detail": "Bright green, glossy below, hairless but for tufts in the vein corners",
+   "fruit": "Winged pair, each 3-6 cm, wings spread almost in a straight line; nutlets flat",
+   "flower": "Yellowish, in upright clusters, in May with the leaves",
+   "bark": "Greenish grey, later grey, stays smooth",
+   "other": "Twigs stay green for several years; often a ring of suckers round the trunk",
+   "from": [
+    0,
+    2,
+    22
+   ]
+  },
+  "Acer palmatum": {
+   "shape": "Simple, five- or seven-lobed (rarely nine) like a star, round in outline; mostly 3-9 cm",
+   "edge": "Lobes narrow, long-pointed, cut to the middle or two thirds down; edges sharply and doubly toothed",
+   "stalk": "2-6 cm, slender, hairless",
+   "detail": "Thin; hairless but for tufts in the vein corners; many garden forms are purple or finely cut",
+   "fruit": "Winged pair, each only about 1.5 cm, wings at a wide angle, curved inwards",
+   "flower": "Small, purple-red, in stalked clusters, with the leaves",
+   "bark": "Greenish grey or light brown, smooth",
+   "other": "Small, often wider than high; twigs thin and hairless, end bud usually missing",
+   "from": [
+    0,
+    2,
+    23
+   ]
+  },
+  "Acer granatense": {
+   "shape": "Simple, five-lobed (rarely three): three main lobes and two small ones at the base; small, 2.5-8 × 2.5-9 cm",
+   "edge": "Lobes longer than wide, often with parallel sides, the middle one at least half the leaf; irregular teeth; tips short-pointed",
+   "stalk": "4-11 cm, long for the leaf, green or red, hairy or not; no milky sap",
+   "detail": "Rather leathery; usually hairy below",
+   "fruit": "Winged pair, each 2-3.5 cm, wings at varying angles",
+   "flower": "Yellow, in hanging clusters, March-April, before or with the leaves",
+   "bark": "Brown",
+   "other": "Wild only in Spain, Mallorca and north-west Africa",
+   "from": [
+    0,
+    8,
+    24
+   ]
+  },
+  "Acer rubrum": {
+   "shape": "Simple, three- or five-lobed, base heart-shaped to rounded; 5-18 × 2-10 cm or more",
+   "edge": "Lobes shallow, short-pointed, with V-shaped bays; many irregular sharp teeth all round",
+   "stalk": "5-10 cm, red or green; no milky sap",
+   "detail": "Light green above, whitish or bluish below, hairless to felted",
+   "fruit": "Winged pair, each only 1.2-3 cm, wings at a sharp angle; red, ripe in late spring",
+   "flower": "Red, on long slender stalks, in tufts on the bare twigs, before the leaves; with petals",
+   "bark": "Grey and smooth, later darker, cracked, sometimes in plates",
+   "other": "Twigs and buds red; scarlet in autumn",
+   "from": [
+    0,
+    25
+   ]
+  },
+  "Acer obtusatum": {
+   "shape": "Simple, five-lobed (or three), broad, heart-shaped base; usually more than 10 cm wide, to about 14 cm",
+   "edge": "Lobes very short and wide, blunt or rounded; edge wavy or with few blunt teeth",
+   "stalk": "Long, about as long as the blade; no milky sap",
+   "detail": "Thick; whole underside densely and lastingly hairy, often a grey-white felt",
+   "fruit": "Winged pair as in Acer opalus",
+   "flower": "Yellow, in hanging clusters with hairy stalks",
+   "bark": null,
+   "other": "Italy, Corsica, Sicily and the Balkans; many floras make it a subspecies of Acer opalus",
+   "from": [
+    0,
+    3,
+    7
+   ]
+  },
+  "Acer heldreichii": {
+   "shape": "Simple, five-lobed (rarely three), 8-15 × 8-15 cm, base straight or slightly heart-shaped",
+   "edge": "Middle lobe free almost to the base; lobes narrow, oblong, pointed, with only 2-3 large teeth a side",
+   "stalk": "4-6 cm (to 10), reddish, faintly grooved; no milky sap",
+   "detail": "Dark green above, hairless below but for the main veins",
+   "fruit": "Winged pair, each 3-5 cm, wings curved, mostly at a wide angle; hairless",
+   "flower": "Yellow, in broad, rather upright clusters, in May with the leaves",
+   "bark": "Grey to pale brown, smooth",
+   "other": "Long, pointed, dark red-brown buds; mountains of the Balkans",
+   "from": [
+    0,
+    1,
+    13,
+    26
+   ]
+  },
+  "Acer sempervirens": {
+   "shape": "Simple, unlobed or three-lobed, often both on one twig; very small, 1-5 cm long and wide",
+   "edge": "Lobes blunt, edges smooth or wavy, with hardly a tooth",
+   "stalk": "Very short, 3-10 mm (rarely more)",
+   "detail": "Leathery, flat, hairless and green on both sides; stays on the tree into or through winter",
+   "fruit": "Winged pair, each only 1-1.5 cm, red, wings from nearly parallel to a sharp angle",
+   "flower": "Greenish yellow, few, in upright clusters",
+   "bark": "Grey to brown, roughly cracked",
+   "other": "Dense shrub or small tree of Crete, Greece and the Aegean",
+   "from": [
+    0,
+    1,
+    11,
+    27
+   ]
+  },
+  "Acer lobelii": {
+   "shape": "Simple, five-lobed (rarely seven), 12-15 × 12-15 cm; base straight or slightly heart-shaped",
+   "edge": "Lobes cut halfway or less, ending rather suddenly in a long point; edges smooth or wavy, without teeth",
+   "stalk": "5-10 cm, green, hairless; milky sap when broken",
+   "detail": "Bright green above, pale green below, hairless, with tufts, or felted all over",
+   "fruit": "Winged pair, each 2.5 cm or more, wings wide but not quite in a straight line",
+   "flower": "Greenish yellow, in upright clusters, May, with the leaves",
+   "bark": "Greenish grey and streaked when young, then grey and smooth",
+   "other": "Twigs with a bluish bloom, green for years; usually a narrow column; southern Italy",
+   "from": [
+    0,
+    1,
+    3,
+    28
+   ]
+  },
+  "Acer × bornmuelleri": {
+   "shape": "Simple, three- to five-lobed, heart-shaped base; small",
+   "edge": "Lobes lance-shaped, rather pointed, often with a few triangular teeth",
+   "stalk": "Often reddish",
+   "detail": "Leathery, green above; below bluish, finely net-veined, hairless but for tufts of brown hairs in the vein corners",
+   "fruit": "Winged pair, each about 2.5 cm, wings spread in a straight line, much narrowed at the base; nutlets knobbly",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of Acer campestre and Acer monspessulanum; found among its parents",
+   "from": [
+    4
+   ]
+  },
+  "Acer hyrcanum": {
+   "shape": "Simple, five-lobed (rarely three), base heart-shaped to straight; 3-10 × 8-12 cm, in some forms only 2-4 cm",
+   "edge": "Lobes longer than wide, often with parallel sides, blunt or short-pointed, with a few blunt teeth; middle lobe less than half the leaf",
+   "stalk": "2-10 cm, often longer than the blade, green or red; no milky sap",
+   "detail": "Mid-green above, paler, sometimes bluish below, hairless or slightly hairy on the veins",
+   "fruit": "Winged pair, each to 3 cm, wings at varying angles; nutlets round",
+   "flower": "Yellow, to 20 in hanging clusters, March-April, with the leaves",
+   "bark": "Grey-brown, irregularly cracked",
+   "other": "Dark brown buds; Balkans, Turkey and Caucasus",
+   "from": [
+    0,
+    9,
+    29
+   ]
+  },
+  "Acer saccharum": {
+   "shape": "Simple, five-lobed (or three), broadly five-sided, base heart-shaped to straight; 7.5-15 cm long, often wider",
+   "edge": "Lobes and their few large teeth fine-pointed, edges smooth between; middle lobe with nearly parallel sides; bays round",
+   "stalk": "4-8 cm, slender, green, hairless; clear sap, never milky",
+   "detail": "Bright green above, paler to greyish below, hairless or with tufts in the vein corners",
+   "fruit": "Winged pair, each 3-3.5 cm, wings at a sharp angle (U-shaped); nutlets round",
+   "flower": "Yellow-green, on long thin hanging stalks, without petals, with the leaves",
+   "bark": "Dark grey, with deep cracks and rugged long plates on old trees",
+   "other": "Slender, pointed brown buds",
+   "from": [
+    0,
+    1,
+    30
+   ]
+  },
+  "Acer japonicum": {
+   "shape": "Simple, 7- to 11-lobed, almost round, deeply heart-shaped base; 5-13 cm, garden forms to 15 cm",
+   "edge": "Lobes egg-shaped, long-pointed, cut to less than half the leaf; edges sharply and irregularly toothed",
+   "stalk": "3-5 cm, downy at least when young",
+   "detail": "White hairs on the ribs below; a tuft of whitish hairs on top where the stalk meets the blade",
+   "fruit": "Winged pair, each 2-2.5 cm, wings almost in a straight line; hairy at first",
+   "flower": "Purple-red, fairly large, in long-stalked hanging clusters, early April before the leaves",
+   "bark": "Greyish white or grey-brown",
+   "other": "Young twigs hairless",
+   "from": [
+    0,
+    2,
+    31
+   ]
+  },
+  "Acer × martini": {
+   "shape": "Simple, three- to five-lobed, base clearly heart-shaped; larger than in Acer monspessulanum",
+   "edge": "Lobes with teeth, blunter than in Acer × bornmuelleri",
+   "stalk": null,
+   "detail": "In shape and texture between Acer monspessulanum and Acer opalus",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Usually taken as the hybrid of these two; found where both grow",
+   "from": [
+    1,
+    4,
+    10
+   ]
+  },
+  "Acer circinatum": {
+   "shape": "Simple, seven- to nine-lobed, almost round, heart-shaped base; 5-13 cm across",
+   "edge": "Lobes short, pointed, cut to less than half the leaf; edges with single or double teeth",
+   "stalk": "About 4 cm, hairless",
+   "detail": "Downy when young, later hairless on both sides",
+   "fruit": "Winged pair, each 2-5 cm, wings spread wide, almost in a straight line",
+   "flower": "Red to purple sepals with white petals, in small clusters, April-May",
+   "bark": "Brown, shallowly grooved",
+   "other": "Twigs green and glossy, sometimes sticky; bushy with many stems",
+   "from": [
+    0,
+    32
+   ]
+  },
+  "Acer pensylvanicum": {
+   "shape": "Simple, shallowly three-lobed, widest above the middle; large, 8-16 (to 25) × 10-18 cm",
+   "edge": "Three short pointed lobes near the top, the side ones pointing forward; fine teeth all round",
+   "stalk": "6-12 cm, green, grooved",
+   "detail": "Dull green above; rusty down below when young",
+   "fruit": "Winged pair, each 1.8-2.5 cm, in hanging strings",
+   "flower": "Yellow-green, 12-20 in hanging strings about 12 cm long, after the leaves",
+   "bark": "Green to reddish brown with white stripes along the trunk",
+   "other": "Young twigs green to yellowish, without bloom",
+   "from": [
+    0,
+    3,
+    33
+   ]
+  },
+  "Acer davidii": {
+   "shape": "Simple, egg-shaped, usually unlobed, some with two shallow side lobes (more so in subsp. grosseri); 8-14 × 5-9 cm",
+   "edge": "Fine, uneven, partly double teeth; tip drawn out",
+   "stalk": "3-6 cm, red to green",
+   "detail": "Dark green above; rusty down on the veins below at first, then hairless; about 10-13 pairs of side veins",
+   "fruit": "Winged pair, each 2.5-2.8 cm, wings wide to level; in hanging strings",
+   "flower": "Yellow-green, 10-30 in hanging strings, April",
+   "bark": "Green with white stripes, smooth, browner with age",
+   "from": [
+    0,
+    2,
+    34
+   ]
+  },
+  "Acer griseum": {
+   "shape": "Compound: three leaflets, each 3-8 × 2-5 cm",
+   "edge": "Leaflets with 2-3 large blunt teeth or lobes a side",
+   "stalk": "To 5 cm, hairy, reddish above; side leaflets almost without a stalk",
+   "detail": "Dark green above, blue-grey and hairy below; scarlet in autumn",
+   "fruit": "Winged pair, each 3.2-3.8 cm, thick downy nutlets, wings nearly upright to a right angle",
+   "flower": "Yellow-green, usually three together, hanging, with the leaves",
+   "bark": "Cinnamon-brown, peeling in thin papery curls",
+   "from": [
+    0,
+    2,
+    35
+   ]
+  },
+  "Acer rufinerve": {
+   "shape": "Simple, three-lobed or faintly five-lobed, usually widest above the middle; 7-15 cm long and wide",
+   "edge": "Lobes pointed, the middle one largest, triangular; fine irregular double teeth",
+   "stalk": "2-6 cm, green to reddish, grooved",
+   "detail": "Dark green above; rusty red hairs along the veins below when young, lasting in the main vein corners",
+   "fruit": "Winged pair, each 2-3 cm, wings at a right angle or wider",
+   "flower": "Yellow-green, about 15 in strings of 5-10 cm, May",
+   "bark": "Green with white stripes, later pale brown and shallowly cracked",
+   "other": "Young twigs with a blue-white bloom",
+   "from": [
+    0,
+    3,
+    36
+   ]
+  },
+  "Acer obtusifolium": {
+   "shape": "Simple, unlobed or three-lobed, base straight or rounded; 3-6 × 4-10 cm",
+   "edge": "Lobes blunt, edges smooth or wavy",
+   "stalk": "To 5 cm, but always shorter than the blade",
+   "detail": "Leathery, dark to grey-green, hairless; edges often bent down; stays on into winter",
+   "fruit": "Winged pair, each to 2 cm, red, wings at a sharp angle",
+   "flower": "Greenish yellow, 9-16 in hanging clusters, March",
+   "bark": "Grey to brown, roughly cracked",
+   "other": "Shrub or small tree of Cyprus and the eastern Mediterranean",
+   "from": [
+    0,
+    37
+   ]
+  },
+  "Acer pictum": {
+   "shape": "Simple, five- to seven-lobed (three to nine), base slightly heart-shaped to rounded; 7-13 × 6-20 cm",
+   "edge": "Lobes triangular, drawn out to a point; edges quite smooth, without teeth",
+   "stalk": "4-20 cm, slender, hairless; milky sap when broken",
+   "detail": "Pale green below, with hairs in the vein corners, sometimes all over",
+   "fruit": "Winged pair, each 3-3.5 cm, wing clearly longer than the flat nutlet, from nearly parallel to wide",
+   "flower": "Yellow-green, in many-flowered clusters, April-May",
+   "bark": "Pale brown to yellowish grey",
+   "other": "Twigs brown and woody by the second year",
+   "from": [
+    0,
+    2,
+    3,
+    38
+   ]
+  },
+  "Acer spicatum": {
+   "shape": "Simple, three-lobed (or five, the lowest two small), about as wide as long; 8-12 cm",
+   "edge": "Lobes shallow, pointed; coarse teeth, at most about 15 on each side of the middle lobe; wide bays",
+   "stalk": "5-8 cm, reddish or green",
+   "detail": "Yellowish green, downy below with short grey hairs",
+   "fruit": "Winged pair, each only 1.2-2 cm, red, wings at a right angle or less",
+   "flower": "Pale yellow, tiny, in narrow upright spikes, May-July, after the leaves",
+   "bark": "Grey to reddish brown, not striped, smooth or slightly cracked",
+   "other": "Young twigs downy; shrubby",
+   "from": [
+    0,
+    3,
+    39
+   ]
+  },
+  "Acer cissifolium": {
+   "shape": "Compound: always three leaflets, each 4-10 × 2.5-4 cm",
+   "edge": "Leaflets coarsely toothed or cut in the outer half, ending in a long point",
+   "stalk": "3-10 cm, slender, red, hairless; every leaflet on its own stalk of 7-20 mm",
+   "detail": "Green on both sides, tufts of hairs only in the vein corners below",
+   "fruit": "Winged pair, each 2.5-3 cm, wings at a sharp angle; in long hanging strings",
+   "flower": "Yellowish, 20-50 in hanging strings, May, with the leaves",
+   "bark": "Yellowish grey, soon rough",
+   "other": "Twigs brown by the second year; crown broad, mushroom-shaped",
+   "from": [
+    0,
+    3,
+    40
+   ]
+  },
+  "Acer × coriaceum": {
+   "shape": "Simple, three-lobed, base heart-shaped; 4-7 × 5-8 cm",
+   "edge": "Lobes egg-shaped, broad; edges smooth or with a few distant teeth",
+   "stalk": "3-8 cm, green or reddish",
+   "detail": "Leathery; hairless or sparsely hairy below; stays on until December",
+   "fruit": "Winged pair, each to 3 cm, wings at a sharp angle or wider",
+   "flower": "Yellow-green, in clusters, April, with the leaves",
+   "bark": "Grey, smooth to slightly cracked",
+   "other": "Hybrid of Acer monspessulanum and Acer obtusatum",
+   "from": [
+    41
+   ]
+  },
+  "Acer macrophyllum": {
+   "shape": "Simple, five-lobed, very large: 14-30 cm or more long and wide; base heart-shaped to straight",
+   "edge": "Deep lobes, themselves cut into smaller lobes or a few large blunt teeth",
+   "stalk": "20-30 cm, stout, hairless; milky sap when cut",
+   "detail": "Dark green, paler below, nearly hairless but for tufts in the vein corners",
+   "fruit": "Winged pair, each 3-4 cm, wings at a sharp angle; nutlets with stiff stinging hairs",
+   "flower": "Yellow-green, 30-80 in hanging strings, April-May",
+   "bark": "Grey to reddish brown, cracked",
+   "from": [
+    0,
+    42
+   ]
+  },
+  "Acer tegmentosum": {
+   "shape": "Simple, shallowly three- to five-lobed, almost round, base rounded or slightly heart-shaped; 10-15 cm",
+   "edge": "Side lobes short, pointed; fine double teeth all round",
+   "stalk": "4-7 cm (to 13), green, hairless",
+   "detail": "Pale green below, hairless but for yellowish hairs in the vein corners",
+   "fruit": "Winged pair, each 2.5-3 cm, wings wide to level; in hanging strings",
+   "flower": "Yellow-green, about 15 in slender hanging strings, April",
+   "bark": "Green-grey with white stripes",
+   "other": "Twigs with a whitish-blue bloom",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer carpinifolium": {
+   "shape": "Simple, never lobed, oblong, like a hornbeam leaf but opposite; 8-12 × 4-5 cm",
+   "edge": "Double, sharp teeth all round; long-pointed tip",
+   "stalk": "Short",
+   "detail": "About 20 pairs of straight, parallel side veins; silky hairs below when young",
+   "fruit": "Winged pair, the wings bent like a bow",
+   "flower": "Green, on long slender stalks, in short clusters",
+   "bark": null,
+   "other": "Only the opposite leaves and winged fruits tell that it is a maple",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Acer mandshuricum": {
+   "shape": "Compound: three leaflets, each long and narrow, 5-10 × 1.5-3 cm",
+   "edge": "Ten or more small, regular, blunt teeth on each side",
+   "stalk": "7-10 cm, long and slender, greenish yellow to purplish red, hairless",
+   "detail": "Green, hairless but for the midrib below",
+   "fruit": "Winged pair, each 3-3.5 cm (to 6), yellowish brown, round nutlets",
+   "flower": "3-5 together on stalks of 2.5-3 cm",
+   "bark": "Grey, smooth",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer pseudosieboldianum": {
+   "shape": "Simple, 9- to 13-lobed, almost round, heart-shaped base; 6-10 cm",
+   "edge": "Lobes narrow, pointed, cut to half the leaf or more; edges sharply double-toothed",
+   "stalk": "3.5-4 cm, slender, densely downy when young",
+   "detail": "White hairs below, densely so when young",
+   "fruit": "Winged pair, each 1.5-2.5 cm, wings wide to almost level",
+   "flower": "White or yellowish petals, in downy clusters, May-June",
+   "bark": null,
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer barbinerve": {
+   "shape": "Simple, five-lobed, nearly round to egg-shaped, base shallowly heart-shaped; 8-10 × 6-8 cm",
+   "edge": "Middle and side lobes long-pointed; coarse, blunt, double teeth, at most about 15 on each side of the middle lobe",
+   "stalk": "4-6 cm, slender, downy when young",
+   "detail": "Thin; stiff hairs below, mainly on the veins",
+   "fruit": "Winged pair, each 3-3.5 cm, wings at a wide angle; nutlets wrinkled",
+   "flower": "Four-petalled, in short clusters on bare wood, April",
+   "bark": "Yellowish or brownish grey, smooth",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer zoeschense": {
+   "shape": "Simple, five-lobed, heart-shaped base; 7.5-14 cm wide, a little less long",
+   "edge": "Lobes egg-shaped, angular, ending in a long point; edges smooth or wavy",
+   "stalk": "Milky sap when broken",
+   "detail": "Dark green and shiny above; downy below at first, then only tufts in the vein corners",
+   "fruit": "Winged pair, each about 3-4 cm, downy, wings almost in a straight line",
+   "flower": "In upright clusters of 5-10 cm",
+   "bark": null,
+   "other": "Garden hybrid of Acer campestre, which it resembles, but larger and more pointed",
+   "from": [
+    3
+   ]
+  },
+  "Acer buergerianum": {
+   "shape": "Simple, three-lobed (now and then unlobed), base rounded or wedge-shaped; 6-10 × 4-6 cm",
+   "edge": "Three short lobes pointing forward; edges smooth, or finely toothed on young trees",
+   "stalk": "2.5-5 cm (to 8), hairless",
+   "detail": "Three main veins from the base; blue-green to whitish below",
+   "fruit": "Winged pair, with round, thick nutlets of 6-7 mm; wings from nearly parallel to wide",
+   "flower": "Yellowish white, tiny, many in downy clusters, April",
+   "bark": "Rough",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer maximowiczianum": {
+   "shape": "Compound: three leaflets, the middle one 7-14 × 3-6 cm",
+   "edge": "Leaflets smooth-edged or with a few faint, blunt, even teeth",
+   "stalk": "3-5 cm, stout, densely hairy; side leaflets without a stalk",
+   "detail": "Leathery; hairy all over below, most on the veins",
+   "fruit": "Winged pair, each 3.5-4 cm (to 6), thick brown-felted nutlets",
+   "flower": "Yellow, 3-5 together on hairy hanging stalks",
+   "bark": "Grey, smooth, does not peel",
+   "from": [
+    0,
+    2,
+    3
+   ]
+  },
+  "Acer capillipes": {
+   "shape": "Simple, three-lobed (or faintly five), longer than wide; 8-13 × 6-10 cm",
+   "edge": "Middle lobe largest, triangular; side lobes short, from about the middle or above; double teeth",
+   "stalk": "Red, like the main veins",
+   "detail": "Hairless even when young; reddish when unfolding",
+   "fruit": "Winged pairs, wings wide to almost level; many in hanging strings",
+   "flower": "Greenish white, in slender hanging strings of 6-10 cm",
+   "bark": "Green with white stripes",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Acer glabrum": {
+   "shape": "Simple, three-lobed (or five), now and then cut into three leaflets; from 7.5 cm long and wide",
+   "edge": "Lobes from shallow to very deep; coarse, sharp teeth",
+   "stalk": "To about 7.5 cm, reddish",
+   "detail": "Completely hairless; dark shiny green above, pale or bluish below",
+   "fruit": "Winged pair, reddish when young, wings curved inwards",
+   "flower": "Greenish yellow, few, in clusters of 3-5 cm, late April",
+   "bark": null,
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Acer miyabei": {
+   "shape": "Simple, five-lobed: three large, deep lobes and two small ones at the base; 10-15 cm wide",
+   "edge": "Lobes with a long, bluntish tip and several large rounded teeth",
+   "stalk": "Downy; milky sap when broken",
+   "detail": "Downy on both sides, mostly on the veins",
+   "fruit": "Winged pair, each to 2.5 cm, downy nutlets, wings level or bent slightly back",
+   "flower": "Yellow, downy, few, in clusters of 5-8 cm",
+   "bark": null,
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Acer shirasawanum": {
+   "shape": "Simple, 9- to 13-lobed, almost round, base deeply heart-shaped",
+   "edge": "Lobes short, pointed, finely toothed",
+   "stalk": "Soon hairless",
+   "detail": "Thin; hairless below but for the vein corners",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Its yellow-leaved garden form \"Aureum\" is the one mostly seen",
+   "from": [
+    0
+   ]
+  },
+  "Acer ukurunduense": {
+   "shape": "Simple, five-lobed (or seven), base heart-shaped; 10-12 × 7-9 cm or more",
+   "edge": "Lobes broad, pointed; coarse teeth, at most about 15 on each side of the middle lobe; narrow bays",
+   "stalk": "5-8 cm, slightly downy",
+   "detail": "Densely covered below with yellowish felt; net of veins stands out",
+   "fruit": "Winged pair, each only 1.5-2 cm, wings nearly upright",
+   "flower": "Tiny, in dense, narrow upright spikes, May",
+   "bark": "Grey-brown, slightly cracked",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer crataegifolium": {
+   "shape": "Simple, egg-shaped, unlobed or with three to five shallow lobes; small, 5-11 cm long, about half as wide",
+   "edge": "Irregular teeth; side lobes low and blunt or short-pointed",
+   "stalk": null,
+   "detail": "Hairless, tufts in the vein corners only when young",
+   "fruit": "Winged pair, each to 2.5 cm, wings almost in a straight line",
+   "flower": "Yellowish white, in short upright strings, April, with the leaves",
+   "bark": "Striped with white lines",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Acer diabolicum": {
+   "shape": "Simple, five-lobed (or three), base heart-shaped or almost straight; large, 10-18 cm",
+   "edge": "Broad lobes with a few large teeth, 2-5 a side",
+   "stalk": "Hairy; milky sap appears only slowly when broken",
+   "detail": "Thickly white-hairy when young, later on the veins below",
+   "fruit": "Winged pair, each about 3-4 cm, nutlets with whitish stinging bristles and two little horns",
+   "flower": "Yellow, in short hanging clusters on bare wood, April, before the leaves",
+   "bark": null,
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Acer sieboldianum": {
+   "shape": "Simple, seven- to nine-lobed (rarely 11), almost round, heart-shaped base; small, 5-8 cm",
+   "edge": "Lobes cut to less than half the leaf, single-toothed",
+   "stalk": "Downy",
+   "detail": "Like a small Acer japonicum",
+   "fruit": "Winged pair, slightly downy",
+   "flower": "Yellow, in long-stalked clusters",
+   "bark": null,
+   "other": "Young twigs densely downy",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Acer velutinum": {
+   "shape": "Simple, five-lobed (or three), base straight or slightly heart-shaped; large, 8-15 cm, often 15-30 cm",
+   "edge": "Coarse, irregular, often blunt teeth; tips pointed",
+   "stalk": null,
+   "detail": "Pale brown velvet all over below (in one form only on the veins); no milky sap",
+   "fruit": "Winged pair, each 3-4.5 cm, often downy, wings at a right angle or wider",
+   "flower": "In upright pyramid-shaped clusters of 8-10 cm, late May",
+   "bark": null,
+   "other": "Brown buds; Caucasus and northern Iran",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Acer henryi": {
+   "shape": "Compound: always three leaflets, each 6-12 × 3-5 cm",
+   "edge": "Leaflets smooth-edged or with a few small teeth near the long tip",
+   "stalk": "Downy when young",
+   "detail": "Downy on the veins below when young, then only tufts in the vein corners",
+   "fruit": "Winged pair, each about 2.5 cm, narrow; many in hanging strings",
+   "flower": "Yellow-green, almost stalkless, in hanging downy strings, April",
+   "bark": null,
+   "other": "Twigs stay green for years",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer nigrum": {
+   "shape": "Simple, more often three-lobed than five-lobed, the two sides of the heart-shaped base overlapping; mostly over 10 cm",
+   "edge": "Lobes pointed, with very few teeth",
+   "stalk": "With small leaf-like flaps (stipules) at its foot; no milky sap",
+   "detail": "Downy all over below; blade limp, its edges drooping",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Orange-brown twigs; long counted as a form of Acer saccharum",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Acer × freemanii": {
+   "shape": "Simple, five-lobed, base heart-shaped to straight; between its parents in shape",
+   "edge": "Lobes cut about halfway or deeper, sharply toothed, bays narrower and less deep than in Acer saccharinum",
+   "stalk": "Slender, often reddish",
+   "detail": "Whitish to silvery below, less brightly than Acer saccharinum",
+   "fruit": "Winged pair, in spring; often few or none",
+   "flower": "Reddish, on the bare twigs in late winter",
+   "bark": "Grey, smooth for long",
+   "other": "Hybrid of Acer rubrum and Acer saccharinum; a street tree planted for its red autumn colour",
+   "from": []
+  },
+  "Acer truncatum": {
+   "shape": "Simple, five-lobed (rarely seven), base usually cut straight; 8-12 × 5-10 cm",
+   "edge": "Lobes triangular, long-pointed; edges smooth, now and then a tooth",
+   "stalk": "3-9 cm, hairless; milky sap when broken",
+   "detail": "Hairless, even in the vein corners (rarely tufts when young)",
+   "fruit": "Winged pair; wing only about as long as the thick flat nutlet of 1.3-1.8 cm; at a right angle or wider",
+   "flower": "In upright clusters, April",
+   "bark": "Grey-brown to dark brown",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer stachyophyllum": {
+   "shape": "Simple, egg-shaped, unlobed or with two shallow side lobes; base rounded; 5-11 × 2.5-6 cm",
+   "edge": "Coarse, uneven teeth; tip drawn out into a long tail",
+   "stalk": "2.5-8 cm",
+   "detail": "Pale down below, at least when young; only 4-6 pairs of side veins",
+   "fruit": "Winged pair, each 3-5.5 cm, wrinkled nutlets, wings mostly almost upright",
+   "flower": "Four-petalled, April-May",
+   "bark": "Yellowish brown, smooth",
+   "other": "Bushy, with several stems, some forms with suckers",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer amplum": {
+   "shape": "Simple, three- or five-lobed, now and then unlobed; 7-26 × 5-25 cm",
+   "edge": "Middle lobe usually wider than long, so that the leaf looks broad-shouldered; edges smooth; tips blunt to tailed",
+   "stalk": "4-14 cm, slender, nearly hairless; milky sap when broken",
+   "detail": "Light green and hairless below but for the vein corners",
+   "fruit": "Winged pair, each 3.5-4.5 cm, wings mostly at a wide angle; purple when young",
+   "flower": "In many-flowered clusters, April",
+   "bark": "Brownish to dark grey, smooth",
+   "other": "Twigs stay green for years",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer distylum": {
+   "shape": "Simple, never lobed, egg-shaped with a deeply heart-shaped base, like a lime leaf; 10-16 cm, three quarters as wide",
+   "edge": "Small teeth; slender tip",
+   "stalk": "2.5 cm or a little more",
+   "detail": "Small veins sunken above and raised below; hairless when grown",
+   "fruit": "Winged pair, each about 3 cm, wings at about a right angle; in upright strings",
+   "flower": "Yellowish, in upright branched strings",
+   "bark": null,
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Acer elegantulum": {
+   "shape": "Simple, five-lobed (rarely seven), wider than long, base straight or heart-shaped; 5-13 × 7-16 cm",
+   "edge": "Lobes egg-shaped, long-pointed, finely toothed, the lowest smaller",
+   "stalk": "2.8-6 cm, slender, hairless",
+   "detail": "Thin; side veins sunken above; hairless below but for the vein corners",
+   "fruit": "Winged pair, each 2-2.5 cm, wings at a wide angle",
+   "flower": "Pale green, in branched clusters, May",
+   "bark": "Dark brown, rough; branches green",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer hybridum": {
+   "shape": "Simple, three-lobed, rarely two faint extra lobes at the base; 5-11 cm wide, not quite as long",
+   "edge": "Lobes pointing forward; few irregular teeth",
+   "stalk": "Mostly shorter than the blade, hairless; no milky sap",
+   "detail": "Dull dark green above, pale dull green below, hairy only on the main veins",
+   "fruit": "Winged pair, each to 2.5 cm, wings almost parallel",
+   "flower": "Yellowish, in strings or loose clusters of 8-12 cm, May, with or after the leaves",
+   "bark": null,
+   "other": "Hybrid of doubtful origin, ascribed to Acer opalus with Acer pseudoplatanus or Acer monspessulanum",
+   "from": [
+    3
+   ]
+  },
+  "Acer laxiflorum": {
+   "shape": "Simple, egg-shaped, with small side lobes or none; 7-14 × 4-8 cm",
+   "edge": "Fine, sharp teeth pressed to the edge; long-pointed tip",
+   "stalk": "4-7 cm, red",
+   "detail": "Hairless above; 9-11 pairs of side veins; base heart-shaped",
+   "fruit": "Winged pair, each 2.5-2.7 cm, wings wide to almost level",
+   "flower": "Greenish yellow, fewer than ten in hanging strings of about 4 cm",
+   "bark": "Smooth, of the striped-bark group",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer maximowiczii": {
+   "shape": "Simple, five-lobed (or three), longer than wide; middle vein mostly 8-10 cm",
+   "edge": "Middle lobe narrow, about twice as long as wide, long-pointed; bays between the lobes open",
+   "stalk": null,
+   "detail": "Hairless below or hairs only in the vein corners",
+   "fruit": null,
+   "flower": null,
+   "bark": "Of the striped-bark group",
+   "from": [
+    0
+   ]
+  },
+  "Acer micranthum": {
+   "shape": "Simple, five-lobed, base heart-shaped; small, 5-9 cm long and wide",
+   "edge": "Lobes ending in long tails, the middle one at least twice as long as wide; sharp double teeth; bays so narrow that lobes nearly touch",
+   "stalk": "Downy",
+   "detail": "Hairless but for a tuft where the ribs meet the stalk",
+   "fruit": "Winged pair, each to 2.5 cm, wings at a wide angle",
+   "flower": "Greenish white, tiny, many in slender strings of 3-8 cm",
+   "bark": null,
+   "other": "Red in autumn; small tree or shrub",
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Acer oliverianum": {
+   "shape": "Simple, five-lobed (rarely three or four), base straight or shallowly heart-shaped; 5-8 × 5-9 cm",
+   "edge": "Lobes broad, triangular, pointed; fine sharp teeth all round",
+   "stalk": "2.5-6 cm, slender, hairless",
+   "detail": "Shiny below, hairless but for pale tufts in the vein corners",
+   "fruit": "Winged pair, each 2.5-3.5 cm, wings almost in a straight line",
+   "flower": "Purplish sepals and white petals, in clusters, May",
+   "bark": null,
+   "other": "Twigs green",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer sinense": {
+   "shape": "Simple, five-lobed, base slightly heart-shaped or straight; 7.5-15 cm long and wide",
+   "edge": "Lobes egg-shaped, long-pointed; few irregular teeth, none on the lower edge of the lowest lobes",
+   "stalk": "Short and stout, at most a third of the middle vein",
+   "detail": "Hairless, or with yellowish tufts in the vein corners below",
+   "fruit": "Winged pair, each 3-4 cm, wings at a wide angle; in hanging clusters",
+   "flower": "Greenish white, many, in branched clusters of 5-10 cm",
+   "bark": null,
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Acer triflorum": {
+   "shape": "Compound: three leaflets, each 4-9 × 2-3.5 cm",
+   "edge": "Leaflets smooth-edged or with a few coarse teeth",
+   "stalk": "2.5-6 cm, purplish, thinly hairy",
+   "detail": "Hairy below almost only on the midrib and side veins",
+   "fruit": "Winged pair, each 3.5-4.5 cm, thick downy nutlets, wings nearly upright to a right angle",
+   "flower": "Three together, April",
+   "bark": "Yellow-brown, cracked lengthwise, coming off in small stiff flakes",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Acer tschonoskii": {
+   "shape": "Simple, five-lobed, base heart-shaped; 5-10 cm long and wide",
+   "edge": "Lobes triangular, long-pointed, the middle one less than twice as long as wide; sharp double teeth; very narrow bays",
+   "stalk": "About half as long as the blade",
+   "detail": "Bright green; reddish hairs on the main veins when young, later only in their corners",
+   "fruit": "Winged pair, each 2.5 cm or a little more, wings curved in, at a wide angle",
+   "flower": "6-10 in short strings, with the leaves",
+   "bark": null,
+   "from": [
+    0,
+    3
+   ]
+  },
+  "Acer caudatifolium": {
+   "shape": "Simple, narrowly egg-shaped, unlobed, rarely with small side lobes; base rounded; 6-11 × 3-4.5 cm",
+   "edge": "Dense sharp teeth pressed to the edge; tip drawn out into a long tail",
+   "stalk": "3-4 cm, slender, green to pinkish, hairless",
+   "detail": "7-8 pairs of side veins; pale green below",
+   "fruit": "Winged pair, each about 2 cm, wings at a wide angle",
+   "flower": "About 15 in hanging strings; purple sepals, white petals, March",
+   "bark": "Of the striped-bark group",
+   "other": "From Taiwan; tender",
+   "from": [
+    0,
+    2,
+    5
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Acer platanoides",
+   "b": "Acer pseudoplatanus",
+   "differences": [
+    [
+     "edge",
+     "few large teeth, they and the lobes drawn out to thread-fine points; round bays",
+     "many coarse, blunt teeth close together; short tips; sharp narrow bays"
+    ],
+    [
+     "stalk",
+     "milky sap when broken",
+     "clear sap when broken"
+    ],
+    [
+     "detail",
+     "bright green and glossy below, thin",
+     "dull, paler or greyish below, thicker"
+    ],
+    [
+     "fruit",
+     "wings almost in a straight line; flat nutlets",
+     "wings at a sharp angle; round nutlets"
+    ],
+    [
+     "flower",
+     "upright yellow clusters before the leaves",
+     "long hanging clusters after the leaves"
+    ],
+    [
+     "bark",
+     "close shallow cracks, no plates",
+     "comes off in broad plates"
+    ],
+    [
+     "bud",
+     "reddish",
+     "green"
+    ]
+   ]
+  },
+  {
+   "a": "Acer platanoides",
+   "b": "Platanus × hispanica",
+   "differences": [
+    [
+     "shape",
+     "leaves opposite, in pairs",
+     "leaves alternate, one at a time"
+    ],
+    [
+     "edge",
+     "tips thread-fine; edges smooth between a few teeth",
+     "tips pointed but not thread-fine; broad lobes, few coarse teeth"
+    ],
+    [
+     "stalk",
+     "milky sap; foot does not cover the bud",
+     "no milky sap; swollen hollow foot hides the bud"
+    ],
+    [
+     "fruit",
+     "flat winged pairs",
+     "hanging balls"
+    ],
+    [
+     "bark",
+     "grey, finely cracked",
+     "flakes off in patches of grey, green and cream"
+    ]
+   ]
+  },
+  {
+   "a": "Acer platanoides",
+   "b": "Acer cappadocicum",
+   "differences": [
+    [
+     "edge",
+     "lobes with a few large fine-pointed teeth",
+     "lobes quite smooth-edged, only the tip is drawn out"
+    ],
+    [
+     "bark",
+     "grey, close shallow cracks",
+     "stays smooth"
+    ],
+    [
+     "twig",
+     "brown and woody after a year",
+     "green for several years"
+    ],
+    [
+     "habit",
+     "no suckers",
+     "often a ring of suckers round the trunk"
+    ]
+   ]
+  },
+  {
+   "a": "Acer platanoides",
+   "b": "Acer saccharum",
+   "differences": [
+    [
+     "edge",
+     "teeth and tips thread-fine",
+     "teeth and tips fine but firmer; middle lobe with nearly parallel sides"
+    ],
+    [
+     "stalk",
+     "milky sap when broken",
+     "clear sap when broken"
+    ],
+    [
+     "detail",
+     "shiny green below",
+     "paler, slightly greyish below"
+    ],
+    [
+     "fruit",
+     "wings almost in a straight line",
+     "wings U-shaped, at a sharp angle"
+    ],
+    [
+     "bark",
+     "close shallow cracks",
+     "rugged long plates when old"
+    ],
+    [
+     "bud",
+     "thick, blunt, reddish",
+     "slender, pointed, brown"
+    ]
+   ]
+  },
+  {
+   "a": "Acer platanoides",
+   "b": "Acer campestre",
+   "differences": [
+    [
+     "shape",
+     "10-25 cm long",
+     "mostly 3-8 cm long"
+    ],
+    [
+     "edge",
+     "lobes and teeth with fine points",
+     "lobes blunt or rounded, edges smooth or wavy"
+    ],
+    [
+     "stalk",
+     "6-20 cm, hairless",
+     "to 5 cm, hairy"
+    ],
+    [
+     "fruit",
+     "hairless, 3.5-5 cm",
+     "usually downy, 2-3.5 cm"
+    ],
+    [
+     "twig",
+     "smooth",
+     "often with corky ridges"
+    ]
+   ]
+  },
+  {
+   "a": "Acer platanoides",
+   "b": "Liquidambar styraciflua",
+   "differences": [
+    [
+     "shape",
+     "leaves opposite",
+     "leaves alternate, star-shaped"
+    ],
+    [
+     "edge",
+     "smooth between a few large fine-pointed teeth",
+     "fine even teeth all round"
+    ],
+    [
+     "stalk",
+     "milky sap when broken",
+     "no milky sap"
+    ],
+    [
+     "detail",
+     "no special smell",
+     "smells of resin when crushed"
+    ],
+    [
+     "fruit",
+     "winged pairs",
+     "spiky hanging balls"
+    ]
+   ]
+  },
+  {
+   "a": "Acer platanoides",
+   "b": "Acer lobelii",
+   "differences": [
+    [
+     "edge",
+     "lobes with a few large teeth",
+     "lobes without teeth, only the tip drawn out"
+    ],
+    [
+     "bark",
+     "close shallow cracks",
+     "stays smooth"
+    ],
+    [
+     "twig",
+     "brown and woody after a year",
+     "green for years, often with a bluish bloom"
+    ],
+    [
+     "habit",
+     "round crown",
+     "mostly a narrow column"
+    ]
+   ]
+  },
+  {
+   "a": "Acer platanoides",
+   "b": "Acer truncatum",
+   "differences": [
+    [
+     "shape",
+     "10-25 cm; base mostly heart-shaped",
+     "8-12 cm; base usually cut straight"
+    ],
+    [
+     "edge",
+     "each lobe with a few large teeth",
+     "lobes smooth, rarely a tooth"
+    ],
+    [
+     "fruit",
+     "wing much longer than the nutlet",
+     "wing about as long as the nutlet"
+    ]
+   ]
+  },
+  {
+   "a": "Acer pseudoplatanus",
+   "b": "Platanus × hispanica",
+   "differences": [
+    [
+     "shape",
+     "leaves opposite, in pairs",
+     "leaves alternate, one at a time"
+    ],
+    [
+     "edge",
+     "many blunt teeth close together",
+     "few coarse pointed teeth"
+    ],
+    [
+     "stalk",
+     "foot does not cover the bud",
+     "swollen hollow foot hides the bud"
+    ],
+    [
+     "fruit",
+     "winged pairs",
+     "hanging balls"
+    ],
+    [
+     "bark",
+     "grey, broad plates on old trees",
+     "flakes off in patches of grey, green and cream"
+    ]
+   ]
+  },
+  {
+   "a": "Acer pseudoplatanus",
+   "b": "Acer opalus",
+   "differences": [
+    [
+     "edge",
+     "lobes cut about halfway, many coarse teeth close together",
+     "lobes short and broad, few shallow blunt teeth"
+    ],
+    [
+     "fruit",
+     "many, in long hanging clusters",
+     "6-16, on long thin stalks"
+    ],
+    [
+     "flower",
+     "yellow-green, May, after the leaves",
+     "bright yellow, March-April, before or with the leaves"
+    ],
+    [
+     "bud",
+     "green, large",
+     "brown, pointed"
+    ]
+   ]
+  },
+  {
+   "a": "Acer pseudoplatanus",
+   "b": "Acer heldreichii",
+   "differences": [
+    [
+     "edge",
+     "lobes cut about halfway, many teeth",
+     "middle lobe free almost to the base; only 2-3 large teeth a side"
+    ],
+    [
+     "fruit",
+     "wings mostly at a sharp angle",
+     "wings curved, at a wide angle"
+    ],
+    [
+     "flower",
+     "long hanging clusters",
+     "broad, rather upright clusters"
+    ],
+    [
+     "bud",
+     "green",
+     "dark red-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Acer pseudoplatanus",
+   "b": "Acer velutinum",
+   "differences": [
+    [
+     "shape",
+     "mostly 6-20 cm",
+     "often 15-30 cm"
+    ],
+    [
+     "detail",
+     "hairs at most along the veins below",
+     "pale brown velvet all over below"
+    ],
+    [
+     "flower",
+     "long, narrow, hanging",
+     "upright, pyramid-shaped"
+    ],
+    [
+     "bud",
+     "green",
+     "brown"
+    ]
+   ]
+  },
+  {
+   "a": "Acer pseudoplatanus",
+   "b": "Acer saccharinum",
+   "differences": [
+    [
+     "edge",
+     "lobes cut about halfway, blunt teeth",
+     "lobes cut deeper, narrowed at the foot, sharp double teeth"
+    ],
+    [
+     "detail",
+     "dull and thick, greyish green below",
+     "thin, silvery white below"
+    ],
+    [
+     "fruit",
+     "ripe in autumn",
+     "ripe in April-May"
+    ],
+    [
+     "flower",
+     "after the leaves, long hanging clusters",
+     "late winter, tufts on bare twigs"
+    ],
+    [
+     "bark",
+     "broad plates",
+     "long shaggy strips"
+    ]
+   ]
+  },
+  {
+   "a": "Acer pseudoplatanus",
+   "b": "Acer hybridum",
+   "differences": [
+    [
+     "shape",
+     "five-lobed, 6-23 cm wide",
+     "mostly three-lobed, 5-11 cm wide"
+    ],
+    [
+     "edge",
+     "many coarse teeth",
+     "few irregular teeth"
+    ],
+    [
+     "stalk",
+     "long, often as long as the blade",
+     "mostly shorter than the blade"
+    ],
+    [
+     "fruit",
+     "wings spreading at an angle",
+     "wings almost parallel"
+    ]
+   ]
+  },
+  {
+   "a": "Acer campestre",
+   "b": "Acer monspessulanum",
+   "differences": [
+    [
+     "shape",
+     "five lobes, the lowest two small",
+     "three nearly equal lobes"
+    ],
+    [
+     "stalk",
+     "milky sap; hairy",
+     "no milky sap; hairless, slender"
+    ],
+    [
+     "detail",
+     "soft, often hairy below, edge fringed with hairs",
+     "leathery, shiny above, bluish below"
+    ],
+    [
+     "fruit",
+     "wings in one straight line",
+     "wings almost parallel"
+    ],
+    [
+     "twig",
+     "often corky",
+     "never corky"
+    ]
+   ]
+  },
+  {
+   "a": "Acer campestre",
+   "b": "Acer opalus",
+   "differences": [
+    [
+     "shape",
+     "3-8 cm long",
+     "7-12 cm long"
+    ],
+    [
+     "edge",
+     "lobes cut deep, rounded, edges smooth or wavy",
+     "lobes shallow, broad, with small blunt teeth"
+    ],
+    [
+     "stalk",
+     "milky sap when broken",
+     "no milky sap"
+    ],
+    [
+     "fruit",
+     "wings in one straight line",
+     "wings at a sharp to right angle"
+    ]
+   ]
+  },
+  {
+   "a": "Acer campestre",
+   "b": "Acer miyabei",
+   "differences": [
+    [
+     "shape",
+     "mostly 3-8 cm",
+     "10-15 cm wide"
+    ],
+    [
+     "edge",
+     "lobes blunt, rarely toothed",
+     "lobes long, with several large rounded teeth"
+    ],
+    [
+     "stalk",
+     "to 5 cm",
+     "longer, downy"
+    ]
+   ]
+  },
+  {
+   "a": "Acer campestre",
+   "b": "Acer zoeschense",
+   "differences": [
+    [
+     "shape",
+     "mostly 3-8 cm",
+     "7.5-14 cm wide"
+    ],
+    [
+     "edge",
+     "lobes blunt or rounded",
+     "lobes angular, long-pointed"
+    ],
+    [
+     "detail",
+     "mid-green",
+     "dark green and shiny above"
+    ]
+   ]
+  },
+  {
+   "a": "Acer campestre",
+   "b": "Acer × bornmuelleri",
+   "differences": [
+    [
+     "edge",
+     "lobes blunt or rounded",
+     "lobes narrow, rather pointed"
+    ],
+    [
+     "detail",
+     "soft, green below",
+     "leathery, bluish below, brown tufts in the vein corners"
+    ]
+   ]
+  },
+  {
+   "a": "Acer campestre",
+   "b": "Acer hyrcanum",
+   "differences": [
+    [
+     "edge",
+     "lobes with smooth or wavy edges",
+     "lobes with parallel sides and a few blunt teeth"
+    ],
+    [
+     "stalk",
+     "milky sap; mostly shorter than the blade",
+     "no milky sap; often longer than the blade"
+    ],
+    [
+     "fruit",
+     "wings in one straight line",
+     "wings at an angle"
+    ]
+   ]
+  },
+  {
+   "a": "Acer campestre",
+   "b": "Acer granatense",
+   "differences": [
+    [
+     "edge",
+     "edges smooth or wavy",
+     "edges irregularly toothed"
+    ],
+    [
+     "stalk",
+     "milky sap; to 5 cm",
+     "no milky sap; 4-11 cm"
+    ],
+    [
+     "fruit",
+     "wings in one straight line",
+     "wings at an angle"
+    ],
+    [
+     "place",
+     "most of Europe",
+     "Spain, Mallorca, north-west Africa"
+    ]
+   ]
+  },
+  {
+   "a": "Acer monspessulanum",
+   "b": "Acer sempervirens",
+   "differences": [
+    [
+     "shape",
+     "three-lobed, mostly over 3 cm",
+     "often unlobed, 1-5 cm"
+    ],
+    [
+     "stalk",
+     "1.5-7 cm, as long as the blade or longer",
+     "under 1 cm, rarely more"
+    ],
+    [
+     "detail",
+     "slightly bluish below, falls in autumn",
+     "green below, stays on into or through winter"
+    ],
+    [
+     "fruit",
+     "2-2.5 cm",
+     "1-1.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Acer monspessulanum",
+   "b": "Acer obtusifolium",
+   "differences": [
+    [
+     "shape",
+     "always lobed",
+     "lobed or unlobed"
+    ],
+    [
+     "stalk",
+     "often as long as the blade or longer",
+     "always shorter than the blade"
+    ],
+    [
+     "detail",
+     "falls in autumn",
+     "edges bent down; stays on into winter"
+    ],
+    [
+     "place",
+     "southern Europe",
+     "Cyprus and the eastern Mediterranean"
+    ]
+   ]
+  },
+  {
+   "a": "Acer monspessulanum",
+   "b": "Acer opalus",
+   "differences": [
+    [
+     "shape",
+     "three lobes, at most 8 cm",
+     "five lobes, 7-16 cm"
+    ],
+    [
+     "edge",
+     "smooth-edged",
+     "shallow blunt teeth"
+    ],
+    [
+     "detail",
+     "leathery, shiny",
+     "thinner, dull"
+    ],
+    [
+     "fruit",
+     "wings almost parallel",
+     "wings at a sharp to right angle"
+    ]
+   ]
+  },
+  {
+   "a": "Acer monspessulanum",
+   "b": "Acer × coriaceum",
+   "differences": [
+    [
+     "shape",
+     "1.5-4.5 cm long; base straight or rounded",
+     "4-7 cm long; base heart-shaped"
+    ],
+    [
+     "edge",
+     "lobes equal, smooth",
+     "lobes broader, sometimes a few teeth"
+    ],
+    [
+     "detail",
+     "falls in autumn",
+     "stays on until December"
+    ]
+   ]
+  },
+  {
+   "a": "Acer monspessulanum",
+   "b": "Acer × martini",
+   "differences": [
+    [
+     "shape",
+     "three lobes; base straight or rounded",
+     "three to five lobes; larger, base heart-shaped"
+    ],
+    [
+     "edge",
+     "smooth",
+     "toothed"
+    ]
+   ]
+  },
+  {
+   "a": "Acer monspessulanum",
+   "b": "Acer × bornmuelleri",
+   "differences": [
+    [
+     "shape",
+     "three lobes; base straight or rounded",
+     "three to five lobes; base heart-shaped"
+    ],
+    [
+     "edge",
+     "smooth",
+     "often a few triangular teeth"
+    ],
+    [
+     "fruit",
+     "wings almost parallel",
+     "wings in one straight line"
+    ]
+   ]
+  },
+  {
+   "a": "Acer monspessulanum",
+   "b": "Acer buergerianum",
+   "differences": [
+    [
+     "shape",
+     "wider than long; base straight or rounded",
+     "longer than wide; base rounded or wedge-shaped"
+    ],
+    [
+     "edge",
+     "side lobes spread wide",
+     "side lobes point forward"
+    ],
+    [
+     "detail",
+     "slightly bluish below",
+     "whitish to blue-green below"
+    ]
+   ]
+  },
+  {
+   "a": "Acer opalus",
+   "b": "Acer obtusatum",
+   "differences": [
+    [
+     "shape",
+     "mostly under 10 cm wide when grown",
+     "mostly over 10 cm wide"
+    ],
+    [
+     "edge",
+     "lobes short-pointed or bluntish",
+     "lobes very short, blunt or rounded"
+    ],
+    [
+     "detail",
+     "thin; hairs mostly on the veins below",
+     "thick; dense lasting felt all over below"
+    ],
+    [
+     "flower",
+     "stalks hairless or soon so",
+     "stalks hairy"
+    ],
+    [
+     "place",
+     "south-western Europe",
+     "Italy, Corsica, Balkans"
+    ]
+   ]
+  },
+  {
+   "a": "Acer opalus",
+   "b": "Acer granatense",
+   "differences": [
+    [
+     "shape",
+     "7-12 cm long",
+     "2.5-8 cm long"
+    ],
+    [
+     "edge",
+     "lobes short and broad, few shallow teeth",
+     "lobes longer than wide, irregular teeth"
+    ],
+    [
+     "place",
+     "south-western Europe to Germany",
+     "southern and eastern Spain, Mallorca, north-west Africa"
+    ]
+   ]
+  },
+  {
+   "a": "Acer opalus",
+   "b": "Acer hyrcanum",
+   "differences": [
+    [
+     "edge",
+     "lobes wider than long",
+     "lobes longer than wide, sides often parallel"
+    ],
+    [
+     "stalk",
+     "about as long as the blade",
+     "often longer than the blade"
+    ],
+    [
+     "place",
+     "western Mediterranean, Italy, Alps",
+     "Balkans, Turkey, Caucasus"
+    ]
+   ]
+  },
+  {
+   "a": "Acer opalus",
+   "b": "Acer × martini",
+   "differences": [
+    [
+     "shape",
+     "7-12 cm long",
+     "smaller, three to five lobes"
+    ],
+    [
+     "detail",
+     "dull, rather thin",
+     "more leathery"
+    ]
+   ]
+  },
+  {
+   "a": "Acer opalus",
+   "b": "Acer hybridum",
+   "differences": [
+    [
+     "shape",
+     "five-lobed",
+     "mostly three-lobed"
+    ],
+    [
+     "edge",
+     "lobes spread, shallow",
+     "lobes point forward"
+    ],
+    [
+     "stalk",
+     "about as long as the blade",
+     "mostly shorter than the blade"
+    ],
+    [
+     "fruit",
+     "wings at a sharp to right angle",
+     "wings almost parallel"
+    ],
+    [
+     "flower",
+     "before or with the leaves",
+     "with or after the leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Acer obtusatum",
+   "b": "Acer hyrcanum",
+   "differences": [
+    [
+     "edge",
+     "lobes very short, blunt",
+     "lobes longer than wide"
+    ],
+    [
+     "detail",
+     "felted below",
+     "hairless or slightly hairy below"
+    ]
+   ]
+  },
+  {
+   "a": "Acer granatense",
+   "b": "Acer hyrcanum",
+   "differences": [
+    [
+     "edge",
+     "middle lobe at least half the leaf",
+     "middle lobe less than half the leaf"
+    ],
+    [
+     "detail",
+     "usually hairy below",
+     "hairless or slightly hairy below"
+    ],
+    [
+     "place",
+     "Spain, Mallorca, north-west Africa",
+     "Balkans, Turkey, Caucasus"
+    ]
+   ]
+  },
+  {
+   "a": "Acer sempervirens",
+   "b": "Acer obtusifolium",
+   "differences": [
+    [
+     "shape",
+     "1-5 cm",
+     "3-6 × 4-10 cm"
+    ],
+    [
+     "stalk",
+     "mostly under 1 cm",
+     "to 5 cm"
+    ],
+    [
+     "detail",
+     "flat",
+     "edges often bent down"
+    ],
+    [
+     "fruit",
+     "1-1.5 cm",
+     "to 2 cm"
+    ],
+    [
+     "place",
+     "Crete, Greece, Aegean",
+     "Cyprus and the eastern Mediterranean"
+    ]
+   ]
+  },
+  {
+   "a": "Acer × coriaceum",
+   "b": "Acer obtusatum",
+   "differences": [
+    [
+     "shape",
+     "three-lobed, 4-7 cm",
+     "five-lobed, over 10 cm wide"
+    ],
+    [
+     "detail",
+     "leathery, almost hairless below",
+     "lasting felt below"
+    ]
+   ]
+  },
+  {
+   "a": "Acer saccharinum",
+   "b": "Acer rubrum",
+   "differences": [
+    [
+     "edge",
+     "cut deeper than halfway; bays U-shaped",
+     "shallow lobes; bays V-shaped"
+    ],
+    [
+     "detail",
+     "silvery white below",
+     "whitish or bluish below"
+    ],
+    [
+     "fruit",
+     "large, 3-7.5 cm",
+     "small, 1.2-3 cm, red"
+    ],
+    [
+     "flower",
+     "greenish to pink, no petals, short stalks",
+     "red, with petals, long stalks"
+    ],
+    [
+     "bark",
+     "shaggy long strips when old",
+     "smooth for long, then cracked"
+    ]
+   ]
+  },
+  {
+   "a": "Acer saccharinum",
+   "b": "Acer × freemanii",
+   "differences": [
+    [
+     "edge",
+     "cut deep, middle lobe much narrowed at its foot",
+     "cut less deep, middle lobe less narrowed"
+    ],
+    [
+     "detail",
+     "silvery white below",
+     "less bright below"
+    ],
+    [
+     "fruit",
+     "many, in spring",
+     "few or none"
+    ]
+   ]
+  },
+  {
+   "a": "Acer rubrum",
+   "b": "Acer × freemanii",
+   "differences": [
+    [
+     "edge",
+     "shallow lobes, three as often as five",
+     "five lobes cut about halfway or deeper"
+    ],
+    [
+     "detail",
+     "whitish or bluish below",
+     "whitish to silvery below"
+    ]
+   ]
+  },
+  {
+   "a": "Acer saccharum",
+   "b": "Acer nigrum",
+   "differences": [
+    [
+     "shape",
+     "mostly five lobes, flat",
+     "more often three lobes, limp with drooping edges"
+    ],
+    [
+     "stalk",
+     "no flaps at its foot",
+     "small leaf-like flaps at its foot"
+    ],
+    [
+     "detail",
+     "hairless or tufts below",
+     "downy all over below"
+    ],
+    [
+     "twig",
+     "greenish to reddish brown",
+     "orange-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Acer negundo",
+   "b": "Fraxinus excelsior",
+   "differences": [
+    [
+     "shape",
+     "3-7 leaflets",
+     "9-13 leaflets"
+    ],
+    [
+     "edge",
+     "few coarse uneven teeth or lobes",
+     "small even teeth"
+    ],
+    [
+     "stalk",
+     "leaflets on short stalks",
+     "side leaflets almost stalkless"
+    ],
+    [
+     "fruit",
+     "pairs of winged seeds",
+     "single wings, no pairs"
+    ],
+    [
+     "twig",
+     "green, often with a bluish bloom",
+     "grey, stout"
+    ],
+    [
+     "bud",
+     "small, green or purplish, hidden by the leaf stalk",
+     "large, black"
+    ]
+   ]
+  },
+  {
+   "a": "Acer negundo",
+   "b": "Fraxinus angustifolia",
+   "differences": [
+    [
+     "shape",
+     "3-7 broad leaflets",
+     "mostly 7-13 narrow leaflets"
+    ],
+    [
+     "edge",
+     "few coarse uneven teeth or lobes",
+     "sharp even teeth"
+    ],
+    [
+     "fruit",
+     "pairs of winged seeds",
+     "single wings, no pairs"
+    ],
+    [
+     "twig",
+     "green, often with a bluish bloom",
+     "grey-green"
+    ],
+    [
+     "bud",
+     "small, green or purplish",
+     "brown"
+    ]
+   ]
+  },
+  {
+   "a": "Acer negundo",
+   "b": "Sambucus nigra",
+   "differences": [
+    [
+     "shape",
+     "3-7 leaflets, the end one often three-lobed",
+     "mostly 5-7 leaflets, never lobed"
+    ],
+    [
+     "edge",
+     "few coarse teeth",
+     "many small sharp teeth"
+    ],
+    [
+     "detail",
+     "no strong smell",
+     "unpleasant smell when crushed"
+    ],
+    [
+     "fruit",
+     "winged pairs",
+     "black berries"
+    ],
+    [
+     "flower",
+     "hanging tufts before the leaves",
+     "flat white heads in early summer"
+    ],
+    [
+     "bark",
+     "grey, cracked, not corky",
+     "corky, deeply furrowed; twigs with warts and white pith"
+    ]
+   ]
+  },
+  {
+   "a": "Acer negundo",
+   "b": "Acer cissifolium",
+   "differences": [
+    [
+     "shape",
+     "3-7 leaflets",
+     "always three leaflets"
+    ],
+    [
+     "stalk",
+     "green or reddish",
+     "slender, red"
+    ],
+    [
+     "twig",
+     "green for years, often with a bluish bloom",
+     "brown by the second year"
+    ]
+   ]
+  },
+  {
+   "a": "Acer negundo",
+   "b": "Acer henryi",
+   "differences": [
+    [
+     "shape",
+     "3-7 leaflets",
+     "always three leaflets"
+    ],
+    [
+     "edge",
+     "coarse teeth or lobes",
+     "smooth, or a few small teeth near the tip"
+    ]
+   ]
+  },
+  {
+   "a": "Acer cissifolium",
+   "b": "Acer henryi",
+   "differences": [
+    [
+     "edge",
+     "coarse teeth in the outer half",
+     "smooth, or a few small teeth near the tip"
+    ],
+    [
+     "stalk",
+     "hairless, red",
+     "downy when young"
+    ],
+    [
+     "flower",
+     "each on its own little stalk",
+     "almost stalkless"
+    ],
+    [
+     "twig",
+     "brown by the second year",
+     "stay green"
+    ]
+   ]
+  },
+  {
+   "a": "Acer griseum",
+   "b": "Acer maximowiczianum",
+   "differences": [
+    [
+     "shape",
+     "leaflets 3-8 cm",
+     "leaflets 7-14 cm"
+    ],
+    [
+     "edge",
+     "2-3 large blunt teeth a side",
+     "smooth or faintly toothed"
+    ],
+    [
+     "bark",
+     "cinnamon-brown, peels in papery curls",
+     "grey, smooth"
+    ]
+   ]
+  },
+  {
+   "a": "Acer griseum",
+   "b": "Acer triflorum",
+   "differences": [
+    [
+     "edge",
+     "2-3 large blunt teeth a side",
+     "smooth or a few coarse teeth"
+    ],
+    [
+     "detail",
+     "blue-grey and hairy all over below",
+     "green below, hairs on the veins only"
+    ],
+    [
+     "bark",
+     "papery thin curls, cinnamon-brown",
+     "stiff small flakes, yellow-brown, cracked lengthwise"
+    ]
+   ]
+  },
+  {
+   "a": "Acer maximowiczianum",
+   "b": "Acer triflorum",
+   "differences": [
+    [
+     "shape",
+     "leaflets 7-14 cm",
+     "leaflets 4-9 cm"
+    ],
+    [
+     "detail",
+     "hairy all over below",
+     "hairs below on the veins only"
+    ],
+    [
+     "bark",
+     "grey, smooth",
+     "yellow-brown, cracked, flaking"
+    ]
+   ]
+  },
+  {
+   "a": "Acer mandshuricum",
+   "b": "Acer triflorum",
+   "differences": [
+    [
+     "edge",
+     "ten or more small even teeth a side",
+     "smooth or a few coarse teeth"
+    ],
+    [
+     "stalk",
+     "7-10 cm, hairless",
+     "2.5-6 cm, thinly hairy"
+    ],
+    [
+     "bark",
+     "grey, smooth",
+     "yellow-brown, flaking"
+    ]
+   ]
+  },
+  {
+   "a": "Acer cappadocicum",
+   "b": "Acer lobelii",
+   "differences": [
+    [
+     "shape",
+     "mostly five to seven lobes",
+     "five lobes on grown trees"
+    ],
+    [
+     "habit",
+     "broad crown, suckers round the trunk",
+     "mostly a narrow column, no suckers"
+    ]
+   ]
+  },
+  {
+   "a": "Acer cappadocicum",
+   "b": "Acer pictum",
+   "differences": [
+    [
+     "fruit",
+     "wings almost in a straight line",
+     "wings often narrower, at varying angles"
+    ],
+    [
+     "twig",
+     "green for several years",
+     "brown and woody by the second year"
+    ]
+   ]
+  },
+  {
+   "a": "Acer cappadocicum",
+   "b": "Acer amplum",
+   "differences": [
+    [
+     "shape",
+     "five to seven lobes",
+     "three or five lobes, or none"
+    ],
+    [
+     "edge",
+     "middle lobe longer than wide",
+     "middle lobe usually wider than long"
+    ]
+   ]
+  },
+  {
+   "a": "Acer pictum",
+   "b": "Acer truncatum",
+   "differences": [
+    [
+     "shape",
+     "base slightly heart-shaped to rounded",
+     "base usually cut straight"
+    ],
+    [
+     "detail",
+     "hairs in the vein corners below",
+     "hairless even in the vein corners"
+    ],
+    [
+     "fruit",
+     "wing much longer than the nutlet",
+     "wing about as long as the nutlet"
+    ]
+   ]
+  },
+  {
+   "a": "Acer macrophyllum",
+   "b": "Acer platanoides",
+   "differences": [
+    [
+     "shape",
+     "14-30 cm, about as wide",
+     "10-25 × 7-16 cm"
+    ],
+    [
+     "edge",
+     "lobes deep, themselves lobed, blunt",
+     "lobes and teeth with thread-fine points"
+    ],
+    [
+     "fruit",
+     "bristly round nutlets, wings at a sharp angle",
+     "flat smooth nutlets, wings almost in a straight line"
+    ],
+    [
+     "flower",
+     "long hanging strings",
+     "upright clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Acer palmatum",
+   "b": "Acer japonicum",
+   "differences": [
+    [
+     "shape",
+     "five to seven lobes, 3-9 cm",
+     "7-11 lobes, 5-13 cm"
+    ],
+    [
+     "edge",
+     "cut to the middle or deeper",
+     "cut to less than half"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "downy when young"
+    ],
+    [
+     "fruit",
+     "about 1.5 cm",
+     "2-2.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Acer palmatum",
+   "b": "Liquidambar styraciflua",
+   "differences": [
+    [
+     "shape",
+     "leaves opposite, 3-9 cm",
+     "leaves alternate, mostly 10-18 cm"
+    ],
+    [
+     "detail",
+     "no special smell",
+     "smells of resin when crushed"
+    ],
+    [
+     "fruit",
+     "small winged pairs",
+     "spiky hanging balls"
+    ],
+    [
+     "habit",
+     "small, spreading",
+     "tall and conical"
+    ]
+   ]
+  },
+  {
+   "a": "Acer palmatum",
+   "b": "Acer circinatum",
+   "differences": [
+    [
+     "shape",
+     "five to seven lobes",
+     "seven to nine lobes, nearly round"
+    ],
+    [
+     "edge",
+     "cut to the middle or deeper",
+     "cut to less than half"
+    ],
+    [
+     "fruit",
+     "about 1.5 cm, wings curved inwards",
+     "2-5 cm, wings almost in a straight line"
+    ]
+   ]
+  },
+  {
+   "a": "Acer palmatum",
+   "b": "Acer oliverianum",
+   "differences": [
+    [
+     "edge",
+     "narrow lobes, double teeth",
+     "broad triangular lobes, fine single teeth"
+    ],
+    [
+     "fruit",
+     "about 1.5 cm",
+     "2.5-3.5 cm, wings almost in a straight line"
+    ]
+   ]
+  },
+  {
+   "a": "Acer palmatum",
+   "b": "Acer pseudosieboldianum",
+   "differences": [
+    [
+     "shape",
+     "five to seven lobes",
+     "nine to eleven lobes"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "downy when young"
+    ]
+   ]
+  },
+  {
+   "a": "Acer japonicum",
+   "b": "Acer circinatum",
+   "differences": [
+    [
+     "shape",
+     "7-11 lobes",
+     "7-9 lobes"
+    ],
+    [
+     "stalk",
+     "downy when young",
+     "hairless"
+    ],
+    [
+     "twig",
+     "not sticky",
+     "green and glossy, often sticky"
+    ]
+   ]
+  },
+  {
+   "a": "Acer japonicum",
+   "b": "Acer sieboldianum",
+   "differences": [
+    [
+     "shape",
+     "5-13 cm",
+     "5-8 cm"
+    ],
+    [
+     "flower",
+     "purple-red",
+     "yellow"
+    ],
+    [
+     "twig",
+     "hairless",
+     "densely downy when young"
+    ]
+   ]
+  },
+  {
+   "a": "Acer japonicum",
+   "b": "Acer shirasawanum",
+   "differences": [
+    [
+     "stalk",
+     "downy at least when young",
+     "soon hairless"
+    ],
+    [
+     "detail",
+     "white hairs on the ribs below",
+     "hairless below but for the vein corners"
+    ]
+   ]
+  },
+  {
+   "a": "Acer japonicum",
+   "b": "Acer pseudosieboldianum",
+   "differences": [
+    [
+     "edge",
+     "lobes cut to less than half",
+     "lobes cut to more than half"
+    ]
+   ]
+  },
+  {
+   "a": "Acer sieboldianum",
+   "b": "Acer pseudosieboldianum",
+   "differences": [
+    [
+     "shape",
+     "seven to nine lobes",
+     "nine to eleven lobes"
+    ],
+    [
+     "edge",
+     "cut to less than half",
+     "cut to more than half"
+    ]
+   ]
+  },
+  {
+   "a": "Acer pensylvanicum",
+   "b": "Acer rufinerve",
+   "differences": [
+    [
+     "shape",
+     "12-25 cm long",
+     "7-15 cm long"
+    ],
+    [
+     "detail",
+     "rusty down only when young",
+     "rusty hairs last in the main vein corners"
+    ],
+    [
+     "twig",
+     "green, no bloom",
+     "blue-white bloom when young"
+    ]
+   ]
+  },
+  {
+   "a": "Acer pensylvanicum",
+   "b": "Acer tegmentosum",
+   "differences": [
+    [
+     "shape",
+     "widest above the middle",
+     "almost round"
+    ],
+    [
+     "edge",
+     "side lobes near the top, pointing forward",
+     "side lobes lower down"
+    ],
+    [
+     "twig",
+     "green, no bloom",
+     "whitish-blue bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Acer rufinerve",
+   "b": "Acer capillipes",
+   "differences": [
+    [
+     "stalk",
+     "green to reddish",
+     "red, like the veins"
+    ],
+    [
+     "detail",
+     "rusty hairs on the veins below",
+     "hairless from the start"
+    ],
+    [
+     "twig",
+     "blue-white bloom when young",
+     "no bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Acer capillipes",
+   "b": "Acer davidii",
+   "differences": [
+    [
+     "shape",
+     "clearly three-lobed",
+     "mostly unlobed"
+    ],
+    [
+     "edge",
+     "side lobes pointed, from the middle or above",
+     "side lobes, if any, low and blunt"
+    ]
+   ]
+  },
+  {
+   "a": "Acer davidii",
+   "b": "Acer laxiflorum",
+   "differences": [
+    [
+     "stalk",
+     "red to green, 3-6 cm",
+     "red, 4-7 cm"
+    ],
+    [
+     "detail",
+     "rusty down on the veins at first",
+     "hairless above, veins 9-11 pairs"
+    ],
+    [
+     "flower",
+     "10-30 in a string",
+     "fewer than ten in a string"
+    ]
+   ]
+  },
+  {
+   "a": "Acer davidii",
+   "b": "Acer crataegifolium",
+   "differences": [
+    [
+     "shape",
+     "8-14 cm",
+     "mostly 5-8 cm"
+    ],
+    [
+     "flower",
+     "hanging strings",
+     "short upright strings"
+    ]
+   ]
+  },
+  {
+   "a": "Acer davidii",
+   "b": "Acer caudatifolium",
+   "differences": [
+    [
+     "shape",
+     "5-9 cm wide",
+     "3-4.5 cm wide"
+    ],
+    [
+     "edge",
+     "fine, uneven teeth",
+     "dense sharp teeth; tip a long tail"
+    ]
+   ]
+  },
+  {
+   "a": "Acer davidii",
+   "b": "Acer distylum",
+   "differences": [
+    [
+     "shape",
+     "base rounded or slightly heart-shaped",
+     "base deeply heart-shaped"
+    ],
+    [
+     "fruit",
+     "hanging strings",
+     "upright strings"
+    ],
+    [
+     "bark",
+     "green with white stripes",
+     "not striped"
+    ]
+   ]
+  },
+  {
+   "a": "Acer micranthum",
+   "b": "Acer tschonoskii",
+   "differences": [
+    [
+     "edge",
+     "middle lobe at least twice as long as wide, long tail",
+     "middle lobe less than twice as long as wide"
+    ],
+    [
+     "fruit",
+     "up to 2.5 cm",
+     "2.5 cm or more"
+    ]
+   ]
+  },
+  {
+   "a": "Acer micranthum",
+   "b": "Acer maximowiczii",
+   "differences": [
+    [
+     "shape",
+     "5-9 cm long",
+     "mostly 8-10 cm long in the middle"
+    ],
+    [
+     "edge",
+     "lobes nearly touching",
+     "open bays between the lobes"
+    ]
+   ]
+  },
+  {
+   "a": "Acer micranthum",
+   "b": "Acer palmatum",
+   "differences": [
+    [
+     "shape",
+     "five lobes, the middle one longest",
+     "five to seven lobes like a star"
+    ],
+    [
+     "stalk",
+     "downy",
+     "hairless"
+    ],
+    [
+     "flower",
+     "greenish white in narrow strings",
+     "purple-red in stalked clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Acer tataricum",
+   "b": "Acer buergerianum",
+   "differences": [
+    [
+     "edge",
+     "toothed all round",
+     "smooth, or finely toothed on young trees"
+    ],
+    [
+     "detail",
+     "green below",
+     "whitish to blue-green below"
+    ]
+   ]
+  },
+  {
+   "a": "Acer tataricum",
+   "b": "Acer stachyophyllum",
+   "differences": [
+    [
+     "edge",
+     "tip pointed",
+     "tip a long thin tail"
+    ],
+    [
+     "stalk",
+     "1-5 cm",
+     "2.5-8 cm"
+    ],
+    [
+     "fruit",
+     "wings 2.5-4 cm",
+     "wings 3-5.5 cm, nutlets wrinkled"
+    ]
+   ]
+  },
+  {
+   "a": "Acer spicatum",
+   "b": "Acer pensylvanicum",
+   "differences": [
+    [
+     "shape",
+     "8-12 cm",
+     "large, 12-25 cm long"
+    ],
+    [
+     "edge",
+     "coarse teeth",
+     "fine teeth"
+    ],
+    [
+     "flower",
+     "upright spikes",
+     "hanging strings"
+    ],
+    [
+     "bark",
+     "grey-brown, not striped",
+     "striped with white"
+    ]
+   ]
+  },
+  {
+   "a": "Acer spicatum",
+   "b": "Acer ukurunduense",
+   "differences": [
+    [
+     "shape",
+     "mostly three lobes",
+     "five lobes"
+    ],
+    [
+     "edge",
+     "wide bays",
+     "narrow bays"
+    ],
+    [
+     "detail",
+     "short grey down below",
+     "yellowish felt below"
+    ]
+   ]
+  },
+  {
+   "a": "Acer oliverianum",
+   "b": "Acer elegantulum",
+   "differences": [
+    [
+     "shape",
+     "5-8 cm long",
+     "5-13 cm long, wider than long"
+    ],
+    [
+     "detail",
+     "side veins slightly raised above",
+     "side veins sunken above"
+    ],
+    [
+     "fruit",
+     "wings almost in a straight line, 2.5-3.5 cm",
+     "wings at a wide angle, 2-2.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Acer sinense",
+   "b": "Acer elegantulum",
+   "differences": [
+    [
+     "edge",
+     "lower edge of the lowest lobes without teeth",
+     "teeth all round"
+    ],
+    [
+     "stalk",
+     "short and stout, at most a third of the middle vein",
+     "slender, half the middle vein or more"
+    ]
+   ]
+  },
+  {
+   "a": "Acer campestre",
+   "b": "Aria torminalis",
+   "differences": [
+    [
+     "shape",
+     "leaves opposite",
+     "leaves alternate"
+    ],
+    [
+     "edge",
+     "lobes blunt, smooth-edged",
+     "lobes pointed, finely toothed all round"
+    ],
+    [
+     "stalk",
+     "milky sap when broken",
+     "no milky sap"
+    ],
+    [
+     "fruit",
+     "winged pairs",
+     "small brown berry-like fruits"
+    ],
+    [
+     "flower",
+     "yellow-green",
+     "white, in flat heads"
+    ]
+   ]
+  },
+  {
+   "a": "Acer opalus",
+   "b": "Viburnum opulus",
+   "differences": [
+    [
+     "edge",
+     "few shallow blunt teeth",
+     "three lobes, coarse sharp teeth"
+    ],
+    [
+     "stalk",
+     "smooth, no glands",
+     "small cup-shaped glands near the blade"
+    ],
+    [
+     "fruit",
+     "winged pairs",
+     "shining red berries"
+    ],
+    [
+     "flower",
+     "yellow, hanging",
+     "white, flat head with large outer flowers"
+    ]
+   ]
+  },
+  {
+   "a": "Acer saccharinum",
+   "b": "Populus alba",
+   "differences": [
+    [
+     "shape",
+     "leaves opposite",
+     "leaves alternate"
+    ],
+    [
+     "edge",
+     "lobes deep, sharp, double-toothed",
+     "lobes shallow, few blunt teeth"
+    ],
+    [
+     "detail",
+     "silvery white but smooth below",
+     "thick white felt below"
+    ]
+   ]
+  },
+  {
+   "a": "Acer carpinifolium",
+   "b": "Carpinus betulus",
+   "differences": [
+    [
+     "shape",
+     "leaves opposite",
+     "leaves alternate"
+    ],
+    [
+     "detail",
+     "about 20 pairs of side veins",
+     "10-15 pairs of side veins"
+    ],
+    [
+     "fruit",
+     "winged pairs",
+     "small nuts on three-lobed leafy wings"
+    ]
+   ]
+  },
+  {
+   "a": "Acer distylum",
+   "b": "Tilia cordata",
+   "differences": [
+    [
+     "shape",
+     "leaves opposite; 10-16 cm",
+     "leaves alternate; mostly under 8 cm"
+    ],
+    [
+     "detail",
+     "no rusty tufts below",
+     "rusty tufts in the vein corners below"
+    ],
+    [
+     "fruit",
+     "winged pairs",
+     "small round nuts under a strap-shaped wing"
+    ]
+   ]
+  },
+  {
+   "a": "Acer glabrum",
+   "b": "Acer spicatum",
+   "differences": [
+    [
+     "edge",
+     "lobes from shallow to very deep",
+     "lobes always shallow"
+    ],
+    [
+     "detail",
+     "hairless, shiny above",
+     "short grey down below"
+    ],
+    [
+     "flower",
+     "few, in short clusters",
+     "many, in upright spikes"
+    ]
+   ]
+  },
+  {
+   "a": "Acer barbinerve",
+   "b": "Acer ukurunduense",
+   "differences": [
+    [
+     "shape",
+     "base shallowly heart-shaped",
+     "base more deeply heart-shaped"
+    ],
+    [
+     "detail",
+     "stiff hairs, mainly on the veins below",
+     "yellowish felt all over below"
+    ],
+    [
+     "fruit",
+     "3-3.5 cm, wings at a wide angle",
+     "1.5-2 cm, wings nearly upright"
+    ],
+    [
+     "flower",
+     "short clusters on bare wood",
+     "upright spikes, after the leaves"
+    ]
+   ]
+  },
+  {
+   "a": "Acer diabolicum",
+   "b": "Acer velutinum",
+   "differences": [
+    [
+     "edge",
+     "few large teeth, 2-5 a side",
+     "many coarse teeth"
+    ],
+    [
+     "stalk",
+     "hairy; milky sap appears slowly",
+     "no milky sap"
+    ],
+    [
+     "fruit",
+     "stinging bristles on the nutlets",
+     "downy or smooth, no bristles"
+    ],
+    [
+     "flower",
+     "hanging, on bare wood in April",
+     "upright, late May"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Compound leaf: three or more separate leaflets on one stalk",
+    "2"
+   ],
+   [
+    "shape",
+    "Simple leaf: one blade, lobed or not",
+    "9"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Leaflets with ten or more small, even teeth on each side; leaf stalk long and hairless",
+    [
+     "Acer mandshuricum"
+    ]
+   ],
+   [
+    "edge",
+    "Leaflets smooth-edged, or with few and mostly larger teeth",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "fruit",
+    "Fruits few together, with thick downy nutlets; leaves always of three leaflets, the side ones almost without a stalk of their own",
+    "4"
+   ],
+   [
+    "fruit",
+    "Fruits many together in hanging strings, with slim nutlets; three to nine leaflets, each on its own little stalk",
+    "6"
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Middle leaflet mostly 7-14 cm, smooth-edged or faintly toothed; bark grey and smooth",
+    [
+     "Acer maximowiczianum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaflets mostly under 9 cm, often with a few coarse blunt teeth; bark peeling or flaking",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Leaflets blue-grey and hairy all over below; bark cinnamon-brown, peeling in papery curls",
+    [
+     "Acer griseum"
+    ]
+   ],
+   [
+    "detail",
+    "Leaflets hairy below only on the veins; bark yellow-brown, cracked lengthwise, in small stiff flakes",
+    [
+     "Acer triflorum"
+    ]
+   ]
+  ],
+  "6": [
+   [
+    "shape",
+    "Many leaves with five or more leaflets",
+    [
+     "Acer negundo"
+    ]
+   ],
+   [
+    "shape",
+    "All leaves with three leaflets",
+    "7"
+   ]
+  ],
+  "7": [
+   [
+    "edge",
+    "Leaflets smooth-edged, or with a few small teeth near the tip",
+    [
+     "Acer henryi"
+    ]
+   ],
+   [
+    "edge",
+    "Leaflets with coarse teeth or small lobes",
+    "8"
+   ]
+  ],
+  "8": [
+   [
+    "stalk",
+    "Leaf stalk slender and red; twigs brown by their second year",
+    [
+     "Acer cissifolium"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk mostly green or only partly red; twigs green for years, often with a bluish bloom",
+    [
+     "Acer negundo"
+    ]
+   ]
+  ],
+  "9": [
+   [
+    "shape",
+    "Leaf not lobed, or with two low bumps at most",
+    "10"
+   ],
+   [
+    "shape",
+    "Leaf clearly lobed",
+    "20"
+   ]
+  ],
+  "10": [
+   [
+    "edge",
+    "Leaf small and leathery, blunt, with smooth or wavy edges",
+    "11"
+   ],
+   [
+    "edge",
+    "Leaf pointed, not leathery",
+    "12"
+   ]
+  ],
+  "11": [
+   [
+    "stalk",
+    "Leaf stalk mostly under 1 cm; leaf 1-5 cm",
+    [
+     "Acer sempervirens"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk longer, to 5 cm; leaf 3-10 cm",
+    [
+     "Acer obtusifolium"
+    ]
+   ]
+  ],
+  "12": [
+   [
+    "edge",
+    "Edge without teeth; leaf stalk with milky sap or leaf whitish below",
+    "13"
+   ],
+   [
+    "edge",
+    "Edge toothed all round",
+    "14"
+   ]
+  ],
+  "13": [
+   [
+    "stalk",
+    "Milky sap when the leaf stalk is broken",
+    [
+     "Acer amplum"
+    ]
+   ],
+   [
+    "stalk",
+    "No milky sap; leaf whitish or blue-green below, three main veins from the base",
+    [
+     "Acer buergerianum"
+    ]
+   ]
+  ],
+  "14": [
+   [
+    "detail",
+    "About 20 pairs of straight, parallel side veins, as in a hornbeam",
+    [
+     "Acer carpinifolium"
+    ]
+   ],
+   [
+    "detail",
+    "At most about 13 pairs of side veins",
+    "15"
+   ]
+  ],
+  "15": [
+   [
+    "shape",
+    "Base deeply heart-shaped, leaf like that of a lime, 10-16 cm",
+    [
+     "Acer distylum"
+    ]
+   ],
+   [
+    "shape",
+    "Base rounded, straight or slightly heart-shaped",
+    "16"
+   ]
+  ],
+  "16": [
+   [
+    "bark",
+    "Bark of trunk or branches without white stripes",
+    "17"
+   ],
+   [
+    "bark",
+    "Bark of trunk or branches striped lengthwise with white",
+    "18"
+   ]
+  ],
+  "17": [
+   [
+    "edge",
+    "Tip of the leaf pointed; leaf stalk 1-5 cm",
+    [
+     "Acer tataricum"
+    ]
+   ],
+   [
+    "edge",
+    "Tip of the leaf drawn out into a long thin tail; leaf stalk to 8 cm; bushy tree with pale down on the young leaves",
+    [
+     "Acer stachyophyllum"
+    ]
+   ]
+  ],
+  "18": [
+   [
+    "shape",
+    "Leaf narrow, 3-4.5 cm wide, with a rounded base and a long thin tail",
+    [
+     "Acer caudatifolium"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf wider, or without a long thin tail",
+    "19"
+   ]
+  ],
+  "19": [
+   [
+    "shape",
+    "Leaf small, mostly up to 8 cm long, some with low side lobes",
+    [
+     "Acer crataegifolium"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf mostly 8-14 cm long",
+    [
+     "Acer davidii",
+     "Acer laxiflorum"
+    ]
+   ]
+  ],
+  "20": [
+   [
+    "shape",
+    "Round, star-like leaf: most leaves with seven or more lobes, all finely or sharply toothed",
+    "21"
+   ],
+   [
+    "shape",
+    "Three or five lobes, or up to seven with smooth edges or only a few large teeth",
+    "26"
+   ]
+  ],
+  "21": [
+   [
+    "edge",
+    "Most leaves with five or seven lobes, cut to the middle or deeper; leaf stalk hairless",
+    [
+     "Acer palmatum"
+    ]
+   ],
+   [
+    "edge",
+    "Nine or more lobes, or seven to nine lobes cut to less than half the leaf",
+    "22"
+   ]
+  ],
+  "22": [
+   [
+    "stalk",
+    "Leaf stalk hairless",
+    "23"
+   ],
+   [
+    "stalk",
+    "Leaf stalk downy, at least when young",
+    "24"
+   ]
+  ],
+  "23": [
+   [
+    "shape",
+    "Mostly seven to nine lobes; twigs green and glossy, often sticky",
+    [
+     "Acer circinatum"
+    ]
+   ],
+   [
+    "shape",
+    "Mostly nine to thirteen lobes",
+    [
+     "Acer shirasawanum"
+    ]
+   ]
+  ],
+  "24": [
+   [
+    "edge",
+    "Lobes cut to more than half the leaf",
+    [
+     "Acer pseudosieboldianum"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes cut to less than half the leaf",
+    "25"
+   ]
+  ],
+  "25": [
+   [
+    "shape",
+    "Leaf 5-8 cm, mostly seven to nine lobes; young twigs densely downy; flowers yellow",
+    [
+     "Acer sieboldianum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf often more than 8 cm, mostly nine or more lobes; twigs hairless; flowers purple-red",
+    [
+     "Acer japonicum"
+    ]
+   ]
+  ],
+  "26": [
+   [
+    "stalk",
+    "Milky white sap when a leaf stalk is broken",
+    "27"
+   ],
+   [
+    "stalk",
+    "Clear sap or none when a leaf stalk is broken",
+    "37"
+   ]
+  ],
+  "27": [
+   [
+    "edge",
+    "Lobe tips blunt or rounded; leaf mostly 3-8 cm",
+    [
+     "Acer campestre"
+    ]
+   ],
+   [
+    "edge",
+    "Lobe tips pointed, or leaf much larger",
+    "28"
+   ]
+  ],
+  "28": [
+   [
+    "shape",
+    "Leaf huge, 14-30 cm or more, the deep lobes themselves lobed or bluntly toothed; stalk 20-30 cm",
+    [
+     "Acer macrophyllum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf smaller, or its lobes ending in fine points",
+    "29"
+   ]
+  ],
+  "29": [
+   [
+    "edge",
+    "Lobes with several large teeth",
+    "30"
+   ],
+   [
+    "edge",
+    "Lobes smooth-edged or wavy, with hardly a tooth",
+    "32"
+   ]
+  ],
+  "30": [
+   [
+    "edge",
+    "Teeth and lobes drawn out to thread-fine points; hairless below but for tufts in the vein corners",
+    [
+     "Acer platanoides"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth blunt or merely pointed; leaf stalk and veins below hairy",
+    "31"
+   ]
+  ],
+  "31": [
+   [
+    "stalk",
+    "Milky sap appears at once; three deep main lobes and two small ones",
+    [
+     "Acer miyabei"
+    ]
+   ],
+   [
+    "stalk",
+    "Milky sap appears only slowly; five broad lobes; nutlets with stinging bristles",
+    [
+     "Acer diabolicum"
+    ]
+   ]
+  ],
+  "32": [
+   [
+    "twig",
+    "Twigs still green in their second and third year, often with a bluish bloom",
+    "33"
+   ],
+   [
+    "twig",
+    "Twigs brown and woody by their second year",
+    "35"
+   ]
+  ],
+  "33": [
+   [
+    "edge",
+    "Middle lobe wider than long: a broad-shouldered leaf with three or five lobes",
+    [
+     "Acer amplum"
+    ]
+   ],
+   [
+    "edge",
+    "Middle lobe longer than wide",
+    "34"
+   ]
+  ],
+  "34": [
+   [
+    "shape",
+    "Mostly five to seven lobes; broad crown, often suckers round the trunk",
+    [
+     "Acer cappadocicum"
+    ]
+   ],
+   [
+    "shape",
+    "Mostly five lobes; often a narrow, column-like crown, no suckers",
+    [
+     "Acer lobelii"
+    ]
+   ]
+  ],
+  "35": [
+   [
+    "fruit",
+    "Fruits downy; leaf dark and shiny above, like a large, pointed field maple",
+    [
+     "Acer zoeschense"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruits hairless; leaf thin, mid-green",
+    "36"
+   ]
+  ],
+  "36": [
+   [
+    "fruit",
+    "Wing about as long as the flat nutlet; leaf base usually cut straight",
+    [
+     "Acer truncatum"
+    ]
+   ],
+   [
+    "fruit",
+    "Wing much longer than the nutlet; leaf base mostly rounded or slightly heart-shaped",
+    [
+     "Acer pictum"
+    ]
+   ]
+  ],
+  "37": [
+   [
+    "edge",
+    "Lobes smooth-edged or wavy, or with few, blunt or widely spaced teeth",
+    "38"
+   ],
+   [
+    "edge",
+    "Lobes with many teeth close together all round",
+    "54"
+   ]
+  ],
+  "38": [
+   [
+    "shape",
+    "Three lobes on most leaves",
+    "39"
+   ],
+   [
+    "shape",
+    "Five lobes on most leaves, the two lowest often small",
+    "47"
+   ]
+  ],
+  "39": [
+   [
+    "shape",
+    "Leaf rounded or wedge-shaped at the base, whitish or blue-green below; three short lobes pointing forward",
+    [
+     "Acer buergerianum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf straight or heart-shaped at the base, or not whitish below",
+    "40"
+   ]
+  ],
+  "40": [
+   [
+    "edge",
+    "Lobes pointed; leaf limp, mostly over 10 cm, downy all over below",
+    [
+     "Acer nigrum"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes blunt or short-pointed, or leaf smaller and not downy all over",
+    "41"
+   ]
+  ],
+  "41": [
+   [
+    "edge",
+    "Lobes smooth-edged or merely wavy",
+    "42"
+   ],
+   [
+    "edge",
+    "Lobes with some clear teeth",
+    "45"
+   ]
+  ],
+  "42": [
+   [
+    "stalk",
+    "Leaf stalk under 1 cm; leaf 1-5 cm",
+    [
+     "Acer sempervirens"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk longer than 1 cm",
+    "43"
+   ]
+  ],
+  "43": [
+   [
+    "shape",
+    "Base of the leaf heart-shaped; leaf leathery, stays on until December",
+    [
+     "Acer × coriaceum"
+    ]
+   ],
+   [
+    "shape",
+    "Base of the leaf straight or rounded",
+    "44"
+   ]
+  ],
+  "44": [
+   [
+    "stalk",
+    "Leaf stalk often as long as the blade or longer; falls in autumn",
+    [
+     "Acer monspessulanum"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk always shorter than the blade; stays on into winter; eastern Mediterranean",
+    [
+     "Acer obtusifolium"
+    ]
+   ]
+  ],
+  "45": [
+   [
+    "stalk",
+    "Leaf stalk mostly shorter than the blade; lobes point forward; leaf dull, not leathery",
+    [
+     "Acer hybridum"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk long; leaf leathery",
+    "46"
+   ]
+  ],
+  "46": [
+   [
+    "fruit",
+    "Fruit wings spread in one straight line; lobes narrow and rather pointed",
+    [
+     "Acer × bornmuelleri"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit wings at an angle; lobes broad",
+    [
+     "Acer × martini",
+     "Acer × coriaceum"
+    ]
+   ]
+  ],
+  "47": [
+   [
+    "edge",
+    "Middle lobe free almost to the base, narrow, with 2-3 large teeth a side",
+    [
+     "Acer heldreichii"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes cut to two thirds of the leaf at most",
+    "48"
+   ]
+  ],
+  "48": [
+   [
+    "edge",
+    "Lobes and their few large teeth sharp-pointed; leaf mostly over 10 cm",
+    "49"
+   ],
+   [
+    "edge",
+    "Lobes blunt or only short-pointed, teeth blunt or few",
+    "51"
+   ]
+  ],
+  "49": [
+   [
+    "stalk",
+    "Leaf stalk hairy; nutlets with stinging bristles; flowers on bare wood",
+    [
+     "Acer diabolicum"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk hairless or nearly so; nutlets smooth",
+    "50"
+   ]
+  ],
+  "50": [
+   [
+    "detail",
+    "Leaf hairless below or with tufts only, flat",
+    [
+     "Acer saccharum"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf downy all over below, limp, with drooping edges; small leaf-like flaps at the foot of the stalk",
+    [
+     "Acer nigrum"
+    ]
+   ]
+  ],
+  "51": [
+   [
+    "edge",
+    "Lobes short and broad, wider at their foot than long",
+    "52"
+   ],
+   [
+    "edge",
+    "Lobes longer than wide, often with parallel sides",
+    "53"
+   ]
+  ],
+  "52": [
+   [
+    "detail",
+    "Densely hairy or felted all over below, thick; mostly over 10 cm wide; lobes very blunt",
+    [
+     "Acer obtusatum"
+    ]
+   ],
+   [
+    "detail",
+    "Hairy below at most along the veins, rather thin",
+    [
+     "Acer opalus"
+    ]
+   ]
+  ],
+  "53": [
+   [
+    "edge",
+    "Middle lobe at least half as long as the leaf; leaf mostly under 8 cm, usually hairy below; Spain and north-west Africa",
+    [
+     "Acer granatense"
+    ]
+   ],
+   [
+    "edge",
+    "Middle lobe less than half as long as the leaf; stalk often longer than the blade; Balkans and eastwards",
+    [
+     "Acer hyrcanum"
+    ]
+   ]
+  ],
+  "54": [
+   [
+    "bark",
+    "Bark of trunk or branches striped lengthwise with white",
+    "55"
+   ],
+   [
+    "bark",
+    "Bark without white stripes",
+    "63"
+   ]
+  ],
+  "55": [
+   [
+    "edge",
+    "Five long-pointed lobes; leaf mostly 5-10 cm long",
+    "56"
+   ],
+   [
+    "edge",
+    "Side lobes short, leaf mostly with three lobes or two faint extra ones, or almost round",
+    "58"
+   ]
+  ],
+  "56": [
+   [
+    "edge",
+    "Open bays between the lobes",
+    [
+     "Acer maximowiczii"
+    ]
+   ],
+   [
+    "edge",
+    "Bays so narrow that the lobes nearly touch",
+    "57"
+   ]
+  ],
+  "57": [
+   [
+    "edge",
+    "Middle lobe at least twice as long as wide, ending in a long tail",
+    [
+     "Acer micranthum"
+    ]
+   ],
+   [
+    "edge",
+    "Middle lobe less than twice as long as wide",
+    [
+     "Acer tschonoskii"
+    ]
+   ]
+  ],
+  "58": [
+   [
+    "shape",
+    "Side lobes from about the middle or above, pointing forward; leaf often widest above the middle",
+    "59"
+   ],
+   [
+    "shape",
+    "Side lobes from below the middle; leaf egg-shaped or almost round",
+    "61"
+   ]
+  ],
+  "59": [
+   [
+    "detail",
+    "Leaf hairless below from the start; leaf stalk and main veins red",
+    [
+     "Acer capillipes"
+    ]
+   ],
+   [
+    "detail",
+    "Rusty hairs along the veins below, at least when young",
+    "60"
+   ]
+  ],
+  "60": [
+   [
+    "twig",
+    "Young twigs with a blue-white bloom; leaf 7-15 cm",
+    [
+     "Acer rufinerve"
+    ]
+   ],
+   [
+    "twig",
+    "Young twigs green, without bloom; leaf 12-25 cm",
+    [
+     "Acer pensylvanicum"
+    ]
+   ]
+  ],
+  "61": [
+   [
+    "shape",
+    "Leaf almost round, 10-15 cm; leaf stalk green; twigs with a whitish-blue bloom",
+    [
+     "Acer tegmentosum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf egg-shaped, clearly longer than wide",
+    "62"
+   ]
+  ],
+  "62": [
+   [
+    "shape",
+    "Leaf small, mostly up to 8 cm",
+    [
+     "Acer crataegifolium"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf mostly 8-14 cm",
+    [
+     "Acer davidii",
+     "Acer laxiflorum"
+    ]
+   ]
+  ],
+  "63": [
+   [
+    "detail",
+    "Leaf silvery, whitish or bluish below; tiny flowers on bare twigs in late winter, fruits ripe in spring",
+    "64"
+   ],
+   [
+    "detail",
+    "Leaf green or grey-green below, or hairy; flowers with or after the leaves",
+    "66"
+   ]
+  ],
+  "64": [
+   [
+    "edge",
+    "Lobes shallow, three or five, with V-shaped bays",
+    [
+     "Acer rubrum"
+    ]
+   ],
+   [
+    "edge",
+    "Five lobes cut about halfway or deeper, middle lobe narrowed at its foot",
+    "65"
+   ]
+  ],
+  "65": [
+   [
+    "edge",
+    "Bays wide and U-shaped, cut well past the middle; underside bright silvery white",
+    [
+     "Acer saccharinum"
+    ]
+   ],
+   [
+    "edge",
+    "Bays narrower, cut to about the middle; underside whitish, less bright",
+    [
+     "Acer × freemanii"
+    ]
+   ]
+  ],
+  "66": [
+   [
+    "shape",
+    "Three main lobes; at most two very small extra ones at the base",
+    "67"
+   ],
+   [
+    "shape",
+    "Five main lobes",
+    "70"
+   ]
+  ],
+  "67": [
+   [
+    "shape",
+    "Leaf clearly longer than wide, middle lobe much longer than the side ones",
+    "68"
+   ],
+   [
+    "shape",
+    "Leaf about as wide as long",
+    "69"
+   ]
+  ],
+  "68": [
+   [
+    "edge",
+    "Tip of the leaf pointed; leaf stalk 1-5 cm",
+    [
+     "Acer tataricum"
+    ]
+   ],
+   [
+    "edge",
+    "Tip of the leaf drawn out into a long thin tail; leaf stalk to 8 cm",
+    [
+     "Acer stachyophyllum"
+    ]
+   ]
+  ],
+  "69": [
+   [
+    "detail",
+    "Leaf completely hairless, shiny above",
+    [
+     "Acer glabrum"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf with short grey down below",
+    [
+     "Acer spicatum"
+    ]
+   ]
+  ],
+  "70": [
+   [
+    "detail",
+    "Leaf covered below all over with yellowish or brownish velvet",
+    "71"
+   ],
+   [
+    "detail",
+    "Leaf hairless below, or hairy mainly on the veins",
+    "72"
+   ]
+  ],
+  "71": [
+   [
+    "shape",
+    "Leaf mostly 15-30 cm; flowers in broad pyramid-shaped clusters; buds brown",
+    [
+     "Acer velutinum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf mostly 10-13 cm; flowers in narrow upright spikes",
+    [
+     "Acer ukurunduense"
+    ]
+   ]
+  ],
+  "72": [
+   [
+    "edge",
+    "Lobes short-pointed, with coarse, rather blunt teeth; leaf mostly 10-20 cm; large green buds",
+    [
+     "Acer pseudoplatanus"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes ending in long thin points; leaf mostly under 13 cm",
+    "73"
+   ]
+  ],
+  "73": [
+   [
+    "edge",
+    "Coarse, blunt double teeth; stiff hairs on the veins below",
+    [
+     "Acer barbinerve"
+    ]
+   ],
+   [
+    "edge",
+    "Fine or sharp teeth",
+    "74"
+   ]
+  ],
+  "74": [
+   [
+    "edge",
+    "Bays so narrow that the lobes nearly touch; flowers and fruits in narrow strings",
+    "75"
+   ],
+   [
+    "edge",
+    "Open bays between the lobes; flowers and fruits in stalked clusters",
+    "76"
+   ]
+  ],
+  "75": [
+   [
+    "edge",
+    "Middle lobe at least twice as long as wide, ending in a long tail",
+    [
+     "Acer micranthum"
+    ]
+   ],
+   [
+    "edge",
+    "Middle lobe less than twice as long as wide",
+    [
+     "Acer tschonoskii"
+    ]
+   ]
+  ],
+  "76": [
+   [
+    "edge",
+    "Lobes narrow, sharply double-toothed, cut to the middle or deeper; fruits about 1.5 cm",
+    [
+     "Acer palmatum"
+    ]
+   ],
+   [
+    "edge",
+    "Lobes broad, egg-shaped or triangular; fruits 2 cm or more",
+    "77"
+   ]
+  ],
+  "77": [
+   [
+    "stalk",
+    "Leaf stalk short and stout, at most a third of the middle vein",
+    [
+     "Acer sinense"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk slender, about half the middle vein or longer",
+    "78"
+   ]
+  ],
+  "78": [
+   [
+    "fruit",
+    "Fruit wings almost in a straight line, each 2.5-3.5 cm",
+    [
+     "Acer oliverianum"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit wings at a wide angle, each 2-2.5 cm",
+    [
+     "Acer elegantulum"
+    ]
+   ]
+  ]
+ }
+}

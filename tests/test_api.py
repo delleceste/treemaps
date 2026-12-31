@@ -1348,46 +1348,6 @@ def test_the_list_remembers_deleted_files(tmp_path, monkeypatch):
 
 # ---- the map in view, and similar trees ----
 
-def test_trees_in_a_box(own):
-    d = own.get("/api/v1/trees", params=dict(bbox="10.9,42.9,11.1,43.1", lang="it")).json()
-    assert {t["name"]: t["squares"] for t in d["species"]} == {"Quercus ilex": 1, "Quercus conferta": 1}
-    assert (d["squares"], d["square_km"], d["area"]["code"], d["bbox"]) == (1, 1, "IT", [10.9, 42.9, 11.1, 43.1])
-    assert own.get("/api/v1/trees", params=dict(bbox="10.9,42.9,11.1,43.1", country="SI")).json()["area"]["code"] == "SI"
-    assert own.get("/api/v1/trees", params=dict(bbox="-100,-40,100,60")).status_code == 422   # too wide to count
-    assert own.get("/api/v1/trees").status_code == 422
-
-
-def test_a_large_box_is_counted_in_larger_squares(own, tmp_path):
-    wide.build(tmp_path / "trees.sqlite", tmp_path / "records.sqlite", tmp_path / "wide.sqlite")
-    service.app.state.store = service.Store(tmp_path / "trees.sqlite", tmp_path / "records.sqlite", tmp_path / "wide.sqlite")
-    d = own.get("/api/v1/trees", params=dict(bbox="5,36,19,48")).json()
-    assert d["square_km"] == 16 and {t["name"] for t in d["species"]} >= {"Quercus ilex", "Quercus conferta"}
-    ilex = next(t for t in d["species"] if t["name"] == "Quercus ilex")
-    assert ilex["squares"] == len({(scatter.number(lon, 16), scatter.number(lat, 16)) for lon, lat in service.app.state.store.rows(
-        "SELECT lon, lat FROM own.squares WHERE species = 'Quercus ilex' AND lon BETWEEN 5 AND 19")})
-
-
-def test_a_genus_wherever_the_map_is(own, fake):
-    ask = lambda **q: own.get("/api/v1/genera/Quercus/species", params=dict(area="HERE") | q)
-    d = ask(bbox="10.9,42.9,11.1,43.1").json()
-    assert (d["area"]["code"], d["place"]["code"], d["source"]) == ("EUROPE", "IT", "own")
-    assert "area=EUROPE" in d["layers"]["squares"]["tiles"]   # goes on beyond the box
-    assert {s["name"]: s["status"] for s in d["species"]} == {"Quercus ilex": "native", "Quercus conferta": "native"}
-    assert ask(bbox="10.9,42.9,11.1,43.1", country="FR").json()["place"]["code"] == "FR"
-    assert ask(bbox="-80,40,-79,41").json()["area"]["code"] == "WORLD"
-    assert ask().status_code == 422
-
-
-def test_a_view_over_several_countries_is_about_europe():
-    count = service.main_country
-    assert count(areas_counter(IT=9, SI=1)) == "IT" and count(areas_counter(IT=5, SI=5)) is None and count(areas_counter()) is None
-
-
-def areas_counter(**n):
-    from collections import Counter
-    return Counter(n)
-
-
 def tree_entry(text, checked=True):
     return dict(shape=text, edge=None, stalk=None, detail=None, fruit="an acorn", flower=None, bark=None) | {"from": [0] if checked else []}
 
