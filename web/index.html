@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <div id="map"></div>
@@ -91,6 +91,8 @@
   </footer>
 </section>
 <p id="hint" role="status" hidden></p>
+<button id="too-far" type="button" hidden>Too far out for leaves. Tap to zoom in</button>
+<fieldset id="themes" hidden></fieldset>
 <button id="restore" type="button" title="Show the panel"></button>
 
 <dialog id="about">
@@ -137,6 +139,6 @@
 </dialog>
 
 <noscript>This map needs JavaScript.</noscript>
-<script type="module" src="app.js?v=17"></script>
+<script type="module" src="app.js?v=18"></script>
 </body>
 </html>

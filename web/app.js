@@ -1,14 +1,34 @@
 import * as maplibregl from './vendor/maplibre-gl.mjs';
 
 const $ = id => document.getElementById(id);
-const dark = matchMedia('(prefers-color-scheme: dark)').matches;
 const wide = matchMedia('(min-width: 800px)');
-// Fixed, colour-blind-checked order. Species beyond these are grey, never a reused hue.
-const HUES = dark
-  ? ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263']
-  : ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
-const GREY = dark ? '#9c9c9c' : '#777777';
-const HALO = dark ? '#191919' : '#ffffff';
+
+// The background maps of OpenFreeMap: [name, is it dark, a colour for the list]. `auto` follows the device.
+const THEMES = {
+  auto: ['Like the device'], positron: ['Light', false, '#f2f3f0'], bright: ['Streets', false, '#fbe3a3'], liberty: ['Nature', false, '#cfe3b4'],
+  fiord: ['Blue', true, '#45516e'], dark: ['Black', true, '#0c0c0c'],
+};
+const darkDevice = matchMedia('(prefers-color-scheme: dark)');
+let theme = recall('map-theme');
+if (!Object.hasOwn(THEMES, theme)) theme = 'auto';
+const styleName = () => theme !== 'auto' ? theme : darkDevice.matches ? 'dark' : 'positron';
+const styleUrl = () => `https://tiles.openfreemap.org/styles/${styleName()}`;
+let dark, HUES, GREY, HALO, STATUS_COLOURS, ACCENT;
+let shownStyle, themeRequest = 0;
+function setColours() {   // of what is drawn on the map; the panel takes its own from style.css
+  shownStyle = styleName();
+  dark = THEMES[shownStyle][1];
+  // Fixed, colour-blind-checked order. Species beyond these are grey, never a reused hue.
+  HUES = dark
+    ? ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263']
+    : ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+  GREY = dark ? '#9c9c9c' : '#777777';
+  HALO = dark ? '#191919' : '#ffffff';
+  STATUS_COLOURS = dark ? { native: '#7fd095', introduced: '#f0ae70' } : { native: '#17703a', introduced: '#a04a00' };
+  ACCENT = dark ? '#84b9f3' : '#1b64be';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+}
+setColours();
 const EUROPE = [-32, 27, 50, 72];
 const LANGS = ['it', 'en', 'de', 'fr', 'es'];
 const lang = LANGS.find(l => navigator.language.toLowerCase().startsWith(l)) ?? 'en';
@@ -37,7 +57,7 @@ const sheet = { share: savedShare > 0 && savedShare < 1 ? savedShare : 0.46, com
 
 const map = new maplibregl.Map({
   container: 'map',
-  style: `https://tiles.openfreemap.org/styles/${dark ? 'dark' : 'positron'}`,
+  style: styleUrl(),
   ...(last ? { center: [last.lon, last.lat], zoom: last.zoom } : { bounds: [6.6, 36.6, 18.6, 47.1] }),
   attributionControl: { compact: true, customAttribution: '<a href="https://www.gbif.org">GBIF.org</a> · EU-Forest · WCVP Kew' },
   dragRotate: false, pitchWithRotate: false, touchPitch: false,
@@ -52,10 +72,19 @@ map.addControl({
   },
   onRemove() { this.box.remove(); },
 }, 'top-right');
+map.addControl({
+  onAdd() {
+    const button = el('button', { id: 'theme-open', type: 'button', title: 'Map theme', ariaLabel: 'Map theme', ariaExpanded: 'false', onclick: () => showThemes($('themes').hidden) });
+    button.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 3 2.5 8 12 13l9.5-5zM2.5 12 12 17l9.5-5M2.5 16 12 21l9.5-5"/></svg>';
+    return this.box = el('div', { className: 'maplibregl-ctrl maplibregl-ctrl-group' }, button);
+  },
+  onRemove() { this.box.remove(); },
+}, 'top-right');
 map.addControl(new maplibregl.ScaleControl(), 'bottom-left');
 showHeight();
 map.setPadding(framing());   // keeps the centre of the map clear of the panel
-const mapReady = new Promise(done => map.once('load', done));
+let mapReady = new Promise(done => map.once('load', done)), changing = 0;   // `changing`: a new theme is on its way, and nothing can be drawn
+mapReady.then(lightenNames);
 // On a phone the open attribution box hides popups; it stays one tap away.
 if (!wide.matches) mapReady.then(() => document.querySelector('.maplibregl-ctrl-attrib-button')?.click());
 
@@ -153,7 +182,6 @@ const byZoom = make => ['interpolate', ['exponential', 2], ['zoom'], ...[5, 6, 7
 // Pictures of several sizes, as one that is scaled down a lot looks ragged. A leaf keeps its picture while it grows. Tiles end at zoom 14, so those
 // leaves grow for longer.
 const leafImage = () => ['step', drawn(['case', ['<', ['get', 'zoom'], 14], 2, 4]), 28, 29, 44, 45, 80, 81, 120];
-const STATUS_COLOURS = dark ? { native: '#7fd095', introduced: '#f0ae70' } : { native: '#17703a', introduced: '#a04a00' };
 
 // Leaves for one genus in the colours of its species, or for every tree around in those of the tag cloud. The server gives each a
 // size and a place where it touches no other (treemaps/scatter.py), so all are drawn, and place names give way to them, but for the main towns.
@@ -198,6 +226,18 @@ function syncLeaves(shown) {
   map.setPaintProperty('leaf-names', 'text-color', colours);
 }
 
+// Further out than the first leaves the map says so: for good where there is nothing else to see, for a moment where the dots remain.
+let hadLeaves = false;
+function noteLeaves() {
+  const place = state.mode === 'place', first = leaves && (place ? state.place : state.data)?.layers?.leaves?.minzoom;
+  const far = first != null && map.getZoom() < first;
+  $('too-far').hidden = !(place && far);
+  if (!place && far && hadLeaves && $('show-records').checked) hint('Zoom in to see the leaves', 4000);
+  hadLeaves = first != null && !far;
+}
+map.on('zoom', noteLeaves);
+$('too-far').onclick = () => map.easeTo({ zoom: state.place.layers.leaves.minzoom + 0.5 });
+
 // The main towns, written over the leaves. The map places the names of the top layer first, so its own name of the same town then finds no room.
 function addTowns(minzoom) {
   const own = map.getStyle().layers.find(l => l.type === 'symbol' && l['source-layer'] === 'place' && /city/.test(l.id));
@@ -213,6 +253,65 @@ function addTowns(minzoom) {
     paint: { 'text-color': dark ? '#f2f2f2' : '#111111', 'text-halo-color': dark ? '#000000' : '#ffffff', 'text-halo-width': 2 },
   });
 }
+
+// ---- themes --------------------------------------------------------------
+
+// The dark maps write their place names in a grey that is hard to read.
+function lightenNames() {
+  if (dark) for (const l of map.getStyle().layers) {
+    if (l.type !== 'symbol' || l['source-layer'] !== 'place') continue;
+    map.setPaintProperty(l.id, 'text-color', '#c9c9c9');
+    map.setPaintProperty(l.id, 'text-halo-color', '#000000');
+  }
+}
+
+async function setTheme(name) {
+  const mine = ++themeRequest;
+  theme = name;
+  showThemes(!$('themes').hidden);
+  if (styleName() === shownStyle) { remember('map-theme', theme); return; }
+  let style;
+  try {
+    const answer = await fetch(styleUrl());
+    if (!answer.ok) throw Error();
+    style = await answer.json();
+  } catch {
+    if (mine === themeRequest) { theme = recall('map-theme') ?? 'auto'; showThemes(!$('themes').hidden); hint('That map theme cannot be loaded now'); }
+    return;
+  }
+  if (mine !== themeRequest) return;
+  await mapReady;
+  if (mine !== themeRequest) return;
+  remember('map-theme', theme);
+  setColours();
+  changing++;
+  mapReady = new Promise(done => map.once('style.load', done));
+  map.setStyle(style, { diff: false });   // takes our layers away too
+  await mapReady;
+  changing--;
+  sourceUrls = {};
+  marker.remove();
+  marker = new maplibregl.Marker({ color: ACCENT });
+  lightenNames();
+  if (state.data) renderList();
+  drawPlace();
+  syncMap();
+}
+darkDevice.onchange = () => { if (theme === 'auto') setTheme('auto'); };
+
+function showThemes(on) {
+  $('themes').hidden = !on;
+  $('theme-open').ariaExpanded = String(on);
+  if (!on) return;
+  $('themes').replaceChildren(el('legend', { textContent: 'Map theme' }), ...Object.entries(THEMES).map(([key, [name, , sample]]) => {
+    const swatch = el('i', { className: 'sample' });
+    if (sample) swatch.style.background = sample;
+    return el('label', {}, el('input', { type: 'radio', name: 'theme', value: key, checked: key === theme, onchange: () => setTheme(key) }), swatch, name);
+  }));
+  $('themes').querySelector(':checked')?.focus({ preventScroll: true });
+}
+addEventListener('pointerdown', e => { if (!$('themes').hidden && !e.target.closest('#themes, #theme-open')) showThemes(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('themes').hidden) { showThemes(false); $('theme-open').focus(); } });
 
 // ---- data ----------------------------------------------------------------
 
@@ -341,9 +440,11 @@ const radius = scale => ['interpolate', ['linear'], ['zoom'], ...[[3, 1.1], [6, 
 // GBIF sends one dot per cell, so a dot grows with the number of records in it: 1 -> 1x, 100 -> 2x, 10,000 -> 3x.
 const perCell = ['+', 1, ['*', 0.5, ['log10', ['max', 1, ['get', 'total']]]]];
 
-const sourceUrls = {};
+let sourceUrls = {};
 
 function syncMap() {
+  if (changing) return;
+  noteLeaves();
   const d = state.mode === 'genus' ? state.data : null;
   const shown = d ? d.species.filter(s => visible(s.name)) : [];
   const live = d?.source === 'live' ? d.layers : {}, own = d?.source === 'own' ? d.layers.squares : null;
@@ -596,7 +697,7 @@ map.on('moveend', () => {
 // ---- trees here ----------------------------------------------------------
 
 const CLOUD = 60;   // more names than this are only in the list
-const marker = new maplibregl.Marker({ color: dark ? '#84b9f3' : '#1b64be' });
+let marker = new maplibregl.Marker({ color: ACCENT });
 let placeRequest = 0, point = null;   // point: [lon, lat] last asked about
 let hinting;
 
@@ -678,10 +779,11 @@ function circle([lon, lat], km) {
 function drawPlace() {
   const on = point && (state.mode === 'place' || state.pinned);
   if (on) marker.setLngLat(point).addTo(map); else marker.remove();
+  if (changing) return;
   const data = { type: 'FeatureCollection', features: on && state.place ? [circle([state.place.lon, state.place.lat], state.place.radius_km)] : [] };
   if (map.getSource('place')) { map.getSource('place').setData(data); return; }
   map.addSource('place', { type: 'geojson', data });
-  const color = dark ? '#84b9f3' : '#1b64be';
+  const color = ACCENT;
   map.addLayer({ id: 'place-fill', source: 'place', type: 'fill', paint: { 'fill-color': color, 'fill-opacity': 0.08 } });
   map.addLayer({ id: 'place-line', source: 'place', type: 'line', paint: { 'line-color': color, 'line-width': 2 } });
 }

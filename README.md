@@ -136,7 +136,7 @@ When it is `live`, `layers.records` needs `{key}` replaced with each of a specie
 | [Baumarten](https://www.govdata.de/suche/daten/baumarten), ThüringenForst, Thüringen | outlines of forest stands, most surveyed between 2009 and 2020, one main tree each | CC BY 4.0 |
 | [Nationella marktäckedata](https://www.naturvardsverket.se/verktyg-och-tjanster/kartor-och-karttjanster/nationella-marktackedata), NMD2023, Naturvårdsverket, Sweden | outlines of woods by dominant tree, **estimated from satellite images** of 2021 to 2023 | CC0 1.0 |
 | [Carte écoforestière à jour](https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations), Ministère des Ressources naturelles et des Forêts, Québec | outlines of woods south of the 52nd parallel, 2026, species with a fifth of the stand or more; neighbours of the same type and trees joined; seven sheets in the far east left out, as they give no species | CC BY 4.0 |
-| [OpenFreeMap](https://openfreemap.org) | background map | OpenStreetMap, ODbL |
+| [OpenFreeMap](https://openfreemap.org) | background map, in five themes | OpenStreetMap, ODbL |
 
 ### Which source is trusted
 

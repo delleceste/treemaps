@@ -4,10 +4,15 @@
   --native: #17703a; --introduced: #a04a00;
   --panel-h: 46dvh;
 }
+/* app.js sets data-theme when the map's theme is chosen or known. */
 @media (prefers-color-scheme: dark) {
-  :root { --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c; --line: #303030; --hover: #262626; --accent: #84b9f3;
+  :root:not([data-theme=light]) { --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c; --line: #303030; --hover: #262626; --accent: #84b9f3;
     --native: #7fd095; --introduced: #f0ae70; }
 }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark;
+    --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c; --line: #303030; --hover: #262626; --accent: #84b9f3;
+    --native: #7fd095; --introduced: #f0ae70; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; overflow: hidden; }
@@ -29,13 +34,25 @@ header input, header select {
 .search input { width: 100%; }
 .search:has(#genus-close:not([hidden])) input { padding-right: 48px; }
 #genus-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; font-size: 18px; cursor: pointer; }
-#find-me { display: flex; align-items: center; justify-content: center; }
-#find-me svg { width: 20px; height: 20px; fill: none; stroke: #333; stroke-width: 2; }
+#find-me, #theme-open { display: flex; align-items: center; justify-content: center; }
+#find-me svg, #theme-open svg { width: 20px; height: 20px; fill: none; stroke: #333; stroke-width: 2; }
 #map .maplibregl-canvas-container { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
 #hint {
   position: fixed; z-index: 1; top: calc(62px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 130px); margin: 0;
   padding: 8px 14px; border-radius: 18px; background: var(--accent); color: var(--surface); font-size: 14px; text-align: center; box-shadow: 0 1px 6px #0005; pointer-events: none;
 }
+#too-far {
+  position: fixed; z-index: 1; top: calc(62px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 130px);
+  min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); font-size: 14px; cursor: pointer; box-shadow: 0 1px 6px #0005;
+}
+#hint:not([hidden]) ~ #too-far { top: calc(108px + env(safe-area-inset-top)); }
+#themes {
+  position: fixed; z-index: 3; top: calc(70px + env(safe-area-inset-top)); right: 50px; margin: 0; padding: 4px 14px 8px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); box-shadow: 0 2px 10px #0004;
+}
+#themes legend { float: left; width: 100%; padding: 6px 0 2px; font-size: 13px; color: var(--ink-2); }
+#themes label { clear: both; display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
+#themes .sample { width: 18px; height: 18px; border: 1px solid var(--ink-2); border-radius: 4px; background: linear-gradient(135deg, #f2f3f0 50%, #0c0c0c 50%); }
 .tree { font: 14px/1.35 system-ui, sans-serif; }
 .tree header { position: static; display: flex; gap: 10px; }
 .tree .leaf { width: 56px; height: 56px; margin: 0; }
@@ -187,6 +204,9 @@ body:has(#panel.closed) :is(.maplibregl-ctrl-bottom-left, .maplibregl-ctrl-botto
 
 @media (min-width: 800px) {
   #hint { top: 12px; left: calc(50% + 200px); }
+  #too-far { top: 12px; left: calc(50% + 200px); }
+  #hint:not([hidden]) ~ #too-far { top: 58px; }
+  #themes { top: 10px; }
   header { width: 384px; right: auto; }
   #panel, #panel.closed { top: 60px; left: 8px; right: auto; bottom: 8px; width: 384px; height: auto; border-radius: 10px; }
   #panel.closed { bottom: auto; }
