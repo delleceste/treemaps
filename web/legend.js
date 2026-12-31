@@ -37,7 +37,7 @@ export function bindLegend({ $, el, map, lang, context }) {
       const layer = layers.get(id);
       return layer && layer.layout?.visibility !== 'none' && (layer.minzoom ?? 0) <= zoom && zoom < (layer.maxzoom ?? 30);
     };
-    const { mode, source, accent, statusColours, grey, nativeOnly, species = [], nearby,
+    const { mode, source, accent, statusColours, grey, nativeOnly, species = [], nearby, leafColour,
       coverage = { layer: 'record-coverage', sightings: '#257de0', survey: '#ee9b19' } } = context();
     const entries = [], notes = [];
     const key = (symbol, text, colour = neutral) => {
@@ -67,7 +67,8 @@ export function bindLegend({ $, el, map, lang, context }) {
         if (records && source === 'live') notes.push('Observation dots group records within map cells.');
       } else if (mode === 'place' || mode === 'view') {
         if (mode === 'place' && nearby && active('place-line')) entries.push(key('ring', 'Nearby search radius', accent));
-        if (leaves) {
+        if (leaves && leafColour) entries.push(key('leaf', 'Leaf markers for recorded species', leafColour));
+        else if (leaves) {
           entries.push(key('leaf', 'Native', statusColours?.native));
           if (mode === 'view' || !nativeOnly) entries.push(key('leaf', 'Introduced', statusColours?.introduced),
             key('leaf', 'Other or unknown checklist status', grey));
