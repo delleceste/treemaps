@@ -149,7 +149,7 @@ const dense = ['interpolate', ['linear'], ['get', 'size'], 20, 0, 64, 1];
 const drawn = times => ['min', ['*', times, ['get', 'room']], ['+', leafRange[0], ['*', leafRange[1] - leafRange[0], dense]]];
 const drawnSize = ({ size, room, zoom }) => Math.min(room * 2 ** Math.max(0, map.getZoom() - zoom),
   leafRange[0] + (Math.max(20, Math.min(64, size)) - 20) / 44 * (leafRange[1] - leafRange[0]));
-const byZoom = make => ['interpolate', ['exponential', 2], ['zoom'], ...[10, 11, 12, 13, 14, 15, 16, 17].flatMap(z => [z, make(['^', 2, ['-', z, ['get', 'zoom']]])])];
+const byZoom = make => ['interpolate', ['exponential', 2], ['zoom'], ...[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].flatMap(z => [z, make(['^', 2, ['-', z, ['get', 'zoom']]])])];
 // Pictures of several sizes, as one that is scaled down a lot looks ragged. A leaf keeps its picture while it grows. Tiles end at zoom 14, so those
 // leaves grow for longer.
 const leafImage = () => ['step', drawn(['case', ['<', ['get', 'zoom'], 14], 2, 4]), 28, 29, 44, 45, 80, 81, 120];

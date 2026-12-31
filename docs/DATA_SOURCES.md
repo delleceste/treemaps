@@ -10,7 +10,7 @@ them. Keep `data/*.sqlite`. The importers download what they need again by thems
 python -m treemaps.data_sources --fetch    # downloads what is missing, then compares the files with this list
 python -m treemaps.data_sources --fetch finland quebec      # only the files of these maps
 python -m treemaps.build_data              # data/trees.sqlite
-python -m treemaps.import_gbif KEY         # data/records.sqlite, once for each GBIF download below
+python -m treemaps.import_gbif KEY         # data/records.sqlite and data/wide.sqlite, once for each GBIF download below
 python -m treemaps.import_woods            # data/woods.sqlite, about two hours
 ```
 

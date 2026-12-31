@@ -20,7 +20,7 @@ from fastapi.testclient import TestClient
 
 from treemaps import app as service
 from treemaps import areas as areas_of_the_world
-from treemaps import build_data, data_sources, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, licences, mvt, raster_woods, regions, scatter, surveys, woods_sources
+from treemaps import build_data, data_sources, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, licences, mvt, raster_woods, regions, scatter, surveys, wide, woods_sources
 from treemaps import woods as woods_store
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
@@ -267,6 +267,40 @@ def test_leaves_are_drawn_within_their_square(own):
     assert leaf_tile(own, address, 9, 11.0, 44.0) == {}
 
 
+def test_leaves_of_the_wider_zooms_come_from_larger_squares(own, tmp_path, capsys):
+    assert trees(own, radius_km=2)[0]["layers"]["leaves"]["minzoom"] == 10
+    wide.build(tmp_path / "trees.sqlite", tmp_path / "records.sqlite", tmp_path / "wide.sqlite")
+    service.app.state.store = service.Store(tmp_path / "trees.sqlite", tmp_path / "records.sqlite", tmp_path / "wide.sqlite")
+    layer = trees(own, radius_km=2)[0]["layers"]["leaves"]
+    recorded = {}
+    for name, lon, lat in service.app.state.store.rows("SELECT species, lon, lat FROM own.squares"):
+        recorded.setdefault(name, []).append((lon, lat))
+    assert layer["minzoom"] == 5 and leaf_tile(own, layer["tiles"], 4, 11.0, 44.0) == {}
+    for z in range(5, 11):
+        found = leaf_tile(own, layer["tiles"], z, 11.0, 44.0)
+        assert found, z
+        for name, (_, points) in found.items():
+            for lon, y in points:   # in a larger square with a record of the species
+                lat = scatter.degrees(0, y * scatter.TILE, 0)[1]
+                step = 1 if z == 10 else scatter.STEPS[9 - z]
+                square = lambda a, b: (scatter.number(round(a, 2), step), scatter.number(round(b, 2), step))
+                assert square(lon, lat) in {square(*r) for r in recorded[name]}, (z, name)
+    genus = own.get("/api/v1/genera/Quercus/species", params=dict(area="IT")).json()["layers"]["leaves"]
+    assert genus["minzoom"] == 8 and leaf_tile(own, genus["tiles"], 7, 11.0, 44.0) == {} != leaf_tile(own, genus["tiles"], 8, 11.0, 44.0)
+    # A file made from other records is not used.
+    with sqlite3.connect(tmp_path / "wide.sqlite") as db:
+        db.execute("UPDATE made_from SET key = 'older'")
+    db.close()
+    assert service.Store(tmp_path / "trees.sqlite", tmp_path / "records.sqlite", tmp_path / "wide.sqlite").leaves_from() == 10
+    assert "python -m treemaps.wide" in capsys.readouterr().out
+
+
+def test_numbers_of_larger_squares():
+    for step in (1, *scatter.STEPS):
+        assert all(scatter.number(scatter.middle(i, step), step) == i for i in (-9000, -1, 0, 1, 1100, 9000))
+        assert all(scatter.number(k / 100, step) == k // step for k in range(-70, 70))
+
+
 def scattered():
     """A made-up country of 60 x 60 squares: one species everywhere, one in half of them, thirty in a few."""
     rng, rows = random.Random(1), []
@@ -274,7 +308,7 @@ def scattered():
         for j in range(4400, 4460):
             names = ["Everywhere"] + ["Half"] * (rng.random() < 0.5) + [f"Rare {k}" for k in range(30) if rng.random() < 0.03]
             rows += [(name, "IT", i / 100, j / 100) for name in names]
-    return rows, scatter.Scatter(lambda w, s, e, n: [r for r in rows if w <= r[2] <= e and s <= r[3] <= n])
+    return rows, scatter.Scatter(lambda step, w, s, e, n: [r for r in rows if w <= r[2] <= e and s <= r[3] <= n])
 
 
 @pytest.mark.parametrize("z", [10, 11, 13])
@@ -311,7 +345,7 @@ def test_leaves_are_larger_where_denser_and_rare_ones_come_with_zoom():
 
 def test_a_leaf_with_free_space_around_may_grow():
     rows = [("Alone", "IT", 11.3, 44.3), ("Left", "IT", 12.3, 44.3), ("Right", "IT", 12.31, 44.3)]
-    found = scatter.Scatter(lambda w, s, e, n: [r for r in rows if w <= r[2] <= e and s <= r[3] <= n])
+    found = scatter.Scatter(lambda step, w, s, e, n: [r for r in rows if w <= r[2] <= e and s <= r[3] <= n])
     room = {}
     for lon in (11.3, 12.3, 12.31):
         mx, my = build_data.mercator(lon, 44.3)
@@ -320,7 +354,7 @@ def test_a_leaf_with_free_space_around_may_grow():
 
 
 def test_leaves_of_one_genus_cover_their_dots():
-    found = scatter.Scatter(lambda w, s, e, n, *_: [("Quercus ilex", "IT", 11.3, 44.3)])
+    found = scatter.Scatter(lambda step, w, s, e, n, *_: [("Quercus ilex", "IT", 11.3, 44.3)])
     mx, my = build_data.mercator(11.3, 44.3)
     tile = int(mx * 2**12), int(my * 2**12)
     away = lambda what: [math.dist(leaf[:2], (mx * 2**12 - tile[0], my * 2**12 - tile[1])) * 512 for leaf in found.tile(12, *tile, *what)]

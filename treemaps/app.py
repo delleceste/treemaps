@@ -22,7 +22,7 @@ from .common_names import GENUS_NAMES
 from .densest import densest
 from .regions import describe as region_names, region_at, regions
 from .licences import ALWAYS, INVENTORY, OBSERVATIONS, credit, with_terms, wood_credit
-from .store import LEAF_FORMAT, LEAVES_FROM, Store
+from .store import LEAF_FORMAT, Store
 from .woods import LEVELS, Woods
 
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -37,7 +37,7 @@ Lang = Literal["it", "en", "de", "fr", "es"]
 
 @asynccontextmanager
 async def lifespan(app):
-    app.state.store = Store(DATA / "trees.sqlite", DATA / "records.sqlite")
+    app.state.store = Store(DATA / "trees.sqlite", DATA / "records.sqlite", DATA / "wide.sqlite")
     app.state.woods = Woods(DATA / "woods.sqlite")
     app.state.gbif = gbif.Gbif(DATA / "gbif-cache.sqlite")
     yield
@@ -80,7 +80,7 @@ def parse_bbox(text):
 
 def leaf_layer(store, genus=None, area="EUROPE"):
     where = f"genus={genus}&area={area}&" if genus else ""
-    return dict(tiles=f"/api/v1/leaves/{{z}}/{{x}}/{{y}}.mvt?{where}v={LEAF_FORMAT}-{store.version}", source_layer="leaves", minzoom=LEAVES_FROM)
+    return dict(tiles=f"/api/v1/leaves/{{z}}/{{x}}/{{y}}.mvt?{where}v={LEAF_FORMAT}-{store.version}", source_layer="leaves", minzoom=store.leaves_from(genus))
 
 
 def basics(area):
@@ -485,7 +485,8 @@ def leaves_tile(request: Request, z: int, x: int, y: int, genus: str | None = No
     Layer `leaves`, properties `species`, `leaf` (a shape in /leaves.json), `status` and `size`, in pixels where a tile is 512 pixels
     wide: the more of the squares around have the species, the larger. `room` is the size it can be drawn at without touching another
     at this `zoom`.
-    From zoom 10. The point is only somewhere within such a square."""
+    The point is only somewhere within such a square.
+    From zoom 5, or 8 for one genus. Before zoom 10 the squares are of 2 km and more, from wide.sqlite; without that file leaves start at 10."""
     if not (0 <= z <= 14 and 0 <= x < 2**z and 0 <= y < 2**z):
         raise HTTPException(404, "No such tile")
     store = request.app.state.store

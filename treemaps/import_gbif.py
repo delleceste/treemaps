@@ -22,6 +22,7 @@ import zipfile
 
 from pyproj import Transformer
 
+from . import wide
 from .areas import COUNTRIES
 from .build_data import DATA, fetch, mercator
 from .gbif import API, BASIS, LANGUAGES, LICENCES, Gbif, GbifError
@@ -270,6 +271,8 @@ def main():
         print(key, result)
         for dataset in review:
             print(f"  is this a forest inventory? https://www.gbif.org/dataset/{dataset}  (if so, add it to surveys.py and load again)")
+    print("drawing the leaves of the wider zooms", flush=True)
+    wide.main()
     print("fetching common names", flush=True)
     if failed := asyncio.run(add_common_names(DATA / "records.sqlite", store)):
         print(f"  GBIF did not answer for {failed} species; they will be asked again at the next import")

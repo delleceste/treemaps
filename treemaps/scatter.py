@@ -27,6 +27,7 @@ GAP = 3
 SPREAD = 2             # where there is space, leaves keep up to so many times their distance, to have room to grow
 ROOM = 128             # no leaf is drawn larger; at most CELL, for the same reason as APART
 GOLDEN = 2.39996
+STEPS = 2, 4, 8, 16, 32   # squares for the zooms further out than those of 0.01 degrees go, in hundredths of a degree on a side (see wide.py)
 
 
 def pixels(lon, lat, z):
@@ -39,12 +40,22 @@ def degrees(x, y, z):
     return x / n * 360 - 180, math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n))))
 
 
+def middle(index, step):
+    """Degrees of the middle of a square, from its number. Square 1100 of step 1 has its middle at 11.00."""
+    return (index * step + (step - 1) / 2) / 100
+
+
+def number(degrees, step):
+    return round((degrees * 100 - (step - 1) / 2) / step)
+
+
 class Scatter:
-    """`load(west, south, east, north, *what)` gives (species, country, lon, lat) rows, lon and lat being the middle of a 0.01° square.
+    """`load(step, west, south, east, north, *what)` gives (species, country, lon, lat) rows, lon and lat being the middle of a square.
+    `step(z)` is the side of the squares at a zoom, in hundredths of a degree.
     `what`: nothing, or the genus (None for all trees) and the area."""
 
-    def __init__(self, load):
-        self.load = load
+    def __init__(self, load, step=lambda z: 1):
+        self.load, self.step = load, step
         self.cell = lru_cache(maxsize=4000)(self._cell)
         self.rooms = lru_cache(maxsize=4000)(self._rooms)
         self.block = lru_cache(maxsize=200)(self._block)
@@ -54,11 +65,12 @@ class Scatter:
         """{(column, row) of a cell: {species: {(i, j) of a square: country}}} for 4 x 4 cells, read at once."""
         west, north = degrees(bx * 4 * CELL, by * 4 * CELL, z)
         east, south = degrees((bx + 1) * 4 * CELL, (by + 1) * 4 * CELL, z)
-        cells, touched = {}, {}
-        for name, country, lon, lat in self.load(west - 0.005, south - 0.005, east + 0.005, north + 0.005, *what):
-            square = round(lon * 100), round(lat * 100)
+        cells, touched, step = {}, {}, self.step(z)
+        half = step / 200
+        for name, country, lon, lat in self.load(step, west - half, south - half, east + half, north + half, *what):
+            square = number(lon, step), number(lat, step)
             if square not in touched:   # the cells that the square is in, in part at least
-                (x1, y1), (x2, y2) = pixels(lon - 0.005, lat + 0.005, z), pixels(lon + 0.005, lat - 0.005, z)
+                (x1, y1), (x2, y2) = pixels(lon - half, lat + half, z), pixels(lon + half, lat - half, z)
                 touched[square] = [cells.setdefault((cx, cy), {}) for cx in range(int(x1 // CELL), int(x2 // CELL) + 1)
                                    for cy in range(int(y1 // CELL), int(y2 // CELL) + 1) if cx // 4 == bx and cy // 4 == by]
             for cell in touched[square]:
@@ -81,9 +93,10 @@ class Scatter:
         close = [leaf[:3] for leaf in placed if x0 - reach < leaf[0] < x0 + CELL + reach and y0 - reach < leaf[1] < y0 + CELL + reach]
 
         # A square and the window around it, in squares.
-        middle = degrees((cx + 0.5) * CELL, (cy + 0.5) * CELL, z)[1]
-        wide = TILE * 2**z / 36000
-        high = wide / math.cos(math.radians(middle))
+        latitude = degrees((cx + 0.5) * CELL, (cy + 0.5) * CELL, z)[1]
+        step = self.step(z)
+        wide = TILE * 2**z / 36000 * step
+        high = wide / math.cos(math.radians(latitude))
         di, dj = int(AROUND / wide), int(AROUND / high)
         whole = (2 * di + 1) * (2 * dj + 1)
 
@@ -114,7 +127,7 @@ class Scatter:
                 if any((i, j) == square for _, square in same):
                     continue
                 size = max(SMALL, LARGE * math.sqrt(density) * shrink)
-                mx, my = pixels(i / 100, j / 100, z)
+                mx, my = pixels(middle(i, step), middle(j, step), z)
                 found = None
                 for k in range(tries):
                     # A sunflower's spiral fills the square evenly. Each species starts elsewhere on it, or all would stand in rows.

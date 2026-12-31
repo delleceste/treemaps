@@ -12,12 +12,14 @@ from .areas import AREAS, inside
 from .common_names import GENUS_NAMES
 from .leaves import leaf_of
 from .regions import describe
-from .scatter import Scatter
+from .scatter import STEPS, Scatter, middle, number
 
 EXTENT = 4096
 TILE_FORMAT = 3  # raise when the content of the tiles changes
-LEAF_FORMAT = 6  # the same for the leaf tiles
-LEAVES_FROM = 10  # zoom
+LEAF_FORMAT = 7  # the same for the leaf tiles
+LEAVES_FROM = 10  # zoom, for the 1 km squares; from the larger ones of wide.sqlite:
+LEAVES_FROM_WIDE = 5
+GENUS_LEAVES_FROM = 8   # further out they would hide the dots, which show where a genus grows
 CELLS = 256  # points closer than 1/256 of a tile are drawn as one
 
 
@@ -31,18 +33,25 @@ def marks(n):
 
 
 class Store:
-    def __init__(self, path, records=None):
+    def __init__(self, path, records=None, wide=None):
         if not path.exists():
             raise SystemExit(f"{path} is missing. Build it first: python -m treemaps.build_data")
         self.uri = f"file:{path}?mode=ro"
-        self.local = threading.local()
+        self.local, self.wide_uri = threading.local(), None
         self.records_uri = f"file:{records}?mode=ro" if records and records.exists() else None
         # Part of the tile address, so that browsers drop old tiles when the data changes.
         self.by_region = bool(self.records_uri and self.rows("SELECT 1 FROM pragma_table_info('covered', 'own') WHERE name = 'region'"))
+        self.wide_uri = f"file:{wide}?mode=ro" if self.records_uri and wide and wide.exists() else None
+        self.local = threading.local()   # connects again, now with it
+        made_from = "SELECT key, created FROM {}.{} ORDER BY 1"
+        if self.wide_uri and (self.rows("PRAGMA far.user_version") != [(LEAF_FORMAT,)] or self.rows(made_from.format("far", "made_from")) != self.rows(made_from.format("own", "exports"))):
+            print("data/wide.sqlite does not fit the records or the program, so leaves start at zoom 10. Run python -m treemaps.wide", flush=True)
+            self.wide_uri = None
+            self.local = threading.local()
         self.version = f"{TILE_FORMAT}-{int(records.stat().st_mtime)}" if self.records_uri else None
         self.records_tile = lru_cache(maxsize=2000)(self._records_tile)
         self.leaves_tile = lru_cache(maxsize=1000)(self._leaves_tile)
-        self.scatter = Scatter(self._leaf_rows)
+        self.scatter = Scatter(self._leaf_rows, lambda z: 1 if z >= LEAVES_FROM else STEPS[LEAVES_FROM - 1 - z])
         self.status_in = lru_cache(maxsize=50_000)(self._status_in)
         self.resolve = lru_cache(maxsize=20_000)(self._resolve)
         self.mostly_trees = lru_cache(maxsize=5000)(self._mostly_trees)
@@ -52,6 +61,8 @@ class Store:
             self.local.db = sqlite3.connect(self.uri, uri=True, check_same_thread=False)
             if self.records_uri:
                 self.local.db.execute("ATTACH ? AS own", (self.records_uri,))
+            if self.wide_uri:
+                self.local.db.execute("ATTACH ? AS far", (self.wide_uri,))
         return self.local.db.execute(sql, args).fetchall()
 
     def genus(self, name):
@@ -220,8 +231,25 @@ class Store:
         found = self.resolve(name)
         return self.status(found[0], country if country in AREAS else "EUROPE") if found else "unknown"
 
-    def _leaf_rows(self, west, south, east, north, genus, area):
+    def leaves_from(self, genus=None):
+        """The first zoom with leaves."""
+        return LEAVES_FROM if not self.wide_uri else GENUS_LEAVES_FROM if genus else LEAVES_FROM_WIDE
+
+    def _wide_rows(self, step, west, south, east, north, genus, area):
+        """The same from the larger squares."""
+        i0, i1, j0, j1 = number(west, step), number(east, step), number(south, step), number(north, step)
+        rows, args = f"step = ? AND j IN ({marks(j1 - j0 + 1)}) AND i BETWEEN ? AND ?", [step, *range(j0, j1 + 1), i0, i1]
+        if genus:
+            where, more = ("country = ?", [area]) if area != "EUROPE" else (inside(area, f"((i * {step} + {(step - 1) / 2}) / 100.0)"), [])
+            found = self.rows(f"SELECT species, country, i, j FROM far.names CROSS JOIN far.wide ON name = id WHERE genus = ? AND {rows} AND {where}", (genus, *args, *more))
+        else:
+            found = self.rows(f"SELECT species, country, i, j FROM far.wide CROSS JOIN far.names ON id = name WHERE {rows} AND accuracy <= 2000", args)
+        return [(name, country, middle(i, step), middle(j, step)) for name, country, i, j in found if genus or self.is_tree(name)]
+
+    def _leaf_rows(self, step, west, south, east, north, genus, area):
         """(species, country, lon, lat) in a box: of one genus, or of every tree, without those placed vaguely."""
+        if step > 1:
+            return self._wide_rows(step, west, south, east, north, genus, area)
         if genus:
             where, args = self._own_where(genus, area)
             left, top = mercator(west, north)
@@ -234,9 +262,14 @@ class Store:
         return [r for r in rows if self.is_tree(r[0])]
 
     def _leaves_tile(self, z, x, y, genus=None, area="EUROPE"):
-        """Vector tile, layer `leaves`: see scatter. Properties: `species`, `leaf` (its shape in leaves.json), `status`, and in pixels at this `zoom` `size` and `room`."""
-        if z < LEAVES_FROM:
+        if z < self.leaves_from(genus):
             return b""
+        if z < LEAVES_FROM and not genus:
+            return next((data for data, in self.rows("SELECT data FROM far.tiles WHERE z = ? AND x = ? AND y = ?", (z, x, y))), b"")
+        return self.draw_leaves(z, x, y, genus, area)
+
+    def draw_leaves(self, z, x, y, genus=None, area="EUROPE"):
+        """Vector tile, layer `leaves`: see scatter. Properties: `species`, `leaf` (its shape in leaves.json), `status`, and in pixels at this `zoom` `size` and `room`."""
         features = {}
         for px, py, size, room, name, country in self.scatter.tile(z, x, y, genus, area):
             features.setdefault((name, self.status_in(name, country), size, room), []).append((int(px * EXTENT), int(py * EXTENT)))
