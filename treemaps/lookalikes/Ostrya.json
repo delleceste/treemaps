@@ -1,0 +1,204 @@
+{
+  "genus": "Ostrya",
+  "note": "The papery, hop-like fruit clusters set this genus apart at a glance. Its species are very alike: in Europe a wild tree is Ostrya carpinifolia, while in parks even labels are sometimes wrong.",
+  "sources": [
+    {
+      "name": "Trees and Shrubs Online: Ostrya",
+      "url": "https://www.treesandshrubsonline.org/articles/ostrya/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Ostrya carpinifolia",
+      "url": "https://www.treesandshrubsonline.org/articles/ostrya/ostrya-carpinifolia/"
+    },
+    {
+      "name": "O. Schmidt, Zur Dendrologie der Gattung Carpinus (LWF Wissen 12)",
+      "url": "https://lwf.bayern.de/mam/cms04/boden-klima/dateien/w12_zur_dendrologie_der_gattung_carpinus.pdf"
+    },
+    {
+      "name": "Trees and Shrubs Online: Ostrya virginiana",
+      "url": "https://www.treesandshrubsonline.org/articles/ostrya/ostrya-virginiana/"
+    },
+    {
+      "name": "Virginia Tech Dendrology: Ostrya virginiana",
+      "url": "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=62"
+    },
+    {
+      "name": "Trees and Shrubs Online: Ostrya japonica",
+      "url": "https://www.treesandshrubsonline.org/articles/ostrya/ostrya-japonica/"
+    }
+  ],
+  "species": {
+    "Ostrya carpinifolia": {
+      "shape": "Simple, oval, 7-10 cm long, 3-5 cm wide, pointed; base rounded",
+      "edge": "Neat, close, sharp double teeth",
+      "stalk": "Short, about 0.6 cm, downy",
+      "detail": "12-15 pairs of side veins, some forked near the edge; dark, rather matt, with flat hairs above and small tufts in the vein corners below",
+      "fruit": "Hanging, hop-like cluster 4-5 cm of closed whitish papery bags, about 12 mm, each with a nutlet of about 4 mm",
+      "flower": "Male catkins 5-10 cm, in twos or threes, bare at the twig tips all winter",
+      "bark": "Grey-brown, soon cracking into long shallow scales, rugged when old",
+      "other": "Downy twigs, hairs without glands; dry limestone slopes of southern Europe",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Ostrya virginiana": {
+      "shape": "Simple, oval to lance-shaped, 5-10 cm long, 2-5 cm wide",
+      "edge": "Sharp teeth, sometimes double",
+      "stalk": "Short, about 0.6 cm, hairs often tipped with tiny glands",
+      "detail": "12-15 pairs of side veins; hairy below",
+      "fruit": "Hop-like cluster 3-7 cm of papery bags, 10-18 mm, each with a nutlet of about 6 mm",
+      "flower": "Male catkins 2-5 cm, usually in threes, bare all winter",
+      "bark": "Grey to brown, with narrow, very shaggy ridges that rub off easily",
+      "other": "Red-brown twigs, often with dense gland-tipped hairs",
+      "from": [
+        0,
+        3,
+        4
+      ]
+    },
+    "Ostrya japonica": {
+      "shape": "Simple, oval, 4-12 cm long, 2-5 cm wide",
+      "edge": "Uneven double teeth",
+      "stalk": "1-1.5 cm, velvety, hairs often tipped with tiny glands",
+      "detail": "10-15 pairs of side veins, 5-10 mm apart; velvety below, with tufts in the vein corners",
+      "fruit": "Short hop-like cluster, 1.5-2.5 cm, on a velvety stalk of 2-2.5 cm; bags 1-2 cm, nutlet 6-7 mm",
+      "flower": "Male catkins bare all winter",
+      "bark": "Dark grey-brown, soon cracking into long narrow scales",
+      "other": "Twigs velvety at first",
+      "from": [
+        0,
+        5
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Ostrya carpinifolia",
+      "b": "Ostrya virginiana",
+      "differences": [
+        [
+          "shape",
+          "7-10 cm",
+          "often slightly shorter, 5-10 cm"
+        ],
+        [
+          "stalk",
+          "hairs without glands",
+          "hairs often tipped with tiny glands (strong lens)"
+        ],
+        [
+          "fruit",
+          "nutlet about 4 mm",
+          "nutlet about 6 mm"
+        ],
+        [
+          "flower",
+          "male catkins 5-10 cm",
+          "male catkins 2-5 cm"
+        ],
+        [
+          "bark",
+          "broader, coarser scales",
+          "narrow, very shaggy ridges"
+        ]
+      ]
+    },
+    {
+      "a": "Ostrya virginiana",
+      "b": "Ostrya japonica",
+      "differences": [
+        [
+          "stalk",
+          "about 0.6 cm",
+          "1-1.5 cm, velvety"
+        ],
+        [
+          "detail",
+          "hairy below",
+          "velvety below"
+        ],
+        [
+          "fruit",
+          "cluster 3-7 cm",
+          "short cluster, 1.5-2.5 cm"
+        ]
+      ]
+    },
+    {
+      "a": "Ostrya carpinifolia",
+      "b": "Ostrya japonica",
+      "differences": [
+        [
+          "stalk",
+          "about 0.6 cm",
+          "1-1.5 cm, velvety"
+        ],
+        [
+          "detail",
+          "sparsely hairy below; side veins close and parallel",
+          "velvety below; side veins less parallel, 5-10 mm apart"
+        ],
+        [
+          "fruit",
+          "cluster 4-5 cm, nutlet about 4 mm",
+          "cluster 1.5-2.5 cm, nutlet 6-7 mm"
+        ]
+      ]
+    },
+    {
+      "a": "Ostrya virginiana",
+      "b": "Carpinus caroliniana",
+      "differences": [
+        [
+          "fruit",
+          "hop-like cluster of closed papery bags",
+          "loose cluster of uneven three-lobed wings"
+        ],
+        [
+          "flower",
+          "male catkins bare in winter",
+          "male catkins hidden in buds in winter"
+        ],
+        [
+          "bark",
+          "brown, shaggy, scaly",
+          "smooth, grey; fluted trunk"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "stalk",
+        "Leaf stalk 1-1.5 cm, velvety like the underside of the leaf; fruit cluster only 1.5-2.5 cm",
+        [
+          "Ostrya japonica"
+        ]
+      ],
+      [
+        "stalk",
+        "Leaf stalk about 0.6 cm, leaf hairy but not velvety below; fruit cluster mostly 3-7 cm",
+        "2"
+      ]
+    ],
+    "2": [
+      [
+        "fruit",
+        "Nutlet inside the bag about 4 mm; hairs of the leaf stalk without glands (lens)",
+        [
+          "Ostrya carpinifolia"
+        ]
+      ],
+      [
+        "fruit",
+        "Nutlet inside the bag about 6 mm; hairs of the leaf stalk often tipped with tiny glands (lens)",
+        [
+          "Ostrya virginiana"
+        ]
+      ]
+    ]
+  }
+}

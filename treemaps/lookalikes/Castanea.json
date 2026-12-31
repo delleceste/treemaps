@@ -1,0 +1,453 @@
+{
+  "genus": "Castanea",
+  "note": "Hairs below the leaf fade during summer and differ within one tree, so look at several leaves, at the young twigs and at the burs. In orchards many trees are crosses of European and Japanese chestnut, which nobody can name for sure by eye.",
+  "sources": [
+    {
+      "name": "Trees and Shrubs Online: Castanea",
+      "url": "https://www.treesandshrubsonline.org/articles/castanea/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Castanea sativa",
+      "url": "https://www.treesandshrubsonline.org/articles/castanea/castanea-sativa/"
+    },
+    {
+      "name": "G. Aas, Die Esskastanie (LWF Wissen 81)",
+      "url": "https://epub.uni-bayreuth.de/3897/1/2018%20Aas%20Castanea%20sativa.pdf"
+    },
+    {
+      "name": "Trees and Shrubs Online: Castanea crenata",
+      "url": "https://www.treesandshrubsonline.org/articles/castanea/castanea-crenata/"
+    },
+    {
+      "name": "New York Metropolitan Flora: Castanea, with key",
+      "url": "https://nymf.bbg.org/genus/823"
+    },
+    {
+      "name": "Trees and Shrubs Online: Castanea dentata",
+      "url": "https://www.treesandshrubsonline.org/articles/castanea/castanea-dentata/"
+    },
+    {
+      "name": "American Chestnut Foundation: Chestnut species",
+      "url": "https://tacf.org/identification/chestnut-species/"
+    },
+    {
+      "name": "American Chestnut Foundation: Chinese and American chestnuts",
+      "url": "https://acf.org/resources/identification/chinese-american-chestnuts/"
+    },
+    {
+      "name": "University of Vermont: Castanea dentata",
+      "url": "https://www.uvm.edu/~jshane/plant-id/angiosperms/fagaceae/C.dentata.leaves.html"
+    },
+    {
+      "name": "Trees and Shrubs Online: Castanea mollissima",
+      "url": "https://www.treesandshrubsonline.org/articles/castanea/castanea-mollissima/"
+    },
+    {
+      "name": "Virginia Tech Dendrology: Castanea mollissima",
+      "url": "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=23"
+    },
+    {
+      "name": "Trees and Shrubs Online: Castanea pumila",
+      "url": "https://www.treesandshrubsonline.org/articles/castanea/castanea-pumila/"
+    }
+  ],
+  "species": {
+    "Castanea sativa": {
+      "shape": "Simple, long oval to lance-shaped, 10-30 cm long, 5-9 cm wide, pointed; base rounded, slightly heart-shaped or tapered",
+      "edge": "Large coarse teeth, one at the end of each side vein, each drawn out to a bristle-like point, with shallow bays between",
+      "stalk": "1-2.5 cm",
+      "detail": "Tough; parallel unbranched side veins; soft felt below when young, often soon lost",
+      "fruit": "Very prickly round bur, usually 5-7 cm, opening in 4 parts, with mostly 3 shiny brown nuts of 2-3 cm",
+      "flower": "Pale yellow, in stiff catkins 10-25 cm long, May-June, after the leaves; heavy smell",
+      "bark": "Smooth and olive-brown at first; old trunks grey-brown with deep long furrows, often twisted round the trunk",
+      "other": "Sturdy, hairless, slightly angled twigs with pale dots; huge old trunks",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Castanea crenata": {
+      "shape": "Simple, long and narrow, 7.5-18 cm long, 3-5 cm wide, pointed; base rounded or heart-shaped",
+      "edge": "Small teeth, little more than bristle-like points",
+      "stalk": "About 1.2 cm, downy",
+      "detail": "Close grey down below, with tiny scale-like glands under a lens",
+      "fruit": "Prickly bur with 2-3 nuts like those of the sweet chestnut; often smaller in wild trees, large in orchard varieties",
+      "flower": "Pale yellow, in erect catkins, after the leaves",
+      "bark": null,
+      "other": "Usually a small tree; young twigs very downy or only scaly",
+      "from": [
+        0,
+        3,
+        4
+      ]
+    },
+    "Castanea dentata": {
+      "shape": "Simple, narrow, 13-23 cm long, only about 5 cm wide, tapering evenly into both tip and stalk",
+      "edge": "Large coarse teeth, tipped with a bristle that curves inwards like a breaking wave",
+      "stalk": "About 1.2 cm",
+      "detail": "Dull green; hairless on both sides, never felted below",
+      "fruit": "Bur with dense, slender, branched spines, opening in 4 parts, with 1-3 nuts smaller than those of the sweet chestnut",
+      "flower": "Pale yellow, in catkins 15-20 cm long",
+      "bark": null,
+      "other": "Smooth reddish twigs; pointed buds standing away from the twig. Rare: chestnut blight kills it",
+      "from": [
+        5,
+        6,
+        7,
+        4,
+        8
+      ]
+    },
+    "Castanea coudercii": {
+      "shape": "Simple, long oval to lance-shaped, between its two parents",
+      "edge": "Toothed with bristle-like points; between the coarse teeth of the sweet chestnut and the small ones of the Japanese",
+      "stalk": null,
+      "detail": "No sure mark: a planted cross of Castanea crenata and Castanea sativa",
+      "fruit": "Prickly bur, often with large nuts, as it is grown for them",
+      "flower": null,
+      "bark": null,
+      "other": "Found in orchards, or grown wild from them",
+      "from": []
+    },
+    "Castanea mollissima": {
+      "shape": "Simple, oblong to oval, 13-20 cm long, 5-9 cm wide, with a short slender tip; base mostly rounded or heart-shaped",
+      "edge": "Coarse triangular or bristle-like teeth, less marked than in the American chestnut",
+      "stalk": "Short, 0.6-1.2 cm, usually hairy",
+      "detail": "Shiny above; paler below, from almost hairless to whitish-felted even on the same tree; no scale-like glands",
+      "fruit": "Bur 5-7.5 cm with short stout spines and soft down, opening in 4 parts, with 2-3 nuts of 2.5-3 cm",
+      "flower": "Whitish, in catkins 10-13 cm long, strong scent",
+      "bark": "Grey-brown to brown, furrowed",
+      "other": "Young twigs hairy, with large pale dots; rounded hairy buds. A low, broad tree",
+      "from": [
+        9,
+        10,
+        6,
+        4
+      ]
+    },
+    "Castanea pumila": {
+      "shape": "Simple, oblong to oval, 7.5-13 cm long, 2.5-5 cm wide, pointed; base wedge-shaped or rounded",
+      "edge": "Coarse teeth",
+      "stalk": null,
+      "detail": "Close greyish-white felt below that stays all summer; dark green and soon hairless above",
+      "fruit": "Small bur, about 4 cm, opening in 2 parts, with a single egg-shaped nut of 2-2.5 cm",
+      "flower": "Catkins of 10 cm or more",
+      "bark": null,
+      "other": "Shrub spreading by runners, or a small tree; twigs with short hairs through the winter",
+      "from": [
+        11,
+        6,
+        4
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Castanea sativa",
+      "b": "Aesculus hippocastanum",
+      "differences": [
+        [
+          "shape",
+          "one long narrow blade, 10-30 cm",
+          "5-7 leaflets spread like the fingers of a hand"
+        ],
+        [
+          "edge",
+          "coarse, bristle-tipped teeth, one per side vein",
+          "small uneven teeth, several per side vein"
+        ],
+        [
+          "stalk",
+          "short, 1-2.5 cm",
+          "long, the leaflets themselves without stalks"
+        ],
+        [
+          "detail",
+          "leaves set singly along the twig",
+          "leaves in opposite pairs"
+        ],
+        [
+          "fruit",
+          "bur with dense needle-like spines, mostly 3 nuts pointed at the tip",
+          "green husk with few stout spines, 1-2 round nuts without a point"
+        ],
+        [
+          "flower",
+          "long yellowish catkins, May-June",
+          "upright white candles, spring"
+        ],
+        [
+          "bark",
+          "long deep furrows, often in a spiral",
+          "breaks into scales and plates"
+        ]
+      ]
+    },
+    {
+      "a": "Castanea sativa",
+      "b": "Castanea coudercii",
+      "differences": [
+        [
+          "edge",
+          "large coarse teeth",
+          "teeth often smaller, down to mere bristle-like points"
+        ],
+        [
+          "fruit",
+          "nuts 2-3 cm in wild trees",
+          "often large nuts, grown in orchards; overlaps with the sweet chestnut"
+        ],
+        [
+          "place",
+          "woods and old orchards, often huge old trunks",
+          "orchards planted in recent decades"
+        ]
+      ]
+    },
+    {
+      "a": "Castanea sativa",
+      "b": "Castanea crenata",
+      "differences": [
+        [
+          "shape",
+          "10-30 cm long, 5-9 cm wide",
+          "smaller and narrower, 7.5-18 cm long, 3-5 cm wide"
+        ],
+        [
+          "edge",
+          "large coarse teeth with bays between",
+          "small teeth, little more than bristle-like points"
+        ],
+        [
+          "stalk",
+          "1-2.5 cm",
+          "about 1.2 cm, downy"
+        ],
+        [
+          "detail",
+          "felt below often soon lost",
+          "close grey down below"
+        ],
+        [
+          "habit",
+          "can become a huge tree",
+          "usually a small tree"
+        ]
+      ]
+    },
+    {
+      "a": "Castanea sativa",
+      "b": "Castanea mollissima",
+      "differences": [
+        [
+          "shape",
+          "up to 30 cm long, tapering to the point",
+          "up to 20 cm, broader for its length, short slender tip"
+        ],
+        [
+          "stalk",
+          "1-2.5 cm",
+          "0.6-1.2 cm, hairy"
+        ],
+        [
+          "fruit",
+          "bur with long dense needles",
+          "bur with short stout spines and down between them"
+        ],
+        [
+          "twig",
+          "almost hairless",
+          "long hairs or velvety down"
+        ]
+      ]
+    },
+    {
+      "a": "Castanea sativa",
+      "b": "Castanea dentata",
+      "differences": [
+        [
+          "shape",
+          "base mostly rounded or slightly heart-shaped; 5-9 cm wide",
+          "tapers evenly into the stalk; only about 5 cm wide"
+        ],
+        [
+          "detail",
+          "soft felt below, at least when young",
+          "hairless on both sides from the start"
+        ],
+        [
+          "fruit",
+          "nuts 2-3 cm",
+          "smaller nuts"
+        ]
+      ]
+    },
+    {
+      "a": "Castanea sativa",
+      "b": "Quercus castaneifolia",
+      "differences": [
+        [
+          "shape",
+          "10-30 cm long, thinly tapering",
+          "mostly 7-20 cm long"
+        ],
+        [
+          "edge",
+          "many coarse teeth a side, each ending in a bristle",
+          "8-12 large, regular teeth a side with a short point"
+        ],
+        [
+          "fruit",
+          "prickly bur with shiny nuts",
+          "acorn in a shaggy cup"
+        ],
+        [
+          "bark",
+          "long furrows, often in a spiral",
+          "dark, deeply cracked, slightly corky"
+        ],
+        [
+          "bud",
+          "few scales, no threads around the bud",
+          "thread-like stipules stay around the buds"
+        ]
+      ]
+    },
+    {
+      "a": "Castanea dentata",
+      "b": "Castanea mollissima",
+      "differences": [
+        [
+          "shape",
+          "narrow, tapering into the stalk",
+          "broader, base rounded or heart-shaped"
+        ],
+        [
+          "edge",
+          "big teeth with hooked, incurved tips",
+          "smaller triangular teeth"
+        ],
+        [
+          "detail",
+          "dull green, hairless below",
+          "shiny above, often downy below"
+        ],
+        [
+          "fruit",
+          "dense, long, slender spines; small nuts",
+          "shorter, stout spines; large nuts"
+        ],
+        [
+          "twig",
+          "smooth, reddish; pointed buds standing off",
+          "hairy, large pale dots; rounded hairy buds"
+        ]
+      ]
+    },
+    {
+      "a": "Castanea crenata",
+      "b": "Castanea coudercii",
+      "differences": [
+        [
+          "edge",
+          "small teeth, little more than bristles",
+          "teeth between small and coarse"
+        ],
+        [
+          "detail",
+          "close grey down below",
+          "down varies from tree to tree"
+        ]
+      ]
+    },
+    {
+      "a": "Castanea dentata",
+      "b": "Castanea pumila",
+      "differences": [
+        [
+          "shape",
+          "13-23 cm long",
+          "7.5-13 cm long"
+        ],
+        [
+          "detail",
+          "hairless and green below",
+          "close greyish-white felt below"
+        ],
+        [
+          "fruit",
+          "1-3 nuts, bur opening in 4 parts",
+          "a single egg-shaped nut, bur opening in 2 parts"
+        ],
+        [
+          "habit",
+          "tree, or stump shoots after blight",
+          "shrub or small tree with runners"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "shape",
+        "Leaf only about 5 cm wide but 13-23 cm long, tapering evenly into the stalk; hairless on both sides even when young",
+        [
+          "Castanea dentata"
+        ]
+      ],
+      [
+        "shape",
+        "Leaf rounded or slightly heart-shaped at the base, or, if tapered there, wider than 5 cm or downy below",
+        "2"
+      ]
+    ],
+    "2": [
+      [
+        "edge",
+        "Teeth small, little more than bristle-like points; leaf 3-5 cm wide",
+        [
+          "Castanea crenata",
+          "Castanea coudercii"
+        ]
+      ],
+      [
+        "edge",
+        "Teeth large, coarse and triangular, with bays between",
+        "3"
+      ]
+    ],
+    "3": [
+      [
+        "detail",
+        "Leaf at most 13 cm long, with a close greyish-white felt below all summer; a single nut in each small bur",
+        [
+          "Castanea pumila"
+        ]
+      ],
+      [
+        "detail",
+        "Leaf mostly longer than 13 cm, green below or with varying down; usually 2-3 nuts in a bur",
+        "4"
+      ]
+    ],
+    "4": [
+      [
+        "stalk",
+        "Leaf stalk only 0.6-1.2 cm, hairy like the young twig; bur with short stout spines",
+        [
+          "Castanea mollissima"
+        ]
+      ],
+      [
+        "stalk",
+        "Leaf stalk mostly 1-2.5 cm, young twig almost hairless; bur with long dense needles",
+        [
+          "Castanea sativa",
+          "Castanea coudercii"
+        ]
+      ]
+    ]
+  }
+}

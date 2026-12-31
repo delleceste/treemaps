@@ -1,0 +1,330 @@
+{
+  "genus": "Corylus",
+  "note": "Look at the leafy husk around the nut. Corylus maxima is known only from old nut varieties, and many of these are crosses with the common hazel, so a bush with a middling husk cannot be named for sure.",
+  "sources": [
+    {
+      "name": "Trees and Shrubs Online: Corylus avellana",
+      "url": "https://www.treesandshrubsonline.org/articles/corylus/corylus-avellana/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Corylus maxima",
+      "url": "https://www.treesandshrubsonline.org/articles/corylus/corylus-maxima/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Corylus colurna",
+      "url": "https://www.treesandshrubsonline.org/articles/corylus/corylus-colurna/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Corylus × colurnoides",
+      "url": "https://www.treesandshrubsonline.org/articles/corylus/corylus-x-colurnoides/"
+    }
+  ],
+  "species": {
+    "Corylus avellana": {
+      "shape": "Simple, almost round to broadest above the middle, 5-12 cm long, 4-12 cm wide, with a short sudden tip; base rounded or narrowly heart-shaped",
+      "edge": "Coarse, uneven double teeth, sometimes like small lobes",
+      "stalk": "Short, 0.6-1.2 cm, with stiff gland-tipped hairs",
+      "detail": "Soft, finely downy on both sides",
+      "fruit": "Nuts in groups of 2-4, up to about 1.8 cm; husk open, hardly longer than the nut, with uneven lobes",
+      "flower": "Hanging yellow male catkins up to 8 cm, January-March, long before the leaves",
+      "bark": "Pale shiny brown, rather smooth, sometimes with thin papery curls",
+      "other": "Bush with many stems from the base; twigs with stiff gland-tipped hairs",
+      "from": [
+        0
+      ]
+    },
+    "Corylus maxima": {
+      "shape": "Simple, like the common hazel, perhaps larger",
+      "edge": "Coarse double teeth, as in the common hazel",
+      "stalk": null,
+      "detail": "Red-purple leaves in the common garden form",
+      "fruit": "Husk much longer than the nut, deeply lobed or drawn out into a loose tube, and falling with it",
+      "flower": "Hanging male catkins in late winter",
+      "bark": "Dull grey",
+      "other": "Vigorous many-stemmed bush, a garden and orchard plant",
+      "from": [
+        1
+      ]
+    },
+    "Corylus colurna": {
+      "shape": "Simple, oval or broadest above the middle, 6-15 cm long, 5-12 cm wide, with a short sudden tip; base deeply heart-shaped",
+      "edge": "Coarse double teeth, not sharp, sometimes like small lobes",
+      "stalk": "1.2-2.5 cm, soon hairless",
+      "detail": "Soon hairless above; hairs along the veins below",
+      "fruit": "Dense bunches of thick-shelled nuts 1.2-1.6 cm, in a sticky-haired husk up to 4 cm wide, cut into many narrow jagged fringes",
+      "flower": "Hanging male catkins in late winter",
+      "bark": "Pale grey, corky, breaking early into small plates, later deeply furrowed",
+      "other": "A real tree with one straight trunk, up to 25 m, common along streets; twigs pale yellowish grey",
+      "from": [
+        2
+      ]
+    },
+    "Corylus × colurnoides": {
+      "shape": "Simple, often like the common hazel, or between its two parents",
+      "edge": "Coarse double teeth",
+      "stalk": null,
+      "detail": "No sure mark: a cross of Corylus avellana and Corylus colurna",
+      "fruit": "Husk spreading and deeply cut, more like that of the Turkish hazel; nuts larger than in that tree",
+      "flower": null,
+      "bark": "Pale brown, quite closely cracked",
+      "other": "Tree up to about 18 m, often with several trunks that are seldom straight",
+      "from": [
+        3
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Corylus avellana",
+      "b": "Ulmus glabra",
+      "differences": [
+        [
+          "shape",
+          "almost round, one short tip, base even",
+          "longer, often with three points at the tip; base very lopsided"
+        ],
+        [
+          "stalk",
+          "0.6-1.2 cm, clearly visible, sticky hairs",
+          "2-7 mm, mostly hidden by the rounded lobe of the leaf base"
+        ],
+        [
+          "detail",
+          "soft, downy",
+          "rough as sandpaper above"
+        ],
+        [
+          "fruit",
+          "nuts in a leafy husk",
+          "flat papery discs, 1.5-2.5 cm, in spring"
+        ],
+        [
+          "flower",
+          "long yellow catkins in winter",
+          "small reddish tufts in early spring"
+        ],
+        [
+          "bark",
+          "shiny pale brown, thin",
+          "grey, smooth, then ridged"
+        ]
+      ]
+    },
+    {
+      "a": "Corylus avellana",
+      "b": "Corylus maxima",
+      "differences": [
+        [
+          "fruit",
+          "husk about as long as the nut, open",
+          "husk much longer than the nut, often narrowed into a tube"
+        ],
+        [
+          "bark",
+          "pale shiny brown",
+          "dull grey"
+        ],
+        [
+          "place",
+          "woods and hedges",
+          "gardens and orchards"
+        ]
+      ]
+    },
+    {
+      "a": "Corylus avellana",
+      "b": "Corylus colurna",
+      "differences": [
+        [
+          "stalk",
+          "0.6-1.2 cm, with sticky hairs",
+          "1.2-2.5 cm, soon hairless"
+        ],
+        [
+          "detail",
+          "softly downy above",
+          "soon hairless above; base deeply heart-shaped"
+        ],
+        [
+          "fruit",
+          "open husk with a few broad lobes",
+          "sticky husk cut into many narrow fringes, in dense bunches"
+        ],
+        [
+          "bark",
+          "smooth, shiny pale brown",
+          "pale grey, corky, in small plates"
+        ],
+        [
+          "habit",
+          "bush with many stems",
+          "tree with one straight trunk"
+        ]
+      ]
+    },
+    {
+      "a": "Corylus colurna",
+      "b": "Corylus × colurnoides",
+      "differences": [
+        [
+          "shape",
+          "base deeply heart-shaped",
+          "often more like the common hazel"
+        ],
+        [
+          "bark",
+          "pale grey, corky plates",
+          "pale brown, closely cracked"
+        ],
+        [
+          "habit",
+          "one straight trunk",
+          "often several trunks, seldom straight"
+        ]
+      ]
+    },
+    {
+      "a": "Corylus avellana",
+      "b": "Tilia platyphyllos",
+      "differences": [
+        [
+          "shape",
+          "base even or nearly so, narrow notch",
+          "base heart-shaped, slightly lopsided"
+        ],
+        [
+          "edge",
+          "coarse double teeth of uneven size",
+          "fine, even, single teeth"
+        ],
+        [
+          "stalk",
+          "0.6-1.2 cm",
+          "2-5 cm"
+        ],
+        [
+          "fruit",
+          "nuts in a leafy husk",
+          "small round nutlets hanging from a long papery wing"
+        ],
+        [
+          "habit",
+          "bush with many stems",
+          "large tree"
+        ]
+      ]
+    },
+    {
+      "a": "Corylus avellana",
+      "b": "Alnus incana",
+      "differences": [
+        [
+          "shape",
+          "almost round, broadest above the middle",
+          "oval, clearly pointed"
+        ],
+        [
+          "stalk",
+          "0.6-1.2 cm, sticky hairs",
+          "1-3 cm"
+        ],
+        [
+          "detail",
+          "green on both sides",
+          "grey and downy below"
+        ],
+        [
+          "fruit",
+          "nuts in a leafy husk",
+          "small woody cones that stay all winter"
+        ],
+        [
+          "bark",
+          "shiny pale brown",
+          "smooth, grey"
+        ]
+      ]
+    },
+    {
+      "a": "Corylus avellana",
+      "b": "Corylus × colurnoides",
+      "differences": [
+        [
+          "fruit",
+          "husk with a few broad lobes",
+          "husk deeply cut and spreading"
+        ],
+        [
+          "bark",
+          "rather smooth",
+          "closely cracked"
+        ],
+        [
+          "habit",
+          "bush",
+          "tree up to 18 m"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "stalk",
+        "Leaf stalk 1.2-2.5 cm, soon hairless; leaf base deeply heart-shaped",
+        "2"
+      ],
+      [
+        "stalk",
+        "Leaf stalk mostly 0.6-1.2 cm, with stiff gland-tipped hairs",
+        "3"
+      ]
+    ],
+    "2": [
+      [
+        "bark",
+        "Bark pale grey, corky, broken into small plates; one straight trunk",
+        [
+          "Corylus colurna"
+        ]
+      ],
+      [
+        "bark",
+        "Bark pale brown, closely cracked; often several crooked trunks",
+        [
+          "Corylus × colurnoides"
+        ]
+      ]
+    ],
+    "3": [
+      [
+        "fruit",
+        "Husk cut deeply into spreading, narrow, jagged lobes; a tree with cracked bark",
+        [
+          "Corylus × colurnoides"
+        ]
+      ],
+      [
+        "fruit",
+        "Husk with broader lobes, or drawn out into a tube; a bush with rather smooth bark",
+        "4"
+      ]
+    ],
+    "4": [
+      [
+        "fruit",
+        "Husk about as long as the nut, open",
+        [
+          "Corylus avellana"
+        ]
+      ],
+      [
+        "fruit",
+        "Husk much longer than the nut, often narrowed into a tube beyond it",
+        [
+          "Corylus maxima"
+        ]
+      ]
+    ]
+  }
+}

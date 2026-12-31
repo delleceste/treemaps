@@ -1,0 +1,454 @@
+{
+  "genus": "Celtis",
+  "note": "Three strong veins from the leaf base and round, long-stalked fruits show the genus. Celtis caucasica is so close to Celtis australis that some floras make it a form of it. Records of Celtis iguanaea in Europe are surprising: it is a thorny climber from tropical America.",
+  "sources": [
+    {
+      "name": "Trees and Shrubs Online: Celtis",
+      "url": "https://www.treesandshrubsonline.org/articles/celtis/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Celtis australis",
+      "url": "https://www.treesandshrubsonline.org/articles/celtis/celtis-australis/"
+    },
+    {
+      "name": "Flora Europaea 1: Celtis, key",
+      "url": "https://treatment.plazi.org/id/1213417EFFB1FFB3C74DF39C40B5C753"
+    },
+    {
+      "name": "Trees and Shrubs Online: Celtis occidentalis",
+      "url": "https://www.treesandshrubsonline.org/articles/celtis/celtis-occidentalis/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Celtis glabrata",
+      "url": "https://www.treesandshrubsonline.org/articles/celtis/celtis-glabrata/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Celtis caucasica",
+      "url": "https://www.treesandshrubsonline.org/articles/celtis/celtis-caucasica/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Celtis sinensis",
+      "url": "https://www.treesandshrubsonline.org/articles/celtis/celtis-sinensis/"
+    },
+    {
+      "name": "Smithsonian: Climbing plants in the Neotropics, Cannabaceae",
+      "url": "https://naturalhistory.si.edu/sites/default/files/media/file/cannabaceae.pdf"
+    },
+    {
+      "name": "Flora of Kaxil Kiuic: Celtis iguanaea",
+      "url": "https://chalk.richmond.edu/flora-kaxil-kiuic/c/celtis_iguanea.html"
+    },
+    {
+      "name": "Trees and Shrubs Online: Celtis jessoensis",
+      "url": "https://www.treesandshrubsonline.org/articles/celtis/celtis-jessoensis/"
+    }
+  ],
+  "species": {
+    "Celtis australis": {
+      "shape": "Simple, lance-shaped to narrowly oval, 5-13 cm long, 1.6-4 cm wide, with a long, often tail-like tip",
+      "edge": "Sharp, coarse teeth",
+      "stalk": "0.6-1.3 cm, downy",
+      "detail": "Three main veins from a lopsided, wedge-shaped to rounded base; rough above, soft grey-green down below",
+      "fruit": "Round, about 1 cm, on a slender stalk of about 2.5 cm; reddish, then dark brown; stone strongly netted",
+      "flower": "Small, greenish, with the young leaves",
+      "bark": "Grey and smooth, like a beech",
+      "other": "Hairy young twigs; rounded crown; common street tree in the south",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Celtis occidentalis": {
+      "shape": "Simple, oval, 5-11.5 cm long, up to 15 cm or more on strong trees, often broad, long-pointed; base rounded or heart-shaped",
+      "edge": "Sharp teeth",
+      "stalk": null,
+      "detail": "Three main veins from the base; smooth or rough above; hairs below only on the veins",
+      "fruit": "Round, about 8 mm, on a stalk of 0.8-1.7 cm; yellowish or reddish, then dark purple",
+      "flower": "Small, greenish, in spring",
+      "bark": "Grey, rough, with warty, corky lumps and ridges",
+      "other": "The hackberry mostly planted in central Europe",
+      "from": [
+        0,
+        3
+      ]
+    },
+    "Celtis glabrata": {
+      "shape": "Simple, oval, small, 2.5-6.5 cm long, 1.6-3.5 cm wide, pointed",
+      "edge": "Large, inward-curved teeth almost all round",
+      "stalk": null,
+      "detail": "Very lopsided base; hairless even when young, but rough above from tiny warts",
+      "fruit": "Round, only about 4 mm, reddish brown, on a stalk of 1.2-2.5 cm; stone weakly netted",
+      "flower": "Small, greenish, with the young leaves",
+      "bark": null,
+      "other": "Small tree or bush",
+      "from": [
+        0,
+        4,
+        2
+      ]
+    },
+    "Celtis caucasica": {
+      "shape": "Simple, lopsidedly oval, 6-10 cm long, shorter and broader than in Celtis australis, with a slender, often sudden point; base broadly wedge-shaped",
+      "edge": "Sharp, coarse teeth",
+      "stalk": "0.6-1.3 cm, downy",
+      "detail": "Three main veins; slightly rough above; down below mostly lost except on the veins",
+      "fruit": "Round, about 8 mm, yellow, on a slender stalk of about 2.5 cm; stone weakly netted",
+      "flower": "Small, greenish, with the young leaves",
+      "bark": "Greyish; smooth, not scaling",
+      "other": "Downy young twigs",
+      "from": [
+        0,
+        5,
+        2
+      ]
+    },
+    "Celtis tournefortii": {
+      "shape": "Simple, oval",
+      "edge": "Broad, blunt teeth, or rounded scallops",
+      "stalk": null,
+      "detail": "Bluish or grey-green above, downy below at least when young",
+      "fruit": "Stone inside the fruit with four ridges",
+      "flower": "Small, greenish, with the young leaves",
+      "bark": "Smooth, not scaling",
+      "other": "Bush or small tree up to about 6 m; Sicily, Balkans, Crimea, Asia Minor",
+      "from": [
+        4,
+        2
+      ]
+    },
+    "Celtis sinensis": {
+      "shape": "Simple, oval, 3-10 cm long, 3.5-6 cm wide, pointed",
+      "edge": "Almost smooth, or with low blunt teeth",
+      "stalk": "0.3-1 cm, grooved, downy above",
+      "detail": "Three main veins; 3-4 pairs of side veins; hairs below only on the veins or in tufts",
+      "fruit": "Round, 5-8 mm, green, then red to black, on a stout downy stalk of 0.4-1 cm",
+      "flower": "Small, in dense clusters, March-April",
+      "bark": "Grey",
+      "from": [
+        0,
+        6
+      ]
+    },
+    "Celtis iguanaea": {
+      "shape": "Simple, oval to oblong, 4-15 cm long, 2.5-8.7 cm wide, short-pointed or blunt",
+      "edge": "Smooth, or toothed",
+      "stalk": "0.2-1.5 cm, grooved",
+      "detail": "Three main veins from the base; dull, yellowish green",
+      "fruit": "Fleshy, oval to round, 6-14 mm, yellow or orange",
+      "flower": "Greenish yellow, in small clusters in the leaf corners",
+      "bark": "Smooth, greyish, with many pores",
+      "other": "Sprawling or climbing bush with thorns, often in pairs, at the leaf corners; from tropical America",
+      "from": [
+        7,
+        8
+      ]
+    },
+    "Celtis jessoensis": {
+      "shape": "Simple, oval, 6-10 cm long, 3-5 cm wide, long-pointed",
+      "edge": "Sharp teeth, often missing near the stalk",
+      "stalk": "0.2-0.7 cm, grooved, slightly downy",
+      "detail": "Hairless above; bluish or pale green below, hairs only on the veins; 4-6 pairs of side veins",
+      "fruit": "Single, oval to round, about 1.1-1.4 cm, on a stalk up to 2 cm; described as orange-yellow",
+      "flower": "Small, in dense clusters",
+      "bark": null,
+      "other": "Reddish to blackish brown twigs with clear pale pores",
+      "from": [
+        0,
+        9
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Celtis australis",
+      "b": "Celtis occidentalis",
+      "differences": [
+        [
+          "shape",
+          "narrow, long tail-like tip",
+          "broader, rounded or heart-shaped base"
+        ],
+        [
+          "detail",
+          "soft down all over the underside",
+          "hairs below only on the veins"
+        ],
+        [
+          "fruit",
+          "about 1 cm, on a stalk of about 2.5 cm",
+          "about 8 mm, on a stalk of 0.8-1.7 cm"
+        ],
+        [
+          "bark",
+          "smooth and grey",
+          "rough, with warty, corky lumps"
+        ]
+      ]
+    },
+    {
+      "a": "Celtis australis",
+      "b": "Celtis caucasica",
+      "differences": [
+        [
+          "shape",
+          "longer, narrower, tail-like tip",
+          "shorter, broader, base wedge-shaped"
+        ],
+        [
+          "detail",
+          "soft down stays below",
+          "down below mostly lost except on the veins"
+        ],
+        [
+          "fruit",
+          "reddish, then dark brown; stone strongly netted",
+          "yellow; stone weakly netted"
+        ]
+      ]
+    },
+    {
+      "a": "Celtis australis",
+      "b": "Ulmus glabra",
+      "differences": [
+        [
+          "shape",
+          "lance-shaped, one long tip",
+          "broad, widest above the middle, sometimes three points"
+        ],
+        [
+          "edge",
+          "simple teeth",
+          "double teeth"
+        ],
+        [
+          "stalk",
+          "6-13 mm, visible",
+          "2-7 mm, mostly hidden by the leaf base"
+        ],
+        [
+          "detail",
+          "three strong veins from the base",
+          "many equal side veins, like a feather"
+        ],
+        [
+          "fruit",
+          "round fruit about 1 cm, dark in autumn",
+          "flat winged discs in spring"
+        ],
+        [
+          "bark",
+          "smooth and grey also when old",
+          "ridged when old"
+        ]
+      ]
+    },
+    {
+      "a": "Celtis tournefortii",
+      "b": "Celtis glabrata",
+      "differences": [
+        [
+          "edge",
+          "broad, blunt teeth",
+          "large, inward-curved teeth"
+        ],
+        [
+          "detail",
+          "downy below, at least when young",
+          "hairless even when young, rough with tiny warts above"
+        ],
+        [
+          "fruit",
+          "stone with four ridges",
+          "about 4 mm; stone weakly netted"
+        ]
+      ]
+    },
+    {
+      "a": "Celtis australis",
+      "b": "Celtis tournefortii",
+      "differences": [
+        [
+          "edge",
+          "sharp teeth",
+          "broad, blunt teeth"
+        ],
+        [
+          "detail",
+          "dark green and rough above",
+          "bluish or grey-green above"
+        ],
+        [
+          "fruit",
+          "stone netted",
+          "stone with four ridges"
+        ],
+        [
+          "habit",
+          "tree with a clear trunk",
+          "bush or small tree"
+        ]
+      ]
+    },
+    {
+      "a": "Celtis occidentalis",
+      "b": "Celtis sinensis",
+      "differences": [
+        [
+          "edge",
+          "sharp teeth",
+          "almost smooth, or low blunt teeth"
+        ],
+        [
+          "fruit",
+          "dark purple, slender stalk of 0.8-1.7 cm",
+          "red to black, stout stalk of 0.4-1 cm"
+        ],
+        [
+          "bark",
+          "rough, with warty lumps",
+          "grey, without warty lumps"
+        ]
+      ]
+    },
+    {
+      "a": "Celtis occidentalis",
+      "b": "Celtis jessoensis",
+      "differences": [
+        [
+          "detail",
+          "green below; often rough above",
+          "bluish or pale green below; smooth above"
+        ],
+        [
+          "fruit",
+          "about 8 mm",
+          "about 1.1-1.4 cm"
+        ]
+      ]
+    },
+    {
+      "a": "Celtis occidentalis",
+      "b": "Morus alba",
+      "differences": [
+        [
+          "shape",
+          "never lobed",
+          "often some leaves lobed"
+        ],
+        [
+          "detail",
+          "often rough above; no milky sap",
+          "mostly smooth and shiny above; milky sap in the leaf stalk"
+        ],
+        [
+          "fruit",
+          "single, round, on a stalk",
+          "like a small blackberry"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "edge",
+        "Leaf edge smooth, or with low blunt teeth mostly near the tip",
+        "2"
+      ],
+      [
+        "edge",
+        "Leaf with clear teeth along most of the edge",
+        "3"
+      ]
+    ],
+    "2": [
+      [
+        "twig",
+        "Thorns, often in pairs, at the leaf corners; a sprawling or climbing bush",
+        [
+          "Celtis iguanaea"
+        ]
+      ],
+      [
+        "twig",
+        "No thorns; a tree",
+        [
+          "Celtis sinensis"
+        ]
+      ]
+    ],
+    "3": [
+      [
+        "edge",
+        "Teeth broad and blunt; leaf bluish or grey-green above",
+        [
+          "Celtis tournefortii"
+        ]
+      ],
+      [
+        "edge",
+        "Teeth pointed; leaf green above",
+        "4"
+      ]
+    ],
+    "4": [
+      [
+        "detail",
+        "Leaf only 2.5-6.5 cm, hairless even when young, very lopsided at the base, with large inward-curved teeth",
+        [
+          "Celtis glabrata"
+        ]
+      ],
+      [
+        "detail",
+        "Leaf mostly longer than 6 cm, with hairs below at least on the veins",
+        "5"
+      ]
+    ],
+    "5": [
+      [
+        "detail",
+        "Leaf bluish or pale green below, smooth above; leaf stalk 0.7 cm or less",
+        [
+          "Celtis jessoensis"
+        ]
+      ],
+      [
+        "detail",
+        "Leaf green or grey-downy below, often rough above; leaf stalk mostly longer than 0.6 cm",
+        "6"
+      ]
+    ],
+    "6": [
+      [
+        "shape",
+        "Leaf base rounded or heart-shaped, leaf hairy below only on the veins; bark with warty, corky lumps",
+        [
+          "Celtis occidentalis"
+        ]
+      ],
+      [
+        "shape",
+        "Leaf base wedge-shaped, or leaf softly downy all over below; bark smooth and grey",
+        "7"
+      ]
+    ],
+    "7": [
+      [
+        "shape",
+        "Leaf narrow, with a long tail-like tip and soft down below; fruit finally dark brown",
+        [
+          "Celtis australis"
+        ]
+      ],
+      [
+        "shape",
+        "Leaf shorter and broader, most of the down below soon lost; fruit yellow",
+        [
+          "Celtis caucasica"
+        ]
+      ]
+    ]
+  }
+}

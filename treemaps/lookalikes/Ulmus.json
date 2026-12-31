@@ -1,0 +1,844 @@
+{
+  "genus": "Ulmus",
+  "note": "Elms are hard: leaves on suckers and strong shoots differ from normal ones, so take leaves from short side twigs in the crown. Ulmus minor is very variable (the English elm, with rough round leaves, counts here), and crosses with Ulmus glabra and with Ulmus pumila are common.",
+  "sources": [
+    {
+      "name": "Trees and Shrubs Online: Ulmus glabra",
+      "url": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-glabra/"
+    },
+    {
+      "name": "P. A. Thomas et al., Biological Flora of the British Isles: Ulmus glabra",
+      "url": "https://openpub.fmach.it/bitstream/10449/49595/1/2018%20Thomas%20et%20al%20-%20Ulmus%20glabra%20-%20J-Ecol.pdf"
+    },
+    {
+      "name": "G. Aas, Die Flatterulme (LWF Wissen 83), with a table of the three native elms",
+      "url": "https://lfl.bayern.de/mam/cms04/boden-klima/dateien/w83_flatterulme_verwandtschaft_morphologie_oekologie.pdf"
+    },
+    {
+      "name": "Forestry Commission Booklet 42: British elms",
+      "url": "https://cdn.forestresearch.gov.uk/1974/03/fcbk042.pdf"
+    },
+    {
+      "name": "B. Eversham, Key to native and naturalised elms of Britain, v. 4.0",
+      "url": "https://www.wildlifebcn.org/sites/default/files/2025-09/Complete%20key%20to%20native%20and%20naturalised%20elms%20v.%204.0%20%20%20July%202025.pdf"
+    },
+    {
+      "name": "Trees and Shrubs Online: Ulmus minor",
+      "url": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-minor/"
+    },
+    {
+      "name": "Flora of South Australia, ed. 5: Ulmaceae, with key",
+      "url": "https://data.environment.sa.gov.au/Content/Publications/FSA_Ulmaceae_01.pdf"
+    },
+    {
+      "name": "Trees and Shrubs Online: Ulmus laevis",
+      "url": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-laevis/"
+    },
+    {
+      "name": "Flora Europaea 1: Ulmus laevis",
+      "url": "https://treatment.plazi.org/id/1213417EFFB1FFB3C97DF7E14C8DC1BE"
+    },
+    {
+      "name": "Trees and Shrubs Online: Ulmus × hollandica",
+      "url": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-x-hollandica/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Ulmus pumila",
+      "url": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-pumila/"
+    },
+    {
+      "name": "Virginia Tech Dendrology: Ulmus pumila",
+      "url": "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=134"
+    },
+    {
+      "name": "Utah State University: Siberian elm",
+      "url": "https://extension.usu.edu/forestry/tree-identification/other-trees/siberian-elm"
+    },
+    {
+      "name": "Trees and Shrubs Online: Ulmus americana",
+      "url": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-americana/"
+    },
+    {
+      "name": "University of Vermont: Ulmus americana",
+      "url": "https://www.uvm.edu/~jshane/plant-id/angiosperms/ulmaceae/U.americana.bark.html"
+    },
+    {
+      "name": "Wikipedia: Ulmus 'Androssowii', after Rehder",
+      "url": "https://en.wikipedia.org/wiki/Ulmus_%27Androssowii%27"
+    },
+    {
+      "name": "Trees and Shrubs Online: Ulmus parvifolia",
+      "url": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-parvifolia/"
+    },
+    {
+      "name": "J. Ossaer, Ulmaceae in Arboretum Kalmthout (Belgische Dendrologie 2024), after keys by J. De Langhe",
+      "url": "https://www.arboretumwespelaar.be/userfiles/file/pdf/240000_Ulmaceae_Kalmthout_Ossaer.pdf"
+    },
+    {
+      "name": "Trees and Shrubs Online: Ulmus davidiana",
+      "url": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-davidiana/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Ulmus laciniata",
+      "url": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-laciniata/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Ulmus rubra",
+      "url": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-rubra/"
+    },
+    {
+      "name": "University of Vermont: Ulmus rubra",
+      "url": "https://www.uvm.edu/~jshane/plant-id/angiosperms/ulmaceae/U.rubra.bark.html"
+    }
+  ],
+  "species": {
+    "Ulmus glabra": {
+      "shape": "Simple, broadly oval, widest above the middle, 7-18 cm long, 4-10 cm wide; long tip, on strong shoots often three points",
+      "edge": "Coarse, sharp double teeth",
+      "stalk": "Very short and thick, 2-7 mm, downy, often hidden",
+      "detail": "Very lopsided base: the longer side forms a rounded ear that covers the stalk. Rough as sandpaper above, downy below; 12-20 pairs of side veins",
+      "fruit": "Flat, oval, papery disc, 1.5-2.5 cm, hairless or nearly so, almost stalkless in dense bunches; seed in the middle",
+      "flower": "Dense, almost stalkless purplish tufts, before the leaves",
+      "bark": "Grey and smooth for many years, later brownish grey with long ridges",
+      "other": "Stout, rough-haired twigs without cork; buds with rusty hairs; no suckers from the roots",
+      "from": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "Ulmus minor": {
+      "shape": "Simple, oval, 4-10 cm long, 2.5-5 cm wide, rather short-pointed; always a single point",
+      "edge": "Double teeth, blunter and less deep than in wych elm",
+      "stalk": "0.5-1.5 cm, clearly visible",
+      "detail": "Lopsided base, but no ear over the stalk; smooth and glossy above (rough in the English elm); 10-13 pairs of side veins, tufts of hair in the vein corners below",
+      "fruit": "Flat, papery, hairless disc, 1-1.7 cm, almost stalkless; seed close to the notch at the tip",
+      "flower": "Dense, almost stalkless reddish tufts, before the leaves",
+      "bark": "Dull brown or dark grey, cracked into vertical ridges",
+      "other": "Slender, almost hairless twigs, sometimes with corky wings on young growth; many suckers",
+      "from": [
+        5,
+        6,
+        2,
+        3,
+        4
+      ]
+    },
+    "Ulmus laevis": {
+      "shape": "Simple, oval, broadest above the middle, 5-15 cm long, with a short sudden point",
+      "edge": "Sharp double teeth, clearly curved towards the leaf tip",
+      "stalk": "0.4-0.8 cm, hairy",
+      "detail": "Very lopsided base, one side round, the other cut short; 12-19 pairs of side veins, hardly forked at the edge; often soft grey down below",
+      "fruit": "Flat disc 1-1.5 cm with a fringe of white hairs, dangling on a thread-like stalk up to 4 cm",
+      "flower": "Loose tufts of flowers fluttering on stalks up to 2 cm or more, before the leaves",
+      "bark": "Grey-brown, soon cracked, peeling in thin scales",
+      "other": "Slender, sharp buds, pale brown with dark scale edges; trunk often with buttresses and tufts of shoots; wet woods",
+      "from": [
+        7,
+        2,
+        8,
+        4
+      ]
+    },
+    "Ulmus × hollandica": {
+      "shape": "Simple, broadly oval, mostly 6-12 cm long, 3.5-7.5 cm wide, long-pointed",
+      "edge": "Double teeth",
+      "stalk": "About 0.6-1 cm, sometimes much longer",
+      "detail": "Lopsided base: the longer side makes a round lobe that often overlaps the stalk; almost smooth and shiny above; 10-18 pairs of side veins, tufts in the vein corners below",
+      "fruit": "Flat, hairless disc, 1-2.5 cm; seed near the notch or a little below it",
+      "flower": "Dense tufts before the leaves",
+      "bark": "Cracked; in the Huntingdon elm a network of deep fissures, pale grey with age",
+      "other": "A cross of Ulmus glabra and Ulmus minor; suckers often with corky ridges",
+      "from": [
+        9,
+        6,
+        3
+      ]
+    },
+    "Ulmus pumila": {
+      "shape": "Simple, narrowly oval, small, 2-6.5 cm long, 0.8-2.5 cm wide, pointed",
+      "edge": "Mostly simple, rather coarse teeth",
+      "stalk": "Very short, 2-4 mm, downy",
+      "detail": "Base almost even, unlike other elms; dark green and smooth above, hairless below or with tiny tufts in the vein corners",
+      "fruit": "Flat, almost round, hairless disc, about 1.2 cm, deeply notched; seed about the middle",
+      "flower": "Small, almost stalkless tufts, early spring, before the leaves",
+      "bark": "Grey to grey-brown, rough, with irregular furrows and long ridges, often streaked",
+      "other": "Slender greyish twigs with small round buds",
+      "from": [
+        10,
+        11,
+        12
+      ]
+    },
+    "Ulmus americana": {
+      "shape": "Simple, oblong to oval, broadest about the middle, 10-15 cm long, 2.5-7.5 cm wide, long slender point",
+      "edge": "Coarse double teeth",
+      "stalk": "About 0.6 cm",
+      "detail": "Lopsided base; many straight side veins; smooth or rough above, downy to almost hairless below",
+      "fruit": "Flat oval disc, about 1.2 cm, with a fringe of pale hairs, dangling on a stalk of about 2.5 cm",
+      "flower": "Tufts before the leaves",
+      "bark": "Ash-grey, furrowed",
+      "other": "Broad, vase-shaped crown with hanging branch ends; bare or downy slender twigs",
+      "from": [
+        13,
+        14,
+        4
+      ]
+    },
+    "Ulmus × androssowii": {
+      "shape": null,
+      "edge": "Mostly simple, shallow teeth",
+      "stalk": null,
+      "detail": "Downy below",
+      "fruit": "Almost round, flat disc, 1-1.3 cm; seed slightly above the middle",
+      "flower": null,
+      "bark": null,
+      "other": "A very dense, ball-shaped crown; grey-brown twigs, with corky wings on older branches; downy winter buds. Thought to be a cross of Ulmus minor and Ulmus pumila",
+      "from": [
+        15
+      ]
+    },
+    "Ulmus parvifolia": {
+      "shape": "Simple, oval, small, 2-6.5 cm long, 0.8-3.4 cm wide, pointed",
+      "edge": "Even, simple, rather blunt teeth",
+      "stalk": "Short, 1.5-6 mm, downy",
+      "detail": "Leathery, glossy above; base lopsided; 10-12 pairs of side veins; falls late, or stays on in mild places",
+      "fruit": "Flat, hairless, oval disc, 0.8-1.5 cm, ripe in autumn; seed in the middle",
+      "flower": "Small, in the leaf corners in late summer and autumn, when no other elm here flowers",
+      "bark": "Thin, peeling in patches that show orange-brown beneath",
+      "other": "Very slender, zigzag, downy twigs; rounded crown",
+      "from": [
+        16,
+        6,
+        17
+      ]
+    },
+    "Ulmus davidiana": {
+      "shape": "Simple, broadest above the middle, 4-10 cm long, 1.5-5.5 cm wide, with a sudden tail-like tip",
+      "edge": "Double teeth",
+      "stalk": "0.5-1 cm, rarely more, downy",
+      "detail": "12-22 pairs of side veins; a few stiff hairs above when young; tufts of hair in the vein corners below",
+      "fruit": "Flat disc, 1-1.9 cm, densely downy over the seed, or hairless in the variety japonica",
+      "flower": "Tufts on last year's twigs, before the leaves",
+      "bark": "Pale grey to grey, furrowed lengthwise; blackish in the variety japonica",
+      "other": "Young twigs downy, older ones sometimes with uneven corky layers",
+      "from": [
+        18
+      ]
+    },
+    "Ulmus laciniata": {
+      "shape": "Simple, broadly wedge-shaped, widest near the top, 7-18 cm long, 4-14 cm wide; broad end often with 3-7 long tail-like points",
+      "edge": "Deep, sharp double teeth, fringed with hairs",
+      "stalk": "Very short, 2-5 mm",
+      "detail": "A few stiff hairs above, downy below; 10-17 pairs of side veins",
+      "fruit": "Flat, hairless, oval to round disc, 1.5-2 cm; seed about the middle",
+      "flower": "Tufts on last year's twigs, before the leaves",
+      "bark": "Dark greyish brown to grey, furrowed lengthwise",
+      "other": "Twigs without corky wings",
+      "from": [
+        19
+      ]
+    },
+    "Ulmus rubra": {
+      "shape": "Simple, oblong-oval, 7.5-20 cm long, about half as wide, with a sudden long slender point",
+      "edge": "Coarse, jagged double teeth",
+      "stalk": "0.6-0.8 cm, visible",
+      "detail": "Extremely rough above, downy below; base lopsided",
+      "fruit": "Flat, almost round disc, 0.8-1.9 cm; red-brown hairs over the seed only, no fringe",
+      "flower": "Dense, almost stalkless tufts, before the leaves",
+      "bark": "Reddish brown, with nearly vertical ridges; inner bark slimy",
+      "other": "Very downy, rough young twigs; dark buds with brown hairs",
+      "from": [
+        20,
+        21
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Ulmus glabra",
+      "b": "Ulmus minor",
+      "differences": [
+        [
+          "shape",
+          "7-18 cm, sometimes with three points at the tip",
+          "4-10 cm, always one point"
+        ],
+        [
+          "edge",
+          "coarse, sharp teeth",
+          "finer, blunter teeth"
+        ],
+        [
+          "stalk",
+          "2-7 mm, mostly hidden",
+          "5-15 mm, clearly visible"
+        ],
+        [
+          "detail",
+          "round ear of the base covers the stalk; very rough above",
+          "lopsided base without an ear over the stalk; mostly smooth, glossy above"
+        ],
+        [
+          "fruit",
+          "1.5-2.5 cm, seed in the middle",
+          "1-1.7 cm, seed close to the notch"
+        ],
+        [
+          "bark",
+          "smooth for many years",
+          "early ridged"
+        ],
+        [
+          "twig",
+          "stout, rough-haired, never corky",
+          "slender, almost hairless, sometimes corky"
+        ],
+        [
+          "habit",
+          "no suckers",
+          "many suckers"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus glabra",
+      "b": "Ulmus × hollandica",
+      "differences": [
+        [
+          "shape",
+          "widest above the middle, sometimes three points",
+          "widest about the middle, one point"
+        ],
+        [
+          "stalk",
+          "2-7 mm",
+          "mostly 6-10 mm"
+        ],
+        [
+          "detail",
+          "very rough above; stalk hidden by the ear of the base",
+          "almost smooth, shiny above; lobe of the base only partly over the stalk"
+        ],
+        [
+          "fruit",
+          "seed in the middle",
+          "seed nearer the notch"
+        ],
+        [
+          "habit",
+          "no suckers",
+          "suckers"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus minor",
+      "b": "Ulmus × hollandica",
+      "differences": [
+        [
+          "shape",
+          "4-10 cm",
+          "mostly 6-12 cm"
+        ],
+        [
+          "stalk",
+          "5-15 mm, free",
+          "often partly covered by the leaf base"
+        ],
+        [
+          "detail",
+          "longer side of the base meets the stalk at a right angle",
+          "longer side makes a round lobe down over the stalk"
+        ],
+        [
+          "fruit",
+          "1-1.7 cm",
+          "up to 2.5 cm"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus laevis",
+      "b": "Ulmus glabra",
+      "differences": [
+        [
+          "edge",
+          "teeth clearly curved towards the leaf tip",
+          "teeth hardly curved"
+        ],
+        [
+          "stalk",
+          "4-8 mm, visible",
+          "2-7 mm, mostly hidden"
+        ],
+        [
+          "detail",
+          "smooth or slightly rough above; side veins hardly forked",
+          "very rough above; side veins often forked near the edge"
+        ],
+        [
+          "fruit",
+          "fringed with hairs, dangling on long stalks",
+          "no fringe, almost stalkless, larger"
+        ],
+        [
+          "flower",
+          "fluttering on long stalks",
+          "dense stalkless tufts"
+        ],
+        [
+          "bark",
+          "soon peeling in thin scales",
+          "smooth for many years"
+        ],
+        [
+          "bud",
+          "slender, sharp, two-coloured",
+          "blunt, dark, with rusty hairs"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus laevis",
+      "b": "Ulmus minor",
+      "differences": [
+        [
+          "edge",
+          "teeth clearly curved towards the leaf tip",
+          "teeth hardly curved"
+        ],
+        [
+          "stalk",
+          "4-8 mm",
+          "5-15 mm"
+        ],
+        [
+          "detail",
+          "12-19 pairs of side veins, hardly forked; often softly downy below",
+          "10-13 pairs, forked near the edge; tufts in the vein corners below"
+        ],
+        [
+          "fruit",
+          "fringed with hairs, on long stalks",
+          "no fringe, almost stalkless"
+        ],
+        [
+          "flower",
+          "fluttering on long stalks",
+          "dense stalkless tufts"
+        ],
+        [
+          "bud",
+          "slender, sharp, two-coloured",
+          "egg-shaped, dark brown"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus laevis",
+      "b": "Ulmus americana",
+      "differences": [
+        [
+          "shape",
+          "widest above the middle, short sudden point",
+          "longer, widest about the middle, long slender point"
+        ],
+        [
+          "fruit",
+          "1-1.5 cm, fringed, on stalks up to 4 cm",
+          "about 1.2 cm, fringed, on stalks of about 2.5 cm"
+        ],
+        [
+          "place",
+          "native in Europe, in wet woods",
+          "from North America, rarely planted here"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus minor",
+      "b": "Ulmus pumila",
+      "differences": [
+        [
+          "shape",
+          "4-10 cm",
+          "2-6.5 cm, narrow"
+        ],
+        [
+          "edge",
+          "mostly double teeth",
+          "mostly simple teeth"
+        ],
+        [
+          "stalk",
+          "5-15 mm",
+          "2-4 mm"
+        ],
+        [
+          "detail",
+          "base clearly lopsided",
+          "base almost even"
+        ],
+        [
+          "fruit",
+          "seed close to the notch",
+          "almost round, seed about the middle"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus pumila",
+      "b": "Ulmus parvifolia",
+      "differences": [
+        [
+          "edge",
+          "rather coarse teeth",
+          "even, often blunt teeth"
+        ],
+        [
+          "detail",
+          "thin, base almost even",
+          "leathery, glossy, base lopsided"
+        ],
+        [
+          "fruit",
+          "in spring",
+          "in autumn"
+        ],
+        [
+          "flower",
+          "early spring, on bare twigs",
+          "late summer and autumn, among the leaves"
+        ],
+        [
+          "bark",
+          "grey, rough, furrowed",
+          "peels in patches, orange-brown beneath"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus parvifolia",
+      "b": "Zelkova serrata",
+      "differences": [
+        [
+          "shape",
+          "2-6.5 cm",
+          "3-12 cm, long-pointed"
+        ],
+        [
+          "edge",
+          "small, rather blunt teeth",
+          "one larger, round-shouldered, sharp-tipped tooth per side vein"
+        ],
+        [
+          "fruit",
+          "flat winged disc, about 1 cm",
+          "small dry ball, 3 mm, without a wing"
+        ],
+        [
+          "flower",
+          "late summer and autumn",
+          "spring, with the leaves"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus minor",
+      "b": "Zelkova carpinifolia",
+      "differences": [
+        [
+          "edge",
+          "double teeth, small ones between",
+          "one broad tooth per side vein, none between"
+        ],
+        [
+          "stalk",
+          "5-15 mm",
+          "about 3 mm"
+        ],
+        [
+          "detail",
+          "base clearly lopsided",
+          "base almost even"
+        ],
+        [
+          "fruit",
+          "flat winged discs",
+          "small ridged ball, 5 mm, without a wing"
+        ],
+        [
+          "bark",
+          "ridged",
+          "smooth, flaking to show amber patches"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus minor",
+      "b": "Celtis australis",
+      "differences": [
+        [
+          "shape",
+          "short point",
+          "long, tail-like, often bent tip"
+        ],
+        [
+          "detail",
+          "side veins all alike, like a feather",
+          "three strong veins start together at the base"
+        ],
+        [
+          "fruit",
+          "flat winged discs in spring",
+          "round berry-like fruit about 1 cm on a long stalk, dark in autumn"
+        ],
+        [
+          "bark",
+          "ridged",
+          "smooth and grey like a beech"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus glabra",
+      "b": "Ulmus laciniata",
+      "differences": [
+        [
+          "shape",
+          "one point; three points mostly on strong shoots",
+          "broad end with 3-7 long points on many normal leaves"
+        ],
+        [
+          "place",
+          "native in Europe",
+          "from north-east Asia, in collections"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus glabra",
+      "b": "Ulmus rubra",
+      "differences": [
+        [
+          "stalk",
+          "2-7 mm, mostly hidden",
+          "6-8 mm, visible"
+        ],
+        [
+          "fruit",
+          "1.5-2.5 cm, hairless over the seed",
+          "up to 1.9 cm, red-brown hairs over the seed"
+        ],
+        [
+          "bark",
+          "grey, smooth for long",
+          "reddish brown, ridged; slimy inner bark"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus minor",
+      "b": "Ulmus davidiana",
+      "differences": [
+        [
+          "shape",
+          "rather short-pointed",
+          "sudden, tail-like tip"
+        ],
+        [
+          "detail",
+          "10-13 pairs of side veins",
+          "12-22 pairs of side veins"
+        ],
+        [
+          "fruit",
+          "hairless",
+          "downy over the seed, but hairless in the variety japonica"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus pumila",
+      "b": "Ulmus × androssowii",
+      "differences": [
+        [
+          "detail",
+          "hairless below, or tiny tufts",
+          "downy below"
+        ],
+        [
+          "twig",
+          "greyish, not corky",
+          "older branches with corky wings"
+        ],
+        [
+          "habit",
+          "open, irregular crown",
+          "very dense, ball-shaped crown"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "shape",
+        "Many leaves end in three or more long points at their broad tip",
+        "2"
+      ],
+      [
+        "shape",
+        "Leaves end in a single point, except perhaps a few on strong shoots",
+        "3"
+      ]
+    ],
+    "2": [
+      [
+        "shape",
+        "Leaves on normal twigs broadly wedge-shaped, with 3-7 tail-like points",
+        [
+          "Ulmus laciniata"
+        ]
+      ],
+      [
+        "shape",
+        "Usually three points, and mainly on leaves of strong shoots",
+        [
+          "Ulmus glabra"
+        ]
+      ]
+    ],
+    "3": [
+      [
+        "edge",
+        "Teeth mostly simple, without smaller ones between; leaves small, up to 6.5 cm",
+        "4"
+      ],
+      [
+        "edge",
+        "Teeth double, small ones between the large; leaves mostly 4-20 cm",
+        "6"
+      ]
+    ],
+    "4": [
+      [
+        "detail",
+        "Leaf leathery and glossy, base lopsided; flowers and fruits in autumn; bark peels in orange-brown patches",
+        [
+          "Ulmus parvifolia"
+        ]
+      ],
+      [
+        "detail",
+        "Leaf thin, not leathery; flowers and fruits in spring; bark furrowed, not peeling in patches",
+        "5"
+      ]
+    ],
+    "5": [
+      [
+        "detail",
+        "Leaf hairless below, or with tiny tufts in the vein corners; branches without cork",
+        [
+          "Ulmus pumila"
+        ]
+      ],
+      [
+        "detail",
+        "Leaf downy below; older branches with corky wings; crown dense and ball-shaped",
+        [
+          "Ulmus × androssowii"
+        ]
+      ]
+    ],
+    "6": [
+      [
+        "stalk",
+        "Leaf stalk 7 mm at most, mostly hidden by a round ear of the leaf base; leaf rough as sandpaper above",
+        [
+          "Ulmus glabra"
+        ]
+      ],
+      [
+        "stalk",
+        "Leaf stalk clearly visible, or only partly covered by the leaf base on a leaf that is smooth above",
+        "7"
+      ]
+    ],
+    "7": [
+      [
+        "edge",
+        "Teeth curve clearly towards the leaf tip; fruits fringed with hairs, dangling on long stalks",
+        "8"
+      ],
+      [
+        "edge",
+        "Teeth hardly curved; fruits without a fringe, almost stalkless",
+        "9"
+      ]
+    ],
+    "8": [
+      [
+        "shape",
+        "Leaf broadest above the middle, with a short sudden point",
+        [
+          "Ulmus laevis"
+        ]
+      ],
+      [
+        "shape",
+        "Leaf longer, broadest about the middle, with a long slender point",
+        [
+          "Ulmus americana"
+        ]
+      ]
+    ],
+    "9": [
+      [
+        "detail",
+        "Leaf very rough above and mostly 10-20 cm long; red-brown hairs over the seed",
+        [
+          "Ulmus rubra"
+        ]
+      ],
+      [
+        "detail",
+        "Leaf smooth or slightly rough above, or, if very rough, shorter than 10 cm; no red-brown hairs on the fruit",
+        "10"
+      ]
+    ],
+    "10": [
+      [
+        "detail",
+        "Longer side of the leaf base makes a round lobe down over part of the stalk; leaf mostly 6-12 cm",
+        [
+          "Ulmus × hollandica"
+        ]
+      ],
+      [
+        "detail",
+        "Leaf base lopsided, but without a lobe over the stalk; leaf 4-10 cm",
+        "11"
+      ]
+    ],
+    "11": [
+      [
+        "detail",
+        "10-13 pairs of side veins; leaf rather short-pointed; fruit hairless, seed close to the notch",
+        [
+          "Ulmus minor"
+        ]
+      ],
+      [
+        "detail",
+        "Mostly 14 or more pairs of side veins; leaf with a sudden tail-like tip",
+        [
+          "Ulmus davidiana"
+        ]
+      ]
+    ]
+  }
+}

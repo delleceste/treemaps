@@ -1,0 +1,94 @@
+{
+  "genus": "Eucommia",
+  "note": "One species only. Tear a leaf gently across: the halves stay joined by fine, silky, rubbery threads. Dogwoods (Cornus) also show threads, but their leaves have smooth edges and side veins that curve towards the tip.",
+  "sources": [
+    {
+      "name": "Trees and Shrubs Online: Eucommia",
+      "url": "https://www.treesandshrubsonline.org/articles/eucommia/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Eucommia ulmoides",
+      "url": "https://www.treesandshrubsonline.org/articles/eucommia/eucommia-ulmoides/"
+    }
+  ],
+  "species": {
+    "Eucommia ulmoides": {
+      "shape": "Simple, oval, 7-15 cm long (5-18), 2.5-7 cm wide (up to 10), with a drawn-out tip; base rounded to wedge-shaped",
+      "edge": "Sharp teeth all round, their tips with tiny glands",
+      "stalk": "1-2.5 cm",
+      "detail": "Fine white rubbery threads appear when a leaf is torn; glossy above, hanging; 6-9 pairs of side veins",
+      "fruit": "Flat, narrow, winged, 2.5-3.5 cm long, 1-1.3 cm wide, one seed in the middle; only on female trees",
+      "flower": "Tiny, greenish, without petals, at the base of the new shoots in April-May; male and female on separate trees",
+      "bark": "Grey-brown, coarsely cracked",
+      "other": "Twigs with a hollow or chambered core; shiny red-brown buds",
+      "from": [
+        0,
+        1
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Eucommia ulmoides",
+      "b": "Ulmus glabra",
+      "differences": [
+        [
+          "shape",
+          "widest about the middle",
+          "widest above the middle, sometimes with three points"
+        ],
+        [
+          "edge",
+          "simple teeth",
+          "double teeth"
+        ],
+        [
+          "stalk",
+          "1-2.5 cm",
+          "2-7 mm, mostly hidden by the leaf base"
+        ],
+        [
+          "detail",
+          "rubbery threads when torn; glossy; base even",
+          "no threads; rough above; base very lopsided"
+        ],
+        [
+          "fruit",
+          "narrow, 2.5-3.5 cm long",
+          "broad, almost round, 1.5-2.5 cm"
+        ]
+      ]
+    },
+    {
+      "a": "Eucommia ulmoides",
+      "b": "Prunus avium",
+      "differences": [
+        [
+          "stalk",
+          "without glands",
+          "with two reddish glands near the leaf blade"
+        ],
+        [
+          "detail",
+          "rubbery threads when torn",
+          "no threads"
+        ],
+        [
+          "fruit",
+          "dry, flat, winged",
+          "cherry"
+        ],
+        [
+          "flower",
+          "tiny, greenish, without petals",
+          "white, in showy bunches"
+        ],
+        [
+          "bark",
+          "cracked, without bands",
+          "shiny, peeling in horizontal bands"
+        ]
+      ]
+    }
+  ]
+}
