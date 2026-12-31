@@ -526,6 +526,12 @@ def trees(client, **params):
     return r.json(), {t["name"]: t for t in r.json()["species"]}
 
 
+def test_nearby_record_coverage(own):
+    assert "coverage" not in trees(own)[0]
+    assert trees(own, coverage=True, radius_km=2)[0]["coverage"] == [[11, 43, True]]
+    assert trees(own, coverage=True, radius_km=2, lat=44)[0]["coverage"] == [[11, 44, False]]
+
+
 def test_trees_around_a_point(own, fake):
     fake.requests.clear()
     data, rows = trees(own, radius_km=2)

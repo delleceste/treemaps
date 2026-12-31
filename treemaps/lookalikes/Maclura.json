@@ -1,0 +1,167 @@
+{
+ "genus": "Maclura",
+ "note": null,
+ "sources": [
+  {
+   "name": "Flora of China 5: Maclura",
+   "url": "https://www.iplant.cn/foc/pdf/Maclura.pdf"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  }
+ ],
+ "species": {
+  "Maclura pomifera": {
+   "shape": "Simple, never lobed, oval to lance-shaped with a long tip, 5-12 cm",
+   "edge": "Smooth, no teeth",
+   "stalk": "3-5 cm, slender",
+   "detail": "Shiny above, soon hairless; a straight thorn of 1-2.5 cm beside the stalk; milky sap",
+   "fruit": "Ball as big as an orange, 10-14 cm, wrinkled like a brain, yellow-green to orange",
+   "flower": "Male and female on separate trees; female flowers in round heads of 2-2.5 cm",
+   "bark": "Dark orange-brown, deeply furrowed",
+   "other": "Thornless trees exist; old hedges and parks",
+   "from": [
+    1
+   ]
+  },
+  "Maclura tricuspidata": {
+   "shape": "Simple, oval to almost diamond-shaped, 5-14 cm; some leaves with 3 lobes at the tip",
+   "edge": "Smooth, no teeth",
+   "stalk": "1-2 cm",
+   "detail": "Dark green above, paler below, hairless or nearly so; thorns of 0.5-2 cm; milky sap",
+   "fruit": "Orange-red ball of about 2.5 cm, bumpy, juicy",
+   "flower": "Male heads about 0.5 cm, female 1-1.5 cm",
+   "bark": "Greyish brown",
+   "other": "Shrub or small tree, 1-7 m",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Maclura pomifera",
+   "b": "Maclura tricuspidata",
+   "differences": [
+    [
+     "shape",
+     "never lobed, tip long",
+     "some leaves with 3 lobes at the tip"
+    ],
+    [
+     "stalk",
+     "3-5 cm",
+     "1-2 cm"
+    ],
+    [
+     "fruit",
+     "wrinkled ball of 10-14 cm, green-yellow to orange",
+     "orange-red ball of about 2.5 cm"
+    ],
+    [
+     "bark",
+     "orange-brown, deeply furrowed",
+     "greyish brown"
+    ]
+   ]
+  },
+  {
+   "a": "Maclura pomifera",
+   "b": "Morus alba",
+   "differences": [
+    [
+     "shape",
+     "never lobed",
+     "often lobed"
+    ],
+    [
+     "edge",
+     "no teeth",
+     "toothed"
+    ],
+    [
+     "detail",
+     "thorns beside the leaf stalks",
+     "no thorns"
+    ],
+    [
+     "fruit",
+     "ball as big as an orange",
+     "like a small blackberry"
+    ]
+   ]
+  },
+  {
+   "a": "Maclura pomifera",
+   "b": "Diospyros lotus",
+   "differences": [
+    [
+     "stalk",
+     "3-5 cm",
+     "short, about 1 cm"
+    ],
+    [
+     "detail",
+     "milky sap; thorns",
+     "no milky sap, no thorns"
+    ],
+    [
+     "fruit",
+     "wrinkled ball as big as an orange",
+     "cherry-sized, sitting in a 4-lobed collar"
+    ],
+    [
+     "bark",
+     "orange-brown, long furrows",
+     "dark, cracked into small blocks"
+    ]
+   ]
+  },
+  {
+   "a": "Maclura tricuspidata",
+   "b": "Ziziphus jujuba",
+   "differences": [
+    [
+     "shape",
+     "two kinds: plain and 3-lobed at the tip",
+     "all plain, small, with 3 veins from the base"
+    ],
+    [
+     "edge",
+     "no teeth",
+     "small blunt teeth"
+    ],
+    [
+     "detail",
+     "milky sap",
+     "no milky sap"
+    ],
+    [
+     "fruit",
+     "orange-red bumpy ball",
+     "smooth, brown-red, like an olive or date"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves never lobed, on stalks of 3-5 cm",
+    [
+     "Maclura pomifera"
+    ]
+   ],
+   [
+    "shape",
+    "Some leaves with 3 lobes at the tip; stalks only 1-2 cm",
+    [
+     "Maclura tricuspidata"
+    ]
+   ]
+  ]
+ }
+}

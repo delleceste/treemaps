@@ -1,0 +1,16 @@
+#map-legend { margin: 4px 0 8px; border-bottom: 1px solid var(--line); }
+#legend-title { min-height: 36px; display: list-item; align-content: center; cursor: pointer; color: var(--accent); }
+#legend-content { padding: 3px 4px 10px; font-size: 13px; }
+#legend-content :is(h3, p) { margin: 6px 0 0; font-size: inherit; }
+#legend-content p { color: var(--ink-2); }
+.legend-keys { display: grid; gap: 5px 12px; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); margin: 0; padding: 0; list-style: none; }
+.legend-keys li { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.legend-keys span + span { overflow-wrap: anywhere; }
+.legend-species { font-style: italic; }
+.legend-symbol { flex: 0 0 11px; height: 11px; align-self: start; margin-top: 3px; box-sizing: border-box; }
+.legend-dot { border-radius: 50%; background: var(--legend-colour); }
+.legend-ring { border: 2px solid var(--legend-colour); border-radius: 50%; }
+.legend-leaf { border-radius: 100% 0 100% 0; background: var(--legend-colour); transform: rotate(-15deg); }
+.legend-area { border: 1px solid var(--legend-colour); background: color-mix(in srgb, var(--legend-colour) 35%, transparent); }
+.legend-line, .legend-dash { height: 0; margin-top: 8px; border-top: 2px solid var(--legend-colour); }
+.legend-dash { border-top-style: dashed; }

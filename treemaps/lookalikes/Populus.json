@@ -1,0 +1,1486 @@
+{
+ "genus": "Populus",
+ "note": "Poplars cross freely and most planted ones are hybrids: be content with a group (white, aspen, black, balsam) if in doubt. Compare leaves of the crown's short shoots; those of suckers and long shoots differ. Look at the leaf stalk near the blade (flat or round), the underside, and the thin see-through rim. Hybrids of black and balsam poplars often need a specialist.",
+ "sources": [
+  {
+   "name": "Flora Europaea 1: Populus (Plazi)",
+   "url": "https://treatment.plazi.org/id/1213417E-FFA4-FFA6-CDFD-F7304754CCFE"
+  },
+  {
+   "name": "Flora of China 4: Populus",
+   "url": "https://www.iplant.cn/foc/pdf/Populus.pdf"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2 (1916)",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Trees of North Carolina: Populus",
+   "url": "https://herbarium.ncsu.edu/tnc/populus.htm"
+  },
+  {
+   "name": "Go Botany: key to Populus by the leaves",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/populus-key-for-mature-vegetative-material/"
+  },
+  {
+   "name": "Nasimovich et al. 2026: poplars of the Moscow region, Field Biologist Journal 8 (in Russian)",
+   "url": "https://field-journal.ru/index.php/journal/article/download/246/246/961"
+  },
+  {
+   "name": "New York Metropolitan Flora: Populus balsamifera",
+   "url": "https://nymf.bbg.org/species/569"
+  },
+  {
+   "name": "Populus × cinovskisii, with a table of related poplars (CyberLeninka)",
+   "url": "https://cyberleninka.ru/article/n/populus-cinovskisii-salicaceae-a-new-cultivated-intersectional-hybrid-of-poplar-from-belarus-the-baltic-countries-and-finland"
+  }
+ ],
+ "species": {
+  "Populus tremula": {
+   "shape": "Simple, almost round, 3-8 cm, blunt or shortly pointed; on suckers larger, to 15 cm, oval to heart-shaped",
+   "edge": "5-10 large, blunt, wavy teeth on each side",
+   "stalk": "About as long as the blade, thin, flattened sideways, hairless: leaves tremble in the slightest air",
+   "detail": "Grey-green, paler below; woolly only when just open, then hairless; no see-through rim",
+   "fruit": "Hanging catkins to 12 cm, with small narrow capsules and cottony seeds",
+   "flower": "Grey, furry catkins 5-10 cm, before the leaves",
+   "bark": "Smooth, greenish grey for long; rough and cracked at the foot when old",
+   "other": "Buds shiny brown, slightly sticky; makes groves by suckers",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  "Populus alba": {
+   "shape": "Simple; on long shoots with 3-5 lobes like a maple, 6-12 cm; on short twigs oval to round, 4-8 cm, not lobed",
+   "edge": "Lobes triangular with a few coarse teeth; small leaves wavy with blunt teeth",
+   "stalk": "Shorter than the blade, round or slightly flattened, white-felted",
+   "detail": "Dark green above, thick snow-white felt below that stays until the leaves fall",
+   "fruit": "Hanging catkins 5-10 cm with small capsules and cottony seeds",
+   "flower": "Male catkins 3-6 cm, fringed with hairs, before the leaves",
+   "bark": "Whitish and smooth with dark scars; black and rough at the foot",
+   "other": "Young shoots and buds white-felted; many suckers; also a narrow, upright form",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "Populus nigra": {
+   "shape": "Simple, diamond-shaped to triangular, 5-10 cm, longer than wide; long thin tip; base wedge-shaped, on short twigs also straight",
+   "edge": "Fine, regular, blunt teeth about 1 mm high; see-through rim without hairs",
+   "stalk": "Slender, about as long as the blade, flattened sideways like a knife, hairless; hairy in the form betulifolia",
+   "detail": "Green on both sides, hairless; no glands where stalk and blade meet",
+   "fruit": "Hanging catkins 5-15 cm; stalked capsules of 5-7 mm opening in 2 parts; cottony seeds",
+   "flower": "Red male catkins 4-6 cm before the leaves; 15-30 stamens; 2 stigmas",
+   "bark": "Dark grey, deeply furrowed, often with large burrs on the trunk",
+   "other": "Young shoots round, yellowish; the Lombardy poplar is its narrow, column-shaped form",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  "Populus canadensis": {
+   "shape": "Simple, triangular, 7-10 cm, to 20 on strong shoots, about as long as wide or a little longer; short thin tip; base straight or broadly wedge-shaped",
+   "edge": "Regular blunt, slightly hooked teeth; see-through rim with short, sparse hairs at first",
+   "stalk": "About 4-6 cm, flattened sideways, hairless",
+   "detail": "Green on both sides, hairless; often 1-2 small glands where stalk and blade meet",
+   "fruit": "Hanging catkins to 27 cm; capsules of about 8 mm opening in 2-3 parts; many clones are male and bear none",
+   "flower": "Red male catkins 7-15 cm; 15-25 stamens, rarely 40",
+   "bark": "Grey, deeply furrowed, without burrs",
+   "other": "The common plantation poplar; open crown; strong shoots slightly angled",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Populus × canescens": {
+   "shape": "Simple; on long shoots oval to triangular, heart-shaped base, to 10 cm, never cut into maple-like lobes; on short twigs round to oval, 4-8 cm",
+   "edge": "A few large, blunt, uneven teeth",
+   "stalk": "Often nearly as long as the blade, slightly flattened; grey-felted on long shoots, hairless on short ones",
+   "detail": "Grey felt below on long shoots; the leaves of short twigs turn green and hairless by summer",
+   "fruit": "Hanging catkins with small narrow capsules of 3-4 mm; many trees are male",
+   "flower": "Catkins 5-10 cm; 8-15 stamens",
+   "bark": "Yellowish to pale grey and smooth with dark scars; furrowed like an oak at the foot",
+   "other": "Tall hybrid of white poplar and aspen",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "Populus balsamifera": {
+   "shape": "Simple, oval with a pointed tip, 7-12 cm, longer than wide; base rounded, rarely wedge- or slightly heart-shaped",
+   "edge": "Fine blunt teeth",
+   "stalk": "2-6 cm, round, not flattened, grooved above",
+   "detail": "Dark and shiny above; whitish below with a net of veins, often with orange resin stains; strong sweet smell of balsam",
+   "fruit": "Catkins 12-14 cm; hairless capsules of 5-8 mm opening in 2 parts",
+   "flower": "Male catkins 5-7 cm",
+   "bark": "Grey, smooth when young, then furrowed",
+   "other": "Long, pointed, very sticky, scented buds; shoots round and hairless; many suckers",
+   "from": [
+    2,
+    3,
+    5,
+    7
+   ]
+  },
+  "Populus tristis": {
+   "shape": "Simple, oval to long oval, 8-12 cm, to 25 on strong shoots; pointed; base rounded, straight or slightly heart-shaped",
+   "edge": "Fine, shallow, blunt teeth",
+   "stalk": "3-6 cm, round, clearly grooved above",
+   "detail": "Dark green above; very white below with a net of veins and rusty resin stains; smells of balsam",
+   "fruit": "Hairy capsules opening in 3 parts",
+   "flower": "Male catkins 4-6 cm with 40-60 stamens",
+   "bark": "Yellowish grey, peeling on young trees; later furrowed",
+   "other": "Described here: the western balsam poplar (P. trichocarpa), which this name includes. True P. tristis: small, red-brown hairy shoots, stalk 1.5-4 cm",
+   "from": [
+    2,
+    3,
+    8
+   ]
+  },
+  "Populus deltoides": {
+   "shape": "Simple, broadly triangular, 10-18 cm, as wide as long; long thin tip; base straight or slightly heart-shaped",
+   "edge": "Coarse, hooked teeth 2-5 mm high; see-through rim densely fringed with hairs",
+   "stalk": "6-9 cm, flattened sideways, hairless",
+   "detail": "Bright green on both sides; 2-5 clear glands where stalk and blade meet",
+   "fruit": "Long hanging catkins; capsules open in 3-4 parts; much cotton",
+   "flower": "Male catkins 8-10 cm with 30-60 or more stamens; 3-4 stigmas",
+   "bark": null,
+   "other": "North American; strong shoots often angled",
+   "from": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "Populus × berolinensis": {
+   "shape": "Simple, oval to diamond-shaped, 7-10 cm, 1.5-2 times as long as wide; long thin tip; base wedge-shaped or rounded",
+   "edge": "Fine blunt teeth; very narrow see-through rim without hairs",
+   "stalk": "Up to about 4 cm, round or slightly flattened below the blade, hairy at first",
+   "detail": "Bright green above; pale green to slightly whitish below; hairless",
+   "fruit": "Catkins to 18 cm; hairless capsules opening in 2 parts",
+   "flower": "Male catkins 4-7 cm, about 15 stamens",
+   "bark": "Greyish green, later dark and furrowed",
+   "other": "Narrow, upright tree without suckers; shoots slightly angled, yellowish grey",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    8
+   ]
+  },
+  "Populus × ontariensis": {
+   "shape": "Simple, broad and heart-shaped like a lime leaf, usually 12-16 cm long and 10 wide, pointed",
+   "edge": "Coarse blunt teeth; edge fringed with hairs",
+   "stalk": "3-6 cm, round or slightly flattened, hairy",
+   "detail": "Dark green above; whitish and hairy below, most on the veins; often glands at the base; smells of balsam",
+   "fruit": "Catkins about 16 cm; capsules open in 2 parts",
+   "flower": null,
+   "bark": null,
+   "other": "Large, very sticky buds; shoots round, hairy; wide crown, many suckers. Also called Balm of Gilead, P. × jackii or P. candicans",
+   "from": [
+    0,
+    2,
+    3,
+    6
+   ]
+  },
+  "Populus × generosa": {
+   "shape": "Simple, between its two parents in shape",
+   "edge": "Coarse teeth; narrow see-through rim",
+   "stalk": "Nearly round, only slightly flattened",
+   "detail": "Pale green below",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of eastern cottonwood and western balsam poplar, planted for timber; very fast growing",
+   "from": [
+    2,
+    6
+   ]
+  },
+  "Populus laurifolia": {
+   "shape": "Simple; on long shoots narrow and lance-shaped, 7-15 cm; on short twigs oval, 6-12 cm; base rounded or wedge-shaped",
+   "edge": "Very fine, even, blunt teeth",
+   "stalk": "1-5 cm, round, grooved above, hairy",
+   "detail": "Dark green above; greyish white below with a net of veins, slightly hairy",
+   "fruit": "Catkins 5-6 cm, longer in fruit; capsules open in 2-3 parts",
+   "flower": "Male catkins 3-5 cm, 20-40 stamens",
+   "bark": "Greyish; dark and furrowed at the foot",
+   "other": "Young shoots pale yellowish grey, sharply angled or ribbed; twigs hang with age",
+   "from": [
+    1,
+    2,
+    3,
+    6
+   ]
+  },
+  "Populus simonii": {
+   "shape": "Simple, diamond-shaped, broadest at or above the middle, 4-12 cm, tapering to both ends; short abrupt tip",
+   "edge": "Very fine, blunt teeth",
+   "stalk": "0.5-2.5 cm, rarely 4: very short; round, often reddish",
+   "detail": "Bright green above, very pale to whitish below, hairless; one of the first trees in leaf",
+   "fruit": "Slender catkins to 15 cm; small capsules opening in 2, rarely 3 parts",
+   "flower": "Male catkins 2-7 cm, 8-9 stamens, rarely to 25",
+   "bark": "Grey-green, later dark grey and furrowed",
+   "other": "Slender red-brown twigs; strong shoots sharply angled; often narrow or weeping",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Populus tremuloides": {
+   "shape": "Simple, broadly oval to round, 3-7 cm, with a short abrupt tip; base straight or rounded",
+   "edge": "18-40 fine, even teeth on each side, under 1 mm high",
+   "stalk": "About as long as the blade, thin, flattened sideways: leaves tremble",
+   "detail": "Glossy above, dull and pale below, hairless; no see-through rim",
+   "fruit": "Slender hanging catkins like those of the aspen, but smaller",
+   "flower": "Slender grey catkins 5-6 cm",
+   "bark": "Pale, yellowish to whitish, smooth",
+   "other": "North American; shoots red-brown",
+   "from": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "Populus suaveolens": {
+   "shape": "Simple, elliptic to oval, broadest about the middle, 5-12 cm; abrupt short tip, often twisted; base rounded or slightly heart-shaped",
+   "edge": "Fine blunt teeth; edge fringed with hairs",
+   "stalk": "0.5-4 cm, round, often slightly hairy",
+   "detail": "Dull green above, whitish below; smells of balsam",
+   "fruit": "Dense catkins about 10 cm; hairless capsules, often opening in 3 parts",
+   "flower": "Male catkins 4-5 cm",
+   "bark": "Grey-green and smooth, later dark grey and furrowed",
+   "other": "Young shoots round; mostly in Russia, where many dots may be hybrids",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Populus moscoviensis": {
+   "shape": "Simple, like P. suaveolens; tip sharp, but not always drawn out into a narrow point",
+   "edge": "Fine teeth with the edge slightly rolled in; fringed with hairs",
+   "stalk": "1-2 cm",
+   "detail": "Hairless but for the fringe",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of P. laurifolia and P. suaveolens: young shoots of suckers are ribbed; once common in Moscow, now rare",
+   "from": [
+    6
+   ]
+  },
+  "Populus nevensis": {
+   "shape": "Simple, thought to be oval with a clearly diamond-like outline, as in the Siberian poplar it closely resembles",
+   "edge": null,
+   "stalk": "Slightly flattened, with a narrow broken groove above",
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of four poplars; stout tree with some branches as thick as the trunk; stays green about 11 days longer than the Siberian poplar",
+   "from": [
+    6
+   ]
+  },
+  "Populus heterophylla": {
+   "shape": "Simple, broadly oval, 10-18 cm; tip blunt or rounded; base heart-shaped",
+   "edge": "Shallow, even, blunt teeth",
+   "stalk": "4-9 cm, round, felted at first",
+   "detail": "Thick white felt on opening; then dark green above, paler below, hairy on the veins; midrib yellow",
+   "fruit": "Few-fruited catkins; stalked capsules",
+   "flower": "Male catkins 3-6 cm, 12-20 stamens",
+   "bark": "Rough, scaly",
+   "other": "North American swamp tree, very rarely planted: dots in Europe are probably errors",
+   "from": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "Populus lasiocarpa": {
+   "shape": "Simple, huge, broadly oval, 15-30 cm; deeply heart-shaped base; pointed",
+   "edge": "Blunt, inward-bent teeth with glands",
+   "stalk": "5-10 cm, round, red",
+   "detail": "Bright green above with a red midrib; light green and hairy below, most on the veins",
+   "fruit": "Catkins 15-24 cm; hairy capsules of 1-1.7 cm opening in 3 parts",
+   "flower": "Male catkins 9-12 cm, 30-40 stamens",
+   "bark": "Dark grey, furrowed",
+   "other": "Very thick, angled shoots; Chinese, in collections",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Populus petrovskoe": {
+   "shape": "Simple, broadly oval, only about 1.2 times as long as wide, to 14 cm; base rounded, uneven, at times with two notches",
+   "edge": "Strong blunt teeth",
+   "stalk": "Slightly flattened, minutely hairy",
+   "detail": "Pale below; usually 1-2 glands where stalk and blade meet",
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid; very common in Moscow. Long straight branches in order, trunk covered with upright shoots, many suckers; often taken for P. × berolinensis",
+   "from": [
+    2,
+    6
+   ]
+  },
+  "Populus rasumovskoe": {
+   "shape": "Simple, oval to round, broadest below the middle; tip drawn out abruptly into a narrow point of 1-1.5 cm; base wedge-shaped or rounded",
+   "edge": null,
+   "stalk": "1.5-4 times shorter than the blade, round or slightly flattened, hardly grooved",
+   "detail": "No glands where stalk and blade meet",
+   "fruit": null,
+   "flower": "Only male trees",
+   "bark": null,
+   "other": "Hybrid from Moscow; wide crown, twig ends hanging 0.5-1 m; shoots round",
+   "from": [
+    6
+   ]
+  },
+  "Populus euphratica": {
+   "shape": "Simple, very variable on one tree: narrow like a willow's on young shoots, oval, triangular or kidney-shaped on old ones",
+   "edge": "Willow-like leaves mostly smooth-edged; broad ones with a few coarse teeth near the tip",
+   "stalk": "Short on narrow leaves; about as long as the blade on broad ones, slightly flattened",
+   "detail": "Blue-grey on both sides; 2 glands at the base",
+   "fruit": "Catkins to 9 cm; stalked capsules of 1-1.2 cm",
+   "flower": "Male catkins 2-3 cm; anthers purple-red",
+   "bark": "Grey-brown, furrowed at the foot",
+   "other": "Desert river banks of Asia; in Europe almost only near Elche in Spain or in collections",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Populus × hastata": {
+   "shape": "Simple, oval, between the two balsam poplars",
+   "edge": "Fine blunt teeth",
+   "stalk": "Round, grooved above",
+   "detail": "Whitish below; smells of balsam",
+   "fruit": "Capsules sparsely hairy, opening in 2-3 parts",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of eastern and western balsam poplar; 'Balsam Spire' is a narrow planted form",
+   "from": []
+  },
+  "Populus fremontii": {
+   "shape": "Simple, triangular, broadly diamond- or kidney-shaped, 4-10 cm wide and usually wider than long; short abrupt tip; base straight, broadly wedge- or slightly heart-shaped",
+   "edge": "Few coarse, rounded teeth, none on the tip and base",
+   "stalk": "4-7 cm, flattened sideways, soon hairless",
+   "detail": "Green on both sides; no glands at the base",
+   "fruit": "Catkins with short-stalked capsules",
+   "flower": "Catkins 5-10 cm",
+   "bark": null,
+   "other": "Western North America; in Europe only in collections",
+   "from": [
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Populus tremula",
+   "b": "Populus × canescens",
+   "differences": [
+    [
+     "shape",
+     "all leaves round to oval",
+     "leaves of long shoots oval-triangular, heart-shaped, to 10 cm"
+    ],
+    [
+     "stalk",
+     "hairless, strongly flattened",
+     "slightly flattened; grey-felted on long shoots"
+    ],
+    [
+     "detail",
+     "hairless on both sides by summer",
+     "grey felt below on long shoots until autumn"
+    ],
+    [
+     "bark",
+     "greenish grey, smooth",
+     "pale, with rows of dark scars"
+    ],
+    [
+     "bud",
+     "shiny brown, hairless",
+     "grey- or brown-felted"
+    ]
+   ]
+  },
+  {
+   "a": "Populus alba",
+   "b": "Populus × canescens",
+   "differences": [
+    [
+     "shape",
+     "long-shoot leaves lobed like a maple",
+     "never cut into maple-like lobes"
+    ],
+    [
+     "edge",
+     "triangular lobes with a few teeth",
+     "only large, blunt, uneven teeth"
+    ],
+    [
+     "stalk",
+     "shorter than the blade, white-felted",
+     "often nearly as long as the blade, hairless on short twigs"
+    ],
+    [
+     "detail",
+     "snow-white felt that stays until autumn",
+     "grey felt; short-twig leaves green below by summer"
+    ],
+    [
+     "habit",
+     "medium tree",
+     "often very tall"
+    ]
+   ]
+  },
+  {
+   "a": "Populus tremula",
+   "b": "Populus tremuloides",
+   "differences": [
+    [
+     "shape",
+     "blunt or shortly pointed",
+     "short abrupt tip"
+    ],
+    [
+     "edge",
+     "5-10 large, blunt, wavy teeth a side",
+     "18-40 fine, even teeth a side"
+    ],
+    [
+     "bark",
+     "greenish grey",
+     "paler, yellowish to whitish"
+    ]
+   ]
+  },
+  {
+   "a": "Populus nigra",
+   "b": "Populus canadensis",
+   "differences": [
+    [
+     "shape",
+     "diamond-shaped, wedge-shaped base, 5-10 cm",
+     "triangular, straight base, often larger"
+    ],
+    [
+     "edge",
+     "rim without hairs",
+     "rim with short hairs at first"
+    ],
+    [
+     "detail",
+     "no glands where stalk and blade meet",
+     "often 1-2 glands there"
+    ],
+    [
+     "fruit",
+     "capsules open in 2 parts",
+     "in 2-3 parts, or none: many clones are male"
+    ],
+    [
+     "bark",
+     "often large burrs",
+     "no burrs"
+    ],
+    [
+     "habit",
+     "heavy branches arching down",
+     "often planted in rows; crown open, branches rising"
+    ]
+   ]
+  },
+  {
+   "a": "Populus canadensis",
+   "b": "Populus deltoides",
+   "differences": [
+    [
+     "shape",
+     "7-10 cm, larger on strong shoots",
+     "10-18 cm, as wide as long"
+    ],
+    [
+     "edge",
+     "moderate teeth, sparse short hairs",
+     "coarse hooked teeth 2-5 mm high, dense fringe of hairs"
+    ],
+    [
+     "detail",
+     "0-2 glands at the base",
+     "2-5 clear glands at the base"
+    ],
+    [
+     "fruit",
+     "capsules open in 2-3 parts",
+     "in 3-4 parts"
+    ],
+    [
+     "flower",
+     "15-25 stamens, rarely 40",
+     "30-60 or more stamens"
+    ]
+   ]
+  },
+  {
+   "a": "Populus nigra",
+   "b": "Populus deltoides",
+   "differences": [
+    [
+     "shape",
+     "diamond-shaped, wedge-shaped base",
+     "broadly triangular, straight or slightly heart-shaped base"
+    ],
+    [
+     "edge",
+     "fine teeth, no hairs",
+     "coarse hooked teeth, dense fringe of hairs"
+    ],
+    [
+     "detail",
+     "no glands at the base",
+     "2-5 glands at the base"
+    ],
+    [
+     "fruit",
+     "capsules open in 2 parts",
+     "in 3-4 parts"
+    ]
+   ]
+  },
+  {
+   "a": "Populus nigra",
+   "b": "Populus tremula",
+   "differences": [
+    [
+     "shape",
+     "diamond-shaped with a long thin tip",
+     "almost round, blunt"
+    ],
+    [
+     "edge",
+     "many fine teeth, see-through rim",
+     "few large wavy teeth, no such rim"
+    ],
+    [
+     "bark",
+     "dark, deeply furrowed",
+     "smooth, greenish grey"
+    ]
+   ]
+  },
+  {
+   "a": "Populus nigra",
+   "b": "Betula pendula",
+   "differences": [
+    [
+     "edge",
+     "single blunt teeth",
+     "double sharp teeth"
+    ],
+    [
+     "stalk",
+     "long, flattened: leaves tremble",
+     "short, round, thin"
+    ],
+    [
+     "fruit",
+     "capsules with cottony seeds",
+     "small cylinders that crumble into scales"
+    ],
+    [
+     "bark",
+     "dark, furrowed",
+     "white, with black cracks at the foot"
+    ]
+   ]
+  },
+  {
+   "a": "Populus nigra",
+   "b": "Populus × berolinensis",
+   "differences": [
+    [
+     "stalk",
+     "flattened like a knife",
+     "round or only slightly flattened"
+    ],
+    [
+     "detail",
+     "green on both sides",
+     "paler, sometimes slightly whitish below"
+    ],
+    [
+     "twig",
+     "round",
+     "slightly angled"
+    ]
+   ]
+  },
+  {
+   "a": "Populus balsamifera",
+   "b": "Populus tristis",
+   "differences": [
+    [
+     "shape",
+     "7-12 cm",
+     "8-12 cm, to 25 on strong shoots"
+    ],
+    [
+     "detail",
+     "whitish below",
+     "very white below"
+    ],
+    [
+     "fruit",
+     "hairless capsules, 2 parts",
+     "hairy capsules, 3 parts"
+    ],
+    [
+     "bark",
+     "not peeling",
+     "peeling on young trees"
+    ],
+    [
+     "twig",
+     "round, hairless",
+     "slightly angled, often hairy at first"
+    ]
+   ]
+  },
+  {
+   "a": "Populus balsamifera",
+   "b": "Populus × ontariensis",
+   "differences": [
+    [
+     "shape",
+     "oval, rounded base, 7-12 cm",
+     "broad, heart-shaped, 12-16 cm"
+    ],
+    [
+     "edge",
+     "fine teeth",
+     "coarse teeth, fringe of hairs"
+    ],
+    [
+     "stalk",
+     "hairless or slightly hairy",
+     "hairy"
+    ],
+    [
+     "detail",
+     "almost hairless below",
+     "hairy below, most on the veins"
+    ],
+    [
+     "habit",
+     "branches rising",
+     "wide, open crown"
+    ]
+   ]
+  },
+  {
+   "a": "Populus tristis",
+   "b": "Populus × ontariensis",
+   "differences": [
+    [
+     "shape",
+     "oval to long oval",
+     "broad, heart-shaped like a lime leaf"
+    ],
+    [
+     "edge",
+     "fine shallow teeth",
+     "coarse teeth, fringe of hairs"
+    ],
+    [
+     "detail",
+     "very white below, soon hairless",
+     "whitish and hairy below"
+    ],
+    [
+     "fruit",
+     "hairy capsules, 3 parts",
+     "2 parts"
+    ]
+   ]
+  },
+  {
+   "a": "Populus tristis",
+   "b": "Populus × generosa",
+   "differences": [
+    [
+     "edge",
+     "fine shallow teeth, no clear rim",
+     "coarse teeth, narrow see-through rim"
+    ],
+    [
+     "stalk",
+     "round, grooved above",
+     "slightly flattened"
+    ],
+    [
+     "detail",
+     "very white below",
+     "pale green below"
+    ]
+   ]
+  },
+  {
+   "a": "Populus canadensis",
+   "b": "Populus × generosa",
+   "differences": [
+    [
+     "stalk",
+     "clearly flattened",
+     "nearly round"
+    ],
+    [
+     "detail",
+     "same green on both sides; no smell",
+     "paler below"
+    ]
+   ]
+  },
+  {
+   "a": "Populus × ontariensis",
+   "b": "Populus deltoides",
+   "differences": [
+    [
+     "shape",
+     "heart-shaped base",
+     "mostly straight base"
+    ],
+    [
+     "stalk",
+     "round or slightly flattened, hairy",
+     "flattened, hairless"
+    ],
+    [
+     "detail",
+     "whitish and hairy below",
+     "green on both sides, hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Populus balsamifera",
+   "b": "Populus suaveolens",
+   "differences": [
+    [
+     "shape",
+     "broadest below the middle; tip straight",
+     "broadest about the middle; short, often twisted tip"
+    ],
+    [
+     "stalk",
+     "2-6 cm",
+     "0.5-4 cm, often shorter"
+    ],
+    [
+     "detail",
+     "shiny above",
+     "dull above"
+    ],
+    [
+     "fruit",
+     "2 parts",
+     "often 3 parts"
+    ]
+   ]
+  },
+  {
+   "a": "Populus × hastata",
+   "b": "Populus balsamifera",
+   "differences": [
+    [
+     "fruit",
+     "sparsely hairy, 2-3 parts",
+     "hairless, 2 parts"
+    ]
+   ]
+  },
+  {
+   "a": "Populus × hastata",
+   "b": "Populus tristis",
+   "differences": [
+    [
+     "fruit",
+     "sparsely hairy, 2-3 parts",
+     "densely hairy, 3 parts"
+    ]
+   ]
+  },
+  {
+   "a": "Populus laurifolia",
+   "b": "Populus suaveolens",
+   "differences": [
+    [
+     "shape",
+     "lance-shaped on long shoots",
+     "elliptic to oval"
+    ],
+    [
+     "edge",
+     "very fine teeth",
+     "fine teeth, fringe of hairs"
+    ],
+    [
+     "twig",
+     "sharply angled",
+     "round"
+    ]
+   ]
+  },
+  {
+   "a": "Populus laurifolia",
+   "b": "Populus × berolinensis",
+   "differences": [
+    [
+     "shape",
+     "lance-shaped on long shoots",
+     "oval to diamond-shaped on all shoots"
+    ],
+    [
+     "stalk",
+     "grooved above, hairy",
+     "hardly grooved, soon hairless"
+    ],
+    [
+     "detail",
+     "greyish white below",
+     "pale green below"
+    ],
+    [
+     "habit",
+     "wide, twigs hanging",
+     "narrow, upright"
+    ]
+   ]
+  },
+  {
+   "a": "Populus laurifolia",
+   "b": "Salix alba",
+   "differences": [
+    [
+     "edge",
+     "very fine blunt teeth",
+     "very fine sharp teeth"
+    ],
+    [
+     "stalk",
+     "1-5 cm",
+     "under 1 cm"
+    ],
+    [
+     "detail",
+     "broader leaves on short twigs; net of veins below",
+     "all leaves narrow, silky-haired below"
+    ],
+    [
+     "bud",
+     "several scales, sticky",
+     "one scale, dry"
+    ]
+   ]
+  },
+  {
+   "a": "Populus × berolinensis",
+   "b": "Populus petrovskoe",
+   "differences": [
+    [
+     "shape",
+     "1.5-2 times as long as wide; even base",
+     "about 1.2 times as long as wide; uneven base, sometimes notched"
+    ],
+    [
+     "edge",
+     "fine teeth",
+     "strong teeth"
+    ],
+    [
+     "habit",
+     "narrow, upright, no suckers",
+     "wide, many suckers, shoots along the trunk"
+    ]
+   ]
+  },
+  {
+   "a": "Populus petrovskoe",
+   "b": "Populus rasumovskoe",
+   "differences": [
+    [
+     "shape",
+     "uneven base; short tip",
+     "even base; narrow tip of 1-1.5 cm"
+    ],
+    [
+     "detail",
+     "usually 1-2 glands at the base",
+     "no glands"
+    ],
+    [
+     "twig",
+     "angled",
+     "round"
+    ],
+    [
+     "habit",
+     "straight rising branches",
+     "twig ends hanging"
+    ]
+   ]
+  },
+  {
+   "a": "Populus petrovskoe",
+   "b": "Populus nevensis",
+   "differences": [
+    [
+     "shape",
+     "broadly oval, not diamond-like",
+     "oval with a diamond-like outline"
+    ],
+    [
+     "habit",
+     "branches in regular order",
+     "some branches as thick as the trunk"
+    ]
+   ]
+  },
+  {
+   "a": "Populus rasumovskoe",
+   "b": "Populus nevensis",
+   "differences": [
+    [
+     "shape",
+     "oval to round, narrow tip of 1-1.5 cm",
+     "diamond-like outline"
+    ],
+    [
+     "habit",
+     "twig ends hanging",
+     "stout, thick branches"
+    ]
+   ]
+  },
+  {
+   "a": "Populus moscoviensis",
+   "b": "Populus suaveolens",
+   "differences": [
+    [
+     "shape",
+     "tip sharp, not always drawn out",
+     "tip short, narrow, often twisted"
+    ],
+    [
+     "twig",
+     "ribbed on suckers",
+     "round"
+    ]
+   ]
+  },
+  {
+   "a": "Populus moscoviensis",
+   "b": "Populus laurifolia",
+   "differences": [
+    [
+     "shape",
+     "elliptic to oval",
+     "lance-shaped on long shoots"
+    ],
+    [
+     "detail",
+     "hairless but for the fringe",
+     "slightly hairy below"
+    ]
+   ]
+  },
+  {
+   "a": "Populus simonii",
+   "b": "Populus suaveolens",
+   "differences": [
+    [
+     "shape",
+     "diamond-shaped, broadest at or above the middle; wedge-shaped base",
+     "elliptic; rounded base"
+    ],
+    [
+     "edge",
+     "no fringe of hairs",
+     "fringe of hairs"
+    ],
+    [
+     "detail",
+     "hairless",
+     "often slightly hairy"
+    ],
+    [
+     "twig",
+     "strong shoots sharply angled",
+     "round"
+    ]
+   ]
+  },
+  {
+   "a": "Populus simonii",
+   "b": "Populus nigra",
+   "differences": [
+    [
+     "shape",
+     "broadest at or above the middle",
+     "broadest below the middle; long thin tip"
+    ],
+    [
+     "stalk",
+     "very short, round",
+     "long, flattened"
+    ],
+    [
+     "detail",
+     "whitish below",
+     "green below"
+    ]
+   ]
+  },
+  {
+   "a": "Populus lasiocarpa",
+   "b": "Populus heterophylla",
+   "differences": [
+    [
+     "shape",
+     "15-30 cm, pointed",
+     "10-18 cm, blunt or rounded tip"
+    ],
+    [
+     "stalk",
+     "red",
+     "not red"
+    ],
+    [
+     "detail",
+     "midrib red",
+     "midrib yellow"
+    ]
+   ]
+  },
+  {
+   "a": "Populus fremontii",
+   "b": "Populus deltoides",
+   "differences": [
+    [
+     "shape",
+     "wider than long, 4-10 cm wide",
+     "as wide as long, 10-18 cm"
+    ],
+    [
+     "edge",
+     "few rounded teeth",
+     "many hooked teeth, dense fringe of hairs"
+    ],
+    [
+     "detail",
+     "no glands at the base",
+     "2-5 glands at the base"
+    ]
+   ]
+  },
+  {
+   "a": "Populus fremontii",
+   "b": "Populus nigra",
+   "differences": [
+    [
+     "shape",
+     "wider than long; base straight",
+     "longer than wide; base wedge-shaped"
+    ],
+    [
+     "edge",
+     "few coarse teeth",
+     "many fine teeth"
+    ]
+   ]
+  },
+  {
+   "a": "Populus euphratica",
+   "b": "Elaeagnus angustifolia",
+   "differences": [
+    [
+     "shape",
+     "narrow and broad leaves on one tree",
+     "all leaves narrow"
+    ],
+    [
+     "detail",
+     "blue-grey, no silver scales",
+     "silvery scales, above all below"
+    ],
+    [
+     "fruit",
+     "capsules with cottony seeds",
+     "like small yellowish olives"
+    ]
+   ]
+  },
+  {
+   "a": "Populus alba",
+   "b": "Acer pseudoplatanus",
+   "differences": [
+    [
+     "shape",
+     "3-5 lobes only on long shoots; small oval leaves elsewhere",
+     "5 lobes on all leaves"
+    ],
+    [
+     "stalk",
+     "short, white-felted",
+     "long, hairless"
+    ],
+    [
+     "detail",
+     "leaves one by one; white felt below",
+     "leaves in facing pairs; no felt"
+    ],
+    [
+     "fruit",
+     "cottony seeds",
+     "winged keys in pairs"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Some leaves narrow like a willow's, others broad with a few coarse teeth, all blue-grey",
+    [
+     "Populus euphratica"
+    ]
+   ],
+   [
+    "shape",
+    "No willow-like leaves, or if narrow, dark green above and whitish below",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Leaves of long shoots covered below with white or grey felt that stays",
+    "3"
+   ],
+   [
+    "detail",
+    "Full-grown leaves without felt below, at most hairy on the veins",
+    "4"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaves of long shoots with 3-5 lobes like a maple; felt snow-white",
+    [
+     "Populus alba"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves of long shoots only coarsely toothed; felt grey",
+    [
+     "Populus × canescens"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "stalk",
+    "Leaf stalk clearly flattened sideways like a knife below the blade: leaves tremble",
+    "5"
+   ],
+   [
+    "stalk",
+    "Leaf stalk round, or only slightly flattened",
+    "9"
+   ]
+  ],
+  "5": [
+   [
+    "shape",
+    "Leaves almost round, without a long tip or see-through rim",
+    "6"
+   ],
+   [
+    "shape",
+    "Leaves triangular or diamond-shaped, with a drawn-out tip and a see-through rim",
+    "7"
+   ]
+  ],
+  "6": [
+   [
+    "edge",
+    "5-10 large, blunt, wavy teeth on each side",
+    [
+     "Populus tremula"
+    ]
+   ],
+   [
+    "edge",
+    "18-40 fine, even teeth on each side",
+    [
+     "Populus tremuloides"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "shape",
+    "Most leaves diamond-shaped with a wedge-shaped base, longer than wide; rim without hairs",
+    [
+     "Populus nigra"
+    ]
+   ],
+   [
+    "shape",
+    "Most leaves triangular with a broad, almost straight base; or wider than long",
+    "8"
+   ]
+  ],
+  "8": [
+   [
+    "shape",
+    "Leaves usually wider than long, with a few rounded teeth and no glands at the base",
+    [
+     "Populus fremontii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves as long as wide or longer; often glands where stalk and blade meet",
+    "17"
+   ]
+  ],
+  "17": [
+   [
+    "edge",
+    "Coarse hooked teeth 2-5 mm high, dense fringe of hairs; leaves 10-18 cm",
+    [
+     "Populus deltoides"
+    ]
+   ],
+   [
+    "edge",
+    "Lower blunt teeth, few or no hairs on the rim; leaves mostly 7-10 cm",
+    [
+     "Populus canadensis"
+    ]
+   ]
+  ],
+  "9": [
+   [
+    "shape",
+    "Very large heart-shaped leaves, 10-30 cm, light green and hairy below; buds hardly sticky",
+    "10"
+   ],
+   [
+    "shape",
+    "Leaves smaller, or not heart-shaped, or whitish below; buds sticky and often scented",
+    "11"
+   ]
+  ],
+  "10": [
+   [
+    "stalk",
+    "Leaf stalk and midrib red; leaves pointed",
+    [
+     "Populus lasiocarpa"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk not red, midrib yellow; leaves blunt",
+    [
+     "Populus heterophylla"
+    ]
+   ]
+  ],
+  "11": [
+   [
+    "shape",
+    "Leaves broadest at or above the middle, tapering to both ends; stalk mostly 0.5-2.5 cm",
+    [
+     "Populus simonii"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves broadest at or below the middle, base rounded, heart-shaped or shortly wedge-shaped",
+    "12"
+   ]
+  ],
+  "12": [
+   [
+    "shape",
+    "Leaves broad and heart-shaped like a lime leaf, about 12-16 cm, whitish and hairy below",
+    [
+     "Populus × ontariensis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves oval, diamond-like or lance-shaped, not clearly heart-shaped",
+    "13"
+   ]
+  ],
+  "13": [
+   [
+    "stalk",
+    "Leaf stalk slightly flattened just below the blade, or with hardly any groove above",
+    "14"
+   ],
+   [
+    "stalk",
+    "Leaf stalk round, with a clear groove along the upper side",
+    "18"
+   ]
+  ],
+  "14": [
+   [
+    "shape",
+    "Leaves 1.5-2 times as long as wide, even base; narrow upright tree without suckers",
+    [
+     "Populus × berolinensis"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves only a little longer than wide, or tree with a wide crown",
+    "15"
+   ]
+  ],
+  "15": [
+   [
+    "shape",
+    "Tip drawn out abruptly into a narrow point of 1-1.5 cm; leaves oval to round",
+    [
+     "Populus rasumovskoe"
+    ]
+   ],
+   [
+    "shape",
+    "Tip not drawn out into such a narrow point",
+    "16"
+   ]
+  ],
+  "16": [
+   [
+    "shape",
+    "Outline clearly diamond-like",
+    [
+     "Populus nevensis"
+    ]
+   ],
+   [
+    "shape",
+    "Outline broadly oval to triangular",
+    [
+     "Populus petrovskoe",
+     "Populus × generosa"
+    ]
+   ]
+  ],
+  "18": [
+   [
+    "shape",
+    "Leaves of long shoots narrow and lance-shaped; young shoots sharply angled",
+    [
+     "Populus laurifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves of long shoots oval or elliptic",
+    "19"
+   ]
+  ],
+  "19": [
+   [
+    "shape",
+    "Leaves broadest about the middle; stalk mostly under 3 cm",
+    "20"
+   ],
+   [
+    "shape",
+    "Leaves broadest clearly below the middle; stalk mostly 3-6 cm",
+    "21"
+   ]
+  ],
+  "20": [
+   [
+    "shape",
+    "Tip short, narrow, often twisted; young shoots round",
+    [
+     "Populus suaveolens"
+    ]
+   ],
+   [
+    "shape",
+    "Tip sharp, not always drawn out; young shoots of suckers ribbed",
+    [
+     "Populus moscoviensis"
+    ]
+   ]
+  ],
+  "21": [
+   [
+    "fruit",
+    "Capsules hairless, opening in 2 parts",
+    [
+     "Populus balsamifera"
+    ]
+   ],
+   [
+    "fruit",
+    "Capsules hairy, opening in 3 parts, sometimes 2",
+    [
+     "Populus tristis",
+     "Populus × hastata"
+    ]
+   ]
+  ]
+ }
+}

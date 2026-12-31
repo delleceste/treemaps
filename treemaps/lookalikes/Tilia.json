@@ -1,0 +1,1120 @@
+{
+ "genus": "Tilia",
+ "note": "Limes cross freely and many planted trees are hybrids. Look at leaves from the crown, not at the shoots around the trunk, whose leaves are larger and hairier. Turn the leaf over: colour, hairs and tufts below say most; then feel whether the nuts are ribbed.",
+ "sources": [
+  {
+   "name": "Flora Europaea 2: Tilia (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402C-FEC8-E261-FD26-F561D0FDF5EE"
+  },
+  {
+   "name": "Flora of China 12: Tilia",
+   "url": "https://www.iplant.cn/foc/pdf/Tilia.pdf"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2 (1916)",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Pigott & Francis 1999: Tilia dasystyla in Crimea, Edinburgh Journal of Botany 56",
+   "url": "https://journals.rbge.org.uk/ejb/article/download/987/878"
+  },
+  {
+   "name": "Go Botany: key to Tilia",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/tilia/"
+  },
+  {
+   "name": "City of Portland: Lindens",
+   "url": "https://www.portland.gov/trees/get-involved/documents/tilia-linden/download"
+  }
+ ],
+ "species": {
+  "Tilia cordata": {
+   "shape": "Simple, almost round, heart-shaped, 3-6 cm, about as wide as long; short abrupt tip",
+   "edge": "Fine, sharp teeth",
+   "stalk": "1.5-3 cm, slender, hairless",
+   "detail": "Dark green above; bluish green below, hairless but for rusty tufts in the vein corners; the small cross veins do not stand out",
+   "fruit": "Round nut of about 5-6 mm, thin-shelled, smooth or barely ribbed; crushed easily",
+   "flower": "4-15 flowers in clusters that stand out or up; the last of the three common limes to flower",
+   "bark": "Much the same in all limes: smooth when young, furrowed with age",
+   "from": [
+    0,
+    2,
+    3,
+    5,
+    6
+   ]
+  },
+  "Tilia platyphyllos": {
+   "shape": "Simple, round heart-shaped, often lopsided, 6-12 cm; abrupt short tip",
+   "edge": "Regular sharp teeth without bristles",
+   "stalk": "1.5-5 cm, hairy",
+   "detail": "Green on both sides; softly hairy below, most on the veins, with simple hairs; often hairy above; rarely almost hairless",
+   "fruit": "Nut of 8-10 mm with 5 strong ribs, felted, woody: too hard to crush",
+   "flower": "Few and large: mostly 3, at most 6, hanging; the first lime to flower",
+   "bark": "Much the same in all limes: smooth when young, furrowed with age",
+   "other": "Young shoots usually hairy; clean trunk without burrs",
+   "from": [
+    0,
+    2,
+    3,
+    5,
+    6
+   ]
+  },
+  "Tilia × europaea": {
+   "shape": "Simple, broadly oval, 6-10 cm; base heart-shaped and lopsided, or nearly straight; short tip",
+   "edge": "Sharp teeth",
+   "stalk": "3-5 cm, hairless",
+   "detail": "Dull dark green above; green below, hairless but for pale tufts in the vein corners; the small cross veins stand out below",
+   "fruit": "Nut slightly ribbed, felted, hard-shelled",
+   "flower": "5-10 in hanging clusters",
+   "bark": "Much the same in all limes: smooth when young, furrowed with age",
+   "other": "Trunk often with burrs and a thicket of shoots at the foot; the usual avenue lime",
+   "from": [
+    0,
+    2,
+    3,
+    6
+   ]
+  },
+  "Tilia tomentosa": {
+   "shape": "Simple, almost round, 5-10 cm; heart-shaped to nearly straight base; short tip",
+   "edge": "Sharp teeth, some double; now and then small lobes",
+   "stalk": "2-3.5 cm, felted; 3-6 cm in the weeping form (petiolaris)",
+   "detail": "Dark green above; below covered by a close white felt of star-shaped hairs, without tufts: flashes silver in the wind",
+   "fruit": "Oval nut of 8-10 mm, white-felted, finely warty, faintly 5-angled; flat with 5 grooves in the weeping form",
+   "flower": "7-10 in hanging clusters, strongly scented; the last to flower, late July",
+   "bark": "Much the same in all limes: smooth when young, furrowed with age",
+   "other": "Young shoots woolly; branches stiffly upright, or hanging in the weeping form",
+   "from": [
+    0,
+    2,
+    3,
+    6
+   ]
+  },
+  "Tilia × euchlora": {
+   "shape": "Simple, round to oval, lopsided heart-shaped, 5-10 cm; short abrupt tip",
+   "edge": "Fine, even, sharp teeth with tiny bristle tips",
+   "stalk": "3-5 cm, hairless",
+   "detail": "Strikingly glossy dark green above; paler green below, hairless but for brown tufts in the vein corners",
+   "fruit": "Longish nut, narrowed at both ends, slightly ribbed, felted",
+   "flower": "3-7 in hanging clusters; late July",
+   "bark": null,
+   "other": "Outer branches hang down gracefully; planted in streets",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Tilia americana": {
+   "shape": "Simple, broadly oval, 10-20 cm; base heart-shaped to straight, short abrupt tip",
+   "edge": "Coarse teeth with long points",
+   "stalk": "3-5 cm, hairless",
+   "detail": "Light green and shiny below, with small tufts in the side-vein corners but none where the veins start at the stalk; the form heterophylla is white-felted below",
+   "fruit": "Round to oval nut, thick-shelled, without ribs",
+   "flower": "6-15 in hanging clusters, large, about 1.5 cm across",
+   "bark": "Much the same in all limes: smooth when young, furrowed with age",
+   "other": "North American; shoots stout, green, hairless",
+   "from": [
+    2,
+    3,
+    6
+   ]
+  },
+  "Tilia dasystyla": {
+   "shape": "Simple, round to oval, 5-8 cm in the Crimean form, 7-13 cm in the Caucasian one; heart-shaped or lopsided base",
+   "edge": "Sharp teeth, each with a fine thread-like tip of about 1 mm",
+   "stalk": null,
+   "detail": "Green on both sides, glossy above in the Crimean form, dull in the Caucasian; light brown tufts in the vein corners below",
+   "fruit": "Round to oval nut of about 1 cm, clearly 5-ribbed",
+   "flower": "3-7 or more; the style in the middle often hairy",
+   "bark": null,
+   "other": "Wild in Crimea, the Caucasus and northern Turkey",
+   "from": [
+    0,
+    2,
+    4
+   ]
+  },
+  "Tilia endochrysea": {
+   "shape": "Simple, broad to narrow oval or almost triangular, 7-16 cm, some with 3-5 lobes near the tip; lopsided base",
+   "edge": "Few tiny teeth, 5-12 mm apart",
+   "stalk": "3-7 cm, almost hairless",
+   "detail": "Grey-white felt of star-shaped hairs below, sometimes lost",
+   "fruit": "Round, leathery; splits into 5 parts when dry, unlike other limes",
+   "flower": "8-32 in long clusters of 9-16 cm",
+   "bark": "Grey, with long dark cracks",
+   "other": "From southern China. Dots in Crimea and the Caucasus surely mean the Caucasian lime, long called T. begoniifolia like this one",
+   "from": [
+    1
+   ]
+  },
+  "Tilia amurensis": {
+   "shape": "Simple, round to broadly oval, 4.5-6 cm; heart-shaped base; pointed, now and then 3-lobed tip",
+   "edge": "Sharp teeth of about 1 mm, coarser than in the small-leaved lime",
+   "stalk": "2-3.5 cm, slender, hairless",
+   "detail": "Greenish below, hairless but for tufts in the vein corners",
+   "fruit": "Round to oval nut of 5-8 mm, felted, with 5 weak or clear angles; thin-shelled",
+   "flower": "3-20 in clusters of 3-5 cm; no petal-like scales",
+   "bark": "Dark grey, thin, flaking",
+   "from": [
+    1,
+    2
+   ]
+  },
+  "Tilia mongolica": {
+   "shape": "Simple, almost round, 4-7 cm, usually 3-lobed like a small maple leaf, with a pointed tip",
+   "edge": "Few, coarse, triangular teeth with thin points",
+   "stalk": "2-3.5 cm, slender, reddish, hairless",
+   "detail": "Glossy above; pale or bluish below, hairless but for tufts in the vein corners",
+   "fruit": "Small nut of 6-8 mm, downy, faintly 5-angled",
+   "flower": "6-20 or more; clusters of 5-8 cm",
+   "bark": "Greyish, peeling in uneven pieces",
+   "other": "Small, graceful tree; shoots reddish; leaves reddish when opening",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Tilia japonica": {
+   "shape": "Simple, almost round, heart-shaped, 5-10 cm; short abrupt tip",
+   "edge": "Fine, sharp teeth",
+   "stalk": "2.5-5 cm, slender, hairless",
+   "detail": "Bluish green below, hairless but for tufts in the vein corners",
+   "fruit": "Oval nut, thin-shelled, not ribbed",
+   "flower": "7-40 in hanging clusters; petal-like scales beside the stamens",
+   "bark": null,
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Tilia henryana": {
+   "shape": "Simple, round to broadly oval, 5-12 cm; heart-shaped or straight base; short narrow tip",
+   "edge": "Unmistakable: each vein runs out into a soft bristle of 3-5 mm",
+   "stalk": "2-5 cm, usually hairy",
+   "detail": "Brownish star-shaped hairs and tufts below; hairless but for the tufts in the form subglabra",
+   "fruit": "Nut of 7-9 mm with 5 ribs",
+   "flower": "20-100 in large clusters, late in the summer",
+   "bark": "Pale grey, cracked",
+   "other": "Young leaves often pink-bronze",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Tilia mandshurica": {
+   "shape": "Simple, round to oval, 8-15 cm; heart-shaped base; sometimes slightly lobed",
+   "edge": "Coarse triangular teeth, 1.5-5 mm, with long points",
+   "stalk": "2-7 cm, stout, felted",
+   "detail": "Grey to whitish felt of star-shaped hairs below, without tufts in the vein corners",
+   "fruit": "Round nut of 7-9 mm, faintly ribbed, felted",
+   "flower": "6-12, rarely 20, in felted clusters",
+   "bark": "Dark grey, cracked lengthwise with age",
+   "other": "Young shoots and buds with brownish felt",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Tilia maximowicziana": {
+   "shape": "Simple, round to oval, 8-14 cm; lopsided heart-shaped base; short abrupt tip",
+   "edge": "Coarse, broad teeth with a tiny point",
+   "stalk": "3-7 cm, often felted",
+   "detail": "Grey felt of star-shaped hairs below, partly lost later, and also brown tufts in the vein corners",
+   "fruit": "Round nut of about 1 cm, with 5 ribs",
+   "flower": "10-18 in hanging, felted clusters",
+   "bark": null,
+   "other": "Japanese; young shoots felted",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Tilia × haynaldiana": {
+   "shape": "Simple, heart-shaped, between the large-leaved and the silver lime",
+   "edge": "Sharp teeth",
+   "stalk": null,
+   "detail": "Star-shaped hairs below as in the silver lime, but thinner, so that the green shows through",
+   "fruit": "Ribbed as in the large-leaved lime",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of large-leaved and silver lime, in the Balkans and Hungary",
+   "from": []
+  },
+  "Tilia × juranyiana": {
+   "shape": "Simple, heart-shaped, between the small-leaved and the silver lime",
+   "edge": "Teeth with a tiny sharp point",
+   "stalk": null,
+   "detail": "Glossy above; only scattered star-shaped hairs below",
+   "fruit": "Oval nut, slightly ribbed",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of small-leaved and silver lime, first found in Hungary",
+   "from": [
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Tilia cordata",
+   "b": "Tilia × europaea",
+   "differences": [
+    [
+     "shape",
+     "3-6 cm, as wide as long",
+     "6-10 cm"
+    ],
+    [
+     "stalk",
+     "1.5-3 cm",
+     "3-5 cm"
+    ],
+    [
+     "detail",
+     "bluish below; rusty tufts; cross veins hardly visible",
+     "green below; pale tufts; cross veins stand out"
+    ],
+    [
+     "fruit",
+     "thin-shelled, crushed easily, no ribs",
+     "hard-shelled, slightly ribbed"
+    ],
+    [
+     "flower",
+     "clusters stand out or up",
+     "clusters hang"
+    ],
+    [
+     "habit",
+     "mostly clean trunk",
+     "often a thicket of shoots at the foot, and burrs"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia platyphyllos",
+   "b": "Tilia × europaea",
+   "differences": [
+    [
+     "shape",
+     "6-12 cm, round",
+     "6-10 cm, broadly oval"
+    ],
+    [
+     "stalk",
+     "hairy",
+     "hairless"
+    ],
+    [
+     "detail",
+     "soft hairs all over the underside, on the veins above all",
+     "hairless below but for tufts in the vein corners"
+    ],
+    [
+     "fruit",
+     "5 strong ribs",
+     "slightly ribbed"
+    ],
+    [
+     "flower",
+     "mostly 3 together",
+     "5-10 together"
+    ],
+    [
+     "twig",
+     "young shoots usually hairy",
+     "hairless"
+    ],
+    [
+     "habit",
+     "clean trunk",
+     "burrs and shoots at the foot"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia cordata",
+   "b": "Tilia platyphyllos",
+   "differences": [
+    [
+     "shape",
+     "3-6 cm",
+     "6-12 cm"
+    ],
+    [
+     "stalk",
+     "1.5-3 cm, hairless",
+     "1.5-5 cm, hairy"
+    ],
+    [
+     "detail",
+     "bluish below, hairless but for rusty tufts",
+     "green and softly hairy below"
+    ],
+    [
+     "fruit",
+     "thin-shelled, crushed easily, no ribs",
+     "woody, 5 strong ribs"
+    ],
+    [
+     "flower",
+     "4-15 together, standing out; late",
+     "mostly 3, hanging; early"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia tomentosa",
+   "b": "Tilia platyphyllos",
+   "differences": [
+    [
+     "edge",
+     "sharp teeth, some double",
+     "regular single teeth"
+    ],
+    [
+     "detail",
+     "close white felt below",
+     "green below, with soft single hairs"
+    ],
+    [
+     "fruit",
+     "finely warty, faintly angled",
+     "5 strong ribs"
+    ],
+    [
+     "flower",
+     "7-10 together, late July",
+     "mostly 3 together, June"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia × euchlora",
+   "b": "Tilia × europaea",
+   "differences": [
+    [
+     "edge",
+     "fine even teeth with tiny bristle tips",
+     "plain sharp teeth"
+    ],
+    [
+     "detail",
+     "very glossy above; brown tufts",
+     "dull above; pale tufts"
+    ],
+    [
+     "fruit",
+     "narrowed at both ends",
+     "almost round"
+    ],
+    [
+     "habit",
+     "outer branches hang; clean foot",
+     "shoots around the foot"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia × euchlora",
+   "b": "Tilia cordata",
+   "differences": [
+    [
+     "shape",
+     "5-10 cm",
+     "3-6 cm"
+    ],
+    [
+     "stalk",
+     "3-5 cm",
+     "1.5-3 cm"
+    ],
+    [
+     "detail",
+     "very glossy above, green below",
+     "little gloss above, bluish below"
+    ],
+    [
+     "fruit",
+     "longish, narrowed at both ends",
+     "round, thin-shelled"
+    ],
+    [
+     "flower",
+     "3-7, hanging",
+     "4-15, standing out or up"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia × euchlora",
+   "b": "Tilia dasystyla",
+   "differences": [
+    [
+     "edge",
+     "fine teeth, tiny bristle tips",
+     "teeth with a thread-like tip of about 1 mm"
+    ],
+    [
+     "fruit",
+     "narrowed at both ends, slightly ribbed",
+     "rounded at both ends, clearly ribbed"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia dasystyla",
+   "b": "Tilia platyphyllos",
+   "differences": [
+    [
+     "edge",
+     "teeth with a thread-like tip of about 1 mm",
+     "short pointed teeth without thread"
+    ],
+    [
+     "detail",
+     "hairless below but for brown tufts",
+     "softly hairy below"
+    ],
+    [
+     "flower",
+     "style often hairy",
+     "style hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia endochrysea",
+   "b": "Tilia dasystyla",
+   "differences": [
+    [
+     "shape",
+     "often longer than wide, some lobed near the tip",
+     "round to oval, not lobed"
+    ],
+    [
+     "edge",
+     "tiny teeth, 5-12 mm apart",
+     "close teeth, about 4-5 in 1 cm, with thread-like tips"
+    ],
+    [
+     "detail",
+     "grey-white felt below",
+     "green below, brown tufts"
+    ],
+    [
+     "fruit",
+     "leathery, splits open",
+     "woody, ribbed, stays closed"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia endochrysea",
+   "b": "Tilia tomentosa",
+   "differences": [
+    [
+     "shape",
+     "often longer than wide, some lobed near the tip",
+     "almost round"
+    ],
+    [
+     "edge",
+     "tiny teeth, far apart",
+     "close sharp teeth"
+    ],
+    [
+     "stalk",
+     "almost hairless",
+     "felted"
+    ],
+    [
+     "fruit",
+     "leathery, splits open",
+     "hard, stays closed"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia americana",
+   "b": "Tilia platyphyllos",
+   "differences": [
+    [
+     "shape",
+     "10-20 cm",
+     "6-12 cm"
+    ],
+    [
+     "edge",
+     "coarse teeth with long points",
+     "regular sharp teeth"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "hairy"
+    ],
+    [
+     "detail",
+     "shiny and hairless below but for small tufts",
+     "softly hairy below"
+    ],
+    [
+     "fruit",
+     "no ribs",
+     "5 strong ribs"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia americana",
+   "b": "Tilia × europaea",
+   "differences": [
+    [
+     "shape",
+     "10-20 cm",
+     "6-10 cm"
+    ],
+    [
+     "edge",
+     "coarse teeth with long points",
+     "sharp short teeth"
+    ],
+    [
+     "detail",
+     "no tufts where the veins start at the stalk",
+     "tufts there too"
+    ],
+    [
+     "fruit",
+     "thick-shelled, no ribs",
+     "slightly ribbed"
+    ],
+    [
+     "flower",
+     "about 1.5 cm across, with petal-like scales",
+     "smaller, without such scales"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia tomentosa",
+   "b": "Tilia mandshurica",
+   "differences": [
+    [
+     "edge",
+     "sharp fine teeth",
+     "coarse triangular teeth with long points"
+    ],
+    [
+     "detail",
+     "pure white felt below",
+     "grey to whitish felt below"
+    ],
+    [
+     "twig",
+     "white-woolly",
+     "brownish felt"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia mandshurica",
+   "b": "Tilia maximowicziana",
+   "differences": [
+    [
+     "detail",
+     "no tufts in the vein corners",
+     "brown tufts in the vein corners"
+    ],
+    [
+     "fruit",
+     "faintly ribbed, 7-9 mm",
+     "5 ribs, about 1 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia × haynaldiana",
+   "b": "Tilia tomentosa",
+   "differences": [
+    [
+     "detail",
+     "thinner hairs, green shows through",
+     "close white felt"
+    ],
+    [
+     "fruit",
+     "clearly ribbed",
+     "faintly angled"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia × haynaldiana",
+   "b": "Tilia platyphyllos",
+   "differences": [
+    [
+     "detail",
+     "star-shaped hairs, greyish below",
+     "single soft hairs, green below"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia × juranyiana",
+   "b": "Tilia tomentosa",
+   "differences": [
+    [
+     "detail",
+     "glossy above; scattered star-shaped hairs below",
+     "dull above; close white felt below"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia × juranyiana",
+   "b": "Tilia cordata",
+   "differences": [
+    [
+     "detail",
+     "scattered star-shaped hairs below",
+     "hairless below but for rusty tufts"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia cordata",
+   "b": "Tilia amurensis",
+   "differences": [
+    [
+     "edge",
+     "fine teeth",
+     "coarser teeth with a longer point"
+    ],
+    [
+     "detail",
+     "bluish below",
+     "greenish below"
+    ],
+    [
+     "bark",
+     "not flaking",
+     "thin, flaking"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia cordata",
+   "b": "Tilia japonica",
+   "differences": [
+    [
+     "shape",
+     "3-6 cm",
+     "5-10 cm"
+    ],
+    [
+     "stalk",
+     "1.5-3 cm",
+     "2.5-5 cm"
+    ],
+    [
+     "flower",
+     "4-15 together, no petal-like scales",
+     "7-40 together, with petal-like scales"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia amurensis",
+   "b": "Tilia japonica",
+   "differences": [
+    [
+     "shape",
+     "4.5-6 cm, sometimes 3-lobed at the tip",
+     "5-10 cm, never lobed"
+    ],
+    [
+     "stalk",
+     "2-3.5 cm",
+     "2.5-5 cm"
+    ],
+    [
+     "detail",
+     "greenish below",
+     "bluish green below"
+    ],
+    [
+     "fruit",
+     "5 weak or clear angles",
+     "not ribbed"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia mongolica",
+   "b": "Tilia amurensis",
+   "differences": [
+    [
+     "shape",
+     "usually 3-lobed",
+     "rarely lobed"
+    ],
+    [
+     "edge",
+     "few coarse teeth",
+     "many teeth of about 1 mm"
+    ],
+    [
+     "bark",
+     "peels in uneven pieces",
+     "thin, flaking"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia mongolica",
+   "b": "Tilia cordata",
+   "differences": [
+    [
+     "shape",
+     "usually 3-lobed, like a small maple",
+     "never lobed"
+    ],
+    [
+     "edge",
+     "few, coarse, triangular",
+     "many, fine"
+    ],
+    [
+     "twig",
+     "reddish",
+     "greenish or brownish"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia mongolica",
+   "b": "Acer tataricum",
+   "differences": [
+    [
+     "detail",
+     "leaves one by one; tufts below",
+     "leaves in facing pairs; no tufts"
+    ],
+    [
+     "fruit",
+     "round nuts on a papery wing",
+     "pairs of winged keys, often red"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia henryana",
+   "b": "Tilia platyphyllos",
+   "differences": [
+    [
+     "edge",
+     "soft bristles of 3-5 mm all round",
+     "short sharp teeth"
+    ],
+    [
+     "flower",
+     "20-100 together, late summer",
+     "mostly 3 together, June"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia platyphyllos",
+   "b": "Davidia involucrata",
+   "differences": [
+    [
+     "edge",
+     "sharp teeth",
+     "coarse teeth with a long point"
+    ],
+    [
+     "detail",
+     "base lopsided",
+     "base even; tip long"
+    ],
+    [
+     "fruit",
+     "small nuts on a papery wing",
+     "one hard plum-like ball on a long stalk"
+    ],
+    [
+     "flower",
+     "small, yellowish, beside a narrow wing",
+     "round head between two large white sheets"
+    ]
+   ]
+  },
+  {
+   "a": "Tilia tomentosa",
+   "b": "Populus alba",
+   "differences": [
+    [
+     "shape",
+     "heart-shaped, never deeply lobed",
+     "on strong shoots lobed like a maple"
+    ],
+    [
+     "edge",
+     "many sharp teeth",
+     "few blunt teeth"
+    ],
+    [
+     "fruit",
+     "nuts on a papery wing",
+     "catkins with cottony seeds"
+    ],
+    [
+     "bark",
+     "grey-brown, finely furrowed",
+     "whitish, with dark diamonds"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "edge",
+    "Teeth end in soft bristles of 3-5 mm",
+    [
+     "Tilia henryana"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth pointed, at most with a tip of 1-2 mm",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Underside with star-shaped hairs: white, grey or brownish felt, or thinly grey",
+    "3"
+   ],
+   [
+    "detail",
+    "Underside green or bluish: hairless but for tufts, or with single soft hairs",
+    "8"
+   ]
+  ],
+  "3": [
+   [
+    "edge",
+    "Tiny teeth 5-12 mm apart; leaf often longer than wide, some lobed near the tip",
+    [
+     "Tilia endochrysea"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth close together; leaf about as wide as long",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "detail",
+    "Thin or scattered star-shaped hairs: the green shows through",
+    "5"
+   ],
+   [
+    "detail",
+    "Dense felt that hides the green",
+    "6"
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Glossy above, only scattered star-shaped hairs below; nut slightly ribbed",
+    [
+     "Tilia × juranyiana"
+    ]
+   ],
+   [
+    "detail",
+    "Dull above, evenly but thinly hairy below; nut clearly ribbed",
+    [
+     "Tilia × haynaldiana"
+    ]
+   ]
+  ],
+  "6": [
+   [
+    "edge",
+    "Fine sharp teeth, some double; pure white felt below",
+    [
+     "Tilia tomentosa"
+    ]
+   ],
+   [
+    "edge",
+    "Coarse broad teeth; grey or greyish white felt below",
+    "7"
+   ]
+  ],
+  "7": [
+   [
+    "detail",
+    "Brown tufts in the vein corners below, besides the felt",
+    [
+     "Tilia maximowicziana"
+    ]
+   ],
+   [
+    "detail",
+    "No tufts in the vein corners below",
+    [
+     "Tilia mandshurica"
+    ]
+   ]
+  ],
+  "8": [
+   [
+    "shape",
+    "Small leaves usually with 3 lobes, like a maple; few coarse teeth",
+    [
+     "Tilia mongolica"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves not lobed, or rarely one with a 3-lobed tip; many teeth",
+    "9"
+   ]
+  ],
+  "9": [
+   [
+    "shape",
+    "Leaves mostly 10-20 cm; coarse teeth with long points",
+    [
+     "Tilia americana"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly under 12 cm",
+    "10"
+   ]
+  ],
+  "10": [
+   [
+    "detail",
+    "Soft hairs below, on the veins above all; leaf stalk hairy",
+    [
+     "Tilia platyphyllos"
+    ]
+   ],
+   [
+    "detail",
+    "Hairless below but for tufts in the vein corners; leaf stalk hairless",
+    "11"
+   ]
+  ],
+  "11": [
+   [
+    "detail",
+    "Bluish below, or leaves only 4-6 cm; small cross veins hardly visible below",
+    "12"
+   ],
+   [
+    "detail",
+    "Green below, 5-13 cm; small cross veins stand out below",
+    "14"
+   ]
+  ],
+  "12": [
+   [
+    "edge",
+    "Teeth rather coarse, about 1 mm, pointed; bark thin and flaking",
+    [
+     "Tilia amurensis"
+    ]
+   ],
+   [
+    "edge",
+    "Teeth fine and sharp; bark furrowed, not flaking",
+    "13"
+   ]
+  ],
+  "13": [
+   [
+    "shape",
+    "Leaves 3-6 cm on stalks of 1.5-3 cm; no petal-like scales in the flowers",
+    [
+     "Tilia cordata"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 5-10 cm on stalks of 2.5-5 cm; petal-like scales beside the stamens",
+    [
+     "Tilia japonica"
+    ]
+   ]
+  ],
+  "14": [
+   [
+    "edge",
+    "Teeth end in a tiny bristle or thread; leaves often very glossy above",
+    "15"
+   ],
+   [
+    "edge",
+    "Teeth simply pointed; leaves dull above",
+    "16"
+   ]
+  ],
+  "15": [
+   [
+    "fruit",
+    "Nut longish, narrowed at both ends, slightly ribbed; planted trees with hanging outer branches",
+    [
+     "Tilia × euchlora"
+    ]
+   ],
+   [
+    "fruit",
+    "Nut rounded at both ends, clearly 5-ribbed; wild in Crimea and the Caucasus",
+    [
+     "Tilia dasystyla"
+    ]
+   ]
+  ],
+  "16": [
+   [
+    "fruit",
+    "Nut with 5 strong ribs, woody",
+    [
+     "Tilia platyphyllos"
+    ]
+   ],
+   [
+    "fruit",
+    "Nut only slightly ribbed",
+    [
+     "Tilia × europaea"
+    ]
+   ]
+  ]
+ }
+}

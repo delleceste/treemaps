@@ -1,4 +1,25 @@
 const labels = {
+  'Compare two places': 'Confronta due luoghi',
+  'Set as first place': 'Imposta come primo luogo',
+  'Replace first place': 'Sostituisci il primo luogo',
+  'Clear comparison': 'Azzera confronto',
+  'First place': 'Primo luogo',
+  'Second place': 'Secondo luogo',
+  'listed as native': 'indicate come autoctone',
+  'Save this search, then search another area to compare the trees listed for both places.':
+    'Salva questa ricerca, poi cerca in un’altra zona per confrontare gli alberi elencati nei due luoghi.',
+  'Search a second area to compare it with the first place.': 'Cerca una seconda zona per confrontarla con il primo luogo.',
+  'The search radii differ. Select the same distance for a more comparable result.':
+    'I raggi di ricerca sono diversi. Scegli la stessa distanza per un confronto più omogeneo.',
+  'The search radii match. Recorded species still depend on local data coverage.':
+    'I raggi di ricerca coincidono. Le specie segnalate dipendono anche dalla copertura dei dati locali.',
+  'Shared species': 'Specie in comune',
+  'Listed only in the first place': 'Elencate solo nel primo luogo',
+  'Listed only in the second place': 'Elencate solo nel secondo luogo',
+  'No species in this group.': 'Nessuna specie in questo gruppo.',
+  'Record coverage': 'Copertura dei dati',
+  'Blue cells contain sightings. Amber cells include a survey. Blank cells have no matching records.':
+    'Le celle blu contengono osservazioni. Quelle ambra includono un rilievo. Le celle vuote non hanno segnalazioni corrispondenti.',
   'Similar trees': 'Alberi simili',
   'Record observation': 'Registra osservazione',
   'The dashed outline shows the recording grid cell. The tree’s exact location is unknown.':

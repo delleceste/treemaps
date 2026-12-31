@@ -1,0 +1,305 @@
+{
+ "genus": "Morus",
+ "note": "One tree can carry lobed and unlobed leaves side by side, so look at several, and feel the upper side. The colour of the fruit does not decide: white mulberry can have white, pink or almost black ones. The records of Morus indica in Europe are doubtful: many may be white mulberries.",
+ "sources": [
+  {
+   "name": "Flora of China 5: Morus",
+   "url": "https://www.iplant.cn/foc/pdf/Morus.pdf"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "New York Metropolitan Flora: Morus",
+   "url": "https://nymf.bbg.org/genus/191"
+  }
+ ],
+ "species": {
+  "Morus alba": {
+   "shape": "Simple, oval to broadly oval, 6-18 cm; unlobed or irregularly lobed, both on the same tree; base rounded to slightly heart-shaped",
+   "edge": "Coarse teeth, often rather blunt",
+   "stalk": "1-5.5 cm, slender, finely hairy",
+   "detail": "Smooth, bright light green above; below hairless but for the main veins and small tufts in the vein corners",
+   "fruit": "Like a small blackberry, 1-2.5 cm, on a stalk of 0.5-1 cm; white, pinkish or purple-black; sweet but bland",
+   "flower": "Styles missing or almost so; female catkins 1-2 cm",
+   "bark": "Grey, with shallow furrows",
+   "other": "Pollarded, or weeping, in many old farms and streets",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Morus nigra": {
+   "shape": "Simple, broadly oval, 6-12 cm, rarely to 20; mostly unlobed, now and then 2-3 lobes; base deeply heart-shaped",
+   "edge": "Coarse, regular teeth",
+   "stalk": "1.5-2.5 cm, stout for the leaf, hairy",
+   "detail": "Thick, dark green and rough as sandpaper above; paler and hairy below, most on the veins",
+   "fruit": "Plump, 2-2.5 cm, almost without a stalk; dark red to purple-black, very juicy",
+   "flower": "Female catkins 2-2.5 cm, on a very short stalk",
+   "bark": "Dark brown",
+   "other": "Short trunk and wide, often crooked crown",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Morus indica": {
+   "shape": "Simple, oval, unlobed or lobed, much like white mulberry",
+   "edge": "Toothed",
+   "stalk": null,
+   "detail": "Rough to the touch above, unlike most white mulberries",
+   "fruit": "Like a small blackberry, turning red, then dark purple; the thread-like styles stick out of it",
+   "flower": "Style long, clearly visible below its two stigmas",
+   "bark": null,
+   "other": "Often a shrub or small tree; Asian, seldom planted knowingly in Europe",
+   "from": []
+  },
+  "Morus rubra": {
+   "shape": "Simple, broad to long oval, 7-12 cm, sometimes 20, drawn out abruptly into a long tip; mostly unlobed; base cut straight or slightly heart-shaped",
+   "edge": "Close, sharp teeth",
+   "stalk": "2-3 cm, felted when young",
+   "detail": "Dark green and usually rough above; softly hairy below, on the smaller veins too",
+   "fruit": "Longish, 2-3 cm, dark purple when ripe, juicy",
+   "flower": "Male catkins 2-5 cm, female 2-2.5 cm",
+   "bark": "Brown, scaly",
+   "other": "North American; leaves bright yellow in autumn",
+   "from": [
+    1,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Morus alba",
+   "b": "Morus nigra",
+   "differences": [
+    [
+     "shape",
+     "often lobed; base rounded or slightly heart-shaped",
+     "mostly unlobed; base deeply heart-shaped"
+    ],
+    [
+     "edge",
+     "coarse, often rather blunt teeth",
+     "coarse, regular teeth"
+    ],
+    [
+     "stalk",
+     "slender, 1-5.5 cm",
+     "stout, 1.5-2.5 cm, hairy"
+    ],
+    [
+     "detail",
+     "thin, smooth and light green above; almost hairless below",
+     "thick, dark, rough as sandpaper above; hairy below"
+    ],
+    [
+     "fruit",
+     "on a stalk of 0.5-1 cm; white, pink or purple-black; bland",
+     "almost without a stalk; dark red to black; very juicy"
+    ],
+    [
+     "bark",
+     "grey",
+     "dark brown"
+    ]
+   ]
+  },
+  {
+   "a": "Morus alba",
+   "b": "Morus indica",
+   "differences": [
+    [
+     "detail",
+     "mostly smooth above",
+     "rough above"
+    ],
+    [
+     "fruit",
+     "no threads sticking out",
+     "thread-like styles stick out"
+    ],
+    [
+     "flower",
+     "style missing or almost so",
+     "long style below the two stigmas"
+    ]
+   ]
+  },
+  {
+   "a": "Morus alba",
+   "b": "Morus rubra",
+   "differences": [
+    [
+     "shape",
+     "often lobed; tip pointed to blunt",
+     "mostly unlobed; tip drawn out abruptly and long"
+    ],
+    [
+     "edge",
+     "coarse, often blunt teeth",
+     "close, sharp teeth"
+    ],
+    [
+     "detail",
+     "smooth above; below hairy at most on the main veins",
+     "usually rough above; softly hairy below, on small veins too"
+    ],
+    [
+     "fruit",
+     "1-2.5 cm, white to purple-black",
+     "2-3 cm, dark purple"
+    ]
+   ]
+  },
+  {
+   "a": "Morus nigra",
+   "b": "Morus rubra",
+   "differences": [
+    [
+     "shape",
+     "base deeply heart-shaped; tip short",
+     "base cut straight or slightly heart-shaped; tip long"
+    ],
+    [
+     "edge",
+     "coarse teeth",
+     "close, sharp teeth"
+    ],
+    [
+     "fruit",
+     "plump, 2-2.5 cm",
+     "longish, 2-3 cm"
+    ],
+    [
+     "bark",
+     "dark brown",
+     "brown, scaly"
+    ]
+   ]
+  },
+  {
+   "a": "Morus nigra",
+   "b": "Morus indica",
+   "differences": [
+    [
+     "shape",
+     "base deeply heart-shaped, mostly unlobed",
+     "often lobed"
+    ],
+    [
+     "fruit",
+     "plump, almost without a stalk",
+     "slim; thread-like styles stick out"
+    ],
+    [
+     "flower",
+     "styles hardly visible",
+     "long style below the two stigmas"
+    ]
+   ]
+  },
+  {
+   "a": "Morus nigra",
+   "b": "Tilia platyphyllos",
+   "differences": [
+    [
+     "detail",
+     "very rough above; milky sap where the stalk breaks",
+     "soft to the touch; no milky sap"
+    ],
+    [
+     "fruit",
+     "juicy, like a blackberry",
+     "dry ribbed nuts hanging from a papery wing"
+    ]
+   ]
+  },
+  {
+   "a": "Morus alba",
+   "b": "Tilia cordata",
+   "differences": [
+    [
+     "shape",
+     "some leaves usually lobed",
+     "never lobed, neatly heart-shaped"
+    ],
+    [
+     "detail",
+     "green below; milky sap",
+     "bluish green below with rusty tufts in the vein corners; no milky sap"
+    ],
+    [
+     "fruit",
+     "juicy, like a blackberry",
+     "dry little nuts hanging from a papery wing"
+    ]
+   ]
+  },
+  {
+   "a": "Morus nigra",
+   "b": "Ficus carica",
+   "differences": [
+    [
+     "shape",
+     "mostly unlobed, toothed all round",
+     "mostly 3-5 deep lobes with rounded ends"
+    ],
+    [
+     "fruit",
+     "like a blackberry",
+     "a fig"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Underside hairless, or hairy only on the main veins and in the vein corners",
+    "2"
+   ],
+   [
+    "detail",
+    "Underside hairy on the smaller veins too, soft or rough to the touch",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Upper side smooth; no threads sticking out of the fruit",
+    [
+     "Morus alba"
+    ]
+   ],
+   [
+    "detail",
+    "Upper side rough; fruit with thread-like styles sticking out",
+    [
+     "Morus indica"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Base deeply heart-shaped, tip short",
+    [
+     "Morus nigra"
+    ]
+   ],
+   [
+    "shape",
+    "Base cut straight or only slightly heart-shaped, tip long and narrow",
+    [
+     "Morus rubra"
+    ]
+   ]
+  ]
+ }
+}

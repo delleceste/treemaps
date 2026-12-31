@@ -1,0 +1,156 @@
+{
+ "genus": "Broussonetia",
+ "note": null,
+ "sources": [
+  {
+   "name": "Flora of China 5: Broussonetia",
+   "url": "https://www.iplant.cn/foc/pdf/Broussonetia.pdf"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  }
+ ],
+ "species": {
+  "Broussonetia papyrifera": {
+   "shape": "Simple, 7-20 cm, broadly to narrowly oval with a long tip; young trees and suckers also with 3-5 deep lobes, sometimes lobed on one side only; base heart-shaped and uneven",
+   "edge": "Coarse teeth",
+   "stalk": "3-10 cm, long, hairy",
+   "detail": "Rough above; grey-green and velvety below, with thick soft hair; milky sap; now and then two leaves face each other",
+   "fruit": "Balls of 1.5-3 cm from which juicy orange-red threads stick out",
+   "flower": "Male and female on separate trees: hanging male catkins 3-8 cm; female flowers in round, hairy heads",
+   "bark": "Grey, smooth",
+   "other": "Young shoots thick and densely hairy; spreads by suckers along roads and railways",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Broussonetia papyrifera",
+   "b": "Morus alba",
+   "differences": [
+    [
+     "shape",
+     "lobed leaves mostly on young shoots; base uneven",
+     "lobed and unlobed on all branches"
+    ],
+    [
+     "stalk",
+     "3-10 cm, hairy",
+     "1-5.5 cm, finely hairy"
+    ],
+    [
+     "detail",
+     "rough above, grey and velvety below",
+     "smooth and shiny above, almost hairless below"
+    ],
+    [
+     "fruit",
+     "ball with orange-red threads",
+     "like a small blackberry"
+    ],
+    [
+     "bark",
+     "grey, smooth",
+     "grey, furrowed"
+    ],
+    [
+     "twig",
+     "thick, densely hairy",
+     "thin, almost hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Broussonetia papyrifera",
+   "b": "Morus nigra",
+   "differences": [
+    [
+     "shape",
+     "often deeply lobed on young shoots; base uneven",
+     "mostly unlobed; base evenly and deeply heart-shaped"
+    ],
+    [
+     "stalk",
+     "3-10 cm",
+     "1.5-2.5 cm"
+    ],
+    [
+     "detail",
+     "grey and velvety below",
+     "green below, hairs mostly on the veins"
+    ],
+    [
+     "fruit",
+     "ball with orange-red threads",
+     "like a large blackberry, dark red to black"
+    ],
+    [
+     "bark",
+     "grey, smooth",
+     "dark brown"
+    ]
+   ]
+  },
+  {
+   "a": "Broussonetia papyrifera",
+   "b": "Ficus carica",
+   "differences": [
+    [
+     "shape",
+     "lobes pointed; other leaves unlobed",
+     "lobes with rounded ends on almost all leaves"
+    ],
+    [
+     "edge",
+     "regular coarse teeth all round",
+     "wavy, few blunt teeth"
+    ],
+    [
+     "detail",
+     "velvety below",
+     "rough on both sides; fig smell"
+    ],
+    [
+     "fruit",
+     "ball with orange-red threads",
+     "a fig"
+    ],
+    [
+     "twig",
+     "densely hairy",
+     "hairless, with a ring at each leaf"
+    ]
+   ]
+  },
+  {
+   "a": "Broussonetia papyrifera",
+   "b": "Paulownia tomentosa",
+   "differences": [
+    [
+     "shape",
+     "leaves mostly one by one along the shoot; some deeply lobed",
+     "always in facing pairs; at most shallow corners"
+    ],
+    [
+     "edge",
+     "coarse teeth all round",
+     "not toothed, or a few on young plants"
+    ],
+    [
+     "fruit",
+     "ball with orange-red threads",
+     "woody pointed capsules, there all winter"
+    ],
+    [
+     "flower",
+     "small, no petals",
+     "large violet bells before the leaves"
+    ]
+   ]
+  }
+ ]
+}

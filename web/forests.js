@@ -1,6 +1,6 @@
 import { api } from './api.js';
 
-export function bindForests({ $, el, map, tr, fmt, active, syncMap, showCredits, openSpecies, nearby }) {
+export function bindForests({ $, el, map, tr, fmt, active, syncMap, updateLegend, showCredits, openSpecies, nearby }) {
   const source = 'forest-outlines';
   let config, loading, selected, request = 0;
   const status = text => { $('forest-status').textContent = tr(text); };
@@ -74,6 +74,7 @@ export function bindForests({ $, el, map, tr, fmt, active, syncMap, showCredits,
   function render(wood, point) {
     selected = wood;
     paintSelection();
+    updateLegend();
     const details = $('forest-details');
     details.hidden = !wood;
     if (!wood) {

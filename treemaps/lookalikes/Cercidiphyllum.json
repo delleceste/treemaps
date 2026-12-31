@@ -1,0 +1,160 @@
+{
+ "genus": "Cercidiphyllum",
+ "note": "The two katsuras are hard to tell apart without the fruit; the second one is rare outside collections.",
+ "sources": [
+  {
+   "name": "Flora of China 6: Cercidiphyllum",
+   "url": "https://www.iplant.cn/foc/pdf/Cercidiphyllum.pdf"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  }
+ ],
+ "species": {
+  "Cercidiphyllum japonicum": {
+   "shape": "Simple, two kinds: round to kidney-shaped with a heart-shaped base on the short side shoots, 4-10 cm; smaller and oval on the long shoots",
+   "edge": "Low rounded teeth; almost smooth on the long shoots",
+   "stalk": "1.5-4.7 cm",
+   "detail": "Blue-green above, whitish below; in facing pairs, or nearly, on the long shoots, one by one on the short ones; fallen leaves smell of caramel",
+   "fruit": "Small bunches of narrow curved pods, 1-2 cm; seeds winged at one end",
+   "flower": "Before the leaves, without petals: red stamens, or long purple stigmas, on separate trees",
+   "bark": null,
+   "other": "Often several trunks from the ground; leaves purplish when opening, yellow to scarlet in autumn",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Cercidiphyllum magnificum": {
+   "shape": "Simple, two kinds as in the common katsura; those of the short side shoots larger and rounder, with a deeper heart-shaped base",
+   "edge": "Low rounded teeth, coarser",
+   "stalk": null,
+   "detail": "In facing pairs on the long shoots, one by one on the short ones",
+   "fruit": "Small pods; seeds winged at both ends",
+   "flower": null,
+   "bark": "Stays smooth for longer",
+   "other": "Smaller tree of the Japanese mountains",
+   "from": []
+  }
+ },
+ "similar": [
+  {
+   "a": "Cercidiphyllum japonicum",
+   "b": "Cercidiphyllum magnificum",
+   "differences": [
+    [
+     "shape",
+     "up to 10 cm; heart-shaped base not deep",
+     "larger, rounder; base deeply heart-shaped"
+    ],
+    [
+     "fruit",
+     "seeds winged at one end",
+     "seeds winged at both ends"
+    ],
+    [
+     "bark",
+     "furrowed and shaggy with age",
+     "stays smooth for longer"
+    ]
+   ]
+  },
+  {
+   "a": "Cercidiphyllum japonicum",
+   "b": "Cercis siliquastrum",
+   "differences": [
+    [
+     "edge",
+     "low rounded teeth",
+     "perfectly smooth"
+    ],
+    [
+     "detail",
+     "facing pairs on the long shoots",
+     "always one by one, in two rows"
+    ],
+    [
+     "fruit",
+     "bunches of narrow pods of 1-2 cm",
+     "flat reddish-brown pods about 10 cm long"
+    ],
+    [
+     "flower",
+     "tiny, without petals",
+     "pink, like pea flowers, straight from the branches"
+    ]
+   ]
+  },
+  {
+   "a": "Cercidiphyllum japonicum",
+   "b": "Cercis canadensis",
+   "differences": [
+    [
+     "shape",
+     "round, blunt tip",
+     "heart-shaped with a short pointed tip"
+    ],
+    [
+     "edge",
+     "low rounded teeth",
+     "perfectly smooth"
+    ],
+    [
+     "detail",
+     "facing pairs on the long shoots",
+     "one by one"
+    ],
+    [
+     "fruit",
+     "narrow pods of 1-2 cm",
+     "flat pods, 5 cm or more"
+    ]
+   ]
+  },
+  {
+   "a": "Cercidiphyllum japonicum",
+   "b": "Tilia cordata",
+   "differences": [
+    [
+     "shape",
+     "base even; blunt tip",
+     "base often lopsided; short pointed tip"
+    ],
+    [
+     "edge",
+     "low rounded teeth",
+     "fine sharp teeth"
+    ],
+    [
+     "detail",
+     "facing pairs on the long shoots; no tufts below",
+     "one by one; rusty tufts in the vein corners below"
+    ],
+    [
+     "fruit",
+     "small curved pods",
+     "round nuts hanging from a papery wing"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves of the short side shoots up to 10 cm; seeds winged at one end",
+    [
+     "Cercidiphyllum japonicum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves of the short side shoots larger, rounder, very deeply heart-shaped; seeds winged at both ends",
+    [
+     "Cercidiphyllum magnificum"
+    ]
+   ]
+  ]
+ }
+}

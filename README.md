@@ -87,6 +87,8 @@ To add a country, follow [ADD_COUNTRY.md](ADD_COUNTRY.md).
 
 ## Main navigation
 
+[Roadmap and quick reference](ROADMAP.md)
+
 The main navigation opens **Explore**, **Nearby**, **Forests**, **Identify** and **Saved**. Open a species' **Details**
 to see its checklist names, range, local records when available, and mapped woodland evidence. Copy the species link
 or save the species on this device to find it under **Saved**.
