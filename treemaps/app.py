@@ -404,10 +404,12 @@ def trees(
     lat: Annotated[float, Query(ge=-90, le=90)],
     lon: Annotated[float, Query(ge=-180, le=180)],
     radius_km: Annotated[float | None, Query(ge=1, le=20, description="leave out to widen the search until enough is found")] = None,
+    coverage: bool = False,
     lang: Lang = "en",
 ):
     """Every tree species around a point, of any genus, the most widespread first: from our own copy of the records and the maps of woods.
 
+    `coverage=true` adds recorded cells as [longitude, latitude, includes survey].
     `share` is the part of the squares (about 1 km, with any tree on record) where the species was found, and `woods_share` the part of the area
     in woods that name it as a main tree. `likely`, the larger of the two, tells common from rare nearby, but it depends on where people
     looked: it is not the chance of meeting the tree. `genera` has the same for each genus.
@@ -417,7 +419,8 @@ def trees(
         raise HTTPException(503, "This needs our own copy of the records: see import_gbif in the README")
     woods = request.app.state.woods
     for km in [radius_km] if radius_km else RADII:
-        found, squares, country, genera = store.trees_near(lat, lon, km)
+        found, cells, country, genera = store.trees_near(lat, lon, km)
+        squares = len(cells)
         if len(found) >= ENOUGH_SPECIES and found[0]["squares"] >= ENOUGH_SQUARES:
             break
         if not squares and max(woods.around(lat, lon, km)[0].values(), default=0) >= ENOUGH_WOODS:
@@ -444,6 +447,7 @@ def trees(
     if wood:
         del wood["url"]
     return dict(lat=lat, lon=lon, radius_km=km, area=dict(code=area, name=AREAS[area]["name"]), checklist_note=AREAS[area].get("coarse"),
+                **({"coverage": [[x, y, survey] for (x, y), survey in cells.items()]} if coverage else {}),
                 squares=squares, species=found, genera=genera_of(found, genera, squares, genera_in_woods, lang), covers=store.covers(), wood=wood, layers=dict(leaves=leaf_layer(store)), **with_terms(*credits, *basics(area), *wood_credits))
 
 

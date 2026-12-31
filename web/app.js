@@ -1,3 +1,5 @@
+import { bindLegend } from './legend.js';
+import { bindPlaceComparison } from './compare.js';
 import { bindObservations } from './observations.js';
 import { downloadFieldGuide } from './offline-guide.js';
 import { bindSpecies } from './species.js';
@@ -455,6 +457,16 @@ const radius = scale => ['interpolate', ['linear'], ['zoom'], ...[[3, 1.1], [6, 
 // GBIF sends one dot per cell, so a dot grows with the number of records in it: 1 -> 1x, 100 -> 2x, 10,000 -> 3x.
 const perCell = ['+', 1, ['*', 0.5, ['log10', ['max', 1, ['get', 'total']]]]];
 
+const coverage = { layer: 'record-coverage', sightings: '#257de0', survey: '#ee9b19' };
+const legend = bindLegend({
+  $, el, map, lang,
+  context: () => ({
+    mode: state.mode, source: state.data?.source, accent: ACCENT, statusColours: STATUS_COLOURS,
+    grey: GREY, nativeOnly: $('native-only').checked, nearby: Boolean(state.place), coverage,
+    species: (state.data?.species ?? []).filter(s => visible(s.name)).map(s => ({ name: s.name, colour: colour(s.name) })),
+  }),
+});
+
 let sourceUrls = {};
 
 function syncMap() {
@@ -495,6 +507,8 @@ function syncMap() {
   syncLeaves(shown);
   forests.sync();
   syncRecordedSquare();
+  syncCoverage();
+  legend.sync();
 }
 
 // Woods with the species among their main trees, as pale areas under the dots; only for a single species, as several would mix.
@@ -813,11 +827,12 @@ async function lookAround(lon, lat, { frame = false, whose = 'the place you tapp
   point = [lon, lat];
   keepView();
   busy(true);
+  placeComparison.update(null);
   $('guide-download').disabled = true;
   $('summary').textContent = $('simple-where').textContent = 'Looking for trees…';
   message(null);
   try {
-    const query = new URLSearchParams({ lat: lat.toFixed(4), lon: lon.toFixed(4), lang });
+    const query = new URLSearchParams({ lat: lat.toFixed(4), lon: lon.toFixed(4), lang, coverage: true });
     if ($('radius').value) query.set('radius_km', $('radius').value);
     const place = await api(`trees?${query}`);
     if (mine !== placeRequest) return;
@@ -841,6 +856,36 @@ async function lookAround(lon, lat, { frame = false, whose = 'the place you tapp
   if (frame && state.place) framePlace();
 }
 
+function syncCoverage() {
+  const id = coverage.layer;
+  const cells = state.place?.coverage;
+  const show = state.mode === 'place' && $('show-coverage').checked && cells;
+  $('coverage-note').hidden = !show;
+  if (!show) {
+    if (map.getLayer(id)) map.removeLayer(id);
+    if (map.getSource(id)) map.removeSource(id);
+    return;
+  }
+  $('coverage-note').textContent = tr('Blue cells contain sightings. Amber cells include a survey. Blank cells have no matching records.');
+  const features = cells.map(([x, y, survey]) => {
+    const w = x - 0.005, e = x + 0.005, n = y + 0.005, s = y - 0.005;
+    return { type: 'Feature', properties: { survey }, geometry: {
+      type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]],
+    } };
+  });
+  const data = { type: 'FeatureCollection', features };
+  if (map.getSource(id)) map.getSource(id).setData(data);
+  else {
+    map.addSource(id, { type: 'geojson', data });
+    map.addLayer({ id, source: id, type: 'fill', paint: {
+      'fill-color': ['case', ['get', 'survey'], coverage.survey, coverage.sightings],
+      'fill-outline-color': '#415265', 'fill-opacity': 0.35,
+    } }, map.getLayer('leaves') ? 'leaves' : undefined);
+  }
+}
+
+$('show-coverage').onchange = () => mapReady.then(syncMap);
+
 function framePlace() {
   const [ring] = circle(point, state.place.radius_km).geometry.coordinates, lons = ring.map(p => p[0]), lats = ring.map(p => p[1]);
   map.fitBounds([Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)], { duration: 600 });
@@ -859,6 +904,7 @@ function renderWood(wood) {
 // Latin names, unless common ones are asked for. Two trees can share a common name: the one found more often gets it.
 const commonName = (s, all) => $('common').checked && s.common_name && all.find(o => o.common_name === s.common_name) === s ? s.common_name : null;
 
+const placeComparison = bindPlaceComparison({ $, el, tr, fmt, openSpecies: name => speciesDetails.open(name) });
 const guideViews = { list: 'place-list', shapes: 'place-shapes', cloud: 'cloud' };
 const savedGuideView = recall('field-guide-view');
 let guideView = Object.hasOwn(guideViews, savedGuideView) ? savedGuideView : recall('nearby-list') === false ? 'cloud' : 'list';
@@ -866,6 +912,7 @@ let guideView = Object.hasOwn(guideViews, savedGuideView) ? savedGuideView : rec
 function renderPlace({ guideOnly = false } = {}) {
   const d = state.place;
   if (!guideOnly) {
+    placeComparison.update(d);
     renderSimple();
     renderWood(d?.wood);
   }
@@ -1012,6 +1059,7 @@ async function findMe() {
 const forests = bindForests({
   $, el, map, tr, fmt, showCredits,
   active: () => state.mode === 'forest',
+  updateLegend: legend.sync,
   syncMap: () => mapReady.then(syncMap),
   openSpecies(name, area) {
     if (state.areas.some(item => item.code === area)) {
@@ -1185,6 +1233,7 @@ async function showRecordedSquare({ name, genus, country, lat, lon }) {
   const note = name + ' · ' + tr('The dashed outline shows the recording grid cell. The tree’s exact location is unknown.');
   state.square = { name, bounds, note };
   syncRecordedSquare();
+  legend.sync();
   message(note);
 }
 

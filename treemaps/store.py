@@ -339,7 +339,7 @@ class Store:
     def trees_near(self, lat, lon, km):
         """Every tree species of our own copy found within km of a point, in most squares first.
 
-        Returns (species, number of squares where any tree was found, commonest country code, {genus: number of its squares}). Records placed less
+        Returns (species, recorded square centres mapped to a survey flag, commonest country code, {genus: number of its squares}). Records placed less
         precisely than the search itself (say, "somewhere in this 10 km square") are left out."""
         dlat = km / 111.0
         dlon = dlat / max(math.cos(math.radians(lat)), 0.05)
@@ -348,11 +348,11 @@ class Store:
             f"""SELECT genus, species, country, lon, lat, surveyed, n FROM own.squares
                 WHERE lat IN ({marks(len(lats))}) AND lon BETWEEN ? AND ? AND species != '' AND accuracy <= ?""",
             (*lats, lon - dlon, lon + dlon, max(km, 2) * 1000))
-        squares, countries, found, genera = set(), Counter(), {}, {}
+        squares, countries, found, genera = {}, Counter(), {}, {}
         for genus, name, country, x, y, surveyed, n in rows:
             if distance_km(lat, lon, y, x) > km or not self.is_tree(name):
                 continue
-            squares.add((x, y))
+            squares[x, y] = bool(surveyed) or squares.get((x, y), False)
             genera.setdefault(genus, set()).add((x, y))
             countries[country] += 1
             accepted = self.resolve(name)
@@ -369,7 +369,7 @@ class Store:
             out.append(dict(name=name, genus=genus, squares=len(tree["squares"]), surveyed=len(tree["surveyed"]), records=tree["records"],
                             countries=sorted(tree["countries"])))
         out.sort(key=lambda t: (-t["squares"], -t["surveyed"], -t["records"], t["name"]))
-        return out, len(squares), countries.most_common(1)[0][0] if countries else None, {genus: len(where) for genus, where in genera.items()}
+        return out, squares, countries.most_common(1)[0][0] if countries else None, {genus: len(where) for genus, where in genera.items()}
 
     def _status_in(self, name, country):
         found = self.resolve(name)
