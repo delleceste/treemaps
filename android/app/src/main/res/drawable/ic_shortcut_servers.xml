@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two machines in a rack, on the background of the app's icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#0C3B33"
+        android:pathData="M2 24a22 22 0 1 1 44 0a22 22 0 1 1 -44 0Z" />
+    <path
+        android:pathData="M14 14H34V22H14ZM14 26H34V34H14ZM18 18H18.1M18 30H18.1M24 18H30M24 30H30"
+        android:strokeWidth="2.4"
+        android:strokeColor="#D3F07A"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

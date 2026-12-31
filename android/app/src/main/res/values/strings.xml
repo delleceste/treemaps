@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Treemaps</string>
+    <string name="https" translatable="false">https</string>
+    <string name="http" translatable="false">http</string>
+
+    <string name="connecting">Connecting…</string>
+    <string name="no_answer">The server does not answer</string>
+    <string name="check_network">Check that the phone is on the same network as the computer and that Treemaps is running there.</string>
+    <string name="reason">%1$s\n(%2$s)</string>
+    <string name="answered_with">The server answered with error %1$d</string>
+    <string name="not_treemaps">Something answers at this address, but not with the Treemaps page.</string>
+    <string name="not_trusted">Not connected</string>
+    <string name="certificate_refused">You did not accept the server’s certificate.</string>
+    <string name="page_stopped">The page stopped working</string>
+    <string name="page_stopped_detail">Android closed it, often to free memory.</string>
+    <string name="retry">Retry</string>
+    <string name="change_server">Change server</string>
+
+    <string name="certificate_first_title">Trust this server?</string>
+    <string name="certificate_first">%1$s uses a certificate that no recognised authority has signed, so the phone cannot tell whose it is. This is normal for a certificate you made yourself. Compare its SHA-256 fingerprint with the one on the server:</string>
+    <string name="certificate_changed_title">⚠ The certificate has changed</string>
+    <string name="certificate_changed">%1$s now shows a different certificate from the one you accepted. If you did not renew it, someone may be posing as your server: do not go on. New SHA-256 fingerprint:</string>
+    <string name="certificate_before">The one you accepted:</string>
+    <string name="certificate_wrong_name">It was made for another address.</string>
+    <string name="certificate_expired">It has expired or is not valid yet.</string>
+    <string name="trust">Trust it</string>
+    <string name="trust_new">Trust the new one</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="servers">Servers</string>
+    <string name="servers_note">Tap an address to open it. Saved trees and field observations are kept on this phone separately for each address.</string>
+    <string name="default_server">Default</string>
+    <string name="http_note">Without https the page cannot use your location.</string>
+    <string name="add_server">Add server</string>
+    <string name="edit_server">Edit server</string>
+    <string name="edit_note">Trees and observations saved under the old address do not move to the new one.</string>
+    <string name="edit">Edit</string>
+    <string name="edit_what">Edit %1$s</string>
+    <string name="remove">Remove</string>
+    <string name="remove_what">Remove %1$s</string>
+    <string name="remove_question">Remove %1$s?</string>
+    <string name="remove_note">Trees and observations saved there are hidden, and come back if you add the same address again.</string>
+    <string name="save">Save</string>
+    <string name="host">IP address or name, such as 192.168.1.10</string>
+    <string name="port">Port</string>
+    <string name="error_host">Type an address such as 192.168.1.10 or a name such as dal.local, without spaces or a path.</string>
+    <string name="error_port">Type a number from 1 to 65535.</string>
+    <string name="error_known">This server is already in the list.</string>
+
+    <string name="saved">Saved</string>
+    <string name="not_saved">The file could not be saved</string>
+    <string name="no_download">This download is not possible. Updating “Android System WebView” may help.</string>
+    <string name="no_app">No app can open this</string>
+</resources>
