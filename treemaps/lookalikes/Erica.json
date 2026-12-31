@@ -1,0 +1,258 @@
+{
+ "genus": "Erica",
+ "note": "Colour and twig hairs settle it: white flowers and whitish hairy twigs mean tree heath. The heath of the Canary Islands, Erica canariensis, is a recent split from Erica arborea that not all botanists accept; no source we read gives a safe difference.",
+ "sources": [
+  {
+   "name": "Flora Europaea: Erica arborea (Plazi)",
+   "url": "https://treatment.plazi.org/id/03C287E6FF945503EFF7646AFD311D5F"
+  },
+  {
+   "name": "The Heather Society: European heathers",
+   "url": "https://www.heatherworld.org/category/heathers/erica-european/"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Árbolapp Canarias (CSIC): Erica arborea",
+   "url": "https://www.arbolappcanarias.es/especies/ficha/erica-arborea/"
+  },
+  {
+   "name": "Árbolapp Canarias (CSIC): Erica platycodon",
+   "url": "https://www.arbolappcanarias.es/especies/ficha/erica-platycodon/"
+  }
+ ],
+ "species": {
+  "Erica arborea": {
+   "shape": "Evergreen needles, 3-7 mm long, in rings of 3-4 around the twig, dense, pointing obliquely upwards",
+   "edge": "Edges rolled under so far that they meet and hide the underside; tiny teeth under a lens",
+   "stalk": "Almost none",
+   "detail": "Soft to the touch, rather dark green, hairless",
+   "fruit": "Dry capsule about 2 mm, opening in 4 parts",
+   "flower": "White, honey-scented little bells, 2.5-4 mm, in large pyramid-shaped plumes, late winter and spring",
+   "bark": "Brown, fibrous, peeling in long thin strips",
+   "other": "Young twigs whitish with dense hairs; shrub or small tree, 1-7 m, rarely more",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "Erica scoparia": {
+   "shape": "Evergreen needles, 4-7 mm long, in rings of 3 or 4 around the twig, spreading or rising",
+   "edge": "Edges rolled under; pointed tip",
+   "stalk": "Almost none",
+   "detail": "Shiny dark green, hairless",
+   "fruit": "Dry hairless capsule, tiny",
+   "flower": "Tiny greenish bells tinged red, 2-2.5 mm, 1-4 together in the leaf angles, forming long thin spikes; from late winter to early summer",
+   "bark": null,
+   "other": "Young twigs hairless, upright, broom-like; untidy shrub to 3-4 m",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Erica azorica": {
+   "shape": "Evergreen needles, very short, to 3.5 mm, crowded",
+   "edge": "Edges rolled under, leaving two furrows on the underside",
+   "stalk": "Almost none",
+   "detail": "Dark green",
+   "fruit": null,
+   "flower": "Tiny bells under 3 mm, chestnut-brown with white lobes, or greenish tinged pink, 1-3 together, crowded along the shoots, spring",
+   "bark": null,
+   "other": "Shrub or tree to 10 m; the only tree heath of the Azores, and found nowhere else",
+   "from": [
+    1
+   ]
+  },
+  "Erica platycodon": {
+   "shape": "Evergreen needles, long, about 9-12 mm (to 20 mm) and 2 mm wide, in rings of 3 or 4, spreading level, well apart",
+   "edge": "Edges only slightly rolled under, leaving two furrows on the underside",
+   "stalk": "Almost none",
+   "detail": "Stiff, robust",
+   "fruit": "Dry egg-shaped capsule, to 5 mm",
+   "flower": "Tiny bells 2-3 mm, greenish to deep pinkish red, in narrow spikes, late winter to early summer",
+   "bark": "Brown, fibrous, peeling in thin long strips",
+   "other": "Young twigs reddish and smooth; shrub or tree, at times over 10 m; Canary Islands and Madeira only",
+   "from": [
+    1,
+    5
+   ]
+  },
+  "Erica canariensis": {
+   "shape": "Evergreen needles, 3-8 mm long, in rings of 3 or 4 around the twig, dense",
+   "edge": "Edges rolled under, so that the underside looks like a groove",
+   "stalk": "Almost none",
+   "detail": "Stiff, thin, hairless",
+   "fruit": "Dry capsule about 2 mm, opening in 4 parts",
+   "flower": "White, rarely pinkish little bells, about 3 mm, in large pyramid-shaped plumes",
+   "bark": "Brown, fibrous, peeling in long thin strips",
+   "other": "Young twigs whitish with hairs; a tree of 10-15 m, even 20 m, in closed forest; Canary Islands and Madeira. Source describes it as Erica arborea",
+   "from": [
+    4
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Erica arborea",
+   "b": "Erica scoparia",
+   "differences": [
+    [
+     "shape",
+     "needles dense, pointing obliquely upwards",
+     "needles spreading, shiny"
+    ],
+    [
+     "flower",
+     "white, in large scented plumes",
+     "greenish tinged red, in long thin spikes"
+    ],
+    [
+     "twig",
+     "young ones whitish with dense hairs",
+     "young ones hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Erica arborea",
+   "b": "Erica canariensis",
+   "differences": [
+    [
+     "habit",
+     "shrub or small tree, mostly 1-7 m",
+     "tree of 10-15 m in closed forest"
+    ],
+    [
+     "place",
+     "Mediterranean region and south-west Europe",
+     "Canary Islands and Madeira"
+    ]
+   ]
+  },
+  {
+   "a": "Erica platycodon",
+   "b": "Erica canariensis",
+   "differences": [
+    [
+     "shape",
+     "needles 9-20 mm, spreading level, well apart",
+     "needles 3-8 mm, dense"
+    ],
+    [
+     "edge",
+     "only slightly rolled under",
+     "strongly rolled under, one groove below"
+    ],
+    [
+     "flower",
+     "greenish to deep pinkish red, narrow spikes",
+     "white, large plumes"
+    ],
+    [
+     "twig",
+     "reddish and smooth",
+     "whitish with hairs"
+    ]
+   ]
+  },
+  {
+   "a": "Erica scoparia",
+   "b": "Erica platycodon",
+   "differences": [
+    [
+     "shape",
+     "needles 4-7 mm",
+     "needles 9-20 mm"
+    ],
+    [
+     "habit",
+     "broom-like shrub, 3-4 m",
+     "robust, often a tree"
+    ],
+    [
+     "place",
+     "mainland, Corsica, Sardinia, Balearic Islands",
+     "Canary Islands and Madeira"
+    ]
+   ]
+  },
+  {
+   "a": "Erica scoparia",
+   "b": "Erica azorica",
+   "differences": [
+    [
+     "shape",
+     "needles 4-7 mm",
+     "needles to 3.5 mm"
+    ],
+    [
+     "flower",
+     "greenish tinged red",
+     "mostly chestnut-brown with white lobes"
+    ],
+    [
+     "place",
+     "western Mediterranean and France",
+     "Azores"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "twig",
+    "Young twigs whitish with dense hairs; flowers white, in large plumes",
+    [
+     "Erica arborea",
+     "Erica canariensis"
+    ]
+   ],
+   [
+    "twig",
+    "Young twigs without dense whitish hairs; flowers greenish, reddish or brown, never white plumes",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Needles 3.5 mm long or shorter",
+    [
+     "Erica azorica"
+    ]
+   ],
+   [
+    "shape",
+    "Needles 4 mm long or longer",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Needles 4-7 mm long",
+    [
+     "Erica scoparia"
+    ]
+   ],
+   [
+    "shape",
+    "Needles about 9 mm long or longer",
+    [
+     "Erica platycodon"
+    ]
+   ]
+  ]
+ }
+}

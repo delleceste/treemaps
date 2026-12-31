@@ -1,0 +1,264 @@
+{
+ "genus": "Arbutus",
+ "note": "Where both species grow together, in Greece and Turkey, crosses between them are common and vary from one parent to the other. Look at the bark and at the hairs of the young twigs together.",
+ "sources": [
+  {
+   "name": "Flora Europaea: Arbutus (Plazi)",
+   "url": "https://treatment.plazi.org/id/03C287E6FFA8553FED346EA2FA3012CB"
+  },
+  {
+   "name": "Flora Europaea: Arbutus unedo (Plazi)",
+   "url": "https://treatment.plazi.org/id/03C287E6FFA8553FEFF4693AFE501E0B"
+  },
+  {
+   "name": "Flora Europaea: Arbutus andrachne and its hybrid (Plazi)",
+   "url": "https://treatment.plazi.org/id/03C287E6FFA8553FEFF3647FFA891D75"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Árbolapp Canarias (CSIC): Arbutus unedo",
+   "url": "https://www.arbolappcanarias.es/especies/ficha/arbutus-unedo/"
+  }
+ ],
+ "species": {
+  "Arbutus unedo": {
+   "shape": "Simple, evergreen, oblong to lance-shaped, 4-11 cm long, 1.5-4 cm wide, 2-3 times as long as wide",
+   "edge": "Finely saw-toothed; rarely almost smooth",
+   "stalk": "Short, 1 cm or less, with sticky hairs, often reddish",
+   "detail": "Leathery, shiny dark green above, dull below; hairless",
+   "fruit": "Ball about 2 cm, covered with small cone-shaped warts; yellow, then scarlet to dark red; ripe in autumn",
+   "flower": "White, green or pink tinged little urns, 7-9 mm, in hanging clusters 4-5 cm long, in autumn, together with last year's fruit",
+   "bark": "Dull brown to reddish brown, cracked, peeling in small flakes",
+   "other": "Young twigs with stiff sticky hairs; usually a bushy shrub, at times a tree to 12 m",
+   "from": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  "Arbutus andrachne": {
+   "shape": "Simple, evergreen, broadly oval, 5-10 cm long, 3-6 cm wide, less than twice as long as wide",
+   "edge": "Smooth on grown trees; toothed on young plants and strong shoots",
+   "stalk": "Long, 1.5-3 cm",
+   "detail": "Leathery, shiny dark green above, paler below; hairless",
+   "fruit": "Ball 0.8-1.2 cm, orange, with a net of fine grooves, not warty",
+   "flower": "Dull white little urns in upright clusters to 10 cm, in spring",
+   "bark": "Smooth, orange-red, peeling in papery sheets",
+   "other": "Young twigs hairless; tree to 12 m",
+   "from": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  "Arbutus × andrachnoides": {
+   "shape": "Simple, evergreen, oval; size and width between those of the two parents",
+   "edge": "Toothed",
+   "stalk": "Between those of the parents, with a few sticky hairs when young",
+   "detail": "Leathery; rather bluish green below",
+   "fruit": "Ball smaller and less rough than that of Arbutus unedo",
+   "flower": "White little urns, in late autumn or in spring",
+   "bark": "Usually bright and smooth, orange-red, like Arbutus andrachne",
+   "other": "At least some sticky hairs on the young twigs",
+   "from": [
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Arbutus unedo",
+   "b": "Arbutus andrachne",
+   "differences": [
+    [
+     "shape",
+     "narrow: 2-3 times as long as wide",
+     "broad: less than twice as long as wide"
+    ],
+    [
+     "edge",
+     "saw-toothed",
+     "smooth on grown trees"
+    ],
+    [
+     "stalk",
+     "1 cm or less",
+     "1.5-3 cm"
+    ],
+    [
+     "fruit",
+     "about 2 cm, covered with cone-shaped warts",
+     "about 1 cm, finely grooved, no warts"
+    ],
+    [
+     "flower",
+     "in autumn, hanging clusters",
+     "in spring, upright clusters"
+    ],
+    [
+     "bark",
+     "dull brown, cracked, small flakes",
+     "smooth, orange-red, peeling like paper"
+    ],
+    [
+     "twig",
+     "young ones with sticky hairs",
+     "hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Arbutus × andrachnoides",
+   "b": "Arbutus andrachne",
+   "differences": [
+    [
+     "edge",
+     "toothed",
+     "smooth on grown trees"
+    ],
+    [
+     "fruit",
+     "somewhat warty",
+     "finely grooved, no warts"
+    ],
+    [
+     "twig",
+     "at least a few sticky hairs when young",
+     "hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Arbutus × andrachnoides",
+   "b": "Arbutus unedo",
+   "differences": [
+    [
+     "shape",
+     "broader, about twice as long as wide",
+     "2-3 times as long as wide"
+    ],
+    [
+     "stalk",
+     "often over 1 cm",
+     "1 cm or less"
+    ],
+    [
+     "fruit",
+     "smaller, less warty",
+     "about 2 cm, covered with cone-shaped warts"
+    ],
+    [
+     "bark",
+     "smooth, orange-red, peeling",
+     "dull brown, cracked, small flakes"
+    ]
+   ]
+  },
+  {
+   "a": "Arbutus unedo",
+   "b": "Laurus nobilis",
+   "differences": [
+    [
+     "edge",
+     "saw-toothed",
+     "no teeth, often wavy"
+    ],
+    [
+     "stalk",
+     "with sticky hairs, often reddish",
+     "hairless"
+    ],
+    [
+     "detail",
+     "no scent",
+     "strong spicy scent when crushed"
+    ],
+    [
+     "fruit",
+     "red warty ball, about 2 cm",
+     "black, smooth, olive-like, 1-2 cm"
+    ],
+    [
+     "flower",
+     "white urns in hanging clusters, autumn",
+     "small, greenish yellow, in the leaf angles, spring"
+    ],
+    [
+     "bark",
+     "reddish brown, flaking",
+     "smooth, dark grey"
+    ]
+   ]
+  },
+  {
+   "a": "Arbutus unedo",
+   "b": "Phillyrea latifolia",
+   "differences": [
+    [
+     "shape",
+     "4-11 cm, one leaf at a time along the twig",
+     "2-6 cm, leaves in opposite pairs"
+    ],
+    [
+     "stalk",
+     "about 0.5-1 cm, often reddish",
+     "very short"
+    ],
+    [
+     "fruit",
+     "red warty ball, about 2 cm",
+     "black, smooth, about 6 mm"
+    ],
+    [
+     "bark",
+     "reddish brown, flaking",
+     "grey"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "edge",
+    "Leaves of the grown crown toothed",
+    "2"
+   ],
+   [
+    "edge",
+    "Leaves of the grown crown smooth-edged and broad, on stalks 1.5-3 cm long",
+    [
+     "Arbutus andrachne"
+    ]
+   ]
+  ],
+  "2": [
+   [
+    "bark",
+    "Bark dull brown, cracked, coming off in small flakes",
+    [
+     "Arbutus unedo"
+    ]
+   ],
+   [
+    "bark",
+    "Bark smooth, orange-red, peeling in thin sheets",
+    [
+     "Arbutus × andrachnoides"
+    ]
+   ]
+  ]
+ }
+}

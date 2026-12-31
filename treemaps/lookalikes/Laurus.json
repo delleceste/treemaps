@@ -1,0 +1,278 @@
+{
+ "genus": "Laurus",
+ "note": "The two island laurels were long treated as one species and look much alike: where they grow wild tells more than their leaves. The common laurel has hairless twigs. All smell spicy when a leaf is crushed; cherry laurel does not.",
+ "sources": [
+  {
+   "name": "Flora Europaea: Laurus (Plazi)",
+   "url": "https://treatment.plazi.org/id/1213417EFEE4FEE6CC1BF6B94D61C2D6"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  },
+  {
+   "name": "Árbolapp Canarias (CSIC): Laurus novocanariensis",
+   "url": "https://www.arbolappcanarias.es/especies/ficha/laurus-novocanariensis/"
+  }
+ ],
+ "species": {
+  "Laurus nobilis": {
+   "shape": "Simple, evergreen, elliptic to lance-shaped, tapering evenly to both ends, 4-10 cm long, 1-4 cm wide",
+   "edge": "No teeth, often finely wavy",
+   "stalk": "Short, 0.5-1 cm, hairless",
+   "detail": "Leathery, dark glossy green, fine net of veins below; hairless; strong spicy scent when crushed",
+   "fruit": "Olive-like, 1-2 cm, green, then shiny black",
+   "flower": "Small, greenish yellow, in little clusters in the leaf angles, spring; male and female on different trees",
+   "bark": "Smooth, dark grey",
+   "other": "Young twigs hairless; dense shrub or tree, 5-15 m, much planted and clipped",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Laurus azorica": {
+   "shape": "Simple, evergreen, broad: from almost round to lance-shaped",
+   "edge": "No teeth",
+   "stalk": "Short, hairy when young",
+   "detail": "Leathery; brownish hairs below, at least along the midrib, when young; spicy scent when crushed",
+   "fruit": "Olive-like, black when ripe",
+   "flower": "Small, cream to yellowish, in clusters in the leaf angles, spring; male and female on different trees",
+   "bark": null,
+   "other": "Young twigs thickly hairy; wild in the Azores only",
+   "from": [
+    0
+   ]
+  },
+  "Laurus novocanariensis": {
+   "shape": "Simple, evergreen, mostly lance-shaped, to 15 cm long and 4-5 cm wide",
+   "edge": "No teeth, sometimes a little wavy",
+   "stalk": "Short, hairy when young",
+   "detail": "Leathery, dark green on both sides; small glands along the midrib; pleasant scent when crushed",
+   "fruit": "Olive-like, to 2 cm, shiny, speckled, almost black",
+   "flower": "Small, scented, cream-yellow, in very short clusters, spring; male and female on different trees",
+   "bark": "Greyish, fairly smooth, with small whitish warts that grow with age",
+   "other": "New shoots pale green and felted; tree 15-25 m with many shoots at the base; wild in the Canary Islands and Madeira",
+   "from": [
+    0,
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Laurus nobilis",
+   "b": "Laurus novocanariensis",
+   "differences": [
+    [
+     "shape",
+     "4-10 cm",
+     "to 15 cm"
+    ],
+    [
+     "detail",
+     "hairless",
+     "hairs below when young, small glands along the midrib"
+    ],
+    [
+     "twig",
+     "young ones hairless",
+     "young ones felted"
+    ]
+   ]
+  },
+  {
+   "a": "Laurus nobilis",
+   "b": "Laurus azorica",
+   "differences": [
+    [
+     "shape",
+     "elliptic to lance-shaped, narrow",
+     "broader, at times almost round"
+    ],
+    [
+     "detail",
+     "hairless",
+     "brownish hairs below, at least on the midrib, when young"
+    ],
+    [
+     "twig",
+     "young ones hairless",
+     "young ones thickly hairy"
+    ]
+   ]
+  },
+  {
+   "a": "Laurus azorica",
+   "b": "Laurus novocanariensis",
+   "differences": [
+    [
+     "shape",
+     "broad, from almost round to lance-shaped",
+     "mostly lance-shaped, to 15 cm"
+    ],
+    [
+     "place",
+     "wild in the Azores",
+     "wild in the Canary Islands and Madeira"
+    ]
+   ]
+  },
+  {
+   "a": "Laurus novocanariensis",
+   "b": "Persea indica",
+   "differences": [
+    [
+     "shape",
+     "to 15 cm long, 4-5 cm wide",
+     "to 20 cm long or more, up to 7-8 cm wide"
+    ],
+    [
+     "stalk",
+     "short",
+     "2-3 cm, often yellowish"
+    ],
+    [
+     "detail",
+     "small glands along the midrib; old leaves stay green for long",
+     "no such glands; old leaves turn yellow, orange or red on the tree"
+    ],
+    [
+     "bark",
+     "greyish, fairly smooth",
+     "dark grey, cracked"
+    ]
+   ]
+  },
+  {
+   "a": "Laurus novocanariensis",
+   "b": "Ocotea foetens",
+   "differences": [
+    [
+     "detail",
+     "many small glands along the midrib",
+     "one or two large swollen glands near the base of the leaf"
+    ],
+    [
+     "fruit",
+     "olive-like, no cup",
+     "acorn-like, sitting in a cup"
+    ]
+   ]
+  },
+  {
+   "a": "Laurus nobilis",
+   "b": "Umbellularia californica",
+   "differences": [
+    [
+     "shape",
+     "elliptic, 1-4 cm wide",
+     "narrower, long lance-shaped"
+    ],
+    [
+     "edge",
+     "often finely wavy",
+     "flat"
+    ],
+    [
+     "detail",
+     "pleasant spicy scent",
+     "very sharp scent that stings the nose"
+    ],
+    [
+     "fruit",
+     "black, 1-2 cm",
+     "greenish to purple, 2-2.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Laurus nobilis",
+   "b": "Quercus ilex",
+   "differences": [
+    [
+     "edge",
+     "no teeth or spines, often wavy",
+     "spiny on young trees and low shoots"
+    ],
+    [
+     "detail",
+     "hairless below; spicy scent when crushed",
+     "grey felt below; no scent"
+    ],
+    [
+     "fruit",
+     "black, olive-like",
+     "acorn"
+    ],
+    [
+     "bark",
+     "smooth, dark grey",
+     "blackish, broken into small plates"
+    ]
+   ]
+  },
+  {
+   "a": "Laurus azorica",
+   "b": "Ilex perado",
+   "differences": [
+    [
+     "edge",
+     "no teeth",
+     "often a few small spines"
+    ],
+    [
+     "stalk",
+     "round, hairy when young",
+     "with a narrow wing on each side"
+    ],
+    [
+     "detail",
+     "spicy scent when crushed",
+     "no scent"
+    ],
+    [
+     "fruit",
+     "black, olive-like, one stone",
+     "red, round"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves and young twigs hairless",
+    [
+     "Laurus nobilis"
+    ]
+   ],
+   [
+    "detail",
+    "Young twigs thickly hairy; young leaves hairy below, at least on the midrib",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "place",
+    "Wild in the Azores",
+    [
+     "Laurus azorica"
+    ]
+   ],
+   [
+    "place",
+    "Wild in the Canary Islands or Madeira",
+    [
+     "Laurus novocanariensis"
+    ]
+   ]
+  ]
+ }
+}

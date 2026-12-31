@@ -1,0 +1,88 @@
+{
+ "genus": "Vaccinium",
+ "note": "The two tall bilberries of the map live at opposite ends of Europe, so the place nearly settles it. The common bilberry and its relatives are low shrubs, not trees.",
+ "sources": [
+  {
+   "name": "Flora Europaea: Vaccinium cylindraceum (Plazi)",
+   "url": "https://treatment.plazi.org/id/03C287E6FFAE5539E9DB66DDF41E1A1F"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  }
+ ],
+ "species": {
+  "Vaccinium cylindraceum": {
+   "shape": "Simple, 2-5 cm long, oval to oblong",
+   "edge": "Fine teeth",
+   "stalk": null,
+   "detail": null,
+   "fruit": "Oval berry, 0.8-1.2 cm, blue-black",
+   "flower": "10-20 together in a spray without small leaves between them; corolla a narrow tube, 8-12 mm long, white to reddish, tips upright",
+   "bark": null,
+   "other": "Shrub or small tree; woods of the Azores only",
+   "from": [
+    0
+   ]
+  },
+  "Vaccinium arctostaphylos": {
+   "shape": "Simple, falling in winter, oval-oblong, pointed, 4-10 cm long, 2-4 cm wide",
+   "edge": "Fine teeth",
+   "stalk": "Very short, 1-3 mm",
+   "detail": "Dull dark green and downy on the veins above, paler and more downy below",
+   "fruit": "Round berry, 0.8-1 cm, purple to black",
+   "flower": "In sprays 2.5-5 cm long, each flower in the angle of a small leaf; corolla a wide bell, about 8 mm, greenish white tinged purple",
+   "bark": null,
+   "other": "Shrub to 3 m; wild from Bulgaria and Turkey to the Caucasus",
+   "from": [
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Vaccinium cylindraceum",
+   "b": "Vaccinium arctostaphylos",
+   "differences": [
+    [
+     "shape",
+     "2-5 cm",
+     "4-10 cm"
+    ],
+    [
+     "fruit",
+     "oval",
+     "round"
+    ],
+    [
+     "flower",
+     "narrow tube, longer than wide",
+     "open bell, as wide as long"
+    ],
+    [
+     "place",
+     "Azores",
+     "Bulgaria, Turkey, Caucasus"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves 2-5 cm long; flowers in narrow tubes; Azores",
+    [
+     "Vaccinium cylindraceum"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 4-10 cm long; flowers in open bells; Bulgaria, Turkey, Caucasus",
+    [
+     "Vaccinium arctostaphylos"
+    ]
+   ]
+  ]
+ }
+}

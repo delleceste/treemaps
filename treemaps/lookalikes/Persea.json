@@ -1,0 +1,93 @@
+{
+ "genus": "Persea",
+ "note": "Easy with fruit. Without it, look at the old leaves and at the hairs of the buds and twigs.",
+ "sources": [
+  {
+   "name": "Flora Europaea: Persea indica (Plazi)",
+   "url": "https://treatment.plazi.org/id/1213417EFEE4FEE6C83AF5394189C43C"
+  },
+  {
+   "name": "Árbolapp Canarias (CSIC): Persea indica",
+   "url": "https://www.arbolappcanarias.es/especies/ficha/persea-indica/"
+  },
+  {
+   "name": "Virginia Tech Dendrology: Persea americana",
+   "url": "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=1136"
+  }
+ ],
+ "species": {
+  "Persea indica": {
+   "shape": "Simple, evergreen, long lance-shaped, 8-23 cm long, 3-8 cm wide",
+   "edge": "No teeth, at times slightly rolled under",
+   "stalk": "2-3 cm, often yellowish",
+   "detail": "Hairless when grown, dark green above, a little paler below; old leaves turn yellow, orange or red; pleasant scent when crushed",
+   "fruit": "Like a small olive, about 2 cm, blue-black when ripe",
+   "flower": "Small, about 1 cm, greenish white, in small clusters at the twig tips",
+   "bark": "Dark grey and cracked; young branches stay green for long, with pale streaks",
+   "other": "Tree to 20 m with a broad crown; wild in the Canary Islands and Madeira, naturalised in the Azores",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Persea americana": {
+   "shape": "Simple, evergreen, broadly lance-shaped to oval, 10-20 cm long, 2.5-7.5 cm wide",
+   "edge": "No teeth",
+   "stalk": null,
+   "detail": "Dark green above, pale below; spicy scent when crushed",
+   "fruit": "The avocado: large, round to pear-shaped, green to dark purple, smooth or pebbly, one big round seed",
+   "flower": "Small, light yellow-green, in clusters near the twig tips, end of winter",
+   "bark": "Reddish brown to grey, with irregular furrows",
+   "other": "Twigs angled, finely hairy; buds short, with rust-coloured hairs; planted for its fruit",
+   "from": [
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Persea indica",
+   "b": "Persea americana",
+   "differences": [
+    [
+     "detail",
+     "old leaves turn yellow, orange or red on the tree",
+     "old leaves do not colour so brightly; underside clearly paler"
+    ],
+    [
+     "fruit",
+     "like a small blue-black olive, 2 cm",
+     "the avocado, large and pear-shaped"
+    ],
+    [
+     "bark",
+     "dark grey, cracked",
+     "reddish brown to grey, furrowed"
+    ],
+    [
+     "bud",
+     "no rusty hairs; young twigs finely silky",
+     "with rust-coloured hairs"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Old leaves turn yellow, orange or red on the tree; leaves almost the same green on both sides; fruit like a small olive",
+    [
+     "Persea indica"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves clearly paler below, old ones not brightly coloured; buds with rusty hairs; fruit an avocado",
+    [
+     "Persea americana"
+    ]
+   ]
+  ]
+ }
+}

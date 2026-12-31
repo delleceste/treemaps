@@ -1,0 +1,958 @@
+{
+ "genus": "Tamarix",
+ "note": "Without flowers most tamarisks cannot be named, and with them a lens is needed: count petals on several flowers, measure the width of a spike in full flower, see whether petals stay on. Season helps little, as many flower twice. Even specialists disagree, and many records on the map may carry a wrong name.",
+ "sources": [
+  {
+   "name": "Flora Europaea: Tamarix, with key (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEFBE253FC8DF152DECAF918"
+  },
+  {
+   "name": "Villar, Alonso & Crespo: Synopsis of Tamarix in the Iberian Peninsula and Balearic Islands (2022)",
+   "url": "https://doi.org/10.3989/ajbm.2639"
+  },
+  {
+   "name": "Flora of South Australia: Tamaricaceae",
+   "url": "https://data.environment.sa.gov.au/Content/Publications/FSA_Tamaricaceae_01.pdf"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Flora Europaea: Tamarix gallica (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEFAE253FF16F383DFDBF240"
+  },
+  {
+   "name": "Flora Europaea: Tamarix canariensis (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEFAE253FF15F628DF74F385"
+  },
+  {
+   "name": "Flora Europaea: Tamarix africana (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEFAE253FF15F91CDA9CF62B"
+  },
+  {
+   "name": "Flora Europaea: Tamarix ramosissima and chinensis (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEFAE253F909F69CD1E1F2AD"
+  },
+  {
+   "name": "Flora Europaea: Tamarix parviflora (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEFAE253F90DFD6AD0B4FBE3"
+  },
+  {
+   "name": "Flora Europaea: Tamarix tetrandra (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEFAE253FF10F1C6D338FDF2"
+  },
+  {
+   "name": "Flora Europaea: Tamarix hampeana (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEFAE253F90FFB61D1BAF8B4"
+  },
+  {
+   "name": "Flora Europaea: Tamarix dalmatica (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEFAE253F90FF8B0D226F69F"
+  },
+  {
+   "name": "Flora Europaea: Tamarix smyrnensis (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEFAE253F90AF2A3D126F160"
+  },
+  {
+   "name": "Flora Europaea: Tamarix meyeri (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEF9E250FEDEFCDBDE1CFA3B"
+  },
+  {
+   "name": "Flora Europaea: Tamarix laxa (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEF9E250FEDDFA30DD83F7CD"
+  },
+  {
+   "name": "Flora Europaea: Tamarix gracilis (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEF9E250FEDEF740D2B6FE15"
+  },
+  {
+   "name": "Flora Europaea: Tamarix hispida (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEF9E250F8D0FE10D2BAFB2F"
+  },
+  {
+   "name": "Virtual Guide to the Flora of Mongolia: features of Tamarix",
+   "url": "https://floragreif.uni-greifswald.de/2016/03/02/differentiating-features-of-studied-tamarix-in-mongolia/"
+  },
+  {
+   "name": "Árbolapp Canarias (CSIC): Tamarix",
+   "url": "https://www.arbolappcanarias.es/especies/ficha/tamarix/"
+  }
+ ],
+ "species": {
+  "Tamarix gallica": {
+   "shape": "Pointed scales, 1-2 mm (to 3 mm), oval to lance-shaped, on feathery twigs",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Hairless, dull to bluish green; base clasps at most half of the twig",
+   "fruit": "Tiny dry capsule with tufted seeds",
+   "flower": "5 petals, pink or whitish, soon falling; spikes slender, 2-5.5 cm long, 3.5-5 mm wide, from spring to autumn",
+   "bark": "Dark brown to dark purple",
+   "other": "Twigs brown to reddish; shrub or tree 2-8 m, much planted by the sea",
+   "from": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "Tamarix africana": {
+   "shape": "Pointed scales, 1.5-4 mm, oval to lance-shaped",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Bright green, hairless; base may clasp more than half of the twig",
+   "fruit": "Tiny dry capsule",
+   "flower": "5 petals, white or pale pink, 2-3 mm, some staying on; spikes thick, 3-6 cm long, 5-8 mm wide, on last year's wood, early spring; almost stalkless flowers",
+   "bark": "Black or very dark purple",
+   "other": "Base of each spike covered with broad papery scales; tree of western Mediterranean coasts and river banks",
+   "from": [
+    0,
+    1,
+    6,
+    18
+   ]
+  },
+  "Tamarix canariensis": {
+   "shape": "Pointed scales, 1-3 mm",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Whitish green, with many salt glands",
+   "fruit": "Tiny dry capsule",
+   "flower": "5 petals, pink, 1.25-1.5 mm, soon falling; spikes dense, 1.5-4.5 cm long, 3-5 mm wide, their axis rough with tiny bumps",
+   "bark": "Reddish brown",
+   "other": "Recent studies find it only in the Canary Islands: mainland records are taken for Tamarix gallica",
+   "from": [
+    0,
+    1,
+    5,
+    18
+   ]
+  },
+  "Tamarix ramosissima": {
+   "shape": "Pointed scales, 1.5-3.5 mm",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Hairless, bluish to pale green; base narrow, hardly clasping",
+   "fruit": "Dry capsule 3-4 mm",
+   "flower": "5 petals, pink, 1-1.75 mm, cupped, still there around the ripe fruit; spikes 1.5-7 cm long, 3-4 mm wide, in dense plumes, summer to autumn",
+   "bark": "Reddish brown",
+   "other": "The usual late-flowering garden tamarisk",
+   "from": [
+    0,
+    1,
+    2,
+    7,
+    17
+   ]
+  },
+  "Tamarix parviflora": {
+   "shape": "Pointed scales, 1-3 mm, tip thin and papery",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Green, hairless; base narrow",
+   "fruit": "Tiny dry capsule",
+   "flower": "4 petals, pink, about 2 mm; spikes slender, 2-4 cm long, 3-5 mm wide, on last year's bare twigs, early spring, before the leaves",
+   "bark": "Brown to purple",
+   "other": "Dark purplish arching twigs; shrub or small tree to 4-5 m, much planted",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    8
+   ]
+  },
+  "Tamarix tetrandra": {
+   "shape": "Pointed scales, 3-5 mm, with a thin pale margin",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Green, hairless or nearly so",
+   "fruit": "Tiny dry capsule",
+   "flower": "4 petals (rarely 5), white to pale pink, 2.5-3 mm; spikes 3-6 cm long, 6-7 mm wide, on last year's wood, spring",
+   "bark": "Black",
+   "other": "Damp places, mostly in mountains, from the Balkans to the Crimea; garden plants under this name are often Tamarix parviflora",
+   "from": [
+    0,
+    3,
+    9
+   ]
+  },
+  "Tamarix hampeana": {
+   "shape": "Pointed scales, 1.75-4 mm",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Hairless",
+   "fruit": "Tiny dry capsule",
+   "flower": "4 or 5 petals on the same tree, 2.5-4 mm; spikes very thick, 2-6 cm (to 13 cm) long, 10-12 mm wide, spring; each flower on a clear little stalk",
+   "bark": "Brown or reddish",
+   "other": "Greece and the Aegean: river banks and sea sands",
+   "from": [
+    0,
+    10
+   ]
+  },
+  "Tamarix gracilis": {
+   "shape": "Pointed scales, 1-4 mm, much longer than wide",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Hairless",
+   "fruit": "Tiny dry capsule",
+   "flower": "4 or 5 petals, 1.25-2.5 mm, soon falling; spikes 2-6 cm long, 6-7 mm wide, mostly summer; flower stalk longer than the calyx",
+   "bark": "Brown or blackish",
+   "other": "Bushy tree; from Ukraine eastwards: dunes, river banks, salt marshes",
+   "from": [
+    0,
+    15
+   ]
+  },
+  "Tamarix boveana": {
+   "shape": "Pointed narrow scales, 2-4 mm; some leaves at the base of new shoots 5-10 mm",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Bluish green, with many salt glands",
+   "fruit": "Tiny dry capsule",
+   "flower": "4 petals; spikes very large, 4-12 cm long, 7-13 mm wide, with narrow leaflets 4-6 mm long that reach beyond the calyx; late winter to spring",
+   "bark": "Brown to reddish brown",
+   "other": "Shrub or tree under 4 m, often wider than high; salty soils of eastern Spain and North Africa",
+   "from": [
+    0,
+    1,
+    18
+   ]
+  },
+  "Tamarix laxa": {
+   "shape": "Pointed scales, 1-4 mm",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Hairless",
+   "fruit": "Tiny dry capsule",
+   "flower": "4 petals, 2-3 mm, soon falling; spikes loose, 1-7 cm long, 6-8 mm wide, mostly spring; flower stalk longer than the calyx, blunt papery leaflets",
+   "bark": "Greyish brown",
+   "other": "South-eastern Russia and Kazakhstan: river banks and lake shores",
+   "from": [
+    0,
+    14
+   ]
+  },
+  "Tamarix hohenackeri": {
+   "shape": "Tiny pointed scales",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Hairless",
+   "fruit": "Tiny dry capsule, the petals still around it",
+   "flower": "5 petals, pink, with a strong keel, staying on around the fruit; slender spikes",
+   "bark": null,
+   "other": "Flora Europaea treats it as the same species as Tamarix smyrnensis, and describes only that",
+   "from": [
+    12
+   ]
+  },
+  "Tamarix dalmatica": {
+   "shape": "Pointed scales, 2.5-4 mm",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Hairless",
+   "fruit": "Tiny dry capsule",
+   "flower": "4 petals (rarely 5), white, 2.5-5 mm, narrowed to a stalk; spikes thick, 2-6 cm long, 8-10 mm wide, spring; almost stalkless flowers",
+   "bark": "Blackish",
+   "other": "Coastal marshes and river banks from the Adriatic to the Aegean",
+   "from": [
+    0,
+    1,
+    11
+   ]
+  },
+  "Tamarix smyrnensis": {
+   "shape": "Pointed scales, about 1.5-3.5 mm",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Hairless",
+   "fruit": "Tiny dry capsule, the petals still around it",
+   "flower": "5 petals, pink, 2 mm, rounded, with a strong keel, staying on; spikes slender, 3-5 mm wide, with a bare stalk",
+   "bark": "Reddish brown",
+   "other": "South-eastern Europe: coastal marshes and mountain streams",
+   "from": [
+    0,
+    12
+   ]
+  },
+  "Tamarix mascatensis": {
+   "shape": "Tiny pointed scales",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": null,
+   "fruit": "Tiny dry capsule",
+   "flower": "5 petals; slender spikes",
+   "bark": null,
+   "other": "A tree of Arabia and its surroundings; old records from the western Mediterranean have been rejected, so doubt the name",
+   "from": []
+  },
+  "Tamarix nilotica": {
+   "shape": "Tiny pointed scales",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Base narrow, not wrapped round the twig",
+   "fruit": "Tiny dry capsule",
+   "flower": "5 petals, white to pink, soon falling; slender spikes",
+   "bark": null,
+   "other": "Tree of Egypt and the Near East",
+   "from": []
+  },
+  "Tamarix arborea": {
+   "shape": "Tiny pointed scales",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Base broad, clasping most of the twig",
+   "fruit": "Tiny dry capsule",
+   "flower": "5 petals, soon falling; slender spikes",
+   "bark": null,
+   "other": "Tree of Egypt and North Africa; its records in Spain have been doubted",
+   "from": []
+  },
+  "Tamarix chinensis": {
+   "shape": "Pointed, keeled scales",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Bluish green, hairless",
+   "fruit": "Tiny dry capsule",
+   "flower": "5 petals, pink, staying on; spikes slender, 3-5 cm long, in large, loose, often hanging plumes, summer to autumn",
+   "bark": null,
+   "other": "Slender, often drooping branches; hardly to be told from Tamarix ramosissima",
+   "from": [
+    1,
+    3,
+    7
+   ]
+  },
+  "Tamarix tetragyna": {
+   "shape": "Tiny pointed scales",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Base narrow",
+   "fruit": "Tiny dry capsule",
+   "flower": "4 petals, sometimes 5 on the same tree; thick spikes, spring",
+   "bark": null,
+   "other": "Salt marshes of Egypt and the Near East",
+   "from": []
+  },
+  "Tamarix aphylla": {
+   "shape": "Reduced to closed sheaths, under 2-3 mm, that wrap the whole twig: it looks jointed and leafless",
+   "edge": null,
+   "stalk": "None: the leaf is a sheath around the twig",
+   "detail": "Greyish green, often whitish with salt",
+   "fruit": "Dry capsule about 3 mm",
+   "flower": "5 petals, white to pinkish, 2-2.5 mm; stalkless flowers in spikes 3-7 cm long, 4-5.5 mm wide, late summer and autumn",
+   "bark": "Reddish brown to grey",
+   "other": "The largest: a real tree with a trunk, 10-12 m or more, with hanging twigs",
+   "from": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Tamarix meyeri": {
+   "shape": "Very narrow pointed scales, 1-4 mm",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Hairless",
+   "fruit": "Tiny dry capsule",
+   "flower": "4 petals, 3-3.5 mm; spikes 4-10 cm long, about 7 mm wide, spring; leaflets as long as the flowers or longer",
+   "bark": "Reddish to greyish brown",
+   "other": "Salty soils around the Caspian Sea",
+   "from": [
+    0,
+    13
+   ]
+  },
+  "Tamarix hispida": {
+   "shape": "Pointed scales, 1-2.5 mm, heart-shaped at the base",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": "Bluish grey; leaves and young twigs usually velvety with short hairs",
+   "fruit": "Tiny dry capsule",
+   "flower": "5 petals, bright pink, 2 mm, soon falling; dense spikes 1.5-7 cm long, 3-5 mm wide, in plumes, August-September",
+   "bark": "Reddish brown",
+   "other": "Low, stiff, upright shrub; Central Asia and gardens",
+   "from": [
+    0,
+    3,
+    16
+   ]
+  },
+  "Tamarix minoa": {
+   "shape": "Tiny pointed scales",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Known only from Crete; described in 2015 and compared with Tamarix africana and hampeana",
+   "from": []
+  },
+  "Tamarix elongata": {
+   "shape": "Pointed scales, 1.5-3 mm",
+   "edge": null,
+   "stalk": "None: the scale sits directly on the twig",
+   "detail": null,
+   "fruit": "Tiny dry capsule",
+   "flower": "4 petals, 2.5-3 mm, soon falling; spikes very long, 6-9 cm (to 13 cm), 7-8 mm wide",
+   "bark": null,
+   "other": "Central Asia",
+   "from": [
+    17
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Tamarix gallica",
+   "b": "Tamarix canariensis",
+   "differences": [
+    [
+     "detail",
+     "dull to bluish green",
+     "whitish green, many salt glands"
+    ],
+    [
+     "flower",
+     "axis of the spike mostly smooth in spring",
+     "axis of the spike rough with tiny bumps"
+    ],
+    [
+     "bark",
+     "dark brown to dark purple",
+     "reddish brown"
+    ],
+    [
+     "place",
+     "western Europe and mainland coasts",
+     "Canary Islands"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix gallica",
+   "b": "Tamarix africana",
+   "differences": [
+    [
+     "shape",
+     "scales 1-2 mm, rarely 3",
+     "scales 1.5-4 mm"
+    ],
+    [
+     "detail",
+     "base clasps at most half of the twig",
+     "base may clasp more than half of the twig"
+    ],
+    [
+     "flower",
+     "slender spikes, 3.5-5 mm wide, spring to autumn",
+     "thick spikes, 5-8 mm wide, mostly early spring"
+    ],
+    [
+     "bark",
+     "dark brown to dark purple",
+     "black or very dark purple"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix gallica",
+   "b": "Tamarix parviflora",
+   "differences": [
+    [
+     "flower",
+     "5 petals; mostly with the leaves, spring to autumn",
+     "4 petals; on bare twigs, early spring"
+    ],
+    [
+     "habit",
+     "shrub or tree, 2-8 m",
+     "arching shrub, to 4-5 m"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix gallica",
+   "b": "Tamarix ramosissima",
+   "differences": [
+    [
+     "flower",
+     "petals fall early; flowers open flat",
+     "petals stay, cupped, around the ripe fruit"
+    ],
+    [
+     "bark",
+     "dark brown to dark purple",
+     "reddish brown"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix africana",
+   "b": "Tamarix boveana",
+   "differences": [
+    [
+     "shape",
+     "scales 1.5-4 mm",
+     "scales 2-4 mm, some leaves of new shoots 5-10 mm"
+    ],
+    [
+     "detail",
+     "bright green",
+     "bluish green, many salt glands"
+    ],
+    [
+     "flower",
+     "5 petals; spikes 3-6 cm long, 5-8 mm wide",
+     "4 petals; spikes 4-12 cm long, 7-13 mm wide"
+    ],
+    [
+     "bark",
+     "black or very dark purple",
+     "brown to reddish brown"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix africana",
+   "b": "Tamarix dalmatica",
+   "differences": [
+    [
+     "flower",
+     "5 petals, 2-3 mm; spikes 5-8 mm wide",
+     "mostly 4 petals, 2.5-5 mm, narrowed to a stalk; spikes 8-10 mm wide"
+    ],
+    [
+     "place",
+     "western Mediterranean to southern Italy",
+     "Adriatic to the Aegean"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix africana",
+   "b": "Tamarix parviflora",
+   "differences": [
+    [
+     "flower",
+     "5 petals; thick spikes, 5-8 mm wide, white or pale pink",
+     "4 petals; slender spikes, 3-5 mm wide, pink"
+    ],
+    [
+     "bark",
+     "black or very dark purple",
+     "brown to purple"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix africana",
+   "b": "Tamarix hampeana",
+   "differences": [
+    [
+     "flower",
+     "5 petals, almost stalkless; spikes 5-8 mm wide",
+     "4 or 5 petals, each flower on a clear stalk; spikes 10-12 mm wide"
+    ],
+    [
+     "bark",
+     "black or very dark purple",
+     "brown or reddish"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix parviflora",
+   "b": "Tamarix tetrandra",
+   "differences": [
+    [
+     "shape",
+     "scales 1-3 mm",
+     "scales 3-5 mm"
+    ],
+    [
+     "flower",
+     "petals about 2 mm; spikes 3-5 mm wide",
+     "petals 2.5-3 mm; spikes 6-7 mm wide"
+    ],
+    [
+     "bark",
+     "brown to purple",
+     "black"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix ramosissima",
+   "b": "Tamarix chinensis",
+   "differences": [
+    [
+     "detail",
+     "bluish to pale green",
+     "bluish green, scales keeled"
+    ],
+    [
+     "flower",
+     "dense plumes, mostly upright",
+     "loose plumes, often hanging"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix ramosissima",
+   "b": "Tamarix smyrnensis",
+   "differences": [
+    [
+     "flower",
+     "petals 1-1.75 mm, without keel",
+     "petals 2 mm, rounded, with a strong keel; spike with a bare stalk"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix smyrnensis",
+   "b": "Tamarix nilotica",
+   "differences": [
+    [
+     "flower",
+     "petals with a strong keel, staying around the fruit",
+     "petals soon falling"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix dalmatica",
+   "b": "Tamarix hampeana",
+   "differences": [
+    [
+     "flower",
+     "almost stalkless flowers, mostly 4 petals; spikes 8-10 mm wide",
+     "flowers on clear stalks, 4 or 5 petals; spikes 10-12 mm wide"
+    ],
+    [
+     "bark",
+     "blackish",
+     "brown or reddish"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix dalmatica",
+   "b": "Tamarix boveana",
+   "differences": [
+    [
+     "flower",
+     "white; spikes 2-6 cm long",
+     "spikes 4-12 cm long, leaflets longer than the calyx"
+    ],
+    [
+     "bark",
+     "blackish",
+     "brown to reddish brown"
+    ],
+    [
+     "place",
+     "Adriatic to the Aegean",
+     "Spain and North Africa"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix laxa",
+   "b": "Tamarix gracilis",
+   "differences": [
+    [
+     "flower",
+     "4 petals; blunt leaflets under the flowers; mostly spring",
+     "4 or 5 petals; pointed leaflets under the flowers; mostly summer"
+    ],
+    [
+     "bark",
+     "greyish brown",
+     "brown or blackish"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix hispida",
+   "b": "Tamarix ramosissima",
+   "differences": [
+    [
+     "detail",
+     "twigs and leaves usually velvety, blue-grey",
+     "hairless, bluish to pale green"
+    ],
+    [
+     "flower",
+     "bright pink, petals soon falling, August-September",
+     "pink, petals staying around the fruit, summer to autumn"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix minoa",
+   "b": "Tamarix africana",
+   "differences": [
+    [
+     "place",
+     "only in Crete",
+     "western Mediterranean to southern Italy"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix aphylla",
+   "b": "Tamarix gallica",
+   "differences": [
+    [
+     "shape",
+     "closed sheaths, the twig looks jointed and leafless",
+     "separate little scales"
+    ],
+    [
+     "flower",
+     "late summer and autumn",
+     "spring to autumn"
+    ],
+    [
+     "habit",
+     "big tree with a trunk and hanging twigs",
+     "shrub or small tree"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix aphylla",
+   "b": "Casuarina equisetifolia",
+   "differences": [
+    [
+     "detail",
+     "twigs often whitish with salt; one little tooth at each joint",
+     "ridged green twigs; a ring of 6-8 tiny teeth at each joint"
+    ],
+    [
+     "fruit",
+     "tiny dry capsules in spikes",
+     "small woody cone-like balls"
+    ],
+    [
+     "flower",
+     "white to pinkish spikes",
+     "no petals; brownish catkins"
+    ]
+   ]
+  },
+  {
+   "a": "Tamarix gallica",
+   "b": "Erica arborea",
+   "differences": [
+    [
+     "shape",
+     "scales one at a time, pressed to the twig",
+     "needles in rings of 3-4, standing off the twig"
+    ],
+    [
+     "flower",
+     "5 separate petals, pink, in spikes",
+     "white little bells in large plumes"
+    ],
+    [
+     "twig",
+     "hairless, brown to reddish",
+     "whitish with dense hairs"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves are closed sheaths wrapped round the twig, which looks jointed and leafless",
+    [
+     "Tamarix aphylla"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves are separate little scales that do not close round the twig",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Leaves and young twigs velvety with short hairs, blue-grey",
+    [
+     "Tamarix hispida"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves and young twigs hairless, or only slightly rough",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "flower",
+    "Most flowers with 4 petals (count several, under a lens)",
+    "4"
+   ],
+   [
+    "flower",
+    "Most flowers with 5 petals (count several, under a lens)",
+    "9"
+   ]
+  ],
+  "4": [
+   [
+    "flower",
+    "Flower spikes slender, 3-5 mm wide",
+    [
+     "Tamarix parviflora"
+    ]
+   ],
+   [
+    "flower",
+    "Flower spikes 6 mm wide or more",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "flower",
+    "The little stalk of each flower is longer than the leaflet at its base, or about as long",
+    "6"
+   ],
+   [
+    "flower",
+    "The leaflet at the base of each flower is clearly longer than the flower's little stalk",
+    "7"
+   ]
+  ],
+  "6": [
+   [
+    "flower",
+    "Spikes very thick, 10-12 mm wide",
+    [
+     "Tamarix hampeana"
+    ]
+   ],
+   [
+    "flower",
+    "Spikes 6-8 mm wide",
+    [
+     "Tamarix laxa",
+     "Tamarix gracilis"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "flower",
+    "Spikes 6-7 mm wide; leaflets under the flowers not longer than the calyx; bark black",
+    [
+     "Tamarix tetrandra"
+    ]
+   ],
+   [
+    "flower",
+    "Spikes 7-13 mm wide; leaflets under the flowers longer than the calyx",
+    "8"
+   ]
+  ],
+  "8": [
+   [
+    "bark",
+    "Bark blackish",
+    [
+     "Tamarix dalmatica",
+     "Tamarix tetragyna"
+    ]
+   ],
+   [
+    "bark",
+    "Bark brown, reddish or grey",
+    [
+     "Tamarix boveana",
+     "Tamarix meyeri",
+     "Tamarix elongata",
+     "Tamarix tetragyna"
+    ]
+   ]
+  ],
+  "9": [
+   [
+    "flower",
+    "Flower spikes thick, more than 5 mm wide",
+    "10"
+   ],
+   [
+    "flower",
+    "Flower spikes slender, 3-5 mm wide",
+    "11"
+   ]
+  ],
+  "10": [
+   [
+    "flower",
+    "Flowers almost stalkless, the leaflet at the base reaching the top of the calyx or beyond",
+    [
+     "Tamarix africana",
+     "Tamarix dalmatica",
+     "Tamarix minoa"
+    ]
+   ],
+   [
+    "flower",
+    "Each flower on a clear little stalk, about as long as the leaflet at its base or longer",
+    [
+     "Tamarix hampeana",
+     "Tamarix gracilis",
+     "Tamarix minoa"
+    ]
+   ]
+  ],
+  "11": [
+   [
+    "flower",
+    "Petals stay, cupped, around the ripening fruit",
+    "12"
+   ],
+   [
+    "flower",
+    "Petals fall soon after flowering",
+    [
+     "Tamarix gallica",
+     "Tamarix canariensis",
+     "Tamarix hispida",
+     "Tamarix nilotica",
+     "Tamarix arborea",
+     "Tamarix mascatensis"
+    ]
+   ]
+  ],
+  "12": [
+   [
+    "flower",
+    "Petals rounded, with a strong keel on the back",
+    [
+     "Tamarix smyrnensis",
+     "Tamarix hohenackeri"
+    ]
+   ],
+   [
+    "flower",
+    "Petals without a keel",
+    [
+     "Tamarix ramosissima",
+     "Tamarix chinensis",
+     "Tamarix mascatensis"
+    ]
+   ]
+  ]
+ }
+}

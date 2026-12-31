@@ -1,0 +1,151 @@
+{
+ "genus": "Buxus",
+ "note": "Measure several grown leaves: large-leaved garden forms of the common box come close to the Balearic box. Diseased or browsed bushes have smaller leaves.",
+ "sources": [
+  {
+   "name": "Flora Europaea: Buxus (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEC4E26DFDF9FC82DEC0F9CE"
+  },
+  {
+   "name": "Flora Europaea: Buxus sempervirens (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEC4E26DFF13F946D10BFB38"
+  },
+  {
+   "name": "Flora Europaea: Buxus balearica (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEC4E26DF90BFB08D015F8DA"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  }
+ ],
+ "species": {
+  "Buxus sempervirens": {
+   "shape": "Simple, evergreen, in opposite pairs, oval to oblong, 1.5-3 cm long, 0.7-1.5 cm wide",
+   "edge": "Smooth, slightly rolled under; tip blunt, usually with a small notch",
+   "stalk": "Very short, with fine whitish hairs",
+   "detail": "Leathery, dark and very glossy above, pale to yellowish green below",
+   "fruit": "Dry capsule 7-8 mm with three short horns (about 2.5 mm, straight), black shiny seeds",
+   "flower": "Yellowish, without petals, in tight clusters about 5 mm wide in the leaf angles, spring",
+   "bark": null,
+   "other": "Young twigs four-angled and finely hairy; shrub or small tree to 8 m",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Buxus balearica": {
+   "shape": "Simple, evergreen, in opposite pairs, oval, 2.5-4 cm long, 0.9-1.8 cm wide",
+   "edge": "Smooth; tip usually with a small notch",
+   "stalk": "Very short, slightly hairy at first",
+   "detail": "Leathery, duller and paler green than common box",
+   "fruit": "Dry capsule with three horns nearly as long as itself (5-7 mm), curved",
+   "flower": "Yellowish green, in clusters about 1 cm wide in the leaf angles",
+   "bark": null,
+   "other": "Twigs thicker and stiffer, soon hairless; wild only in the Balearic Islands, Sardinia and a few places on the coast of Spain",
+   "from": [
+    0,
+    2,
+    4
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Buxus sempervirens",
+   "b": "Buxus balearica",
+   "differences": [
+    [
+     "shape",
+     "1.5-3 cm long",
+     "2.5-4 cm long"
+    ],
+    [
+     "detail",
+     "dark, very glossy",
+     "paler and duller"
+    ],
+    [
+     "fruit",
+     "horns short and straight, about 2.5 mm",
+     "horns long and curved, 5-7 mm"
+    ],
+    [
+     "flower",
+     "clusters about 5 mm wide",
+     "clusters about 1 cm wide"
+    ],
+    [
+     "twig",
+     "slender, finely hairy",
+     "thicker, stiffer, soon hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Buxus sempervirens",
+   "b": "Ilex crenata",
+   "differences": [
+    [
+     "shape",
+     "leaves in opposite pairs",
+     "leaves one at a time along the twig"
+    ],
+    [
+     "edge",
+     "smooth, tip usually notched",
+     "small blunt teeth"
+    ],
+    [
+     "fruit",
+     "dry capsule with three horns",
+     "round black berry, about 6 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Buxus sempervirens",
+   "b": "Phillyrea latifolia",
+   "differences": [
+    [
+     "shape",
+     "1.5-3 cm, tip blunt or notched",
+     "2-6 cm, tip pointed"
+    ],
+    [
+     "edge",
+     "smooth",
+     "usually finely toothed"
+    ],
+    [
+     "fruit",
+     "dry capsule with three horns",
+     "round black berry-like fruit, about 6 mm"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves mostly under 2.5 cm long, dark and very glossy; young twigs slender and finely hairy",
+    [
+     "Buxus sempervirens"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly 2.5-4 cm long, paler and duller; twigs thick, stiff, soon hairless",
+    [
+     "Buxus balearica"
+    ]
+   ]
+  ]
+ }
+}

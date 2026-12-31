@@ -1,0 +1,471 @@
+{
+ "genus": "Ilex",
+ "note": "Holly leaves change with age and height: low branches are spiny, the top of an old tree is often smooth-edged. Look at both. Garden hollies include many crosses, and Ilex × altaclerensis runs from one parent, the common holly, to the other, Ilex perado.",
+ "sources": [
+  {
+   "name": "Flora Europaea: Ilex (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEC6E26FFD2DF8A0DEF1F58D"
+  },
+  {
+   "name": "Flora Europaea: Ilex aquifolium (Plazi)",
+   "url": "https://treatment.plazi.org/id/03B0402CFEC6E26FFF23F580D0FBF724"
+  },
+  {
+   "name": "De Langhe: Vegetative key to Ilex cultivated in Western Europe (2016)",
+   "url": "https://www.arboretumwespelaar.be/UserFiles/file/SleutelsPDF/Key_ILEX_JDL.pdf"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 1 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy01beanrich"
+  },
+  {
+   "name": "Árbolapp Canarias (CSIC): Ilex canariensis",
+   "url": "https://www.arbolappcanarias.es/especies/ficha/ilex-canariensis/"
+  },
+  {
+   "name": "Árbolapp Canarias (CSIC): Ilex perado",
+   "url": "https://www.arbolappcanarias.es/especies/ficha/ilex-perado/"
+  }
+ ],
+ "species": {
+  "Ilex aquifolium": {
+   "shape": "Simple, evergreen, oval, 3-12 cm long, 1.5-3 times as long as wide",
+   "edge": "Wavy, with large triangular sharp spines pointing up and down by turns; smooth and flat high up on old trees, but for a spiny tip",
+   "stalk": "Short, about 1 cm, with a wide shallow groove",
+   "detail": "Stiff, dark green and very glossy above, paler and dull below; 6-8 pairs of side veins",
+   "fruit": "Round, bright red, 7-10 mm, clustered along the twig, autumn and winter",
+   "flower": "White, 4 petals, about 8 mm across, scented, in tight clusters, May-June; male and female mostly on different trees",
+   "bark": "Pale grey, smooth",
+   "other": "Young twigs green, finely hairy at most; tree to 10 m, rarely 25 m",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "Ilex perado": {
+   "shape": "Simple, evergreen, very variable, oval to oblong or almost round, 3-15 cm long; largest in the Canary Islands, smallest in the Azores",
+   "edge": "Flat; smooth, or with a few short spines pressed forwards",
+   "stalk": "1-2 cm, with a narrow wing on each side and a groove",
+   "detail": "Leathery, rather dull green above; net of veins visible below; tip pointed or blunt",
+   "fruit": "Round to slightly oval, deep red, 8-10 mm, on a stalk about as long",
+   "flower": "White, in clusters",
+   "bark": "Whitish grey, usually smooth",
+   "other": "Tree to 10 m, many shoots from the base; Azores, Madeira and Canary Islands",
+   "from": [
+    0,
+    2,
+    3,
+    4,
+    6
+   ]
+  },
+  "Ilex altaclerensis": {
+   "shape": "Simple, evergreen, elliptic to broadly oval, 6-10 cm long, often broader than those of common holly",
+   "edge": "Almost flat; from many regular forward spines to none, by garden form",
+   "stalk": "Longer and stouter than in common holly",
+   "detail": "Less stiff than common holly, mid to dark green, moderately glossy",
+   "fruit": "Round, red, about 1 cm or a little more",
+   "flower": "White, in clusters, spring",
+   "bark": null,
+   "other": "Vigorous garden tree, a cross of common holly and Ilex perado; twigs often tinged purple",
+   "from": [
+    3
+   ]
+  },
+  "Ilex canariensis": {
+   "shape": "Simple, evergreen, oval, 5-9 cm long, 2.5-4 cm wide",
+   "edge": "Smooth, edge slightly rolled under; small spines only on young plants",
+   "stalk": "About 1 cm, without wings",
+   "detail": "Leathery, hairless, shiny deep green above, paler below; tip blunt or rounded",
+   "fruit": "Round, about 1 cm, bright red, turning black with time",
+   "flower": "White, single or in small sprays beside the leaf stalks; male and female on different trees",
+   "bark": "Light grey, smooth or slightly scaly",
+   "other": "Young twigs grooved lengthwise; tree 5-10 m, rarely 20 m; Canary Islands and Madeira",
+   "from": [
+    2,
+    5
+   ]
+  },
+  "Ilex meserveae": {
+   "shape": "Simple, evergreen, oval, small, about 2-5 cm",
+   "edge": "Small sharp spines, regular; slightly wavy",
+   "stalk": null,
+   "detail": "Glossy, dark bluish green",
+   "fruit": "Round, red, glossy",
+   "flower": "White, small, spring",
+   "bark": null,
+   "other": "Young twigs purplish; bushy garden shrub, a cross of Ilex rugosa and Ilex aquifolium",
+   "from": []
+  },
+  "Ilex crenata": {
+   "shape": "Simple, evergreen, one at a time but crowded, elliptic to narrowly oval, 1.5-3 cm long, 0.6-1.5 cm wide",
+   "edge": "Small blunt or rounded teeth, never spines",
+   "stalk": "Very short, 2-5 mm",
+   "detail": "Hard, glossy dark green above, hairless; tiny dots below",
+   "fruit": "Round, black, about 6 mm, on a stalk 4-6 mm long",
+   "flower": "Dull white, 4 petals, small",
+   "bark": null,
+   "other": "Dense stiff shrub, rarely to 7 m; planted instead of box",
+   "from": [
+    2,
+    3,
+    4
+   ]
+  },
+  "Ilex verticillata": {
+   "shape": "Simple, falling in autumn, oval to lance-shaped, tapering to both ends, 3.5-7 cm long, 1-2.5 cm wide",
+   "edge": "Single or double teeth, sharp but soft",
+   "stalk": "0.6-1.5 cm, hairy",
+   "detail": "Thin, hairless above, downy below, above all on the veins; blackens after frost",
+   "fruit": "Round, bright red, about 6 mm, often in pairs, staying on the bare twigs",
+   "flower": "White, small, short-stalked, June-July",
+   "bark": null,
+   "other": "Shrub to 3 m, from North America",
+   "from": [
+    2,
+    3,
+    4
+   ]
+  },
+  "Ilex pernyi": {
+   "shape": "Simple, evergreen, crowded, squarish at the base with a long triangular spiny tip, 1.5-3 cm long (to 5 cm)",
+   "edge": "1-3 strong spines a side, the upper pair the largest",
+   "stalk": "Very short, about 2 mm, downy",
+   "detail": "Stiff, dark glossy green",
+   "fruit": "Round to oval, red, 6-8 mm, almost without stalk",
+   "flower": "Pale yellow, in dense stalkless clusters, May",
+   "bark": null,
+   "other": "Young twigs densely downy; stiff shrub or small tree, from China",
+   "from": [
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Ilex aquifolium",
+   "b": "Ilex altaclerensis",
+   "differences": [
+    [
+     "shape",
+     "3-12 cm, mostly narrower",
+     "6-10 cm, broad"
+    ],
+    [
+     "edge",
+     "strongly wavy, spines up and down by turns",
+     "almost flat, spines regular and in one plane, or none"
+    ],
+    [
+     "detail",
+     "very glossy, stiff",
+     "less glossy, less stiff"
+    ]
+   ]
+  },
+  {
+   "a": "Ilex aquifolium",
+   "b": "Ilex perado",
+   "differences": [
+    [
+     "edge",
+     "wavy, big spines pointing all ways on low branches",
+     "flat; smooth or with a few short forward spines"
+    ],
+    [
+     "stalk",
+     "short, wide shallow groove, no wings",
+     "1-2 cm, narrow wing on each side"
+    ],
+    [
+     "detail",
+     "very glossy",
+     "rather dull"
+    ],
+    [
+     "place",
+     "Europe, widely planted",
+     "Azores, Madeira, Canary Islands"
+    ]
+   ]
+  },
+  {
+   "a": "Ilex aquifolium",
+   "b": "Ilex meserveae",
+   "differences": [
+    [
+     "shape",
+     "3-12 cm",
+     "2-5 cm"
+    ],
+    [
+     "edge",
+     "large triangular spines, strongly wavy",
+     "small regular spines, slightly wavy"
+    ],
+    [
+     "detail",
+     "pure dark green",
+     "bluish green"
+    ],
+    [
+     "twig",
+     "young ones green",
+     "young ones purplish"
+    ],
+    [
+     "habit",
+     "tree or large bush",
+     "bushy shrub"
+    ]
+   ]
+  },
+  {
+   "a": "Ilex perado",
+   "b": "Ilex canariensis",
+   "differences": [
+    [
+     "shape",
+     "to 15 cm (Canary Islands), often broad",
+     "5-9 cm, 2.5-4 cm wide"
+    ],
+    [
+     "edge",
+     "a few short spines, or smooth",
+     "smooth on grown trees, slightly rolled under"
+    ],
+    [
+     "stalk",
+     "1.5-2 cm, narrow wing on each side",
+     "about 1 cm, no wing"
+    ],
+    [
+     "detail",
+     "rather dull; tip mostly pointed",
+     "shiny; tip blunt or rounded"
+    ],
+    [
+     "twig",
+     "round, smooth",
+     "young ones grooved lengthwise"
+    ]
+   ]
+  },
+  {
+   "a": "Ilex altaclerensis",
+   "b": "Ilex perado",
+   "differences": [
+    [
+     "edge",
+     "often many regular spines",
+     "smooth, or few short spines"
+    ],
+    [
+     "detail",
+     "moderately glossy",
+     "rather dull, clear net of veins below"
+    ],
+    [
+     "place",
+     "parks and gardens",
+     "wild in Azores, Madeira, Canary Islands"
+    ]
+   ]
+  },
+  {
+   "a": "Ilex aquifolium",
+   "b": "Osmanthus heterophyllus",
+   "differences": [
+    [
+     "shape",
+     "leaves one at a time along the twig",
+     "leaves in opposite pairs"
+    ],
+    [
+     "edge",
+     "many spines on low branches",
+     "few large spines a side, smooth on old plants"
+    ],
+    [
+     "fruit",
+     "red, round",
+     "dark purple, olive-like"
+    ],
+    [
+     "flower",
+     "May-June, scented",
+     "autumn, very strongly scented"
+    ]
+   ]
+  },
+  {
+   "a": "Ilex aquifolium",
+   "b": "Ilex pernyi",
+   "differences": [
+    [
+     "shape",
+     "oval, 3-12 cm",
+     "squarish base, long triangular tip, 1.5-3 cm"
+    ],
+    [
+     "edge",
+     "several spines a side",
+     "1-3 spines a side"
+    ],
+    [
+     "stalk",
+     "about 1 cm",
+     "about 2 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Ilex verticillata",
+   "b": "Frangula alnus",
+   "differences": [
+    [
+     "edge",
+     "toothed",
+     "smooth"
+    ],
+    [
+     "fruit",
+     "bright red, staying on bare twigs",
+     "green, then red, then black, dropping early"
+    ]
+   ]
+  },
+  {
+   "a": "Ilex canariensis",
+   "b": "Laurus novocanariensis",
+   "differences": [
+    [
+     "detail",
+     "no scent; no glands",
+     "pleasant scent when crushed; small glands along the midrib"
+    ],
+    [
+     "fruit",
+     "red, round, about 1 cm",
+     "black, olive-like, to 2 cm"
+    ],
+    [
+     "twig",
+     "young ones hairless",
+     "young ones felted"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves thin, soft, falling in autumn; toothed, without spines",
+    [
+     "Ilex verticillata"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves leathery, evergreen",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Small blunt teeth, no spines, on leaves only 1.5-3 cm long, like box but not in pairs",
+    [
+     "Ilex crenata"
+    ]
+   ],
+   [
+    "edge",
+    "Spines on the leaf edge, or a smooth edge on leaves longer than 3 cm",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaf squarish at the base, with 1-3 strong spines a side and a long triangular spiny tip; stalk about 2 mm",
+    [
+     "Ilex pernyi"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf oval, elliptic or almost round; stalk longer than 2 mm",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "detail",
+    "Leaves bluish green, 2-5 cm long, on purplish young twigs",
+    [
+     "Ilex meserveae"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves plain green, without a bluish tinge, mostly over 5 cm long",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "edge",
+    "Leaves of the low branches strongly wavy, with big spines pointing up and down by turns",
+    [
+     "Ilex aquifolium"
+    ]
+   ],
+   [
+    "edge",
+    "Leaves flat even on low branches; no spines, or spines all in the plane of the leaf",
+    "6"
+   ]
+  ],
+  "6": [
+   [
+    "stalk",
+    "Leaf stalk with a narrow wing on each side; leaf rather dull; wild on Atlantic islands",
+    [
+     "Ilex perado"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf stalk without clear wings; leaf more or less shiny",
+    "7"
+   ]
+  ],
+  "7": [
+   [
+    "edge",
+    "Grown trees with smooth leaves, tip blunt or rounded; 2.5-4 cm wide; wild on Atlantic islands",
+    [
+     "Ilex canariensis"
+    ]
+   ],
+   [
+    "edge",
+    "At least some leaves with regular spines, or tip ending in a spine; a planted tree with large broad leaves",
+    [
+     "Ilex altaclerensis"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,342 @@
+{
+ "genus": "Rhododendron",
+ "note": "Parks hold hundreds of garden crosses, many with these species as parents, and the wild-growing plants of Britain and Ireland often carry traces of Rhododendron catawbiense or maximum. A name is safe only when leaf, underside and flower agree.",
+ "sources": [
+  {
+   "name": "Flora Europaea: Rhododendron (Plazi)",
+   "url": "https://treatment.plazi.org/id/03C287E6FFAB553DE7F46095FA031274"
+  },
+  {
+   "name": "Flora Europaea: Rhododendron ponticum (Plazi)",
+   "url": "https://treatment.plazi.org/id/03C287E6FFAA553DEFFD6BB5FB0F1FA0"
+  },
+  {
+   "name": "Rehder, Manual of Cultivated Trees and Shrubs (1940)",
+   "url": "https://archive.org/details/manualofcultivat00rehd"
+  },
+  {
+   "name": "Bean, Trees and Shrubs Hardy in the British Isles, vol. 2 (1914)",
+   "url": "https://archive.org/details/treesshrubshardy02beanrich"
+  }
+ ],
+ "species": {
+  "Rhododendron ponticum": {
+   "shape": "Simple, evergreen, narrow, oblong, pointed at both ends, 6-25 cm long, 2-7.5 cm wide",
+   "edge": "Smooth",
+   "stalk": null,
+   "detail": "Leathery, very dark shiny green above, paler below, hairless on both sides",
+   "fruit": "Dry hairless capsule, opening in 5 parts",
+   "flower": "Violet-purple bells spotted brownish, about 5 cm across, 8-15 together, May-June",
+   "bark": null,
+   "other": "Young twigs soon hairless; shrub 2-5 m, rarely 8 m, forming thickets",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Rhododendron catawbiense": {
+   "shape": "Simple, evergreen, broad, elliptic to oblong, blunt tip with a tiny point, rounded base, 6-15 cm long, 4-5 cm wide",
+   "edge": "Smooth",
+   "stalk": "1.5-3 cm",
+   "detail": "Leathery, shiny dark green above, whitish or pale below, hairless when grown",
+   "fruit": null,
+   "flower": "Lilac-purple bells spotted olive-green, about 6 cm across, in clusters 12-15 cm wide, May-June; ovary with rusty felt",
+   "bark": null,
+   "other": "Broad spreading shrub, 2-3 m, rarely 6 m",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Rhododendron maximum": {
+   "shape": "Simple, evergreen, long, narrow, broadest above the middle, pointed, wedge-shaped base, 10-20 cm long, 2.5-6 cm wide",
+   "edge": "Smooth",
+   "stalk": "1.5-2.5 cm, very stout, hairy when young",
+   "detail": "Dark green above, paler below with a thin close down that may vanish",
+   "fruit": null,
+   "flower": "Pink to purplish pink bells spotted olive to orange, 3.5-4 cm across, on sticky stalks, late: end of June and July",
+   "bark": null,
+   "other": "Young twigs downy; shrub or small tree, 2-3 m in Europe, to 12 m in America",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Rhododendron arboreum": {
+   "shape": "Simple, evergreen, narrow, oblong, tapering to both ends, 10-18 cm long, 2.5-5 cm wide",
+   "edge": "Smooth",
+   "stalk": "1-2.5 cm",
+   "detail": "Leathery, hairless above; underside covered with a thin silvery or rust-brown layer",
+   "fruit": null,
+   "flower": "Blood red, in some forms pink or white, bells 4-5 cm across, in a tight round head 10-12 cm wide",
+   "bark": null,
+   "other": "A real tree with a thick trunk, to 9-12 m; mild gardens",
+   "from": [
+    3
+   ]
+  },
+  "Rhododendron calendulaceum": {
+   "shape": "Simple, falling in autumn, oval, broadest above the middle, 4-10 cm long, 2-4 cm wide",
+   "edge": "Smooth, fringed with fine hairs",
+   "stalk": "Very short, hairy",
+   "detail": "Thin; downy below, above all on the midrib and veins",
+   "fruit": "Dry capsule",
+   "flower": "Yellow, orange or scarlet, about 5 cm across, 5-7 together, stamens far out; hardly scented; just after the leaves appear",
+   "bark": null,
+   "other": "Young twigs bristly; shrub to 3-5 m, an azalea",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Rhododendron ungernii": {
+   "shape": "Simple, evergreen, narrow, oblong, narrowing to the base, with a short abrupt tip, 8-15 cm long, a third as wide",
+   "edge": "Smooth",
+   "stalk": "About 2 cm",
+   "detail": "Hairless above; underside covered with pale brownish wool",
+   "fruit": null,
+   "flower": "Pale pink to white bells, 4-5 cm across, in large heads about 15 cm wide, on sticky hairy stalks",
+   "bark": null,
+   "other": "Young twigs downy; shrub or small tree to 6 m, from the Caucasus region",
+   "from": [
+    2,
+    3
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Rhododendron ponticum",
+   "b": "Prunus laurocerasus",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "often a few shallow, distant teeth"
+    ],
+    [
+     "detail",
+     "dull pale green below, leaves crowded at the twig tips; no scent",
+     "flat glands below near the stalk; bitter almond smell; leaves spread along the twig"
+    ],
+    [
+     "fruit",
+     "dry capsule",
+     "black, cherry-like"
+    ],
+    [
+     "flower",
+     "large purple bells in round heads",
+     "tiny, white, in upright spikes"
+    ]
+   ]
+  },
+  {
+   "a": "Rhododendron ponticum",
+   "b": "Rhododendron catawbiense",
+   "differences": [
+    [
+     "shape",
+     "narrow, pointed at both ends",
+     "broad, blunt tip, rounded base"
+    ],
+    [
+     "detail",
+     "pale green below",
+     "whitish below"
+    ],
+    [
+     "flower",
+     "violet-purple, spotted brownish; ovary hairless",
+     "lilac-purple, spotted olive; ovary with rusty felt"
+    ]
+   ]
+  },
+  {
+   "a": "Rhododendron ponticum",
+   "b": "Rhododendron maximum",
+   "differences": [
+    [
+     "detail",
+     "hairless below",
+     "often a thin close down below"
+    ],
+    [
+     "flower",
+     "violet-purple, about 5 cm, May-June",
+     "pink, 3.5-4 cm, end of June and July"
+    ],
+    [
+     "twig",
+     "soon hairless",
+     "downy"
+    ]
+   ]
+  },
+  {
+   "a": "Rhododendron catawbiense",
+   "b": "Rhododendron maximum",
+   "differences": [
+    [
+     "shape",
+     "broad, blunt tip, rounded base",
+     "narrow, pointed, wedge-shaped base"
+    ],
+    [
+     "detail",
+     "hairless below",
+     "often a thin close down below"
+    ],
+    [
+     "flower",
+     "lilac-purple, 6 cm, May-June",
+     "pink, 3.5-4 cm, end of June and July"
+    ]
+   ]
+  },
+  {
+   "a": "Rhododendron arboreum",
+   "b": "Rhododendron ungernii",
+   "differences": [
+    [
+     "shape",
+     "tapering to a pointed tip",
+     "short abrupt tip"
+    ],
+    [
+     "detail",
+     "thin silvery or rust-brown layer below",
+     "thick pale brownish wool below"
+    ],
+    [
+     "flower",
+     "mostly blood red, tight head",
+     "pale pink to white, large loose head"
+    ],
+    [
+     "habit",
+     "tree with a thick trunk",
+     "shrub or small tree"
+    ]
+   ]
+  },
+  {
+   "a": "Rhododendron maximum",
+   "b": "Rhododendron ungernii",
+   "differences": [
+    [
+     "shape",
+     "pointed",
+     "short abrupt tip"
+    ],
+    [
+     "detail",
+     "thin down below, may vanish",
+     "pale brownish wool below that stays"
+    ],
+    [
+     "flower",
+     "pink to purplish, 3.5-4 cm",
+     "pale pink to white, 4-5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Rhododendron ponticum",
+   "b": "Rhododendron arboreum",
+   "differences": [
+    [
+     "detail",
+     "hairless and green below",
+     "silvery or rust-brown below"
+    ],
+    [
+     "flower",
+     "violet-purple, loose head",
+     "mostly blood red, tight head"
+    ],
+    [
+     "habit",
+     "shrub, often forming thickets",
+     "tree with a thick trunk"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Leaves thin, falling in autumn; flowers yellow, orange or scarlet",
+    [
+     "Rhododendron calendulaceum"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves leathery, evergreen; flowers never yellow or orange",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Underside of grown leaves silvery, rust-brown or covered with brownish wool",
+    "3"
+   ],
+   [
+    "detail",
+    "Underside of grown leaves green to whitish, hairless or with a barely visible down",
+    "4"
+   ]
+  ],
+  "3": [
+   [
+    "detail",
+    "Underside with a thin, close, silvery or rust-brown layer; flowers mostly blood red",
+    [
+     "Rhododendron arboreum"
+    ]
+   ],
+   [
+    "detail",
+    "Underside with thick pale brownish wool; flowers pale pink to white",
+    [
+     "Rhododendron ungernii"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Leaves broad, with a blunt tip and a rounded base",
+    [
+     "Rhododendron catawbiense"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves narrow, pointed, narrowing to the base",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "flower",
+    "Flowers violet-purple, about 5 cm across, May-June; young twigs soon hairless",
+    [
+     "Rhododendron ponticum"
+    ]
+   ],
+   [
+    "flower",
+    "Flowers pink, under 4 cm across, end of June and July; young twigs downy",
+    [
+     "Rhododendron maximum"
+    ]
+   ]
+  ]
+ }
+}
