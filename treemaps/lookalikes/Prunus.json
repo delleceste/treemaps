@@ -230,20 +230,6 @@
     1
    ]
   },
-  "Prunus dulcis": {
-   "shape": "Simple, narrow and lance-shaped, usually widest just below the middle, 4-12 cm long, 1-3 cm wide",
-   "edge": "Fine, regular, blunt teeth",
-   "stalk": "To 2.5 cm, with glands",
-   "detail": "Hairless on both sides, flat or slightly folded",
-   "fruit": "Flattened egg shape, 3.5-6 cm, grey-green and velvety; the dry leathery flesh splits open around a pitted stone",
-   "flower": "Pink in bud, then pale pink or almost white, 3-5 cm across, mostly in pairs, before the leaves; among the very first of the year",
-   "bark": "Grey",
-   "other": "Tree to 8 m; wild plants thorny and tangled. The same tree as Prunus amygdalus, under another name",
-   "from": [
-    0,
-    1
-   ]
-  },
   "Prunus × fruticans": {
    "shape": "Simple, oval, widest above the middle, 4-5 cm, tip often slightly pointed",
    "edge": "Fine teeth",
@@ -1295,64 +1281,7 @@
    ]
   },
   {
-   "a": "Prunus dulcis",
-   "b": "Prunus persica",
-   "differences": [
-    [
-     "shape",
-     "widest just below the middle, 1-3 cm wide",
-     "widest at or just above the middle, 2-4 cm wide"
-    ],
-    [
-     "edge",
-     "blunt teeth",
-     "sharper teeth"
-    ],
-    [
-     "stalk",
-     "to 2.5 cm",
-     "1-1.5 cm"
-    ],
-    [
-     "fruit",
-     "flattened, grey-green, dry; splits open",
-     "round, juicy, yellow to red; does not split"
-    ],
-    [
-     "flower",
-     "pale pink to almost white, often in pairs, very early",
-     "usually strong pink, mostly single, later"
-    ]
-   ]
-  },
-  {
    "a": "Prunus amygdalus",
-   "b": "Prunus webbii",
-   "differences": [
-    [
-     "shape",
-     "4-12 cm long, 1-3 cm wide",
-     "3-5 cm long, less than 1 cm wide"
-    ],
-    [
-     "fruit",
-     "3.5-6 cm, flattened; stone clearly pitted",
-     "2-2.5 cm, hardly flattened; stone only slightly pitted"
-    ],
-    [
-     "flower",
-     "pale pink, 3-5 cm across",
-     "deep pink, about 2 cm across"
-    ],
-    [
-     "twig",
-     "thornless when cultivated, thorny when wild",
-     "thorny and tangled"
-    ]
-   ]
-  },
-  {
-   "a": "Prunus dulcis",
    "b": "Prunus webbii",
    "differences": [
     [
@@ -2178,8 +2107,7 @@
     "shape",
     "Leaves widest just below the middle, 1-3 cm wide, on a stalk of up to 2.5 cm; fruit flattened, grey-green, dry",
     [
-     "Prunus amygdalus",
-     "Prunus dulcis"
+     "Prunus amygdalus"
     ]
    ]
   ],

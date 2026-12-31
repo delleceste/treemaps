@@ -494,7 +494,7 @@
     1
    ]
   },
-  "Abies insignis": {
+  "Abies × insignis": {
    "shape": "Flat needles, 2-3 cm, 2-3 mm wide, straight or curved like a sickle",
    "edge": null,
    "stalk": null,
@@ -562,7 +562,7 @@
     0
    ]
   },
-  "Abies vilmorinii": {
+  "Abies × vilmorinii": {
    "shape": "Thick, leathery, stiff needles, 2-3 cm, 3 mm wide, pointing upward, fewer below the twig",
    "edge": "Sharply pointed",
    "stalk": null,
@@ -908,7 +908,7 @@
   },
   {
    "a": "Abies nordmanniana",
-   "b": "Abies insignis",
+   "b": "Abies × insignis",
    "differences": [
     [
      "shape",
@@ -1225,7 +1225,7 @@
   },
   {
    "a": "Abies pinsapo",
-   "b": "Abies vilmorinii",
+   "b": "Abies × vilmorinii",
    "differences": [
     [
      "shape",
@@ -1272,7 +1272,7 @@
   },
   {
    "a": "Abies pinsapo",
-   "b": "Abies insignis",
+   "b": "Abies × insignis",
    "differences": [
     [
      "shape",
@@ -1288,7 +1288,7 @@
   },
   {
    "a": "Abies cephalonica",
-   "b": "Abies vilmorinii",
+   "b": "Abies × vilmorinii",
    "differences": [
     [
      "shape",
@@ -1904,7 +1904,7 @@
     "detail",
     "Needles thick, strongly keeled below",
     [
-     "Abies vilmorinii"
+     "Abies × vilmorinii"
     ]
    ]
   ],
@@ -1932,7 +1932,7 @@
     "detail",
     "Needles thick, strongly keeled below; twigs hairless",
     [
-     "Abies vilmorinii"
+     "Abies × vilmorinii"
     ]
    ]
   ],
@@ -2299,7 +2299,7 @@
     "fruit",
     "Bracts of the cone hardly or not visible; needles bright green, some curved like a sickle",
     [
-     "Abies insignis"
+     "Abies × insignis"
     ]
    ]
   ],

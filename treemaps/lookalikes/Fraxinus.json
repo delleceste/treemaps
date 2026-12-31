@@ -134,21 +134,6 @@
     6
    ]
   },
-  "Fraxinus pallisae": {
-   "shape": "Compound: usually 5-11 (up to 13) lance- to egg-shaped leaflets, 3-8 cm",
-   "edge": "Teeth sharp to slightly rounded, rather far apart, about as many as the side veins",
-   "stalk": "Leaflets without a stalk or almost; the main leaf stalk densely hairy",
-   "detail": "Soft hairs on both sides when young, later mostly below; young twigs densely hairy too",
-   "fruit": "Single wing 4-5 cm, hairy; no small cup at its base",
-   "flower": "No petals; in short bunches on bare twigs before the leaves",
-   "bark": null,
-   "other": "Brown buds; river banks and flood plains of south-east Europe",
-   "from": [
-    0,
-    3,
-    6
-   ]
-  },
   "Fraxinus sogdiana": {
    "shape": "Compound: usually 7-11 (13) oval to lance-shaped leaflets, only 2-6 cm long",
    "edge": "Sharp, almost spiny teeth",
@@ -490,32 +475,6 @@
   {
    "a": "Fraxinus angustifolia",
    "b": "Fraxinus pallisiae",
-   "differences": [
-    [
-     "stalk",
-     "leaf stalk hairless",
-     "leaf stalk densely hairy"
-    ],
-    [
-     "detail",
-     "hairless below or hairs on the midrib only",
-     "soft hairs all over the leaflets when young"
-    ],
-    [
-     "fruit",
-     "hairless",
-     "hairy"
-    ],
-    [
-     "twig",
-     "hairless",
-     "young twigs densely hairy"
-    ]
-   ]
-  },
-  {
-   "a": "Fraxinus angustifolia",
-   "b": "Fraxinus pallisae",
    "differences": [
     [
      "stalk",
@@ -1030,8 +989,7 @@
     "stalk",
     "Leaf stalks and young twigs densely hairy",
     [
-     "Fraxinus pallisiae",
-     "Fraxinus pallisae"
+     "Fraxinus pallisiae"
     ]
    ]
   ]

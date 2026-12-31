@@ -26,7 +26,7 @@ from . import wide
 from .areas import COUNTRIES
 from .build_data import DATA, fetch, mercator
 from .gbif import API, BASIS, LANGUAGES, LICENCES, Gbif, GbifError
-from .store import Store
+from .store import Store, marks
 from .surveys import LOOKS_LIKE_SURVEY, SURVEYS
 
 SCHEMA = """
@@ -55,6 +55,19 @@ to_wgs84 = Transformer.from_crs(3035, 4326, always_xy=True)
 # labelled "Russian Federation", "Siberia" or nothing, on round or central points of Siberia.
 NOWHERE = {("CN", 35.86, 104.2), ("CN", 38.07, 104.69), ("CN", 36.52, 103.89), ("CN", 35.0, 105.0),
            ("RU", 61.95, 96.58), ("RU", 61.52, 105.32), ("RU", 60.0, 100.0)}
+
+
+# Trees that are in the records under two names. Kew has them as one species; the second is the name that GBIF uses for most of its records.
+SAME = {
+    "Cephalotaxus harringtonii": "Cephalotaxus harringtonia", "Cupressus arizonica": "Hesperocyparis arizonica",
+    "Cupressus lusitanica": "Hesperocyparis lusitanica", "Cupressus macrocarpa": "Hesperocyparis macrocarpa",
+    "Elaeagnus rhamnoides": "Hippophae rhamnoides", "Fraxinus pallisae": "Fraxinus pallisiae", "Nerium indicum": "Nerium oleander",
+    "Platanus acerifolia": "Platanus hispanica", "Prunus dulcis": "Prunus amygdalus", "Sorbus aria": "Aria edulis",
+    "Sorbus chamaemespilus": "Aria chamaemespilus", "Sorbus domestica": "Cormus domestica", "Sorbus graeca": "Aria graeca",
+    "Sorbus intermedia": "Hedlundia intermedia", "Sorbus mougeotii": "Hedlundia mougeotii", "Sorbus torminalis": "Aria torminalis",
+}
+# Two limes were named Tilia begoniifolia. GBIF takes those of Crimea and the Caucasus for the Chinese one.
+MISTAKEN = {("Tilia endochrysea", "RU"): "Tilia dasystyla", ("Tilia endochrysea", "UA"): "Tilia dasystyla"}
 
 
 def usable(row):
@@ -124,6 +137,11 @@ def stage(db, rows):
         if len(genera) != 1:
             raise SystemExit("This export holds several genera, so its query must also select `genus`.")
         db.execute("UPDATE staged SET genus = ? WHERE genus = ''", genera)
+    for old, new in SAME.items():   # between genera only the inventory has such names: see stage_inventory
+        if old.split()[0] == new.split()[0]:
+            db.execute("UPDATE staged SET species = ? WHERE species = ?", (new, old))
+    for (old, country), new in MISTAKEN.items():
+        db.execute("UPDATE staged SET species = ? WHERE species = ? AND country = ?", (new, old, country))
     return kept, left_out
 
 
@@ -140,11 +158,16 @@ def stage_inventory(db, store):
             if found := store.resolve(name):
                 accepted.setdefault(found[0], name)
         rename = {}
-        for species, country, lon, lat in store.rows("SELECT species, country, lon, lat FROM inventory WHERE genus = ?", (genus,)):
+        moved = [old for old, new in SAME.items() if new.split()[0] == genus != old.split()[0]]
+        for species, country, lon, lat in store.rows(
+                f"SELECT species, country, lon, lat FROM inventory WHERE genus = ? OR species IN ({marks(len(moved))})", (genus, *moved)):
+            if species not in rename and species in SAME:
+                rename[species] = SAME[species] if SAME[species].split()[0] == genus else None   # None: comes with its other genus
             if species not in rename:
                 found = store.resolve(species)
                 rename[species] = species if species in names or not found else accepted.get(found[0], species)
-            db.execute("INSERT INTO staged VALUES(?,?,?,?,?,NULL,NULL,1,0,0)", (genus, rename[species], iso[country], round(lon, 2), round(lat, 2)))
+            if rename[species]:
+                db.execute("INSERT INTO staged VALUES(?,?,?,?,?,NULL,NULL,1,0,0)", (genus, rename[species], iso[country], round(lon, 2), round(lat, 2)))
 
 
 def load(path, store, key, info, rows, datasets):

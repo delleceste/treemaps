@@ -36,6 +36,8 @@ To make a new export, log in at <https://www.gbif.org/occurrence/download/sql>, 
 of Europe), and use the download key from GBIF's email. `python -m treemaps.export_query WORLD some-folder` writes the six queries for the
 whole planet. Loading a genus again replaces it, within Europe or within the other country that the export is about.
 
+`docs/gbif-export/europe-more.sql` asks for the dwarf fan palm and the Leyland cypress, which the first export lacked. Until it is submitted and loaded, they are read live.
+
 China has an export of its own, made with `docs/gbif-export/cn.sql` (one query for all plants; the import keeps the genera with trees):
 
 ```sh

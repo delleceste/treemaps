@@ -71,7 +71,7 @@
     5
    ]
   },
-  "Catalpa erubescens": {
+  "Catalpa × erubescens": {
    "shape": "Simple, broadly egg-shaped, large, in pairs or threes; often with shallow lobes",
    "edge": "Smooth edge; sudden point",
    "stalk": null,
@@ -190,7 +190,7 @@
   },
   {
    "a": "Catalpa bignonioides",
-   "b": "Catalpa erubescens",
+   "b": "Catalpa × erubescens",
    "differences": [
     [
      "shape",
@@ -211,7 +211,7 @@
   },
   {
    "a": "Catalpa ovata",
-   "b": "Catalpa erubescens",
+   "b": "Catalpa × erubescens",
    "differences": [
     [
      "detail",
@@ -303,7 +303,7 @@
     "flower",
     "Flowers white with yellow and purple marks; young leaves often purplish",
     [
-     "Catalpa erubescens"
+     "Catalpa × erubescens"
     ]
    ]
   ],

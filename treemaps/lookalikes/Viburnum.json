@@ -89,7 +89,7 @@
     2
    ]
   },
-  "Viburnum bodnantense": {
+  "Viburnum × bodnantense": {
    "shape": "Simple, oval, 5-10 cm, falls in autumn",
    "edge": "Sharp triangular teeth",
    "stalk": "Purplish red, 1-2 cm",
@@ -142,7 +142,7 @@
     3
    ]
   },
-  "Viburnum burkwoodii": {
+  "Viburnum × burkwoodii": {
    "shape": "Simple, oval, small, half evergreen",
    "edge": "Shallow or hardly any teeth",
    "stalk": null,
@@ -155,7 +155,7 @@
     0
    ]
   },
-  "Viburnum rhytidophylloides": {
+  "Viburnum × rhytidophylloides": {
    "shape": "Simple, oval, 8-20 cm, half evergreen; broader than in V. rhytidophyllum",
    "edge": "Very fine teeth",
    "stalk": "Felted",
@@ -168,7 +168,7 @@
     0
    ]
   },
-  "Viburnum carlcephalum": {
+  "Viburnum × carlcephalum": {
    "shape": "Simple, broadly oval, 8-13 cm, falls in autumn",
    "edge": "Uneven small teeth",
    "stalk": null,
@@ -351,7 +351,7 @@
   },
   {
    "a": "Viburnum lantana",
-   "b": "Viburnum rhytidophylloides",
+   "b": "Viburnum × rhytidophylloides",
    "differences": [
     [
      "shape",
@@ -367,7 +367,7 @@
   },
   {
    "a": "Viburnum rhytidophyllum",
-   "b": "Viburnum rhytidophylloides",
+   "b": "Viburnum × rhytidophylloides",
    "differences": [
     [
      "shape",
@@ -414,7 +414,7 @@
   },
   {
    "a": "Viburnum lantana",
-   "b": "Viburnum carlcephalum",
+   "b": "Viburnum × carlcephalum",
    "differences": [
     [
      "edge",
@@ -633,7 +633,7 @@
   },
   {
    "a": "Viburnum tinus",
-   "b": "Viburnum burkwoodii",
+   "b": "Viburnum × burkwoodii",
    "differences": [
     [
      "detail",
@@ -773,7 +773,7 @@
    ]
   },
   {
-   "a": "Viburnum carlcephalum",
+   "a": "Viburnum × carlcephalum",
    "b": "Viburnum macrocephalum",
    "differences": [
     [
@@ -790,7 +790,7 @@
   },
   {
    "a": "Viburnum farreri",
-   "b": "Viburnum bodnantense",
+   "b": "Viburnum × bodnantense",
    "differences": [
     [
      "shape",
@@ -1021,7 +1021,7 @@
     "shape",
     "Leaf mostly under 8 cm long, flat and shiny above",
     [
-     "Viburnum burkwoodii"
+     "Viburnum × burkwoodii"
     ]
    ]
   ],
@@ -1037,7 +1037,7 @@
     "shape",
     "Broad oval leaf, less wrinkled, with very fine teeth; part of the leaves falls in winter",
     [
-     "Viburnum rhytidophylloides"
+     "Viburnum × rhytidophylloides"
     ]
    ]
   ],
@@ -1109,7 +1109,7 @@
     "flower",
     "Flowers clearly pink, in dense clusters; leaf often larger, with up to 8 pairs of side veins",
     [
-     "Viburnum bodnantense"
+     "Viburnum × bodnantense"
     ]
    ]
   ],
@@ -1172,7 +1172,7 @@
     "shape",
     "Large, dark, leathery, wrinkled leaf, 8-20 cm",
     [
-     "Viburnum rhytidophylloides"
+     "Viburnum × rhytidophylloides"
     ]
    ],
    [
@@ -1212,7 +1212,7 @@
     "flower",
     "Fragrant, tubular flowers, pink in bud",
     [
-     "Viburnum carlcephalum"
+     "Viburnum × carlcephalum"
     ]
    ],
    [

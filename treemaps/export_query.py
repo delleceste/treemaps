@@ -19,6 +19,9 @@ LIMIT = 11_500
 REGIONS = {"EUROPE": "\n  AND (continent = 'EUROPE' OR countryCode = 'CY')", "WORLD": "",
            **{code: f"\n  AND countryCode = '{code}'" for code in ELSEWHERE}}
 
+# Trees planted everywhere for which the checklist, as for many garden hybrids, names no country: the Leyland cypress.
+ALSO = {"EUROPE": ["Hesperotropsis"]}
+
 
 def quoted(values):
     return ", ".join(f"'{v}'" for v in values)
@@ -66,8 +69,8 @@ def tree_genera(store, region):
     if region == "WORLD":
         return [r[0] for r in store.rows("SELECT DISTINCT genus FROM species WHERE is_tree ORDER BY 1")]
     l3 = AREAS[region]["l3"]
-    return [r[0] for r in store.rows(
-        f"SELECT DISTINCT genus FROM species JOIN range ON species_id = id WHERE is_tree AND area IN ({marks(len(l3))}) ORDER BY 1", l3)]
+    return sorted({*ALSO.get(region, ()), *(r[0] for r in store.rows(
+        f"SELECT DISTINCT genus FROM species JOIN range ON species_id = id WHERE is_tree AND area IN ({marks(len(l3))}) ", l3))})
 
 
 def main():

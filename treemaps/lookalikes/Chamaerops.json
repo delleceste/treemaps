@@ -1,0 +1,26 @@
+{
+ "genus": "Chamaerops",
+ "note": "The only palm native to Italy and mainland Spain, on dry coasts and rocks. In gardens it is sometimes grown with a single trunk, and then looks like a small Trachycarpus.",
+ "sources": [
+  {
+   "name": "Identifying Commonly Cultivated Palms (USDA ITP): Chamaerops humilis",
+   "url": "https://idtools.org/palm_id/index.cfm?packageID=1109&entityID=3203"
+  }
+ ],
+ "species": {
+  "Chamaerops humilis": {
+   "shape": "Fan-shaped, up to 1 m across, cut to more than half its length into narrow segments",
+   "edge": "Segments split deeply at the tip",
+   "stalk": "Edges with long sharp spines that point towards the blade; covered with white felt",
+   "detail": "Green, blue-green or silvery; a clear arrow-shaped flap where stalk and blade meet",
+   "fruit": "Round to oblong, 1-1.5 cm, yellow, orange or brown when ripe",
+   "flower": "Yellow, in short dense bunches about 15 cm long among the leaves; male and female usually on different plants",
+   "bark": "Covered with dead leaves and fibres, about 30 cm thick",
+   "other": "Usually a clump of several trunks up to 3 m tall; single trunks reach 7 m",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": []
+}

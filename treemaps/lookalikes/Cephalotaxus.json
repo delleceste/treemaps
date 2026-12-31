@@ -16,21 +16,6 @@
     }
   ],
   "species": {
-    "Cephalotaxus harringtonii": {
-      "shape": "Flat needles 2-4.5 cm, straight, in two rows that rise as a narrow V above the twig; all round the twig in the upright form",
-      "edge": "Smooth edge, abruptly and finely pointed, not prickly",
-      "stalk": "Very short",
-      "detail": "Dark green above with a raised midrib, two broad grey bands below",
-      "fruit": "Olive-like, egg-shaped, 2.5-3 cm, green, then brown, on a stalk of 6-12 mm; one large seed inside",
-      "flower": "Male cones in pale yellow globes on short stalks along the underside of the twig, in spring",
-      "bark": "Grey, split into narrow strips",
-      "other": "Mostly a spreading shrub in gardens; side twigs often in opposite pairs",
-      "from": [
-        0,
-        1,
-        2
-      ]
-    },
     "Cephalotaxus harringtonia": {
       "shape": "Flat needles 2-4.5 cm, straight, in two rows that rise as a narrow V above the twig; all round the twig in the upright form",
       "edge": "Smooth edge, abruptly and finely pointed, not prickly",
@@ -63,32 +48,6 @@
   },
   "similar": [
     {
-      "a": "Cephalotaxus harringtonii",
-      "b": "Cephalotaxus fortunei",
-      "differences": [
-        [
-          "shape",
-          "2-4.5 cm, rising as a V",
-          "5-8 cm, nearly level"
-        ],
-        [
-          "edge",
-          "abruptly pointed",
-          "tapering gradually"
-        ],
-        [
-          "fruit",
-          "green, then brown",
-          "purple when ripe"
-        ],
-        [
-          "bark",
-          "grey, narrow strips",
-          "red-brown, large flakes"
-        ]
-      ]
-    },
-    {
       "a": "Cephalotaxus harringtonia",
       "b": "Cephalotaxus fortunei",
       "differences": [
@@ -115,7 +74,7 @@
       ]
     },
     {
-      "a": "Cephalotaxus harringtonii",
+      "a": "Cephalotaxus harringtonia",
       "b": "Taxus baccata",
       "differences": [
         [
@@ -220,7 +179,6 @@
         "shape",
         "Needles 2-4.5 cm, abruptly pointed, rising as a V above the twig",
         [
-          "Cephalotaxus harringtonii",
           "Cephalotaxus harringtonia"
         ]
       ],

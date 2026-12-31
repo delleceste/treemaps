@@ -5,7 +5,7 @@ GENUS_NAMES = {
     "Ailanthus": ("ailanto", "tree of heaven"), "Alnus": ("ontano", "alder"), "Arbutus": ("corbezzolo", "strawberry tree"),
     "Betula": ("betulla", "birch"), "Buxus": ("bosso", "box"), "Carpinus": ("carpino", "hornbeam"),
     "Castanea": ("castagno", "chestnut"), "Cedrus": ("cedro", "cedar"), "Celtis": ("bagolaro", "hackberry"),
-    "Ceratonia": ("carrubo", "carob"), "Cercis": ("albero di Giuda", "Judas tree"), "Citrus": ("agrumi", "citrus"),
+    "Ceratonia": ("carrubo", "carob"), "Cercis": ("albero di Giuda", "Judas tree"), "Chamaerops": ("palma nana", "dwarf fan palm"), "Citrus": ("agrumi", "citrus"),
     "Cornus": ("corniolo", "dogwood"), "Corylus": ("nocciolo", "hazel"), "Crataegus": ("biancospino", "hawthorn"),
     "Cupressus": ("cipresso", "cypress"), "Eucalyptus": ("eucalipto", "eucalyptus"), "Euonymus": ("berretta da prete", "spindle"),
     "Fagus": ("faggio", "beech"), "Ficus": ("fico", "fig"), "Fraxinus": ("frassino", "ash"),

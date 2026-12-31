@@ -45,7 +45,7 @@
         1
       ]
     },
-    "Taxus media": {
+    "Taxus × media": {
       "shape": "Flat needles like T. cuspidata, 2-3 mm wide, in two rows more level than in that species, or all round the twig in upright forms",
       "edge": "Smooth edge, narrowing rather abruptly to a short point",
       "stalk": "Short",
@@ -113,7 +113,7 @@
     },
     {
       "a": "Taxus baccata",
-      "b": "Taxus media",
+      "b": "Taxus × media",
       "differences": [
         [
           "shape",
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "a": "Taxus media",
+      "a": "Taxus × media",
       "b": "Taxus cuspidata",
       "differences": [
         [
@@ -276,7 +276,7 @@
         "shape",
         "Needles 2-3 mm wide, like a stout yew",
         [
-          "Taxus media"
+          "Taxus × media"
         ]
       ],
       [

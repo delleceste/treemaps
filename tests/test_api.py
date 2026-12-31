@@ -254,6 +254,32 @@ UNUSABLE = [
 ]
 
 
+def test_names_of_the_checklist(tmp_path):
+    columns = "plant_name_id taxon_name genus taxon_rank taxon_status accepted_plant_name_id parent_plant_name_id lifeform_description family".split()
+    names = [("1", "Maackia amurensis", "Maackia", "Species", "Accepted", "1", "", "shrub or tree"), ("2", "Amorpha fruticosa", "Amorpha", "Species", "Accepted", "2", "", "shrub"),
+             ("3", "Amorpha fruticosa", "Amorpha", "Species", "Illegitimate", "1", "", ""), ("4", "Washingtonia filifera", "Washingtonia", "Species", "Accepted", "4", "", "tree"),
+             ("5", "Washingtonia filifera var. robusta", "Washingtonia", "Variety", "Accepted", "5", "4", "tree"), ("6", "Washingtonia robusta", "Washingtonia", "Species", "Synonym", "5", "", ""),
+             ("7", "Platanus × hispanica", "Platanus", "Species", "Artificial Hybrid", "7", "", "tree"), ("8", "Platanus × acerifolia", "Platanus", "Species", "Synonym", "7", "", ""),
+             ("9", "Platanus orientalis", "Platanus", "Species", "Accepted", "9", "", "tree"), ("10", "Platanus × nova", "Platanus", "Species", "Artificial Hybrid", "10", "", ""),
+             ("11", "Chamaerops humilis", "Chamaerops", "Species", "Accepted", "11", "", "subshrub or shrub"), ("12", "× Hesperotropsis leylandii", "Hesperotropsis", "Species", "Artificial Hybrid", "12", "", "tree"),
+             ("13", "Prunus amygdalus", "Prunus", "Species", "Accepted", "13", "", "tree"), ("14", "Prunus avium", "Prunus", "Species", "Accepted", "14", "", "tree"),
+             ("15", "Prunus dulcis", "Prunus", "Species", "Synonym", "14", "", ""), ("16", "Prunus dulcis", "Prunus", "Species", "Illegitimate", "13", "", "")]
+    with zipfile.ZipFile(tmp_path / "wcvp.zip", "w") as z:
+        z.writestr("wcvp_names.csv", "\n".join("|".join(row) for row in [columns, *((*n, "F") for n in names)]))
+        z.writestr("wcvp_distribution.csv", "plant_name_id|area_code_l3|introduced|extinct|location_doubtful\n11|ITA|0|0|0\n")
+    db = sqlite3.connect(tmp_path / "trees.sqlite")
+    db.executescript(build_data.SCHEMA)
+    build_data.load_wcvp(db, tmp_path / "wcvp.zip")
+    db.commit()
+    db.close()
+    store = service.Store(tmp_path / "trees.sqlite")
+    name = lambda n: (store.resolve(n) or (0, None))[1]
+    assert name("Amorpha fruticosa") is None and name("Washingtonia robusta") == "Washingtonia filifera"
+    assert name("Platanus acerifolia") == name("Platanus hispanica") == "Platanus × hispanica" and store.is_tree("Platanus nova")
+    assert store.is_tree("Chamaerops humilis") and name("Hesperotropsis leylandii") == "Hesperotropsis leylandii"
+    assert name("Prunus dulcis") == "Prunus amygdalus"
+
+
 INVENTORY = next(iter(surveys.SURVEYS))
 
 
@@ -289,6 +315,21 @@ def own(tmp_path, client):
     ])
     assert (result["records"], result["left_out"], result["to_review"]) == (367, 1000, ["d2"])
     return client
+
+
+def test_one_tree_is_loaded_under_one_name(tmp_path, client):
+    with sqlite3.connect(tmp_path / "trees.sqlite") as db:
+        db.executemany("INSERT INTO inventory VALUES(?,?,'Italy',?,?,?,?)", [
+            (name.split()[0], name, lon, 44.0, *build_data.mercator(lon, 44.0)) for name, lon in (("Sorbus aria", 11.0), ("Sorbus aria", 11.5), ("Sorbus aucuparia", 11.0))])
+    result = load_export(tmp_path, [world_row(name, 44.0, lon, genus=name.split()[0], countrycode=country) for name, lon, country in (
+        ("Aria edulis", 11.0, "IT"), ("Sorbus aucuparia", 12.0, "IT"), ("Nerium indicum", 11.0, "IT"), ("Nerium oleander", 11.0, "IT"),
+        ("Tilia endochrysea", 40.0, "RU"), ("Tilia endochrysea", 110.0, "CN"))])
+    assert result["records"] == 6
+    with sqlite3.connect(tmp_path / "records.sqlite") as db:
+        found = db.execute("SELECT genus, species, lon, surveyed, n FROM squares ORDER BY 1, 2, 3").fetchall()
+    assert found == [("Aria", "Aria edulis", 11.0, 1, 1), ("Aria", "Aria edulis", 11.5, 1, 0), ("Nerium", "Nerium oleander", 11.0, 0, 2),
+                     ("Sorbus", "Sorbus aucuparia", 11.0, 1, 0), ("Sorbus", "Sorbus aucuparia", 12.0, 0, 1),
+                     ("Tilia", "Tilia dasystyla", 40.0, 0, 1), ("Tilia", "Tilia endochrysea", 110.0, 0, 1)]
 
 
 def test_search_matches_common_names(own, tmp_path):
@@ -481,8 +522,8 @@ def test_leaves_need_our_own_copy(client):
 
 
 def test_every_genus_has_a_leaf():
-    query = (leaves.OUT.parent.parent / "docs" / "gbif-export" / "europe.sql").read_text()
-    exported = set(re.findall(r"'([A-Z][a-z]+)'", query.split("genus IN")[1]))
+    folder = leaves.OUT.parent.parent / "docs" / "gbif-export"
+    exported = {genus for name in ("europe", "europe-more") for genus in re.findall(r"'([A-Z][a-z]+)'", (folder / f"{name}.sql").read_text().split("genus IN")[1])}
     assert exported == set(leaves.GENERA) - {g for group in leaves.ELSEWHERE.values() for g in group.split()}
     assert {*leaves.GENERA.values(), *leaves.SPECIES.values()} == set(leaf_shapes.SHAPES)
     assert json.loads(leaves.OUT.read_text()) == leaves.build()  # else run python -m treemaps.leaves

@@ -70,7 +70,7 @@
     3
    ]
   },
-  "Larix marschlinsii": {
+  "Larix × marschlinsii": {
    "shape": "Soft flat needles in tufts, falling in autumn; 2.5-3.5 cm or a little more, broader than in Larix decidua",
    "edge": "Tip pointed or blunt",
    "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
@@ -79,22 +79,6 @@
    "flower": "Young female cones pink, their bracts bent back",
    "bark": "Grey and scaly when young, later furrowed",
    "other": "Hybrid larch, Larix decidua × kaempferi, much planted; most authors call Larix eurolepis the same tree. Shoots yellowish, slight bloom",
-   "from": [
-    0,
-    1,
-    4,
-    5
-   ]
-  },
-  "Larix eurolepis": {
-   "shape": "Soft flat needles in tufts, falling in autumn; 2.5-3.5 cm or a little more, broader than in Larix decidua",
-   "edge": "Tip pointed or blunt",
-   "stalk": "No stalk; tufts on short woody spurs, single needles along the new shoots",
-   "detail": "Green to blue-green with a light bloom; two greyish bands below",
-   "fruit": "Upright cone 2.5-4 cm, longer than wide; scale edges turned outward, but less than in Larix kaempferi",
-   "flower": "Young female cones pink, their bracts bent back",
-   "bark": "Grey and scaly when young, later furrowed",
-   "other": "Hybrid larch, Larix decidua × kaempferi; most authors take it as the same as Larix marschlinsii. Shoots yellowish, with a slight bloom",
    "from": [
     0,
     1,
@@ -213,7 +197,7 @@
   },
   {
    "a": "Larix decidua",
-   "b": "Larix marschlinsii",
+   "b": "Larix × marschlinsii",
    "differences": [
     [
      "shape",
@@ -239,54 +223,7 @@
   },
   {
    "a": "Larix kaempferi",
-   "b": "Larix marschlinsii",
-   "differences": [
-    [
-     "detail",
-     "blue-green, two clear whitish bands below",
-     "green to blue-green, bands weaker"
-    ],
-    [
-     "fruit",
-     "almost as wide as long; scale edges strongly rolled back",
-     "longer than wide; scale edges only a little turned out"
-    ],
-    [
-     "twig",
-     "reddish brown, thick waxy bloom",
-     "yellowish, slight bloom"
-    ]
-   ]
-  },
-  {
-   "a": "Larix decidua",
-   "b": "Larix eurolepis",
-   "differences": [
-    [
-     "shape",
-     "needles narrow",
-     "needles broader, often longer"
-    ],
-    [
-     "detail",
-     "fresh light green",
-     "green to blue-green, two greyish bands below"
-    ],
-    [
-     "fruit",
-     "scales straight or curved in",
-     "scale edges turned a little outward"
-    ],
-    [
-     "twig",
-     "straw-yellow, no bloom",
-     "yellowish, slight bloom"
-    ]
-   ]
-  },
-  {
-   "a": "Larix kaempferi",
-   "b": "Larix eurolepis",
+   "b": "Larix × marschlinsii",
    "differences": [
     [
      "detail",
@@ -546,8 +483,7 @@
     "fruit",
     "Cone longer than wide, scale edges only a little turned out; shoots yellowish",
     [
-     "Larix marschlinsii",
-     "Larix eurolepis"
+     "Larix × marschlinsii"
     ]
    ]
   ],
@@ -610,8 +546,7 @@
     "fruit",
     "Cone scales plain brown; shoots yellowish with a slight bloom",
     [
-     "Larix marschlinsii",
-     "Larix eurolepis"
+     "Larix × marschlinsii"
     ]
    ],
    [

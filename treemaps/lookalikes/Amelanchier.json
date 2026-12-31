@@ -13,6 +13,10 @@
   {
    "name": "Flora Europaea 2: Amelanchier grandiflora (= A. × lamarckii)",
    "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF98E336F927F176D9B1FBA4"
+  },
+  {
+   "name": "Go Botany (Native Plant Trust): Amelanchier spicata",
+   "url": "https://gobotany.nativeplanttrust.org/species/amelanchier/spicata/"
   }
  ],
  "species": {
@@ -134,6 +138,19 @@
     0
    ],
    "other": "Shrub or tree to 12 m, from Japan and Korea"
+  },
+  "Amelanchier × spicata": {
+   "shape": "Simple, broadly oval to almost round, 2-5 × 2-3.5 cm",
+   "edge": "Fine teeth",
+   "stalk": "Slender",
+   "detail": "The side veins branch and do not run into the teeth",
+   "fruit": "Berry-like, reddish, then purple-black",
+   "flower": "White, in upright clusters",
+   "bark": "Thin and smooth",
+   "other": "Low shrub that spreads by runners into dense thickets; run wild in much of northern Europe",
+   "from": [
+    3
+   ]
   }
  },
  "similar": [
@@ -392,6 +409,59 @@
      "small round petals, many in a long spike"
     ]
    ]
+  },
+  {
+   "a": "Amelanchier × spicata",
+   "b": "Amelanchier canadensis",
+   "differences": [
+    [
+     "shape",
+     "almost as broad as long, 2-5 cm",
+     "oblong, 3-6 cm"
+    ],
+    [
+     "habit",
+     "low dense thicket spreading by runners",
+     "clump of upright stems, to 6 m"
+    ]
+   ]
+  },
+  {
+   "a": "Amelanchier × spicata",
+   "b": "Amelanchier alnifolia",
+   "differences": [
+    [
+     "edge",
+     "fine teeth",
+     "coarse teeth, mostly only above the middle"
+    ],
+    [
+     "detail",
+     "side veins branch before the teeth",
+     "side veins straight, running to the teeth"
+    ]
+   ]
+  },
+  {
+   "a": "Amelanchier × spicata",
+   "b": "Amelanchier × lamarckii",
+   "differences": [
+    [
+     "shape",
+     "almost as broad as long, blunt, 2-5 cm",
+     "broadly oval, heart-shaped at the base, 3-7 cm"
+    ],
+    [
+     "flower",
+     "upright clusters",
+     "loose nodding clusters"
+    ],
+    [
+     "habit",
+     "low thicket spreading by runners",
+     "tall shrub or small tree, to 9 m"
+    ]
+   ]
   }
  ],
  "key": {
@@ -418,7 +488,7 @@
    [
     "edge",
     "Teeth from near the base to the tip",
-    "3"
+    "8"
    ]
   ],
   "3": [
@@ -494,6 +564,20 @@
     [
      "Amelanchier asiatica"
     ]
+   ]
+  ],
+  "8": [
+   [
+    "habit",
+    "Low dense thicket spreading by runners; leaves almost as broad as long",
+    [
+     "Amelanchier × spicata"
+    ]
+   ],
+   [
+    "habit",
+    "Shrub without runners, or a clump of upright stems; leaves longer than broad",
+    "3"
    ]
   ]
  }

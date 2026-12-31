@@ -38,6 +38,42 @@
  "similar": [
   {
    "a": "Trachycarpus fortunei",
+   "b": "Chamaerops humilis",
+   "differences": [
+    [
+     "edge",
+     "segments with a tiny split at the tip, up to 1 cm deep",
+     "segments split deeply at the tip"
+    ],
+    [
+     "stalk",
+     "only fine blunt teeth",
+     "long sharp spines along both edges"
+    ],
+    [
+     "detail",
+     "silvery green below, without felt",
+     "white felt on the stalk; often blue-green or silvery"
+    ],
+    [
+     "fruit",
+     "kidney-shaped, blue-black with a bloom",
+     "round to oblong, yellow, orange or brown"
+    ],
+    [
+     "flower",
+     "bunches up to 50 cm long",
+     "dense bunches about 15 cm long"
+    ],
+    [
+     "habit",
+     "always a single trunk, up to 12 m",
+     "usually a low clump of several trunks"
+    ]
+   ]
+  },
+  {
+   "a": "Trachycarpus fortunei",
    "b": "Washingtonia filifera",
    "differences": [
     [

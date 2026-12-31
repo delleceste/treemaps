@@ -197,7 +197,7 @@
     1
    ]
   },
-  "Alnus spaethii": {
+  "Alnus × spaethii": {
    "shape": "Simple, narrow oval to spear-shaped, long, pointed",
    "edge": "Sharp teeth, not lobed",
    "stalk": null,
@@ -664,7 +664,7 @@
    ]
   },
   {
-   "a": "Alnus spaethii",
+   "a": "Alnus × spaethii",
    "b": "Alnus japonica",
    "differences": [
     [
@@ -680,7 +680,7 @@
    ]
   },
   {
-   "a": "Alnus spaethii",
+   "a": "Alnus × spaethii",
    "b": "Alnus subcordata",
    "differences": [
     [
@@ -1085,7 +1085,7 @@
     "detail",
     "Young leaves violet-purple as they unfold; teeth sharp",
     [
-     "Alnus spaethii"
+     "Alnus × spaethii"
     ]
    ],
    [

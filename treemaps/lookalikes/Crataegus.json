@@ -654,7 +654,7 @@
     5
    ]
   },
-  "Crataegus grandiflora": {
+  "Crataegus × lobata": {
    "shape": "Simple, elliptic and pointed, 3-7 cm, unlobed or slightly lobed towards the tip",
    "edge": "Uneven or fine teeth",
    "stalk": null,
@@ -876,7 +876,7 @@
     3
    ]
   },
-  "Crataegus gillotii": {
+  "Crataegus × gillotii": {
    "shape": "Simple, lobed, between hawthorn and medlar",
    "edge": "Lobes rather than teeth",
    "stalk": null,
@@ -1418,7 +1418,7 @@
   },
   {
    "a": "Crataegus germanica",
-   "b": "Crataegus grandiflora",
+   "b": "Crataegus × lobata",
    "differences": [
     [
      "shape",
@@ -1438,8 +1438,8 @@
    ]
   },
   {
-   "a": "Crataegus grandiflora",
-   "b": "Crataegus gillotii",
+   "a": "Crataegus × lobata",
+   "b": "Crataegus × gillotii",
    "differences": [
     [
      "shape",
@@ -1460,7 +1460,7 @@
   },
   {
    "a": "Crataegus monogyna",
-   "b": "Crataegus gillotii",
+   "b": "Crataegus × gillotii",
    "differences": [
     [
      "detail",
@@ -2729,7 +2729,7 @@
     "shape",
     "Leaves 3-7 cm; large flowers or brown hairy fruits, one to three together",
     [
-     "Crataegus grandiflora"
+     "Crataegus × lobata"
     ]
    ]
   ],
@@ -3076,7 +3076,7 @@
     "flower",
     "Flowers and fruits one to few together, flowers larger than in other hawthorns",
     [
-     "Crataegus gillotii"
+     "Crataegus × gillotii"
     ]
    ],
    [

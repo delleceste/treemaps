@@ -99,7 +99,7 @@
         8
       ]
     },
-    "Castanea coudercii": {
+    "Castanea × coudercii": {
       "shape": "Simple, long oval to lance-shaped, between its two parents",
       "edge": "Toothed with bristle-like points; between the coarse teeth of the sweet chestnut and the small ones of the Japanese",
       "stalk": null,
@@ -186,7 +186,7 @@
     },
     {
       "a": "Castanea sativa",
-      "b": "Castanea coudercii",
+      "b": "Castanea × coudercii",
       "differences": [
         [
           "edge",
@@ -347,7 +347,7 @@
     },
     {
       "a": "Castanea crenata",
-      "b": "Castanea coudercii",
+      "b": "Castanea × coudercii",
       "differences": [
         [
           "edge",
@@ -409,7 +409,7 @@
         "Teeth small, little more than bristle-like points; leaf 3-5 cm wide",
         [
           "Castanea crenata",
-          "Castanea coudercii"
+          "Castanea × coudercii"
         ]
       ],
       [
@@ -445,7 +445,7 @@
         "Leaf stalk mostly 1-2.5 cm, young twig almost hairless; bur with long dense needles",
         [
           "Castanea sativa",
-          "Castanea coudercii"
+          "Castanea × coudercii"
         ]
       ]
     ]

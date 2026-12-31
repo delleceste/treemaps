@@ -9,6 +9,10 @@
   {
    "name": "Flora Europaea 2: Cotoneaster, key",
    "url": "https://treatment.plazi.org/GgServer/xhtml/03B0402CFF9FE336FDEEFB9EDD66F37F"
+  },
+  {
+   "name": "NZ Flora: Cotoneaster × watereri (CC BY 4.0)",
+   "url": "https://nzflora.info/factsheet/Taxon/Cotoneaster-xwatereri.html"
   }
  ],
  "species": {
@@ -125,6 +129,19 @@
    "bark": null,
    "from": [],
    "other": "From Turkey and the Caucasus; no description was found, only what holds for the whole genus is given here"
+  },
+  "Cotoneaster × watereri": {
+   "shape": "Simple, not lobed; narrow oval, pointed, wedge-shaped at the base, 9-12.5 × 2.3-4 cm",
+   "edge": "Smooth",
+   "stalk": "0.8-1.4 cm, hairy",
+   "detail": "Evergreen, slightly glossy; 5-13 pairs of side veins a little sunk in above; bluish green and thinly hairy below",
+   "fruit": "Berry-like, 1 cm, bright orange-red to red, about 35 together; 2-3 stones",
+   "flower": "White, 7-8 mm, petals spreading, 30-50 in a bunch",
+   "bark": null,
+   "other": "Shrub or small tree, 2.5-7 m, often with several trunks; the garden hybrid of Cotoneaster frigidus and C. salicifolius",
+   "from": [
+    2
+   ]
   }
  },
  "similar": [
@@ -269,6 +286,43 @@
      "small creamy bells in autumn, scented"
     ]
    ]
+  },
+  {
+   "a": "Cotoneaster × watereri",
+   "b": "Cotoneaster frigidus",
+   "differences": [
+    [
+     "shape",
+     "narrow, pointed, 2.3-4 cm wide",
+     "long oval, often blunt"
+    ],
+    [
+     "detail",
+     "evergreen; veins a little sunk in above",
+     "most leaves fall in winter; dull green"
+    ],
+    [
+     "fruit",
+     "1 cm, orange-red to red",
+     "5 mm, bright red"
+    ]
+   ]
+  },
+  {
+   "a": "Cotoneaster × watereri",
+   "b": "Cotoneaster coriaceus",
+   "differences": [
+    [
+     "shape",
+     "narrow, pointed, 9-12.5 cm",
+     "broadly oval, usually blunt, 3.5-8 cm"
+    ],
+    [
+     "detail",
+     "thinly hairy below, bluish green",
+     "whitish felt below"
+    ]
+   ]
   }
  ],
  "key": {
@@ -280,7 +334,7 @@
    ],
    [
     "detail",
-    "Leaves thin, falling in autumn or, when large, partly in winter",
+    "Leaves falling in autumn, or large and at least partly evergreen but without dense felt below when grown",
     "3"
    ]
   ],
@@ -315,10 +369,8 @@
   "4": [
    [
     "fruit",
-    "Fruit bright red",
-    [
-     "Cotoneaster frigidus"
-    ]
+    "Fruit red to orange-red",
+    "7"
    ],
    [
     "fruit",
@@ -357,6 +409,22 @@
      "Cotoneaster lindleyi",
      "Cotoneaster ignotus",
      "Cotoneaster morulus"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "shape",
+    "Leaves pointed, 2.3-4 cm wide, veins a little sunk in above; fruit about 1 cm",
+    [
+     "Cotoneaster × watereri"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves often blunt, dull green; fruit about 5 mm",
+    [
+     "Cotoneaster frigidus"
     ]
    ]
   ]

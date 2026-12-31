@@ -26,6 +26,12 @@ SOURCES = {
     "wcvp.zip": "http://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip",
 }
 
+ACCEPTED = "Accepted", "Artificial Hybrid"   # the second: garden hybrids, such as the London plane
+ALSO_TREES = {"Chamaerops humilis"}   # shrubs to Kew, but with a trunk where they are left to grow
+# Names that Kew has for two different plants, and the one that is meant on maps and in floras. Also a palm that is a variety to Kew: other names of
+# varieties lead nowhere on purpose, as people tell many of them apart, such as the wild pear, Pyrus pyraster.
+MEANT = {"Prunus dulcis": "Prunus amygdalus", "Salix rubens": "Salix × fragilis", "Washingtonia robusta": "Washingtonia filifera"}
+
 SCHEMA = """
 CREATE TABLE species(id INTEGER PRIMARY KEY, genus TEXT, name TEXT, family TEXT, lifeform TEXT, is_tree INTEGER);
 CREATE TABLE names(name TEXT, species_id INTEGER, accepted INTEGER);
@@ -71,18 +77,33 @@ def wcvp_rows(archive, member):
 def load_wcvp(db, path):
     """Keep every species of each genus that has at least one tree, anywhere on Earth."""
     with zipfile.ZipFile(path) as z:
-        accepted, synonyms, tree_genera = {}, [], set()
+        accepted, synonyms, tree_genera, unsaid = {}, [], set(), []
         for r in wcvp_rows(z, "wcvp_names.csv"):
             if r["taxon_rank"] != "Species":
                 continue
-            if r["taxon_status"] == "Accepted":
-                tree = "tree" in (r["lifeform_description"] or "").lower()
+            r["taxon_name"] = r["taxon_name"].lstrip("×+ ")   # hybrids between genera: everyone else writes them without the sign
+            if r["taxon_status"] in ACCEPTED:
+                tree = "tree" in (r["lifeform_description"] or "").lower() or r["taxon_name"] in ALSO_TREES
                 accepted[r["plant_name_id"]] = (r["genus"], r["taxon_name"], r["family"], r["lifeform_description"], tree)
+                if r["taxon_status"] != "Accepted" and not r["lifeform_description"]:
+                    unsaid.append(r["plant_name_id"])
                 if tree:
                     tree_genera.add(r["genus"])
             elif r["accepted_plant_name_id"]:
                 synonyms.append((r["taxon_name"], r["accepted_plant_name_id"]))
+        # Kew says of few garden hybrids whether they are trees. The others are what most of their genus are.
+        said = {}
+        for genus, _, _, lifeform, tree in accepted.values():
+            if lifeform:
+                said.setdefault(genus, []).append(tree)
+        for i in unsaid:
+            genus, *rest = accepted[i]
+            accepted[i] = genus, *rest[:-1], 2 * sum(said.get(genus, ())) >= len(said.get(genus, "-"))
         keep = {i: s for i, s in accepted.items() if s[0] in tree_genera}
+        # A name that is in use for one plant, tree or not, does not lead to another that had it by mistake.
+        used, by_name = {s[1] for s in accepted.values()}, {s[1]: i for i, s in keep.items()}
+        synonyms = [(name, i) for name, i in synonyms if name not in used and name not in MEANT]
+        synonyms += [(name, by_name[meant]) for name, meant in MEANT.items() if meant in by_name]
         db.executemany("INSERT INTO species VALUES(?,?,?,?,?,?)", ((int(i), *s) for i, s in keep.items()))
         db.executemany("INSERT INTO names VALUES(?,?,1)", ((s[1], int(i)) for i, s in keep.items()))
         db.executemany("INSERT INTO names VALUES(?,?,0)", ((n, int(i)) for n, i in synonyms if i in keep))

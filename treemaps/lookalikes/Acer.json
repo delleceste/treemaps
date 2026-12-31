@@ -719,7 +719,7 @@
     2
    ]
   },
-  "Acer zoeschense": {
+  "Acer × zoeschense": {
    "shape": "Simple, five-lobed, heart-shaped base; 7.5-14 cm wide, a little less long",
    "edge": "Lobes egg-shaped, angular, ending in a long point; edges smooth or wavy",
    "stalk": "Milky sap when broken",
@@ -1149,7 +1149,7 @@
   },
   {
    "a": "Acer platanoides",
-   "b": "Platanus hispanica",
+   "b": "Platanus × hispanica",
    "differences": [
     [
      "shape",
@@ -1351,7 +1351,7 @@
   },
   {
    "a": "Acer pseudoplatanus",
-   "b": "Platanus hispanica",
+   "b": "Platanus × hispanica",
    "differences": [
     [
      "shape",
@@ -1595,7 +1595,7 @@
   },
   {
    "a": "Acer campestre",
-   "b": "Acer zoeschense",
+   "b": "Acer × zoeschense",
    "differences": [
     [
      "shape",
@@ -3669,7 +3669,7 @@
     "fruit",
     "Fruits downy; leaf dark and shiny above, like a large, pointed field maple",
     [
-     "Acer zoeschense"
+     "Acer × zoeschense"
     ]
    ],
    [

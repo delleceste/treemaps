@@ -51,7 +51,7 @@
     6
    ]
   },
-  "Aesculus carnea": {
+  "Aesculus × carnea": {
    "shape": "Compound, like a hand: usually 5 leaflets (to 7) from one point, in facing pairs; leaflets widest near the tip, 8-15 cm",
    "edge": "Blunt, uneven teeth, large and small together; tip short",
    "stalk": "Leaflets without stalks, or with very short ones",
@@ -182,7 +182,7 @@
  "similar": [
   {
    "a": "Aesculus hippocastanum",
-   "b": "Aesculus carnea",
+   "b": "Aesculus × carnea",
    "differences": [
     [
      "shape",
@@ -320,7 +320,7 @@
    ]
   },
   {
-   "a": "Aesculus carnea",
+   "a": "Aesculus × carnea",
    "b": "Aesculus pavia",
    "differences": [
     [
@@ -479,7 +479,7 @@
     "shape",
     "Most leaves with 5 leaflets; the largest leaflets 8-15 cm, dark and somewhat glossy",
     [
-     "Aesculus carnea"
+     "Aesculus × carnea"
     ]
    ]
   ],
@@ -528,7 +528,7 @@
     "edge",
     "Leaflets widest near the tip, with blunt, uneven teeth; flowers pink or red",
     [
-     "Aesculus carnea"
+     "Aesculus × carnea"
     ]
    ],
    [

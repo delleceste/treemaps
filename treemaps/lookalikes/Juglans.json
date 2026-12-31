@@ -99,7 +99,7 @@
     2
    ]
   },
-  "Juglans intermedia": {
+  "Juglans × intermedia": {
    "shape": "Compound, usually 11 leaflets (5-15), the end one as large as the others, much smaller or missing; leaflets oval, over 4 cm wide",
    "edge": "Partly smooth, partly with shallow teeth far apart",
    "stalk": null,
@@ -176,7 +176,7 @@
   },
   {
    "a": "Juglans regia",
-   "b": "Juglans intermedia",
+   "b": "Juglans × intermedia",
    "differences": [
     [
      "shape",
@@ -197,7 +197,7 @@
   },
   {
    "a": "Juglans nigra",
-   "b": "Juglans intermedia",
+   "b": "Juglans × intermedia",
    "differences": [
     [
      "shape",
@@ -484,7 +484,7 @@
     "edge",
     "Some leaflets with shallow teeth far apart; usually about 11 of them, the end one of any size or missing",
     [
-     "Juglans intermedia"
+     "Juglans × intermedia"
     ]
    ]
   ],

@@ -26,7 +26,7 @@ GENERA = {
     "Buddleja": "long-saw", "Buxus": "box", "Callitropsis": "cypress-lawson", "Calocedrus": "thuja", "Caragana": "mastic", "Carpinus": "hornbeam",
     "Carya": "hickory", "Cascabela": "narrow", "Castanea": "chestnut", "Casuarina": "she-oak", "Catalpa": "heart-large", "Cedrus": "cedar-atlas",
     "Celtis": "nettle-tree", "Cephalotaxus": "yew", "Ceratonia": "carob-tree", "Cercidiphyllum": "heart", "Cercis": "judas-tree", "Cereus":
-    "column-cactus", "Chamaebuxus": "box", "Chamaecyparis": "cypress-lawson", "Chrysojasminum": "terebinth", "Citrus": "egg", "Cladrastis": "walnut",
+    "column-cactus", "Chamaebuxus": "box", "Chamaecyparis": "cypress-lawson", "Chamaerops": "fan-palm", "Hesperotropsis": "cypress-lawson", "Chrysojasminum": "terebinth", "Citrus": "egg", "Cladrastis": "walnut",
     "Clerodendrum": "heart-tip", "Clethra": "long-saw", "Coprosma": "twig-egg", "Cordyline": "swords", "Cormus": "service-tree", "Cornus": "dogwood",
     "Corylus": "hazel", "Cotinus": "smoke-tree", "Cotoneaster": "twig-egg", "Crataegus": "hawthorn-common", "Cryptomeria": "awl", "Cupressus":
     "cypress-italian", "Cydonia": "quince", "Cylindropuntia": "column-cactus", "Cytisus": "three-small", "Dahlia": "elder", "Dicksonia": "fern",

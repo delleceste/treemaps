@@ -20,7 +20,7 @@
   }
  ],
  "species": {
-  "Platanus hispanica": {
+  "Platanus × hispanica": {
    "shape": "Simple, lobed like a hand, one by one on the twig; 3-5 main lobes, 12-25 cm wide; base cut straight or heart-shaped",
    "edge": "Lobes broadly triangular and pointed, cut about a third of the way; the middle one about as long as broad; few or no teeth",
    "stalk": "3-10 cm; its hollow base hides the bud",
@@ -60,25 +60,11 @@
     0,
     3
    ]
-  },
-  "Platanus acerifolia": {
-   "shape": "Simple, lobed like a hand, one by one on the twig; 3-5 main lobes, 12-25 cm wide; base cut straight or heart-shaped",
-   "edge": "Lobes broadly triangular and pointed, cut about a third of the way; the middle one about as long as broad; few or no teeth",
-   "stalk": "3-10 cm; its hollow base hides the bud",
-   "detail": "Brown felt when young, almost hairless later",
-   "fruit": "Bristly balls about 2.5 cm, usually 2 on each long hanging stalk (1-3), all winter",
-   "flower": "Tiny, in round heads, yellowish male and reddish female, in spring",
-   "bark": "Comes off in large flakes, leaving pale and darker patches",
-   "from": [
-    0,
-    1,
-    2
-   ]
   }
  },
  "similar": [
   {
-   "a": "Platanus hispanica",
+   "a": "Platanus × hispanica",
    "b": "Platanus orientalis",
    "differences": [
     [
@@ -104,7 +90,7 @@
    ]
   },
   {
-   "a": "Platanus hispanica",
+   "a": "Platanus × hispanica",
    "b": "Platanus occidentalis",
    "differences": [
     [
@@ -130,49 +116,7 @@
    ]
   },
   {
-   "a": "Platanus acerifolia",
-   "b": "Platanus orientalis",
-   "differences": [
-    [
-     "shape",
-     "3-5 main lobes; base straight or heart-shaped",
-     "5-7 lobes; base often wedge-shaped"
-    ],
-    [
-     "edge",
-     "cut about a third of the way; middle lobe about as long as broad",
-     "cut halfway or deeper; middle lobe much longer than broad"
-    ],
-    [
-     "fruit",
-     "usually 2 balls on a stalk",
-     "3 or more balls on a stalk"
-    ]
-   ]
-  },
-  {
-   "a": "Platanus acerifolia",
-   "b": "Platanus occidentalis",
-   "differences": [
-    [
-     "edge",
-     "cut about a third of the way; few or no teeth",
-     "very shallow lobes, broader than long, with many coarse teeth"
-    ],
-    [
-     "detail",
-     "almost hairless when grown",
-     "stays hairy along the veins below"
-    ],
-    [
-     "fruit",
-     "usually 2 bristly balls on a stalk",
-     "usually 1 rather smooth ball on a stalk"
-    ]
-   ]
-  },
-  {
-   "a": "Platanus hispanica",
+   "a": "Platanus × hispanica",
    "b": "Acer platanoides",
    "differences": [
     [
@@ -208,7 +152,7 @@
    ]
   },
   {
-   "a": "Platanus hispanica",
+   "a": "Platanus × hispanica",
    "b": "Acer pseudoplatanus",
    "differences": [
     [
@@ -239,7 +183,7 @@
    ]
   },
   {
-   "a": "Platanus hispanica",
+   "a": "Platanus × hispanica",
    "b": "Liquidambar styraciflua",
    "differences": [
     [
@@ -290,8 +234,7 @@
     "edge",
     "Lobes cut about a third of the way, with few or no teeth; fruit balls usually 2 on a stalk",
     [
-     "Platanus hispanica",
-     "Platanus acerifolia"
+     "Platanus × hispanica"
     ]
    ],
    [

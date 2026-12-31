@@ -48,7 +48,7 @@
     0
    ]
   },
-  "Syringa hyacinthiflora": {
+  "Syringa × hyacinthiflora": {
    "shape": "Simple, broad egg-shaped, between its parents S. oblata and S. vulgaris",
    "edge": "Smooth edge",
    "stalk": null,
@@ -87,7 +87,7 @@
     0
    ]
   },
-  "Syringa henryi": {
+  "Syringa × henryi": {
    "shape": "Simple, elliptic to oblong, tapered at both ends",
    "edge": "Smooth edge",
    "stalk": null,
@@ -112,7 +112,7 @@
     0
    ]
   },
-  "Syringa josiflexa": {
+  "Syringa × josiflexa": {
    "shape": "Simple, oblong, tapered at the base",
    "edge": "Smooth edge",
    "stalk": null,
@@ -125,7 +125,7 @@
     0
    ]
   },
-  "Syringa prestoniae": {
+  "Syringa × prestoniae": {
    "shape": "Simple, elliptic to oblong, tapered at the base",
    "edge": "Smooth edge",
    "stalk": null,
@@ -187,7 +187,7 @@
   },
   {
    "a": "Syringa vulgaris",
-   "b": "Syringa hyacinthiflora",
+   "b": "Syringa × hyacinthiflora",
    "differences": [
     [
      "shape",
@@ -317,7 +317,7 @@
   },
   {
    "a": "Syringa josikaea",
-   "b": "Syringa henryi",
+   "b": "Syringa × henryi",
    "differences": [
     [
      "detail",
@@ -349,7 +349,7 @@
   },
   {
    "a": "Syringa komarowii",
-   "b": "Syringa josiflexa",
+   "b": "Syringa × josiflexa",
    "differences": [
     [
      "flower",
@@ -360,7 +360,7 @@
   },
   {
    "a": "Syringa komarowii",
-   "b": "Syringa prestoniae",
+   "b": "Syringa × prestoniae",
    "differences": [
     [
      "flower",
@@ -370,8 +370,8 @@
    ]
   },
   {
-   "a": "Syringa henryi",
-   "b": "Syringa prestoniae",
+   "a": "Syringa × henryi",
+   "b": "Syringa × prestoniae",
    "differences": [
     [
      "detail",
@@ -386,7 +386,7 @@
    ]
   },
   {
-   "a": "Syringa henryi",
+   "a": "Syringa × henryi",
    "b": "Syringa tomentella",
    "differences": [
     [
@@ -435,7 +435,7 @@
     "Leaves as broad as long or nearly, turning orange to purple in autumn",
     [
      "Syringa oblata",
-     "Syringa hyacinthiflora"
+     "Syringa × hyacinthiflora"
     ]
    ],
    [
@@ -443,7 +443,7 @@
     "Leaves clearly longer than broad, still green when they fall",
     [
      "Syringa vulgaris",
-     "Syringa hyacinthiflora"
+     "Syringa × hyacinthiflora"
     ]
    ]
   ],
@@ -499,7 +499,7 @@
     "flower",
     "Heads slender and loose, nodding only slightly",
     [
-     "Syringa josiflexa"
+     "Syringa × josiflexa"
     ]
    ]
   ],
@@ -515,8 +515,8 @@
     "flower",
     "Flowers pink to pale purple in large loose heads; leaves dull above",
     [
-     "Syringa henryi",
-     "Syringa prestoniae"
+     "Syringa × henryi",
+     "Syringa × prestoniae"
     ]
    ]
   ]

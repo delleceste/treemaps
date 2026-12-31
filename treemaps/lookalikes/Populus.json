@@ -92,7 +92,7 @@
     5
    ]
   },
-  "Populus canadensis": {
+  "Populus × canadensis": {
    "shape": "Simple, triangular, 7-10 cm, to 20 on strong shoots, about as long as wide or a little longer; short thin tip; base straight or broadly wedge-shaped",
    "edge": "Regular blunt, slightly hooked teeth; see-through rim with short, sparse hairs at first",
    "stalk": "About 4-6 cm, flattened sideways, hairless",
@@ -284,7 +284,7 @@
     3
    ]
   },
-  "Populus moscoviensis": {
+  "Populus × moscoviensis": {
    "shape": "Simple, like P. suaveolens; tip sharp, but not always drawn out into a narrow point",
    "edge": "Fine teeth with the edge slightly rolled in; fringed with hairs",
    "stalk": "1-2 cm",
@@ -297,7 +297,7 @@
     6
    ]
   },
-  "Populus nevensis": {
+  "Populus × nevensis": {
    "shape": "Simple, thought to be oval with a clearly diamond-like outline, as in the Siberian poplar it closely resembles",
    "edge": null,
    "stalk": "Slightly flattened, with a narrow broken groove above",
@@ -341,7 +341,7 @@
     3
    ]
   },
-  "Populus petrovskoe": {
+  "Populus × petrovskoe": {
    "shape": "Simple, broadly oval, only about 1.2 times as long as wide, to 14 cm; base rounded, uneven, at times with two notches",
    "edge": "Strong blunt teeth",
    "stalk": "Slightly flattened, minutely hairy",
@@ -355,7 +355,7 @@
     6
    ]
   },
-  "Populus rasumovskoe": {
+  "Populus × rasumovskoe": {
    "shape": "Simple, oval to round, broadest below the middle; tip drawn out abruptly into a narrow point of 1-1.5 cm; base wedge-shaped or rounded",
    "edge": null,
    "stalk": "1.5-4 times shorter than the blade, round or slightly flattened, hardly grooved",
@@ -405,6 +405,17 @@
    "from": [
     3
    ]
+  },
+  "Populus × wettsteinii": {
+   "shape": "Simple, almost round to broadly oval, between its two parents",
+   "edge": "Teeth fewer and larger than in Populus tremuloides, smaller and more even than in Populus tremula",
+   "stalk": "Thin, flattened sideways: leaves tremble",
+   "detail": "No see-through rim",
+   "fruit": null,
+   "flower": null,
+   "bark": "Smooth and pale for long",
+   "other": "Hybrid of the European and the American aspen, planted for timber in northern Europe",
+   "from": []
   }
  },
  "similar": [
@@ -493,7 +504,7 @@
   },
   {
    "a": "Populus nigra",
-   "b": "Populus canadensis",
+   "b": "Populus × canadensis",
    "differences": [
     [
      "shape",
@@ -528,7 +539,7 @@
    ]
   },
   {
-   "a": "Populus canadensis",
+   "a": "Populus × canadensis",
    "b": "Populus deltoides",
    "differences": [
     [
@@ -762,7 +773,7 @@
    ]
   },
   {
-   "a": "Populus canadensis",
+   "a": "Populus × canadensis",
    "b": "Populus × generosa",
    "differences": [
     [
@@ -921,7 +932,7 @@
   },
   {
    "a": "Populus × berolinensis",
-   "b": "Populus petrovskoe",
+   "b": "Populus × petrovskoe",
    "differences": [
     [
      "shape",
@@ -941,8 +952,8 @@
    ]
   },
   {
-   "a": "Populus petrovskoe",
-   "b": "Populus rasumovskoe",
+   "a": "Populus × petrovskoe",
+   "b": "Populus × rasumovskoe",
    "differences": [
     [
      "shape",
@@ -967,8 +978,8 @@
    ]
   },
   {
-   "a": "Populus petrovskoe",
-   "b": "Populus nevensis",
+   "a": "Populus × petrovskoe",
+   "b": "Populus × nevensis",
    "differences": [
     [
      "shape",
@@ -983,8 +994,8 @@
    ]
   },
   {
-   "a": "Populus rasumovskoe",
-   "b": "Populus nevensis",
+   "a": "Populus × rasumovskoe",
+   "b": "Populus × nevensis",
    "differences": [
     [
      "shape",
@@ -999,7 +1010,7 @@
    ]
   },
   {
-   "a": "Populus moscoviensis",
+   "a": "Populus × moscoviensis",
    "b": "Populus suaveolens",
    "differences": [
     [
@@ -1015,7 +1026,7 @@
    ]
   },
   {
-   "a": "Populus moscoviensis",
+   "a": "Populus × moscoviensis",
    "b": "Populus laurifolia",
    "differences": [
     [
@@ -1181,6 +1192,33 @@
      "winged keys in pairs"
     ]
    ]
+  },
+  {
+   "a": "Populus × wettsteinii",
+   "b": "Populus tremula",
+   "differences": [
+    [
+     "edge",
+     "more and smaller teeth, rather even",
+     "5-10 large, blunt, wavy teeth on each side"
+    ],
+    [
+     "habit",
+     "in rows of equal trees, planted for timber",
+     "wild, often in groves of suckers"
+    ]
+   ]
+  },
+  {
+   "a": "Populus × wettsteinii",
+   "b": "Populus tremuloides",
+   "differences": [
+    [
+     "edge",
+     "fewer than 18 teeth on each side, larger",
+     "18-40 fine, even teeth on each side"
+    ]
+   ]
   }
  ],
  "key": {
@@ -1260,10 +1298,8 @@
    ],
    [
     "edge",
-    "18-40 fine, even teeth on each side",
-    [
-     "Populus tremuloides"
-    ]
+    "More, smaller and rather even teeth",
+    "22"
    ]
   ],
   "7": [
@@ -1306,7 +1342,7 @@
     "edge",
     "Lower blunt teeth, few or no hairs on the rim; leaves mostly 7-10 cm",
     [
-     "Populus canadensis"
+     "Populus × canadensis"
     ]
    ]
   ],
@@ -1397,7 +1433,7 @@
     "shape",
     "Tip drawn out abruptly into a narrow point of 1-1.5 cm; leaves oval to round",
     [
-     "Populus rasumovskoe"
+     "Populus × rasumovskoe"
     ]
    ],
    [
@@ -1411,14 +1447,14 @@
     "shape",
     "Outline clearly diamond-like",
     [
-     "Populus nevensis"
+     "Populus × nevensis"
     ]
    ],
    [
     "shape",
     "Outline broadly oval to triangular",
     [
-     "Populus petrovskoe",
+     "Populus × petrovskoe",
      "Populus × generosa"
     ]
    ]
@@ -1461,7 +1497,7 @@
     "shape",
     "Tip sharp, not always drawn out; young shoots of suckers ribbed",
     [
-     "Populus moscoviensis"
+     "Populus × moscoviensis"
     ]
    ]
   ],
@@ -1479,6 +1515,22 @@
     [
      "Populus tristis",
      "Populus × hastata"
+    ]
+   ]
+  ],
+  "22": [
+   [
+    "edge",
+    "18-40 fine teeth on each side",
+    [
+     "Populus tremuloides"
+    ]
+   ],
+   [
+    "edge",
+    "Fewer than 18 teeth on each side, not so fine",
+    [
+     "Populus × wettsteinii"
     ]
    ]
   ]

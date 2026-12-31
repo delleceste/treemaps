@@ -191,7 +191,7 @@
     12
    ]
   },
-  "Magnolia loebneri": {
+  "Magnolia × loebneri": {
    "shape": "Simple, narrow, oblong or widest above the middle, to 15 cm long and 2.5-5 cm wide",
    "edge": "Smooth edge; pointed tip",
    "stalk": null,
@@ -319,7 +319,7 @@
   },
   {
    "a": "Magnolia kobus",
-   "b": "Magnolia loebneri",
+   "b": "Magnolia × loebneri",
    "differences": [
     [
      "shape",
@@ -738,7 +738,7 @@
     "flower",
     "About 12-15 narrow, strap-like petals",
     [
-     "Magnolia loebneri"
+     "Magnolia × loebneri"
     ]
    ]
   ],
