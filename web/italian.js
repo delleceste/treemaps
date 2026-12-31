@@ -1,4 +1,5 @@
 const labels = {
+  'Similar trees': 'Alberi simili',
   'Recent trees': 'Alberi cercati di recente',
   'Places': 'Luoghi',
   'Searching trees…': 'Ricerca degli alberi…',

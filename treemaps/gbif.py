@@ -5,6 +5,7 @@ cached and identical requests in flight are shared.
 """
 
 import asyncio
+import hashlib
 import json
 import re
 import sqlite3
@@ -37,6 +38,19 @@ FILTER = [
     *[("basisOfRecord", b) for b in BASIS], *[("license", x) for x in LICENCES],
 ]
 LANGUAGES = {"it": "ita", "en": "eng", "de": "deu", "fr": "fra", "es": "spa"}
+
+
+CATALOGUE = "7ddf754f-d193-4cc9-b351-99906754a03b"   # the Catalogue of Life, among GBIF's checklists
+FEW_PICTURES = 4
+
+
+def open_licence(text):
+    """(name, address) of the licence of a photo if it allows commercial use and changes, like LICENCES, else None."""
+    found = re.fullmatch(r"https?://creativecommons\.org/(licenses/by|publicdomain/zero)/(\d\.\d)(/.*)?", (text or "").strip().lower())
+    if not found:
+        return None
+    kind, version = found[1], found[2]
+    return f"{'CC BY' if kind == 'licenses/by' else 'CC0'} {version}", f"https://creativecommons.org/{kind}/{version}/"
 
 
 class GbifError(Exception):
@@ -136,6 +150,45 @@ class Gbif:
             if names:
                 out[lang] = names.most_common(1)[0][0]
         return out
+
+    async def catalogue_key(self, name):
+        """The key of a species in the Catalogue of Life, which the pages of www.gbif.org use, or None."""
+        url = str(httpx.URL("https://api.gbif.org/v2/species/match", params=dict(scientificName=name, kingdom="Plantae", checklistKey=CATALOGUE)))
+        try:
+            found = await self._get(url, 90 * DAY, lambda r: r.json())
+        except GbifError:
+            return None
+        usage = found.get("usage") or {}
+        return usage.get("key") if usage.get("canonicalName") == name else None
+
+    async def pictures(self, key, limit):
+        """Photos of a species under open licences: of living trees, by as many people as possible, and herbarium sheets where there are few.
+
+        The newest come first, so in winter they would be bare trees: May to October is asked for before the rest of the year."""
+        out, seen = [], set()
+        for basis, months in (("HUMAN_OBSERVATION", [("month", "5,10")]), ("HUMAN_OBSERVATION", []), ("PRESERVED_SPECIMEN", [])):
+            if len(out) >= min(limit, FEW_PICTURES):
+                break
+            d = await self.get("occurrence/search", [("taxonKey", key), ("mediaType", "StillImage"), ("basisOfRecord", basis), ("occurrenceStatus", "PRESENT"),
+                                                     *[("license", x) for x in LICENCES], *months, ("limit", 100)], 7 * DAY)
+            found, turns = [], Counter()
+            for record in d["results"]:
+                for media in record.get("media", ()):
+                    # The licence of a record is that of its data: each photo has its own, and many forbid commercial use.
+                    licence, creator = open_licence(media.get("license")), media.get("creator") or media.get("rightsHolder")
+                    if media.get("type") != "StillImage" or not media.get("identifier") or not licence or not creator:
+                        continue
+                    if media["identifier"] in seen:
+                        continue
+                    seen.add(media["identifier"])
+                    digest = hashlib.md5(media["identifier"].encode()).hexdigest()
+                    image = f"{API}image/cache/{{}}/occurrence/{record['key']}/media/{digest}"
+                    turns[creator] += 1
+                    found.append((turns[creator], dict(
+                        small=image.format("300x300"), large=image.format("fit-in/1200x1200"), page=f"https://www.gbif.org/occurrence/{record['key']}", creator=creator,
+                        licence=licence[0], licence_url=licence[1], country=record.get("countryCode"), herbarium=basis == "PRESERVED_SPECIMEN")))
+            out += [picture for _, picture in sorted(found, key=lambda f: f[0])]   # everybody's first photo, then the second ones
+        return out[:limit]
 
     async def common_name(self, key, lang):
         """None when there is no common name, or GBIF fails."""

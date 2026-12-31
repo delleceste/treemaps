@@ -23,7 +23,7 @@ from fastapi.testclient import TestClient
 
 from treemaps import app as service
 from treemaps import areas as areas_of_the_world
-from treemaps import build_data, data_sources, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, licences, mvt, raster_woods, regions, scatter, surveys, wide, woods_sources
+from treemaps import build_data, data_sources, export_query, gbif, import_gbif, import_woods, leaf_shapes, leaves, licences, mvt, raster_woods, regions, scatter, similar, surveys, wide, woods_sources
 from treemaps import woods as woods_store
 
 NAMES = {1: "Quercus ilex", 2: "Quercus conferta", 3: "Quercus libani", 4: "Quercus trojana", 5: "Quercus ilex"}
@@ -1344,3 +1344,144 @@ def test_the_list_remembers_deleted_files(tmp_path, monkeypatch):
     monkeypatch.setattr(data_sources, "LIST", tmp_path / "list.md")
     path.unlink()
     assert data_sources.described(item, data_sources.listed()) == row
+
+
+# ---- the map in view, and similar trees ----
+
+def test_trees_in_a_box(own):
+    d = own.get("/api/v1/trees", params=dict(bbox="10.9,42.9,11.1,43.1", lang="it")).json()
+    assert {t["name"]: t["squares"] for t in d["species"]} == {"Quercus ilex": 1, "Quercus conferta": 1}
+    assert (d["squares"], d["square_km"], d["area"]["code"], d["bbox"]) == (1, 1, "IT", [10.9, 42.9, 11.1, 43.1])
+    assert own.get("/api/v1/trees", params=dict(bbox="10.9,42.9,11.1,43.1", country="SI")).json()["area"]["code"] == "SI"
+    assert own.get("/api/v1/trees", params=dict(bbox="-100,-40,100,60")).status_code == 422   # too wide to count
+    assert own.get("/api/v1/trees").status_code == 422
+
+
+def test_a_large_box_is_counted_in_larger_squares(own, tmp_path):
+    wide.build(tmp_path / "trees.sqlite", tmp_path / "records.sqlite", tmp_path / "wide.sqlite")
+    service.app.state.store = service.Store(tmp_path / "trees.sqlite", tmp_path / "records.sqlite", tmp_path / "wide.sqlite")
+    d = own.get("/api/v1/trees", params=dict(bbox="5,36,19,48")).json()
+    assert d["square_km"] == 16 and {t["name"] for t in d["species"]} >= {"Quercus ilex", "Quercus conferta"}
+    ilex = next(t for t in d["species"] if t["name"] == "Quercus ilex")
+    assert ilex["squares"] == len({(scatter.number(lon, 16), scatter.number(lat, 16)) for lon, lat in service.app.state.store.rows(
+        "SELECT lon, lat FROM own.squares WHERE species = 'Quercus ilex' AND lon BETWEEN 5 AND 19")})
+
+
+def test_a_genus_wherever_the_map_is(own, fake):
+    ask = lambda **q: own.get("/api/v1/genera/Quercus/species", params=dict(area="HERE") | q)
+    d = ask(bbox="10.9,42.9,11.1,43.1").json()
+    assert (d["area"]["code"], d["place"]["code"], d["source"]) == ("EUROPE", "IT", "own")
+    assert "area=EUROPE" in d["layers"]["squares"]["tiles"]   # goes on beyond the box
+    assert {s["name"]: s["status"] for s in d["species"]} == {"Quercus ilex": "native", "Quercus conferta": "native"}
+    assert ask(bbox="10.9,42.9,11.1,43.1", country="FR").json()["place"]["code"] == "FR"
+    assert ask(bbox="-80,40,-79,41").json()["area"]["code"] == "WORLD"
+    assert ask().status_code == 422
+
+
+def test_a_view_over_several_countries_is_about_europe():
+    count = service.main_country
+    assert count(areas_counter(IT=9, SI=1)) == "IT" and count(areas_counter(IT=5, SI=5)) is None and count(areas_counter()) is None
+
+
+def areas_counter(**n):
+    from collections import Counter
+    return Counter(n)
+
+
+def tree_entry(text, checked=True):
+    return dict(shape=text, edge=None, stalk=None, detail=None, fruit="an acorn", flower=None, bark=None) | {"from": [0] if checked else []}
+
+
+OAKS = dict(
+    genus="Quercus", sources=[dict(name="A flora", url="https://example.org/oaks")],
+    species={"Quercus ilex": tree_entry("not lobed"), "Quercus frainetto": tree_entry("lobed"), "Quercus libani": tree_entry("toothed", False), "Quercus trojana": tree_entry("toothed")},
+    similar=[dict(a="Quercus frainetto", b="Quercus ilex", differences=[["shape", "lobed", "not lobed"]]), dict(a="Quercus libani", b="Quercus ilex", differences=[["shape", "toothed", "smooth"]])],
+    key={"1": [["shape", "Lobed", ["Quercus frainetto"]], ["shape", "Not lobed", "2"]],
+         "2": [["edge", "Smooth", ["Quercus ilex"]], ["edge", "Toothed", "3"]],
+         "3": [["fruit", "Large", ["Quercus libani"]], ["fruit", "Small", ["Quercus trojana"]]]})
+
+
+@pytest.fixture
+def oaks(own, tmp_path, monkeypatch):
+    (tmp_path / "keys").mkdir()
+    (tmp_path / "keys" / "Quercus.json").write_text(json.dumps(OAKS))
+    monkeypatch.setattr(similar, "FILES", tmp_path / "keys")
+    similar.genus_file.cache_clear()
+    yield own
+    similar.genus_file.cache_clear()
+
+
+def test_similar_trees_near_first(oaks):
+    d = oaks.get("/api/v1/similar", params=dict(name="Quercus ilex", lat=43.0, lon=11.0, lang="it")).json()
+    assert [(o["name"], o["where"], o["checked"]) for o in d["others"]] == [("Quercus frainetto", "near", True), ("Quercus libani", "elsewhere", False)]
+    assert d["others"][0]["differences"] == [["shape", "not lobed", "lobed"]]   # written the other way round in the file
+    assert d["place"] == "Italy" and d["this"]["shape"] == "not lobed" and d["sources"] == OAKS["sources"]
+    assert [(c["text"], c["next"]) for c in d["keys"]["near"]["choices"]] == [("Lobed", dict(species=["Quercus frainetto"])), ("Not lobed", dict(species=["Quercus ilex"]))]
+    # a second name of a species leads to the same page
+    assert oaks.get("/api/v1/similar", params=dict(name="Quercus conferta", lat=43.0, lon=11.0)).json()["name"] == "Quercus frainetto"
+    assert oaks.get("/api/v1/similar", params=dict(name="Fagus sylvatica", lat=43.0, lon=11.0)).status_code == 404
+
+
+def test_a_key_asks_only_what_matters():
+    key = OAKS["key"]
+    assert similar.prune(key, {"Quercus libani", "Quercus trojana"})["choices"][0]["text"] == "Large"
+    assert similar.prune(key, {"Quercus ilex"}) == dict(species=["Quercus ilex"]) and similar.prune(key, {"Quercus robur"}) is None
+
+
+def test_mistakes_in_a_file_are_found():
+    assert similar.mistakes("Quercus", OAKS) == []
+    def broken(change):
+        d = json.loads(json.dumps(OAKS))
+        change(d)
+        return " ".join(similar.mistakes("Quercus", d))
+    assert "never leads to Quercus ilex" in broken(lambda d: d["key"]["2"][0].__setitem__(2, ["Quercus trojana"]))
+    assert "exactly once" in broken(lambda d: d["key"]["3"][0].__setitem__(2, "2"))
+    assert "at most" in broken(lambda d: d["species"]["Quercus ilex"].update(shape="x" * 500))
+    assert "belongs in another file" in broken(lambda d: d["species"].update({"Fagus sylvatica": tree_entry("oval")}))
+    assert "in the order" in broken(lambda d: d["similar"][0].update(differences=[["bark", "a", "b"], ["shape", "a", "b"]]))
+
+
+def test_the_files_on_similar_trees_are_right():
+    for path in similar.FILES.glob("*.json"):
+        assert similar.mistakes(path.stem, similar.genus_file(path.stem)) == [], path.name
+
+
+def test_similar_trees_where_countries_share_a_region_of_the_checklist(client, tmp_path, monkeypatch):
+    """Slovenia and Croatia are one region there, so the country comes from the records."""
+    use_own_copy(tmp_path, [world_row("Quercus ilex", 45.8, 14.5, countrycode="SI"), world_row("Quercus trojana", 46.5, 16.0, countrycode="SI")])
+    (tmp_path / "keys").mkdir()
+    (tmp_path / "keys" / "Quercus.json").write_text(json.dumps(OAKS))
+    monkeypatch.setattr(similar, "FILES", tmp_path / "keys")
+    similar.genus_file.cache_clear()
+    d = client.get("/api/v1/similar", params=dict(name="Quercus ilex", lat=45.81, lon=14.51)).json()
+    assert d["place"] == "Slovenia" and d["recorded"] is True and d["keys"]["near"] is None
+    assert [c["next"] for c in d["keys"]["planted"]["choices"]] == [dict(species=["Quercus ilex"]), dict(species=["Quercus trojana"])]
+    away = client.get("/api/v1/similar", params=dict(name="Quercus ilex", lat=40.0, lon=-80.0)).json()
+    assert not away["recorded"] and away["place"] not in ("Europe", "Slovenia") and {o["where"] for o in away["others"]} == {"elsewhere"}
+    similar.genus_file.cache_clear()
+
+
+def photo(key, creator, licence="http://creativecommons.org/licenses/by/4.0/", basis="HUMAN_OBSERVATION", **more):
+    return dict(key=key, basisOfRecord=basis, countryCode="IT", media=[dict(type="StillImage", identifier=f"https://photos.example/{key}.jpg", license=licence, creator=creator) | more])
+
+
+def test_pictures_are_open_and_credited(client, fake, monkeypatch):
+    asked = []
+    async def records(path, params=(), ttl=0):
+        q = dict(params)
+        if path == "species/match":
+            return dict(matchType="EXACT", rank="SPECIES", speciesKey=1)
+        asked.append((q["basisOfRecord"], [v for k, v in params if k == "license"]))
+        if q["basisOfRecord"] == "PRESERVED_SPECIMEN":
+            return dict(count=1, results=[photo(9, "Herbarium", basis="PRESERVED_SPECIMEN")])
+        return dict(count=5, results=[photo(1, "Ann"), photo(2, "Ann"), photo(3, "Bob", "http://creativecommons.org/licenses/by-nc/4.0/"),   # the record is open, this photo is not
+                                      photo(4, "Cem", "CC0 1.0"), photo(5, "Dee", None), photo(6, "Eve", "https://creativecommons.org/publicdomain/zero/1.0/legalcode"), photo(7, None)])
+    async def key(name):
+        return "6NZ8C"
+    monkeypatch.setattr(service.app.state.gbif, "get", records)
+    monkeypatch.setattr(service.app.state.gbif, "catalogue_key", key)
+    d = client.get("/api/v1/pictures", params=dict(name="Quercus ilex")).json()
+    assert [(p["page"].rsplit("/", 1)[1], p["creator"], p["licence"], p["herbarium"]) for p in d["pictures"]] == [
+        ("1", "Ann", "CC BY 4.0", False), ("6", "Eve", "CC0 1.0", False), ("2", "Ann", "CC BY 4.0", False), ("9", "Herbarium", "CC BY 4.0", True)]
+    assert d["pictures"][0]["small"].startswith("https://api.gbif.org/v1/image/cache/") and "/occurrence/1/media/" in d["pictures"][0]["small"]
+    assert d["gallery"].endswith("taxonKey=6NZ8C") and all(licences == gbif.LICENCES for _, licences in asked)

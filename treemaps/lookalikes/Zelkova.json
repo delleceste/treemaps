@@ -1,0 +1,211 @@
+{
+  "genus": "Zelkova",
+  "note": "One big tooth at the end of each side vein, with no small teeth between, and small dry fruits without a wing set zelkovas apart from elms. A close relative, Zelkova sicula, grows wild only in Sicily and is not described here.",
+  "sources": [
+    {
+      "name": "Trees and Shrubs Online: Zelkova",
+      "url": "https://www.treesandshrubsonline.org/articles/zelkova/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Zelkova serrata",
+      "url": "https://www.treesandshrubsonline.org/articles/zelkova/zelkova-serrata/"
+    },
+    {
+      "name": "J. Ossaer, Ulmaceae in Arboretum Kalmthout (Belgische Dendrologie 2024), after keys by J. De Langhe",
+      "url": "https://www.arboretumwespelaar.be/userfiles/file/pdf/240000_Ulmaceae_Kalmthout_Ossaer.pdf"
+    },
+    {
+      "name": "Trees and Shrubs Online: Zelkova carpinifolia",
+      "url": "https://www.treesandshrubsonline.org/articles/zelkova/zelkova-carpinifolia/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Zelkova abelicea",
+      "url": "https://www.treesandshrubsonline.org/articles/zelkova/zelkova-abelicea/"
+    }
+  ],
+  "species": {
+    "Zelkova serrata": {
+      "shape": "Simple, oval to lance-shaped, 3-12 cm long, 1-4 cm wide, long-pointed; base rounded, often slightly lopsided",
+      "edge": "One large, round-shouldered tooth with a sharp tip at each side vein; tips curl slightly upwards",
+      "stalk": "Short, 2-6 mm",
+      "detail": "6-15 pairs of side veins; thin, finely rough above; hairs below often only on the veins",
+      "fruit": "Small dry ball, 2.5-3.5 mm, wingless, with a net of low ridges",
+      "flower": "Tiny, yellow-green, in spring",
+      "bark": "Pale grey to sandy, smooth, flaking in small scales that leave yellow to reddish patches; shaggy plates when old",
+      "other": "Broad crown of fine branches; leaves turn gold, bronze or red",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Zelkova carpinifolia": {
+      "shape": "Simple, oval, 4-8 cm long, 2-4 cm wide, tip broadly pointed to rounded; base rounded or slightly heart-shaped",
+      "edge": "One broad, shallow, round-shouldered tooth at each side vein, flat in the plane of the leaf",
+      "stalk": "Short, about 3 mm",
+      "detail": "7-11 pairs of side veins; very dark green, a few stiff hairs above",
+      "fruit": "Small dry ball, about 5 mm, wingless, ridged on top",
+      "flower": "Tiny, yellow-green, in spring",
+      "bark": "Smooth, sandy to grey, flaking in small shallow scales that show amber patches",
+      "other": "Old park trees often have a short fluted trunk and a sheaf of many upright branches; very downy twigs",
+      "from": [
+        0,
+        3,
+        2
+      ]
+    },
+    "Zelkova abelicea": {
+      "shape": "Simple, oval, very small, 1-2.5 cm, rarely 4 cm long, 0.7-2 cm wide, blunt; base rounded or heart-shaped",
+      "edge": "Only 3-6 large, rounded teeth on each side",
+      "stalk": "Very short",
+      "detail": "Dark green above, whitish green and downy below; 3-6 pairs of side veins",
+      "fruit": "Small, wingless, downy, round or lobed, about 5 mm",
+      "flower": "Tiny, scented, in spring",
+      "bark": "Grey, rough and scaly when old",
+      "other": "Often a bush gnawed by goats; whitish downy twigs. Wild only in Crete",
+      "from": [
+        0,
+        4,
+        2
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Zelkova serrata",
+      "b": "Zelkova carpinifolia",
+      "differences": [
+        [
+          "shape",
+          "long-pointed, 3-12 cm",
+          "short-pointed or blunt, 4-8 cm"
+        ],
+        [
+          "edge",
+          "teeth sharp-tipped, curling slightly upwards",
+          "teeth broad and shallow, flat"
+        ],
+        [
+          "fruit",
+          "2.5-3.5 mm",
+          "about 5 mm"
+        ],
+        [
+          "twig",
+          "soon almost hairless",
+          "very downy"
+        ],
+        [
+          "habit",
+          "broad, spreading crown",
+          "often a sheaf of upright branches"
+        ]
+      ]
+    },
+    {
+      "a": "Zelkova serrata",
+      "b": "Celtis australis",
+      "differences": [
+        [
+          "detail",
+          "side veins all alike, like a feather",
+          "three strong veins start together at the base"
+        ],
+        [
+          "fruit",
+          "tiny dry ball, 3 mm, without a stalk",
+          "round fruit of about 1 cm on a stalk of 2.5 cm"
+        ],
+        [
+          "bark",
+          "flakes, leaving yellow to reddish patches",
+          "smooth and grey, not flaking"
+        ]
+      ]
+    },
+    {
+      "a": "Zelkova carpinifolia",
+      "b": "Carpinus betulus",
+      "differences": [
+        [
+          "edge",
+          "one broad, blunt-shouldered tooth per side vein",
+          "sharp double teeth"
+        ],
+        [
+          "stalk",
+          "about 3 mm",
+          "6-12 mm"
+        ],
+        [
+          "detail",
+          "7-11 pairs of side veins, rough above",
+          "10-13 pairs of side veins, pleated"
+        ],
+        [
+          "fruit",
+          "small dry balls in the leaf corners",
+          "hanging clusters of three-lobed wings"
+        ],
+        [
+          "bark",
+          "flakes, leaving amber patches",
+          "silvery streaks, not flaking"
+        ]
+      ]
+    },
+    {
+      "a": "Zelkova carpinifolia",
+      "b": "Zelkova abelicea",
+      "differences": [
+        [
+          "shape",
+          "4-8 cm",
+          "1-2.5 cm, rarely 4"
+        ],
+        [
+          "edge",
+          "7-11 teeth on each side",
+          "3-6 teeth on each side"
+        ],
+        [
+          "habit",
+          "large tree",
+          "bush or small tree"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "edge",
+        "Only 3-6 rounded teeth on each side; leaf mostly 1-2.5 cm long",
+        [
+          "Zelkova abelicea"
+        ]
+      ],
+      [
+        "edge",
+        "6-15 teeth on each side; leaf mostly longer than 3 cm",
+        "2"
+      ]
+    ],
+    "2": [
+      [
+        "shape",
+        "Leaf drawn out into a long point; teeth sharp-tipped",
+        [
+          "Zelkova serrata"
+        ]
+      ],
+      [
+        "shape",
+        "Leaf short-pointed or blunt; teeth broad, with rounded shoulders",
+        [
+          "Zelkova carpinifolia"
+        ]
+      ]
+    ]
+  }
+}

@@ -30,7 +30,7 @@ const it = {
   'Sources and links': 'Fonti e collegamenti',
 };
 
-export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, nearby, showMap,
+export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, nearby, showMap, pictures, similar,
   isSaved = () => false, toggleSaved }) {
   const dialog = $('species-profile');
   const label = text => lang === 'it' ? it[text] ?? tr(text) : tr(text);
@@ -51,6 +51,8 @@ export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, nea
     const regional = local?.species?.find(s => [s.name, s.accepted_name].some(name => name === p.name || name === p.requested_name));
     const link = (text, href) => el('a', { textContent: text, href, target: '_blank', rel: 'noopener noreferrer' });
     $('species-profile-content').replaceChildren(
+      similar ? el('button', { type: 'button', className: 'similar-open', textContent: tr('Similar trees'), onclick: () => similar(p.name) }) : '',
+      pictures ? pictures(p.name) : '',
       facts(pairs),
       p.synonyms.length ? el('details', {}, el('summary', { textContent: label('Also known as') }),
         el('p', { textContent: listNames.format(p.synonyms) })) : null,

@@ -1,0 +1,349 @@
+{
+  "genus": "Fagus",
+  "note": "The common beech is by far the likeliest. The oriental beech and its crosses with the common one grade into each other in the Balkans and in parks; there only the husk around the nuts is a fairly sure guide. Purple, cut-leaved and weeping beeches are garden forms of the common beech.",
+  "sources": [
+    {
+      "name": "Trees and Shrubs Online: Fagus",
+      "url": "https://www.treesandshrubsonline.org/articles/fagus/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Fagus sylvatica",
+      "url": "https://www.treesandshrubsonline.org/articles/fagus/fagus-sylvatica/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Fagus orientalis",
+      "url": "https://www.treesandshrubsonline.org/articles/fagus/fagus-orientalis/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Fagus grandifolia",
+      "url": "https://www.treesandshrubsonline.org/articles/fagus/fagus-grandifolia/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Fagus japonica",
+      "url": "https://www.treesandshrubsonline.org/articles/fagus/fagus-japonica/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Fagus crenata",
+      "url": "https://www.treesandshrubsonline.org/articles/fagus/fagus-crenata/"
+    }
+  ],
+  "species": {
+    "Fagus sylvatica": {
+      "shape": "Simple, oval, 4-10 cm long, 2.5-4 cm wide or somewhat more, pointed; base rounded",
+      "edge": "Smooth and slightly wavy, or with a few tiny teeth; fringed with soft hairs when young",
+      "stalk": "0.3-1 cm",
+      "detail": "5-8 pairs of straight side veins; silky hairs along the veins at least when young",
+      "fruit": "Husk about 2.5 cm, opening in 4, all its bristles thin as needles, with 2 three-edged nuts; husk stalk about 2.5 cm, downy",
+      "flower": "Male flowers in tassel-like heads, their tiny cup split almost to the base",
+      "bark": "Thin, pale grey, smooth even in old age",
+      "other": "Long, slender, sharply pointed brown buds standing away from the twig",
+      "from": [
+        0,
+        1
+      ]
+    },
+    "Fagus orientalis": {
+      "shape": "Simple, oval, 6.5-15.5 cm long, 4-9 cm wide, usually broadest above the middle; base wedge-shaped or rounded",
+      "edge": "Smooth or slightly wavy",
+      "stalk": "0.6-1.2 cm, downy",
+      "detail": "8-13 pairs of side veins, with long silky hairs along them below; tougher than common beech",
+      "fruit": "Husk about 2.5 cm: upper bristles narrow, the lowest flat and spoon-like, 5-15 mm long; husk stalk 2.5-3.5 cm, downy",
+      "flower": "Male flowers in heads, their tiny cup split at most a third of the way down",
+      "bark": "Smooth, silvery grey",
+      "other": "Long pointed buds as in all beeches",
+      "from": [
+        0,
+        2
+      ]
+    },
+    "Fagus grandifolia": {
+      "shape": "Simple, oval, often narrowly so, 6-12 cm long, 2.5-7.5 cm wide, tapering to the tip; base wedge-shaped",
+      "edge": "A clear, sharp, well-spaced tooth at the end of each side vein",
+      "stalk": "0.4-1.2 cm, often hairy",
+      "detail": "9-14 pairs of side veins; hairs left below in the vein corners and on the midrib",
+      "fruit": "Husk 1.5-2.5 cm with long prickles bent backwards; husk stalk about 2 cm; nuts 1.5-2 cm",
+      "flower": "Male flowers in tassel-like heads, April-June",
+      "bark": "Smooth, pale grey",
+      "other": "Pointed buds 1.5-2 cm; shoots from the roots often make a thicket around the trunk",
+      "from": [
+        0,
+        3
+      ]
+    },
+    "Fagus japonica": {
+      "shape": "Simple, oval, 5-8 cm long, 2.5-5 cm wide, with a short tip; base rounded to slightly heart-shaped",
+      "edge": "Smooth or with shallow, open, blunt waves",
+      "stalk": "0.8-1 cm",
+      "detail": "10-14 pairs of side veins; bluish or grey-green below, with hairs that stay along the midrib",
+      "fruit": "Husk only 6-8 mm, much shorter than the nuts, which stick out; husk stalk 3-4 cm, thin, hairless",
+      "flower": null,
+      "bark": null,
+      "other": "Usually several trunks from the base",
+      "from": [
+        0,
+        4
+      ]
+    },
+    "Fagus crenata": {
+      "shape": "Simple, oval to slightly diamond-shaped, 5-8 cm long, 3-5 cm wide, broadest below the middle; short tip",
+      "edge": "Wavy, with small teeth or none",
+      "stalk": "0.3-1 cm, slightly downy",
+      "detail": "7-11 pairs of side veins; pale green below, long hairs when young, mostly lost later",
+      "fruit": "Husk about 1.5 cm, bristles 3-7 mm, the lowest often flat and spoon-like; husk stalk only 0.5-1.5 cm",
+      "flower": null,
+      "bark": "Greyish",
+      "from": [
+        0,
+        5
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Fagus sylvatica",
+      "b": "Carpinus betulus",
+      "differences": [
+        [
+          "shape",
+          "oval, flat, 4-10 cm",
+          "similar size, but pleated along the sunken veins"
+        ],
+        [
+          "edge",
+          "smooth or wavy, fringed with soft hairs when young",
+          "sharp double teeth all round"
+        ],
+        [
+          "detail",
+          "5-8 pairs of side veins",
+          "10-13 pairs of side veins"
+        ],
+        [
+          "fruit",
+          "three-edged nuts in a bristly woody husk",
+          "hanging clusters of three-lobed leafy wings, each with a small nut"
+        ],
+        [
+          "bark",
+          "evenly smooth, grey",
+          "grey with silvery vertical streaks; trunk fluted as if muscled"
+        ],
+        [
+          "bud",
+          "up to 2 cm, standing away from the twig",
+          "up to 1 cm, pressed or curved towards the twig"
+        ]
+      ]
+    },
+    {
+      "a": "Fagus sylvatica",
+      "b": "Fagus orientalis",
+      "differences": [
+        [
+          "shape",
+          "4-10 cm, broadest about the middle",
+          "mostly larger, 6.5-15.5 cm, usually broadest above the middle"
+        ],
+        [
+          "detail",
+          "5-8 pairs of side veins",
+          "8-13 pairs of side veins"
+        ],
+        [
+          "fruit",
+          "all bristles of the husk thin as needles",
+          "lowest bristles of the husk flat, like small spoons"
+        ],
+        [
+          "flower",
+          "cup of the male flower split almost to the base",
+          "cup split at most a third of the way"
+        ]
+      ]
+    },
+    {
+      "a": "Fagus sylvatica",
+      "b": "Fagus grandifolia",
+      "differences": [
+        [
+          "shape",
+          "rounded base",
+          "longer and narrower, wedge-shaped base"
+        ],
+        [
+          "edge",
+          "smooth or wavy, at most tiny teeth",
+          "a clear sharp tooth at the end of every side vein"
+        ],
+        [
+          "detail",
+          "5-8 pairs of side veins",
+          "9-14 pairs of side veins"
+        ],
+        [
+          "habit",
+          "normally no shoots from the roots",
+          "many shoots from the roots around the trunk"
+        ]
+      ]
+    },
+    {
+      "a": "Fagus orientalis",
+      "b": "Fagus crenata",
+      "differences": [
+        [
+          "shape",
+          "usually broadest above the middle, 6.5-15.5 cm",
+          "broadest below the middle, 5-8 cm"
+        ],
+        [
+          "detail",
+          "long silky hairs stay along the veins below",
+          "hairs below mostly lost by late summer"
+        ],
+        [
+          "fruit",
+          "husk stalk 2-4 cm",
+          "husk stalk 0.5-1.5 cm, rarely 2"
+        ]
+      ]
+    },
+    {
+      "a": "Fagus sylvatica",
+      "b": "Fagus crenata",
+      "differences": [
+        [
+          "shape",
+          "broadest about the middle",
+          "broadest below the middle, slightly diamond-shaped"
+        ],
+        [
+          "detail",
+          "5-8 pairs of side veins",
+          "7-11 pairs of side veins"
+        ],
+        [
+          "fruit",
+          "husk about 2.5 cm, all bristles needle-like",
+          "husk about 1.5 cm, lowest bristles often spoon-like; short stalk"
+        ]
+      ]
+    },
+    {
+      "a": "Fagus crenata",
+      "b": "Fagus japonica",
+      "differences": [
+        [
+          "detail",
+          "pale green below, 7-11 pairs of side veins",
+          "bluish or grey-green below, 10-14 pairs of side veins"
+        ],
+        [
+          "fruit",
+          "husk about 1.5 cm, on a stalk of 0.5-1.5 cm",
+          "tiny husk with nuts sticking out, on a thin stalk of 3-4 cm"
+        ],
+        [
+          "habit",
+          "usually one trunk",
+          "usually several trunks from the base"
+        ]
+      ]
+    },
+    {
+      "a": "Fagus orientalis",
+      "b": "Fagus grandifolia",
+      "differences": [
+        [
+          "shape",
+          "oval, usually broadest above the middle",
+          "often narrower, tapering to the tip"
+        ],
+        [
+          "edge",
+          "smooth or slightly wavy",
+          "a clear sharp tooth at the end of every side vein"
+        ],
+        [
+          "fruit",
+          "lowest bristles of the husk spoon-like",
+          "husk with thin prickles bent backwards"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "edge",
+        "A clear, sharp tooth at the end of every side vein",
+        [
+          "Fagus grandifolia"
+        ]
+      ],
+      [
+        "edge",
+        "Edge smooth or wavy, at most with tiny or blunt teeth",
+        "2"
+      ]
+    ],
+    "2": [
+      [
+        "detail",
+        "Mostly 5-8 pairs of side veins",
+        "3"
+      ],
+      [
+        "detail",
+        "Mostly 9-14 pairs of side veins",
+        "4"
+      ]
+    ],
+    "3": [
+      [
+        "fruit",
+        "All bristles of the husk thin as needles; husk about 2.5 cm on a stalk of about the same length",
+        [
+          "Fagus sylvatica"
+        ]
+      ],
+      [
+        "fruit",
+        "Lowest bristles of the husk flat and spoon-like; husk about 1.5 cm on a stalk of 1.5 cm or less",
+        [
+          "Fagus crenata"
+        ]
+      ]
+    ],
+    "4": [
+      [
+        "detail",
+        "Leaf bluish or grey-green below; usually several trunks from the base; nuts stick far out of a tiny husk",
+        [
+          "Fagus japonica"
+        ]
+      ],
+      [
+        "detail",
+        "Leaf plain pale green below; usually one trunk; husk 1.5 cm or more",
+        "5"
+      ]
+    ],
+    "5": [
+      [
+        "shape",
+        "Leaf mostly longer than 8 cm and broadest at or above the middle; husk stalk 2-4 cm",
+        [
+          "Fagus orientalis"
+        ]
+      ],
+      [
+        "shape",
+        "Leaf 5-8 cm long, broadest below the middle; husk stalk 1.5 cm or less, rarely 2 cm",
+        [
+          "Fagus crenata"
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "genus": "Nothofagus",
+  "note": "The two are easy to tell apart. Other southern beeches with larger, strongly veined leaves are planted here and there and are not described here.",
+  "sources": [
+    {
+      "name": "Trees and Shrubs Online: Nothofagus antarctica",
+      "url": "https://www.treesandshrubsonline.org/articles/nothofagus/nothofagus-antarctica/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Nothofagus dombeyi",
+      "url": "https://www.treesandshrubsonline.org/articles/nothofagus/nothofagus-dombeyi/"
+    }
+  ],
+  "species": {
+    "Nothofagus antarctica": {
+      "shape": "Simple, broadly oval or almost triangular, small, 1-3 cm, tip rounded, base heart-shaped or cut straight; crinkled, hardly ever flat",
+      "edge": "Fine, irregular teeth",
+      "stalk": "0.2-1.2 cm, downy",
+      "detail": "Matt dark green; 4-6 indistinct pairs of side veins; falls in autumn, often yellow",
+      "fruit": "Tiny husk 4-6 mm, opening in 4, with 3 nutlets",
+      "flower": "Male flowers small, about 3 mm wide, hanging in groups of 1-3 under the opening leaves, spring",
+      "bark": "Grey-brown with pale horizontal bands when young, soon cracking into long scaly plates",
+      "other": "Often leaning, with several stems and flat tiers of sparse foliage; opening buds may smell of cinnamon",
+      "from": [
+        0
+      ]
+    },
+    "Nothofagus dombeyi": {
+      "shape": "Simple, narrowly oval to lance-shaped, small, 2-4 cm long, 1-2 cm wide, tapering to a short point; flat",
+      "edge": "Fine, sharp, very irregular teeth",
+      "stalk": "Very short, 1-2 mm, downy",
+      "detail": "Evergreen; dark and glossy above, paler below, sometimes with tiny black dots; veins hard to see",
+      "fruit": "Tiny husk 2-6 mm, with 3 nutlets",
+      "flower": "Male flowers mostly in threes, with bright red stamens",
+      "bark": "Dark grey with pale horizontal bands when young, later rugged and reddish, with large jagged scales",
+      "other": "Can become a very large, dense tree",
+      "from": [
+        1
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Nothofagus antarctica",
+      "b": "Nothofagus dombeyi",
+      "differences": [
+        [
+          "shape",
+          "broad, with a rounded tip, crinkled",
+          "narrower, pointed, flat"
+        ],
+        [
+          "stalk",
+          "0.2-1.2 cm",
+          "1-2 mm"
+        ],
+        [
+          "detail",
+          "matt, falls in autumn",
+          "glossy and tough, evergreen"
+        ],
+        [
+          "bark",
+          "long scaly plates, grey-brown",
+          "large jagged scales, reddish when old"
+        ],
+        [
+          "habit",
+          "small, open, often leaning tree",
+          "can be very tall and dense"
+        ]
+      ]
+    },
+    {
+      "a": "Nothofagus antarctica",
+      "b": "Betula pubescens",
+      "differences": [
+        [
+          "shape",
+          "1-3 cm, rounded tip",
+          "mostly 3-6 cm, pointed"
+        ],
+        [
+          "detail",
+          "crinkled; 4-6 indistinct pairs of side veins",
+          "flat; side veins clear"
+        ],
+        [
+          "fruit",
+          "tiny woody husks with 3 nutlets",
+          "small hanging catkins that fall apart"
+        ],
+        [
+          "bark",
+          "grey-brown, scaly",
+          "whitish or brownish, peeling in thin strips"
+        ]
+      ]
+    },
+    {
+      "a": "Nothofagus antarctica",
+      "b": "Fagus sylvatica",
+      "differences": [
+        [
+          "shape",
+          "1-3 cm, crinkled",
+          "4-10 cm, flat"
+        ],
+        [
+          "edge",
+          "fine irregular teeth",
+          "smooth or wavy"
+        ],
+        [
+          "fruit",
+          "husk 4-6 mm",
+          "bristly husk about 2.5 cm"
+        ],
+        [
+          "bark",
+          "soon cracks into scaly plates",
+          "stays smooth and grey"
+        ]
+      ]
+    },
+    {
+      "a": "Nothofagus dombeyi",
+      "b": "Ulmus parvifolia",
+      "differences": [
+        [
+          "edge",
+          "very irregular fine teeth",
+          "even, simple, rather blunt teeth"
+        ],
+        [
+          "stalk",
+          "1-2 mm",
+          "1.5-6 mm"
+        ],
+        [
+          "detail",
+          "veins hard to see; base almost even",
+          "10-12 clear pairs of side veins; base lopsided"
+        ],
+        [
+          "fruit",
+          "tiny husks with 3 nutlets",
+          "flat winged discs of about 1 cm, in autumn"
+        ],
+        [
+          "bark",
+          "dark, large jagged scales",
+          "flakes in patches of grey, green and orange"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "detail",
+        "Leaves matt and crinkled, with a rounded tip; they fall in autumn",
+        [
+          "Nothofagus antarctica"
+        ]
+      ],
+      [
+        "detail",
+        "Leaves glossy, flat and pointed; the tree is green all year",
+        [
+          "Nothofagus dombeyi"
+        ]
+      ]
+    ]
+  }
+}

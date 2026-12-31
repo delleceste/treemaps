@@ -205,19 +205,24 @@ class Woods:
     def around(self, lat, lon, km):
         """What the woods within km of a point consist of: ({species: share of the area in woods that name it}, the same for genera, the sources
         of those woods). Asked at points of a grid, as outlines may be far larger than the area."""
-        steps, points, species, genera, sources = 6, 0, Counter(), Counter(), {}
-        for i in range(-steps, steps + 1):
-            for j in range(-steps, steps + 1):
-                if math.hypot(i, j) > steps:
-                    continue
-                points += 1
-                north, east = i * km / steps / 111, j * km / steps / 111 / max(math.cos(math.radians(lat)), 0.05)
-                wood = self.at(lat + north, lon + east)
-                if wood and wood["species"]:
-                    species.update(wood["species"])
-                    genera.update({name.split()[0] for name in wood["species"]})
-                    sources[wood["region"]] = wood
-        return {k: n / points for k, n in species.items()}, {k: n / points for k, n in genera.items()}, list(sources.values())
+        steps, degree = 6, km / 6 / 111
+        return self.at_points([(lat + i * degree, lon + j * degree / max(math.cos(math.radians(lat)), 0.05))
+                               for i in range(-steps, steps + 1) for j in range(-steps, steps + 1) if math.hypot(i, j) <= steps])
+
+    def across(self, west, south, east, north):
+        """The same for a box."""
+        n = 12
+        return self.at_points([(south + (i + 0.5) * (north - south) / n, west + (j + 0.5) * (east - west) / n) for i in range(n) for j in range(n)])
+
+    def at_points(self, points):
+        species, genera, sources = Counter(), Counter(), {}
+        for lat, lon in points if self.uri else ():
+            wood = self.at(lat, lon)
+            if wood and wood["species"]:
+                species.update(wood["species"])
+                genera.update({name.split()[0] for name in wood["species"]})
+                sources[wood["region"]] = wood
+        return {k: n / len(points) for k, n in species.items()}, {k: n / len(points) for k, n in genera.items()}, list(sources.values())
 
     def _tile(self, species, z, x, y):
         if z in STORED and self.rows("SELECT 1 FROM sqlite_master WHERE name = 'tiles'"):   # not in files from before there were several maps

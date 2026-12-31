@@ -1,0 +1,411 @@
+{
+  "genus": "Carpinus",
+  "note": "The leafy wings around the fruits are the best guide: three-lobed, or shaped like a D, or folded into a hop-like cluster. Without fruits, leaf size and the number of side veins help, but the ranges overlap.",
+  "sources": [
+    {
+      "name": "Trees and Shrubs Online: Carpinus",
+      "url": "https://www.treesandshrubsonline.org/articles/carpinus/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Carpinus betulus",
+      "url": "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-betulus/"
+    },
+    {
+      "name": "O. Schmidt, Zur Dendrologie der Gattung Carpinus (LWF Wissen 12)",
+      "url": "https://lwf.bayern.de/mam/cms04/boden-klima/dateien/w12_zur_dendrologie_der_gattung_carpinus.pdf"
+    },
+    {
+      "name": "Trees and Shrubs Online: Carpinus orientalis",
+      "url": "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-orientalis/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Carpinus caroliniana",
+      "url": "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-caroliniana/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Carpinus japonica",
+      "url": "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-japonica/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Carpinus cordata",
+      "url": "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-cordata/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Carpinus tschonoskii",
+      "url": "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-tschonoskii/"
+    }
+  ],
+  "species": {
+    "Carpinus betulus": {
+      "shape": "Simple, oval, 4-10 cm long, 2-5 cm wide, short-pointed; base rounded or slightly heart-shaped, sometimes lopsided",
+      "edge": "Sharp double teeth: a fine tooth at each side vein with 2-5 smaller ones between",
+      "stalk": "0.6-1.2 cm, silky at first",
+      "detail": "Pleated: 10-13 pairs of straight, sunken side veins, not forked at the edge; matt on both sides",
+      "fruit": "Hanging clusters up to 8 cm of three-lobed leafy wings, 2.5-4 cm, nearly even, the middle lobe longest; a ribbed nutlet at the base",
+      "flower": "Male catkins about 4 cm, hidden in buds in winter, opening just before the leaves",
+      "bark": "Grey and smooth, with silvery vertical streaks; trunk fluted as if muscled; shallow cracks in age",
+      "other": "Slender pointed buds up to 1 cm, bent towards the twig; dead leaves often stay on hedges",
+      "from": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Carpinus orientalis": {
+      "shape": "Simple, oval, small, 2.5-5 cm long, 1.2-2.5 cm wide, short-pointed",
+      "edge": "Close, fine, regular double teeth",
+      "stalk": "0.6-1 cm, silky",
+      "detail": "Dark and rather glossy above; 12-15 pairs of side veins; silky hairs along the midrib",
+      "fruit": "Clusters 4-7 cm of unlobed, D-shaped wings, 1.5-2.2 cm, coarsely toothed on the curved side",
+      "flower": "Male catkins hidden in buds in winter, opening in spring",
+      "bark": "Grey, finely roughened and cracked when old",
+      "other": "Usually a small tree or a thicket on dry slopes, mostly 5-10 m; larger-leaved forms occur in the east",
+      "from": [
+        0,
+        3,
+        2
+      ]
+    },
+    "Carpinus caroliniana": {
+      "shape": "Simple, oval, 3-12 cm long, 2-6 cm wide, short-pointed; base rounded to heart-shaped",
+      "edge": "Sharp double teeth of uneven size",
+      "stalk": "0.6-1.2 cm, hairy",
+      "detail": "About 14 pairs of side veins, hairy below; often orange to red in autumn",
+      "fruit": "Loose clusters 3-7 cm, rarely longer; wings 2-3.5 cm with three uneven lobes, one very small, the middle one often toothed on one side only",
+      "flower": "Male catkins 2-6 cm, hidden in buds in winter",
+      "bark": "Smooth and grey, with a few cracks when old; short, fluted trunk",
+      "other": "Small spreading tree; short blunt buds, 3-4 mm",
+      "from": [
+        0,
+        4,
+        2
+      ]
+    },
+    "Carpinus japonica": {
+      "shape": "Simple, long and narrow, 5-14 cm long, 2-4 cm wide, long-pointed; base rounded to slightly heart-shaped",
+      "edge": "Sharp teeth, single or large and small in turn",
+      "stalk": "0.6-1.2 cm, downy",
+      "detail": "20-24 pairs of dead-straight, deeply sunken side veins",
+      "fruit": "Hop-like, dense cluster up to 7 cm of overlapping, coarsely toothed, whitish-green scales folded over the nutlets",
+      "flower": "Male catkins up to 5 cm",
+      "bark": "Grey-brown, soon with scaly ridges",
+      "from": [
+        0,
+        5
+      ]
+    },
+    "Carpinus cordata": {
+      "shape": "Simple, large, oval to oblong, 8-15 cm long, 4-5 cm wide, short tip; base lopsided and often deeply heart-shaped",
+      "edge": "Uneven teeth with tiny bristle-like points, 2-3 small ones between the larger",
+      "stalk": "1.2-2 cm",
+      "detail": "15-20 pairs of close, parallel side veins",
+      "fruit": "Hop-like, dense cluster 5-12 cm of overlapping scales folded over the nutlets, pale brown when ripe",
+      "flower": "Male catkins 2-5 cm",
+      "bark": "Dark grey, rough or scaly",
+      "other": "Large end buds, about 1.5 cm",
+      "from": [
+        0,
+        6,
+        2
+      ]
+    },
+    "Carpinus tschonoskii": {
+      "shape": "Simple, oblong to narrowly oval, 4-12 cm long, 2-5 cm wide",
+      "edge": "Uneven double teeth with tiny bristle-like tips",
+      "stalk": "0.8-1.5 cm, slender, downy",
+      "detail": "Mostly 14-16 pairs of side veins; flat hairs between the veins above, tufts in the vein corners below",
+      "fruit": "Hanging clusters 6-10 cm; narrow, unlobed, D-shaped wings, mostly 3-3.5 cm, with a few teeth on the curved side",
+      "flower": "Male catkins hidden in buds in winter",
+      "bark": "Dark grey, smooth at first, with paler lengthwise marks",
+      "other": "Brown twigs that may stay silky into the second year",
+      "from": [
+        0,
+        7
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Carpinus betulus",
+      "b": "Ostrya carpinifolia",
+      "differences": [
+        [
+          "shape",
+          "4-10 cm, base often slightly lopsided",
+          "7-10 cm, base rounded and even"
+        ],
+        [
+          "detail",
+          "10-13 pairs of side veins, not forked at the edge",
+          "12-15 pairs, some forked close to the edge"
+        ],
+        [
+          "fruit",
+          "loose clusters of three-lobed green wings",
+          "dense whitish clusters like hops, each nutlet in a closed papery bag"
+        ],
+        [
+          "flower",
+          "male catkins hidden in buds in winter",
+          "male catkins in twos or threes, bare at the twig tips all winter"
+        ],
+        [
+          "bark",
+          "smooth, grey, silvery streaks; fluted trunk",
+          "grey-brown, soon rough, breaking into long scales"
+        ]
+      ]
+    },
+    {
+      "a": "Carpinus betulus",
+      "b": "Carpinus orientalis",
+      "differences": [
+        [
+          "shape",
+          "4-10 cm long, 2-5 cm wide",
+          "2.5-5 cm long, 1.2-2.5 cm wide"
+        ],
+        [
+          "detail",
+          "matt, 10-13 pairs of side veins",
+          "dark and glossy above, 12-15 pairs of side veins"
+        ],
+        [
+          "fruit",
+          "wings with three lobes, 2.5-4 cm",
+          "wings unlobed, D-shaped, toothed on one side, 1.5-2.2 cm"
+        ],
+        [
+          "habit",
+          "tree up to 30 m",
+          "usually a small tree or bush on dry slopes"
+        ]
+      ]
+    },
+    {
+      "a": "Carpinus betulus",
+      "b": "Ulmus minor",
+      "differences": [
+        [
+          "shape",
+          "base even or nearly so",
+          "base clearly lopsided, one side starting lower on the stalk"
+        ],
+        [
+          "edge",
+          "sharp teeth, small ones between large",
+          "double teeth, blunter"
+        ],
+        [
+          "detail",
+          "soft, pleated between the veins",
+          "smooth and glossy, or rough; hardly pleated"
+        ],
+        [
+          "fruit",
+          "leafy three-lobed wings, ripe in autumn",
+          "flat round discs in bunches, ripe before the leaves are full-grown"
+        ],
+        [
+          "bark",
+          "smooth, grey, fluted",
+          "deeply ridged; young branches may have corky wings"
+        ]
+      ]
+    },
+    {
+      "a": "Carpinus betulus",
+      "b": "Carpinus caroliniana",
+      "differences": [
+        [
+          "detail",
+          "10-13 pairs of side veins; yellow in autumn",
+          "about 14 pairs; often orange or red in autumn"
+        ],
+        [
+          "fruit",
+          "wings nearly even, middle lobe toothed on both sides",
+          "wings uneven, one lobe very small, middle lobe often toothed on one side"
+        ],
+        [
+          "bud",
+          "slender, pointed, up to 1 cm",
+          "short, blunt, 3-4 mm"
+        ],
+        [
+          "habit",
+          "tree up to 30 m",
+          "small spreading tree, up to 12 m"
+        ]
+      ]
+    },
+    {
+      "a": "Carpinus betulus",
+      "b": "Carpinus tschonoskii",
+      "differences": [
+        [
+          "edge",
+          "fine teeth without bristles",
+          "teeth with tiny bristle-like tips"
+        ],
+        [
+          "detail",
+          "10-13 pairs of side veins",
+          "mostly 14-16 pairs of side veins"
+        ],
+        [
+          "fruit",
+          "three-lobed wings",
+          "narrow, unlobed, D-shaped wings"
+        ]
+      ]
+    },
+    {
+      "a": "Carpinus orientalis",
+      "b": "Ostrya carpinifolia",
+      "differences": [
+        [
+          "shape",
+          "2.5-5 cm",
+          "7-10 cm"
+        ],
+        [
+          "detail",
+          "glossy above; side veins not forked at the edge",
+          "rather matt; some side veins forked close to the edge"
+        ],
+        [
+          "fruit",
+          "loose clusters of D-shaped toothed wings",
+          "hop-like clusters of closed papery bags"
+        ],
+        [
+          "bark",
+          "grey, only finely roughened",
+          "grey-brown, breaking into scales"
+        ]
+      ]
+    },
+    {
+      "a": "Carpinus japonica",
+      "b": "Carpinus cordata",
+      "differences": [
+        [
+          "shape",
+          "narrow, 2-4 cm wide; base rounded to slightly heart-shaped",
+          "4-5 cm wide; base lopsided, often deeply heart-shaped"
+        ],
+        [
+          "stalk",
+          "0.6-1.2 cm",
+          "1.2-2 cm"
+        ],
+        [
+          "detail",
+          "20-24 pairs of side veins",
+          "15-20 pairs of side veins"
+        ]
+      ]
+    },
+    {
+      "a": "Carpinus japonica",
+      "b": "Ostrya japonica",
+      "differences": [
+        [
+          "shape",
+          "narrow, 2-4 cm wide, long-pointed",
+          "4-12 cm long, 2-5 cm wide"
+        ],
+        [
+          "stalk",
+          "0.6-1.2 cm",
+          "1-1.5 cm, velvety"
+        ],
+        [
+          "detail",
+          "20-24 pairs of very close, sunken side veins",
+          "10-15 pairs of side veins, 5-10 mm apart; velvety below"
+        ],
+        [
+          "fruit",
+          "long hop-like cluster of toothed, open scales",
+          "short cluster, 1.5-2.5 cm, of closed papery bags"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      [
+        "detail",
+        "Usually 17 or more pairs of close, dead-straight side veins; fruits in dense, hop-like clusters",
+        "2"
+      ],
+      [
+        "detail",
+        "Usually 16 pairs of side veins or fewer; fruits in loose hanging clusters with leafy wings",
+        "3"
+      ]
+    ],
+    "2": [
+      [
+        "shape",
+        "Leaf 4-5 cm wide, with a lopsided, often deeply heart-shaped base; leaf stalk 1.2-2 cm",
+        [
+          "Carpinus cordata"
+        ]
+      ],
+      [
+        "shape",
+        "Leaf narrow, 2-4 cm wide, with a rounded or slightly heart-shaped base; leaf stalk up to 1.2 cm",
+        [
+          "Carpinus japonica"
+        ]
+      ]
+    ],
+    "3": [
+      [
+        "shape",
+        "Leaves small, mostly 2.5-5 cm, glossy above; fruit wings D-shaped, 1.5-2.2 cm",
+        [
+          "Carpinus orientalis"
+        ]
+      ],
+      [
+        "shape",
+        "Leaves mostly longer than 5 cm; fruit wings mostly longer than 2.2 cm",
+        "4"
+      ]
+    ],
+    "4": [
+      [
+        "edge",
+        "Teeth end in tiny bristle-like tips; fruit wings unlobed, D-shaped",
+        [
+          "Carpinus tschonoskii"
+        ]
+      ],
+      [
+        "edge",
+        "Teeth without bristles; fruit wings with three lobes",
+        "5"
+      ]
+    ],
+    "5": [
+      [
+        "fruit",
+        "The three lobes of the wing nearly even, the middle one often toothed on both sides; buds pointed, up to 1 cm",
+        [
+          "Carpinus betulus"
+        ]
+      ],
+      [
+        "fruit",
+        "The three lobes of the wing uneven, one very small, the middle one often toothed on one side only; buds blunt, 3-4 mm",
+        [
+          "Carpinus caroliniana"
+        ]
+      ]
+    ]
+  }
+}

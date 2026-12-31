@@ -1,0 +1,41 @@
+/* How to tell a tree from similar ones: over everything on a phone, a box in the middle on a larger screen. */
+#similar { width: 720px; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: auto; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 0; overflow: auto; overscroll-behavior: contain; }
+#similar header { position: sticky; z-index: 1; top: 0; left: 0; right: 0; width: auto; display: flex; align-items: center; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) 0 8px; background: var(--surface); }
+#similar header > div { flex: 1; min-width: 0; }
+#similar h2 { margin: 0; font-size: 21px; font-style: italic; line-height: 1.2; }
+#similar header p { margin: 0; color: var(--ink-2); }
+#similar header .leaf { width: 44px; height: 44px; margin: 0; }
+#similar header button { width: 44px; padding: 0; }
+#similar .switch { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; }
+#similar h3 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 16px; font-weight: 400; } #similar h3 em { font-weight: 600; } #similar h3 .leaf { width: 26px; height: 26px; }
+#similar h4 { margin: 18px 0 4px; font-size: 15px; }
+#similar .where { margin: 2px 0 6px; color: var(--c); font-size: 13px; }
+#similar .note, #similar .unchecked { color: var(--ink-2); font-size: 14px; }
+#similar .unchecked { margin: 4px 0; font-style: italic; }
+#similar dl { display: grid; grid-template-columns: 84px 1fr; gap: 4px 10px; margin: 8px 0; font-size: 15px; }
+#similar dt, #similar tbody th { color: var(--ink-2); font-size: 13px; font-weight: 400; text-align: left; } #similar dd { margin: 0; }
+#similar .versus { margin: 0; padding: 0; list-style: none; } #similar .versus > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+#similar table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15px; }
+#similar thead td { width: 66px; } #similar thead th { font-size: 13px; font-weight: 600; font-style: italic; text-align: left; }
+#similar td, #similar th { padding: 5px 8px 5px 0; vertical-align: top; overflow-wrap: break-word; } #similar tbody tr { border-top: 1px solid var(--line); }
+#similar summary { min-height: 36px; padding: 7px 0; color: var(--accent); cursor: pointer; }
+#similar .sources { margin-top: 16px; font-size: 13px; } #similar .sources a { overflow-wrap: anywhere; }
+#similar .choices { display: grid; gap: 10px; margin: 12px 0; }
+#similar .choices button, #similar .trail button { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--hover); text-align: left; cursor: pointer; }
+#similar .choices button:hover { border-color: var(--accent); } #similar .choices b { display: block; color: var(--ink-2); font-size: 13px; font-weight: 400; }
+#similar .trail { margin: 8px 0; padding-left: 22px; font-size: 14px; } #similar .trail button { min-height: 36px; padding: 4px 8px; border: 0; background: none; } #similar .trail b { color: var(--ink-2); font-weight: 400; }
+#similar .verdict { margin: 16px 0 0; font-weight: 600; }
+@media (min-width: 800px) { #similar { height: auto; max-height: 88dvh; border-radius: 12px; } }
+@media (min-width: 560px) { #similar .choices { grid-template-columns: 1fr 1fr; } }
+.similar-open { width: 100%; min-height: 40px; margin-top: 8px; border: 0; border-radius: 8px; background: var(--accent); color: var(--surface); cursor: pointer; }
+.tree-card .maplibregl-popup-content { overflow-x: hidden; }
+
+/* Photos: a strip to scroll, and one of them enlarged. */
+.pictures { margin: 10px 0; font-size: 13px; } .pictures p { margin: 0; color: var(--ink-2); } .pictures a, #picture a { color: var(--accent); }
+.pictures ul { display: flex; gap: 6px; margin: 0; padding: 0 0 4px; list-style: none; overflow-x: auto; overscroll-behavior: contain; }
+.pictures li { flex: none; } .pictures button { position: relative; display: block; width: 112px; height: 112px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--hover); cursor: pointer; }
+.pictures img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pictures small { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 5px 3px; overflow: hidden; background: linear-gradient(transparent, #000b); color: #fff; font-size: 10px; line-height: 1.2; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+#picture { width: fit-content; max-width: min(1000px, 100vw); max-height: 100dvh; padding: 10px; }
+#picture img { display: block; max-width: 100%; max-height: calc(100dvh - 170px); min-width: 200px; min-height: 120px; margin: 0 auto; }
+#picture p { margin: 8px 0; font-size: 14px; } #picture div { display: flex; gap: 8px; } #picture button { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--hover); cursor: pointer; } #picture button:disabled { opacity: .4; }

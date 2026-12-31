@@ -1,5 +1,7 @@
 import { bindSpecies } from './species.js';
 import { bindForests } from './forests.js';
+import { bindPictures } from './pictures.js';
+import { bindSimilar } from './similar.js';
 import { api } from './api.js';
 import { bindIdentification } from './identification.js';
 import { italian, localizeItalian } from './italian.js';
@@ -617,6 +619,7 @@ async function showTree({ name, size, at: [lon, lat], densest = null }) {
   const link = (text, href) => el('a', { textContent: text, href, target: '_blank', rel: 'noopener' }), query = encodeURIComponent(name);
   const only = el('button', { type: 'button', textContent: 'Show only this tree' });
   const others = el('div', { className: 'relatives', hidden: true });
+  const alike = el('button', { type: 'button', className: 'similar-open', textContent: tr('Similar trees'), onclick: () => openSimilar(name, [lon, lat]) });
   only.onclick = () => {
     popup.remove();
     if (state.mode === 'place') showSpecies(near || { name, genus: d.genus, countries: [d.here?.country ?? 'EUROPE'] }, { frame: Boolean(near) });
@@ -627,7 +630,7 @@ async function showTree({ name, size, at: [lon, lat], densest = null }) {
   box.replaceChildren(el('header', {}, leafIcon(name), el('div', {}, el('h3', { textContent: name }),
     plain ? el('p', { textContent: plain }) : null, kind ? el('p', { className: 'kind', textContent: kind }) : null,
     el('p', { className: 'status', textContent: status }))),
-    others,
+    alike, pictures(name, { changed: () => settle() }), others,
     d.native_in.length ? el('p', { className: 'range', textContent: `Native to ${some(d.native_in, 3)}` }) : '',
     el('dl', {}, ...facts.flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })])),
     el('footer', {}, el('button', { type: 'button', textContent: tr('Species details'), onclick: () => speciesDetails.open(d.accepted_name ?? name) }), state.mode === 'genus' && state.solo === name ? null : only, link('Wikipedia', `https://${lang}.wikipedia.org/w/index.php?search=${query}`), link('GBIF', `https://www.gbif.org/species/search?q=${query}`)));
@@ -1138,9 +1141,12 @@ window.onpopstate = e => {
 
 // ---- controls ------------------------------------------------------------
 
+const pictures = bindPictures({ el, lang });
+const openSimilar = bindSimilar({ $, el, leafIcon, lang, fmt, pictures });
 const saved = new Map((recall('saved-species') ?? []).map(tree => [tree.name, tree]));
 const speciesDetails = bindSpecies({
-  $, el, tr, fmt, percent, leafIcon, lang,
+  $, el, tr, fmt, percent, leafIcon, lang, pictures,
+  similar: name => openSimilar(name, map.getCenter().wrap().toArray()),
   area: () => state.area,
   nearby: () => state.place,
   isSaved: name => saved.has(name),

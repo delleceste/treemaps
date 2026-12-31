@@ -1,0 +1,125 @@
+{
+  "genus": "Parrotia",
+  "note": "The only Parrotia commonly planted. Its Chinese relative, Parrotia subaequalis, is still rare in gardens: it has smaller leaves, 4-6.5 cm, and otherwise differs in small things only.",
+  "sources": [
+    {
+      "name": "Trees and Shrubs Online: Parrotia",
+      "url": "https://www.treesandshrubsonline.org/articles/parrotia/"
+    },
+    {
+      "name": "Trees and Shrubs Online: Parrotia persica",
+      "url": "https://www.treesandshrubsonline.org/articles/parrotia/parrotia-persica/"
+    }
+  ],
+  "species": {
+    "Parrotia persica": {
+      "shape": "Simple, oval to oblong or widest above the middle, 6-14 cm long, 4-8 cm wide, bluntly pointed; base rounded to wedge-shaped, often lopsided",
+      "edge": "Smooth, or with a few coarse, shallow, uneven, wavy teeth, mostly in the upper half",
+      "stalk": "Short, 2-6 mm, downy",
+      "detail": "Rather glossy above, a few star-shaped hairs below; three veins from the base, then 5-7 pairs of side veins; yellow, orange, red and purple in autumn",
+      "fruit": "Small, woody, nut-like downy capsule without a stalk; bright brown seeds up to 9 mm",
+      "flower": "Before the leaves, late winter: tufts about 12 mm wide of bright red stamens, no petals",
+      "bark": "Smooth, flaking in thin scales that leave patches of beige, orange and brown, like a plane tree",
+      "other": "Often short-trunked with long, wide-spreading, almost level branches, or a thicket",
+      "from": [
+        0,
+        1
+      ]
+    }
+  },
+  "similar": [
+    {
+      "a": "Parrotia persica",
+      "b": "Fagus sylvatica",
+      "differences": [
+        [
+          "edge",
+          "a few coarse, shallow, wavy teeth, mostly in the upper half",
+          "smooth or gently wavy, silky fringe when young"
+        ],
+        [
+          "detail",
+          "three veins from an often lopsided base",
+          "side veins all alike, like a feather; even base"
+        ],
+        [
+          "fruit",
+          "small woody capsules",
+          "three-edged nuts in a bristly husk"
+        ],
+        [
+          "flower",
+          "tufts of red stamens in late winter",
+          "with the leaves in spring"
+        ],
+        [
+          "bark",
+          "flakes in coloured patches",
+          "evenly grey and smooth"
+        ],
+        [
+          "bud",
+          "brown, scurfy, short",
+          "long, slender, sharply pointed"
+        ]
+      ]
+    },
+    {
+      "a": "Parrotia persica",
+      "b": "Hamamelis virginiana",
+      "differences": [
+        [
+          "shape",
+          "6-14 cm, longer than broad",
+          "7.5-13 cm, broadly oval"
+        ],
+        [
+          "edge",
+          "smooth or a few shallow teeth",
+          "coarse, uneven, rounded teeth"
+        ],
+        [
+          "stalk",
+          "2-6 mm",
+          "6-12 mm"
+        ],
+        [
+          "flower",
+          "red stamens, no petals, late winter",
+          "four yellow, ribbon-like petals, autumn"
+        ],
+        [
+          "bark",
+          "flakes in coloured patches",
+          "does not flake in patches"
+        ],
+        [
+          "habit",
+          "tree, or large spreading bush",
+          "bush, rarely a small tree"
+        ]
+      ]
+    },
+    {
+      "a": "Parrotia persica",
+      "b": "Zelkova serrata",
+      "differences": [
+        [
+          "edge",
+          "smooth, or a few shallow waves",
+          "a sharp-tipped tooth at every side vein"
+        ],
+        [
+          "fruit",
+          "woody capsules",
+          "tiny dry balls"
+        ],
+        [
+          "flower",
+          "red tufts in late winter",
+          "tiny, yellow-green, with the leaves"
+        ]
+      ]
+    }
+  ]
+}
