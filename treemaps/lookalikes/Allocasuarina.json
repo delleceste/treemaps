@@ -1,0 +1,93 @@
+{
+ "genus": "Allocasuarina",
+ "note": "Not a pine: what look like needles are green jointed twigs. Pull one apart at a joint and count, with a hand lens, the tiny teeth ringing it: they are the leaves.",
+ "sources": [
+  {
+   "name": "PlantNET, New South Wales Flora Online: Allocasuarina verticillata",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Allocasuarina~verticillata"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Allocasuarina torulosa",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Allocasuarina~torulosa"
+  }
+ ],
+ "species": {
+  "Allocasuarina verticillata": {
+   "shape": "No visible leaves: green jointed twigs that look like long needles, up to 40 cm long, 0.7-1.5 mm thick, joints 15-40 mm apart",
+   "edge": "At each joint a ring of 9-13 tiny spreading teeth, which are the leaves",
+   "stalk": null,
+   "detail": "Twigs hang strongly, thicker just below each joint when dry; furrows mostly hairy",
+   "fruit": "Woody cone, cylindrical to barrel-shaped, 20-50 mm long, 17-30 mm wide, stalkless or on a stalk to 10 mm",
+   "flower": "Male and female on different trees; male spikes 3-12 cm long",
+   "bark": "Cracked",
+   "other": "Small tree with a rounded weeping crown, 4-10 m",
+   "from": [
+    0
+   ]
+  },
+  "Allocasuarina torulosa": {
+   "shape": "No visible leaves: thin green jointed twigs that look like needles, up to 14 cm long, 0.4-0.5 mm thick, joints 5-6 mm apart",
+   "edge": "At each joint a ring of only 4-5 tiny upright teeth, which are the leaves",
+   "stalk": null,
+   "detail": "Twigs hang; very finely hairy in the furrows",
+   "fruit": "Warty woody cone, 15-33 mm long, 12-25 mm wide, on a stalk 8-30 mm long",
+   "flower": "Usually male and female on different trees; male spikes 0.5-3 cm long",
+   "bark": "Thick and corky, red-brown fading to grey-brown",
+   "other": "Slender tree, 5-20 m",
+   "from": [
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Allocasuarina verticillata",
+   "b": "Allocasuarina torulosa",
+   "differences": [
+    [
+     "shape",
+     "joints 15-40 mm apart, twigs 0.7-1.5 mm thick",
+     "joints 5-6 mm apart, twigs 0.4-0.5 mm thick"
+    ],
+    [
+     "edge",
+     "9-13 teeth at each joint",
+     "4-5 teeth at each joint"
+    ],
+    [
+     "fruit",
+     "cone stalkless or on a short stalk",
+     "cone warty, on a stalk 8-30 mm long"
+    ],
+    [
+     "flower",
+     "male spikes 3-12 cm long",
+     "male spikes 0.5-3 cm long"
+    ],
+    [
+     "bark",
+     "cracked",
+     "thick and corky"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Twigs with a joint every 15-40 mm and 9-13 tiny teeth at each joint",
+    [
+     "Allocasuarina verticillata"
+    ]
+   ],
+   [
+    "shape",
+    "Twigs with a joint every 5-6 mm and only 4-5 tiny teeth at each joint",
+    [
+     "Allocasuarina torulosa"
+    ]
+   ]
+  ]
+ }
+}

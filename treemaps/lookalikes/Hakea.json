@@ -1,0 +1,185 @@
+{
+ "genus": "Hakea",
+ "note": "The needle-leaved bushes gone wild in Portugal, Spain and France were long all named H. sericea; many may be H. decurrens. The two differ only in small details of twig, flower and fruit.",
+ "sources": [
+  {
+   "name": "PlantNET, New South Wales Flora Online: Hakea sericea",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Hakea~sericea"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Hakea salicifolia",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Hakea~salicifolia"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Hakea decurrens",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Hakea~decurrens"
+  }
+ ],
+ "species": {
+  "Hakea sericea": {
+   "shape": "Simple stiff needle, round in section, mostly 2-7 cm long, about 1 mm thick, set almost at right angles to the twig",
+   "edge": "Ends in a sharp pricking point 1-3 mm long",
+   "stalk": null,
+   "detail": "Hairless; young twigs white-hairy, later hairless",
+   "fruit": "Woody, almost round to egg-shaped, 25-30 mm long, 20-25 mm wide, deeply wrinkled, with a nearly smooth beak 3-4 mm long",
+   "flower": "White, 4-5 mm, 1-7 together at the foot of the leaves; in winter to early spring",
+   "bark": null,
+   "other": "Dense bushy shrub, 1-3 m",
+   "from": [
+    0
+   ]
+  },
+  "Hakea salicifolia": {
+   "shape": "Simple, flat, narrowly oval to lance-shaped, 5-11 cm long, mostly 5-20 mm wide",
+   "edge": "Smooth, tip pointed",
+   "stalk": null,
+   "detail": "Hairless, pale green, sometimes bluish; side veins hard to see, at a narrow angle to the midrib",
+   "fruit": "Woody, almost round, 20-23 mm long, covered with blunt warts, with a slightly upturned beak",
+   "flower": "White, 3.5-4.5 mm, 16-28 together at the foot of the leaves; in spring",
+   "bark": null,
+   "other": "Tall shrub or small tree, planted as a hedge",
+   "from": [
+    1
+   ]
+  },
+  "Hakea decurrens": {
+   "shape": "Simple stiff needle, round in section, 1.5-8 cm long, 0.7-1.6 mm thick, spreading widely from the twig",
+   "edge": "Ends in a sharp pricking point about 1 mm long",
+   "stalk": null,
+   "detail": "Hairless; young shoots hairless to densely hairy",
+   "fruit": "Woody, roughly egg-shaped, 18-35 mm long, 14-36 mm wide, covered with separate warts, with a prominent beak and small horns",
+   "flower": "White, sometimes tinged pink, 4-7 mm, 1-6 together at the foot of the leaves",
+   "bark": null,
+   "other": "Spreading shrub to small tree, up to 5 m",
+   "from": [
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Hakea sericea",
+   "b": "Hakea decurrens",
+   "differences": [
+    [
+     "edge",
+     "pricking point 1-3 mm",
+     "pricking point about 1 mm"
+    ],
+    [
+     "fruit",
+     "deeply wrinkled, beak almost smooth",
+     "covered with separate warts, prominent beak"
+    ],
+    [
+     "flower",
+     "white, 4-5 mm",
+     "white or tinged pink, 4-7 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Hakea salicifolia",
+   "b": "Acacia longifolia",
+   "differences": [
+    [
+     "detail",
+     "midrib with side veins at a narrow angle",
+     "several strong veins along the blade"
+    ],
+    [
+     "fruit",
+     "woody, round, warty",
+     "long narrow pod"
+    ],
+    [
+     "flower",
+     "white, in small tufts",
+     "yellow finger-like spikes"
+    ]
+   ]
+  },
+  {
+   "a": "Hakea salicifolia",
+   "b": "Acacia saligna",
+   "differences": [
+    [
+     "shape",
+     "at most 11 cm long",
+     "up to 30 cm long"
+    ],
+    [
+     "fruit",
+     "woody, round, warty",
+     "long flat pod"
+    ],
+    [
+     "flower",
+     "white, in small tufts",
+     "golden balls"
+    ]
+   ]
+  },
+  {
+   "a": "Hakea sericea",
+   "b": "Acacia verticillata",
+   "differences": [
+    [
+     "shape",
+     "needles mostly 2-7 cm long, set singly",
+     "needles mostly 0.7-1.5 cm long, in rings or clusters"
+    ],
+    [
+     "fruit",
+     "large woody, almost round",
+     "flat pod"
+    ],
+    [
+     "flower",
+     "white, in small tufts",
+     "cream to yellow, in dense spikes"
+    ]
+   ]
+  },
+  {
+   "a": "Hakea sericea",
+   "b": "Juniperus oxycedrus",
+   "differences": [
+    [
+     "shape",
+     "round needles, set singly",
+     "flat needles in rings of three"
+    ],
+    [
+     "detail",
+     "green all round",
+     "two white bands on the upper side"
+    ],
+    [
+     "fruit",
+     "woody, wrinkled, beaked, 2-3 cm",
+     "round, red-brown, berry-like, about 1 cm"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves flat, 5-20 mm wide",
+    [
+     "Hakea salicifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves are stiff round needles, about 1 mm thick, with a pricking point",
+    [
+     "Hakea sericea",
+     "Hakea decurrens"
+    ]
+   ]
+  ]
+ }
+}

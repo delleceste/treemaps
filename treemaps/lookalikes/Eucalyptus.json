@@ -1,0 +1,1102 @@
+{
+ "genus": "Eucalyptus",
+ "note": "Every gum bears two kinds of leaves. Young leaves, on saplings and new shoots after cutting, are often round, stalkless, blue-grey and in pairs; adult leaves, on flowering branches, are mostly long, stalked and set singly. Compare like with like, and look for fallen fruits. Hybrids are planted too, so not every tree fits.",
+ "sources": [
+  {
+   "name": "PlantNET, New South Wales Flora Online: Eucalyptus camaldulensis",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~camaldulensis"
+  },
+  {
+   "name": "VicFlora, Flora of Victoria: Eucalyptus camaldulensis",
+   "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/b81ef7c6-89a0-45d7-9b2b-cebb16c7033a"
+  },
+  {
+   "name": "VicFlora, Flora of Victoria: Eucalyptus globulus",
+   "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/1dfdd922-7fa3-4fc4-bb6e-96cfa112337a"
+  },
+  {
+   "name": "Trees and Shrubs Online: Eucalyptus globulus",
+   "url": "https://www.treesandshrubsonline.org/articles/eucalyptus/eucalyptus-globulus/"
+  },
+  {
+   "name": "Trees and Shrubs Online: Eucalyptus gunnii",
+   "url": "https://www.treesandshrubsonline.org/articles/eucalyptus/eucalyptus-gunnii/"
+  },
+  {
+   "name": "Key to Tasmanian Dicots, University of Tasmania: Eucalyptus gunnii",
+   "url": "https://dicotkey.utas.edu.au/dicotkey/MYRTS/sEucalyptus_gunnii.htm"
+  },
+  {
+   "name": "VicFlora, Flora of Victoria: Eucalyptus gomphocephala",
+   "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/d08558df-d0eb-4ddc-abcb-44770ebeb477"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Eucalyptus viminalis",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~viminalis"
+  },
+  {
+   "name": "VicFlora, Flora of Victoria: Eucalyptus viminalis",
+   "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/4986f096-0923-4a4b-8d65-fbb209ae0042"
+  },
+  {
+   "name": "Trees and Shrubs Online: Eucalyptus urnigera",
+   "url": "https://www.treesandshrubsonline.org/articles/eucalyptus/eucalyptus-urnigera/"
+  },
+  {
+   "name": "Key to Tasmanian Dicots, University of Tasmania: Eucalyptus urnigera",
+   "url": "https://dicotkey.utas.edu.au/dicotkey/MYRTS/sEucalyptus_urnigera.htm"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Eucalyptus robusta",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~robusta"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Eucalyptus pauciflora",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~pauciflora"
+  },
+  {
+   "name": "Trees and Shrubs Online: Eucalyptus amygdalina",
+   "url": "https://www.treesandshrubsonline.org/articles/eucalyptus/eucalyptus-amygdalina/"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Eucalyptus cinerea",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~cinerea"
+  },
+  {
+   "name": "VicFlora, Flora of Victoria: Eucalyptus cinerea",
+   "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/2e6ce7be-81bf-48f6-a769-d931649f79ed"
+  },
+  {
+   "name": "Trees and Shrubs Online: Eucalyptus pulchella",
+   "url": "https://www.treesandshrubsonline.org/articles/eucalyptus/eucalyptus-pulchella/"
+  },
+  {
+   "name": "Key to Tasmanian Dicots, University of Tasmania: Eucalyptus pulchella",
+   "url": "https://dicotkey.utas.edu.au/dicotkey/MYRTS/sEucalyptus_pulchella.htm"
+  },
+  {
+   "name": "Trees and Shrubs Online: Eucalyptus johnstonii",
+   "url": "https://www.treesandshrubsonline.org/articles/eucalyptus/eucalyptus-johnstonii/"
+  },
+  {
+   "name": "Key to Tasmanian Dicots, University of Tasmania: Eucalyptus johnstonii",
+   "url": "https://dicotkey.utas.edu.au/dicotkey/MYRTS/sEucalyptus_johnstonii.htm"
+  },
+  {
+   "name": "Trees and Shrubs Online: Eucalyptus coccifera",
+   "url": "https://www.treesandshrubsonline.org/articles/eucalyptus/eucalyptus-coccifera/"
+  },
+  {
+   "name": "Key to Tasmanian Dicots, University of Tasmania: Eucalyptus coccifera",
+   "url": "https://dicotkey.utas.edu.au/dicotkey/MYRTS/sEucalyptus_coccifera.htm"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Eucalyptus delegatensis",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~delegatensis"
+  },
+  {
+   "name": "Trees and Shrubs Online: Eucalyptus delegatensis",
+   "url": "https://www.treesandshrubsonline.org/articles/eucalyptus/eucalyptus-delegatensis/"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Eucalyptus pulverulenta",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~pulverulenta"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Eucalyptus dalrympleana",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~dalrympleana"
+  },
+  {
+   "name": "Key to Tasmanian Dicots, University of Tasmania: Eucalyptus dalrympleana",
+   "url": "https://dicotkey.utas.edu.au/dicotkey/MYRTS/sEucalyptus_dalrympleana.htm"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Eucalyptus resinifera",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~resinifera"
+  },
+  {
+   "name": "Key to Tasmanian Dicots, University of Tasmania: Eucalyptus cordata",
+   "url": "https://dicotkey.utas.edu.au/dicotkey/MYRTS/sEucalyptus_cordata.htm"
+  },
+  {
+   "name": "Trees and Shrubs Online: Eucalyptus",
+   "url": "https://www.treesandshrubsonline.org/articles/eucalyptus/"
+  }
+ ],
+ "species": {
+  "Eucalyptus camaldulensis": {
+   "shape": "Adult leaves long and narrow, straight or slightly sickle-shaped, 8-30 cm long, 1-2.5 cm wide. Young leaves broader, stalked, soon set singly",
+   "edge": "Smooth, long pointed",
+   "stalk": "Clear thin stalk",
+   "detail": "Same dull green or grey-green on both sides, thin. Young leaves dull grey-green, not white-waxed",
+   "fruit": "In umbels of 7-11, small, round, 5-9 mm across, with the valves sticking far out above a raised rim",
+   "flower": "White, buds 6-11 mm with a cap drawn out into a beak, on thin stalks",
+   "bark": "Smooth, white, grey to red-brown patches, shed in flakes and short ribbons; rougher at the base of old trunks",
+   "other": "Spreading crown with hanging twigs; planted widely and along rivers",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Eucalyptus globulus": {
+   "shape": "Adult leaves long, sickle-shaped, 10-30 cm long, 1.7-4 cm wide. Young leaves oval, 6-15 cm long, in opposite pairs clasping the twig",
+   "edge": "Smooth, long pointed",
+   "stalk": "Adult leaves clearly stalked; young leaves without a stalk",
+   "detail": "Adult leaves glossy green and leathery; young leaves silvery blue with a waxy bloom, on square, winged twigs",
+   "fruit": "Large, usually single, stalkless, a ribbed woody top up to 2 cm long and 3 cm wide, with a broad thick disc",
+   "flower": "White; buds usually single, warty, ribbed, with a blue-white bloom, up to 2.5 cm long",
+   "bark": "Smooth, grey, yellowish or bluish, shed in long strips; rough slabs stay at the base",
+   "other": "Very tall straight tree, planted for timber, above all in Portugal and Spain",
+   "from": [
+    2,
+    3
+   ]
+  },
+  "Eucalyptus gunnii": {
+   "shape": "Adult leaves lance-shaped to oval, short, 4-7.5 cm long, 1.5-3.5 cm wide. Young leaves round, 2.5-4.5 cm, in opposite pairs",
+   "edge": "Smooth",
+   "stalk": "Adult leaves stalked; young leaves without a stalk",
+   "detail": "Grey-green to blue-grey, on young trees often strikingly silver-blue; smells of eucalyptus when crushed",
+   "fruit": "Usually in threes, nearly stalkless, cylindrical to slightly urn-shaped, with the valves usually hidden inside",
+   "flower": "White, in threes, in autumn in Britain; buds nearly stalkless",
+   "bark": "Smooth, shed in large flakes; pale green or creamy when fresh, ageing to grey or grey-brown",
+   "other": "The gum most planted in cooler gardens",
+   "from": [
+    4,
+    5
+   ]
+  },
+  "Eucalyptus gomphocephala": {
+   "shape": "Adult leaves lance-shaped, 9-18 cm long, 1.5-3 cm wide. Young leaves broad, oval to heart-shaped, up to 15 cm long",
+   "edge": "Smooth",
+   "stalk": "Stalked, adult and young leaves alike",
+   "detail": "Glossy green, sometimes a little paler below",
+   "fruit": "In groups of 7, stalkless, bell- to top-shaped, up to 1.9 cm long, valves about level with the rim",
+   "flower": "White; buds up to 2.4 cm long and mushroom-shaped, the round cap clearly wider than the base",
+   "bark": "Rough all over trunk and main branches, grey, finely fibrous and flaky, breaking into small plates with age",
+   "other": null,
+   "from": [
+    6
+   ]
+  },
+  "Eucalyptus viminalis": {
+   "shape": "Adult leaves long and narrow, 8-20 cm long, 0.8-2.5 cm wide. Young leaves lance-shaped too, in many opposite pairs",
+   "edge": "Smooth, long pointed",
+   "stalk": "Adult leaves stalked; young leaves without a stalk",
+   "detail": "Same glossy green on both sides; young leaves dull green, without a waxy bloom",
+   "fruit": "Usually in threes, round to egg-shaped, 4-9 mm across, with the valves sticking out",
+   "flower": "White, usually in threes; buds 5-8 mm, almost stalkless",
+   "bark": "Smooth, white, grey or yellowish; long ribbons hang in the crown; lower trunk often rough",
+   "other": null,
+   "from": [
+    7,
+    8
+   ]
+  },
+  "Eucalyptus urnigera": {
+   "shape": "Adult leaves oval to lance-shaped, 5-10 cm long, 2-5 cm wide. Young leaves round, 2.5-4.5 cm wide",
+   "edge": "Smooth; young leaves often notched or with a tiny point at the tip",
+   "stalk": "Adult leaves stalked",
+   "detail": "Thick; dark green or, in some trees, blue-grey. Young shoots warty",
+   "fruit": "In threes on a long common stalk, each fruit clearly stalked and shaped like an urn with a narrowed neck; valves deep inside",
+   "flower": "White, in threes, common stalk up to 2.5 cm, each bud on its own stalk of 6-8 mm",
+   "bark": "Peeling, white to yellowish, red or brown",
+   "other": null,
+   "from": [
+    9,
+    10
+   ]
+  },
+  "Eucalyptus robusta": {
+   "shape": "Adult leaves large and broadly lance-shaped, 10-17 cm long, 2-4.5 cm wide. Young leaves oval",
+   "edge": "Smooth",
+   "stalk": "Stalked",
+   "detail": "Dark glossy green above, clearly paler below, with many side veins close together, almost at right angles to the midrib",
+   "fruit": "In umbels of 7 or more, large, cylindrical, 10-18 mm long, 6-11 mm wide; valves usually stay joined at their tips",
+   "flower": "White; buds spindle-shaped with a long beak, 16-24 mm, on a broad flattened common stalk",
+   "bark": "Rough up into the branches, red-brown, thick, spongy and fibrous",
+   "other": null,
+   "from": [
+    11
+   ]
+  },
+  "Eucalyptus pauciflora": {
+   "shape": "Adult leaves lance-shaped, 7-16 cm long, 1.2-3.2 cm wide. Young leaves oval, set singly",
+   "edge": "Smooth",
+   "stalk": "Stalked",
+   "detail": "Glossy green, with the main side veins running almost parallel to the midrib. Young leaves dull grey-green",
+   "fruit": "In clusters of 11 or so, half-round to conical, 6-10 mm long; valves hidden or level with the rim",
+   "flower": "White, many together; buds club-shaped, 6-9 mm",
+   "bark": "Smooth, white, grey or yellow, with scribble-like marks, shed in ribbons",
+   "other": "Often crooked; one of the hardiest gums",
+   "from": [
+    12
+   ]
+  },
+  "Eucalyptus amygdalina": {
+   "shape": "Adult leaves very narrow, 7-12 cm long, 0.5-1.3 cm wide. Young leaves narrow too, 3-5.5 cm long, stalkless",
+   "edge": "Smooth; tip long pointed or hooked",
+   "stalk": "0.7-1 cm, flattened",
+   "detail": "Thin, dull green; strong smell of peppermint when crushed",
+   "fruit": "In umbels of 11-15, half-round to cup-shaped, 5-7 mm across; valves level with the rim or slightly out",
+   "flower": "White, 11-15 together",
+   "bark": "Rough and finely fibrous on trunk and larger branches, grey to grey-brown; pinkish, white or grey on thin branches",
+   "other": null,
+   "from": [
+    13
+   ]
+  },
+  "Eucalyptus cinerea": {
+   "shape": "Leaves round to heart-shaped, in opposite pairs, usually also on old and flowering branches; lance-shaped ones, 6-11 cm, are rarer",
+   "edge": "Smooth",
+   "stalk": "Round leaves without a stalk",
+   "detail": "Silver-blue with a waxy bloom, dull; the foliage sold as \"silver dollar\"",
+   "fruit": "In threes, stalkless or nearly so, conical to cylindrical, 5-8 mm long, valves slightly out",
+   "flower": "White, in threes; buds 5-7 mm, with a waxy bloom",
+   "bark": "Rough and fibrous on trunk and larger branches, thick, red-brown to grey-brown",
+   "other": "Tree to 15 m",
+   "from": [
+    14,
+    15
+   ]
+  },
+  "Eucalyptus pulchella": {
+   "shape": "Adult leaves very narrow, like ribbons, 5-10 cm long, only about 5 mm wide. Young leaves alike but smaller",
+   "edge": "Smooth",
+   "stalk": null,
+   "detail": "Green, sometimes slightly bluish; belongs to the peppermint group of gums",
+   "fruit": "Pear-shaped with a flat end, to egg-shaped or half-round",
+   "flower": "White, 5-12 together; buds club-shaped",
+   "bark": "Smooth and white, shed each year; rough only near the base",
+   "other": "Slender, graceful tree",
+   "from": [
+    16,
+    17
+   ]
+  },
+  "Eucalyptus johnstonii": {
+   "shape": "Adult leaves oval to lance-shaped, 5-12.5 cm long. Young leaves round to oval, 3-5.5 cm, in opposite pairs",
+   "edge": "Shallow, rounded teeth, faint on adult leaves",
+   "stalk": "Adult leaves stalked; young leaves without a stalk",
+   "detail": "Dark, shiny green and leathery, never blue-grey; young leaves glossy green too",
+   "fruit": "In threes, stalkless, half-round to bell-shaped, wrinkled, with a prominent disc and valves sticking out",
+   "flower": "White, in threes on a short, stout, flattened stalk",
+   "bark": "Smooth, orange-red to yellow- or brownish green; scaly at the base",
+   "other": "Tall straight trunk",
+   "from": [
+    18,
+    19
+   ]
+  },
+  "Eucalyptus coccifera": {
+   "shape": "Adult leaves lance-shaped, short, 5-6.5 cm long, 1-2 cm wide. Young leaves heart-shaped to broadly oval, 2.5-5 cm, in opposite pairs",
+   "edge": "Smooth, ending in a fine hooked point",
+   "stalk": "Adult leaves stalked; young leaves without a stalk",
+   "detail": "Green to blue-grey; smells of peppermint when crushed. Twigs often with a bluish bloom",
+   "fruit": "Funnel-shaped, usually more than three together, larger than in other peppermint gums",
+   "flower": "White, usually 4-7 together, in some trees three; buds club-shaped, ridged, with a short wrinkled cap",
+   "bark": "Smooth, white when fresh, darkening to grey, shed in long strips",
+   "other": null,
+   "from": [
+    20,
+    21
+   ]
+  },
+  "Eucalyptus delegatensis": {
+   "shape": "Adult leaves lance-shaped, often curved, 8-20 cm long, 1.5-5 cm wide. Young leaves broad, soon set singly",
+   "edge": "Smooth",
+   "stalk": "Stalked, young leaves too",
+   "detail": "Green, with conspicuous slanting side veins; young leaves thick, dull grey-green",
+   "fruit": "In umbels of 7-15, pear- to egg-shaped or half-round, stalked, 8-15 mm long; valves hidden or level with the rim",
+   "flower": "White, 7-15 together; buds club-shaped, 5-6 mm",
+   "bark": "Lower trunk rough, fibrous and furrowed; above smooth, whitish to blue-grey, shed in long strips",
+   "other": "Very tall straight tree",
+   "from": [
+    22,
+    23
+   ]
+  },
+  "Eucalyptus pulverulenta": {
+   "shape": "Leaves round to heart-shaped, in opposite pairs, usually also on flowering branches; longer adult leaves, 5-10 cm, are rare",
+   "edge": "Smooth",
+   "stalk": "Round leaves without a stalk",
+   "detail": "Silver-blue with a strong waxy bloom, dull",
+   "fruit": "In threes, cylindrical to half-round, 5-8 mm long; valves level with the rim or slightly out",
+   "flower": "White, in threes; buds 7-9 mm, stalkless, with a waxy bloom",
+   "bark": "Smooth, grey or bronze, shed in long ribbons",
+   "other": "Straggly small tree or many-stemmed shrub to 10 m",
+   "from": [
+    24
+   ]
+  },
+  "Eucalyptus dalrympleana": {
+   "shape": "Adult leaves long and narrow, 10-20 cm long, 1.5-2.5 cm wide. Young leaves round to oval, in opposite pairs",
+   "edge": "Smooth, long pointed",
+   "stalk": "Adult leaves stalked",
+   "detail": "Same glossy green on both sides; young leaves dull green to grey-green",
+   "fruit": "In threes, sometimes to 7, half-round to bell-shaped, 5-9 mm across, with the valves sticking out",
+   "flower": "White, usually in threes; buds 5-8 mm, almost stalkless",
+   "bark": "Smooth, white, grey, pink or yellow, shed in long ribbons; at most a short rough stocking at the base",
+   "other": null,
+   "from": [
+    25,
+    26
+   ]
+  },
+  "Eucalyptus gamophylla": {
+   "shape": "Leaves oval to heart-shaped, in opposite pairs, also on flowering branches; the two leaves of a pair joined at the base around the twig",
+   "edge": "Smooth",
+   "stalk": "None",
+   "detail": "Blue-grey with a waxy bloom",
+   "fruit": null,
+   "flower": null,
+   "bark": "Mostly smooth, pale",
+   "other": "Shrub with several stems, from the Australian desert",
+   "from": []
+  },
+  "Eucalyptus resinifera": {
+   "shape": "Adult leaves lance-shaped, 9-16 cm long, 2-4 cm wide. Young leaves oval to broadly lance-shaped",
+   "edge": "Smooth, long pointed",
+   "stalk": "Stalked",
+   "detail": "Dark glossy green above, clearly paler below, with many side veins close together, almost at right angles to the midrib",
+   "fruit": "In umbels of 7 or more, half-round to egg-shaped, 5-11 mm long, with the valves sticking out",
+   "flower": "White; buds spindle-shaped, 12-15 mm, with a long, narrow, pointed cap",
+   "bark": "Rough up into the branches, red-brown, stringy",
+   "other": null,
+   "from": [
+    27
+   ]
+  },
+  "Eucalyptus cordata": {
+   "shape": "Leaves heart-shaped to round, in opposite pairs, almost always also on flowering branches",
+   "edge": "Shallow, rounded teeth",
+   "stalk": "None: the leaf base clasps the twig",
+   "detail": "Silver-blue with a waxy bloom; most trees never bear any other kind of leaf",
+   "fruit": "In threes, almost stalkless",
+   "flower": "White, in threes",
+   "bark": "Smooth, mottled",
+   "other": "Small tree or shrub",
+   "from": [
+    28,
+    29
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Eucalyptus camaldulensis",
+   "b": "Eucalyptus globulus",
+   "differences": [
+    [
+     "shape",
+     "adult leaves mostly 1-2.5 cm wide; young leaves narrow, soon set singly",
+     "adult leaves up to 4 cm wide; young leaves broad oval, in clasping pairs"
+    ],
+    [
+     "detail",
+     "dull green to grey-green, thin; young twigs without wax",
+     "glossy green, thick; young leaves silver-blue on winged square twigs"
+    ],
+    [
+     "fruit",
+     "5-9 mm across, 7-11 together, valves sticking out",
+     "up to 3 cm across, usually single, ribbed, flat-topped"
+    ],
+    [
+     "flower",
+     "small buds with a beak, in umbels",
+     "large, warty, blue-white bud, usually single"
+    ],
+    [
+     "bark",
+     "shed in flakes and short ribbons",
+     "shed in long strips"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus camaldulensis",
+   "b": "Eucalyptus viminalis",
+   "differences": [
+    [
+     "shape",
+     "young leaves soon set singly",
+     "young leaves narrow, in many opposite pairs"
+    ],
+    [
+     "stalk",
+     "young leaves stalked",
+     "young leaves without a stalk"
+    ],
+    [
+     "detail",
+     "dull green to grey-green",
+     "glossy green"
+    ],
+    [
+     "fruit",
+     "7-11 together, on thin stalks",
+     "usually in threes, almost stalkless"
+    ],
+    [
+     "bark",
+     "shed in flakes and short ribbons",
+     "long ribbons hang in the crown"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus camaldulensis",
+   "b": "Eucalyptus gomphocephala",
+   "differences": [
+    [
+     "shape",
+     "young leaves lance-shaped to oval",
+     "young leaves very broad, up to 9.5 cm wide"
+    ],
+    [
+     "detail",
+     "dull green to grey-green",
+     "glossy green"
+    ],
+    [
+     "fruit",
+     "under 1 cm, valves sticking out",
+     "up to 1.9 cm, stalkless, valves level with the rim"
+    ],
+    [
+     "flower",
+     "small beaked buds",
+     "large mushroom-shaped buds"
+    ],
+    [
+     "bark",
+     "smooth, white and grey, peeling",
+     "rough and grey all over trunk and branches"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus gunnii",
+   "b": "Eucalyptus urnigera",
+   "differences": [
+    [
+     "shape",
+     "4-7.5 cm long, 1.5-3.5 cm wide",
+     "5-10 cm long, 2-5 cm wide"
+    ],
+    [
+     "detail",
+     "grey-green to blue-grey",
+     "thick, often dark green"
+    ],
+    [
+     "fruit",
+     "cylindrical, almost stalkless, short common stalk",
+     "urn with a narrow neck, each on its own stalk, long common stalk"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus gunnii",
+   "b": "Eucalyptus cinerea",
+   "differences": [
+    [
+     "shape",
+     "round leaves on young shoots only; adult leaves lance-shaped to oval",
+     "round leaves on the whole tree, also when it flowers"
+    ],
+    [
+     "fruit",
+     "cylindrical, valves usually hidden inside",
+     "conical to cylindrical, valves slightly out"
+    ],
+    [
+     "bark",
+     "smooth, shed in large flakes",
+     "rough, fibrous, red-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus gunnii",
+   "b": "Eucalyptus dalrympleana",
+   "differences": [
+    [
+     "shape",
+     "adult leaves 4-7.5 cm long",
+     "adult leaves 10-20 cm long"
+    ],
+    [
+     "detail",
+     "grey-green to blue-grey",
+     "glossy green"
+    ],
+    [
+     "fruit",
+     "valves usually hidden inside",
+     "valves sticking out"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus gunnii",
+   "b": "Eucalyptus pauciflora",
+   "differences": [
+    [
+     "shape",
+     "4-7.5 cm long; young leaves round, in pairs",
+     "7-16 cm long; young leaves oval, set singly"
+    ],
+    [
+     "detail",
+     "grey-green; side veins spread at an angle",
+     "glossy green; side veins almost parallel to the midrib"
+    ],
+    [
+     "fruit",
+     "in threes",
+     "about 11 together"
+    ],
+    [
+     "bark",
+     "shed in large flakes",
+     "shed in ribbons, with scribble-like marks"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus gunnii",
+   "b": "Eucalyptus globulus",
+   "differences": [
+    [
+     "shape",
+     "young leaves round, 2.5-4.5 cm; adult leaves under 8 cm",
+     "young leaves oval, 6-15 cm; adult leaves 10-30 cm, sickle-shaped"
+    ],
+    [
+     "detail",
+     "young twigs not winged",
+     "young twigs square and winged"
+    ],
+    [
+     "fruit",
+     "small, in threes",
+     "up to 3 cm wide, usually single, ribbed"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus gunnii",
+   "b": "Eucalyptus coccifera",
+   "differences": [
+    [
+     "edge",
+     "tip not hooked",
+     "fine hooked tip"
+    ],
+    [
+     "detail",
+     "smells of eucalyptus",
+     "smells of peppermint"
+    ],
+    [
+     "fruit",
+     "cylindrical, in threes",
+     "funnel-shaped, usually more than three together"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus viminalis",
+   "b": "Eucalyptus dalrympleana",
+   "differences": [
+    [
+     "shape",
+     "young leaves narrow, lance-shaped",
+     "young leaves round to oval"
+    ],
+    [
+     "bark",
+     "lower trunk often rough for some metres",
+     "at most a short rough stocking at the base"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus viminalis",
+   "b": "Eucalyptus globulus",
+   "differences": [
+    [
+     "shape",
+     "adult leaves at most 2.5 cm wide; young leaves narrow",
+     "adult leaves up to 4 cm wide; young leaves broad oval"
+    ],
+    [
+     "detail",
+     "young leaves green, twigs without wax",
+     "young leaves silver-blue on winged square twigs"
+    ],
+    [
+     "fruit",
+     "under 1 cm, usually in threes",
+     "up to 3 cm across, usually single"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus cinerea",
+   "b": "Eucalyptus pulverulenta",
+   "differences": [
+    [
+     "flower",
+     "buds 5-7 mm",
+     "buds 7-9 mm"
+    ],
+    [
+     "bark",
+     "rough, thick, fibrous, red-brown",
+     "smooth, grey or bronze, shed in ribbons"
+    ],
+    [
+     "habit",
+     "tree with a trunk, to 15 m",
+     "straggly, often many-stemmed, to 10 m"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus pulverulenta",
+   "b": "Eucalyptus cordata",
+   "differences": [
+    [
+     "shape",
+     "round to heart-shaped",
+     "heart-shaped, clasping the twig"
+    ],
+    [
+     "edge",
+     "smooth",
+     "shallow, rounded teeth"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus cinerea",
+   "b": "Eucalyptus cordata",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "shallow, rounded teeth"
+    ],
+    [
+     "bark",
+     "rough, fibrous, red-brown",
+     "smooth, mottled"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus pulverulenta",
+   "b": "Eucalyptus gamophylla",
+   "differences": [
+    [
+     "stalk",
+     "each leaf separate, though stalkless",
+     "the two leaves of a pair joined around the twig"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus robusta",
+   "b": "Eucalyptus resinifera",
+   "differences": [
+    [
+     "shape",
+     "broader, up to 4.5 cm wide",
+     "up to 4 cm wide, long pointed"
+    ],
+    [
+     "fruit",
+     "cylinder 10-18 mm long, valves joined at their tips",
+     "cup 5-11 mm long, valves sticking out separately"
+    ],
+    [
+     "flower",
+     "buds 16-24 mm, cap as wide as the base",
+     "buds 12-15 mm, cap long and narrow"
+    ],
+    [
+     "bark",
+     "thick and spongy",
+     "stringy"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus robusta",
+   "b": "Eucalyptus gomphocephala",
+   "differences": [
+    [
+     "detail",
+     "clearly paler below",
+     "both sides much alike"
+    ],
+    [
+     "fruit",
+     "cylindrical, stalked",
+     "bell- to top-shaped, stalkless"
+    ],
+    [
+     "flower",
+     "buds spindle-shaped, beaked",
+     "buds mushroom-shaped"
+    ],
+    [
+     "bark",
+     "red-brown, spongy",
+     "grey, finely fibrous and flaky"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus amygdalina",
+   "b": "Eucalyptus pulchella",
+   "differences": [
+    [
+     "shape",
+     "5-13 mm wide",
+     "only about 5 mm wide"
+    ],
+    [
+     "detail",
+     "dull green",
+     "green, sometimes slightly bluish"
+    ],
+    [
+     "flower",
+     "11-15 together",
+     "5-12 together"
+    ],
+    [
+     "bark",
+     "rough and fibrous up to the larger branches",
+     "smooth and white, rough only at the base"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus urnigera",
+   "b": "Eucalyptus johnstonii",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "faint rounded teeth"
+    ],
+    [
+     "detail",
+     "dark green or blue-grey",
+     "always dark shiny green"
+    ],
+    [
+     "fruit",
+     "stalked urn, valves deep inside",
+     "stalkless, wrinkled, valves sticking out"
+    ]
+   ]
+  },
+  {
+   "a": "Eucalyptus pauciflora",
+   "b": "Eucalyptus delegatensis",
+   "differences": [
+    [
+     "detail",
+     "side veins almost parallel to the midrib",
+     "side veins clearly slanting"
+    ],
+    [
+     "fruit",
+     "6-10 mm, almost stalkless",
+     "8-15 mm, stalked"
+    ],
+    [
+     "bark",
+     "smooth down to the ground",
+     "lower trunk rough, fibrous and furrowed"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Flowering or fruiting branches carry round to heart-shaped, stalkless, blue-grey leaves in opposite pairs",
+    "2"
+   ],
+   [
+    "shape",
+    "Flowering or fruiting branches carry longer, stalked leaves set singly (round pairs only on young shoots)",
+    "5"
+   ]
+  ],
+  "2": [
+   [
+    "stalk",
+    "The two leaves of a pair are joined at the base around the twig",
+    [
+     "Eucalyptus gamophylla"
+    ]
+   ],
+   [
+    "stalk",
+    "The two leaves of a pair are separate, though they may clasp the twig",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "edge",
+    "Leaf edge with shallow, rounded teeth; leaves heart-shaped",
+    [
+     "Eucalyptus cordata"
+    ]
+   ],
+   [
+    "edge",
+    "Leaf edge smooth; leaves round to heart-shaped",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "bark",
+    "Bark rough, thick and fibrous, red-brown to grey-brown",
+    [
+     "Eucalyptus cinerea"
+    ]
+   ],
+   [
+    "bark",
+    "Bark smooth, grey or bronze, shed in long ribbons",
+    [
+     "Eucalyptus pulverulenta"
+    ]
+   ]
+  ],
+  "5": [
+   [
+    "shape",
+    "Adult leaves at most about 1.3 cm wide and 12 cm long",
+    "6"
+   ],
+   [
+    "shape",
+    "Adult leaves mostly wider than 1.3 cm, or much longer than 12 cm",
+    "7"
+   ]
+  ],
+  "6": [
+   [
+    "shape",
+    "Adult leaves only about 5 mm wide; bark smooth and white except at the base",
+    [
+     "Eucalyptus pulchella"
+    ]
+   ],
+   [
+    "shape",
+    "Adult leaves 5-13 mm wide; bark rough and fibrous up to the larger branches",
+    [
+     "Eucalyptus amygdalina"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "detail",
+    "Adult leaves dark green above, clearly paler below, with many side veins almost at right angles to the midrib; bark rough, red-brown",
+    "8"
+   ],
+   [
+    "detail",
+    "Adult leaves about the same colour on both sides",
+    "9"
+   ]
+  ],
+  "8": [
+   [
+    "fruit",
+    "Fruit a cylinder 10-18 mm long, its valves usually joined at the tips",
+    [
+     "Eucalyptus robusta"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit a cup 5-11 mm long, its valves sticking out separately",
+    [
+     "Eucalyptus resinifera"
+    ]
+   ]
+  ],
+  "9": [
+   [
+    "detail",
+    "Main side veins of adult leaves run almost parallel to the midrib",
+    [
+     "Eucalyptus pauciflora"
+    ]
+   ],
+   [
+    "detail",
+    "Side veins of adult leaves leave the midrib at a clear angle, or are hard to see",
+    "10"
+   ]
+  ],
+  "10": [
+   [
+    "shape",
+    "Adult leaves mostly under 10 cm long",
+    "11"
+   ],
+   [
+    "shape",
+    "Adult leaves mostly over 10 cm long",
+    "14"
+   ]
+  ],
+  "11": [
+   [
+    "edge",
+    "Leaf ends in a fine hooked point and smells of peppermint when crushed",
+    [
+     "Eucalyptus coccifera"
+    ]
+   ],
+   [
+    "edge",
+    "Leaf without a hooked point and without a smell of peppermint",
+    "12"
+   ]
+  ],
+  "12": [
+   [
+    "edge",
+    "Adult leaves dark shiny green, edge with faint rounded teeth; valves stick out of the fruit",
+    [
+     "Eucalyptus johnstonii"
+    ]
+   ],
+   [
+    "edge",
+    "Adult leaves with a smooth edge, often blue-grey; valves hidden inside the fruit",
+    "13"
+   ]
+  ],
+  "13": [
+   [
+    "fruit",
+    "Fruit like an urn with a narrowed neck, each on its own clear stalk",
+    [
+     "Eucalyptus urnigera"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit cylindrical, hardly narrowed at the mouth, almost stalkless",
+    [
+     "Eucalyptus gunnii"
+    ]
+   ]
+  ],
+  "14": [
+   [
+    "fruit",
+    "Fruits usually single, ribbed and warty, 1.5-3 cm wide; young leaves large, silver-blue, on winged square twigs",
+    [
+     "Eucalyptus globulus"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruits in groups of three or more, at most 1.9 cm wide, not warty",
+    "15"
+   ]
+  ],
+  "15": [
+   [
+    "flower",
+    "Buds large and mushroom-shaped, cap wider than the base; bark rough and grey up to the main branches",
+    [
+     "Eucalyptus gomphocephala"
+    ]
+   ],
+   [
+    "flower",
+    "Buds under 1.2 cm, not mushroom-shaped; bark smooth at least on the upper trunk",
+    "16"
+   ]
+  ],
+  "16": [
+   [
+    "fruit",
+    "Fruits 7 or more together",
+    "17"
+   ],
+   [
+    "fruit",
+    "Fruits usually in threes",
+    "18"
+   ]
+  ],
+  "17": [
+   [
+    "fruit",
+    "Fruit 5-9 mm, valves sticking far out above a raised rim; bark smooth",
+    [
+     "Eucalyptus camaldulensis"
+    ]
+   ],
+   [
+    "fruit",
+    "Fruit 8-15 mm, valves hidden or level with the rim; lower trunk rough and fibrous",
+    [
+     "Eucalyptus delegatensis"
+    ]
+   ]
+  ],
+  "18": [
+   [
+    "edge",
+    "Leaves with faint rounded teeth, leathery, dark shiny green; fruits wrinkled, stalkless",
+    [
+     "Eucalyptus johnstonii"
+    ]
+   ],
+   [
+    "edge",
+    "Leaves with a smooth edge, thin, long pointed; fruits smooth",
+    "19"
+   ]
+  ],
+  "19": [
+   [
+    "shape",
+    "Young leaves on low shoots narrow, lance-shaped",
+    [
+     "Eucalyptus viminalis"
+    ]
+   ],
+   [
+    "shape",
+    "Young leaves on low shoots round to oval",
+    [
+     "Eucalyptus dalrympleana"
+    ]
+   ]
+  ]
+ }
+}

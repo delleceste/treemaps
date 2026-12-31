@@ -1,0 +1,1016 @@
+{
+ "genus": "Acacia",
+ "note": "Wattles with undivided blades vary much in width: look at several branches, and for flowers or pods. Those blades are flattened leaf stalks; seedlings and cut shoots may still bear feathery leaves. A. retinodes was long mixed up with A. provincialis, so records under either name are unsure.",
+ "sources": [
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia dealbata",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~dealbata"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia melanoxylon",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~melanoxylon"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia longifolia",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~longifolia"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia saligna",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~saligna"
+  },
+  {
+   "name": "O'Leary 2007, Acacia retinodes and related species, J. Adelaide Bot. Gard. 21",
+   "url": "https://data.environment.sa.gov.au/Content/Publications/JABG21P095_OLeary.pdf"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia mearnsii",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~mearnsii"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia pycnantha",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~pycnantha"
+  },
+  {
+   "name": "VicFlora, Flora of Victoria: Acacia provincialis",
+   "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/70059a9d-a1fc-46b1-8339-0034360edf0c"
+  },
+  {
+   "name": "VicFlora, Flora of Victoria: Acacia cyclops",
+   "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/a8e3ac39-0320-48ff-a4a3-ab735047042f"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia baileyana",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~baileyana"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia verticillata subsp. verticillata",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=in&name=Acacia~verticillata+subsp.~verticillata"
+  },
+  {
+   "name": "VicFlora, Flora of Victoria: Acacia verticillata",
+   "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/4014dc41-ab27-44fa-aef9-d109934061b9"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia paradoxa",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~paradoxa"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia decurrens",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~decurrens"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia cultriformis",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~cultriformis"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia salicina",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~salicina"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia pravissima",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~pravissima"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Acacia longissima",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~longissima"
+  },
+  {
+   "name": "FloraBase, the Western Australian Flora: Acacia pulchella",
+   "url": "https://florabase.dbca.wa.gov.au/browse/profile/3502"
+  }
+ ],
+ "species": {
+  "Acacia dealbata": {
+   "shape": "Twice divided, feathery: 6-30 pairs of side branches 0.5-5.5 cm long, each with 10-68 pairs of tiny leaflets, 1-6 mm long",
+   "edge": "Leaflets smooth-edged, narrow, with a blunt tip, hairy mainly on the edges",
+   "stalk": "0.1-1.5 cm, hairy",
+   "detail": "Silvery to blue-grey. One round gland at each pair of side branches, none in between. Young twigs angled, with a whitish bloom",
+   "fruit": "Flat pod 2-11.5 cm long, 6-14 mm wide, hairless, often with a bluish bloom, little narrowed between the seeds",
+   "flower": "Bright yellow balls 4-7.5 mm, in large branched clusters; in Europe in late winter",
+   "bark": "Smooth, grey, grey-green or brown; dark and deeply furrowed when old",
+   "other": "Suckers from the roots and forms thickets",
+   "from": [
+    0
+   ]
+  },
+  "Acacia melanoxylon": {
+   "shape": "Undivided leathery blade, narrowly oval, straight or slightly sickle-shaped, 6-14 cm long, 7-30 mm wide",
+   "edge": "Smooth; blunt or pointed, with a tiny tip",
+   "stalk": "Only a wrinkled foot 2-4 mm long",
+   "detail": "3-5 or more strong lengthwise veins with a dense net of fine veins between them. Young shoots often still carry feathery leaves, some on top of a blade",
+   "fruit": "Pod strongly curved, twisted or coiled, 4-12 cm long, 5-8 mm wide; seed almost ringed by its orange to red stalk",
+   "flower": "Pale yellow to whitish balls 5-10 mm, 2-8 on a common stalk",
+   "bark": "Dark grey to black, deeply furrowed",
+   "other": "Straight trunk with a dense dark crown, up to 30 m",
+   "from": [
+    1
+   ]
+  },
+  "Acacia longifolia": {
+   "shape": "Undivided leathery blade, long and narrow to oblong, mostly straight, 4-20 cm long, 4-30 mm wide",
+   "edge": "Smooth; pointed or blunt, with a tiny tip",
+   "stalk": "Only a wrinkled foot 3-5 mm long",
+   "detail": "Several strong lengthwise veins; the finer ones between them run lengthwise too. One gland near the base",
+   "fruit": "Narrow pod 4-15 cm long, 2.5-6 mm wide, almost round when fresh, straight to strongly twisted, pinched between the seeds",
+   "flower": "Yellow finger-like spikes 2-4.5 cm long, one or two at the base of a blade, nearly stalkless",
+   "bark": "Smooth or finely cracked, greyish",
+   "other": "Broad bush or small tree to 8 m, common on dunes",
+   "from": [
+    2
+   ]
+  },
+  "Acacia saligna": {
+   "shape": "Undivided blade, long and narrow, widest beyond the middle, straight to sickle-shaped, 7-30 cm long, 4-20 mm wide (to 5 cm on young growth)",
+   "edge": "Smooth; almost pointed, with a tiny tip",
+   "stalk": "Only a short wrinkled foot",
+   "detail": "One strong central vein with fine side veins; one gland right at the base. Green to blue-grey. Twigs slightly zigzag, often with a bloom",
+   "fruit": "Flat pod 5-14 cm long, 4-6 mm wide, hairless, slightly narrowed between the seeds",
+   "flower": "Showy golden balls 9-12 mm on stalks 4-15 mm long, mostly 2-12 together; in spring",
+   "bark": "Smooth or finely cracked, brownish grey",
+   "other": "Bushy shrub or tree 2-8 m, often with drooping shoots",
+   "from": [
+    3
+   ]
+  },
+  "Acacia retinodes": {
+   "shape": "Undivided blade, narrow, widest beyond the middle, mostly slightly curved, 6-16 cm long, 3-12 mm wide",
+   "edge": "Smooth; drawn out into a usually hooked, soft tip",
+   "stalk": "Only a very short foot",
+   "detail": "One central vein, side veins hard to see. Blades crowded, 4-10 mm apart on the twig, green to grey-green, without bloom",
+   "fruit": "Flat pod up to 16 cm long, 8-11 mm wide, hairless; seed ringed by its red-brown stalk",
+   "flower": "Cream to pale yellow balls about 8 mm, only 18-30 flowers each, 5-10 balls on a common stalk; mainly in summer",
+   "bark": "Rough, dark brown to black",
+   "other": "Upright tree to 10 m that sends up some suckers",
+   "from": [
+    4
+   ]
+  },
+  "Acacia mearnsii": {
+   "shape": "Twice divided, feathery: 7-31 pairs of side branches 1.5-6 cm long, each with 16-78 pairs of tiny leaflets, 1.5-3.5 mm long",
+   "edge": "Leaflets smooth-edged, narrow, fringed with hairs",
+   "stalk": "0.5-2.5 cm, hairy",
+   "detail": "Green, not silvery. Glands at the pairs of side branches and also one or two between some or all of them. Twigs hairy, ridged",
+   "fruit": "Pod 3-12 cm long, 4.5-8 mm wide, with tiny flat hairs, sometimes clearly pinched between the seeds like beads",
+   "flower": "Pale yellow to cream balls 6-8 mm in branched clusters; spring, later than A. dealbata",
+   "bark": "Smooth, brown or greenish, becoming cracked and blackish",
+   "other": "Shrub or tree, mostly 3-10 m",
+   "from": [
+    5
+   ]
+  },
+  "Acacia pycnantha": {
+   "shape": "Undivided leathery blade, narrowly oval, usually curved like a sickle, 8-20 cm long, 5-35 mm wide",
+   "edge": "Smooth, with a rather clear rim; pointed or blunt",
+   "stalk": "Wrinkled foot 4-6 mm long, longer than in similar wattles",
+   "detail": "One strong central vein with feather-like side veins; base lopsided; one or two glands along the edge. Hairless",
+   "fruit": "Flat pod 5-14 cm long, 5-8 mm wide, hairless, straight or curved, hardly pinched between the seeds",
+   "flower": "Bright yellow, dense balls 6-10 mm, 40-80 flowers each, on stalks only 2-4 mm; 4-23 balls on a common stalk",
+   "bark": "Smooth or finely cracked, dark brown to greyish",
+   "other": "Shrub or small tree 3-8 m",
+   "from": [
+    6
+   ]
+  },
+  "Acacia provincialis": {
+   "shape": "Undivided blade, narrow, widest beyond the middle, mostly straight, 7-22 cm long, 3-15 mm wide",
+   "edge": "Smooth; gradually pointed, tip straight or only slightly hooked",
+   "stalk": "Only a very short foot",
+   "detail": "One central vein, side veins hard to see. Blades spaced 10-20 mm apart on the twig, usually grey-green to bluish; twigs often with a bloom",
+   "fruit": "Flat pod up to 16 cm long, 5-7 mm wide, hairless",
+   "flower": "Golden to pale yellow balls of 30-50 flowers; on and off through the year",
+   "bark": "Smooth, grey",
+   "other": "Slender to dense tree 6-8 m, does not sucker; first described from Provence",
+   "from": [
+    4,
+    7
+   ]
+  },
+  "Acacia cyclops": {
+   "shape": "Undivided thick leathery blade, oblong to oval, straight or curved, 4-9.5 cm long, 6-15 mm wide, pointing upwards",
+   "edge": "Smooth; blunt or pointed, with a tiny tip",
+   "stalk": null,
+   "detail": "3-4 widely spaced lengthwise veins with many fine ones; hairless",
+   "fruit": "Thick pod up to 15 cm long, 7-15 mm wide, twisted and long kept on the tree; shiny dark seed ringed twice by a fleshy orange to scarlet stalk",
+   "flower": "Golden balls 5-7 mm, usually two together; in summer",
+   "bark": null,
+   "other": "Dense bush or small tree 1-6 m, branched from the ground; on coasts",
+   "from": [
+    8
+   ]
+  },
+  "Acacia baileyana": {
+   "shape": "Twice divided, feathery but short: usually only 2-4 pairs of side branches, 1-3 cm long, each with 8-24 pairs of leaflets, 3-8 mm long",
+   "edge": "Leaflets smooth-edged, narrowly oblong, almost hairless",
+   "stalk": "None: the lowest pair of side branches sits at the twig",
+   "detail": "Ash-grey to blue; glands at the upper pairs of side branches only. Twigs usually with a bloom",
+   "fruit": "Flat leathery pod 3-10 cm long, 7.5-15 mm wide, usually with a bluish bloom, irregularly pinched between the seeds",
+   "flower": "Bright yellow balls 3.5-7 mm, 8-36 on each long common stalk; in winter",
+   "bark": "Smooth, grey or brown",
+   "other": "Small tree 3-10 m; a form with purple young leaves is planted",
+   "from": [
+    9
+   ]
+  },
+  "Acacia verticillata": {
+   "shape": "Stiff needles in rings or clusters around the twig, mostly 7-15 mm long, 0.5-1.5 mm wide; rarely up to 25 mm long and 5 mm wide",
+   "edge": "Smooth, ending in a sharp, pricking point",
+   "stalk": null,
+   "detail": "One clear central vein; needles hairless or thinly hairy. Twigs ridged, more or less hairy",
+   "fruit": "Flat pod 2-8 cm long, 3-5 mm wide, hardly pinched between the seeds",
+   "flower": "Cream to yellow, in short dense spikes or egg-shaped heads up to 2 cm long",
+   "bark": "Smooth, grey-brown",
+   "other": "Bushy to straggly shrub, usually to 3 m",
+   "from": [
+    10,
+    11
+   ]
+  },
+  "Acacia paradoxa": {
+   "shape": "Small undivided blade, lance-shaped to narrowly oval, 0.8-3 cm long, 2.5-7 mm wide",
+   "edge": "Often wavy; ends in a sharp or pricking tip",
+   "stalk": "Practically none",
+   "detail": "A pair of slender spines, mostly 5-15 mm, at the foot of the blade; clear central vein and thickened rim",
+   "fruit": "Straight pod 2-7 cm long, 3-5 mm wide, densely hairy",
+   "flower": "Yellow balls 5-10 mm, singly on thin stalks 6-20 mm long",
+   "bark": "Finely cracked, brownish grey",
+   "other": "Dense thorny shrub 1-4 m, once planted as a hedge",
+   "from": [
+    12
+   ]
+  },
+  "Acacia decurrens": {
+   "shape": "Twice divided, feathery and airy: 3-13 pairs of side branches 4-7 cm long, each with 15-45 pairs of thread-like leaflets, 5-15 mm long",
+   "edge": "Leaflets smooth-edged, only 0.4-0.8 mm wide, well apart from each other",
+   "stalk": "0.7-2.8 cm, continued down the twig as wings",
+   "detail": "Green, almost hairless. Twigs with clear winged ridges that run down from the leaf stalks; glands only at the pairs of side branches",
+   "fruit": "Flat pod 2-10.5 cm long, 5-8.5 mm wide, almost hairless, slightly pinched between some seeds",
+   "flower": "Yellow balls 4-7 mm in branched clusters; late winter to spring",
+   "bark": "Smooth to deeply furrowed, brown, dark grey or blackish",
+   "other": "Tall shrub or small tree, 3-10 m or more",
+   "from": [
+    13
+   ]
+  },
+  "Acacia cultriformis": {
+   "shape": "Small undivided blade, triangular like a knife tip: lower edge straight, upper edge angled or rounded; 1-3 cm long, 6-15 mm wide",
+   "edge": "Smooth; pointed, with a tiny tip",
+   "stalk": "Practically none",
+   "detail": "One strong central vein; a gland on the upper edge near the corner. Usually blue-grey, hairless; blades crowded",
+   "fruit": "Pod 3-10 cm long, 4-7.5 mm wide, often with a bluish bloom, little pinched",
+   "flower": "Bright yellow balls 3-7 mm, 2-25 on each common stalk",
+   "bark": null,
+   "other": "Shrub to 4 m with long arching branches",
+   "from": [
+    14
+   ]
+  },
+  "Acacia salicina": {
+   "shape": "Undivided hanging blade, long and narrow, straight or slightly curved, 5-16.5 cm long, 5-12 mm wide",
+   "edge": "Smooth, with 2-5 small glands spaced along it; tip blunt or nearly pointed",
+   "stalk": "Only a wrinkled foot 1-3 mm long",
+   "detail": "One strong central vein with feather-like side veins; hairless. Twigs hang down and bend in a zigzag",
+   "fruit": "Thick, almost woody pod 3-12 cm long, 7-13 mm wide; seed on a scarlet to orange folded stalk",
+   "flower": "Pale yellow to whitish balls 7-10 mm, 1-8 on a common stalk",
+   "bark": "Finely cracked, brownish",
+   "other": "Weeping shrub or tree, mostly 3-10 m, suckers freely",
+   "from": [
+    15
+   ]
+  },
+  "Acacia pravissima": {
+   "shape": "Tiny undivided blade, triangular with a broadly rounded upper edge, about as wide as long: 0.5-1.6 cm long, 4-13 mm wide",
+   "edge": "Smooth, with a short straight tip",
+   "stalk": "None",
+   "detail": "Two lengthwise veins, one stronger; one clear gland on the upper edge. Green to grey-green; blades crowded",
+   "fruit": null,
+   "flower": "Yellow balls, several on each common stalk; in spring",
+   "bark": "Smooth or finely cracked, grey",
+   "other": "Shrub or small tree 1-8 m, with arching or hanging branch tips",
+   "from": [
+    16
+   ]
+  },
+  "Acacia longissima": {
+   "shape": "Undivided grass-like blade, straight, usually 10-20 cm long and only 1-6 mm wide",
+   "edge": "Smooth; pointed",
+   "stalk": "Only a foot 1-2 mm long",
+   "detail": "One strong central vein, finer lengthwise ones beside it; no glands",
+   "fruit": "Narrow, almost round pod 6.5-14 cm long, 2-4 mm wide, hardly pinched between the seeds",
+   "flower": "Pale yellow to whitish loose spikes 2-5 cm long, one or two at the base of a blade",
+   "bark": "Smooth, grey",
+   "other": "Shrub or small tree 2-6 m",
+   "from": [
+    17
+   ]
+  },
+  "Acacia pulchella": {
+   "shape": "Twice divided but tiny: a single pair of short side branches, each with a few pairs of small leaflets",
+   "edge": "Leaflets smooth-edged, oblong, blunt",
+   "stalk": null,
+   "detail": "Usually one or two slender spines where the leaf meets the twig",
+   "fruit": null,
+   "flower": "Golden balls, each on its own thin stalk",
+   "bark": null,
+   "other": "Shrub, 0.3-3 m, not a tree",
+   "from": [
+    18
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Acacia dealbata",
+   "b": "Acacia mearnsii",
+   "differences": [
+    [
+     "detail",
+     "silvery to blue-grey; one gland at each pair of side branches, none between",
+     "green; extra glands between the pairs of side branches"
+    ],
+    [
+     "fruit",
+     "pod hairless, bluish bloom, 6-14 mm wide",
+     "pod finely hairy, 4.5-8 mm wide, often pinched like beads"
+    ],
+    [
+     "flower",
+     "bright yellow, late winter",
+     "pale yellow to cream, later in spring"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia dealbata",
+   "b": "Acacia decurrens",
+   "differences": [
+    [
+     "shape",
+     "leaflets crowded, 1-6 mm long",
+     "leaflets thread-like, well apart, 5-15 mm long"
+    ],
+    [
+     "stalk",
+     "under 1.5 cm, hairy, no wings",
+     "up to 2.8 cm, running down the twig as wings"
+    ],
+    [
+     "detail",
+     "silvery blue-grey, twigs hairy",
+     "green, almost hairless"
+    ],
+    [
+     "fruit",
+     "pod 6-14 mm wide, with a bluish bloom",
+     "pod 5-8.5 mm wide, no bloom"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia dealbata",
+   "b": "Acacia baileyana",
+   "differences": [
+    [
+     "shape",
+     "6-30 pairs of side branches",
+     "usually only 2-4 pairs of side branches"
+    ],
+    [
+     "stalk",
+     "short but present, hairy",
+     "none: the lowest side branches sit at the twig"
+    ],
+    [
+     "flower",
+     "balls in branched clusters",
+     "balls along long, mostly unbranched stalks"
+    ],
+    [
+     "habit",
+     "tree, can reach 30 m",
+     "small tree, 3-10 m"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia mearnsii",
+   "b": "Acacia decurrens",
+   "differences": [
+    [
+     "shape",
+     "leaflets crowded, only 1.5-3.5 mm long",
+     "leaflets thread-like, well apart, 5-15 mm long"
+    ],
+    [
+     "stalk",
+     "hairy, without wings",
+     "almost hairless, running down the twig as wings"
+    ],
+    [
+     "detail",
+     "extra glands between the pairs of side branches",
+     "glands only at the pairs of side branches"
+    ],
+    [
+     "fruit",
+     "pod finely hairy",
+     "pod almost hairless"
+    ],
+    [
+     "flower",
+     "pale yellow to cream",
+     "bright yellow"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia melanoxylon",
+   "b": "Acacia longifolia",
+   "differences": [
+    [
+     "shape",
+     "6-14 cm, often slightly sickle-shaped",
+     "up to 20 cm, mostly straight"
+    ],
+    [
+     "detail",
+     "dense net of fine veins between the main ones; some feathery leaves on young shoots",
+     "fine veins between the main ones run lengthwise too"
+    ],
+    [
+     "fruit",
+     "pod 5-8 mm wide, curved or coiled; seed ringed by an orange-red stalk",
+     "pod 2.5-6 mm wide, pinched between the seeds"
+    ],
+    [
+     "flower",
+     "pale balls on a branched stalk",
+     "yellow finger-like spikes"
+    ],
+    [
+     "bark",
+     "dark, deeply furrowed",
+     "greyish, smooth or finely cracked"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia saligna",
+   "b": "Acacia pycnantha",
+   "differences": [
+    [
+     "shape",
+     "long and narrow, up to 30 cm, thin or fleshy",
+     "shorter, at most 20 cm, broader and leathery, clearly sickle-shaped"
+    ],
+    [
+     "stalk",
+     "short wrinkled foot",
+     "longer foot, 4-6 mm"
+    ],
+    [
+     "fruit",
+     "pod 4-6 mm wide, slightly narrowed between the seeds",
+     "pod 5-8 mm wide, almost straight-sided"
+    ],
+    [
+     "flower",
+     "balls 9-12 mm on stalks 4-15 mm long",
+     "balls 6-10 mm on stout stalks only 2-4 mm long"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia saligna",
+   "b": "Acacia provincialis",
+   "differences": [
+    [
+     "shape",
+     "up to 30 cm long, often 1-2 cm wide",
+     "up to 22 cm long, at most 1.5 cm wide"
+    ],
+    [
+     "detail",
+     "fine side veins visible; gland right at the base",
+     "side veins hard to see; gland often a little above the base"
+    ],
+    [
+     "flower",
+     "golden balls 9-12 mm, on stalks 4-15 mm, in spring",
+     "smaller balls on stalks 3-7 mm, on and off through the year"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia saligna",
+   "b": "Acacia retinodes",
+   "differences": [
+    [
+     "shape",
+     "up to 30 cm long, often 1-2 cm wide",
+     "at most 16 cm long, usually under 1.2 cm wide"
+    ],
+    [
+     "edge",
+     "tip straight",
+     "tip usually hooked"
+    ],
+    [
+     "detail",
+     "fine side veins visible",
+     "side veins hard to see"
+    ],
+    [
+     "fruit",
+     "pod 4-6 mm wide",
+     "pod 8-11 mm wide"
+    ],
+    [
+     "flower",
+     "golden balls 9-12 mm",
+     "cream to pale yellow balls about 8 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia retinodes",
+   "b": "Acacia provincialis",
+   "differences": [
+    [
+     "shape",
+     "6-16 cm, usually slightly curved",
+     "7-22 cm, usually straight"
+    ],
+    [
+     "edge",
+     "tip usually hooked",
+     "tip straight or slightly hooked"
+    ],
+    [
+     "detail",
+     "blades crowded, 4-10 mm apart, without bloom",
+     "blades 10-20 mm apart, often with a bloom"
+    ],
+    [
+     "fruit",
+     "pod 8-11 mm wide",
+     "pod 5-7 mm wide"
+    ],
+    [
+     "flower",
+     "cream to pale yellow, 18-30 flowers a ball",
+     "golden to pale yellow, 30-50 flowers a ball"
+    ],
+    [
+     "bark",
+     "rough, dark brown to black",
+     "smooth, grey"
+    ],
+    [
+     "habit",
+     "sends up suckers",
+     "no suckers"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia longifolia",
+   "b": "Acacia cyclops",
+   "differences": [
+    [
+     "shape",
+     "up to 20 cm long",
+     "4-9.5 cm long, thick"
+    ],
+    [
+     "fruit",
+     "pod 2.5-6 mm wide",
+     "pod 7-15 mm wide, thick, stays on; seeds ringed by orange to scarlet"
+    ],
+    [
+     "flower",
+     "finger-like spikes",
+     "small balls, usually in twos"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia melanoxylon",
+   "b": "Acacia cyclops",
+   "differences": [
+    [
+     "shape",
+     "6-14 cm long, narrowed at both ends",
+     "4-9.5 cm long, thick, oblong to oval"
+    ],
+    [
+     "detail",
+     "dense net of fine veins between the main ones",
+     "3-4 widely spaced veins, no dense net"
+    ],
+    [
+     "fruit",
+     "thin pod 5-8 mm wide",
+     "thick pod 7-15 mm wide"
+    ],
+    [
+     "flower",
+     "pale balls, 2-8 on a common stalk, in spring",
+     "golden balls, usually in twos, in summer"
+    ],
+    [
+     "habit",
+     "upright tree",
+     "bush branched from the ground"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia melanoxylon",
+   "b": "Acacia retinodes",
+   "differences": [
+    [
+     "shape",
+     "up to 3 cm wide",
+     "usually under 1.2 cm wide"
+    ],
+    [
+     "edge",
+     "tip straight",
+     "tip usually hooked"
+    ],
+    [
+     "detail",
+     "3-5 lengthwise veins with a net between",
+     "a single central vein"
+    ],
+    [
+     "fruit",
+     "pod curved, twisted or coiled",
+     "pod long and flat"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia longifolia",
+   "b": "Acacia longissima",
+   "differences": [
+    [
+     "shape",
+     "4-30 mm wide",
+     "grass-like, only 1-6 mm wide"
+    ],
+    [
+     "detail",
+     "several equally strong lengthwise veins",
+     "one strong central vein"
+    ],
+    [
+     "flower",
+     "dense yellow spikes, nearly stalkless",
+     "loose, pale spikes on stalks 3-10 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia saligna",
+   "b": "Acacia salicina",
+   "differences": [
+    [
+     "edge",
+     "one gland, at the base",
+     "2-5 small glands spaced along the edge"
+    ],
+    [
+     "fruit",
+     "thin pod 4-6 mm wide",
+     "thick, almost woody pod 7-13 mm wide; seed on a scarlet stalk"
+    ],
+    [
+     "flower",
+     "golden balls 9-12 mm",
+     "pale yellow to whitish balls 7-10 mm"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia cultriformis",
+   "b": "Acacia pravissima",
+   "differences": [
+    [
+     "shape",
+     "1-3 cm long, longer than wide, usually blue-grey",
+     "0.5-1.6 cm long, about as wide as long, green to grey-green"
+    ],
+    [
+     "detail",
+     "one main vein",
+     "two lengthwise veins, one stronger"
+    ],
+    [
+     "habit",
+     "shrub to 4 m",
+     "shrub or tree to 8 m with hanging tips"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia paradoxa",
+   "b": "Acacia verticillata",
+   "differences": [
+    [
+     "shape",
+     "flat blade, 2.5-7 mm wide, set singly",
+     "needles 0.5-1.5 mm wide, in rings or clusters"
+    ],
+    [
+     "edge",
+     "often wavy",
+     "straight"
+    ],
+    [
+     "detail",
+     "a pair of spines at the foot of each blade",
+     "no spines, but the needle tips prick"
+    ],
+    [
+     "flower",
+     "balls, singly on thin stalks",
+     "short spikes"
+    ]
+   ]
+  },
+  {
+   "a": "Acacia saligna",
+   "b": "Eucalyptus camaldulensis",
+   "differences": [
+    [
+     "stalk",
+     "practically none, only a wrinkled foot",
+     "clear thin stalk"
+    ],
+    [
+     "detail",
+     "no scent when crushed; one gland at the base",
+     "smells of eucalyptus when crushed"
+    ],
+    [
+     "fruit",
+     "flat pod 5-14 cm long",
+     "small woody cups with valves sticking out"
+    ],
+    [
+     "flower",
+     "golden balls",
+     "white, brush-like, in small umbels"
+    ],
+    [
+     "bark",
+     "brownish grey, smooth or finely cracked",
+     "white and grey, peeling in flakes"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves feathery, divided into many small leaflets",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaves not divided: flat blades or stiff needles (feathery ones at most on young shoots)",
+    "6"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Each leaf has a single pair of short side branches; usually spines on the twigs; low shrub",
+    [
+     "Acacia pulchella"
+    ]
+   ],
+   [
+    "shape",
+    "Each leaf has several pairs of side branches; no spines",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "stalk",
+    "Leaf without a stalk: its lowest side branches sit at the twig; usually only 2-4 pairs of them; ash-grey to blue",
+    [
+     "Acacia baileyana"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaf with a bare stalk below the first side branches; usually more than 5 pairs of them",
+    "4"
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Leaflets thread-like, 5-15 mm long, well apart from each other; twigs with winged ridges",
+    [
+     "Acacia decurrens"
+    ]
+   ],
+   [
+    "shape",
+    "Leaflets at most 6 mm long, crowded; twigs hairy, ridged but not winged",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Leaves silvery to blue-grey; along the leaf axis one gland at each pair of side branches, none between; pods hairless",
+    [
+     "Acacia dealbata"
+    ]
+   ],
+   [
+    "detail",
+    "Leaves green; along the leaf axis extra glands between the pairs of side branches; pods finely hairy",
+    [
+     "Acacia mearnsii"
+    ]
+   ]
+  ],
+  "6": [
+   [
+    "shape",
+    "Blade small and triangular, with one straight edge and one angled or rounded edge, at most 3 cm long",
+    "7"
+   ],
+   [
+    "shape",
+    "Blade long and narrow, oval, or needle-like, not triangular",
+    "8"
+   ]
+  ],
+  "7": [
+   [
+    "detail",
+    "One main vein; blade clearly longer than wide, 1-3 cm, usually blue-grey",
+    [
+     "Acacia cultriformis"
+    ]
+   ],
+   [
+    "detail",
+    "Two lengthwise veins; blade about as wide as long, at most 1.6 cm, green to grey-green",
+    [
+     "Acacia pravissima"
+    ]
+   ]
+  ],
+  "8": [
+   [
+    "edge",
+    "Blade or needle at most 3 cm long, with a sharp, usually pricking tip",
+    "9"
+   ],
+   [
+    "edge",
+    "Blade usually well over 4 cm long, tip not pricking",
+    "10"
+   ]
+  ],
+  "9": [
+   [
+    "shape",
+    "Needles about 1 mm wide, in rings or clusters around the twig; no spines at their foot",
+    [
+     "Acacia verticillata"
+    ]
+   ],
+   [
+    "shape",
+    "Flat blades 2.5-7 mm wide, set singly, usually with a pair of spines at the foot",
+    [
+     "Acacia paradoxa"
+    ]
+   ]
+  ],
+  "10": [
+   [
+    "detail",
+    "Several equally strong veins run along the blade",
+    "11"
+   ],
+   [
+    "detail",
+    "One strong central vein",
+    "13"
+   ]
+  ],
+  "11": [
+   [
+    "detail",
+    "Held against the light: a dense net of fine veins between the main ones; bark dark and furrowed; flowers in pale balls",
+    [
+     "Acacia melanoxylon"
+    ]
+   ],
+   [
+    "detail",
+    "Held against the light: no dense net, the finer veins run mostly lengthwise",
+    "12"
+   ]
+  ],
+  "12": [
+   [
+    "fruit",
+    "Pod 2.5-6 mm wide; flowers in finger-like yellow spikes",
+    [
+     "Acacia longifolia"
+    ]
+   ],
+   [
+    "fruit",
+    "Pod thick, 7-15 mm wide, twisted, seeds ringed by orange to scarlet; flowers in small golden balls",
+    [
+     "Acacia cyclops"
+    ]
+   ]
+  ],
+  "13": [
+   [
+    "flower",
+    "Flowers in pale, loose, finger-like spikes; blade grass-like, 1-6 mm wide",
+    [
+     "Acacia longissima"
+    ]
+   ],
+   [
+    "flower",
+    "Flowers in balls; blade usually wider",
+    "14"
+   ]
+  ],
+  "14": [
+   [
+    "edge",
+    "2-5 small glands spaced along one edge of the blade; twigs hang in a zigzag; seed on a scarlet stalk",
+    [
+     "Acacia salicina"
+    ]
+   ],
+   [
+    "edge",
+    "Only one or two glands, in the lower part of the blade",
+    "15"
+   ]
+  ],
+  "15": [
+   [
+    "stalk",
+    "Wrinkled foot of the blade 4-6 mm long; blade leathery, sickle-shaped, often 1-3 cm wide; flower balls on stout stalks 2-4 mm long",
+    [
+     "Acacia pycnantha"
+    ]
+   ],
+   [
+    "stalk",
+    "Wrinkled foot shorter than 4 mm; blade straight or slightly curved; flower balls on thin stalks mostly over 3 mm long",
+    "16"
+   ]
+  ],
+  "16": [
+   [
+    "flower",
+    "Flower balls golden, 9-12 mm across, all in spring; blade up to 30 cm long, with one gland right at its base",
+    [
+     "Acacia saligna"
+    ]
+   ],
+   [
+    "flower",
+    "Flower balls about 8 mm, cream to yellow, in summer or on and off through the year; blade usually under 1.5 cm wide",
+    "17"
+   ]
+  ],
+  "17": [
+   [
+    "detail",
+    "Blades crowded, 4-10 mm apart on the twig, tip usually hooked; bark rough and dark",
+    [
+     "Acacia retinodes"
+    ]
+   ],
+   [
+    "detail",
+    "Blades 10-20 mm apart on the twig, tip mostly straight; bark smooth and grey",
+    [
+     "Acacia provincialis"
+    ]
+   ]
+  ]
+ }
+}

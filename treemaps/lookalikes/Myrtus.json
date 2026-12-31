@@ -1,0 +1,109 @@
+{
+ "genus": "Myrtus",
+ "sources": [
+  {
+   "name": "University of Valencia, FILMED: Myrtus communis",
+   "url": "https://www.uv.es/filmed/spp/myrtusengl.htm"
+  }
+ ],
+ "species": {
+  "Myrtus communis": {
+   "shape": "Simple, in opposite pairs, oval to lance-shaped, usually 2-3 cm long; a form with much smaller, crowded leaves is common in gardens",
+   "edge": "Smooth, tip pointed",
+   "stalk": "None or almost none",
+   "detail": "Glossy, stiff, evergreen; spicy, pleasant scent when crushed, with tiny see-through dots against the light",
+   "fruit": "Blue-black berry, rarely white, up to 12-15 mm long, with many small seeds and the remains of the flower at its tip",
+   "flower": "White, scented, 5 petals and a brush of many stamens, mostly singly on thin stalks; April to August",
+   "bark": null,
+   "other": "Densely branched shrub, up to 4-5 m, in the evergreen scrub of the Mediterranean",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Myrtus communis",
+   "b": "Luma apiculata",
+   "differences": [
+    [
+     "shape",
+     "longer than wide, oval to lance-shaped, clearly pointed",
+     "broader, oval to almost round, ending in an abrupt sharp tip about 1 mm long"
+    ],
+    [
+     "fruit",
+     "longish to round, blue-black",
+     "round, purple-black"
+    ],
+    [
+     "flower",
+     "5 petals",
+     "4 petals"
+    ],
+    [
+     "bark",
+     "brownish, not showy",
+     "smooth, orange-brown, peeling to leave cream patches"
+    ]
+   ]
+  },
+  {
+   "a": "Myrtus communis",
+   "b": "Phillyrea angustifolia",
+   "differences": [
+    [
+     "shape",
+     "oval to lance-shaped, usually 2-3 cm",
+     "narrow, usually longer"
+    ],
+    [
+     "stalk",
+     "none or almost none",
+     "short but clear"
+    ],
+    [
+     "detail",
+     "strongly scented when crushed; see-through dots",
+     "no scent, no see-through dots"
+    ],
+    [
+     "fruit",
+     "berry with many seeds and a small crown at the tip",
+     "small stone fruit with one stone, no crown"
+    ],
+    [
+     "flower",
+     "large, white, with many stamens",
+     "tiny, greenish white, in tight clusters"
+    ]
+   ]
+  },
+  {
+   "a": "Myrtus communis",
+   "b": "Buxus sempervirens",
+   "differences": [
+    [
+     "edge",
+     "tip pointed",
+     "tip rounded or notched"
+    ],
+    [
+     "detail",
+     "spicy scent when crushed",
+     "no spicy scent; often rather unpleasant smell"
+    ],
+    [
+     "fruit",
+     "blue-black berry",
+     "small dry capsule with three double horns"
+    ],
+    [
+     "flower",
+     "white, showy, with many stamens",
+     "tiny, yellowish, in tight clusters"
+    ]
+   ]
+  }
+ ]
+}

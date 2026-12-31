@@ -1,0 +1,296 @@
+{
+ "genus": "Melaleuca",
+ "note": "Bottlebrushes: M. citrina was long called Callistemon citrinus. Garden plants of the red ones are often hybrids and may not fit any description.",
+ "sources": [
+  {
+   "name": "PlantNET, New South Wales Flora Online: Callistemon citrinus",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Callistemon~citrinus"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Melaleuca armillaris",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Melaleuca~armillaris"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Melaleuca hypericifolia",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Melaleuca~hypericifolia"
+  },
+  {
+   "name": "VicFlora, Flora of Victoria: Melaleuca decussata",
+   "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/80cd348a-4bd8-47a9-81cb-9fac4fe16fb3"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Melaleuca ericifolia",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Melaleuca~ericifolia"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Melaleuca linariifolia",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Melaleuca~linariifolia"
+  }
+ ],
+ "species": {
+  "Melaleuca citrina": {
+   "shape": "Simple, stiff, narrowly oval, widest beyond the middle, 3-7 cm long, 5-8 mm wide, set singly",
+   "edge": "Smooth; usually a short sharp tip",
+   "stalk": "Practically none, the base just narrows",
+   "detail": "Veins visible on both sides; lemony scent when crushed",
+   "fruit": "Woody capsules, flattened round, 4-7 mm across, tight around the twig",
+   "flower": "Bright red bottlebrushes 6-10 cm long, 4-7 cm wide, with dark stamen tips",
+   "bark": null,
+   "other": "Stiff upright shrub, usually 1-3 m. The weeping red bottlebrush of streets is another species, Melaleuca viminalis",
+   "from": [
+    0
+   ]
+  },
+  "Melaleuca armillaris": {
+   "shape": "Simple, needle-like, 12-25 mm long, about 1 mm wide, set singly",
+   "edge": "Smooth; sharp tip curved back like a hook",
+   "stalk": "1-2 mm",
+   "detail": "Hairless, soft to the touch",
+   "fruit": "Woody, shortly cylindrical, 3-5 mm across, along the older twigs",
+   "flower": "White, rarely pink, dense spikes 3-7 cm long",
+   "bark": "Hard or corky",
+   "other": "Shrub to 5 m",
+   "from": [
+    1
+   ]
+  },
+  "Melaleuca hypericifolia": {
+   "shape": "Simple, in opposite pairs, lance-shaped to oblong, 10-40 mm long, 4-10 mm wide",
+   "edge": "Smooth; tip blunt or pointed",
+   "stalk": "About 1 mm",
+   "detail": "Hairless; the leaves recall a St John's wort",
+   "fruit": "Woody, broadly egg-shaped, up to 10 mm across, crowned by the upright remains of the flower",
+   "flower": "Red, dense spikes 3-5 cm long",
+   "bark": "Corky to slightly papery",
+   "other": "Shrub to 6 m",
+   "from": [
+    2
+   ]
+  },
+  "Melaleuca decussata": {
+   "shape": "Simple, tiny, narrow, 4-14 mm long, 1-3 mm wide, in opposite pairs, each pair crossed over the next",
+   "edge": "Smooth",
+   "stalk": "None or almost none",
+   "detail": "Four neat rows along the twig; hollow above, clearly dotted with glands below",
+   "fruit": "Woody, about 4 mm across, in time sunk into the swollen twig",
+   "flower": "Pink to purple, spikes up to 2.5 cm long",
+   "bark": null,
+   "other": "Shrub, 0.7-2 m, rarely 3 m",
+   "from": [
+    3
+   ]
+  },
+  "Melaleuca ericifolia": {
+   "shape": "Simple, needle-like, mostly 7-15 mm long, about 1 mm wide, scattered or in rings of three",
+   "edge": "Smooth; tip pointed, straight",
+   "stalk": "At most 1 mm",
+   "detail": "Hairless, heather-like",
+   "fruit": "Woody, cylindrical, 2.5-4 mm across",
+   "flower": "White, dense spikes only 0.7-1.7 cm long",
+   "bark": "Corky",
+   "other": "Shrub or small tree to 8 m",
+   "from": [
+    4
+   ]
+  },
+  "Melaleuca linariifolia": {
+   "shape": "Simple, narrow, 20-45 mm long, 2-3.5 mm wide, in opposite pairs",
+   "edge": "Smooth; tip pointed",
+   "stalk": "About 1 mm",
+   "detail": "Hairless",
+   "fruit": "Woody, cylindrical to almost round, 3-4 mm across",
+   "flower": "White, feathery spikes up to 4 cm long, like fallen snow on the tree",
+   "bark": "Papery, pale, peeling in many layers",
+   "other": "Shrub or small tree to 10 m",
+   "from": [
+    5
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Melaleuca citrina",
+   "b": "Melaleuca hypericifolia",
+   "differences": [
+    [
+     "shape",
+     "3-7 cm long, set singly",
+     "1-4 cm long, in opposite pairs"
+    ],
+    [
+     "fruit",
+     "4-7 mm across",
+     "up to 10 mm across, crowned by upright flower remains"
+    ],
+    [
+     "flower",
+     "brushes 6-10 cm long",
+     "brushes 3-5 cm long"
+    ]
+   ]
+  },
+  {
+   "a": "Melaleuca armillaris",
+   "b": "Melaleuca ericifolia",
+   "differences": [
+    [
+     "shape",
+     "12-25 mm long",
+     "mostly 7-15 mm long, some in rings of three"
+    ],
+    [
+     "edge",
+     "tip curved back like a hook",
+     "tip straight"
+    ],
+    [
+     "flower",
+     "spikes 3-7 cm long",
+     "spikes under 2 cm long"
+    ]
+   ]
+  },
+  {
+   "a": "Melaleuca armillaris",
+   "b": "Melaleuca linariifolia",
+   "differences": [
+    [
+     "shape",
+     "needle-like, about 1 mm wide, set singly",
+     "flat, 2-3.5 mm wide, in opposite pairs"
+    ],
+    [
+     "edge",
+     "tip curved back like a hook",
+     "tip straight"
+    ],
+    [
+     "bark",
+     "hard or corky",
+     "papery, peeling"
+    ]
+   ]
+  },
+  {
+   "a": "Melaleuca decussata",
+   "b": "Melaleuca hypericifolia",
+   "differences": [
+    [
+     "shape",
+     "4-14 mm long, 1-3 mm wide",
+     "10-40 mm long, 4-10 mm wide"
+    ],
+    [
+     "fruit",
+     "about 4 mm, sunk into the twig",
+     "up to 10 mm, not sunk"
+    ],
+    [
+     "flower",
+     "pink to purple, up to 2.5 cm long",
+     "red, 3-5 cm long"
+    ]
+   ]
+  },
+  {
+   "a": "Melaleuca ericifolia",
+   "b": "Erica arborea",
+   "differences": [
+    [
+     "shape",
+     "mostly 7-15 mm long, scattered or in threes",
+     "under 1 cm long, in rings of three or four"
+    ],
+    [
+     "fruit",
+     "woody, stays on the twig",
+     "tiny dry capsule"
+    ],
+    [
+     "flower",
+     "brush-like spikes of stamens",
+     "small white bells in large clusters"
+    ],
+    [
+     "bark",
+     "corky",
+     "reddish brown, thin"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaves set singly, scattered or in rings of three",
+    "2"
+   ],
+   [
+    "shape",
+    "Leaves in opposite pairs",
+    "4"
+   ]
+  ],
+  "2": [
+   [
+    "shape",
+    "Leaves flat and stiff, 5-8 mm wide, 3-7 cm long; flowers red",
+    [
+     "Melaleuca citrina"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves needle-like, about 1 mm wide; flowers white or pink",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "edge",
+    "Leaf tip curved back like a hook; leaves 12-25 mm long; flower spikes 3-7 cm long",
+    [
+     "Melaleuca armillaris"
+    ]
+   ],
+   [
+    "edge",
+    "Leaf tip straight; leaves mostly 7-15 mm long; flower spikes under 2 cm long",
+    [
+     "Melaleuca ericifolia"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "Leaves at most 1.5 cm long and 3 mm wide, in four neat rows; flowers pink to purple",
+    [
+     "Melaleuca decussata"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves mostly 2-4 cm long, or wider than 4 mm; flowers red or white",
+    "5"
+   ]
+  ],
+  "5": [
+   [
+    "shape",
+    "Leaves 4-10 mm wide; flowers red",
+    [
+     "Melaleuca hypericifolia"
+    ]
+   ],
+   [
+    "shape",
+    "Leaves 2-3.5 mm wide; flowers white; bark papery",
+    [
+     "Melaleuca linariifolia"
+    ]
+   ]
+  ]
+ }
+}

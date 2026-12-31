@@ -1,0 +1,172 @@
+{
+ "genus": "Casuarina",
+ "note": "Not a pine: what look like needles are green jointed twigs. Pull one apart at a joint and count, with a hand lens, the tiny teeth ringing it: they are the leaves.",
+ "sources": [
+  {
+   "name": "PlantNET, New South Wales Flora Online: Casuarina cunninghamiana",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Casuarina~cunninghamiana"
+  },
+  {
+   "name": "PlantNET, New South Wales Flora Online: Casuarina equisetifolia",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Casuarina~equisetifolia"
+  }
+ ],
+ "species": {
+  "Casuarina cunninghamiana": {
+   "shape": "No visible leaves: thin green jointed twigs that look like needles, 0.4-0.6 mm thick, joints 6-9 mm apart",
+   "edge": "At each joint a ring of 6-10 tiny upright teeth, which are the leaves",
+   "stalk": null,
+   "detail": "Twigs mostly hairless, hanging on strong trees",
+   "fruit": "Small woody cone, 7-14 mm long, 4-6 mm wide, on a stalk 2-9 mm long",
+   "flower": "Male and female on different trees; male spikes 0.4-4 cm long at the twig tips",
+   "bark": "Grey-brown, finely cracked and scaly",
+   "other": "Tall tree, usually 15-35 m",
+   "from": [
+    0
+   ]
+  },
+  "Casuarina equisetifolia": {
+   "shape": "No visible leaves: thin green jointed twigs that look like needles, up to 30 cm long, 0.5-1 mm thick, joints 5-13 mm apart",
+   "edge": "At each joint a ring of usually 7-8 tiny upright teeth, which are the leaves",
+   "stalk": null,
+   "detail": "Twigs hang down; their fine furrows are usually densely hairy",
+   "fruit": "Woody cone 10-24 mm long, 9-13 mm wide, on a stalk 3-13 mm long",
+   "flower": "Male and female on the same tree; male spikes 0.7-4 cm long",
+   "bark": "Scaly, grey-brown to black",
+   "other": "Tree 6-35 m, often planted by the sea",
+   "from": [
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Casuarina cunninghamiana",
+   "b": "Casuarina equisetifolia",
+   "differences": [
+    [
+     "shape",
+     "twigs 0.4-0.6 mm thick",
+     "twigs 0.5-1 mm thick"
+    ],
+    [
+     "detail",
+     "twigs mostly hairless",
+     "furrows of the twigs usually densely hairy"
+    ],
+    [
+     "fruit",
+     "cone 7-14 mm long, only 4-6 mm wide",
+     "cone 10-24 mm long, 9-13 mm wide"
+    ],
+    [
+     "flower",
+     "male and female on different trees",
+     "male and female on the same tree"
+    ]
+   ]
+  },
+  {
+   "a": "Casuarina cunninghamiana",
+   "b": "Allocasuarina verticillata",
+   "differences": [
+    [
+     "shape",
+     "joints 6-9 mm apart, twigs very thin",
+     "joints 15-40 mm apart, twigs 0.7-1.5 mm thick"
+    ],
+    [
+     "edge",
+     "6-10 teeth at each joint",
+     "9-13 teeth at each joint"
+    ],
+    [
+     "fruit",
+     "cone 7-14 mm long",
+     "cone 20-50 mm long"
+    ],
+    [
+     "habit",
+     "tall tree, 15-35 m",
+     "small round-headed tree, 4-10 m"
+    ]
+   ]
+  },
+  {
+   "a": "Casuarina equisetifolia",
+   "b": "Allocasuarina verticillata",
+   "differences": [
+    [
+     "shape",
+     "joints 5-13 mm apart",
+     "joints 15-40 mm apart"
+    ],
+    [
+     "edge",
+     "usually 7-8 teeth at each joint",
+     "9-13 teeth at each joint"
+    ],
+    [
+     "fruit",
+     "cone 9-13 mm wide, on a stalk",
+     "cone 17-30 mm wide, stalkless or nearly so"
+    ]
+   ]
+  },
+  {
+   "a": "Casuarina cunninghamiana",
+   "b": "Allocasuarina torulosa",
+   "differences": [
+    [
+     "edge",
+     "6-10 teeth at each joint",
+     "4-5 teeth at each joint"
+    ],
+    [
+     "fruit",
+     "cone 4-6 mm wide, smooth-looking",
+     "cone 12-25 mm wide, warty, on a stalk 8-30 mm long"
+    ],
+    [
+     "bark",
+     "grey-brown, finely cracked",
+     "thick and corky"
+    ]
+   ]
+  },
+  {
+   "a": "Casuarina equisetifolia",
+   "b": "Pinus halepensis",
+   "differences": [
+    [
+     "shape",
+     "green twigs with a joint every 5-13 mm; they pull apart at the joints",
+     "true needles in twos, without joints"
+    ],
+    [
+     "fruit",
+     "cone under 2.5 cm",
+     "cone 5 cm or longer"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "detail",
+    "Fine furrows of the green twigs usually densely hairy; twigs 0.5-1 mm thick; cone 9-13 mm wide",
+    [
+     "Casuarina equisetifolia"
+    ]
+   ],
+   [
+    "detail",
+    "Green twigs mostly hairless, 0.4-0.6 mm thick; cone only 4-6 mm wide",
+    [
+     "Casuarina cunninghamiana"
+    ]
+   ]
+  ]
+ }
+}

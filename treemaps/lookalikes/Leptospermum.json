@@ -1,0 +1,47 @@
+{
+ "genus": "Leptospermum",
+ "sources": [
+  {
+   "name": "PlantNET, New South Wales Flora Online: Leptospermum lanigerum",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Leptospermum~lanigerum"
+  }
+ ],
+ "species": {
+  "Leptospermum lanigerum": {
+   "shape": "Simple, tiny, oblong, widest near the tip, 3-15 mm long, mostly 2-4 mm wide; usually curved back",
+   "edge": "Smooth, with a blunt tip",
+   "stalk": "Very short and broad",
+   "detail": "Hairy at least below; new shoots often silvery with hairs",
+   "fruit": "Woody capsule 5-10 mm across, woolly at first, then scaly",
+   "flower": "White, about 15 mm across, 5 petals, singly; the cup below is densely woolly",
+   "bark": "Close and firm, not peeling",
+   "other": "Shrub or small tree, to about 5 m or a little more. The commoner garden tea tree, L. scoparium, has sharp-tipped leaves",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Leptospermum lanigerum",
+   "b": "Myrtus communis",
+   "differences": [
+    [
+     "shape",
+     "at most 1.5 cm long, set singly",
+     "usually 2-3 cm long, in opposite pairs"
+    ],
+    [
+     "detail",
+     "hairy below",
+     "hairless and glossy"
+    ],
+    [
+     "fruit",
+     "dry woody capsule",
+     "blue-black berry"
+    ]
+   ]
+  }
+ ]
+}

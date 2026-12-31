@@ -1,0 +1,30 @@
+{
+ "genus": "Luma",
+ "sources": [
+  {
+   "name": "Landrum 1986, Flora Neotropica Monograph 45: Luma apiculata",
+   "url": "https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=12336"
+  },
+  {
+   "name": "NZ Myrtaceae Key: Luma apiculata",
+   "url": "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Luma_apiculata.htm"
+  }
+ ],
+ "species": {
+  "Luma apiculata": {
+   "shape": "Simple, in opposite pairs, oval to almost round, 1-4.5 cm long, 0.5-3.5 cm wide",
+   "edge": "Smooth, often rolled down; ends in an abrupt sharp tip about 1 mm long",
+   "stalk": "Very short, 1-2 mm, hairy",
+   "detail": "Glossy dark green above, paler below, leathery, evergreen; side veins hardly visible. Young twigs hairy",
+   "fruit": "Round purple-black berry",
+   "flower": "White, 10-12 mm across, 4 petals and many stamens, singly or in small groups on thin stalks",
+   "bark": "Smooth, bright orange-brown, peeling to leave cream patches; trunk often twisted",
+   "other": "Shrub or small tree to about 10 m, from Chile and Argentina",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": []
+}

@@ -1,0 +1,73 @@
+{
+ "genus": "Grevillea",
+ "sources": [
+  {
+   "name": "PlantNET, New South Wales Flora Online: Grevillea robusta",
+   "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Grevillea~robusta"
+  }
+ ],
+ "species": {
+  "Grevillea robusta": {
+   "shape": "Compound like a fern, 10-34 cm long, 9-15 cm wide, with 11-31 side parts, many of them cut again into 2-4 narrow lobes",
+   "edge": "Lobes narrow and pointed, 0.5-5 cm long, 2-10 mm wide",
+   "stalk": null,
+   "detail": "Silvery with silky hairs below; leaves set singly",
+   "fruit": "Hairless dry pod that splits along one side",
+   "flower": "Yellow-orange combs 12-15 cm long, all flowers turned to one side",
+   "bark": null,
+   "other": "Tall tree, 8-40 m; the only common tree of its genus in Europe",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Grevillea robusta",
+   "b": "Jacaranda mimosifolia",
+   "differences": [
+    [
+     "shape",
+     "cut into narrow, uneven, pointed lobes",
+     "many tiny, regular leaflets"
+    ],
+    [
+     "detail",
+     "leaves set singly, silvery below",
+     "leaves in opposite pairs, green below"
+    ],
+    [
+     "fruit",
+     "small dry pod",
+     "flat, round, woody capsule"
+    ],
+    [
+     "flower",
+     "yellow-orange, comb-like",
+     "blue-violet bells"
+    ]
+   ]
+  },
+  {
+   "a": "Grevillea robusta",
+   "b": "Acacia dealbata",
+   "differences": [
+    [
+     "shape",
+     "lobes 0.5-5 cm long, 2-10 mm wide",
+     "leaflets only 1-6 mm long"
+    ],
+    [
+     "detail",
+     "silvery below, green above",
+     "blue-grey on both sides"
+    ],
+    [
+     "flower",
+     "yellow-orange combs 12-15 cm long",
+     "small yellow balls"
+    ]
+   ]
+  }
+ ]
+}
