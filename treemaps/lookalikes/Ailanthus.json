@@ -1,0 +1,170 @@
+{
+ "genus": "Ailanthus",
+ "sources": [
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Ailanthus altissima",
+   "url": "https://plants.ces.ncsu.edu/plants/ailanthus-altissima/"
+  },
+  {
+   "name": "Go Botany, Native Plant Trust: Ailanthus altissima",
+   "url": "https://gobotany.nativeplanttrust.org/species/ailanthus/altissima/"
+  }
+ ],
+ "species": {
+  "Ailanthus altissima": {
+   "shape": "Compound, 13-25 leaflets, up to 41 on strong shoots; leaflets narrow, pointed, 7-12 cm; whole leaf 45-60 cm",
+   "edge": "Smooth, but for 1-4 coarse blunt teeth near the base, each with a round gland below",
+   "stalk": "Leaflets on short stalks of their own; base of the leaflet cut straight across",
+   "detail": "Unpleasant smell when rubbed; bluish and usually hairless below",
+   "fruit": "Large bunches of dry, twisted, narrow wings, 3-4 cm, with one seed in the middle; reddish brown, often there all winter",
+   "flower": "Small, greenish yellow, in upright bunches 10-20 cm; the male ones smell bad",
+   "bark": "Grey, smooth, with pale lines",
+   "other": "Thick twigs with large leaf scars; suckers form thickets",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Ailanthus altissima",
+   "b": "Rhus typhina",
+   "differences": [
+    [
+     "shape",
+     "13-25 or more leaflets",
+     "11-31 leaflets, often drooping"
+    ],
+    [
+     "edge",
+     "smooth but for 1-4 teeth with glands at the base",
+     "sharply toothed all along"
+    ],
+    [
+     "stalk",
+     "hairless or finely downy",
+     "densely velvety, like the twigs"
+    ],
+    [
+     "detail",
+     "unpleasant smell; clear sap",
+     "milky sap where broken"
+    ],
+    [
+     "fruit",
+     "bunches of dry wings",
+     "upright, dense, dark red velvety cones"
+    ],
+    [
+     "habit",
+     "tall tree",
+     "shrub or small, low-branched tree"
+    ]
+   ]
+  },
+  {
+   "a": "Ailanthus altissima",
+   "b": "Toona sinensis",
+   "differences": [
+    [
+     "shape",
+     "end leaflet mostly present",
+     "end leaflet usually missing"
+    ],
+    [
+     "edge",
+     "1-4 blunt teeth with glands at the base",
+     "no large teeth with glands at the base; smooth, or faint teeth far apart"
+    ],
+    [
+     "detail",
+     "unpleasant smell",
+     "smells of onion or garlic"
+    ],
+    [
+     "fruit",
+     "dry, twisted wings",
+     "woody capsules opening like a star"
+    ],
+    [
+     "flower",
+     "upright bunches",
+     "hanging bunches about 30 cm long"
+    ],
+    [
+     "bark",
+     "smooth with pale lines",
+     "peeling in strips"
+    ]
+   ]
+  },
+  {
+   "a": "Ailanthus altissima",
+   "b": "Fraxinus excelsior",
+   "differences": [
+    [
+     "shape",
+     "13-25 or more leaflets; leaves set one at a time",
+     "9-13 leaflets; leaves in opposite pairs"
+    ],
+    [
+     "edge",
+     "smooth but for 1-4 teeth with glands at the base",
+     "finely toothed all along"
+    ],
+    [
+     "detail",
+     "unpleasant smell",
+     "no special smell"
+    ],
+    [
+     "fruit",
+     "seed in the middle of the wing",
+     "seed at one end of the wing"
+    ],
+    [
+     "bud",
+     "round, brown",
+     "black"
+    ]
+   ]
+  },
+  {
+   "a": "Ailanthus altissima",
+   "b": "Phellodendron amurense",
+   "differences": [
+    [
+     "shape",
+     "13-25 or more leaflets; leaves set one at a time",
+     "5-13 leaflets; leaves in opposite pairs"
+    ],
+    [
+     "edge",
+     "1-4 blunt teeth with glands at the base",
+     "tiny teeth, edge fringed with hairs"
+    ],
+    [
+     "detail",
+     "unpleasant smell",
+     "smells of turpentine"
+    ],
+    [
+     "fruit",
+     "dry, twisted wings",
+     "black berries about 1 cm"
+    ],
+    [
+     "bark",
+     "smooth with pale lines",
+     "often thick, soft and corky"
+    ]
+   ]
+  }
+ ]
+}

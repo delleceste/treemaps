@@ -1,0 +1,104 @@
+{
+ "genus": "Kalopanax",
+ "sources": [
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Kalopanax septemlobus": {
+   "shape": "Simple, lobed like a maple, 9-25 cm wide (to 35), leaves set one at a time",
+   "edge": "5-7 pointed lobes, from shallow to cut beyond the middle, finely toothed",
+   "stalk": "Long, 8 cm or much more",
+   "detail": "Dark green above, light green below; almost hairless, in some forms hairy below",
+   "fruit": "Small blue-black berries, 4 mm, in large heads",
+   "flower": "Small, white, in round clusters that form a head 20-30 cm wide; mid to late summer",
+   "bark": null,
+   "other": "Stout twigs with short, broad-based spines",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Kalopanax septemlobus",
+   "b": "Liquidambar styraciflua",
+   "differences": [
+    [
+     "detail",
+     "no smell of resin",
+     "smells of resin when crushed"
+    ],
+    [
+     "fruit",
+     "small blue-black berries",
+     "hanging spiky woody balls"
+    ],
+    [
+     "twig",
+     "broad-based spines",
+     "no spines, often corky wings"
+    ]
+   ]
+  },
+  {
+   "a": "Kalopanax septemlobus",
+   "b": "Acer platanoides",
+   "differences": [
+    [
+     "shape",
+     "leaves set one at a time",
+     "leaves in opposite pairs"
+    ],
+    [
+     "edge",
+     "lobes finely toothed all along",
+     "lobes with a few long, thread-like points"
+    ],
+    [
+     "detail",
+     "no milky sap",
+     "milky sap in the leaf stalk"
+    ],
+    [
+     "fruit",
+     "small blue-black berries",
+     "two-winged"
+    ],
+    [
+     "twig",
+     "spiny",
+     "without spines"
+    ]
+   ]
+  },
+  {
+   "a": "Kalopanax septemlobus",
+   "b": "Acer pseudoplatanus",
+   "differences": [
+    [
+     "shape",
+     "leaves set one at a time",
+     "leaves in opposite pairs"
+    ],
+    [
+     "edge",
+     "finely, evenly toothed",
+     "coarsely, unevenly toothed"
+    ],
+    [
+     "fruit",
+     "small blue-black berries",
+     "two-winged"
+    ],
+    [
+     "twig",
+     "spiny",
+     "without spines"
+    ]
+   ]
+  }
+ ]
+}

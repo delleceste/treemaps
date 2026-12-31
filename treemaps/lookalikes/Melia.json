@@ -1,0 +1,87 @@
+{
+ "genus": "Melia",
+ "sources": [
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Melia azedarach",
+   "url": "https://plants.ces.ncsu.edu/plants/melia-azedarach/"
+  }
+ ],
+ "species": {
+  "Melia azedarach": {
+   "shape": "Compound, divided twice; leaflets oval to elliptic, pointed, 2-5 cm (to 7); whole leaf 25-80 cm",
+   "edge": "Sharply toothed or lobed",
+   "stalk": null,
+   "detail": "Light green, almost hairless",
+   "fruit": "Smooth yellow ball about 1.5 cm, in bunches that stay on the bare tree in winter",
+   "flower": "Lilac, scented, nearly 2 cm, with a dark tube in the middle; bunches 10-20 cm, spring",
+   "bark": "Brown, with narrow furrows like stripes",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Melia azedarach",
+   "b": "Jacaranda mimosifolia",
+   "differences": [
+    [
+     "shape",
+     "leaflets 2-5 cm",
+     "many tiny leaflets, about 1 cm, like a fern"
+    ],
+    [
+     "edge",
+     "toothed",
+     "smooth"
+    ],
+    [
+     "fruit",
+     "yellow balls",
+     "flat, round, woody brown capsules"
+    ],
+    [
+     "flower",
+     "lilac, small, star-shaped",
+     "blue-violet trumpets 3-5 cm"
+    ],
+    [
+     "twig",
+     "leaves set one at a time",
+     "leaves in opposite pairs"
+    ]
+   ]
+  },
+  {
+   "a": "Melia azedarach",
+   "b": "Aralia elata",
+   "differences": [
+    [
+     "shape",
+     "leaflets 2-5 cm",
+     "leaflets 6-12 cm; leaf to 1 m"
+    ],
+    [
+     "fruit",
+     "yellow balls about 1.5 cm",
+     "small black berries"
+    ],
+    [
+     "flower",
+     "lilac, spring",
+     "whitish, in huge heads, late summer"
+    ],
+    [
+     "twig",
+     "without spines",
+     "stout spines"
+    ]
+   ]
+  }
+ ]
+}

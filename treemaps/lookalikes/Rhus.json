@@ -1,0 +1,310 @@
+{
+ "genus": "Rhus",
+ "note": "Staghorn sumac is by far the commonest in gardens, and spreads by suckers. Its hybrid with smooth sumac, Rhus × pulvinata, lies between the two and is easily overlooked. Forms with finely cut leaflets exist in both. Sicilian sumac is the wild one of the Mediterranean.",
+ "sources": [
+  {
+   "name": "J. De Langhe, Rhus: vegetative key to species in cultivation, Ghent University Botanical Garden",
+   "url": "https://www.arboretumwespelaar.be/UserFiles/file/SleutelsPDF/Key_Rhus_JDL.pdf"
+  },
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Go Botany, Native Plant Trust: key to Rhus",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/rhus/"
+  },
+  {
+   "name": "Trees of North Carolina, NC State University herbarium: Rhus",
+   "url": "https://herbarium.ncsu.edu/tnc/rhus.htm"
+  },
+  {
+   "name": "Flora Europaea vol. 2: Rhus (Plazi)",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC3E26AFCBAF180D79BF249"
+  }
+ ],
+ "species": {
+  "Rhus typhina": {
+   "shape": "Compound, 11-31 leaflets, narrow, pointed, 5-12 cm",
+   "edge": "Sharply toothed all along",
+   "stalk": "Common stalk not winged, densely covered in long hairs all season",
+   "detail": "Bluish below; turns bright orange and scarlet in autumn",
+   "fruit": "Upright, dense, dark red velvety cones 10-20 cm, often there all winter; hairs on the fruit long and pointed",
+   "flower": "Small, greenish, in dense hairy upright cones",
+   "bark": null,
+   "other": "Young branches thick, densely velvety like a stag's horn",
+   "from": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "Rhus coriaria": {
+   "shape": "Compound, 7-21 leaflets, oval, blunt or pointed, only 2.5-5 cm, the middle ones largest",
+   "edge": "Coarsely toothed",
+   "stalk": "Common stalk hairy, with a narrow wing at least between the upper leaflets",
+   "detail": "Hairy below, less so above",
+   "fruit": "Upright, narrow, dense, dark red hairy heads",
+   "flower": null,
+   "bark": null,
+   "other": "Shrub or small tree; twigs hairy",
+   "from": [
+    0,
+    1,
+    4
+   ]
+  },
+  "Rhus glabra": {
+   "shape": "Compound, 11-31 leaflets, narrow, pointed, 5-12 cm",
+   "edge": "Sharply toothed all along",
+   "stalk": "Common stalk not winged, quite hairless, red, often with a bluish bloom",
+   "detail": "Bluish white below",
+   "fruit": "Upright dense scarlet cones; hairs on the fruit very short and blunt",
+   "flower": "Small, greenish, in dense upright cones 10-25 cm",
+   "bark": null,
+   "other": "Twigs hairless with a bluish bloom; shrub to 3-5 m",
+   "from": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "Rhus × pulvinata": {
+   "shape": "Compound, many narrow, pointed leaflets, as in its parents",
+   "edge": "Toothed all along",
+   "stalk": "Common stalk not winged, greenish to red, unevenly hairy, often partly bald by autumn, with a bluish bloom in places",
+   "detail": null,
+   "fruit": null,
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of staghorn and smooth sumac, in between in all respects",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Rhus typhina",
+   "b": "Rhus glabra",
+   "differences": [
+    [
+     "stalk",
+     "densely covered in long hairs",
+     "quite hairless, often with a bluish bloom"
+    ],
+    [
+     "fruit",
+     "velvety, hairs long and pointed",
+     "hairs very short and blunt"
+    ],
+    [
+     "twig",
+     "velvety",
+     "hairless, bluish bloom"
+    ],
+    [
+     "habit",
+     "to 10 m",
+     "shrub to 3-5 m"
+    ]
+   ]
+  },
+  {
+   "a": "Rhus typhina",
+   "b": "Rhus × pulvinata",
+   "differences": [
+    [
+     "stalk",
+     "densely hairy all season",
+     "unevenly hairy, partly bald by autumn, at times bluish"
+    ]
+   ]
+  },
+  {
+   "a": "Rhus glabra",
+   "b": "Rhus × pulvinata",
+   "differences": [
+    [
+     "stalk",
+     "quite hairless",
+     "unevenly hairy, at least in spring and summer"
+    ]
+   ]
+  },
+  {
+   "a": "Rhus typhina",
+   "b": "Rhus coriaria",
+   "differences": [
+    [
+     "shape",
+     "leaflets 5-12 cm, narrow, pointed",
+     "leaflets 2.5-5 cm, oval"
+    ],
+    [
+     "edge",
+     "sharply toothed",
+     "coarsely toothed"
+    ],
+    [
+     "stalk",
+     "not winged",
+     "narrow wing at least between the upper leaflets"
+    ],
+    [
+     "detail",
+     "bluish below",
+     "hairy below"
+    ],
+    [
+     "place",
+     "gardens and waste ground",
+     "wild on dry Mediterranean slopes"
+    ]
+   ]
+  },
+  {
+   "a": "Rhus typhina",
+   "b": "Juglans nigra",
+   "differences": [
+    [
+     "shape",
+     "end leaflet present",
+     "end leaflet often small or missing"
+    ],
+    [
+     "stalk",
+     "densely velvety",
+     "finely downy"
+    ],
+    [
+     "detail",
+     "milky sap where broken",
+     "clear sap, spicy smell"
+    ],
+    [
+     "fruit",
+     "upright red velvety cones",
+     "green balls with a nut"
+    ],
+    [
+     "habit",
+     "shrub or small tree",
+     "tall tree with one trunk"
+    ]
+   ]
+  },
+  {
+   "a": "Rhus typhina",
+   "b": "Sorbus aucuparia",
+   "differences": [
+    [
+     "shape",
+     "11-31 leaflets, 5-12 cm",
+     "11-17 leaflets, 2-6 cm"
+    ],
+    [
+     "stalk",
+     "densely velvety",
+     "hairless or thinly hairy"
+    ],
+    [
+     "detail",
+     "milky sap where broken",
+     "clear sap"
+    ],
+    [
+     "fruit",
+     "upright red velvety cones",
+     "hanging bunches of smooth orange-red berries"
+    ],
+    [
+     "flower",
+     "greenish",
+     "white, in flat heads"
+    ]
+   ]
+  },
+  {
+   "a": "Rhus coriaria",
+   "b": "Pistacia terebinthus",
+   "differences": [
+    [
+     "shape",
+     "7-21 leaflets, 2.5-5 cm",
+     "3-11 leaflets, 3.5-8 cm"
+    ],
+    [
+     "edge",
+     "coarsely toothed",
+     "smooth"
+    ],
+    [
+     "stalk",
+     "hairy, narrowly winged",
+     "hairless, not winged"
+    ],
+    [
+     "detail",
+     "dull, hairy below",
+     "glossy, strong smell of resin"
+    ],
+    [
+     "fruit",
+     "dense upright hairy heads",
+     "loose bunches of small smooth berries, red then blue or brown"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "stalk",
+    "The common stalk has a narrow wing, at least between the upper leaflets; leaflets only 2.5-5 cm",
+    [
+     "Rhus coriaria"
+    ]
+   ],
+   [
+    "stalk",
+    "The common stalk has no wing; leaflets mostly 5-12 cm",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "stalk",
+    "Common stalk and twigs quite hairless, often with a bluish bloom",
+    [
+     "Rhus glabra"
+    ]
+   ],
+   [
+    "stalk",
+    "Common stalk hairy, at least in part",
+    "3"
+   ]
+  ],
+  "3": [
+   [
+    "stalk",
+    "Common stalk and young twigs densely velvety all season",
+    [
+     "Rhus typhina"
+    ]
+   ],
+   [
+    "stalk",
+    "Common stalk unevenly or thinly hairy, partly bald by autumn, at times with a bluish bloom",
+    [
+     "Rhus × pulvinata"
+    ]
+   ]
+  ]
+ }
+}

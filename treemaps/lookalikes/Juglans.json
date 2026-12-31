@@ -1,0 +1,550 @@
+{
+ "genus": "Juglans",
+ "note": "Common, black and hybrid walnuts can be named from the leaf. The Manchurian and the Japanese walnut have almost the same leaves: without fruit they are often impossible to separate. Walnuts raised from seed in collections are often hybrids. Look at the full crown, not at strong shoots.",
+ "sources": [
+  {
+   "name": "J. De Langhe, Vegetative key to the Juglandaceae, Ghent University Botanical Garden",
+   "url": "https://www.henriettes-herb.com/galleries/botany/jugl-keys.html"
+  },
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Go Botany, Native Plant Trust: key to Juglans",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/juglans/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Juglans regia",
+   "url": "https://plants.ces.ncsu.edu/plants/juglans-regia/"
+  },
+  {
+   "name": "Go Botany, Native Plant Trust: Juglans cinerea",
+   "url": "https://gobotany.nativeplanttrust.org/species/juglans/cinerea/"
+  }
+ ],
+ "species": {
+  "Juglans regia": {
+   "shape": "Compound, 5-9 leaflets (rarely to 13) in pairs, the end one as large as the others or larger; leaflets oval, 6-12 cm; whole leaf 30-45 cm",
+   "edge": "Smooth; at most a few faint teeth on young plants",
+   "stalk": null,
+   "detail": "Strong spicy smell when rubbed; hairless but for small tufts in the vein corners below",
+   "fruit": "Smooth, hairless green ball 4-5 cm, one or a few together; the wrinkled nut splits in two halves",
+   "flower": "Hanging male catkins 5-10 cm, with the young leaves",
+   "bark": "Silvery grey, smooth for a long time, cracked when old",
+   "other": "Twigs hairless, pith divided into chambers",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Juglans nigra": {
+   "shape": "Compound, 15-23 leaflets, the end one often small or missing; leaflets narrow oval, 6-12 cm long, 2.5-5 cm wide, often curved; whole leaf over 30 cm",
+   "edge": "Finely, unevenly toothed",
+   "stalk": "Downy, not sticky",
+   "detail": "Slightly glossy above when mature; hairy and glandular below",
+   "fruit": "Round, finely hairy green ball 3.5-5 cm or more, single or in twos; the very hard nut is rough with irregular ridges and does not split",
+   "flower": "Hanging male catkins 5-12 cm",
+   "bark": "Brown, deeply furrowed",
+   "other": "Twigs downy; leaf scar notched above, without a band of hairs; pith in chambers",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Juglans mandshurica": {
+   "shape": "Compound, 9-17 leaflets, the end one always present and large; leaflets oblong, 7-18 cm; whole leaf 40-90 cm",
+   "edge": "Finely toothed, teeth shallow and pointing forward",
+   "stalk": "Sticky with gland-tipped hairs, above all in spring",
+   "detail": "Hairy below, sticky on the midrib; upper side nearly hairless in the end",
+   "fruit": "Sticky, hairy, egg-shaped, pointed, 4.5-5.5 cm, 5-13 in a bunch; nut with 8 sharp ridges",
+   "flower": "Male catkins about 10 cm; 5-10 female flowers in a spike",
+   "bark": null,
+   "other": "Buds beige to pale brown, broad at the base; leaf scar with a band of hairs above",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Juglans cinerea": {
+   "shape": "Compound, 11-19 leaflets, the end one always present and large; leaflets narrow oblong, 6-12 cm; whole leaf 30-60 cm",
+   "edge": "Finely toothed, with gaps between the teeth",
+   "stalk": "Sticky with gland-tipped hairs",
+   "detail": "Dull, finely hairy above, hairy and sticky below",
+   "fruit": "Sticky, hairy, longer than wide, 4-6.5 cm, 2-5 in a bunch; nut with 8 very sharp ridges and broken ones between",
+   "flower": "Male catkins short, 5-8 cm; 5-8 female flowers in a spike",
+   "bark": "Grey, deeply furrowed",
+   "other": "Buds whitish, narrow and flattened; leaf scar straight above with a band of hairs; pith dark brown",
+   "from": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  "Juglans ailantifolia": {
+   "shape": "Compound, 9-17 leaflets, the end one always present and large; leaflets oblong, 7-18 cm; whole leaf 40-90 cm",
+   "edge": "Finely toothed, teeth shallow and pointing forward",
+   "stalk": "Sticky with gland-tipped hairs, above all in spring",
+   "detail": "Dull, hairy below",
+   "fruit": "Sticky, hairy, round to egg-shaped, up to 20 in a long hanging bunch; nut 2.5-3.5 cm, wrinkled or almost smooth, without sharp ridges",
+   "flower": "Male catkins long, 15-30 cm; 12-20 female flowers in a spike",
+   "bark": null,
+   "other": "Leaf scar with a clear notch and a band of hairs above; pith light brown",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Juglans intermedia": {
+   "shape": "Compound, usually 11 leaflets (5-15), the end one as large as the others, much smaller or missing; leaflets oval, over 4 cm wide",
+   "edge": "Partly smooth, partly with shallow teeth far apart",
+   "stalk": null,
+   "detail": "Dark green, hairless but for tufts in the vein corners below",
+   "fruit": "Smooth green ball or pear shape; nut deeply sculptured",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of common and black walnut, in between in most respects",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Juglans microcarpa": {
+   "shape": "Compound, 15-25 leaflets, very narrow, 4-8 cm long and only about 1-1.5 cm wide; whole leaf under 40 cm",
+   "edge": "Finely toothed to almost smooth",
+   "stalk": null,
+   "detail": "Soon almost hairless, or hairy on the midrib below",
+   "fruit": "Small ball, 1.4-2.3 cm; nut about 1.5 cm, very hard, with deep grooves",
+   "flower": null,
+   "bark": null,
+   "other": "Shrub or small tree, rarely over 10 m",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Juglans major": {
+   "shape": "Compound, 9-15 leaflets (rarely 19), the end one often small or missing; leaflets oblong, 7-10 cm long, 1.5-3.5 cm wide; whole leaf under 40 cm",
+   "edge": "Coarsely, sharply toothed",
+   "stalk": "Downy when young",
+   "detail": "Soon almost hairless, but for the midrib below",
+   "fruit": "Ball 2-3.5 cm, covered in fine rusty hairs; nut 2-3 cm, deeply grooved",
+   "flower": null,
+   "bark": null,
+   "other": "Tree to about 20 m with a rather narrow crown",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Juglans regia",
+   "b": "Juglans nigra",
+   "differences": [
+    [
+     "shape",
+     "5-9 broad oval leaflets, the end one large",
+     "15-23 narrow leaflets, the end one often small or missing"
+    ],
+    [
+     "edge",
+     "smooth",
+     "finely toothed"
+    ],
+    [
+     "detail",
+     "hairless but for tufts in the vein corners below",
+     "hairy below"
+    ],
+    [
+     "fruit",
+     "smooth ball; nut wrinkled, splits in two",
+     "finely hairy ball; nut black-brown, rough, does not split"
+    ],
+    [
+     "bark",
+     "silvery grey, long smooth",
+     "brown, deeply furrowed"
+    ]
+   ]
+  },
+  {
+   "a": "Juglans regia",
+   "b": "Juglans intermedia",
+   "differences": [
+    [
+     "shape",
+     "5-9 leaflets, the end one large",
+     "usually 11 leaflets, the end one of any size or missing"
+    ],
+    [
+     "edge",
+     "smooth",
+     "some leaflets with shallow teeth far apart"
+    ],
+    [
+     "fruit",
+     "nut only wrinkled",
+     "nut deeply sculptured"
+    ]
+   ]
+  },
+  {
+   "a": "Juglans nigra",
+   "b": "Juglans intermedia",
+   "differences": [
+    [
+     "shape",
+     "15-23 narrow leaflets",
+     "usually 11 leaflets, broader, over 4 cm"
+    ],
+    [
+     "edge",
+     "toothed all along",
+     "partly smooth, partly with a few shallow teeth"
+    ],
+    [
+     "detail",
+     "hairy below",
+     "only tufts in the vein corners below"
+    ],
+    [
+     "fruit",
+     "finely hairy",
+     "smooth"
+    ]
+   ]
+  },
+  {
+   "a": "Juglans nigra",
+   "b": "Ailanthus altissima",
+   "differences": [
+    [
+     "shape",
+     "15-23 leaflets, the end one often missing",
+     "13-25 or more leaflets, the end one mostly present"
+    ],
+    [
+     "edge",
+     "finely toothed all along",
+     "smooth, but for 1-4 blunt teeth at the base, each with a gland below"
+    ],
+    [
+     "detail",
+     "spicy smell when rubbed",
+     "unpleasant smell when rubbed"
+    ],
+    [
+     "fruit",
+     "green ball with a nut",
+     "large bunches of dry, twisted wings, one seed in the middle of each"
+    ],
+    [
+     "bark",
+     "brown, deeply furrowed",
+     "grey, smooth with pale lines"
+    ],
+    [
+     "twig",
+     "pith divided into chambers",
+     "pith not divided into chambers"
+    ]
+   ]
+  },
+  {
+   "a": "Juglans nigra",
+   "b": "Juglans cinerea",
+   "differences": [
+    [
+     "shape",
+     "end leaflet often small or missing",
+     "end leaflet always present and large"
+    ],
+    [
+     "stalk",
+     "downy, not sticky",
+     "sticky with gland-tipped hairs"
+    ],
+    [
+     "detail",
+     "slightly glossy above",
+     "dull, finely hairy above"
+    ],
+    [
+     "fruit",
+     "round, 1 or 2 together",
+     "longer than wide, sticky, 2-5 together; nut with very sharp ridges"
+    ],
+    [
+     "bark",
+     "brown",
+     "grey"
+    ],
+    [
+     "twig",
+     "leaf scar notched, no band of hairs",
+     "leaf scar straight above, with a band of hairs"
+    ]
+   ]
+  },
+  {
+   "a": "Juglans nigra",
+   "b": "Pterocarya fraxinifolia",
+   "differences": [
+    [
+     "shape",
+     "end leaflet often small or missing",
+     "end leaflet usually present"
+    ],
+    [
+     "stalk",
+     "downy",
+     "hairless; the leaflets' bases often overlap it"
+    ],
+    [
+     "fruit",
+     "ball with a nut",
+     "hanging strings to 45 cm of small nuts with two round wings"
+    ],
+    [
+     "bud",
+     "short, with scales",
+     "long, stalked, without scales, like tiny folded leaves"
+    ],
+    [
+     "habit",
+     "one straight trunk",
+     "often several trunks, with many suckers"
+    ]
+   ]
+  },
+  {
+   "a": "Juglans nigra",
+   "b": "Juglans mandshurica",
+   "differences": [
+    [
+     "shape",
+     "15-23 leaflets, the end one often missing",
+     "9-17 large leaflets to 18 cm, the end one always present"
+    ],
+    [
+     "stalk",
+     "downy, not sticky",
+     "sticky with gland-tipped hairs"
+    ],
+    [
+     "fruit",
+     "round, 1 or 2 together",
+     "egg-shaped, pointed, sticky, 5-13 in a bunch"
+    ]
+   ]
+  },
+  {
+   "a": "Juglans mandshurica",
+   "b": "Juglans ailantifolia",
+   "differences": [
+    [
+     "fruit",
+     "5-13 in a bunch; nut pointed with 8 sharp ridges",
+     "up to 20 in a long bunch; nut wrinkled or nearly smooth, without sharp ridges"
+    ],
+    [
+     "flower",
+     "male catkins about 10 cm",
+     "male catkins 15-30 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Juglans cinerea",
+   "b": "Juglans mandshurica",
+   "differences": [
+    [
+     "shape",
+     "leaflets 6-12 cm, 11-19",
+     "leaflets 7-18 cm, 9-17"
+    ],
+    [
+     "edge",
+     "teeth with gaps between them",
+     "teeth close together"
+    ],
+    [
+     "fruit",
+     "2-5 together",
+     "5-13 together"
+    ],
+    [
+     "twig",
+     "leaf scar straight above",
+     "leaf scar notched above"
+    ],
+    [
+     "bud",
+     "whitish, narrow, flattened",
+     "beige or pale brown, broad at the base"
+    ]
+   ]
+  },
+  {
+   "a": "Juglans cinerea",
+   "b": "Juglans ailantifolia",
+   "differences": [
+    [
+     "edge",
+     "teeth with gaps between them",
+     "teeth close together"
+    ],
+    [
+     "fruit",
+     "2-5 together; nut with sharp, broken ridges",
+     "up to 20 in a long bunch; nut wrinkled or nearly smooth"
+    ],
+    [
+     "flower",
+     "male catkins 5-8 cm",
+     "male catkins 15-30 cm"
+    ],
+    [
+     "twig",
+     "leaf scar straight above; pith dark brown",
+     "leaf scar clearly notched; pith light brown"
+    ]
+   ]
+  },
+  {
+   "a": "Juglans major",
+   "b": "Juglans microcarpa",
+   "differences": [
+    [
+     "shape",
+     "9-15 leaflets, over 1.5 cm wide",
+     "15-25 leaflets, 1-1.5 cm wide"
+    ],
+    [
+     "edge",
+     "coarsely toothed",
+     "finely toothed to almost smooth"
+    ],
+    [
+     "fruit",
+     "2-3.5 cm",
+     "1.4-2.3 cm"
+    ],
+    [
+     "habit",
+     "tree to 20 m",
+     "shrub or small tree"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaflets very narrow, about 1-1.5 cm wide, 15-25 to a leaf",
+    [
+     "Juglans microcarpa"
+    ]
+   ],
+   [
+    "shape",
+    "Leaflets clearly wider than 1.5 cm",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "edge",
+    "Leaflets smooth-edged, or with only a few faint teeth far apart",
+    "3"
+   ],
+   [
+    "edge",
+    "Leaflets toothed all along the edge",
+    "4"
+   ]
+  ],
+  "3": [
+   [
+    "edge",
+    "All leaflets smooth-edged; usually 5-9 of them, the end one at least as large as the others",
+    [
+     "Juglans regia"
+    ]
+   ],
+   [
+    "edge",
+    "Some leaflets with shallow teeth far apart; usually about 11 of them, the end one of any size or missing",
+    [
+     "Juglans intermedia"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "stalk",
+    "Leaf stalk sticky with gland-tipped hairs, above all in spring; end leaflet always present and large",
+    "5"
+   ],
+   [
+    "stalk",
+    "Leaf stalk not sticky; end leaflet often small or missing",
+    "7"
+   ]
+  ],
+  "5": [
+   [
+    "twig",
+    "Leaf scar on the twig straight along its upper edge; buds whitish, narrow and flattened",
+    [
+     "Juglans cinerea"
+    ]
+   ],
+   [
+    "twig",
+    "Leaf scar on the twig notched in its upper edge; buds beige or pale brown, broad at the base",
+    "6"
+   ]
+  ],
+  "6": [
+   [
+    "fruit",
+    "At most about 13 fruits in a bunch; nut with about 8 sharp ridges",
+    [
+     "Juglans mandshurica"
+    ]
+   ],
+   [
+    "fruit",
+    "Up to 20 fruits in a long hanging bunch; nut wrinkled or almost smooth, without sharp ridges",
+    [
+     "Juglans ailantifolia"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "shape",
+    "15-23 leaflets, 2.5-5 cm wide; whole leaf mostly 40 cm or more",
+    [
+     "Juglans nigra"
+    ]
+   ],
+   [
+    "shape",
+    "9-15 leaflets, less than 3.5 cm wide; whole leaf under 40 cm",
+    [
+     "Juglans major"
+    ]
+   ]
+  ]
+ }
+}

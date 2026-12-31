@@ -1,0 +1,471 @@
+{
+ "genus": "Carya",
+ "note": "Hickories are rare in Europe, mostly in parks and old forest trials. The number of leaflets, hairs on the stalk and above all the end bud in winter tell them apart. Look at several leaves; hybrids occur. Unlike walnuts, their twigs have solid pith.",
+ "sources": [
+  {
+   "name": "J. De Langhe, Vegetative key to the Juglandaceae, Ghent University Botanical Garden",
+   "url": "https://www.henriettes-herb.com/galleries/botany/jugl-keys.html"
+  },
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Go Botany, Native Plant Trust: key to Carya",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/carya/"
+  }
+ ],
+ "species": {
+  "Carya ovata": {
+   "shape": "Compound, usually 5 leaflets (3-7), the three outer ones much larger; leaflets elliptic to oblong, 10-15 cm",
+   "edge": "Finely toothed, fringed with hairs; under a lens a small tuft of hairs just below the tip of each tooth",
+   "stalk": "Hairless or thinly hairy",
+   "detail": "Hairy below when young, hairless in the end",
+   "fruit": "Round, 3.5-6 cm; thick husk splits to the base in 4; nut whitish, slightly angled",
+   "flower": null,
+   "bark": "Light grey, peeling in long loose strips",
+   "other": "End bud large, its inner scales big and showy as it opens; twigs bright red-brown",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Carya cordiformis": {
+   "shape": "Compound, 7-9 leaflets (5-13), narrow, rarely curved; leaflets 8-15 cm; whole leaf under 40 cm",
+   "edge": "Finely toothed",
+   "stalk": null,
+   "detail": "Light green, hairy below at first, mostly along the midrib, almost hairless in the end",
+   "fruit": "2-3.5 cm, with 4 narrow wings on the upper half; thin husk splits to about the middle; nut grey, almost smooth",
+   "flower": null,
+   "bark": "Light brown, breaking into thin scales",
+   "other": "Buds bright yellow, long, with scales that meet edge to edge",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Carya tomentosa": {
+   "shape": "Compound, 7-9 leaflets, oblong, 8-18 cm; whole leaf to 50 cm",
+   "edge": "Toothed",
+   "stalk": "Densely hairy, visible to the naked eye",
+   "detail": "Densely hairy below; very fragrant when crushed",
+   "fruit": "Round or pear-shaped, 3.5-5 cm; thick husk splits to the middle or nearly to the base; nut light brown, angled",
+   "flower": null,
+   "bark": "Ridged, firm, not peeling",
+   "other": "Twigs thick and hairy; end bud 1.5-2 cm",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Carya glabra": {
+   "shape": "Compound, usually 5 or 7 leaflets (3-9), oblong, 8-15 cm",
+   "edge": "Sharply toothed",
+   "stalk": "Hairless, green",
+   "detail": "Almost hairless on both sides; hardly scented",
+   "fruit": "Often pear-shaped, about 2.5 cm long and 2 cm wide; thin husk usually splits only to the middle; nut brownish, not angled",
+   "flower": null,
+   "bark": "Dark grey, furrowed, firm",
+   "other": "Twigs thin, under 4 mm, hairless; end bud under 1.5 cm, brown",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Carya illinoinensis": {
+   "shape": "Compound, 9-17 leaflets, often curved like a sickle, 10-18 cm long and often over 4 cm wide; whole leaf 40-70 cm",
+   "edge": "Toothed, at times doubly",
+   "stalk": "Hairless or hairy; each leaflet on its own little yellow-green stalk, 2-7 mm",
+   "detail": "Aromatic when crushed; velvety when young, less so later",
+   "fruit": "Oblong, 3.5-8 cm, 3-10 together; thin husk splits to the base; nut long, smooth, light brown with dark marks",
+   "flower": null,
+   "bark": "Deeply furrowed",
+   "other": "Buds yellow, hairy, scales edge to edge",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Carya laciniosa": {
+   "shape": "Compound, usually 7 leaflets (5-9), oblong, 10-20 cm; whole leaf very long, to 90 cm",
+   "edge": "Toothed",
+   "stalk": "Softly and thinly hairy, often staying on the tree in winter",
+   "detail": "Soft to the touch below; hardly any smell when crushed",
+   "fruit": "Large, 4-7 cm, ribbed on the upper half; thick husk splits to the base; nut yellowish or reddish, slightly angled",
+   "flower": null,
+   "bark": "Peeling in long strips or broad plates",
+   "other": "Twigs thick, orange-brown; end bud to 2.5 cm",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Carya aquatica": {
+   "shape": "Compound, usually 9-11 leaflets (5-13), often curved like a sickle, 8-12 cm long, rarely over 4 cm wide; whole leaf often 40-70 cm",
+   "edge": "Toothed, or partly smooth",
+   "stalk": "Each leaflet almost stalkless, its stalk at most 2 mm and often red",
+   "detail": "Hairless when mature; little or no smell when crushed",
+   "fruit": "Flattened, 2.5-3.5 cm, with 4 wings, often 3-4 together; nut flat, wrinkled, dull red-brown",
+   "flower": null,
+   "bark": "Light brown, coming off in long thin plates",
+   "other": "Buds dark red-brown, scales edge to edge",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Carya ovata",
+   "b": "Carya laciniosa",
+   "differences": [
+    [
+     "shape",
+     "usually 5 leaflets",
+     "usually 7 leaflets; whole leaf much longer, to 90 cm"
+    ],
+    [
+     "edge",
+     "tufts of hair just below the tips of the teeth (lens)",
+     "no such tufts"
+    ],
+    [
+     "detail",
+     "almost hairless below in the end",
+     "softly hairy below"
+    ],
+    [
+     "fruit",
+     "3.5-6 cm; nut whitish",
+     "4-7 cm; nut yellowish or reddish"
+    ],
+    [
+     "twig",
+     "red-brown",
+     "orange-brown"
+    ]
+   ]
+  },
+  {
+   "a": "Carya ovata",
+   "b": "Carya glabra",
+   "differences": [
+    [
+     "edge",
+     "fringed with hairs, tufts below the tips of the teeth (lens)",
+     "no fringe or tufts"
+    ],
+    [
+     "fruit",
+     "3.5-6 cm, thick husk splitting to the base",
+     "about 2.5 cm, thin husk splitting to the middle"
+    ],
+    [
+     "bark",
+     "peeling in long loose strips",
+     "firm, furrowed"
+    ]
+   ]
+  },
+  {
+   "a": "Carya ovata",
+   "b": "Carya tomentosa",
+   "differences": [
+    [
+     "shape",
+     "usually 5 leaflets",
+     "7-9 leaflets"
+    ],
+    [
+     "stalk",
+     "hairless or thinly hairy",
+     "densely hairy"
+    ],
+    [
+     "detail",
+     "almost hairless below in the end",
+     "densely hairy below, very fragrant"
+    ],
+    [
+     "bark",
+     "peeling in long strips",
+     "ridged, not peeling"
+    ]
+   ]
+  },
+  {
+   "a": "Carya ovata",
+   "b": "Juglans nigra",
+   "differences": [
+    [
+     "shape",
+     "usually 5 leaflets, the end one largest",
+     "15-23 leaflets, the end one often small or missing"
+    ],
+    [
+     "fruit",
+     "husk opens in 4 parts; nut whitish",
+     "husk stays closed; nut dark and rough"
+    ],
+    [
+     "bark",
+     "light grey, peeling in long strips",
+     "brown, furrowed, not peeling"
+    ],
+    [
+     "twig",
+     "pith solid",
+     "pith divided into chambers"
+    ]
+   ]
+  },
+  {
+   "a": "Carya tomentosa",
+   "b": "Carya laciniosa",
+   "differences": [
+    [
+     "stalk",
+     "densely hairy, seen with the naked eye",
+     "softly, thinly hairy"
+    ],
+    [
+     "detail",
+     "very fragrant when crushed",
+     "hardly any smell"
+    ],
+    [
+     "fruit",
+     "3.5-5 cm",
+     "4-7 cm, ribbed on the upper half"
+    ],
+    [
+     "bark",
+     "ridged, not peeling",
+     "peeling in long strips or plates"
+    ],
+    [
+     "twig",
+     "red-brown, hairy",
+     "orange-brown, almost hairless later"
+    ]
+   ]
+  },
+  {
+   "a": "Carya tomentosa",
+   "b": "Carya glabra",
+   "differences": [
+    [
+     "stalk",
+     "densely hairy",
+     "hairless"
+    ],
+    [
+     "detail",
+     "densely hairy below, very fragrant",
+     "almost hairless, hardly scented"
+    ],
+    [
+     "fruit",
+     "3.5-5 cm, thick husk",
+     "about 2.5 cm, thin husk"
+    ],
+    [
+     "twig",
+     "thick, over 4 mm, hairy",
+     "thin, under 4 mm, hairless"
+    ]
+   ]
+  },
+  {
+   "a": "Carya cordiformis",
+   "b": "Carya glabra",
+   "differences": [
+    [
+     "shape",
+     "7-9 narrow leaflets",
+     "usually 5 or 7 leaflets"
+    ],
+    [
+     "fruit",
+     "4 narrow wings on the upper half",
+     "hardly winged"
+    ],
+    [
+     "bark",
+     "breaking into thin scales",
+     "dark grey, furrowed"
+    ],
+    [
+     "bud",
+     "bright yellow, scales edge to edge",
+     "brown, scales overlapping"
+    ]
+   ]
+  },
+  {
+   "a": "Carya cordiformis",
+   "b": "Carya illinoinensis",
+   "differences": [
+    [
+     "shape",
+     "7-9 leaflets, seldom curved; whole leaf under 40 cm",
+     "9-17 leaflets, often curved; whole leaf 40-70 cm"
+    ],
+    [
+     "fruit",
+     "2-3.5 cm, almost round",
+     "3.5-8 cm, oblong"
+    ],
+    [
+     "bark",
+     "breaking into thin scales",
+     "deeply furrowed"
+    ]
+   ]
+  },
+  {
+   "a": "Carya illinoinensis",
+   "b": "Carya aquatica",
+   "differences": [
+    [
+     "shape",
+     "9-17 leaflets, often over 4 cm wide",
+     "9-11 leaflets, rarely over 4 cm wide"
+    ],
+    [
+     "edge",
+     "toothed",
+     "toothed or partly smooth"
+    ],
+    [
+     "stalk",
+     "leaflets on yellow-green stalks of 2-7 mm",
+     "leaflet stalks at most 2 mm, often red"
+    ],
+    [
+     "detail",
+     "aromatic when crushed",
+     "little or no smell"
+    ],
+    [
+     "fruit",
+     "oblong; nut smooth",
+     "flattened, 4-winged; nut flat and wrinkled"
+    ],
+    [
+     "bud",
+     "yellow",
+     "dark red-brown"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Mostly 9 or more leaflets, many of them curved like a sickle",
+    "2"
+   ],
+   [
+    "shape",
+    "Mostly 3-9 leaflets, straight or almost so",
+    "3"
+   ]
+  ],
+  "2": [
+   [
+    "stalk",
+    "Each leaflet on a yellow-green stalk of 2-7 mm; leaflets often over 4 cm wide",
+    [
+     "Carya illinoinensis"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaflets almost stalkless, stalk at most 2 mm and often red; leaflets rarely over 4 cm wide",
+    [
+     "Carya aquatica"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Most leaves with 5 leaflets",
+    "4"
+   ],
+   [
+    "shape",
+    "Most leaves with 7 or 9 leaflets",
+    "5"
+   ]
+  ],
+  "4": [
+   [
+    "edge",
+    "Under a lens, a small tuft of hairs just below the tip of each tooth; edge fringed with hairs",
+    [
+     "Carya ovata"
+    ]
+   ],
+   [
+    "edge",
+    "No tufts of hairs at the teeth, even under a lens",
+    [
+     "Carya glabra"
+    ]
+   ]
+  ],
+  "5": [
+   [
+    "detail",
+    "Leaflets clearly hairy below also in late summer",
+    "6"
+   ],
+   [
+    "detail",
+    "Leaflets hairless below in late summer, or almost so",
+    "7"
+   ]
+  ],
+  "6": [
+   [
+    "detail",
+    "Leaf very fragrant when crushed; hairs on the stalk dense, seen with the naked eye",
+    [
+     "Carya tomentosa"
+    ]
+   ],
+   [
+    "detail",
+    "Leaf with hardly any smell; hairs on the stalk soft and thin; whole leaf up to 90 cm",
+    [
+     "Carya laciniosa"
+    ]
+   ]
+  ],
+  "7": [
+   [
+    "bud",
+    "Buds bright yellow, their scales meeting edge to edge",
+    [
+     "Carya cordiformis"
+    ]
+   ],
+   [
+    "bud",
+    "Buds brown, their scales overlapping",
+    [
+     "Carya glabra"
+    ]
+   ]
+  ]
+ }
+}

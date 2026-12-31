@@ -1,0 +1,146 @@
+{
+ "genus": "Phellodendron",
+ "note": "The thick corky bark is typical but not always there: trees from Japan and Sakhalin, once kept as separate species, have thin bark. The two species are close; the outline of the leaflets and the flower heads are the best guides.",
+ "sources": [
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Phellodendron amurense",
+   "url": "https://plants.ces.ncsu.edu/plants/phellodendron-amurense/"
+  }
+ ],
+ "species": {
+  "Phellodendron amurense": {
+   "shape": "Compound, 5-13 leaflets, oval, long-pointed, 6-10 cm; whole leaf 25-38 cm; leaves in opposite pairs",
+   "edge": "Tiny blunt teeth, edge fringed with hairs",
+   "stalk": null,
+   "detail": "Glossy dark green above in typical trees; usually almost hairless below, but hairy in trees of Japanese origin; smells of turpentine when crushed",
+   "fruit": "Black berries about 1 cm, smelling of turpentine; on female trees, staying into winter",
+   "flower": "Small, yellowish green, in loose heads about as wide as high",
+   "bark": "Light grey, often thick, soft and corky, deeply furrowed; yellow inside",
+   "other": "The base of the leaf stalk hides the bud",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Phellodendron chinense": {
+   "shape": "Compound, 7-13 leaflets, long and narrow with almost parallel sides, 7-14 cm; leaves in opposite pairs",
+   "edge": null,
+   "stalk": null,
+   "detail": "Dark yellowish green above, densely hairy below, in one variety only on the veins",
+   "fruit": "Black berries about 1 cm",
+   "flower": "In compact, densely hairy heads, higher than wide, 5-6 cm",
+   "bark": "Dark grey-brown, thin, slightly cracked",
+   "other": "The base of the leaf stalk hides the bud",
+   "from": [
+    0
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Phellodendron amurense",
+   "b": "Phellodendron chinense",
+   "differences": [
+    [
+     "shape",
+     "leaflets oval, 6-10 cm",
+     "leaflets long and narrow, sides almost parallel, 7-14 cm"
+    ],
+    [
+     "detail",
+     "usually almost hairless below",
+     "usually densely hairy below"
+    ],
+    [
+     "flower",
+     "loose heads, as wide as high",
+     "compact heads, higher than wide"
+    ],
+    [
+     "bark",
+     "often thick and corky",
+     "thin, slightly cracked"
+    ]
+   ]
+  },
+  {
+   "a": "Phellodendron amurense",
+   "b": "Tetradium daniellii",
+   "differences": [
+    [
+     "stalk",
+     "its base hides the bud",
+     "does not cover the bud"
+    ],
+    [
+     "fruit",
+     "black berries",
+     "pods that open and show shiny black seeds"
+    ],
+    [
+     "flower",
+     "yellowish green, in loose heads as wide as high",
+     "whitish, in wide flat heads 10-16 cm across"
+    ],
+    [
+     "bark",
+     "often corky and furrowed",
+     "grey, smooth"
+    ]
+   ]
+  },
+  {
+   "a": "Phellodendron amurense",
+   "b": "Fraxinus excelsior",
+   "differences": [
+    [
+     "edge",
+     "tiny blunt teeth, fringed with hairs",
+     "small sharp teeth"
+    ],
+    [
+     "detail",
+     "smells of turpentine",
+     "no smell"
+    ],
+    [
+     "fruit",
+     "black berries",
+     "dry, with one long wing"
+    ],
+    [
+     "bark",
+     "often thick and corky",
+     "hard, criss-cross ridges"
+    ],
+    [
+     "bud",
+     "hidden in the base of the leaf stalk",
+     "black, easy to see"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaflets oval, 6-10 cm; flower and fruit heads loose, about as wide as high",
+    [
+     "Phellodendron amurense"
+    ]
+   ],
+   [
+    "shape",
+    "Leaflets long and narrow with almost parallel sides, 7-14 cm; flower and fruit heads compact, higher than wide",
+    [
+     "Phellodendron chinense"
+    ]
+   ]
+  ]
+ }
+}

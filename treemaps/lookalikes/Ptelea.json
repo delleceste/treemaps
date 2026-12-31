@@ -1,0 +1,77 @@
+{
+ "genus": "Ptelea",
+ "sources": [
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Ptelea trifoliata",
+   "url": "https://plants.ces.ncsu.edu/plants/ptelea-trifoliata/"
+  }
+ ],
+ "species": {
+  "Ptelea trifoliata": {
+   "shape": "Compound, always 3 leaflets, oval, 6-12 cm, the side ones smaller and lopsided at the base",
+   "edge": "Smooth or with faint teeth",
+   "stalk": "Long common stalk, 5-15 cm; the leaflets themselves almost stalkless",
+   "detail": "Glossy dark green above, pale below; tiny clear dots against the light; strong smell when crushed",
+   "fruit": "Flat, round, papery disc about 2.5 cm with 2-3 seeds in the middle, in bunches that stay into winter",
+   "flower": "Small, greenish white, about 1 cm, in heads 4-8 cm wide",
+   "bark": "Grey-brown, smooth, rougher with age",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Ptelea trifoliata",
+   "b": "Laburnum anagyroides",
+   "differences": [
+    [
+     "detail",
+     "glossy above; strong smell; clear dots against the light",
+     "dull, silky hairs below; no smell"
+    ],
+    [
+     "fruit",
+     "flat, round, papery discs",
+     "narrow pods"
+    ],
+    [
+     "flower",
+     "greenish white, small",
+     "bright yellow, in hanging chains"
+    ]
+   ]
+  },
+  {
+   "a": "Ptelea trifoliata",
+   "b": "Staphylea trifolia",
+   "differences": [
+    [
+     "shape",
+     "leaves set one at a time",
+     "leaves in opposite pairs"
+    ],
+    [
+     "edge",
+     "smooth or with faint teeth",
+     "finely, sharply toothed"
+    ],
+    [
+     "fruit",
+     "flat, round, papery discs",
+     "swollen papery bladders"
+    ],
+    [
+     "flower",
+     "greenish white, in flat heads",
+     "white bells, in hanging bunches"
+    ]
+   ]
+  }
+ ]
+}

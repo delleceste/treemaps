@@ -1,0 +1,130 @@
+{
+ "genus": "Cotinus",
+ "note": "Purple-leaved garden smoke bushes are mostly forms of Cotinus coggygria, some of them hybrids of the two species.",
+ "sources": [
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Cotinus coggygria",
+   "url": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Cotinus obovatus",
+   "url": "https://plants.ces.ncsu.edu/plants/cotinus-obovatus/"
+  }
+ ],
+ "species": {
+  "Cotinus coggygria": {
+   "shape": "Simple, oval to almost round, 3-8 cm, tip rounded or slightly notched, base narrowed suddenly",
+   "edge": "Smooth",
+   "stalk": "Slender, 1-4 cm",
+   "detail": "Hairless; clear parallel side veins; strong smell when crushed; turns red and orange in autumn",
+   "fruit": "Tiny, kidney-shaped, 3-4 mm, few, in large feathery clouds 15-20 cm long of pink or greenish hairs",
+   "flower": "Tiny, yellowish, in large loose bunches",
+   "bark": "Light grey, smooth, rougher with age",
+   "other": "Broad bush, to 5 m",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Cotinus obovatus": {
+   "shape": "Simple, widest above the middle, 6-12 cm, tip rounded, base wedge-shaped",
+   "edge": "Smooth",
+   "stalk": "1.5-3.5 cm",
+   "detail": "Silky hairs below when young; brilliant orange and scarlet in autumn",
+   "fruit": "Tiny, about 3 mm, very few, in thin feathery bunches 10-15 cm long with brownish or pale purple hairs, not showy",
+   "flower": "Tiny, male and female on different plants",
+   "bark": "Grey-brown, furrowed, with flaky scales when old",
+   "other": "Upright shrub or small tree, to 10-12 m",
+   "from": [
+    0,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Cotinus coggygria",
+   "b": "Cotinus obovatus",
+   "differences": [
+    [
+     "shape",
+     "3-8 cm, oval to round, base narrowed suddenly",
+     "6-12 cm, widest above the middle, base wedge-shaped"
+    ],
+    [
+     "detail",
+     "hairless",
+     "silky below when young"
+    ],
+    [
+     "fruit",
+     "large, showy feathery clouds",
+     "thin, plain feathery bunches"
+    ],
+    [
+     "bark",
+     "smooth for long",
+     "furrowed and flaky"
+    ],
+    [
+     "habit",
+     "broad bush",
+     "upright, often a small tree"
+    ]
+   ]
+  },
+  {
+   "a": "Cotinus coggygria",
+   "b": "Prunus mahaleb",
+   "differences": [
+    [
+     "edge",
+     "smooth",
+     "finely, bluntly toothed"
+    ],
+    [
+     "stalk",
+     "1-4 cm, no glands",
+     "1-2 cm, often with one or two small glands"
+    ],
+    [
+     "detail",
+     "straight parallel side veins",
+     "side veins curved along the edge"
+    ],
+    [
+     "fruit",
+     "feathery clouds with few tiny dry fruits",
+     "small black cherries"
+    ],
+    [
+     "flower",
+     "tiny, yellowish",
+     "white, scented, about 1.5 cm"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "Leaf 3-8 cm, oval to round, narrowed suddenly at the base",
+    [
+     "Cotinus coggygria"
+    ]
+   ],
+   [
+    "shape",
+    "Leaf 6-12 cm, widest above the middle, tapering to a wedge-shaped base",
+    [
+     "Cotinus obovatus"
+    ]
+   ]
+  ]
+ }
+}

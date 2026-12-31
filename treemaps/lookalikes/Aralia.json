@@ -1,0 +1,190 @@
+{
+ "genus": "Aralia",
+ "note": "All three have huge leaves divided twice and spiny stems. Aralia elata is much the commonest in Europe, and many trees recorded as Aralia chinensis may be this one: the shape of the flower head decides.",
+ "sources": [
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "Go Botany, Native Plant Trust: key to Aralia",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/aralia/"
+  }
+ ],
+ "species": {
+  "Aralia elata": {
+   "shape": "Compound, divided twice; leaflets oval, pointed, 6-12 cm; whole leaf 40-80 cm, at times over 1 m",
+   "edge": "Rather broad teeth, or small ones far apart",
+   "stalk": "Leaflets almost stalkless",
+   "detail": "Side veins run straight into the teeth; hairy on the veins below when young",
+   "fruit": "Small black berries",
+   "flower": "Whitish, in a broad umbrella-shaped head 30-45 cm across: many branches spread from a very short axis; late summer",
+   "bark": null,
+   "other": "Stems usually spiny; twigs light grey",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Aralia chinensis": {
+   "shape": "Compound, divided twice; leaflets broad oval, 5-10 cm; whole leaf 40-80 cm",
+   "edge": "Small teeth, close together",
+   "stalk": "Leaflets almost stalkless or on short stalks",
+   "detail": "Side veins end in the teeth; hairy and paler below",
+   "fruit": "Small berries, about 3 mm",
+   "flower": "Whitish, in a long head 25-40 cm, with one long main axis",
+   "bark": null,
+   "other": "Less spiny than Aralia spinosa",
+   "from": [
+    0
+   ]
+  },
+  "Aralia spinosa": {
+   "shape": "Compound, divided twice; leaflets oval, pointed, 5-8 cm; whole leaf 40-80 cm, usually with prickles above",
+   "edge": "Small teeth, mostly pressed to the edge",
+   "stalk": "Leaflets on clear stalks of their own, over 2 mm",
+   "detail": "Side veins bend and join before they reach the edge; bluish and almost hairless below",
+   "fruit": "Black berries about 6 mm",
+   "flower": "Whitish, in long heads 20-35 cm with a long main axis; late summer",
+   "bark": null,
+   "other": "Stems very spiny; twigs light brown",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Aralia elata",
+   "b": "Aralia spinosa",
+   "differences": [
+    [
+     "shape",
+     "leaflets 6-12 cm",
+     "leaflets 5-8 cm"
+    ],
+    [
+     "stalk",
+     "leaflets almost stalkless",
+     "leaflets on stalks over 2 mm"
+    ],
+    [
+     "detail",
+     "side veins run into the teeth",
+     "side veins bend and join before the edge"
+    ],
+    [
+     "flower",
+     "umbrella-shaped, main axis very short",
+     "long, with a long main axis"
+    ],
+    [
+     "twig",
+     "light grey",
+     "light brown, very spiny"
+    ]
+   ]
+  },
+  {
+   "a": "Aralia elata",
+   "b": "Aralia chinensis",
+   "differences": [
+    [
+     "edge",
+     "teeth broad, or far apart",
+     "small teeth close together"
+    ],
+    [
+     "detail",
+     "hairy only on the veins below, when young",
+     "hairy below"
+    ],
+    [
+     "flower",
+     "umbrella-shaped, main axis very short",
+     "long, with one long main axis"
+    ]
+   ]
+  },
+  {
+   "a": "Aralia chinensis",
+   "b": "Aralia spinosa",
+   "differences": [
+    [
+     "stalk",
+     "leaflets almost stalkless or on short stalks",
+     "leaflets on stalks over 2 mm"
+    ],
+    [
+     "detail",
+     "veins end in the teeth; hairy below",
+     "veins join before the edge; almost hairless below"
+    ],
+    [
+     "fruit",
+     "about 3 mm",
+     "about 6 mm"
+    ],
+    [
+     "twig",
+     "few spines",
+     "very spiny"
+    ]
+   ]
+  },
+  {
+   "a": "Aralia elata",
+   "b": "Rhus typhina",
+   "differences": [
+    [
+     "shape",
+     "divided twice; leaflets oval",
+     "divided once; leaflets narrow"
+    ],
+    [
+     "fruit",
+     "small black berries",
+     "upright red velvety cones"
+    ],
+    [
+     "twig",
+     "spiny",
+     "velvety, without spines"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "stalk",
+    "Each leaflet on a clear stalk of its own, over 2 mm; side veins bend and join before the edge",
+    [
+     "Aralia spinosa"
+    ]
+   ],
+   [
+    "stalk",
+    "Leaflets almost stalkless; side veins run into the teeth",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "flower",
+    "Flower or fruit head umbrella-shaped, its branches spreading from a very short axis",
+    [
+     "Aralia elata"
+    ]
+   ],
+   [
+    "flower",
+    "Flower or fruit head long, with one long main axis",
+    [
+     "Aralia chinensis"
+    ]
+   ]
+  ]
+ }
+}

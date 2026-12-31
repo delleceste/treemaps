@@ -1,0 +1,94 @@
+{
+ "genus": "Searsia",
+ "note": "In Europe both grow wild only in dry places in Sicily. Look at many leaves: a single leaf with 3 leaflets does not decide.",
+ "sources": [
+  {
+   "name": "Flora Europaea vol. 2: Rhus (Plazi)",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC3E26AFCBAF180D79BF249"
+  },
+  {
+   "name": "Flora Europaea vol. 2: Rhus tripartita (Plazi)",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC2E26BFF30FA86D96BF9D6"
+  },
+  {
+   "name": "Flora Europaea vol. 2: Rhus pentaphylla (Plazi)",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC2E26BFF31FC90DFC5FA8F"
+  }
+ ],
+ "species": {
+  "Searsia tripartita": {
+   "shape": "Compound, all leaves with 3 leaflets spread from one point",
+   "edge": "Smooth, or with 2-3 teeth on each side",
+   "stalk": null,
+   "detail": null,
+   "fruit": "Small, red",
+   "flower": "Greenish, in clearly branched bunches",
+   "bark": null,
+   "other": "Bark of the twigs brown; thorny shrub",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Searsia pentaphylla": {
+   "shape": "Compound, 3-5 leaflets spread from one point, at least some leaves with 5; leaflets up to 2 cm, widest near the tip",
+   "edge": "Smooth to shallowly lobed, mostly with 3 teeth at the tip",
+   "stalk": "Winged in its upper half",
+   "detail": null,
+   "fruit": "Small, red, with 3 bumps at the tip",
+   "flower": "Pale yellow, in slender, hardly branched bunches shorter than the leaves",
+   "bark": null,
+   "other": "Bark of the twigs grey; thorny shrub or tree to 7 m",
+   "from": [
+    0,
+    2
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Searsia tripartita",
+   "b": "Searsia pentaphylla",
+   "differences": [
+    [
+     "shape",
+     "all leaves with 3 leaflets",
+     "at least some leaves with 5 leaflets"
+    ],
+    [
+     "edge",
+     "smooth, or 2-3 teeth on each side",
+     "smooth, or 3 teeth at the tip"
+    ],
+    [
+     "flower",
+     "greenish, in branched bunches",
+     "pale yellow, in slender, hardly branched bunches"
+    ],
+    [
+     "twig",
+     "bark brown",
+     "bark grey"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "All leaves with 3 leaflets; bark of the twigs brown",
+    [
+     "Searsia tripartita"
+    ]
+   ],
+   [
+    "shape",
+    "At least some leaves with 5 leaflets; bark of the twigs grey",
+    [
+     "Searsia pentaphylla"
+    ]
+   ]
+  ]
+ }
+}

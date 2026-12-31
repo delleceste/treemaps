@@ -197,7 +197,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/woods/{z}/{x}/{y}.mvt?species=Fagus sylvatica` | woods with the species among the main trees, as vector tiles (polygons, zooms 7 to 13); the species list says in which regions (`woods_in`) |
 | `GET /api/v1/inventory/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | forest plots as vector tiles |
 
-**Android:** the quickest app is a WebView (or Trusted Web Activity) on the page. A native one would use MapLibre Native with
+**Android:** [android/](android/README.md) is an app around the page, for a server of your own. A native one would use MapLibre Native with
 the same vector tiles. When `source` is `own`, `layers.squares` holds every species in one tile (properties `species`, `kind`, `total`).
 When it is `live`, `layers.records` needs `{key}` replaced with each of a species' `gbif_keys`, and `layers.inventory` holds the plots.
 

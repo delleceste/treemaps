@@ -1,0 +1,58 @@
+{
+ "genus": "Tetradium",
+ "note": "Often labelled Evodia or Euodia, also with the names hupehensis and henryi.",
+ "sources": [
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Tetradium daniellii",
+   "url": "https://plants.ces.ncsu.edu/plants/tetradium-daniellii/"
+  }
+ ],
+ "species": {
+  "Tetradium daniellii": {
+   "shape": "Compound, 7-11 leaflets (rarely 5), oval, 5-12 cm, short-pointed; leaves in opposite pairs",
+   "edge": "Smooth or with tiny blunt teeth",
+   "stalk": "3-6 cm below the first leaflets; leaflets almost stalkless or on short stalks",
+   "detail": "Dark green above, paler below, long hairs along the midrib",
+   "fruit": "Small reddish pods about 8 mm, with a short beak, opening to show shiny black seeds",
+   "flower": "Whitish, small, in many wide heads 10-16 cm across, in summer",
+   "bark": "Light grey, smooth",
+   "other": "Buds without scales, easy to see",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Tetradium daniellii",
+   "b": "Fraxinus ornus",
+   "differences": [
+    [
+     "shape",
+     "7-11 leaflets",
+     "5-9 leaflets"
+    ],
+    [
+     "edge",
+     "smooth or tiny blunt teeth",
+     "finely toothed"
+    ],
+    [
+     "fruit",
+     "small pods with shiny black seeds",
+     "dry, with one long wing"
+    ],
+    [
+     "flower",
+     "wide flat heads, in summer",
+     "feathery, scented, in spring"
+    ]
+   ]
+  }
+ ]
+}

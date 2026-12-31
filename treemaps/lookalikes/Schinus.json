@@ -1,0 +1,125 @@
+{
+ "genus": "Schinus",
+ "note": "The two are easy to tell apart. The weeping pepper trees of parks and streets are recorded as Schinus molle; many of them belong to what some authors separate as Schinus areira.",
+ "sources": [
+  {
+   "name": "VicFlora, Royal Botanic Gardens Victoria: Schinus molle var. areira",
+   "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/f803cb18-c1a3-4263-8851-2182e927ef51"
+  },
+  {
+   "name": "NSW WeedWise: Broad-leaf pepper tree",
+   "url": "https://weeds.dpi.nsw.gov.au/Weed?id=23"
+  }
+ ],
+ "species": {
+  "Schinus molle": {
+   "shape": "Compound, 15-41 very narrow leaflets, 1.5-6 cm long and 3-10 mm wide, not in exact pairs; whole leaf 8-25 cm, hanging",
+   "edge": "Smooth or toothed",
+   "stalk": null,
+   "detail": "Peppery smell when crushed",
+   "fruit": "Round, shiny, pink, 5-7 mm, in hanging bunches",
+   "flower": "Tiny, petals about 2 mm, in bunches; most of the year",
+   "bark": null,
+   "other": "Broad weeping crown, to about 12 m",
+   "from": [
+    0
+   ]
+  },
+  "Schinus terebinthifolia": {
+   "shape": "Compound, 3-9 oval leaflets in pairs, the end one slightly larger; pale, very clear midrib",
+   "edge": null,
+   "stalk": "Common stalk often slightly winged",
+   "detail": "Dark green; peppery smell when crushed",
+   "fruit": "Round, bright red, 4-5 mm, in dense bunches; on female trees only",
+   "flower": "Tiny, white, petals about 2 mm, mostly in autumn",
+   "bark": null,
+   "other": "Branches do not hang",
+   "from": [
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Schinus molle",
+   "b": "Schinus terebinthifolia",
+   "differences": [
+    [
+     "shape",
+     "15-41 very narrow leaflets, 3-10 mm wide",
+     "3-9 broad oval leaflets"
+    ],
+    [
+     "fruit",
+     "pink, loose hanging bunches",
+     "bright red, dense bunches"
+    ],
+    [
+     "habit",
+     "weeping",
+     "not weeping"
+    ]
+   ]
+  },
+  {
+   "a": "Schinus molle",
+   "b": "Salix babylonica",
+   "differences": [
+    [
+     "shape",
+     "compound, 15-41 small narrow leaflets",
+     "simple, narrow, 8-15 cm"
+    ],
+    [
+     "detail",
+     "evergreen, peppery smell when crushed",
+     "falls in winter, no smell"
+    ],
+    [
+     "fruit",
+     "pink berries",
+     "tiny capsules with white down"
+    ]
+   ]
+  },
+  {
+   "a": "Schinus terebinthifolia",
+   "b": "Pistacia lentiscus",
+   "differences": [
+    [
+     "shape",
+     "3-9 leaflets, with an end leaflet",
+     "4-12 leaflets in pairs, no end leaflet"
+    ],
+    [
+     "detail",
+     "smells of pepper",
+     "smells of resin"
+    ],
+    [
+     "fruit",
+     "bright red, 4-5 mm",
+     "red, then black, 4-5 mm"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "shape",
+    "15 or more very narrow leaflets, at most 1 cm wide, on hanging branches",
+    [
+     "Schinus molle"
+    ]
+   ],
+   [
+    "shape",
+    "3-9 broad oval leaflets",
+    [
+     "Schinus terebinthifolia"
+    ]
+   ]
+  ]
+ }
+}

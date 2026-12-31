@@ -1,0 +1,62 @@
+{
+ "genus": "Toona",
+ "sources": [
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  },
+  {
+   "name": "North Carolina Extension Plant Toolbox: Toona sinensis",
+   "url": "https://plants.ces.ncsu.edu/plants/toona-sinensis/"
+  }
+ ],
+ "species": {
+  "Toona sinensis": {
+   "shape": "Compound, 10-22 leaflets, the end one usually missing; leaflets narrow oval, pointed, 8-15 cm; whole leaf 25-50 cm",
+   "edge": "Smooth or with faint teeth far apart; no large teeth at the base",
+   "stalk": "Long common stalk; leaflets on short stalks",
+   "detail": "Smells of onion or garlic; young leaves purplish red, pink in some garden forms; light green below",
+   "fruit": "Woody capsules about 2.5 cm that open like a star",
+   "flower": "Small, white, scented, in hanging bunches about 30 cm long",
+   "bark": "Grey to dark brown, peeling in strips; pink to red inside",
+   "other": "Suckers can form thickets",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Toona sinensis",
+   "b": "Juglans nigra",
+   "differences": [
+    [
+     "edge",
+     "smooth or faint teeth far apart",
+     "finely toothed all along"
+    ],
+    [
+     "detail",
+     "smells of onion or garlic",
+     "spicy smell; hairy below"
+    ],
+    [
+     "fruit",
+     "woody capsules opening like a star",
+     "green balls with a nut"
+    ],
+    [
+     "bark",
+     "peeling in strips",
+     "deeply furrowed"
+    ],
+    [
+     "twig",
+     "pith not in chambers",
+     "pith divided into chambers"
+    ]
+   ]
+  }
+ ]
+}

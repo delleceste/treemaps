@@ -1,0 +1,212 @@
+{
+ "genus": "Pterocarya",
+ "note": "The Caucasian wingnut is by far the commonest in Europe. Its hybrid with the Chinese wingnut, Pterocarya × rehderiana, is planted too: the stalk is only partly or unevenly winged and the fruit wings are oval. Pull a leaf stalk through your fingers to feel for wings.",
+ "sources": [
+  {
+   "name": "J. De Langhe, Vegetative key to the Juglandaceae, Ghent University Botanical Garden",
+   "url": "https://www.henriettes-herb.com/galleries/botany/jugl-keys.html"
+  },
+  {
+   "name": "A. Rehder, Manual of Cultivated Trees and Shrubs, 2nd edition",
+   "url": "https://archive.org/details/in.ernet.dli.2015.29784"
+  }
+ ],
+ "species": {
+  "Pterocarya fraxinifolia": {
+   "shape": "Compound, 11-21 leaflets, the end one usually present; leaflets oblong, pointed, 8-12 cm; whole leaf 20-60 cm",
+   "edge": "Finely, sharply toothed",
+   "stalk": "Common stalk round, hairless, without wings",
+   "detail": "The base of the leaflets often overlaps the common stalk; hairless below but for star-shaped hairs along the midrib",
+   "fruit": "Hanging strings 20-45 cm long of small green nuts, each with two half-round wings, 1.5-2 cm across",
+   "flower": null,
+   "bark": "Deeply furrowed",
+   "other": "Buds long, stalked, without scales; often several trunks and many suckers",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Pterocarya stenoptera": {
+   "shape": "Compound, 11-23 leaflets, the end one often missing; leaflets narrow oblong, 4-10 cm; whole leaf 20-40 cm",
+   "edge": "Finely toothed",
+   "stalk": "Common stalk with a flat green wing along each side, over its whole length; the wing is at times toothed",
+   "detail": "Slightly hairy on the veins below",
+   "fruit": "Hanging strings 20-30 cm long of small nuts, each with two narrow, upright wings, much longer than wide, 1.5-2 cm",
+   "flower": null,
+   "bark": null,
+   "other": "Buds without scales",
+   "from": [
+    0,
+    1
+   ]
+  },
+  "Pterocarya rhoifolia": {
+   "shape": "Compound, 11-21 leaflets; leaflets oblong, pointed, 6-12 cm; whole leaf 20-40 cm",
+   "edge": "Finely, sharply toothed",
+   "stalk": "Common stalk round, without wings, finely hairy when young",
+   "detail": "Hairy on the veins below, or almost hairless",
+   "fruit": "Hanging strings 20-30 cm long of small nuts with two broad wings, wider than long, 2-2.5 cm across",
+   "flower": null,
+   "bark": null,
+   "other": "Buds with 2-4 large brown scales, which fall during winter",
+   "from": [
+    0,
+    1
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Pterocarya fraxinifolia",
+   "b": "Pterocarya stenoptera",
+   "differences": [
+    [
+     "shape",
+     "end leaflet usually present; leaflets 8-12 cm",
+     "end leaflet often missing; leaflets 4-10 cm"
+    ],
+    [
+     "stalk",
+     "round, without wings",
+     "a flat green wing along each side"
+    ],
+    [
+     "fruit",
+     "wings half-round, as wide as long",
+     "wings narrow, much longer than wide"
+    ]
+   ]
+  },
+  {
+   "a": "Pterocarya fraxinifolia",
+   "b": "Pterocarya rhoifolia",
+   "differences": [
+    [
+     "stalk",
+     "hairless",
+     "finely hairy when young"
+    ],
+    [
+     "fruit",
+     "1.5-2 cm across the wings; strings to 45 cm",
+     "2-2.5 cm across the wings; strings to 30 cm"
+    ],
+    [
+     "bud",
+     "without scales",
+     "with 2-4 brown scales until winter"
+    ]
+   ]
+  },
+  {
+   "a": "Pterocarya fraxinifolia",
+   "b": "Ailanthus altissima",
+   "differences": [
+    [
+     "edge",
+     "finely toothed all along",
+     "smooth, but for 1-4 blunt teeth at the base, each with a gland below"
+    ],
+    [
+     "detail",
+     "no bad smell; leaflet bases often overlap the common stalk",
+     "unpleasant smell when rubbed; leaflets on short stalks"
+    ],
+    [
+     "fruit",
+     "long hanging strings of small nuts with two round wings",
+     "large bunches of dry, twisted, narrow wings"
+    ],
+    [
+     "bark",
+     "deeply furrowed",
+     "smooth with pale lines"
+    ]
+   ]
+  },
+  {
+   "a": "Pterocarya fraxinifolia",
+   "b": "Fraxinus excelsior",
+   "differences": [
+    [
+     "shape",
+     "11-21 leaflets; leaves set one at a time",
+     "9-13 leaflets; leaves in opposite pairs"
+    ],
+    [
+     "fruit",
+     "long hanging strings of small nuts with two round wings",
+     "bunches of dry fruits with one long wing"
+    ],
+    [
+     "bud",
+     "brown, long, without scales",
+     "short, black"
+    ]
+   ]
+  },
+  {
+   "a": "Pterocarya stenoptera",
+   "b": "Rhus coriaria",
+   "differences": [
+    [
+     "shape",
+     "leaflets 4-10 cm",
+     "leaflets 2.5-5 cm"
+    ],
+    [
+     "edge",
+     "finely toothed",
+     "coarsely toothed"
+    ],
+    [
+     "stalk",
+     "flat wing over its whole length",
+     "narrow wing, at least between the upper leaflets"
+    ],
+    [
+     "fruit",
+     "hanging strings of winged nuts",
+     "upright, dense, dark red hairy heads"
+    ],
+    [
+     "habit",
+     "tall tree",
+     "shrub or small tree"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "stalk",
+    "The common stalk has a flat green wing along each side, between the leaflets",
+    [
+     "Pterocarya stenoptera"
+    ]
+   ],
+   [
+    "stalk",
+    "The common stalk is round, without wings",
+    "2"
+   ]
+  ],
+  "2": [
+   [
+    "bud",
+    "Buds without scales, like tiny folded brown leaves; the common stalk is hairless",
+    [
+     "Pterocarya fraxinifolia"
+    ]
+   ],
+   [
+    "bud",
+    "Buds wrapped in 2-4 large brown scales until winter; the common stalk is finely hairy when young",
+    [
+     "Pterocarya rhoifolia"
+    ]
+   ]
+  ]
+ }
+}

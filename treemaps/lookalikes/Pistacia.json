@@ -1,0 +1,335 @@
+{
+ "genus": "Pistacia",
+ "note": "Mastic, terebinth and their hybrid grow together around the Mediterranean; look at several leaves, as the end leaflet and the wing of the stalk vary. Chinese pistache, Pistacia chinensis, is planted in streets: 8-14 narrow, long-pointed leaflets, no end leaflet and no wing. Rub a leaf: all smell of resin.",
+ "sources": [
+  {
+   "name": "M. G. AL-Saghir & D. M. Porter, Taxonomic revision of the genus Pistacia L.",
+   "url": "https://www.scirp.org/journal/paperinformation.aspx?paperid=16645"
+  },
+  {
+   "name": "Flora Europaea vol. 2: Pistacia (Plazi)",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC2E26BFD02F5C9DEE3F314"
+  },
+  {
+   "name": "Flora Europaea vol. 2: Pistacia lentiscus (Plazi)",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC2E26BF934FA86D315F847"
+  },
+  {
+   "name": "Flora Europaea vol. 2: Pistacia terebinthus (Plazi)",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC2E26BFF3CF308DCCCFD6F"
+  },
+  {
+   "name": "Flora Europaea vol. 2: Pistacia atlantica (Plazi)",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC2E26BF934FCE3D03DFC7C"
+  },
+  {
+   "name": "Flora Europaea vol. 2: Pistacia vera (Plazi)",
+   "url": "https://tb.plazi.org/GgServer/xhtml/03B0402CFEC2E26BF934FBFDDCEEFA8F"
+  }
+ ],
+ "species": {
+  "Pistacia lentiscus": {
+   "shape": "Compound, 4-12 leaflets in pairs, nearly always without an end leaflet; leaflets narrow oval, 1.5-4.5 cm; whole leaf 2-8 cm",
+   "edge": "Smooth; leaflet ends in a tiny point",
+   "stalk": "Hairless, flattened, with a green wing along each side between the leaflets",
+   "detail": "Evergreen, leathery, paler below; strong smell of resin",
+   "fruit": "Round, 4-5 mm, red, then black, in dense short spikes beside the leaves",
+   "flower": "Tiny, yellowish or purplish, in dense spikes to 4-5 cm",
+   "bark": null,
+   "other": "Shrub, seldom a small tree",
+   "from": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Pistacia terebinthus": {
+   "shape": "Compound, 3-11 leaflets, usually with an end leaflet, which is the smallest; leaflets oval, 3.5-8 cm; whole leaf 10-19 cm",
+   "edge": "Smooth; leaflet ends in a tiny point",
+   "stalk": "Hairless, rounded, without wings",
+   "detail": "Falls in winter; leathery when mature; strong smell of resin; often with red horn-shaped galls",
+   "fruit": "Slightly flattened, 5-7 mm, red, then blue or brown, in large loose bunches to 15 cm or more",
+   "flower": "Tiny, brownish, in loose branched bunches",
+   "bark": null,
+   "other": "Shrub or small tree, 2-6 m",
+   "from": [
+    0,
+    1,
+    3
+   ]
+  },
+  "Pistacia vera": {
+   "shape": "Compound, 3-5 broad leaflets (at times 1), 4-8 cm long and 3-5.5 cm wide, the end one often largest; whole leaf 10-17 cm",
+   "edge": "Smooth; tip blunt or with a tiny point",
+   "stalk": "Finely hairy, flattened, not or hardly winged",
+   "detail": "Falls in winter; finely hairy when young",
+   "fruit": "The pistachio: 1.8-2.5 cm, reddish to pale green, in bunches",
+   "flower": "Tiny, without petals, in short bunches to 5 cm",
+   "bark": null,
+   "other": "Small orchard tree, 1-5 m",
+   "from": [
+    0,
+    1,
+    5
+   ]
+  },
+  "Pistacia × saportae": {
+   "shape": "Compound, 7-9 leaflets, with an end leaflet smaller and narrower than the rest; leaflets oblong, to 6 cm; whole leaf to 10 cm",
+   "edge": "Smooth; leaflets often slightly curved, pointed",
+   "stalk": "With a narrow green wing along each side",
+   "detail": "Leathery, stays green; darker above",
+   "fruit": "Round, 3-5 mm, greenish pink, in bunches to 7.5 cm",
+   "flower": null,
+   "bark": null,
+   "other": "Hybrid of mastic and terebinth, found singly where both grow; shrub 2-3 m",
+   "from": [
+    0,
+    2
+   ]
+  },
+  "Pistacia atlantica": {
+   "shape": "Compound, 7-11 leaflets (rarely 5) with an end leaflet; leaflets narrow, 3-7 cm long and 0.5-2 cm wide; whole leaf 8-18 cm",
+   "edge": "Smooth; tip blunt, without a point",
+   "stalk": "Finely hairy, flattened, with a narrow wing along each side",
+   "detail": "Falls in winter; thin",
+   "fruit": "Small, reddish, many together in stout branched bunches",
+   "flower": "Tiny, reddish, in dense branched bunches",
+   "bark": null,
+   "other": "Can grow into a real tree, to 15 m, with a broad round crown",
+   "from": [
+    0,
+    1,
+    4
+   ]
+  }
+ },
+ "similar": [
+  {
+   "a": "Pistacia lentiscus",
+   "b": "Pistacia terebinthus",
+   "differences": [
+    [
+     "shape",
+     "no end leaflet; leaflets 1.5-4.5 cm",
+     "usually an end leaflet; leaflets 3.5-8 cm"
+    ],
+    [
+     "stalk",
+     "green wing along each side",
+     "without wings"
+    ],
+    [
+     "detail",
+     "evergreen",
+     "falls in winter, turning red"
+    ],
+    [
+     "fruit",
+     "dense short spikes, red then black",
+     "large loose bunches, red then blue or brown"
+    ]
+   ]
+  },
+  {
+   "a": "Pistacia lentiscus",
+   "b": "Pistacia × saportae",
+   "differences": [
+    [
+     "shape",
+     "no end leaflet; leaflets 1.5-4.5 cm",
+     "with a small, narrow end leaflet; leaflets to 6 cm"
+    ],
+    [
+     "fruit",
+     "dense short spikes",
+     "bunches to 7.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Pistacia terebinthus",
+   "b": "Pistacia × saportae",
+   "differences": [
+    [
+     "shape",
+     "whole leaf 10-19 cm; leaflets to 8 cm",
+     "whole leaf to 10 cm; leaflets to 6 cm"
+    ],
+    [
+     "stalk",
+     "without wings",
+     "narrow green wing along each side"
+    ],
+    [
+     "detail",
+     "falls in winter",
+     "stays green"
+    ]
+   ]
+  },
+  {
+   "a": "Pistacia terebinthus",
+   "b": "Pistacia atlantica",
+   "differences": [
+    [
+     "shape",
+     "oval leaflets, 1-3 cm wide",
+     "narrow leaflets, 0.5-2 cm wide"
+    ],
+    [
+     "edge",
+     "leaflet ends in a tiny point",
+     "leaflet blunt, without a point"
+    ],
+    [
+     "stalk",
+     "hairless, without wings",
+     "finely hairy, narrowly winged"
+    ],
+    [
+     "habit",
+     "shrub or small tree",
+     "can become a large tree"
+    ]
+   ]
+  },
+  {
+   "a": "Pistacia terebinthus",
+   "b": "Pistacia vera",
+   "differences": [
+    [
+     "shape",
+     "3-11 leaflets, 1-3 cm wide, the end one smallest",
+     "3-5 leaflets, 3-5.5 cm wide, the end one often largest"
+    ],
+    [
+     "stalk",
+     "hairless",
+     "finely hairy"
+    ],
+    [
+     "fruit",
+     "5-7 mm",
+     "1.8-2.5 cm"
+    ]
+   ]
+  },
+  {
+   "a": "Pistacia terebinthus",
+   "b": "Fraxinus ornus",
+   "differences": [
+    [
+     "shape",
+     "leaves set one at a time; end leaflet small",
+     "leaves in opposite pairs; end leaflet as large as the others"
+    ],
+    [
+     "edge",
+     "smooth",
+     "finely toothed"
+    ],
+    [
+     "detail",
+     "strong smell of resin",
+     "no smell"
+    ],
+    [
+     "fruit",
+     "small berries",
+     "dry, with one long wing"
+    ],
+    [
+     "flower",
+     "brownish, tiny",
+     "white, feathery, scented"
+    ]
+   ]
+  },
+  {
+   "a": "Pistacia lentiscus",
+   "b": "Ceratonia siliqua",
+   "differences": [
+    [
+     "shape",
+     "leaflets narrow oval, 1.5-4.5 cm",
+     "leaflets broad, almost round, 3-7 cm, often notched at the tip"
+    ],
+    [
+     "stalk",
+     "green wing along each side",
+     "without wings"
+    ],
+    [
+     "detail",
+     "strong smell of resin",
+     "no smell of resin"
+    ],
+    [
+     "fruit",
+     "small red to black berries",
+     "long brown pods, 10-20 cm"
+    ]
+   ]
+  }
+ ],
+ "key": {
+  "1": [
+   [
+    "stalk",
+    "The common stalk has a green wing along each side, between the leaflets",
+    "2"
+   ],
+   [
+    "stalk",
+    "The common stalk has no wing, or hardly any",
+    "4"
+   ]
+  ],
+  "2": [
+   [
+    "detail",
+    "Leaf leathery, green also in winter",
+    "3"
+   ],
+   [
+    "detail",
+    "Leaf thin, falls in winter; leaflets narrow and blunt",
+    [
+     "Pistacia atlantica"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "shape",
+    "Leaflets all in pairs, no single one at the end; leaflets under 4.5 cm",
+    [
+     "Pistacia lentiscus"
+    ]
+   ],
+   [
+    "shape",
+    "A single small leaflet at the end; leaflets up to 6 cm",
+    [
+     "Pistacia × saportae"
+    ]
+   ]
+  ],
+  "4": [
+   [
+    "shape",
+    "3-5 broad leaflets, 3-5.5 cm wide, the end one often largest",
+    [
+     "Pistacia vera"
+    ]
+   ],
+   [
+    "shape",
+    "Mostly 6-11 leaflets, under 3.2 cm wide, the end one smallest or missing",
+    [
+     "Pistacia terebinthus"
+    ]
+   ]
+  ]
+ }
+}
