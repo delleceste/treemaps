@@ -16,7 +16,7 @@ from .scatter import Scatter
 
 EXTENT = 4096
 TILE_FORMAT = 3  # raise when the content of the tiles changes
-LEAF_FORMAT = 5  # the same for the leaf tiles
+LEAF_FORMAT = 6  # the same for the leaf tiles
 LEAVES_FROM = 10  # zoom
 CELLS = 256  # points closer than 1/256 of a tile are drawn as one
 
@@ -234,14 +234,14 @@ class Store:
         return [r for r in rows if self.is_tree(r[0])]
 
     def _leaves_tile(self, z, x, y, genus=None, area="EUROPE"):
-        """Vector tile, layer `leaves`: see scatter. Properties: `species`, `leaf` (its shape in leaves.json), `status`, and `size` in pixels."""
+        """Vector tile, layer `leaves`: see scatter. Properties: `species`, `leaf` (its shape in leaves.json), `status`, and in pixels at this `zoom` `size` and `room`."""
         if z < LEAVES_FROM:
             return b""
         features = {}
-        for px, py, size, name, country in self.scatter.tile(z, x, y, genus, area):
-            features.setdefault((name, self.status_in(name, country), size), []).append((int(px * EXTENT), int(py * EXTENT)))
-        return mvt.encode("leaves", ((dict(species=name, leaf=leaf_of(name) or "egg", status=status, size=size), sorted(points))
-                                     for (name, status, size), points in features.items()), EXTENT)
+        for px, py, size, room, name, country in self.scatter.tile(z, x, y, genus, area):
+            features.setdefault((name, self.status_in(name, country), size, room), []).append((int(px * EXTENT), int(py * EXTENT)))
+        return mvt.encode("leaves", ((dict(species=name, leaf=leaf_of(name) or "egg", status=status, size=size, room=room, zoom=z), sorted(points))
+                                     for (name, status, size, room), points in features.items()), EXTENT)
 
     def tree(self, name, lat, lon):
         """What our own copy and the checklist know of a species, and of its records in the 0.01° square around a point.

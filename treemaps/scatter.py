@@ -6,6 +6,8 @@ The method is a Poisson-disc scatter with discs of different sizes, measured in 
   a large leaf splits into smaller ones, with room for species that did not fit before.
 - The world is cut into cells, filled in four rounds like the colours of a chequered floor (even/odd column and row). A cell looks only at
   the neighbours of earlier rounds, so each tile can be drawn alone, and a leaf stays where it is when the map is moved.
+- Where the species around are few, leaves are first tried further apart.
+- Only then is the free space around each leaf measured: its `room` is how large it may be drawn with no two touching, even if all are drawn so.
 """
 
 import math
@@ -22,6 +24,8 @@ SMALL, LARGE = 20, 64  # size of a leaf; its area grows with the density
 MAIN = 10              # so many species of a cell should find room: where they are all dense, the leaves shrink
 FILL = 0.45            # part of a cell that leaves may cover (as discs); what is left out appears as one zooms in
 GAP = 3
+SPREAD = 2             # where there is space, leaves keep up to so many times their distance, to have room to grow
+ROOM = 128             # no leaf is drawn larger; at most CELL, for the same reason as APART
 GOLDEN = 2.39996
 
 
@@ -36,11 +40,13 @@ def degrees(x, y, z):
 
 
 class Scatter:
-    """`load(west, south, east, north, *what)` gives (species, country, lon, lat) rows, lon and lat being the middle of a 0.01° square."""
+    """`load(west, south, east, north, *what)` gives (species, country, lon, lat) rows, lon and lat being the middle of a 0.01° square.
+    `what`: nothing, or the genus (None for all trees) and the area."""
 
     def __init__(self, load):
         self.load = load
         self.cell = lru_cache(maxsize=4000)(self._cell)
+        self.rooms = lru_cache(maxsize=4000)(self._rooms)
         self.block = lru_cache(maxsize=200)(self._block)
         self.lock = threading.Lock()   # tiles asked for together need the same cells: one works them out, the others find them ready
 
@@ -71,7 +77,7 @@ class Scatter:
         turn = cx % 2 + 2 * (cy % 2)
         placed = [leaf for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (cx + dx) % 2 + 2 * ((cy + dy) % 2) < turn
                   for leaf in self.cell(z, cx + dx, cy + dy, what)]
-        x0, y0, reach = cx * CELL, cy * CELL, LARGE + GAP
+        x0, y0, reach = cx * CELL, cy * CELL, LARGE * SPREAD + GAP
         close = [leaf[:3] for leaf in placed if x0 - reach < leaf[0] < x0 + CELL + reach and y0 - reach < leaf[1] < y0 + CELL + reach]
 
         # A square and the window around it, in squares.
@@ -93,14 +99,18 @@ class Scatter:
         room = FILL * CELL**2
         shrink = min(1, math.sqrt(room / sum(s * s for s in sizes[:MAIN])))
 
+        # The free space: what the leaves of all species here would cover, against what they may.
+        loose = max(1, min(SPREAD, math.sqrt(room / sum(s * s for s in sizes))))
+        spreads = (loose, 1) if loose > 1 else (1,)
         tries = max(1, min(40, int(wide * high / 200)))   # places to try within one square
         mine = []
         for spots, name in ranked:
             if room <= 0:
                 break
             same = [(leaf[:2], leaf[5]) for leaf in placed if leaf[3] == name]
-            seed = crc32(name.encode())
-            for density, i, j in spots[:40]:
+            # A map of one genus has a dot in the middle of each square: the leaf goes on it, if it can, and not half beside it.
+            seed = 0 if what and what[0] else crc32(name.encode())
+            for spread, (density, i, j) in [(spread, spot) for spread in spreads for spot in spots[:40]]:
                 if any((i, j) == square for _, square in same):
                     continue
                 size = max(SMALL, LARGE * math.sqrt(density) * shrink)
@@ -113,7 +123,7 @@ class Scatter:
                     x, y = mx + r * wide * math.cos(a), my + r * high * math.sin(a)
                     if not (x0 <= x < x0 + CELL and y0 <= y < y0 + CELL) or any(math.dist((x, y), p) < APART for p, _ in same):
                         continue
-                    if all((x - px)**2 + (y - py)**2 >= ((size + s) / 2 + GAP)**2 for px, py, s in close):
+                    if all((x - px)**2 + (y - py)**2 >= ((size + s) / 2 * spread + GAP)**2 for px, py, s in close):
                         found = x, y, round(size), name, here[name][i, j], (i, j)
                         break
                 if found:
@@ -123,11 +133,22 @@ class Scatter:
                     break
         return mine
 
+    def _rooms(self, z, cx, cy, what):
+        """For each leaf of a cell, the size it can grow to. Two neighbours share the distance between them in proportion to their sizes."""
+        mine = self.cell(z, cx, cy, what)
+        near = [leaf[:3] for dy in (-1, 0, 1) for dx in (-1, 0, 1) for leaf in self.cell(z, cx + dx, cy + dy, what)] if mine else []
+        rooms = []
+        for x, y, size, *_ in mine:
+            free = min((2 * (math.dist((x, y), (px, py)) - GAP) / (size + s) for px, py, s in near if (px, py) != (x, y)), default=ROOM)
+            rooms.append(max(size, min(ROOM, int(size * free / 4) * 4)))   # in steps of 4, so that leaves alike share a feature of the tile
+        return rooms
+
     def tile(self, z, x, y, *what):
-        """The leaves of a tile, x and y from 0 to 1 within it."""
+        """(x, y, size, room, species, country) of the leaves of a tile, x and y from 0 to 1 within it."""
         with self.lock:
-            return [((px / TILE) - x, (py / TILE) - y, size, name, country)
-                    for cy in (2 * y, 2 * y + 1) for cx in (2 * x, 2 * x + 1) for px, py, size, name, country, _ in self.cell(z, cx, cy, what)]
+            return [((px / TILE) - x, (py / TILE) - y, size, room, name, country)
+                    for cy in (2 * y, 2 * y + 1) for cx in (2 * x, 2 * x + 1)
+                    for (px, py, size, name, country, _), room in zip(self.cell(z, cx, cy, what), self.rooms(z, cx, cy, what))]
 
 
 def window(squares, di, dj):

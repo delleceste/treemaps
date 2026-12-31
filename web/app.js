@@ -136,8 +136,23 @@ map.setMissingStyleImageResolver(async id => {
   map.addImage(id, c.getImageData(0, 0, size, size), { pixelRatio: size / across });
 });
 
-// A picture for small, middling and large leaves, as one that is scaled down a lot looks ragged.
-const leafImage = ['step', ['get', 'size'], 28, 29, 44, 45, 68];
+// How large a leaf is drawn: its `size`, 20 to 64, tells how dense the species is, and `room` how large it can be without touching another
+// at the `zoom` of its tile. Where there is room it grows, more so on a large screen; as one zooms in on a tile, the room grows with it.
+let leafRange;   // the sizes for the least and the most dense, given room
+function measureLeaves() {
+  const { width, height } = map.getContainer().getBoundingClientRect(), large = Math.max(0, Math.min(1, (Math.min(width, height) - 400) / 500));
+  const range = [40 + 36 * large, 80 + 40 * large].map(Math.round), changed = String(range) !== String(leafRange);
+  leafRange = range;
+  return changed;
+}
+const dense = ['interpolate', ['linear'], ['get', 'size'], 20, 0, 64, 1];
+const drawn = times => ['min', ['*', times, ['get', 'room']], ['+', leafRange[0], ['*', leafRange[1] - leafRange[0], dense]]];
+const drawnSize = ({ size, room, zoom }) => Math.min(room * 2 ** Math.max(0, map.getZoom() - zoom),
+  leafRange[0] + (Math.max(20, Math.min(64, size)) - 20) / 44 * (leafRange[1] - leafRange[0]));
+const byZoom = make => ['interpolate', ['exponential', 2], ['zoom'], ...[10, 11, 12, 13, 14, 15, 16, 17].flatMap(z => [z, make(['^', 2, ['-', z, ['get', 'zoom']]])])];
+// Pictures of several sizes, as one that is scaled down a lot looks ragged. A leaf keeps its picture while it grows. Tiles end at zoom 14, so those
+// leaves grow for longer.
+const leafImage = () => ['step', drawn(['case', ['<', ['get', 'zoom'], 14], 2, 4]), 28, 29, 44, 45, 80, 81, 120];
 const STATUS_COLOURS = dark ? { native: '#7fd095', introduced: '#f0ae70' } : { native: '#17703a', introduced: '#a04a00' };
 
 // Leaves for one genus in the colours of its species, or for every tree around in those of the tag cloud. The server gives each a
@@ -153,7 +168,7 @@ function syncLeaves(shown) {
     map.addLayer({
       id: 'leaves', source: 'leaves', 'source-layer': layer.source_layer, type: 'symbol', minzoom: layer.minzoom,
       layout: {
-        'icon-size': ['/', ['get', 'size'], leafImage], 'icon-padding': 0, 'icon-allow-overlap': true,
+        'icon-padding': 0, 'icon-allow-overlap': true,
       },
     });
     // The names have a layer of their own, below: the map places it after all the leaves, so no name runs across a leaf.
@@ -161,7 +176,7 @@ function syncLeaves(shown) {
       id: 'leaf-names', source: 'leaves', 'source-layer': layer.source_layer, type: 'symbol', minzoom: 13,
       layout: {
         'symbol-sort-key': ['-', 0, ['get', 'size']],
-        'text-font': ['Noto Sans Italic'], 'text-size': 12, 'text-anchor': 'left', 'text-offset': ['interpolate', ['linear'], ['get', 'size'], 20, ['literal', [1.2, 0]], 64, ['literal', [3.1, 0]]], 'text-max-width': 7, 'text-justify': 'left',
+        'text-font': ['Noto Sans Italic'], 'text-size': 12, 'text-anchor': 'left', 'text-max-width': 7, 'text-justify': 'left',
       },
       paint: { 'text-halo-color': HALO, 'text-halo-width': 1.5 },
     });
@@ -171,7 +186,10 @@ function syncLeaves(shown) {
     : ['match', ['get', 'species'], ...shown.flatMap(s => [s.name, colour(s.name)]), GREY];
   const filter = !place ? ['in', ['get', 'species'], ['literal', shown.map(s => s.name)]] : $('native-only').checked ? ['==', ['get', 'status'], 'native'] : null;
   for (const id of ['leaf-names', 'leaves']) { map.setFilter(id, filter); map.moveLayer(id); }
-  map.setLayoutProperty('leaves', 'icon-image', ['concat', 'leaf|', ['get', 'leaf'], '|', colours, '|', ['to-string', leafImage]]);
+  measureLeaves();
+  map.setLayoutProperty('leaves', 'icon-image', ['concat', 'leaf|', ['get', 'leaf'], '|', colours, '|', ['to-string', leafImage()]]);
+  map.setLayoutProperty('leaves', 'icon-size', byZoom(times => ['/', drawn(times), leafImage()]));
+  map.setLayoutProperty('leaf-names', 'text-offset', byZoom(times => ['interpolate', ['linear'], drawn(['*', 2, times]), 20, ['literal', [1.2, 0]], 128, ['literal', [5.7, 0]]]));
   const known = place && $('common').checked ? state.place.species.filter(s => s.common_name).flatMap(s => [s.name, s.common_name]) : [];
   const name = known.length ? ['match', ['get', 'species'], ...known, ['get', 'species']] : ['get', 'species'];
   map.setLayoutProperty('leaf-names', 'text-field', name);
@@ -433,8 +451,8 @@ function leafAt({ x, y }) {
   if (!layers.length) return null;
   const off = at => { const p = map.project(at); return Math.hypot(p.x - x, p.y - y); };
   // Leaves of one species and size in a tile come as a single feature with several points: the nearest is meant.
-  const nearest = found => found.flatMap(({ properties: { species: name, size }, geometry: { type, coordinates } }) =>
-    (type === 'Point' ? [coordinates] : coordinates).map(at => ({ name, size, at }))).sort((a, b) => off(a.at) - off(b.at))[0];
+  const nearest = found => found.flatMap(({ properties: { species: name, ...sizes }, geometry: { type, coordinates } }) =>
+    (type === 'Point' ? [coordinates] : coordinates).map(at => ({ name, size: drawnSize(sizes), at }))).sort((a, b) => off(a.at) - off(b.at))[0];
   const reach = 12;
   return nearest(map.queryRenderedFeatures([x, y], { layers }).slice(0, 1))
     ?? nearest(map.queryRenderedFeatures([[x - reach, y - reach], [x + reach, y + reach]], { layers })) ?? null;
@@ -715,7 +733,7 @@ function renderPlace() {
   $('place-help').replaceChildren(...(listed.length ? [
     asList ? '' : 'Larger: found in more of the 1 km squares around, or a main tree in more of the woods. ',
     el('b', { className: 'native', textContent: 'Native' }), ', ', el('b', { className: 'introduced', textContent: 'introduced' }),
-    ` or not listed in ${d.area.name}. Tap a name for its map, or a leaf on the map for its details; press and hold the map to move the area. A larger leaf means more of the squares around it have the species; zoom in for more.`,
+    ` or not listed in ${d.area.name}. Tap a name for its map, or a leaf on the map for its details; press and hold the map to move the area. Where there is room, a larger leaf means more of the squares around it have the species; zoom in for more.`,
   ] : [`Nothing on record. That does not prove there are no trees: press and hold the map to look elsewhere, or choose a larger distance.${d.covers.length ? ` Our records cover only ${d.covers.join(' and ')} so far, and forest maps only some countries.` : ''}`]));
 
   const top = Math.max(...listed.map(s => s.likely));
@@ -1014,7 +1032,7 @@ new MutationObserver(() => {
   $('restore').textContent = state.mode === 'genus' && state.solo ? state.solo : $('summary').textContent;
 }).observe($('summary'), { childList: true, characterData: true, subtree: true });
 
-wide.onchange = window.onresize = () => { showHeight(); map.setPadding(framing()); };
+wide.onchange = window.onresize = () => { showHeight(); map.setPadding(framing()); if (leafRange && measureLeaves()) syncMap(); };
 $('credits-line').onclick = () => $('credits').scrollIntoView({ behavior: 'smooth' });
 $('about-open').onclick = () => { $('about').showModal(); listDatasets(); };
 

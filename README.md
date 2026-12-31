@@ -96,7 +96,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |
 | `GET /api/v1/genera/{genus}/sources?area=IT` | every dataset to credit, for genera in our own copy |
 | `GET /api/v1/records/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | our own copy as vector tiles |
-| `GET /api/v1/leaves/{z}/{x}/{y}.mvt` | one point per species and neighbourhood with its `size`, from zoom 10, for drawing leaves; add `genus=Quercus&area=IT` for one genus |
+| `GET /api/v1/leaves/{z}/{x}/{y}.mvt` | one point per species and neighbourhood with its `size` and `room`, from zoom 10, for drawing leaves; add `genus=Quercus&area=IT` for one genus |
 | `GET /api/v1/trees?lat=43.77&lon=11.25&lang=it` | every tree species around a point, of any genus; `radius_km` is chosen if left out |
 | `GET /api/v1/tree?name=Quercus ilex&lat=45.65&lon=13.78` | one species: names, family, squares per country, and its records in the square around a point |
 | `GET /api/v1/genera/{genus}/relatives?of=Larix decidua` | the tree species of a genus in the whole world, most recorded first, and where each is native |
@@ -178,7 +178,9 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
 - On the map, from zoom 10, one leaf stands for a species in a neighbourhood of about 250 pixels. Its area grows with the density: the part of the
   1 km squares around that have the species on record. The densest go first, no two touch, and rarer ones fill the gaps. This is worked out for each
   zoom (`treemaps/scatter.py`), so zooming in splits the large leaves and makes room for more species; names appear at 13.
-- Density depends on where people looked, and in a square crowded with species all leaves shrink, so compare sizes only within a view.
+- Leaves then grow into the free space around them, until they would touch: on a computer screen to 76 pixels for a scattered species and 120 for one that is
+  everywhere, on a phone to 40 and 80. Where species are crowded they stay small. In the map of one genus a leaf stands on the dot of its square.
+- Density depends on where people looked, and in a square crowded with species all leaves shrink, so compare sizes only within a view, and only among leaves that have room.
 - A record says only which 1 km square a tree is in. A leaf stands somewhere in a square with the species, so **a leaf is not the position of a tree**.
 
 What to keep in mind when reading the map:

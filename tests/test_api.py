@@ -260,6 +260,7 @@ def test_leaves_are_drawn_within_their_square(own):
     assert set(found) == {"Quercus ilex", "Quercus conferta"}
     assert found["Quercus ilex"][0]["leaf"] == "oak-holm" and found["Quercus conferta"][0]["leaf"] == "oak-hungarian"
     assert found["Quercus ilex"][0]["status"] == "native"
+    assert all(20 <= p["size"] <= p["room"] <= 128 and p["zoom"] == 12 for p, _ in found.values())
     south, north = build_data.mercator(11.0, 43.995)[1], build_data.mercator(11.0, 44.005)[1]
     points = [p for _, ps in found.values() for p in ps]
     assert len(set(points)) == 2 and all(abs(lon - 11.0) <= 0.005 and north <= y <= south for lon, y in points)
@@ -281,8 +282,8 @@ def test_leaves_neither_touch_nor_repeat_nearby(z):
     rows, found = scattered()
     mx, my = build_data.mercator(11.3, 44.3)
     x, y = int(mx * 2**z), int(my * 2**z)
-    leaves_ = [((x + dx + px) * 512, (y + dy + py) * 512, size, name) for dx in (0, 1) for dy in (0, 1)
-               for px, py, size, name, _ in found.tile(z, x + dx, y + dy)]
+    leaves_ = [((x + dx + px) * 512, (y + dy + py) * 512, size, name, room) for dx in (0, 1) for dy in (0, 1)
+               for px, py, size, room, name, _ in found.tile(z, x + dx, y + dy)]
     assert len(leaves_) > 20
     recorded = {(r[0], round(r[2] * 100), round(r[3] * 100)) for r in rows}
     for k, a in enumerate(leaves_):
@@ -290,7 +291,8 @@ def test_leaves_neither_touch_nor_repeat_nearby(z):
         assert (a[3], round(lon * 100), round(lat * 100)) in recorded
         for b in leaves_[:k]:
             distance = math.dist(a[:2], b[:2])
-            assert distance >= (a[2] + b[2]) / 2 and (a[3] != b[3] or distance >= scatter.APART - 1)
+            assert distance >= (a[4] + b[4]) / 2 and (a[3] != b[3] or distance >= scatter.APART - 1)
+    assert all(size <= room <= scatter.ROOM for *_, size, _, room in leaves_)
     # A tile is the same whichever is asked for first, so a leaf does not jump when the map is moved.
     assert scattered()[1].tile(z, x + 1, y + 1) == found.tile(z, x + 1, y + 1)
 
@@ -301,10 +303,28 @@ def test_leaves_are_larger_where_denser_and_rare_ones_come_with_zoom():
     for z in (10, 13):
         mx, my = build_data.mercator(11.3, 44.3)
         tile = found.tile(z, int(mx * 2**z), int(my * 2**z))
-        seen[z] = {name: max(leaf[2] for leaf in tile if leaf[3] == name) for name in {leaf[3] for leaf in tile}}
+        seen[z] = {name: max(leaf[2] for leaf in tile if leaf[4] == name) for name in {leaf[4] for leaf in tile}}
     rare = [size for name, size in seen[10].items() if name.startswith("Rare")]
     assert seen[10]["Everywhere"] > seen[10]["Half"] > max(rare)
     assert min(size for name, size in seen[13].items()) > min(rare)   # fewer squares around, so each counts for more
+
+
+def test_a_leaf_with_free_space_around_may_grow():
+    rows = [("Alone", "IT", 11.3, 44.3), ("Left", "IT", 12.3, 44.3), ("Right", "IT", 12.31, 44.3)]
+    found = scatter.Scatter(lambda w, s, e, n: [r for r in rows if w <= r[2] <= e and s <= r[3] <= n])
+    room = {}
+    for lon in (11.3, 12.3, 12.31):
+        mx, my = build_data.mercator(lon, 44.3)
+        room |= {leaf[4]: leaf[3] for leaf in found.tile(11, int(mx * 2**11), int(my * 2**11))}
+    assert room["Alone"] == scatter.ROOM and scatter.SMALL <= room["Left"] < 60 and scatter.SMALL <= room["Right"] < 60
+
+
+def test_leaves_of_one_genus_cover_their_dots():
+    found = scatter.Scatter(lambda w, s, e, n, *_: [("Quercus ilex", "IT", 11.3, 44.3)])
+    mx, my = build_data.mercator(11.3, 44.3)
+    tile = int(mx * 2**12), int(my * 2**12)
+    away = lambda what: [math.dist(leaf[:2], (mx * 2**12 - tile[0], my * 2**12 - tile[1])) * 512 for leaf in found.tile(12, *tile, *what)]
+    assert away(("Quercus", "IT"))[0] < 0.01 < 5 < away((None, "IT"))[0]
 
 
 def test_details_of_one_tree(own):
