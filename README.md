@@ -1,14 +1,13 @@
 # Treemaps
 
-Pick a tree **genus** and an area: every species of the genus appears on one map, each in its own colour,
-with observations (GBIF) next to forest-inventory plots (EU-Forest) and a check against Kew's plant checklist.
+One map with the leaves of **every tree on record**, and a list beside it that always describes what is on the screen. Type a **genus**, or tap a name, to
+see only that: each species in its own colour, with observations (GBIF) next to forest-inventory plots (EU-Forest) and a check against Kew's plant checklist.
 
-Or turn it round: **Trees here** shows every tree species recorded around you, or around a point you tap, as a tag cloud or a list.
+Tap a leaf for the tree's card, and there **Similar trees**: how to tell it from those that look alike and grow nearby or in parks, by leaf, fruit,
+flower and bark, and step by step with a key.
 
-Each species has a **leaf icon**, beside its name and on the map, where more leaves appear as you zoom in.
-
-It covers Europe, country by country, and opens on *Quercus* in Italy. It is a web service with a JSON API
-and a mobile-friendly page that uses it, so an Android app can use either.
+It covers Europe and China, and opens on Italy. It is a web service with a JSON API and a mobile-friendly page that uses it, so an Android app can use
+either. `web/help.html` explains the page and how it works.
 
 ## Run
 
@@ -44,7 +43,7 @@ single squares hold hundreds of species. Four squares that only mean "somewhere 
 
 Canada can be chosen too, but until its export is loaded (`docs/gbif-export/ca.sql`) it is read live from GBIF.
 
-So can Russia (`docs/gbif-export/ru.sql`). Europe's export holds Russia only as far as the Urals: that part is on the map of Europe and in "Trees here", but the
+So can Russia (`docs/gbif-export/ru.sql`). Europe's export holds Russia only as far as the Urals: that part is on the map of Europe, but the
 map of Russia needs the whole country. Once Russia's own export is loaded it takes the place of that part, and loading Europe's again leaves it alone. The map of
 Europe shows Russia as far as 67° E.
 
@@ -62,15 +61,15 @@ export TREEMAPS_HTTPS_PORT=8443
 ```
 
 The browser warns once that it does not know who made the certificate. A public site needs one from a recognised authority instead.
-Without a location, "Trees here" and the simple view open at the point you tapped last.
+Without a location, the simple view shows the middle of the map.
 
 **The simple view** shows only names over the whole screen: the genera or species around you, the most widespread first. Tap a genus for its species, and a
-species for its map; the browser's back button returns to the names. Open it from "Trees here" or with `/?simple=1`. It comes back next time, until you
+species for its map; the browser's back button returns to the names. Open it from the panel or with `/?simple=1`. It comes back next time, until you
 press "Map". Names are ranked by the larger of two shares: of the 1 km squares nearby with the tree on record, and of the area in mapped woods where it is
 a main tree. This says how widespread a tree is, not the chance of meeting it, and in towns garden trees come first, as people often photograph them.
 
-The page opens where you left it: same genus, area, centre and zoom, and the same point if "Trees here" was on. This is remembered in the browser only,
-so each browser or phone has its own. A link to another genus or area starts with the whole area.
+The page opens where you left it: same place, zoom and genus. This is remembered in the browser only, so each browser or phone has its own.
+`/?genus=Fagus` opens with one genus, `/?area=FR` on a country, `/?here=1` on your location.
 
 The outlines of woods, for France, Spain, Slovakia, Finland, Norway, Sweden, Germany, Québec, eight Italian regions and some protected areas of Romania, are optional. To load them, then restart the service (43 GB to download, 22 of them for Finland and 12 for Québec, then about two hours and 10 GB on disk; needs twice that space while loading, 6 GB more for Finland's largest province, `bsdtar` for France, and GDAL's command-line tools for Germany and Sweden, tested with version 3.13).
 Norway adds 4.4 GB to download, 45 minutes, and 1 GB on disk. Its maps are in Esri's format, so it needs `ogr2ogr` from GDAL, built with SpatiaLite. What that
@@ -94,10 +93,13 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/areas` | the world, Europe and its countries, China, Canada and Russia, with bounding boxes |
 | `GET /api/v1/genera?area=IT` | tree genera in the area, with Italian and English names |
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |
+| the same with `area=HERE&bbox=w,s,e,n` | what a map of that box should show; `place` is the country that `status` is about |
 | `GET /api/v1/genera/{genus}/sources?area=IT` | every dataset to credit, for genera in our own copy |
 | `GET /api/v1/records/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | our own copy as vector tiles |
 | `GET /api/v1/leaves/{z}/{x}/{y}.mvt` | one point per species and neighbourhood with its `size` and `room`, from zoom 5 (one genus: 8), for drawing leaves; add `genus=Quercus&area=IT` for one genus |
 | `GET /api/v1/trees?lat=43.77&lon=11.25&lang=it` | every tree species around a point, of any genus; `radius_km` is chosen if left out |
+| `GET /api/v1/trees?bbox=w,s,e,n` | the same for a box of up to 4000 square degrees, counted in larger squares the larger it is (`square_km`) |
+| `GET /api/v1/similar?name=Quercus rubra&lat=45.6&lon=9.2` | how to tell a species from similar ones, those on record around the point first, and keys cut down to the trees there |
 | `GET /api/v1/tree?name=Quercus ilex&lat=45.65&lon=13.78` | one species: names, family, squares per country, and its records in the square around a point |
 | `GET /api/v1/genera/{genus}/relatives?of=Larix decidua` | the tree species of a genus in the whole world, most recorded first, and where each is native |
 | `GET /api/v1/densest?name=Larix sibirica` | the place in the world where a species is most recorded, within its native range |
@@ -151,20 +153,30 @@ in only 36,577 species-squares). So in our own copy:
 `import_gbif` prints datasets that look like inventories but are not listed yet. Check each one before adding it. Compilations that mix an inventory
 with other sources stay with the sightings, such as Andalusia's REDIAM flora, which alone holds 40% of the European oak records.
 
-### Trees here
+### The map and its list
 
-- Once the area is set, taps on the map are for the leaves: each opens a card about that tree. Press and hold the map, or right-click it, to move the area.
+- The list counts what is in view: in squares of 1 km as long as no more than 20,000 fit, else of 2, 4, 8, 16 or 32 km (`Store.trees_in`), from `data/wide.sqlite`.
+- "Native" is said for the country with at least 60% of the squares in view, or the one chosen at the top right; else for Europe.
+- With a genus, the map goes on over the borders. In Europe and China it is drawn from our own copy, elsewhere live from GBIF.
 - The card also lists the other trees of the genus. Tapping one goes to where in the world it is most recorded **within its native range**: Japanese larch
   has most records in Britain, where it is planted, but the map goes to Japan. Records show where people looked, so this is not strictly where most trees are.
-- A name's size is the part of the surrounding squares, among those with any tree on record, where the species was found. It tells common from rare
-  nearby, but depends on where people looked, so it is **not the chance of meeting the tree**.
+- A name's size is the part of the squares in view, among those with any tree on record, where the species was found. It tells common from rare
+  there, but depends on where people looked, so it is **not the chance of meeting the tree**.
 - The cloud shows Latin names; "Common names" switches to those of the browser's language, where there is one.
-- Without `radius_km` the search widens from 2 to 5, 10 and 20 km, until there are 10 species and the commonest is in at least 5 squares.
+- The simple view goes by distance: without `radius_km` the search widens from 2 to 5, 10 and 20 km, until there are 10 species and the commonest is in at least 5 squares.
 - About 16% of the export's rows are placed no better than within 2 km, for instance at the centre of a 10 km square. A record less precise
-  than the radius is left out here, though it is still on the genus maps.
+  than the radius, or 2 km, is left out here, though it is still on the genus maps.
 - "Tree" is what the WCVP checklist calls one, which includes tall shrubs such as *Viburnum tinus*. For a name the checklist does not have (such as
   *Platanus hispanica*), it counts if at least half of its genus are trees.
 - Common names are fetched from GBIF once, by `import_gbif`. Of 2,253 species, 1,538 have an English name and 403 an Italian one.
+
+### Similar trees
+
+- `treemaps/lookalikes/` has a file per genus, for the trees of Europe found in at least 3 squares, not for China yet. AI agents wrote them from floras,
+  which each file lists; `python -m treemaps.similar check` finds formal mistakes, not botanical ones. **A botanist should check them.** The rules are in
+  [docs/LOOKALIKES.md](docs/LOOKALIKES.md).
+- First come the trees on record within 20 km, then those introduced in the country, which may stand in a park, if the box is ticked. The key asks only
+  the questions that tell those trees apart.
 
 ### Leaf icons
 
@@ -181,7 +193,7 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
 - Leaves then grow into the free space around them, until they would touch: on a computer screen to 76 pixels for a scattered species and 120 for one that is
   everywhere, on a phone to 40 and 80. Where species are crowded they stay small. In the map of one genus a leaf stands on the dot of its square.
 - Place names give way to leaves, but cities, and towns from zoom 9, are written over them.
-- "Trees here" has leaves from zoom 5, a scale of about 100 km, and one genus from zoom 8, as further out they would hide its dots. Before zoom 10 the
+- All trees have leaves from zoom 5, a scale of about 100 km, and one genus from zoom 8, as further out they would hide its dots. Before zoom 10 the
   squares are larger, 2 km at zoom 9 and twice as wide with each step out, and density is the part of those. They are prepared in `data/wide.sqlite`:
   importing an export does it, or run `python -m treemaps.wide` and restart the service. Without that file leaves start at zoom 10.
 - Density depends on where people looked, and in a square crowded with species all leaves shrink, so compare sizes only within a view, and only among leaves that have room.
@@ -219,7 +231,7 @@ GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite`
 
 ### Woods
 
-- When a single species is on the map, the woods with it among their main trees are drawn as pale areas under the dots. "Trees here" names the wood the
+- When a single species is on the map, the woods with it among their main trees are drawn as pale areas under the dots. The simple view names the wood the
   point is in. Only France, Spain, Slovakia, Finland, Norway, Sweden, Germany, Québec, the eight Italian regions listed above and some protected areas of Romania have them.
 - They show **main trees only**: a species scattered in other woods, such as *Fraxinus ornus*, is under-represented, and no area does not mean no tree.
 - The maps give forest types, not species. `treemaps/woods_sources.py` turns the types of each map into the trees they state, and leaves out what

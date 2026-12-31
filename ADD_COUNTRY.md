@@ -7,7 +7,7 @@ Read it to the end first, then update the table of countries at the bottom when 
 
 | Layer | Where it comes from | Europe | Elsewhere |
 |---|---|---|---|
-| Observations: dots, "Trees here", leaves | our own copy of GBIF, `data/records.sqlite` | loaded for every country | step 1 |
+| Observations: dots, list, leaves | our own copy of GBIF, `data/records.sqlite` | loaded for every country | step 1 |
 | Forest inventory: rings | EU-Forest, and inventories inside GBIF (`treemaps/surveys.py`) | loaded | rarely available |
 | Native, introduced, not listed | Kew's checklist, `data/trees.sqlite` | loaded | loaded for the whole world |
 | **Woods: pale areas with their main trees** | official forest maps, `data/woods.sqlite` | step 2, country by country | step 2 |
@@ -78,7 +78,7 @@ of a genus with similar leaves (`ELSEWHERE` there, as done for China: a genus wi
 ## Step 5. Test and publish
 
 - Work in a git worktree with a link to `data/`, and serve it on another port. The main folder's `web/` is live the moment it changes.
-- Run `python -m pytest -q`, and look at the page in a real browser at phone and desktop width: the genus map, "Trees here", a leaf's card, the credits.
+- Run `python -m pytest -q`, and look at the page in a real browser at phone and desktop width: the map with all trees and with one genus, a leaf's card, the credits.
 - Run `python -m treemaps.data_sources`, which lists the new downloads in `docs/DATA_SOURCES.md`; put a new GBIF export in its `EXPORTS` first.
 - Commit, merge into `main`, push. Do not commit `data/`. Then restart the service, as Python changes and new data need it:
 
