@@ -7,6 +7,8 @@ The method is a Poisson-disc scatter with discs of different sizes, measured in 
 - The world is cut into cells, filled in four rounds like the colours of a chequered floor (even/odd column and row). A cell looks only at
   the neighbours of earlier rounds, so each tile can be drawn alone, and a leaf stays where it is when the map is moved.
 - Where the species around are few, leaves are first tried further apart.
+- A map of one genus has few species, so most of it would stay empty and show only dots. There a second round puts leaves on more of the squares with a
+  dot, the densest first, whatever species they are of, but AGAIN from every other leaf. The leaves of the first round stay where they are.
 - Only then is the free space around each leaf measured: its `room` is how large it may be drawn with no two touching, even if all are drawn so.
 """
 
@@ -19,6 +21,7 @@ from zlib import crc32
 
 TILE, CELL = 512, 256  # pixels: a tile as MapLibre shows it, and a cell
 APART = 250            # between leaves of one species; at most CELL, as only the neighbouring cells are looked at
+AGAIN = 44             # between any two leaves of the second round
 AROUND = 125           # half the side of the window in which density is measured
 SMALL, LARGE = 20, 64  # size of a leaf; its area grows with the density
 MAIN = 10              # so many species of a cell should find room: where they are all dense, the leaves shrink
@@ -57,6 +60,8 @@ class Scatter:
     def __init__(self, load, step=lambda z: 1):
         self.load, self.step = load, step
         self.cell = lru_cache(maxsize=4000)(self._cell)
+        self.ranked = lru_cache(maxsize=4000)(self._ranked)
+        self.more = lru_cache(maxsize=4000)(self._more)
         self.rooms = lru_cache(maxsize=4000)(self._rooms)
         self.block = lru_cache(maxsize=200)(self._block)
         self.lock = threading.Lock()   # tiles asked for together need the same cells: one works them out, the others find them ready
@@ -80,18 +85,11 @@ class Scatter:
     def squares(self, z, cx, cy, what):
         return self.block(z, cx // 4, cy // 4, what).get((cx, cy), {})
 
-    def _cell(self, z, cx, cy, what):
-        """[(x, y, size, species, country, square)] of the leaves in a cell, x and y in pixels of the world at this zoom."""
+    def _ranked(self, z, cx, cy, what):
+        """The species of a cell that has any, the densest first: ([([(density, i, j) of its squares, the densest first], species)], how much their leaves shrink,
+        width and height of a square in pixels)."""
         here = self.squares(z, cx, cy, what)
-        if not here:
-            return []
         around = [self.squares(z, cx + dx, cy + dy, what) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
-        turn = cx % 2 + 2 * (cy % 2)
-        placed = [leaf for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (cx + dx) % 2 + 2 * ((cy + dy) % 2) < turn
-                  for leaf in self.cell(z, cx + dx, cy + dy, what)]
-        x0, y0, reach = cx * CELL, cy * CELL, LARGE * SPREAD + GAP
-        close = [leaf[:3] for leaf in placed if x0 - reach < leaf[0] < x0 + CELL + reach and y0 - reach < leaf[1] < y0 + CELL + reach]
-
         # A square and the window around it, in squares.
         latitude = degrees((cx + 0.5) * CELL, (cy + 0.5) * CELL, z)[1]
         step = self.step(z)
@@ -109,8 +107,20 @@ class Scatter:
             ranked.append((spots, name))
         ranked.sort(key=lambda r: (-r[0][0][0], r[1]))
         sizes = [max(SMALL, LARGE * math.sqrt(spots[0][0])) for spots, _ in ranked]
-        room = FILL * CELL**2
-        shrink = min(1, math.sqrt(room / sum(s * s for s in sizes[:MAIN])))
+        shrink = min(1, math.sqrt(FILL * CELL**2 / sum(s * s for s in sizes[:MAIN])))
+        return ranked, shrink, wide, high
+
+    def _cell(self, z, cx, cy, what):
+        """[(x, y, size, species, country, square)] of the leaves in a cell, x and y in pixels of the world at this zoom."""
+        here = self.squares(z, cx, cy, what)
+        if not here:
+            return []
+        placed = [leaf for dx, dy in earlier(cx, cy) for leaf in self.cell(z, cx + dx, cy + dy, what)]
+        x0, y0, reach = cx * CELL, cy * CELL, LARGE * SPREAD + GAP
+        close = [leaf[:3] for leaf in placed if x0 - reach < leaf[0] < x0 + CELL + reach and y0 - reach < leaf[1] < y0 + CELL + reach]
+        ranked, shrink, wide, high = self.ranked(z, cx, cy, what)
+        sizes = [max(SMALL, LARGE * math.sqrt(spots[0][0])) for spots, _ in ranked]
+        room, step = FILL * CELL**2, self.step(z)
 
         # The free space: what the leaves of all species here would cover, against what they may.
         loose = max(1, min(SPREAD, math.sqrt(room / sum(s * s for s in sizes))))
@@ -146,10 +156,40 @@ class Scatter:
                     break
         return mine
 
+    def _more(self, z, cx, cy, what):
+        """The leaves of the second round, like those of `cell`."""
+        here = self.squares(z, cx, cy, what)
+        if not here or not (what and what[0]):
+            return []
+        first = [leaf for dy in (-1, 0, 1) for dx in (-1, 0, 1) for leaf in self.cell(z, cx + dx, cy + dy, what)]
+        placed = first + [leaf for dx, dy in earlier(cx, cy) for leaf in self.more(z, cx + dx, cy + dy, what)]
+        x0, y0, reach = cx * CELL, cy * CELL, LARGE + GAP
+        close = [leaf[:3] for leaf in placed if x0 - reach < leaf[0] < x0 + CELL + reach and y0 - reach < leaf[1] < y0 + CELL + reach]
+        ranked, shrink, _, _ = self.ranked(z, cx, cy, what)
+        room = FILL * CELL**2 - sum(leaf[2]**2 for leaf in self.cell(z, cx, cy, what))
+        spots = sorted(((density, name, i, j) for spots, name in ranked for density, i, j in spots),
+                       key=lambda s: (-s[0], crc32(f"{s[1]}{s[2]},{s[3]}".encode())))
+        mine, step, drawn = [], self.step(z), {(leaf[3], leaf[5]) for leaf in placed}
+        for density, name, i, j in spots:
+            if room <= 0:
+                break
+            if (name, (i, j)) in drawn:
+                continue
+            size = max(SMALL, LARGE * math.sqrt(density) * shrink)
+            x, y = pixels(middle(i, step), middle(j, step), z)
+            if x0 <= x < x0 + CELL and y0 <= y < y0 + CELL and all(math.dist((x, y), (px, py)) >= max(AGAIN, (size + s) / 2 + GAP) for px, py, s in close):
+                mine.append((x, y, round(size), name, here[name][i, j], (i, j)))
+                close.append(mine[-1][:3])
+                room -= size**2
+        return mine
+
+    def leaves(self, z, cx, cy, what):
+        return self.cell(z, cx, cy, what) + self.more(z, cx, cy, what)
+
     def _rooms(self, z, cx, cy, what):
         """For each leaf of a cell, the size it can grow to. Two neighbours share the distance between them in proportion to their sizes."""
-        mine = self.cell(z, cx, cy, what)
-        near = [leaf[:3] for dy in (-1, 0, 1) for dx in (-1, 0, 1) for leaf in self.cell(z, cx + dx, cy + dy, what)] if mine else []
+        mine = self.leaves(z, cx, cy, what)
+        near = [leaf[:3] for dy in (-1, 0, 1) for dx in (-1, 0, 1) for leaf in self.leaves(z, cx + dx, cy + dy, what)] if mine else []
         rooms = []
         for x, y, size, *_ in mine:
             free = min((2 * (math.dist((x, y), (px, py)) - GAP) / (size + s) for px, py, s in near if (px, py) != (x, y)), default=ROOM)
@@ -161,7 +201,13 @@ class Scatter:
         with self.lock:
             return [((px / TILE) - x, (py / TILE) - y, size, room, name, country)
                     for cy in (2 * y, 2 * y + 1) for cx in (2 * x, 2 * x + 1)
-                    for (px, py, size, name, country, _), room in zip(self.cell(z, cx, cy, what), self.rooms(z, cx, cy, what))]
+                    for (px, py, size, name, country, _), room in zip(self.leaves(z, cx, cy, what), self.rooms(z, cx, cy, what))]
+
+
+def earlier(cx, cy):
+    """Where the neighbours of a cell are that are filled in the rounds before its own."""
+    turn = lambda cx, cy: cx % 2 + 2 * (cy % 2)
+    return [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if turn(cx + dx, cy + dy) < turn(cx, cy)]
 
 
 def window(squares, di, dj):

@@ -444,6 +444,24 @@ def test_leaves_of_one_genus_cover_their_dots():
     assert away(("Quercus", "IT"))[0] < 0.01 < 5 < away((None, "IT"))[0]
 
 
+@pytest.mark.parametrize("z", [10, 11, 13])
+def test_the_map_of_one_genus_fills_its_space_with_leaves(z):
+    rows, _ = scattered()
+    found = scatter.Scatter(lambda step, w, s, e, n, *_: [r for r in rows if r[0] != "Everywhere" and w <= r[2] <= e and s <= r[3] <= n])
+    mx, my = build_data.mercator(11.3, 44.3)
+    x, y = int(mx * 2**z), int(my * 2**z)
+    around = [(cx, cy) for cx in range(2 * x, 2 * x + 4) for cy in range(2 * y, 2 * y + 4)]
+    what = ("Quercus", "IT")
+    first = [leaf for c in around for leaf in found.cell(z, *c, what)]
+    every = [leaf for c in around for leaf in found.leaves(z, *c, what)]
+    assert set(first) < set(every) and len({(leaf[3], leaf[5]) for leaf in every}) == len(every)   # more leaves, never two of a species in a square
+    for k, a in enumerate(every):
+        assert all(math.dist(a[:2], b[:2]) >= (a[2] + b[2]) / 2 for b in every[:k])
+    assert not any(found.more(z, *c, (None, "IT")) for c in around)   # the map of all trees has enough species
+    again = scatter.Scatter(found.load)
+    assert again.tile(z, x + 1, y + 1, *what) == found.tile(z, x + 1, y + 1, *what)
+
+
 def test_details_of_one_tree(own):
     ask = lambda **q: own.get("/api/v1/tree", params=dict(name="Quercus ilex", lat=44.003, lon=10.997) | q)
     d = ask().json()

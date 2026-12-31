@@ -26,7 +26,7 @@ from .common_names import GENUS_NAMES
 from .densest import densest
 from .regions import describe as region_names, region_at, regions
 from .licences import ALWAYS, CHECKLIST, INVENTORY, OBSERVATIONS, credit, with_terms, wood_credit
-from .store import LEAF_FORMAT, Store
+from .store import GENUS_LEAF_FORMAT, LEAF_FORMAT, Store
 from .woods import FOREST_LEVELS, LEVELS, Woods
 
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -93,7 +93,8 @@ def area_at(lat, lon):
 
 def leaf_layer(store, genus=None, area="EUROPE"):
     where = f"genus={genus}&area={area}&" if genus else ""
-    return dict(tiles=f"/api/v1/leaves/{{z}}/{{x}}/{{y}}.mvt?{where}v={LEAF_FORMAT}-{store.version}", source_layer="leaves", minzoom=store.leaves_from(genus))
+    version = f"{LEAF_FORMAT}.{GENUS_LEAF_FORMAT}" if genus else LEAF_FORMAT
+    return dict(tiles=f"/api/v1/leaves/{{z}}/{{x}}/{{y}}.mvt?{where}v={version}-{store.version}", source_layer="leaves", minzoom=store.leaves_from(genus))
 
 
 def basics(area):
