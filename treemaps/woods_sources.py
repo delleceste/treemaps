@@ -582,13 +582,23 @@ Cornus nuttallii; KC = cascara = Frangula purshiana; MB = bigleaf maple = Acer m
 Arbutus menziesii""".replace("\n", " ").split(";"))}
 CANADA_GROUPS = dict(ontario=dict(PO="poplar", CE="cedar", Hi="hickory", OX="oak", SX="spruce", PX="pine", AX="ash"),
                      bc=dict(S="spruce", SX="hybrid spruce", SXW="hybrid spruce", SXL="hybrid spruce", SXS="hybrid spruce", SXE="hybrid spruce", AC="poplar", E="birch",
-                             EA="Alaska paper birch", B="fir", H="hemlock", P="pine", L="larch", A="poplar", AX="hybrid poplar"))
+                             EA="Alaska paper birch", B="fir", H="hemlock", P="pine", L="larch", A="poplar", AX="hybrid poplar", X="unknown", XC="unknown conifer", XH="unknown hardwood"))
 # The stands, in the order of the squares of 4 km in which neighbours alike are joined. `joined` wants an area too, but the outlines are measured instead.
 CANADA_STANDS = """SELECT a.comp, a.square, 0 AS area, a.geom
     FROM (SELECT fid, square FROM areas ORDER BY square LIMIT -1) q CROSS JOIN areas a ON a.fid = q.fid"""
 CANADA_SQUARE = "CAST(ST_X(ST_Centroid(Shape)) / 4000 + 1000 AS INTEGER) * 10000 + CAST(ST_Y(ST_Centroid(Shape)) / 4000 AS INTEGER) AS square, Shape"
 # FOR is productive forest: not the treed bogs and rocks, water, or fields. DEPHARV and DEPNAT: lately cut or burnt, and not grown again yet.
 ONTARIO_FORESTS = f"""SELECT OSPCOMP AS comp, {CANADA_SQUARE} FROM "{{layer}}" WHERE POLYTYPE = 'FOR' AND trim(OSPCOMP) <> '' AND trim(DEVSTAGE) NOT IN ('DEPHARV', 'DEPNAT')"""
+# One file for the whole province, read by sheets of the 1:250,000 map. Treed land only: 10 million hectares of alpine and other open land have species too.
+BC_SHEETS = tuple("""
+082A 082B 082C 082D 082E 082F 082G 082H 082J 082K 082L 082M 082N 082O 083B 083C 083D 083E 083F 092A 092B 092C 092E 092F 092G 092H 092I 092J 092K 092L
+092M 092N 092O 092P 093A 093B 093C 093D 093E 093F 093G 093H 093I 093J 093K 093L 093M 093N 093O 093P 094A 094B 094C 094D 094E 094F 094G 094H 094I 094J
+094K 094L 094M 094N 094O 094P 095A 095B 095C 095D 102I 102O 102P 103A 103B 103C 103F 103G 103H 103I 103J 103K 103O 103P 104A 104B 104F 104G 104H 104I
+104J 104K 104M 104N 104O 104P 105A 105B 105C 105D 114O 114P 115A
+""".split())
+BC_FORESTS = f"""SELECT SPECIES_CD_1 || ' ' || CAST(SPECIES_PCT_1 AS INTEGER) {" ".join(f"|| ifnull(' ' || SPECIES_CD_{i} || ' ' || CAST(SPECIES_PCT_{i} AS INTEGER), '')" for i in range(2, 6))} AS comp,
+    {CANADA_SQUARE} FROM VEG_COMP_LYR_R1_POLY
+    WHERE MAP_ID >= '{{part}}' AND MAP_ID < '{{part}}~' AND BCLCS_LEVEL_1 = 'V' AND BCLCS_LEVEL_2 = 'T' AND SPECIES_CD_1 IS NOT NULL"""
 # A file for each management unit: name here, name at the publisher, layer with the stands.
 ONTARIO_UNITS = [line.split() for line in """
 AbitibiRiver_2011 pp_FRI_FIMv2_AbitibiRiver_2011_2D.zip Polygon_Forest_Updated24072018
@@ -864,6 +874,11 @@ SOURCES = dict(
         [(f"https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/{quote(file)}", f"ontario-{unit}.gdb.zip") for unit, file, _ in ONTARIO_UNITS],
         3161, "", *stands_of(ONTARIO, CANADA_GROUPS["ontario"]), area="CA", sql=ONTARIO_FORESTS, joined=True, query=CANADA_STANDS,
         layers={f"ontario-{unit}.gdb.zip": layer for unit, _, layer in ONTARIO_UNITS}),
+    british_columbia=Source(
+        25, "British Columbia", 2025, "Contains information licensed under the Open Government Licence – British Columbia: VRI, 2025, Forest Vegetation Composite Rank 1 Layer, "
+        "neighbouring stands of a kind joined (OGL British Columbia 2.0)", "https://catalogue.data.gov.bc.ca/dataset/2ebb35d8-c82f-4a17-9c96-612ac3532d55",
+        [("https://pub.data.gov.bc.ca/datasets/02dba161-fdb7-48ae-a4bb-bd6ef017c36d/current/VEG_COMP_LYR_R1_POLY_2025.gdb.zip", "VEG_COMP_LYR_R1_POLY_2025.gdb.zip")],
+        3005, "", *stands_of(BRITISH_COLUMBIA, CANADA_GROUPS["bc"]), area="CA", sql=BC_FORESTS, parts=BC_SHEETS, joined=True, query=CANADA_STANDS),
     iceland=Source(
         23, "Iceland", 2026, "Land og skógur, Ræktað skóglendi and Náttúrulegt birkilendi á Íslandi (CC BY 4.0)",
         "https://gatt.natt.is/geonetwork/srv/api/records/%7BCA9E0748-7B39-4651-9B5F-157792F019D8%7D",

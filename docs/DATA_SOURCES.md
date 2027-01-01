@@ -949,6 +949,26 @@ SELECT a.comp, a.square, 0 AS area, a.geom
 SELECT OSPCOMP AS comp, CAST(ST_X(ST_Centroid(Shape)) / 4000 + 1000 AS INTEGER) * 10000 + CAST(ST_Y(ST_Centroid(Shape)) / 4000 AS INTEGER) AS square, Shape FROM "{layer}" WHERE POLYTYPE = 'FOR' AND trim(OSPCOMP) <> '' AND trim(DEVSTAGE) NOT IN ('DEPHARV', 'DEPNAT')
 ```
 
+### British Columbia: `british_columbia`
+
+Contains information licensed under the Open Government Licence – British Columbia: VRI, 2025, Forest Vegetation Composite Rank 1 Layer, neighbouring stands of a kind joined (OGL British Columbia 2.0)  
+<https://catalogue.data.gov.bc.ca/dataset/2ebb35d8-c82f-4a17-9c96-612ac3532d55>
+
+| File | Bytes | Got on | Checksum | URL |
+|---|---|---|---|---|
+| `VEG_COMP_LYR_R1_POLY_2025.gdb.zip` | 4168172794 | 2027-01-01 | `3632a8918d9bd5439160a17032318fa5ccd449d7dc00357c5c7878d109d00077` | <https://pub.data.gov.bc.ca/datasets/02dba161-fdb7-48ae-a4bb-bd6ef017c36d/current/VEG_COMP_LYR_R1_POLY_2025.gdb.zip> |
+
+```sql
+SELECT a.comp, a.square, 0 AS area, a.geom
+    FROM (SELECT fid, square FROM areas ORDER BY square LIMIT -1) q CROSS JOIN areas a ON a.fid = q.fid
+```
+
+```sql
+SELECT SPECIES_CD_1 || ' ' || CAST(SPECIES_PCT_1 AS INTEGER) || ifnull(' ' || SPECIES_CD_2 || ' ' || CAST(SPECIES_PCT_2 AS INTEGER), '') || ifnull(' ' || SPECIES_CD_3 || ' ' || CAST(SPECIES_PCT_3 AS INTEGER), '') || ifnull(' ' || SPECIES_CD_4 || ' ' || CAST(SPECIES_PCT_4 AS INTEGER), '') || ifnull(' ' || SPECIES_CD_5 || ' ' || CAST(SPECIES_PCT_5 AS INTEGER), '') AS comp,
+    CAST(ST_X(ST_Centroid(Shape)) / 4000 + 1000 AS INTEGER) * 10000 + CAST(ST_Y(ST_Centroid(Shape)) / 4000 AS INTEGER) AS square, Shape FROM VEG_COMP_LYR_R1_POLY
+    WHERE MAP_ID >= '{part}' AND MAP_ID < '{part}~' AND BCLCS_LEVEL_1 = 'V' AND BCLCS_LEVEL_2 = 'T' AND SPECIES_CD_1 IS NOT NULL
+```
+
 ### Iceland: `iceland`
 
 Land og skógur, Ræktað skóglendi and Náttúrulegt birkilendi á Íslandi (CC BY 4.0)  
