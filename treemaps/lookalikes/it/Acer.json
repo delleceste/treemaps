@@ -171,6 +171,27 @@
           "Brune"
         ]
       ]
+    },
+    {
+      "a": "Acer distylum",
+      "b": "Tilia cordata",
+      "differences": [
+        [
+          "shape",
+          "Foglie opposte, di 10–16 cm",
+          "Foglie alterne, di solito sotto gli 8 cm"
+        ],
+        [
+          "detail",
+          "Nessun ciuffo color ruggine sotto",
+          "Ciuffi color ruggine agli angoli delle nervature sotto"
+        ],
+        [
+          "fruit",
+          "Samare in coppia",
+          "Piccole nucule tonde sotto una brattea nastriforme"
+        ]
+      ]
     }
   ],
   "key": {

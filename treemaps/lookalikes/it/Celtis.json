@@ -1,0 +1,42 @@
+{
+  "genus": "Celtis",
+  "species": {},
+  "similar": [
+    {
+      "a": "Celtis australis",
+      "b": "Ulmus glabra",
+      "differences": [
+        [
+          "shape",
+          "Lanceolata, con una punta lunga",
+          "Larga, più larga sopra la metà, talvolta con tre punte"
+        ],
+        [
+          "edge",
+          "Denti semplici",
+          "Denti doppi"
+        ],
+        [
+          "stalk",
+          "6–13 mm, visibile",
+          "2–7 mm, per lo più nascosto dalla base della foglia"
+        ],
+        [
+          "detail",
+          "Tre nervature robuste dalla base",
+          "Molte nervature laterali simili tra loro, disposte a penna"
+        ],
+        [
+          "fruit",
+          "Tondo, di circa 1 cm, scuro in autunno",
+          "Samare piatte in primavera"
+        ],
+        [
+          "bark",
+          "Liscia e grigia anche da vecchia",
+          "Con creste da vecchia"
+        ]
+      ]
+    }
+  ]
+}

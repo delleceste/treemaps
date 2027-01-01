@@ -52,10 +52,11 @@ The estimates below refer to the original plan.
 
 ### Review and verification
 
-The [Italian drafts](treemaps/lookalikes/it) cover 19 species, 20 comparisons and 89 key steps.
-Fagus, Carpinus, Castanea and Fraxinus have complete keys. The Quercus and Acer keys cover
-the paths to the translated species. Next, expand local comparisons and prioritise Ulmus and
-Tilia by recorded squares in Italy. The 19 species have preliminary source checks.
+The [Italian drafts](treemaps/lookalikes/it) cover 46 species, 74 comparisons and 116 key steps.
+Ulmus and Tilia have all descriptions, comparisons and key steps translated, including comparisons
+filed under other genera. Fagus, Carpinus, Castanea and Fraxinus also have complete keys.
+The Quercus and Acer keys cover the paths to the translated species. Next are Pinus, Picea, Abies
+and Larix. Source checks cover selected traits or taxonomy only.
 Botanical approval remains open. The [review worksheet instructions](docs/LOOKALIKES.md#review-worksheet)
 include China and rare European records.
 

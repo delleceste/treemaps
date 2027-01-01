@@ -1,0 +1,43 @@
+{
+  "genus": "Morus",
+  "species": {},
+  "similar": [
+    {
+      "a": "Morus nigra",
+      "b": "Tilia platyphyllos",
+      "differences": [
+        [
+          "detail",
+          "Molto ruvida sopra. Il picciolo spezzato emette un liquido lattiginoso",
+          "Morbida al tatto, senza liquido lattiginoso"
+        ],
+        [
+          "fruit",
+          "Succoso, simile a una mora",
+          "Nucule secche costolute pendenti da una brattea cartacea"
+        ]
+      ]
+    },
+    {
+      "a": "Morus alba",
+      "b": "Tilia cordata",
+      "differences": [
+        [
+          "shape",
+          "Di solito alcune foglie sono lobate",
+          "Mai lobata, nettamente a cuore"
+        ],
+        [
+          "detail",
+          "Verde sotto, con liquido lattiginoso",
+          "Verde azzurro sotto con ciuffi color ruggine agli angoli delle nervature. Nessun liquido lattiginoso"
+        ],
+        [
+          "fruit",
+          "Succoso, simile a una mora",
+          "Piccole nucule secche pendenti da una brattea cartacea"
+        ]
+      ]
+    }
+  ]
+}

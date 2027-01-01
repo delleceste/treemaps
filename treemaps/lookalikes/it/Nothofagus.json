@@ -1,0 +1,37 @@
+{
+  "genus": "Nothofagus",
+  "species": {},
+  "similar": [
+    {
+      "a": "Nothofagus dombeyi",
+      "b": "Ulmus parvifolia",
+      "differences": [
+        [
+          "edge",
+          "Denti fini molto irregolari",
+          "Denti semplici, regolari e piuttosto smussati"
+        ],
+        [
+          "stalk",
+          "1–2 mm",
+          "1,5–6 mm"
+        ],
+        [
+          "detail",
+          "Nervature poco visibili, base quasi simmetrica",
+          "10–12 paia di nervature laterali evidenti, base asimmetrica"
+        ],
+        [
+          "fruit",
+          "Piccole cupole con tre nucule",
+          "Samare piatte di circa 1 cm in autunno"
+        ],
+        [
+          "bark",
+          "Scura, con grandi squame frastagliate",
+          "Si sfalda a chiazze grigie, verdi e arancioni"
+        ]
+      ]
+    }
+  ]
+}

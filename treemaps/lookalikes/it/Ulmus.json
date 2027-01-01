@@ -1,0 +1,642 @@
+{
+  "genus": "Ulmus",
+  "note": "Gli olmi sono difficili da distinguere. Osserva le foglie dei rametti laterali corti nella chioma, perché quelle dei polloni e dei getti vigorosi sono diverse. Ulmus minor è molto variabile e qui comprende anche l’olmo inglese dalle foglie tonde e ruvide. Sono comuni gli incroci con Ulmus glabra e Ulmus pumila.",
+  "species": {
+    "Ulmus glabra": {
+      "shape": "Semplice, largamente ovale, più larga sopra la metà, 7–18 × 4–10 cm. Punta lunga, spesso tre punte sui getti vigorosi",
+      "edge": "Denti doppi, grossi e acuti",
+      "stalk": "Molto corto e spesso, 2–7 mm, peloso, spesso nascosto",
+      "detail": "Base molto asimmetrica. Il lato più lungo forma un’orecchietta arrotondata che copre il picciolo. Ruvida come carta vetrata sopra, pelosa sotto, con 12–20 paia di nervature laterali",
+      "fruit": "Samare ovali, piatte e cartacee di 1,5–2,5 cm, senza peli o quasi, in gruppi fitti con peduncoli brevissimi. Seme al centro",
+      "flower": "Ciuffi fitti violacei, quasi senza peduncolo, prima delle foglie",
+      "bark": "Grigia e liscia per molti anni, poi grigio-bruna con lunghe creste",
+      "other": "Rametti robusti con peli ruvidi, senza sughero. Gemme con peli color ruggine. Non produce polloni dalle radici"
+    },
+    "Ulmus minor": {
+      "shape": "Semplice, ovale, 4–10 × 2,5–5 cm, con un’unica punta piuttosto corta",
+      "edge": "Denti doppi, più smussati e meno profondi di quelli dell’olmo montano",
+      "stalk": "0,5–1,5 cm, ben visibile",
+      "detail": "Base asimmetrica senza orecchietta sul picciolo. Liscia e lucida sopra, ruvida nell’olmo inglese. 10–13 paia di nervature laterali, con ciuffi di peli agli angoli sotto",
+      "fruit": "Samara piatta, cartacea e senza peli, di 1–1,7 cm, quasi senza peduncolo. Seme vicino all’incavo in punta",
+      "flower": "Ciuffi fitti rossastri, quasi senza peduncolo, prima delle foglie",
+      "bark": "Bruno opaco o grigio scuro, con fessure che formano creste verticali",
+      "other": "Rametti sottili quasi senza peli, talvolta con ali di sughero sui getti giovani. Molti polloni"
+    },
+    "Ulmus laevis": {
+      "shape": "Semplice, ovale, più larga sopra la metà, lunga 5–15 cm, termina bruscamente in una punta corta",
+      "edge": "Denti doppi e acuti, nettamente incurvati verso la punta della foglia",
+      "stalk": "0,4–0,8 cm, peloso",
+      "detail": "Base molto asimmetrica, arrotondata da un lato e tronca dall’altro. 12–19 paia di nervature laterali, raramente biforcate al margine. Spesso morbida peluria grigia sotto",
+      "fruit": "Samara piatta di 1–1,5 cm con una frangia di peli bianchi, pendula su un peduncolo filiforme lungo fino a 4 cm",
+      "flower": "Ciuffi radi di fiori oscillanti su peduncoli lunghi fino a 2 cm o più, prima delle foglie",
+      "bark": "Grigio-bruna, presto fessurata, si sfalda in squame sottili",
+      "other": "Gemme sottili e appuntite, bruno chiaro con squame bordate di scuro. Tronco spesso con contrafforti e ciuffi di getti. Boschi umidi"
+    },
+    "Ulmus × hollandica": {
+      "shape": "Semplice, largamente ovale, di solito 6–12 × 3,5–7,5 cm, con punta lunga",
+      "edge": "Denti doppi",
+      "stalk": "Circa 0,6–1 cm, talvolta molto più lungo",
+      "detail": "Base asimmetrica, con un lobo arrotondato che spesso copre parte del picciolo. Quasi liscia e lucida sopra. 10–18 paia di nervature laterali, con ciuffetti agli angoli sotto",
+      "fruit": "Samara piatta senza peli, di 1–2,5 cm. Seme vicino all’incavo o poco più sotto",
+      "flower": "Ciuffi fitti prima delle foglie",
+      "bark": "Fessurata. Nell’olmo di Huntingdon forma una rete di solchi profondi e diventa grigio chiaro con l’età",
+      "other": "Ibrido tra Ulmus glabra e Ulmus minor. Polloni spesso con creste di sughero"
+    },
+    "Ulmus pumila": {
+      "shape": "Semplice, stretta e ovale, piccola, 2–6,5 × 0,8–2,5 cm, appuntita",
+      "edge": "Denti per lo più semplici, piuttosto grossi",
+      "stalk": "Molto corto, 2–4 mm, peloso",
+      "detail": "Base quasi simmetrica, insolita negli olmi. Verde scuro e liscia sopra, senza peli sotto o con minuscoli ciuffi agli angoli delle nervature",
+      "fruit": "Samara piatta, quasi rotonda, senza peli, di circa 1,2 cm, con un incavo profondo. Seme quasi centrale",
+      "flower": "Piccoli ciuffi quasi senza peduncolo all’inizio della primavera, prima delle foglie",
+      "bark": "Da grigia a grigio-bruna, ruvida, con solchi irregolari e lunghe creste, spesso striata",
+      "other": "Rametti sottili grigiastri con piccole gemme tonde"
+    },
+    "Ulmus americana": {
+      "shape": "Semplice, da oblunga a ovale, più larga verso la metà, 10–15 × 2,5–7,5 cm, con punta lunga e sottile",
+      "edge": "Denti doppi e grossi",
+      "stalk": "Circa 0,6 cm",
+      "detail": "Base asimmetrica, numerose nervature laterali diritte. Liscia o ruvida sopra, da pelosa a quasi priva di peli sotto",
+      "fruit": "Samara piatta e ovale di circa 1,2 cm, con una frangia di peli chiari, pendula su un peduncolo di circa 2,5 cm",
+      "flower": "Ciuffi prima delle foglie",
+      "bark": "Grigio cenere, solcata",
+      "other": "Chioma ampia a vaso con estremità dei rami pendule. Rametti sottili, senza peli o pelosi"
+    },
+    "Ulmus × androssowii": {
+      "edge": "Denti poco profondi, per lo più semplici",
+      "detail": "Pelosa sotto",
+      "fruit": "Samara piatta quasi rotonda di 1–1,3 cm. Seme poco sopra il centro",
+      "other": "Chioma molto fitta e sferica. Rametti grigio-bruni, rami vecchi con ali di sughero. Gemme invernali pelose. Probabile ibrido tra Ulmus minor e Ulmus pumila"
+    },
+    "Ulmus parvifolia": {
+      "shape": "Semplice, ovale, piccola, 2–6,5 × 0,8–3,4 cm, appuntita",
+      "edge": "Denti semplici, regolari e piuttosto smussati",
+      "stalk": "Corto, 1,5–6 mm, peloso",
+      "detail": "Coriacea e lucida sopra, con base asimmetrica e 10–12 paia di nervature laterali. Cade tardi o persiste nei climi miti",
+      "fruit": "Samara piatta, ovale e senza peli, di 0,8–1,5 cm. Matura in autunno. Seme centrale",
+      "flower": "Piccoli, all’ascella delle foglie a fine estate e in autunno, quando gli altri olmi locali non fioriscono",
+      "bark": "Sottile, si stacca a chiazze lasciando intravedere il colore bruno-arancio sottostante",
+      "other": "Rametti molto sottili, pelosi, a zigzag. Chioma arrotondata"
+    },
+    "Ulmus davidiana": {
+      "shape": "Semplice, più larga sopra la metà, 4–10 × 1,5–5,5 cm. Si restringe bruscamente in una punta a coda",
+      "edge": "Denti doppi",
+      "stalk": "0,5–1 cm, raramente di più, peloso",
+      "detail": "12–22 paia di nervature laterali. Qualche pelo rigido sopra da giovane. Ciuffi di peli agli angoli delle nervature sotto",
+      "fruit": "Samara piatta di 1–1,9 cm, con fitta peluria sopra il seme. Nella varietà japonica è senza peli",
+      "flower": "Ciuffi sui rametti dell’anno precedente, prima delle foglie",
+      "bark": "Da grigio chiaro a grigia, con solchi longitudinali. Nerastra nella varietà japonica",
+      "other": "Rametti giovani pelosi, quelli più vecchi talvolta con strati irregolari di sughero"
+    },
+    "Ulmus laciniata": {
+      "shape": "Semplice, a cuneo largo, più larga verso la punta, 7–18 × 4–14 cm. L’estremità larga ha spesso 3–7 lunghe punte a coda",
+      "edge": "Denti doppi, profondi e acuti, con una frangia di peli",
+      "stalk": "Molto corto, 2–5 mm",
+      "detail": "Qualche pelo rigido sopra, pelosa sotto. 10–17 paia di nervature laterali",
+      "fruit": "Samara piatta, senza peli, da ovale a rotonda, di 1,5–2 cm. Seme quasi centrale",
+      "flower": "Ciuffi sui rametti dell’anno precedente, prima delle foglie",
+      "bark": "Da bruno-grigio scuro a grigia, con solchi longitudinali",
+      "other": "Rametti senza ali di sughero"
+    },
+    "Ulmus rubra": {
+      "shape": "Semplice, ovale allungata, lunga 7,5–20 cm e larga circa la metà. Si restringe bruscamente in una punta lunga e sottile",
+      "edge": "Denti doppi, grossi e irregolari",
+      "stalk": "0,6–0,8 cm, visibile",
+      "detail": "Estremamente ruvida sopra, pelosa sotto, con base asimmetrica",
+      "fruit": "Samara piatta quasi rotonda di 0,8–1,9 cm. Peli bruno-rossastri solo sopra il seme, nessuna frangia",
+      "flower": "Ciuffi fitti quasi senza peduncolo, prima delle foglie",
+      "bark": "Bruno-rossastra con creste quasi verticali. Parte interna vischiosa",
+      "other": "Rametti giovani molto pelosi e ruvidi. Gemme scure con peli bruni"
+    }
+  },
+  "similar": [
+    {
+      "a": "Ulmus glabra",
+      "b": "Ulmus minor",
+      "differences": [
+        [
+          "shape",
+          "7–18 cm, talvolta con tre punte",
+          "4–10 cm, sempre una punta"
+        ],
+        [
+          "edge",
+          "Denti grossi e acuti",
+          "Denti più fini e smussati"
+        ],
+        [
+          "stalk",
+          "2–7 mm, per lo più nascosto",
+          "5–15 mm, ben visibile"
+        ],
+        [
+          "detail",
+          "Orecchietta arrotondata alla base che copre il picciolo. Molto ruvida sopra",
+          "Base asimmetrica senza orecchietta sul picciolo. Di solito liscia e lucida sopra"
+        ],
+        [
+          "fruit",
+          "1,5–2,5 cm, seme centrale",
+          "1–1,7 cm, seme vicino all’incavo"
+        ],
+        [
+          "bark",
+          "Liscia per molti anni",
+          "Presto con creste"
+        ],
+        [
+          "twig",
+          "Robusto, con peli ruvidi, mai suberoso",
+          "Sottile, quasi senza peli, talvolta suberoso"
+        ],
+        [
+          "habit",
+          "Niente polloni",
+          "Molti polloni"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus glabra",
+      "b": "Ulmus × hollandica",
+      "differences": [
+        [
+          "shape",
+          "Più larga sopra la metà, talvolta con tre punte",
+          "Più larga verso la metà, con una punta"
+        ],
+        [
+          "stalk",
+          "2–7 mm",
+          "Di solito 6–10 mm"
+        ],
+        [
+          "detail",
+          "Molto ruvida sopra. Picciolo nascosto dall’orecchietta basale",
+          "Quasi liscia e lucida sopra. Il lobo basale copre solo parte del picciolo"
+        ],
+        [
+          "fruit",
+          "Seme centrale",
+          "Seme più vicino all’incavo"
+        ],
+        [
+          "habit",
+          "Niente polloni",
+          "Produce polloni"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus minor",
+      "b": "Ulmus × hollandica",
+      "differences": [
+        [
+          "shape",
+          "4–10 cm",
+          "Di solito 6–12 cm"
+        ],
+        [
+          "stalk",
+          "5–15 mm, scoperto",
+          "Spesso in parte coperto dalla base della foglia"
+        ],
+        [
+          "detail",
+          "Il lato più lungo della base forma un angolo retto con il picciolo",
+          "Il lato più lungo forma un lobo arrotondato che scende sul picciolo"
+        ],
+        [
+          "fruit",
+          "1–1,7 cm",
+          "Fino a 2,5 cm"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus laevis",
+      "b": "Ulmus glabra",
+      "differences": [
+        [
+          "edge",
+          "Denti nettamente incurvati verso la punta",
+          "Denti appena incurvati"
+        ],
+        [
+          "stalk",
+          "4–8 mm, visibile",
+          "2–7 mm, per lo più nascosto"
+        ],
+        [
+          "detail",
+          "Liscia o appena ruvida sopra, nervature laterali raramente biforcate",
+          "Molto ruvida sopra, nervature laterali spesso biforcate vicino al margine"
+        ],
+        [
+          "fruit",
+          "Con frangia di peli, pendulo su un lungo peduncolo",
+          "Più grande, senza frangia e quasi senza peduncolo"
+        ],
+        [
+          "flower",
+          "Oscillanti su lunghi peduncoli",
+          "Ciuffi fitti senza peduncolo"
+        ],
+        [
+          "bark",
+          "Presto si stacca in squame sottili",
+          "Liscia per molti anni"
+        ],
+        [
+          "bud",
+          "Sottili, appuntite e bicolori",
+          "Smussate, scure, con peli color ruggine"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus laevis",
+      "b": "Ulmus minor",
+      "differences": [
+        [
+          "edge",
+          "Denti nettamente incurvati verso la punta",
+          "Denti appena incurvati"
+        ],
+        [
+          "stalk",
+          "4–8 mm",
+          "5–15 mm"
+        ],
+        [
+          "detail",
+          "12–19 paia di nervature laterali, raramente biforcate. Spesso morbida peluria sotto",
+          "10–13 paia, biforcate vicino al margine. Ciuffi di peli agli angoli sotto"
+        ],
+        [
+          "fruit",
+          "Con frangia di peli, su lunghi peduncoli",
+          "Senza frangia, quasi senza peduncolo"
+        ],
+        [
+          "flower",
+          "Oscillanti su lunghi peduncoli",
+          "Ciuffi fitti senza peduncolo"
+        ],
+        [
+          "bud",
+          "Sottili, appuntite e bicolori",
+          "Ovate, bruno scuro"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus laevis",
+      "b": "Ulmus americana",
+      "differences": [
+        [
+          "shape",
+          "Più larga sopra la metà, con punta corta e brusca",
+          "Più lunga, più larga verso la metà, con punta lunga e sottile"
+        ],
+        [
+          "fruit",
+          "1–1,5 cm, con frangia e peduncolo fino a 4 cm",
+          "Circa 1,2 cm, con frangia e peduncolo di circa 2,5 cm"
+        ],
+        [
+          "place",
+          "Originario dell’Europa, nei boschi umidi",
+          "Nordamericano, raramente piantato qui"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus minor",
+      "b": "Ulmus pumila",
+      "differences": [
+        [
+          "shape",
+          "4–10 cm",
+          "2–6,5 cm, stretta"
+        ],
+        [
+          "edge",
+          "Denti per lo più doppi",
+          "Denti per lo più semplici"
+        ],
+        [
+          "stalk",
+          "5–15 mm",
+          "2–4 mm"
+        ],
+        [
+          "detail",
+          "Base nettamente asimmetrica",
+          "Base quasi simmetrica"
+        ],
+        [
+          "fruit",
+          "Seme vicino all’incavo",
+          "Samara quasi rotonda con seme quasi centrale"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus pumila",
+      "b": "Ulmus parvifolia",
+      "differences": [
+        [
+          "edge",
+          "Denti piuttosto grossi",
+          "Denti regolari, spesso smussati"
+        ],
+        [
+          "detail",
+          "Sottile, base quasi simmetrica",
+          "Coriacea e lucida, base asimmetrica"
+        ],
+        [
+          "fruit",
+          "In primavera",
+          "In autunno"
+        ],
+        [
+          "flower",
+          "A inizio primavera sui rametti spogli",
+          "A fine estate e in autunno tra le foglie"
+        ],
+        [
+          "bark",
+          "Grigia, ruvida e solcata",
+          "Si stacca a chiazze, sotto è bruno-arancio"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus parvifolia",
+      "b": "Zelkova serrata",
+      "differences": [
+        [
+          "shape",
+          "2–6,5 cm",
+          "3–12 cm, con punta lunga"
+        ],
+        [
+          "edge",
+          "Denti piccoli e piuttosto smussati",
+          "Un dente più grande, arrotondato ai lati e acuto in punta, per ogni nervatura laterale"
+        ],
+        [
+          "fruit",
+          "Samara piatta e alata di circa 1 cm",
+          "Piccolo frutto secco sferico di 3 mm, senza ala"
+        ],
+        [
+          "flower",
+          "A fine estate e in autunno",
+          "In primavera insieme alle foglie"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus minor",
+      "b": "Zelkova carpinifolia",
+      "differences": [
+        [
+          "edge",
+          "Denti doppi con dentini intermedi",
+          "Un dente largo per nervatura laterale, senza dentini intermedi"
+        ],
+        [
+          "stalk",
+          "5–15 mm",
+          "Circa 3 mm"
+        ],
+        [
+          "detail",
+          "Base nettamente asimmetrica",
+          "Base quasi simmetrica"
+        ],
+        [
+          "fruit",
+          "Samare piatte e alate",
+          "Piccolo frutto sferico costoluto di 5 mm, senza ala"
+        ],
+        [
+          "bark",
+          "Con creste",
+          "Liscia, si sfalda lasciando chiazze color ambra"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus minor",
+      "b": "Celtis australis",
+      "differences": [
+        [
+          "shape",
+          "Punta corta",
+          "Punta lunga a coda, spesso ricurva"
+        ],
+        [
+          "detail",
+          "Nervature laterali simili tra loro, disposte a penna",
+          "Tre nervature robuste partono insieme dalla base"
+        ],
+        [
+          "fruit",
+          "Samare piatte e alate in primavera",
+          "Frutto tondo simile a una bacca, di circa 1 cm su un lungo peduncolo, scuro in autunno"
+        ],
+        [
+          "bark",
+          "Con creste",
+          "Liscia e grigia come quella del faggio"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus glabra",
+      "b": "Ulmus laciniata",
+      "differences": [
+        [
+          "shape",
+          "Una punta, tre soprattutto sui getti vigorosi",
+          "Molte foglie normali hanno l’estremità larga con 3–7 punte lunghe"
+        ],
+        [
+          "place",
+          "Originario dell’Europa",
+          "Dell’Asia nordorientale, nelle collezioni"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus glabra",
+      "b": "Ulmus rubra",
+      "differences": [
+        [
+          "stalk",
+          "2–7 mm, per lo più nascosto",
+          "6–8 mm, visibile"
+        ],
+        [
+          "fruit",
+          "1,5–2,5 cm, senza peli sopra il seme",
+          "Fino a 1,9 cm, peli bruno-rossastri sopra il seme"
+        ],
+        [
+          "bark",
+          "Grigia, a lungo liscia",
+          "Bruno-rossastra con creste, vischiosa all’interno"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus minor",
+      "b": "Ulmus davidiana",
+      "differences": [
+        [
+          "shape",
+          "Punta piuttosto corta",
+          "Punta a coda che si restringe bruscamente"
+        ],
+        [
+          "detail",
+          "10–13 paia di nervature laterali",
+          "12–22 paia di nervature laterali"
+        ],
+        [
+          "fruit",
+          "Senza peli",
+          "Peloso sopra il seme, senza peli nella varietà japonica"
+        ]
+      ]
+    },
+    {
+      "a": "Ulmus pumila",
+      "b": "Ulmus × androssowii",
+      "differences": [
+        [
+          "detail",
+          "Senza peli sotto o con ciuffetti minuscoli",
+          "Pelosa sotto"
+        ],
+        [
+          "twig",
+          "Grigiastro, senza sughero",
+          "Rami più vecchi con ali di sughero"
+        ],
+        [
+          "habit",
+          "Chioma aperta e irregolare",
+          "Chioma molto fitta e sferica"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      "Molte foglie hanno tre o più punte lunghe all’estremità larga",
+      "Una sola punta, tranne forse su qualche foglia dei getti vigorosi"
+    ],
+    "2": [
+      "Sui rametti normali foglie a cuneo largo con 3–7 punte a coda",
+      "Di solito tre punte, soprattutto sulle foglie dei getti vigorosi"
+    ],
+    "3": [
+      "Denti per lo più semplici, senza dentini intermedi. Foglie piccole fino a 6,5 cm",
+      "Denti doppi con dentini tra quelli grandi. Foglie di solito di 4–20 cm"
+    ],
+    "4": [
+      "Foglia coriacea e lucida, base asimmetrica. Fiori e frutti in autunno. Corteccia che si sfalda a chiazze bruno-arancio",
+      "Foglia sottile, non coriacea. Fiori e frutti in primavera. Corteccia solcata che non si stacca a chiazze"
+    ],
+    "5": [
+      "Foglia senza peli sotto o con ciuffetti agli angoli delle nervature. Rami senza sughero",
+      "Foglia pelosa sotto. Rami vecchi con ali di sughero. Chioma fitta e sferica"
+    ],
+    "6": [
+      "Picciolo fino a 7 mm, per lo più nascosto da un’orecchietta arrotondata alla base. Foglia ruvida come carta vetrata sopra",
+      "Picciolo ben visibile o coperto solo in parte dalla base di una foglia liscia sopra"
+    ],
+    "7": [
+      "Denti nettamente incurvati verso la punta. Frutti con frangia di peli, penduli su lunghi peduncoli",
+      "Denti appena incurvati. Frutti senza frangia, quasi senza peduncolo"
+    ],
+    "8": [
+      "Foglia più larga sopra la metà, con punta corta e brusca",
+      "Foglia più lunga, più larga verso la metà, con punta lunga e sottile"
+    ],
+    "9": [
+      "Foglia molto ruvida sopra, lunga di solito 10–20 cm. Peli bruno-rossastri sopra il seme",
+      "Foglia liscia o appena ruvida sopra oppure, se molto ruvida, più corta di 10 cm. Frutto senza peli bruno-rossastri"
+    ],
+    "10": [
+      "Il lato più lungo della base forma un lobo arrotondato che copre parte del picciolo. Foglia di solito di 6–12 cm",
+      "Base asimmetrica senza lobo sul picciolo. Foglia di 4–10 cm"
+    ],
+    "11": [
+      "10–13 paia di nervature laterali. Punta piuttosto corta. Frutto senza peli con seme vicino all’incavo",
+      "Di solito almeno 14 paia di nervature laterali. Punta che si restringe bruscamente a coda"
+    ]
+  },
+  "review": {
+    "Ulmus glabra": {
+      "source": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-glabra/",
+      "checked": "Forma della foglia e punte multiple, peluria dei rametti",
+      "question": "Verificare quanto spesso compaiono tre punte sui rami normali."
+    },
+    "Ulmus minor": {
+      "source": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-minor/",
+      "checked": "Dentatura doppia, nervature e seme vicino all’incavo",
+      "question": "Controllare la variabilità della ruvidità nelle forme coltivate."
+    },
+    "Ulmus laevis": {
+      "source": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-laevis/",
+      "checked": "Base asimmetrica e denti incurvati",
+      "question": "Verificare la lunghezza massima del peduncolo dei frutti."
+    },
+    "Ulmus × hollandica": {
+      "source": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-x-hollandica/",
+      "checked": "Variabilità delle foglie e dei getti tra cultivar",
+      "question": "Verificare i caratteri dei polloni nelle cultivar piantate in Italia."
+    },
+    "Ulmus pumila": {
+      "source": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-pumila/",
+      "checked": "Base quasi simmetrica e forma della foglia",
+      "question": "Verificare l’effetto dell’ibridazione con U. minor sulla dentatura."
+    },
+    "Ulmus americana": {
+      "source": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-americana/",
+      "checked": "Forma della lamina, asimmetria e punta allungata",
+      "question": "Confrontare la lunghezza dei peduncoli con U. laevis."
+    },
+    "Ulmus × androssowii": {
+      "source": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A837110-1",
+      "checked": "Nome accettato da Kew e sinonimia, senza riscontro morfologico",
+      "question": "Cercare una fonte botanica per la forma della chioma, le samare e la parentela proposta."
+    },
+    "Ulmus parvifolia": {
+      "source": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-parvifolia/",
+      "checked": "Consistenza della lamina, base asimmetrica e dentatura",
+      "question": "Controllare la rugosità delle foglie sui getti vigorosi."
+    },
+    "Ulmus davidiana": {
+      "source": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-davidiana/",
+      "checked": "Numero di nervature e peluria delle foglie giovani",
+      "question": "Verificare la peluria delle samare nella varietà japonica."
+    },
+    "Ulmus laciniata": {
+      "source": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-laciniata/",
+      "checked": "Dimensioni della foglia e posizione del seme",
+      "question": "Verificare la frequenza delle punte multiple sui getti corti."
+    },
+    "Ulmus rubra": {
+      "source": "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-rubra/",
+      "checked": "Peluria delle gemme e peli bruno-rossastri sulla samara",
+      "question": "Verificare la variabilità del picciolo."
+    }
+  }
+}

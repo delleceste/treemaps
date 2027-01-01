@@ -1797,13 +1797,13 @@ def test_italian_drafts_follow_source_fields_and_pair_direction():
         assert similar.mistakes(genus, translated) == []
         draft = italian.draft(similar.FILES, genus)
         assert translated["sources"] == original["sources"]
-        assert translated["note"] == draft["note"]
+        assert translated.get("note") == draft.get("note", original.get("note"))
         for name, fields in draft["species"].items():
             assert translated["species"][name] == original["species"][name] | fields
             assert translated["species"][name] != original["species"][name]
-        for step, choices in original["key"].items():
+        for step, choices in (original.get("key") or {}).items():
             for i, (part, text, dest) in enumerate(choices):
-                label = draft["key"][step][i] if step in draft["key"] else text
+                label = draft["key"][step][i] if step in draft.get("key", {}) else text
                 assert translated["key"][step][i] == [part, label, dest]
         for pair in draft["similar"]:
             a, b = pair["a"], pair["b"]
@@ -1851,3 +1851,21 @@ def test_italian_key_paths_to_translated_species():
             return names
 
         visit("1")
+
+
+def test_all_elm_and_lime_entries_have_italian_drafts():
+    from treemaps import italian
+
+    for genus in ("Ulmus", "Tilia"):
+        original = similar.genus_file(genus)
+        draft = italian.draft(similar.FILES, genus)
+        assert draft["species"].keys() == original["species"].keys()
+        assert draft["key"].keys() == original["key"].keys()
+        assert draft["review"].keys() == draft["species"].keys()
+        assert draft["note"] != original["note"]
+        for name in original["species"]:
+            english = similar.pairs(name)
+            translated = similar.pairs(name, "it")
+            assert translated.keys() == english.keys()
+            for other, differences in english.items():
+                assert translated[other] != differences, (name, other)

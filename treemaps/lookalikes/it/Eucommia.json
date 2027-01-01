@@ -1,0 +1,37 @@
+{
+  "genus": "Eucommia",
+  "species": {},
+  "similar": [
+    {
+      "a": "Eucommia ulmoides",
+      "b": "Ulmus glabra",
+      "differences": [
+        [
+          "shape",
+          "Più larga verso la metà",
+          "Più larga sopra la metà, talvolta con tre punte"
+        ],
+        [
+          "edge",
+          "Denti semplici",
+          "Denti doppi"
+        ],
+        [
+          "stalk",
+          "1–2,5 cm",
+          "2–7 mm, per lo più nascosto dalla base della foglia"
+        ],
+        [
+          "detail",
+          "Strappandola compaiono fili elastici. Lucida, con base simmetrica",
+          "Nessun filo. Ruvida sopra, con base molto asimmetrica"
+        ],
+        [
+          "fruit",
+          "Stretto, lungo 2,5–3,5 cm",
+          "Largo, quasi rotondo, di 1,5–2,5 cm"
+        ]
+      ]
+    }
+  ]
+}

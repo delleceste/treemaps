@@ -79,6 +79,37 @@
           "Di solito alberello o cespuglio sui pendii asciutti"
         ]
       ]
+    },
+    {
+      "a": "Carpinus betulus",
+      "b": "Ulmus minor",
+      "differences": [
+        [
+          "shape",
+          "Base simmetrica o quasi",
+          "Base nettamente asimmetrica, un lato scende più in basso sul picciolo"
+        ],
+        [
+          "edge",
+          "Denti acuti con dentini tra quelli grandi",
+          "Denti doppi, più smussati"
+        ],
+        [
+          "detail",
+          "Morbida, pieghettata tra le nervature",
+          "Liscia e lucida o ruvida, appena pieghettata"
+        ],
+        [
+          "fruit",
+          "Brattee trilobate simili a foglie, maturazione autunnale",
+          "Samare tonde e piatte a gruppi, mature prima del pieno sviluppo delle foglie"
+        ],
+        [
+          "bark",
+          "Liscia, grigia, tronco scanalato",
+          "Creste profonde, rami giovani talvolta con ali di sughero"
+        ]
+      ]
     }
   ],
   "key": {
