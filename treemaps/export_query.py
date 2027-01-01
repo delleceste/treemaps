@@ -1,6 +1,6 @@
 """Write the SQL queries that ask GBIF for our own copy of the tree records.
 
-Run:  python -m treemaps.export_query EUROPE docs/gbif-export     (or CN, or WORLD)
+Run:  python -m treemaps.export_query EUROPE docs/gbif-export     (or CN, US, WORLD)
 
 GBIF accepts 12,000 characters per query, so a long list of genera becomes several files.
 Submit each one at https://www.gbif.org/occurrence/download/sql, then load it with import_gbif.
@@ -19,8 +19,16 @@ LIMIT = 11_500
 REGIONS = {"EUROPE": "\n  AND (continent = 'EUROPE' OR countryCode = 'CY')", "WORLD": "",
            **{code: f"\n  AND countryCode = '{code}'" for code in ELSEWHERE}}
 
+# Countries with so many records that only the genera with trees are asked for. The others: all plants, as the list of genera may not fit.
+BY_GENUS = {"US"}
+# Datasets to leave out: New York counted its street trees in 1995, 2005 and 2015, and only the last count says what stands there now.
+WITHOUT = {"US": ["5f06e39d-81cf-4606-8891-6db72600231b", "c4e1739b-e225-4773-b2ca-b9dd90846c62"]}
+
 # Trees planted everywhere for which the checklist, as for many garden hybrids, names no country: the Leyland cypress.
-ALSO = {"EUROPE": ["Hesperotropsis"]}
+# For the US, genera where GBIF's downloads put trees that Kew's checklist has in another: found by asking GBIF for each of the 2,098 tree species.
+ALSO = {"EUROPE": ["Hesperotropsis"],
+        "US": """Alloberberis Atamisquea Blakella Breynia Capparidastrum Chloromeles Cicca Cynophalla Eriomalus Glochidion Holacantha
+                 Kirganelia Morella Porlieria Quadrella Talipariti Tricerma""".split()}
 
 
 def quoted(values):
@@ -48,6 +56,7 @@ WHERE kingdom = 'Plantae'{REGIONS[region]}
   AND occurrenceStatus = 'DETECTED'
   AND license IN ({quoted(LICENCES)})
   AND basisOfRecord IN ({quoted(BASIS)}){f"""
+  AND datasetKey NOT IN ({quoted(WITHOUT[region])})""" if region in WITHOUT else ""}{f"""
   AND genus IN ({quoted(genera)})""" if genera else ""}
 GROUP BY genus, species, countryCode, datasetKey, license,
   ROUND(decimalLatitude, 2), ROUND(decimalLongitude, 2)
@@ -80,7 +89,7 @@ def main():
     args = parser.parse_args()
     genera = tree_genera(Store(DATA / "trees.sqlite"), args.region)
     # China has more tree genera than fit in one query, but few enough open records to ask for all plants at once.
-    parts = [query([], args.region)] if args.region in ELSEWHERE else queries(genera, args.region)
+    parts = [query([], args.region)] if args.region in ELSEWHERE and args.region not in BY_GENUS else queries(genera, args.region)
     args.folder.mkdir(parents=True, exist_ok=True)
     for i, sql in enumerate(parts, 1):
         path = args.folder / f"{args.region.lower()}{f'-{i}' if len(parts) > 1 else ''}.sql"

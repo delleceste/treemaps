@@ -33,7 +33,10 @@ So for a European country the work is usually step 2 only.
 1. Add the country to `ELSEWHERE` in `treemaps/areas.py`: name, the level-3 codes of the checklist (`treemaps/regions.json` has their names), bounding box.
    The page then shows it at once, read live from GBIF.
 2. `python -m treemaps.export_query XX docs/gbif-export` writes the query. For a country with many more records than China (1.7 million plants), ask by
-   tree genera as for Europe: see `queries` in that file.
+   tree genera as for Europe: see `queries` in that file, and `BY_GENUS`. The downloads follow GBIF's newer list of names, not the one of its plain name service
+   (`v1/species/match`): to learn the genus of a tree there, ask `https://api.gbif.org/v2/species/match?scientificName=NAME&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b`.
+   Genera that Kew does not have go in `ALSO`; the importer gives their trees Kew's names (`use_kew_genera`).
+   GBIF checks a query without a login: POST it to `https://api.gbif.org/v1/occurrence/download/request/validate`.
 3. **Only the user can submit it**, as GBIF wants a login: <https://www.gbif.org/occurrence/download/sql>. Show the query in the chat. The answer needed is the key,
    like `0026188-261214114630708`. The state of a download can be read without a login: `https://api.gbif.org/v1/occurrence/download/KEY`.
 4. `python -m treemaps.import_gbif KEY`. It replaces only that country's records. Look at the datasets it prints as possible inventories.
@@ -110,7 +113,8 @@ kill $(cat data/service.pid)
 | Czechia | loaded | open map found and described, not loaded: **the user has to download 14 files, which needs an account**. See below |
 | Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec loaded, 1,460,242 woods. See below |
 | Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
-| United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
+| United States | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/us.sql`; leaves done | looked at, nothing loaded. See below |
+| Mexico | not added yet; one query, for the user to submit | looked at, nothing loaded. See below |
 | Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
 | Romania | loaded | loaded: 36,195 woods, in some protected areas only. See below |
 | Other European countries | loaded | not looked at yet |
@@ -404,8 +408,8 @@ The national geoportal is closed because of the war, the others give no reason. 
 ### North America (looked at on 30 December 2026)
 
 - **Observations**: open plant records are 14.4 million for the US, 3.2 for Canada, 3.7 for Mexico. Leaving out CC BY-NC loses some 62 to 65% of the records of tree genera in the US and
-  Canada, 26% in Mexico. The queries are `docs/gbif-export/cn.sql` with `US`, `CA` or `MX` as the country. Checklist codes: CA = ABT BRC LAB MAN NBR NFL NSC NUN NWT ONT PEI QUE SAS YUK;
-  MX = MXC MXE MXG MXI MXN MXS MXT; US = the mainland states, WDC, ASK, HAW. The Aleutians cross 180°, so give the US a fixed bounding box.
+  Canada, 26% in Mexico. The query for Mexico would be `docs/gbif-export/cn.sql` with `MX` as the country. Checklist codes: CA = ABT BRC LAB MAN NBR NFL NSC NUN NWT ONT PEI QUE SAS YUK;
+  MX = MXC MXE MXG MXI MXN MXS MXT; US: see `treemaps/areas.py`.
 - **Canada, woods**: the best. Polygons with species and shares: Québec (above), [British Columbia](https://catalogue.data.gov.bc.ca/dataset/2ebb35d8-c82f-4a17-9c96-612ac3532d55) (OGL-BC, 6.5 million polygons),
   [Ontario](https://www.arcgis.com/home/item.html?id=9de0dad6f1b3435eb46df8ee49f4ecfd) (OGL-Ontario). The last two are File Geodatabases: convert with `ogr2ogr`. New Brunswick, Yukon and Nova Scotia
   look good too, but the user has to read their licences first (pages with a check for humans).
@@ -420,8 +424,10 @@ The national geoportal is closed because of the war, the others give no reason. 
   - **TreeMap 2022** (RDS-2025-0032, 4.5 GB, 30 m, lower 48 states): "can be used without additional permissions or fees". A model that puts the most similar inventory plot on each pixel: good for a region, not for one wood.
   - Not seen: Washington (RS-FRIS), Wisconsin, and the Forest Service's other regions. Its web sites refuse automated requests (403), so the user would have to download from there.
 - **United States, counts** (31 December 2026): 14.7 million open plant records. Open share by genus: *Acer* 68%, *Quercus* 46%, *Carya* 37%, *Pinus* 26%, *Pseudotsuga* 21%. New York City's street trees are in it three times
-  (1995, 2005, 2015; 1.65 million records): keep only 2015.
+  (1995, 2005, 2015; 1.65 million records): only 2015 is asked for.
+  The query names 578 genera: the 561 of Kew's trees there, and 17 more in which GBIF has some of the 2,098 species (*Morella*, *Alloberberis*, *Chloromeles* ...). Alaska and Hawaii are in, Puerto Rico and the
+  other territories are not: GBIF gives them country codes of their own. Eight middles of the country and of states, looked at on 1 January 2027, have no specimens piled on them.
 - **Inventory plots** need an importer of their own. Québec CC BY 4.0. US [FIA](https://catalog.data.gov/dataset/forest-inventory-and-analysis-database) is CC0 on data.gov, to be downloaded by the user, with plots moved by up to a mile and up to 20% of the private ones swapped:
   never show them as exact. Canada's MAGPlot is only good to 10 km.
 - **Mexico**: the INFyS inventory is good, but the only terms found allow personal use only. Not without a written answer from CONAFOR. INEGI's map names genera, not species.
-- **Leaves missing** for 281 genera of the US (the first 20 are three quarters of the gap), 566 of Mexico.
+- **Leaves**: each US genus has one since 1 January 2027, of the shapes there were. Missing for 566 genera of Mexico, counted before that.

@@ -54,6 +54,9 @@ So can Russia (`docs/gbif-export/ru.sql`). Europe's export holds Russia only as 
 map of Russia needs the whole country. Once Russia's own export is loaded it takes the place of that part, and loading Europe's again leaves it alone. The map of
 Europe shows Russia as far as 67° E.
 
+The United States too (`docs/gbif-export/us.sql`): 50 states and Washington, without Puerto Rico and the other territories. The query names the genera with trees, and leaves
+out New York's street-tree counts of 1995 and 2005, as that of 2015 is there. The checklist goes by state, but the map of the country calls native what is native in any of them.
+
 To open it from a phone on the same network, add `--host 0.0.0.0` and browse to this computer's address.
 Browsers tell a page your location only over HTTPS or on localhost. For a phone, make a certificate of your own (put in this computer's address) and serve
 the same pages on a second port. `TREEMAPS_HTTPS_PORT`, set for both services, lets the plain page link to the secure one:
@@ -189,7 +192,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/forests` | available forest maps, attribution, and the outline tile template |
 | `GET /api/v1/forests/at?lat=43.77&lon=11.25` | the mapped forest at a point, or null |
 | `GET /api/v1/forests/{wood}` | details for a woodland polygon selected from the outline tiles |
-| `GET /api/v1/areas` | the world, Europe and its countries, China, Canada and Russia, with bounding boxes |
+| `GET /api/v1/areas` | the world, Europe and its countries, China, Canada, Russia and the United States, with bounding boxes |
 | `GET /api/v1/genera?area=IT` | tree genera in the area, with Italian and English names |
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |
 | `GET /api/v1/genera/{genus}/sources?area=IT` | every dataset to credit, for genera in our own copy |

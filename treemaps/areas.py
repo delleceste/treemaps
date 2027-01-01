@@ -66,6 +66,9 @@ ELSEWHERE = {
     "CN": dict(name="China", l3=["CHC", "CHH", "CHI", "CHM", "CHN", "CHQ", "CHS", "CHT", "CHX"], inv=None, bbox=(73.5, 18.0, 135.1, 53.6)),
     # Chukotka's far end lies beyond 180°: the box stops there. Kaliningrad is under BLT, with the Baltic States, and Crimea under KRY: see UA.
     "RU": dict(name="Russia", l3="RUC RUE RUN RUS RUW NCS ALT BRY CTA IRK KRA TVA WSB YAK AMU KAM KHA KUR MAG PRM SAK".split(), inv=None, bbox=(19.6, 41.2, 180.0, 74.0)),
+    # The 50 states and Washington. The box frames the lower 48: the Aleutians cross 180°. Puerto Rico and the Pacific islands have country codes of their own.
+    "US": dict(name="United States", l3=("ALA ARI ARK ASK CAL CNT COL DEL FLA GEO HAW IDA ILL INI IOW KAN KTY LOU MAI MAS MIC MIN MNT MRY MSI MSO NCA NDA NEB "
+                                         "NEV NWH NWJ NWM NWY OHI OKL ORE PEN RHO SCA SDA TEN TEX UTA VER VRG WAS WDC WIS WVA WYO ALU").split(), inv=None, bbox=(-124.8, 24.5, -66.9, 49.4)),
 }
 # Europe's export holds Russia as far as the Urals, and Russia's own all of it. The map of Europe shows what lies between these degrees east.
 RUSSIA_IN_EUROPE = (19, 67)

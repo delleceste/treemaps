@@ -878,6 +878,37 @@ def test_russia_has_only_its_own_regions():
     assert {code: regions.region_at(lon, lat) for code, (lat, lon) in places.items()} == {code: code for code in places}
 
 
+def test_the_united_states_are_the_states_and_no_neighbour():
+    parts, names = regions.regions(), areas_of_the_world.AREAS["US"]["l3"]
+    assert len(names) == len(set(names)) == 52 and {c for c, r in parts.items() if r["part"].endswith("U.S.A.")} | {"ASK", "ALU", "HAW"} == set(names)
+    for place, (lat, lon) in dict(NWY=(42.9, -75.5), CAL=(37.0, -120.0), ASK=(64.8, -147.7), HAW=(19.6, -155.5)).items():
+        assert regions.region_at(lon, lat) == place and service.area_at(lat, lon) == "US"
+    assert service.area_at(45.5, -73.6) == "CA" and service.area_at(25.7, -100.3) == "WORLD"   # Montreal, Monterrey
+
+
+def test_the_query_for_the_united_states_names_trees_as_gbif_does():
+    sql = (leaves.OUT.parent.parent / "docs" / "gbif-export" / "us.sql").read_text()
+    genera = re.findall(r"'(\w+)'", sql.split("genus IN")[1])
+    assert sql == export_query.query(genera, "US") and len(sql) < 12_000 and import_gbif.region_of(sql) == "US"
+    assert {"Quercus", "Carya", "Neltuma", "Morella", "Chloromeles", "Sequoia"} < set(genera)
+    assert set(genera) - set(export_query.ALSO["US"]) <= set(leaves.GENERA)   # each has a leaf; the others get Kew's genus when loaded
+    assert all(key in sql for key in export_query.WITHOUT["US"]) and "datasetKey NOT IN" not in export_query.query([], "CA")
+
+
+def test_trees_in_genera_that_kew_does_not_have_get_its_names(own, tmp_path):
+    db = sqlite3.connect(tmp_path / "trees.sqlite")
+    ilex, = db.execute("SELECT id FROM species WHERE name = 'Quercus ilex'").fetchone()
+    db.execute("INSERT INTO names VALUES('Oldoak ilex', ?, 0)", (ilex,))
+    db.commit()
+    db.close()
+    us = lambda species, lat, n: world_row(species, lat, -80.0, n, genus=(species or "Oldoak ?").split()[0], countrycode="US")
+    rows = [us("Oldoak ilex", 40.0, 3), us("Quercus ilex", 40.0, 2), us("Oldoak ilex", 41.0, 1), us("Oldoak nova", 40.0, 5), us("", 40.0, 7)]
+    result = use_own_copy(tmp_path, rows, sql=export_query.query(["Oldoak", "Quercus"], "US"), key="0000003-3")
+    assert (result["records"], result["left_out"], result["squares"], result["genera"]) == (6, 12, 2, 1)
+    data, found = species(own, area="US")
+    assert data["source"] == "own" and [(name, s["squares"], s["records"]) for name, s in found.items() if s["squares"]] == [("Quercus ilex", 2, 6)]
+
+
 def test_relatives_leave_out_the_tree_itself_and_say_where_they_are_native(client):
     d = client.get("/api/v1/genera/Quercus/relatives", params=dict(of="Quercus ilex", lang="it")).json()
     assert [s["name"] for s in d["species"]] == ["Quercus conferta", "Quercus libani", "Quercus trojana"]

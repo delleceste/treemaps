@@ -1,4 +1,4 @@
-"""Which leaf icon each tree has: one for every genus of Europe, Canada and Russia (but its herbs) and the commonest of China, and for the species that are common or differ from their genus.
+"""Which leaf icon each tree has: one for every genus of Europe, Canada, the United States and Russia (but its herbs) and the commonest of China, and for the species that are common or differ from their genus.
 
 Run:  python -m treemaps.leaves          writes web/leaves.json, with the drawings of leaf_shapes
 
@@ -61,60 +61,115 @@ GENERA = {
     "Yucca": "swords", "Zelkova": "egg-saw-veined", "Ziziphus": "jujube",
 }
 
-# ---- the commonest genera of China, those of Canada, and the woody ones of Russia, that Europe does not have: shape -> genera. Only shapes that others have too ----
+# ---- the commonest genera of China, those of Canada and the United States, and the woody ones of Russia, that Europe does not have: shape -> genera. Only shapes that others have too ----
 
 ELSEWHERE = {
     "egg": """Lindera Litsea Neolitsea Cinnamomum Camphora Cryptocarya Beilschmiedia Syzygium Lyonia Antidesma Premna Lagerstroemia
         Bridelia Loropetalum Garcinia Schoepfia Chionanthus Wendlandia Nyssa Dendropanax Dipelta Capparis Psychotria
         Sarcosperma Craibiodendron Wrightia Neocinnamomum Rhodomyrtus Luculia Reevesia Carallia Neoshirakia Psidium
         Tabernaemontana Huodendron Acronychia Microtropis Embelia Calophyllum Scolopia Pentaphylax Miliusa Aporosa Cordia
-        Rhodoleia Drypetes Gomphandra Gironniera""",
+        Rhodoleia Drypetes Gomphandra Gironniera
+        Cephalanthus Garrya Rhizophora Colubrina Eugenia Carissa Chiococca Santalum Kadua Ximenia Pyrularia Laguncularia Karwinskia
+        Guettarda Bourreria Geniostoma Chrysophyllum Myrcianthes Malpighia Pisonia Psydrax Bobea Neraudia Myrcia Nothocestrum Mimusops
+        Exostema Pereskia Dovyalis Gynochthodes Erythroxylum Syncarpia Heterosavia Bruguiera Strychnos Brosimum Cyclophyllum Petitia
+        Microdesmia""",
     "long": """Castanopsis Lithocarpus Machilus Phoebe Actinodaphne Daphniphyllum Illicium Adinandra Osmanthus Chengiodendron Aidia
         Adina Tarenna Cleyera Diplospora Melastoma Ardisia Skimmia Excoecaria Glycosmis Tetrapilus Rauvolfia Distylium
-        Distyliopsis Prinsepia Anneslea Mangifera Pavetta Periploca""",
-    "long-saw": """Eurya Elaeocarpus Helicia Pieris Pyrenaria Debregeasia Polyspora Weniomeles Stranvaesia Leucothoe""",
+        Distyliopsis Prinsepia Anneslea Mangifera Pavetta Periploca
+        Forestiera Dendromecon Chrysolepis Hamelia Conocarpus Avicennia Citharexylum Cartrema Damburneya Manilkara Cestrum
+        Planchonella Leitneria Allamanda Coffea Plumeria Pleroma Pimenta Agarista Notelaea Lophostemon Callaeum Hiptage Alphitonia
+        Edgeworthia Vallesia Trichostigma Licaria Bontia Corymbia Myrciaria Heritiera Morisonia Lucuma Aegiphila""",
+    "long-saw": """Eurya Elaeocarpus Helicia Pieris Pyrenaria Debregeasia Polyspora Weniomeles Stranvaesia Leucothoe
+        Lobelia Heteromeles Oxydendrum Notholithocarpus Eubotrys Gordonia Cyanea Clermontia Vauquelinia Comarostaphylis Ochna
+        Pleradenophora Gymnanthes Trematolobelia Macadamia Delissea""",
     "egg-saw": """Sorbaronia Symplocos Camellia Pourthiaea Schima Itea Grewia Ehretia Hovenia Helwingia Xylosma Alniphyllum Maesa Croton Casearia
         Stewartia Gaultheria Pterostyrax Homalium Cleidion Oreocnide Flacourtia Bennettiodendron Melliodendron Ostodes
-        Chaenomeles Deutzia Pseudocydonia""",
-    "egg-saw-veined": """Saurauia Corylopsis Micromeles""",
-    "egg-long-tip-saw": """Stachyurus Callicarpa Boehmeria Aphananthe Rhamnella Pteroceltis Dipentodon""",
-    "egg-large": """Asimina Sloanea Artocarpus Sterculia Camptotheca Terminalia Microcos Pterospermum Claoxylon Emmenopterys""",
-    "round": """Triadica""",
+        Chaenomeles Deutzia Pseudocydonia
+        Ceanothus Halesia Melochia Cyrtandra Pavonia Pipturus Perrottetia Hippomane Paratrophis Oncoba Catha Urera""",
+    "egg-saw-veined": """Saurauia Corylopsis Micromeles
+        Planera""",
+    "egg-long-tip-saw": """Stachyurus Callicarpa Boehmeria Aphananthe Rhamnella Pteroceltis Dipentodon
+        Acalypha Muntingia""",
+    "egg-large": """Asimina Sloanea Artocarpus Sterculia Camptotheca Terminalia Microcos Pterospermum Claoxylon Emmenopterys
+        Miconia Morinda Gardenia Pinckneya Ceodes Charpentiera Touchardia Megaskepasma Castilla Triplaris Mammea Cinchona Rockia""",
+    "round": """Triadica
+        Coccoloba Chrysobalanus""",
     "round-saw": """Euptelea Celastrus""",
-    "spoon": """Arctostaphylos Ternstroemia Catunaregam Alstonia Daphne""",
-    "spoon-saw": """Artemisia Meliosma Enkianthus Rhaphiolepis Spiraea Pyracantha""",
-    "heart": """Exbucklandia Tetracentron Aristolochia""",
-    "heart-tip": """Mallotus Macaranga Merremia Alchornea Discocleidion Davidia Smilax""",
-    "heart-large": """Vernicia Idesia""",
-    "narrow": """Shepherdia Homonoia Hippophae""",
-    "twig-round": """Breynia""",
-    "twig-egg": """Sageretia Flueggea Atraphaxis""",
-    "twig-pointed": """Glochidion Sarcococca Decaspermum Cratoxylum Lasianthus Nageia""",
-    "three": """Bischofia Metapanax Melicope Gamblea Erythrina""",
-    "chaste-tree": """Heptapleurum Eleutherococcus Macropanax""",
+    "spoon": """Arctostaphylos Ternstroemia Catunaregam Alstonia Daphne
+        Heliotropium Cyrilla Scaevola Crossosoma Cliftonia Achyranthes Clusia Byrsonima Jacquinia Ochrosia Guapira Erithalis Canella
+        Amphitecna Noronhia Brexia Pteralyxia Couroupita Corynocarpus Hesperomannia Lumnitzera""",
+    "spoon-saw": """Artemisia Meliosma Enkianthus Rhaphiolepis Spiraea Pyracantha
+        Geranium Cercocarpus Isodendrion""",
+    "heart": """Exbucklandia Tetracentron Aristolochia
+        Cissus Jacquemontia Homalanthus Gmelina Operculina""",
+    "heart-tip": """Mallotus Macaranga Merremia Alchornea Discocleidion Davidia Smilax
+        Ipomoea Thespesia Piper Bixa Hibiscadelphus Blanchardia Heliocarpus Camonea Hura""",
+    "heart-large": """Vernicia Idesia
+        Pterygota""",
+    "narrow": """Shepherdia Homonoia Hippophae
+        Chilopsis Suriana""",
+    "twig-round": """Breynia
+        Metrosideros Krugiodendron Mosiera Reynosia""",
+    "twig-egg": """Sageretia Flueggea Atraphaxis
+        Paxistima Condalia Condaliopsis Randia Wikstroemia Pseudoziziphus Crossopetalum Maytenus Gyminda Volkameria Xylococcus
+        Phialanthus""",
+    "twig-pointed": """Glochidion Sarcococca Decaspermum Cratoxylum Lasianthus Nageia
+        Phyllanthus""",
+    "three": """Bischofia Metapanax Melicope Gamblea Erythrina
+        Amyris Hypelate Helietta Triphasia Esenbeckia""",
+    "chaste-tree": """Heptapleurum Eleutherococcus Macropanax
+        Distimake Cheirodendron Tabebuia""",
     "star": """Brassaiopsis""",
-    "maple-pointed": """Tetrapanax""",
-    "passion": """Firmiana Jatropha""",
-    "guelder": """Physocarpus Ribes""",
-    "manna-ash": """Zanthoxylum Picrasma Brucea Garuga""",
-    "elder": """Turpinia Tapiscia Dipteronia Clematis""",
+    "maple-pointed": """Tetrapanax
+        Carica Cecropia Kokia""",
+    "passion": """Firmiana Jatropha
+        Fremontodendron Aleurites""",
+    "guelder": """Physocarpus Ribes
+        Chenopodium Malva Malvaviscus Malacothamnus Sabdariffa Montanoa""",
+    "manna-ash": """Zanthoxylum Picrasma Brucea Garuga
+        Azadirachta Spondias Cupania""",
+    "elder": """Turpinia Tapiscia Dipteronia Clematis
+        Ungnadia""",
     "black-walnut": """Platycarya Cyclocarya""",
     "terebinth": """Toxicodendron Ormosia Clausena Choerospondias Aglaia Cipadessa Murraya Pongamia Heynea Canarium Micromelum
-        Bretschneidera Averrhoa Decaisnea""",
-    "mastic": """Engelhardia Sapindus Dimocarpus""",
-    "robinia": """Dalbergia Indigofera Corethrodendron""",
-    "silk-tree": """Archidendron""",
-    "mimosa": """Senegalia""",
+        Bretschneidera Averrhoa Decaisnea
+        Dermatophyllum Bursera Spathodea Metopium Polyscias Inga Picramnia Flindersia Andira Sorindeia Gliricidia Myroxylon""",
+    "mastic": """Engelhardia Sapindus Dimocarpus
+        Porlieria Guaiacum Swietenia Simarouba Cupaniopsis Cassia Exothea Filicium Harpullia Khaya Melicoccus Alectryon Majidea""",
+    "robinia": """Dalbergia Indigofera Corethrodendron
+        Dalea Olneya Eysenhardtia Coursetia Piscidia Haematoxylum Alvaradoa""",
+    "silk-tree": """Archidendron
+        Pseudalbizzia Pithecellobium Ebenopsis Lysiloma Falcataria Moringa Enterolobium Havardia Samanea Adenanthera""",
+    "mimosa": """Senegalia
+        Neltuma Strombocarpa Mimosa Calliandra Acaciella Caesalpinia Delonix Peltophorum Mariosousa Denisophytum Zapoteca
+        Dichrostachys Mezoneuron""",
     "chinaberry": """Radermachera Heteropanax""",
     "podocarp": """Cunninghamia""",
     "yew": """Keteleeria Torreya Amentotaxus""",
-    "fern": """Gymnosphaera""",
-    "feather-palm": """Arenga Caryota""",
+    "fern": """Gymnosphaera
+        Sphaeropteris""",
+    "feather-palm": """Arenga Caryota
+        Cocos Roystonea Ptychosperma Syagrus Areca Archontophoenix Pseudophoenix""",
     "three-small": """Purshia Chamaecytisus""",
-    "she-oak": """Ephedra Calligonum Eremosparton""",
+    "she-oak": """Ephedra Calligonum Eremosparton
+        Canotia Exocarpos""",
     "tamarisk": """Halostachys""",
-    "twig-fine": """Reaumuria Xylosalsola""",
+    "twig-fine": """Reaumuria Xylosalsola
+        Psorodendron Koeberlinia Castela""",
     "thuja": """Thujopsis""",
+    "laurel": """Umbellularia""",
+    "egg-wavy-veined": """Hamamelis""",
+    "egg-felted": """Pluchea Calotropis Lagunaria""",
+    "twig-narrow": """Gaudium""",
+    "tree-heath": """Adenostoma""",
+    "whitebeam-swedish": """Amelasorbus""",
+    "sumac": """Lyonothamnus""",
+    "honey-locust": """Tamarindus""",
+    "cypress-italian": """Callitris""",
+    "swords": """Pandanus""",
+    "prickly-pear": """Consolea Brasiliopuntia""",
+    "column-cactus": """Carnegiea Stenocereus Lophocereus Harrisia Pilosocereus""",
+    "fan-palm": """Sabal Coccothrinax Pritchardia Thrinax Livistona Acoelorraphe Leucothrinax Licuala""",
 }
 GENERA |= {genus: shape for shape, group in ELSEWHERE.items() for genus in group.split()}
 

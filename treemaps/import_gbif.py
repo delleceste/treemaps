@@ -68,6 +68,8 @@ SAME = {
 }
 # Two limes were named Tilia begoniifolia. GBIF takes those of Crimea and the Caucasus for the Chinese one.
 MISTAKEN = {("Tilia endochrysea", "RU"): "Tilia dasystyla", ("Tilia endochrysea", "UA"): "Tilia dasystyla"}
+# GBIF's names of trees in genera that Kew does not have, where Kew does not know the name either. The others are found in the checklist: see use_kew_genera.
+MOVED = {f"Chloromeles {s}": f"Malus {s}" for s in ("angustifolia", "coronaria", "ioensis")}
 
 
 def usable(row):
@@ -145,6 +147,18 @@ def stage(db, rows):
     return kept, left_out
 
 
+def use_kew_genera(db, store):
+    """Keep only genera with trees. The page finds trees by Kew's genera: species that GBIF has in one unknown to Kew get Kew's name (Morella cerifera: Myrica cerifera)."""
+    db.execute("CREATE TEMP TABLE trees(genus TEXT PRIMARY KEY)")
+    db.executemany("INSERT INTO trees VALUES(?)", [(g,) for g, in store.rows("SELECT DISTINCT genus FROM species WHERE is_tree")])
+    db.execute("CREATE TEMP TABLE moved(old TEXT PRIMARY KEY, genus TEXT, species TEXT)")
+    for old, in db.execute("SELECT DISTINCT species FROM staged WHERE species != '' AND genus NOT IN (SELECT genus FROM trees)").fetchall():
+        if new := MOVED.get(old) or (store.resolve(old) or (0, None))[1]:
+            db.execute("INSERT INTO moved VALUES(?,?,?)", (old, new.partition(" ")[0], new))
+    db.execute("UPDATE staged SET (genus, species) = (SELECT genus, species FROM moved WHERE old = staged.species) WHERE species IN (SELECT old FROM moved)")
+    db.execute("DELETE FROM staged WHERE genus NOT IN (SELECT genus FROM trees)")
+
+
 def stage_inventory(db, store):
     """Add EU-Forest to `staged`, under the names GBIF uses for the same species. n = 0: these are not GBIF records."""
     iso = {a["inv"]: code for code, a in COUNTRIES.items() if a["inv"]}
@@ -186,11 +200,8 @@ def load(path, store, key, info, rows, datasets):
                                 INSERT INTO covered SELECT genus, 'EUROPE', export FROM before; DROP TABLE before;""")
         db.executescript("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA temp_store=FILE; PRAGMA cache_size=-256000; PRAGMA threads=4;" + SCHEMA)
         read = sum(stage(db, rows))
-        if "genus IN" not in info["request"]["sql"] and region != "EUROPE":   # all plants were asked for
-            trees = [(g,) for g, in store.rows("SELECT DISTINCT genus FROM species WHERE is_tree")]
-            db.execute("CREATE TEMP TABLE trees(genus TEXT PRIMARY KEY)")
-            db.executemany("INSERT INTO trees VALUES(?)", trees)
-            db.execute("DELETE FROM staged WHERE genus NOT IN (SELECT genus FROM trees)")
+        if region != "EUROPE":
+            use_kew_genera(db, store)
         if not db.execute("SELECT 1 FROM staged LIMIT 1").fetchone():
             raise SystemExit("The export has no usable records; nothing was changed.")
         if region == "EUROPE":
