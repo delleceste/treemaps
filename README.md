@@ -388,7 +388,7 @@ GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite`
   a name does not state: "querceto" alone is no species of oak, and "rovere e/o farnia" is neither. **A botanist should check those lists.**
 - Share of the mapped area whose type states a tree: Friuli Venezia Giulia 97%, Veneto 95%, Trentino 96%, Lombardia 86%, Piemonte 93%, Liguria 96%,
   Emilia-Romagna over 99%, Lazio 87%, France 19%, as its map names only pure stands, Spain and Slovakia over 99%,
-  Finland 98%, Norway 61%, as broadleaved woods have no species, Romania 90%, Québec 81%, where young stands often have only groups such as "résineux". The import lists the largest types left out.
+  Finland 98%, Norway 61%, as broadleaved woods have no species, Romania 90%, Ontario 99.9%, British Columbia 92%, as hybrid spruce names no species, Québec 81%, where young stands often have only groups such as "résineux". The import lists the largest types left out.
 - **Finland's map leaves out most state forests**, which are 35% of the forestry land and 69% of it in Lapland, and Åland. Its stands were mostly measured from the air, which tells
   broadleaved trees from pine and spruce but not from each other: the birches are named in few woods, though they are common.
 - **Portugal's** classes of land use name one tree each. Its montado, pastures and fields under cork oak, holm oak or stone pine, counts as woods. "Eucalipto" is taken for *Eucalyptus globulus*,

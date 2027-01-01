@@ -97,7 +97,7 @@ kill $(cat data/service.pid)
 Strike out what is done. In this order:
 
 1. ~~The exports of the United States, Canada, Russia, Turkey, China and Europe's second~~: in place since 1 January 2027, keys in `treemaps/data_sources.py`.
-2. ~~The woods of Portugal and Iceland~~: in place since 1 January 2027. Ontario and British Columbia: see their sections below.
+2. ~~The woods of Portugal, Iceland, Ontario and British Columbia~~: in place since 1 January 2027.
 3. Woods of the United States: Michigan first, after reading what its codes mean. New Brunswick, Nova Scotia and Yukon: the user has to read their licences.
 
 ## Countries so far (1 January 2027)
@@ -119,7 +119,7 @@ Strike out what is done. In this order:
 | Bulgaria | loaded | Not loaded: the map is very good, but nothing allows its reuse yet. The user can ask the forest agency. See below |
 | Moldova | loaded, but only 815 squares | Not loaded: the official map has species for its 89,635 areas (bare ones have none), but the forest catalogue record says "Cu drept de autor". One letter may settle it. See below |
 | Czechia | loaded | open map found and described, not loaded: **the user has to download 14 files, which needs an account**. See below |
-| Canada | 719,789 records of 386 genera, key `0030153-261214114630708`, loaded; 16 centres of the country and its provinces are in `NOWHERE`; leaves done | Québec loaded, 1,460,242 woods. See below |
+| Canada | 719,789 records of 386 genera, key `0030153-261214114630708`, loaded; 16 centres of the country and its provinces are in `NOWHERE`; leaves done | Québec loaded, 1,460,242 woods; Ontario, 804,499; British Columbia, 825,707. See below |
 | Russia | 998,763 records of 285 genera in the whole country, key `0030156-261214114630708`, loaded; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
 | United States | 3.4 million records of 554 genera, key `0030038-261214114630708`, loaded; three points that are no place left out (`NOWHERE`); leaves done | looked at, nothing loaded. See below |
 | Mexico | not added yet; one query, for the user to submit | looked at, nothing loaded. See below |
@@ -379,6 +379,18 @@ Strike out what is done. In this order:
 - Neighbouring stands of the same type and trees are joined within squares of 4 km, as in Finland: on three sheets 243,007 stands became 85,146 woods.
 - Checked on sheet 31G: 147 random points against the original read with GDAL, all with the same species.
 
+### Ontario: Forest Resources Inventory, and British Columbia: VRI
+
+- `python -m treemaps.import_woods ontario british_columbia`: 44 geodatabases of management units (8 GB) and one of the whole province (4 GB). Open Government Licences, which allow commercial use and ask for
+  the credit "Contains information licensed under ...". Converting takes an hour or so, loading 45 minutes, as all stored tiles are drawn again.
+- **Ontario**: only `POLYTYPE` FOR, productive forest: treed bogs (TMS), rock and water are out, and so is land lately cut or burnt (DEPHARV, DEPNAT). `OSPCOMP` holds the shares by crown cover. The layer with the
+  stands has another name in every unit (`ONTARIO_UNITS`). Trout Lake's database has shapefiles among its files, which GDAL opens instead: `unzipped` leaves them out.
+- **British Columbia**: 5,498,880 treed stands (`BCLCS_LEVEL_2` T), read by 103 map sheets. 45,137 stands on the coast, 535,000 hectares, give species without shares: only the first, leading one is
+  taken. Hybrid spruce (SX), "spruce", "fir", "hemlock" and "poplar" name no species. `GEOMETRY_AREA` is empty: use `FEATURE_AREA_SQM`.
+- The outlines have a point every few metres. `gdal vector simplify-coverage` (5 m) thins both sides of a border alike, so that neighbours can still be joined.
+- Checked: 12,094 random points of the original files. Ontario 6,135 of 6,136 the same within 12 m; British Columbia all 5,958, 32 of them stands without shares. Hectares: as in the files, 0.5% less in Ontario,
+  whose official projection shrinks areas.
+
 ### Russia (looked at on 30 December 2026)
 
 - **Observations.** Europe's export holds 231,341 squares of Russia, 133 genera, 443,793 records: all but 336 lie between 19 and 67° E, as GBIF's continent EUROPE ends at the Urals.
@@ -447,9 +459,8 @@ The national geoportal is closed because of the war, the others give no reason. 
 - **Observations**: open plant records are 14.4 million for the US, 3.2 for Canada, 3.7 for Mexico. Leaving out CC BY-NC loses some 62 to 65% of the records of tree genera in the US and
   Canada, 26% in Mexico. The query for Mexico would be `docs/gbif-export/cn.sql` with `MX` as the country. Checklist codes: CA = ABT BRC LAB MAN NBR NFL NSC NUN NWT ONT PEI QUE SAS YUK;
   MX = MXC MXE MXG MXI MXN MXS MXT; US: see `treemaps/areas.py`.
-- **Canada, woods**: the best. Polygons with species and shares: Québec (above), [British Columbia](https://catalogue.data.gov.bc.ca/dataset/2ebb35d8-c82f-4a17-9c96-612ac3532d55) (OGL-BC, 6.5 million polygons),
-  [Ontario](https://www.arcgis.com/home/item.html?id=9de0dad6f1b3435eb46df8ee49f4ecfd) (OGL-Ontario). The last two are File Geodatabases: convert with `ogr2ogr`. New Brunswick, Yukon and Nova Scotia
-  look good too, but the user has to read their licences first (pages with a check for humans).
+- **Canada, woods**: Québec, Ontario and British Columbia are loaded (above). New Brunswick, Yukon and Nova Scotia look good too, but the user has to read their licences first
+  (pages with a check for humans).
 - **United States, woods** (looked at again on 31 December 2026): no national map with outlines, but there are official ones for parts of the country. None is loaded.
   - **Michigan**, the best start: [stands of the state forests](https://www.arcgis.com/home/item.html?id=eb102ed1dbb84da1ae85989093027709), 159,537 areas, 4.0 million acres, open ground included. Terms: "This dataset is a public
     record and, as more fully described below, there are no restrictions on the use, reproduction, or distribution of this dataset." `CoverType` has 176 codes: their names are in the MiFI manual, not yet read,
