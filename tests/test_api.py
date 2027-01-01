@@ -462,6 +462,41 @@ def test_high_zoom_density_includes_adjacent_recorded_rows():
     assert found.cell(*cell)[0][:2] == (x, y)
 
 
+@pytest.mark.parametrize("lon,lat", [
+    (-123.12, 49.28), (0, 0), (13.23, 67), (-70.2, -70), (15.14, 78.19), (140, -84.8),
+    (180, 45), (-180, -45), (0, -85.05), (0, 85.05),
+])
+def test_one_record_yields_one_leaf_across_cell_boundaries(lon, lat):
+    rows = [("Tree", "XX", lon, lat)]
+    load = lambda step, w, s, e, n: rows if w <= lon <= e and s <= lat <= n else []
+    for z in (12, 13, 14):
+        left, top = scatter.pixels(lon - 0.005, lat + 0.005, z)
+        right, bottom = scatter.pixels(lon + 0.005, lat - 0.005, z)
+        tiles = [(x, y) for x in range(int(left // scatter.TILE), int(right // scatter.TILE) + 1)
+                 for y in range(int(top // scatter.TILE), int(bottom // scatter.TILE) + 1)
+                 if 0 <= x < 2**z and 0 <= y < 2**z]
+        found = scatter.Scatter(load)
+        drawn = {(x, y): found.tile(z, x, y) for x, y in tiles}
+        (x, y, px, py), = [(x, y, px, py) for (x, y), leaves in drawn.items() for px, py, *_ in leaves]
+        at = scatter.degrees((x + px) * scatter.TILE, (y + py) * scatter.TILE, z)
+        assert tuple(round(value, 2) for value in at) == (lon, lat)
+        again = scatter.Scatter(load)
+        assert drawn == {(x, y): again.tile(z, x, y) for x, y in reversed(tiles)}
+
+
+def test_density_spacing_and_growth_across_the_date_line():
+    rows = [("A", "XX", -179.99, 0), ("A", "XX", 179.99, 0), ("B", "XX", 179.98, 0)]
+    found = scatter.Scatter(lambda step, w, s, e, n: [r for r in rows if w <= r[2] <= e and s <= r[3] <= n])
+    z = 10
+    west, = found.tile(z, 0, 512)
+    east, = found.tile(z, 1023, 512)
+    assert (west[4], east[4]) == ("A", "B")
+    distance = (west[0] + 1 - east[0]) * scatter.TILE
+    assert (west[3] + east[3]) / 2 < distance < scatter.ROOM
+    ranked, *_ = found.ranked(z, 0, 1024, ())
+    assert ranked[0][0][0][0] == 2 / (17 * 17)
+
+
 def scattered():
     """A made-up country of 60 x 60 squares: one species everywhere, one in half of them, thirty in a few."""
     rng, rows = random.Random(1), []

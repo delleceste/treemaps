@@ -17,7 +17,7 @@ from .scatter import SAMPLE_SIDE, STEPS, Scatter, number
 
 EXTENT = 4096
 TILE_FORMAT = 3  # raise when the content of the tiles changes
-LEAF_FORMAT = 8  # the same for the leaf tiles
+LEAF_FORMAT = 9  # the same for the leaf tiles
 GENUS_LEAF_FORMAT = 3   # the same for those of one genus alone, which are not in wide.sqlite
 LEAVES_FROM = 10  # zoom, for the 1 km squares; from the larger ones of wide.sqlite:
 LEAVES_FROM_WIDE = 5

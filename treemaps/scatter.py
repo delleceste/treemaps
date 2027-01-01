@@ -34,6 +34,7 @@ ROOM = 128             # no leaf is drawn larger; at most CELL, for the same rea
 GOLDEN = 2.39996
 STEPS = 2, 4, 8, 16, 32   # squares for the zooms further out than those of 0.01 degrees go, in hundredths of a degree on a side (see wide.py)
 SAMPLE_SIDE = max(STEPS)  # stride for the recorded square within a wide sample
+NEARBY = tuple((dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1))
 
 
 def pixels(lon, lat, z):
@@ -75,9 +76,14 @@ class Scatter:
         east, south = degrees((bx + 1) * 4 * CELL, (by + 1) * 4 * CELL, z)
         cells, touched, step = {}, {}, self.step(z)
         half = step / 200
+        world = TILE * 2**z
         for name, country, lon, lat in self.load(step, west - half, south - half, east + half, north + half, *what):
             square = number(lon, step), number(lat, step)
             x, y = pixels(lon, lat, z)
+            if not (0 <= x <= world and 0 <= y < world):
+                continue
+            if x == world:  # +180° belongs to the last tile, whose right edge is exclusive.
+                x = math.nextafter(world, 0)
             if step > 1 or (what and what[0]):
                 # Only the cell containing the observation may claim its dot.
                 cx, cy = int(x // CELL), int(y // CELL)
@@ -86,6 +92,9 @@ class Scatter:
                 continue
             if square not in touched:   # the cells that the square is in, in part at least
                 (x1, y1), (x2, y2) = pixels(lon - half, lat + half, z), pixels(lon + half, lat - half, z)
+                # Mercator stretches a polar square across several rows at close zooms.
+                # Keep its candidates in adjacent cells so they all check each other.
+                y1, y2 = max(y1, y - CELL / 2), min(y2, y + CELL / 2)
                 touched[square] = [cells.setdefault((cx, cy), {}) for cx in range(int(x1 // CELL), int(x2 // CELL) + 1)
                                    for cy in range(int(y1 // CELL), int(y2 // CELL) + 1) if cx // 4 == bx and cy // 4 == by]
             for cell in touched[square]:
@@ -93,7 +102,23 @@ class Scatter:
         return cells
 
     def squares(self, z, cx, cy, what):
+        columns = TILE * 2**z // CELL
+        if not (0 <= cx < columns and 0 <= cy < columns):
+            return {}
         return self.block(z, cx // 4, cy // 4, what).get((cx, cy), {})
+
+    def _neighbours(self, get, z, cx, cy, what, offsets=NEARBY):
+        """Across the date line, use the adjacent copy of the world's opposite edge."""
+        columns = TILE * 2**z // CELL
+        leaves = []
+        for dx, dy in offsets:
+            wrap, column = divmod(cx + dx, columns)
+            adjacent = get(z, column, cy + dy, what)
+            if wrap:
+                leaves.extend((x + wrap * columns * CELL, *rest) for x, *rest in adjacent)
+            else:
+                leaves.extend(adjacent)
+        return leaves
 
     def _ranked(self, z, cx, cy, what):
         """The species of a cell that has any, the densest first: ([([(density, i, j) of its squares, the densest first], species)], how much their leaves shrink,
@@ -114,24 +139,28 @@ class Scatter:
         half = step / 200
         left, top = pixels(middle(i0, step) - half, middle(j1, step) + half, z)
         right, bottom = pixels(middle(i1, step) + half, middle(j0, step) - half, z)
-        around = [self.squares(z, x, y, what) for y in range(int(top // CELL), int(bottom // CELL) + 1)
-                  for x in range(int(left // CELL), int(right // CELL) + 1)]
+        around = []
+        for x in range(int(left // CELL), int(right // CELL) + 1):
+            wrap, column = divmod(x, TILE * 2**z // CELL)
+            for y in range(int(top // CELL), int(bottom // CELL) + 1):
+                around.append((self.squares(z, column, y, what), wrap * (36000 // step)))
         ranked = []
         for name, squares in here.items():
-            count = window({(i, j) for cell in around if name in cell for i, j in cell[name] if i0 <= i <= i1 and j0 <= j <= j1}, di, dj)
+            count = window({(i + shift, j) for cell, shift in around if name in cell for i, j in cell[name]
+                            if i0 <= i + shift <= i1 and j0 <= j <= j1}, di, dj)
             spots = sorted(((count(i, j) / whole, i, j) for i, j in squares), key=lambda s: (-s[0], crc32(f"{name}{s[1]},{s[2]}".encode())))
             ranked.append((spots, name))
         ranked.sort(key=lambda r: (-r[0][0][0], r[1]))
         sizes = [max(SMALL, LARGE * math.sqrt(spots[0][0])) for spots, _ in ranked]
         shrink = min(1, math.sqrt(FILL * CELL**2 / sum(s * s for s in sizes[:MAIN])))
-        return ranked, shrink, wide, high
+        return ranked, shrink, wide, min(high, CELL)
 
     def _cell(self, z, cx, cy, what):
         """[(x, y, size, species, country, square)] of the leaves in a cell, x and y in pixels of the world at this zoom."""
         here = self.squares(z, cx, cy, what)
         if not here:
             return []
-        placed = [leaf for dx, dy in earlier(cx, cy) for leaf in self.cell(z, cx + dx, cy + dy, what)]
+        placed = self._neighbours(self.cell, z, cx, cy, what, earlier(cx, cy))
         x0, y0, reach = cx * CELL, cy * CELL, LARGE * SPREAD + GAP
         close = [leaf[:3] for leaf in placed if x0 - reach < leaf[0] < x0 + CELL + reach and y0 - reach < leaf[1] < y0 + CELL + reach]
         ranked, shrink, wide, high = self.ranked(z, cx, cy, what)
@@ -183,8 +212,8 @@ class Scatter:
         room = FILL * CELL**2 - sum(leaf[2]**2 for leaf in self.cell(z, cx, cy, what))
         if not genus and room > 0:
             return []
-        first = [leaf for dy in (-1, 0, 1) for dx in (-1, 0, 1) for leaf in self.cell(z, cx + dx, cy + dy, what)]
-        placed = first + [leaf for dx, dy in earlier(cx, cy) for leaf in self.more(z, cx + dx, cy + dy, what)]
+        placed = self._neighbours(self.cell, z, cx, cy, what)
+        placed.extend(self._neighbours(self.more, z, cx, cy, what, earlier(cx, cy)))
         ranked, shrink, _, _ = self.ranked(z, cx, cy, what)
         if not genus:
             return self._fill_gaps(z, cx, cy, what, placed, ranked, shrink)
@@ -245,7 +274,7 @@ class Scatter:
     def _rooms(self, z, cx, cy, what):
         """For each leaf of a cell, the size it can grow to. Two neighbours share the distance between them in proportion to their sizes."""
         mine = self.leaves(z, cx, cy, what)
-        near = [leaf[:3] for dy in (-1, 0, 1) for dx in (-1, 0, 1) for leaf in self.leaves(z, cx + dx, cy + dy, what)] if mine else []
+        near = [leaf[:3] for leaf in self._neighbours(self.leaves, z, cx, cy, what)] if mine else []
         rooms = []
         for x, y, size, *_ in mine:
             free = min((2 * (math.dist((x, y), (px, py)) - GAP) / (size + s) for px, py, s in near if (px, py) != (x, y)), default=ROOM)
@@ -275,7 +304,7 @@ def with_clearance(candidates, leaf):
 def earlier(cx, cy):
     """Where the neighbours of a cell are that are filled in the rounds before its own."""
     turn = lambda cx, cy: cx % 2 + 2 * (cy % 2)
-    return [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if turn(cx + dx, cy + dy) < turn(cx, cy)]
+    return [(dx, dy) for dx, dy in NEARBY if turn(cx + dx, cy + dy) < turn(cx, cy)]
 
 
 def window(squares, di, dj):
