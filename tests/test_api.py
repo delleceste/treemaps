@@ -1550,6 +1550,13 @@ def test_stands_of_ontario_and_british_columbia_name_their_trees():
     row = dict(comp="Bf  20Sb  50PO  20Cw  10")
     assert read(row) == ("Forest, leading species black spruce", "") and trees("", row) == ["Picea mariana", "Abies balsamea"]   # cedar has too little, PO is a group
     assert read(dict(comp="PO 100")) == ("Forest, leading species poplar", "") and read(dict(comp=" ")) is None
+    # British Columbia has stands with species but no shares: only the leading one counts.
+    db, columns = sqlite3.connect(":memory:"), [f"SPECIES_{kind}_{i}" for i in range(1, 7) for kind in ("CD", "PCT")]
+    db.execute(f"CREATE TABLE stands({', '.join(columns)})")
+    db.executemany(f"INSERT INTO stands VALUES({', '.join('?' * 12)})", [("FDC", None, "HW", None, *[None] * 8), ("SX", 60.0, "BL", 30.0, "AT", 10.0, *[None] * 6)])
+    comps = [dict(comp=c) for c, in db.execute(woods_sources.BC_FORESTS.partition(" AS comp")[0] + " FROM stands")]
+    read, trees = woods_sources.stands_of(woods_sources.BRITISH_COLUMBIA, woods_sources.CANADA_GROUPS["bc"])
+    assert [(read(r)[0][24:], trees("", r)) for r in comps] == [("coastal Douglas-fir", ["Pseudotsuga menziesii"]), ("hybrid spruce", ["Abies lasiocarpa"])]
     for table, groups in ((woods_sources.ONTARIO, "ontario"), (woods_sources.BRITISH_COLUMBIA, "bc")):
         assert not set(table) & set(woods_sources.CANADA_GROUPS[groups])
         assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", species) and "\n" not in english for english, species in table.values())

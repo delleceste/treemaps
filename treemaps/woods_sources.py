@@ -596,7 +596,8 @@ BC_SHEETS = tuple("""
 094K 094L 094M 094N 094O 094P 095A 095B 095C 095D 102I 102O 102P 103A 103B 103C 103F 103G 103H 103I 103J 103K 103O 103P 104A 104B 104F 104G 104H 104I
 104J 104K 104M 104N 104O 104P 105A 105B 105C 105D 114O 114P 115A
 """.split())
-BC_FORESTS = f"""SELECT SPECIES_CD_1 || ' ' || CAST(SPECIES_PCT_1 AS INTEGER) {" ".join(f"|| ifnull(' ' || SPECIES_CD_{i} || ' ' || CAST(SPECIES_PCT_{i} AS INTEGER), '')" for i in range(2, 6))} AS comp,
+# 45,000 stands on the coast, half a million hectares, have species without shares: only the first, which leads, is taken.
+BC_FORESTS = f"""SELECT SPECIES_CD_1 || ' ' || CAST(ifnull(SPECIES_PCT_1, 100) AS INTEGER) {" ".join(f"|| ifnull(' ' || SPECIES_CD_{i} || ' ' || CAST(SPECIES_PCT_{i} AS INTEGER), '')" for i in range(2, 6))} AS comp,
     {CANADA_SQUARE} FROM VEG_COMP_LYR_R1_POLY
     WHERE MAP_ID >= '{{part}}' AND MAP_ID < '{{part}}~' AND BCLCS_LEVEL_1 = 'V' AND BCLCS_LEVEL_2 = 'T' AND SPECIES_CD_1 IS NOT NULL"""
 # A file for each management unit: name here, name at the publisher, layer with the stands.
