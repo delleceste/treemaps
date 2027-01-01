@@ -7,8 +7,10 @@ import asyncio
 import base64
 import binascii
 import gzip
+import hashlib
 import json
 import logging
+import math
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -664,6 +666,44 @@ def walk_guide(request: Request, points: list[tuple[float, float]]):
         raise HTTPException(422, str(error)) from error
     credits = [export_credit(e) for e in store.exports()]
     return dict(sections=sections, **with_terms(*credits, INVENTORY, *ALWAYS))
+
+
+AREA_KM, AREA_STEP_KM = 10, 2.5   # how far an area to use without signal reaches, and how far apart its points are
+
+
+def points_around(lat, lon, km=AREA_KM, step=AREA_STEP_KM):
+    """(lat, lon) of a grid in a circle, the centre first."""
+    n, east = int(km // step), step / 111.2 / max(0.01, math.cos(math.radians(lat)))
+    grid = sorted((math.hypot(i, j), j, i) for j in range(-n, n + 1) for i in range(-n, n + 1) if math.hypot(i, j) * step <= km)
+    return [(round(lat + j * step / 111.2, 4), round((lon + i * east + 180) % 360 - 180, 4)) for _, j, i in grid]
+
+
+@app.get("/api/v1/area")
+def area_to_keep(request: Request, lat: Annotated[float, Query(ge=-85, le=85)], lon: Annotated[float, Query(ge=-180, le=180)], lang: Lang = "en"):
+    """All that the page shows about the trees of an area, to keep on a phone and use without signal.
+
+    `places` are answers of /trees for points about 2.5 km apart, the centre first; `profiles` and `similar` the answers of /species/profile and /similar
+    for each species in them, by name, where there is one; `areas` the answer of /areas and `leaves` the layer of the drawn leaves."""
+    places = [trees(request, a, o, lang=lang) for a, o in points_around(lat, lon)]
+    if not any(place["species"] for place in places):
+        raise HTTPException(404, "No trees are on record here. Try a larger distance or another area.")
+    names = sorted({tree["accepted_name"] or tree["name"] for place in places for tree in place["species"]})
+    profiles, similar_to = {}, {}
+    for name in names:
+        for answers, ask in ((profiles, lambda: species_profile(request, name, places[0]["area"]["code"])), (similar_to, lambda: similar_trees(request, name, lat, lon, lang))):
+            try:
+                answers[name] = ask()
+            except HTTPException:   # not in the checklist, or not described yet
+                pass
+    return dict(lat=lat, lon=lon, radius_km=AREA_KM, lang=lang, places=places, profiles=profiles, similar=similar_to, areas=areas(), leaves=places[0]["layers"]["leaves"])
+
+
+@app.get("/api/v1/app")
+def app_files():
+    """The files of the page, to keep it on a phone. `version` changes with any of them."""
+    files = sorted((p.relative_to(WEB).as_posix(), p.stat()) for p in WEB.rglob("*") if p.is_file() and p.suffix != ".txt" and p.name != "sw.js")
+    version = hashlib.sha256(repr([(name, s.st_mtime_ns, s.st_size) for name, s in files]).encode()).hexdigest()[:16]
+    return dict(version=version, files=["/" if name == "index.html" else f"/{name}" for name, _ in files])
 
 
 @app.post("/api/v1/guide-pairs")

@@ -1934,3 +1934,29 @@ def test_all_elm_and_lime_entries_have_italian_drafts():
             assert translated.keys() == english.keys()
             for other, differences in english.items():
                 assert translated[other] != differences, (name, other)
+
+
+def test_area_to_keep_holds_what_the_page_would_ask(own):
+    got = own.get("/api/v1/area?lat=44&lon=11&lang=it")
+    assert got.status_code == 200
+    area = got.json()
+    first = area["places"][0]
+    assert first == own.get("/api/v1/trees?lat=44&lon=11&lang=it").json() and len(area["places"]) == 49
+    names = {t["accepted_name"] or t["name"] for place in area["places"] for t in place["species"]}
+    assert "Quercus ilex" in names and set(area["profiles"]) <= names and set(area["similar"]) <= names
+    assert area["profiles"]["Quercus ilex"] == own.get("/api/v1/species/profile?name=Quercus ilex&area=" + first["area"]["code"]).json()
+    assert area["similar"]["Quercus ilex"] == own.get("/api/v1/similar?name=Quercus ilex&lat=44&lon=11&lang=it").json()
+    assert area["areas"] == own.get("/api/v1/areas").json() and area["leaves"] == first["layers"]["leaves"]
+
+
+def test_points_of_an_area():
+    for lat, lon in ((44, 11), (-84, 179.99), (0, -180)):
+        points = service.points_around(lat, lon)
+        assert len(points) == 49 and points[0] == (lat, lon) and all(-180 <= o < 180 and abs(a) < 85 for a, o in points)
+
+
+def test_files_of_the_page_to_keep(client):
+    kept = client.get("/api/v1/app").json()
+    assert {"/", "/app.js", "/vendor/maplibre-gl.mjs", "/vendor/maplibre-gl-worker.mjs"} <= set(kept["files"]) and "/sw.js" not in kept["files"]
+    assert kept == client.get("/api/v1/app").json()
+    assert {client.get(path).status_code for path in [*kept["files"], "/sw.js"]} == {200}

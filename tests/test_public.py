@@ -102,7 +102,9 @@ def test_one_house_is_one_visitor():
 def test_slow_paths_exist():
     paths = [getattr(r, "path", "") for r in service.app.routes]
     slow = {p for p in paths if KINDS["slow"][0].match(re.sub(r"\{\w+\}", "x", p))}
+    assert KINDS["areas"][0].match("/api/v1/area") and "/api/v1/area" in paths and not KINDS["areas"][0].match("/api/v1/areas")
     assert len(slow) == 10 and KINDS["photos"][0].match("/api/v1/identify") and "/api/v1/identify" in paths
+    assert KINDS["areas"][0].match("/api/v1/area") and "/api/v1/area" in paths and not KINDS["areas"][0].match("/api/v1/areas")
 
 
 def test_needs_a_contact_and_keeps_no_log(tmp_path, monkeypatch):

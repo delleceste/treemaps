@@ -17,6 +17,7 @@
 | Identification keys | Keep both possibilities open when a clue is missing. The shortlist includes descriptions for planted trees too. | Similar trees → Step by step → I can’t tell |
 | Nearest records | Distance to grid centres | Details → Find nearest records |
 | Offline guide | Standalone HTML with sources | Nearby → Filters and tools → Download offline guide |
+| Use without signal | Trees, details, comparisons, leaves and the page itself kept for 10 km around a point; needs a trusted certificate | Map menu → Use without signal → Save this area |
 | Personal observations | Browser-local notes with photos and optional place, a copy to save and load, a table, and how to share on iNaturalist | Saved → Add observation, or Identify → Record observation |
 | Compare places | Shared and unique species | Nearby → Filters and tools → Compare two places → Set as first place → select another |
 | Record coverage | Cells with forest surveys or sightings alone | Explore or Nearby → Record coverage |

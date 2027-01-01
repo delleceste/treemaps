@@ -172,9 +172,9 @@ export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, sho
       updateSave();
       showFacts(result, local, at);
       status('');
-    } catch {
+    } catch (error) {
       if (mine === generation && dialog.open) {
-        status(label('No checklist profile is available for this name.'));
+        status(error.status ? label('No checklist profile is available for this name.') : error.message);
         const panel = nearestPanel(current.name);
         if (panel) $('species-profile-content').replaceChildren(panel);
       }

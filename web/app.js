@@ -11,7 +11,9 @@ import { bindSpecies } from './species.js';
 import { bindForests } from './forests.js';
 import { bindPictures } from './pictures.js';
 import { bindSimilar } from './similar.js';
-import { api } from './api.js';
+import { api, disconnected } from './api.js';
+import { bindOfflineAreas } from './offline-areas.js';
+import { km as kmBetween, savedAreas } from './saved-areas.js';
 import { detailOf, drawDetail, drawMark } from './leafdetail.js';
 import { bindIdentification } from './identification.js';
 import { italian, localizeItalian } from './italian.js';
@@ -109,9 +111,18 @@ bindParks({ map, Marker: maplibregl.Marker, Popup: maplibregl.Popup, el, lang })
     el('summary', { textContent: lang === 'it' ? 'Colore delle foglie' : 'Leaf colour' }),
     el('fieldset', { id: 'tints' }));
   tints.addEventListener('toggle', () => { if (tints.open) renderTints(); });
+  const offline = el('button', { type: 'button', textContent: lang === 'it' ? 'Usa senza segnale' : 'Use without signal' });
+  offline.addEventListener('click', () => {
+    close();
+    $('mode-place').click();
+    setPanel({ compact: false });
+    $('place-tools').open = $('offline-areas').open = true;
+    $('offline-areas').scrollIntoView({ block: 'start' });
+    $('offline-areas').querySelector('summary').focus();
+  });
   const terms = el('button', { id: 'terms-open', type: 'button', textContent: lang === 'it' ? 'Termini e condizioni' : 'Terms and conditions' });
   const privacy = el('a', { href: '/privacy' + (lang === 'it' ? '#it' : ''), textContent: 'Privacy' });
-  menu.append(trigger, el('div', { className: 'map-menu-panel' }, follow, countries, themes, tints, terms, privacy));
+  menu.append(trigger, el('div', { className: 'map-menu-panel' }, follow, offline, countries, themes, tints, terms, privacy));
   countries.addEventListener('toggle', () => {
     if (!countries.open) return;
     for (const option of $('country-options').querySelectorAll('button[data-area]')) {
@@ -151,6 +162,12 @@ map.addControl({
 map.addControl(new maplibregl.ScaleControl(), 'bottom-left');
 showHeight();
 map.setPadding(framing());   // keeps the centre of the map clear of the panel
+// Without the background map: a plain sheet, on which our own leaves, woods and pins can still be drawn.
+const plainStyle = () => ({ version: 8, sources: {}, layers: [{ id: 'background', type: 'background', paint: { 'background-color': dark ? '#1c1f1d' : '#eef0ea' } }] });
+let styled = false, plain = false;
+map.once('style.load', () => { styled = true; });
+map.on('error', () => { if (!styled && !plain) goPlain(); });   // nothing else is asked for before the style
+function goPlain() { plain = true; map.setStyle(plainStyle(), { diff: false }); }
 let mapReady = new Promise(done => map.once('load', done)), changing = 0;   // `changing`: a new theme is on its way, and nothing can be drawn
 mapReady.then(lightenNames);
 // On a phone the open attribution box hides popups; it stays one tap away.
@@ -344,7 +361,7 @@ async function setTheme(name) {
   const mine = ++themeRequest;
   theme = name;
   renderThemes();
-  if (styleName() === shownStyle) { remember('map-theme', theme); return; }
+  if (styleName() === shownStyle && !plain) { remember('map-theme', theme); return; }
   let style;
   try {
     const answer = await fetch(styleUrl());
@@ -364,6 +381,7 @@ async function setTheme(name) {
   map.setStyle(style, { diff: false });   // takes our layers away too
   await mapReady;
   changing--;
+  plain = false;
   sourceUrls = {};
   marker.remove();
   marker = new maplibregl.Marker({ color: ACCENT });
@@ -374,6 +392,7 @@ async function setTheme(name) {
   syncMap();
 }
 darkDevice.onchange = () => { if (theme === 'auto') setTheme('auto'); };
+addEventListener('online', () => { if (plain) setTheme(theme); });   // the background map comes back
 
 function renderThemes() {
   const box = $('themes');
@@ -1051,8 +1070,25 @@ const guideViews = { list: 'place-list', shapes: 'place-shapes', cloud: 'cloud' 
 const savedGuideView = recall('field-guide-view');
 let guideView = Object.hasOwn(guideViews, savedGuideView) ? savedGuideView : recall('nearby-list') === false ? 'cloud' : 'list';
 
+const offlineAreas = bindOfflineAreas({
+  root: $('offline-areas'), el, lang, t, fmt,
+  where: () => state.place && point ? { lon: point[0], lat: point[1] } : null,
+  async nameAt(lat, lon) {   // from the background map, if it shows one within 15 km
+    if (!map.loaded()) await Promise.race([new Promise(done => map.once('idle', done)), new Promise(done => setTimeout(done, 3000))]);
+    const towns = map.getStyle()?.layers.filter(l => l['source-layer'] === 'place').map(l => l.id) ?? [];
+    return (towns.length ? map.queryRenderedFeatures({ layers: towns }) : [])
+      .filter(f => /^(city|town|village|suburb|hamlet)$/.test(f.properties.class) && f.geometry.type === 'Point')
+      .map(f => ({ name: f.properties[`name:${lang}`] ?? f.properties.name, away: kmBetween({ lat, lon }, { lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }) }))
+      .filter(f => f.name && f.away < 15).sort((a, b) => a.away - b.away)[0]?.name ?? null;
+  },
+  show(area) { lookAround(area.lon, area.lat, { frame: true, whose: t('the area saved', 'dalla zona salvata') }); },
+});
+
 function renderPlace({ guideOnly = false } = {}) {
   const d = state.place;
+  $('offline-note').hidden = !d?.saved;
+  $('offline-note').textContent = d?.saved ? offlineAreas.about(d.saved) : '';
+  offlineAreas.sync();
   if (!guideOnly) {
     placeComparison.update(d);
     renderSimple();
@@ -1171,10 +1207,15 @@ async function locate(asked = true) {
   let here, why, link;
   try { here = await whereAmI(); } catch (e) { why = e.message; link = e.link; }
   if (state.mode !== 'place') return;
-  const last = recall('last-tap');
-  await lookAround(...(here ?? last ?? map.getCenter().wrap().toArray()), { frame: true, whose: here ? t('you', 'da te') : last ? undefined : t('the middle of the map', 'dal centro della mappa') });
+  let last = recall('last-tap'), centre = false;   // `centre`: of a saved area
+  if (!here && disconnected()) {   // only a saved area has an answer
+    const from = ([lon, lat]) => savedAreas().sort((a, b) => kmBetween(a, { lat, lon }) - kmBetween(b, { lat, lon }))[0];
+    const area = from(last ?? map.getCenter().wrap().toArray());
+    if (area && !(last && kmBetween(area, { lon: last[0], lat: last[1] }) <= area.radius_km)) { last = [area.lon, area.lat]; centre = true; }
+  }
+  await lookAround(...(here ?? last ?? map.getCenter().wrap().toArray()), { frame: true, whose: here ? t('you', 'da te') : centre ? t('the middle of the area saved', 'dal centro della zona salvata') : last ? undefined : t('the middle of the map', 'dal centro della mappa') });
   if (!why || !state.place || state.mode !== 'place') return;   // without an answer, lookAround has said what went wrong
-  if (last) message(`${asked ? `${why} ` : ''}${t('Showing the place you tapped last.', 'Ecco l’ultimo luogo toccato.')} `, asked && link);
+  if (last) message(`${asked ? `${why} ` : ''}${centre ? t('Showing the middle of the area saved.', 'Ecco il centro della zona salvata.') : t('Showing the place you tapped last.', 'Ecco l’ultimo luogo toccato.')} `, asked && link);
   else message(`${why} ${t('Showing the middle of the map: press and hold it to choose a place.', 'Ecco il centro della mappa: tienila premuta per scegliere un luogo.')} `, link);
 }
 
@@ -1376,7 +1417,7 @@ function renderSimple() {
   $('simple-common').checked = $('common').checked;
   $('simple-back').hidden = !simple.genus;
   $('simple-back').replaceChildren(t('‹ All names · only ', '‹ Tutti i nomi · ora solo '), el('em', { textContent: simple.genus ?? '' }), t(' shown', ''));
-  $('simple-where').textContent = d ? t(`Within ${d.radius_km} km of ${d.whose}`, `Entro ${d.radius_km} km ${d.whose}`) : '';
+  $('simple-where').textContent = d ? t(`Within ${d.radius_km} km of ${d.whose}`, `Entro ${d.radius_km} km ${d.whose}`) + (d.saved ? t(' · no connection', ' · senza connessione') : '') : '';
   const all = !d ? [] : genera ? d.genera : d.species, rows = all.filter(s => !simple.genus || s.genus === simple.genus), shown = rows.slice(0, NAMES);
   $('simple-cloud').replaceChildren(...shown.map(s => {
     const plain = commonName(s, all);
@@ -1810,20 +1851,21 @@ try {
         ...continents.map(([name, italianName, bounds]) => areaOption(world.code, lang === 'it' ? italianName : name, bounds)))),
     ...countries.map(({ code, name }) => areaOption(code, name)));
   if (!state.areas.some(a => a.code === state.area)) { state.area = 'IT'; last = null; }
-  loadGenera();
-  if (initialSpecies || params.has('genus')) {
+  const away = disconnected();   // the map of a genus and Explore need the server; Nearby has the saved areas
+  if (!away) { offlineAreas.refresh(); loadGenera(); }
+  if (!away && (initialSpecies || params.has('genus'))) {
     await load({ frame: !last, solo: initialSpecies });
-  } else {
+  } else if (!away) {
     if (!last) {
       map.fitBounds(state.areas.find(area => area.code === state.area).bbox, { duration: 0 });
       if (map.getZoom() < 5.2) map.setZoom(5.2);   // on a phone a whole country is too far out for the leaves
     }
     allTrees();
   }
-  input.value = state.mode === 'view' ? '' : state.solo || state.genus;
+  input.value = away || state.mode === 'view' ? '' : state.solo || state.genus;
   if (params.get('details')) speciesDetails.open(params.get('details'));
   else if (startSimple) openSimple();
-  else if (params.has('here')) { setMode('place'); locate(); }
+  else if (away || params.has('here')) { setMode('place'); locate(!away); }
   else if (!initialSpecies && Array.isArray(last?.point) && last.point.every(Number.isFinite) && !params.has('genus')) { setMode('place'); lookAround(...last.point); }
 } catch (e) {
   $('summary').textContent = 'Treemaps';

@@ -14,6 +14,7 @@ import time
 # Generous, because a mobile network or a school can put many people behind one address.
 KINDS = {
     "photos": (re.compile(r"/api/v1/identify$"), 10, 0.5),
+    "areas": (re.compile(r"/api/v1/area$"), 5, 0.2),   # an area to use without signal: seconds of work
     # A second of work each, or a question to GBIF.
     "slow": (re.compile(r"/api/v1/(view|densest|pictures|near|tree|walk|guide-pairs|similar|genera/[^/]+/(species|relatives))$"), 120, 40),
     "other": (re.compile(r"/api/"), 3000, 1200),

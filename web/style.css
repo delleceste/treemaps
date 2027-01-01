@@ -419,3 +419,13 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
 .park-marker:focus-visible { outline: 3px solid #abdcff; outline-offset: 2px; }
 .park-card { padding-right: 10px; }
 .park-card p { margin: 0.45em 0; }
+
+/* areas kept for use without signal */
+#offline-note { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--introduced); background: var(--hover); font-size: .9rem; }
+#offline-areas > button { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+#offline-areas progress { display: block; width: 100%; margin: 8px 0; }
+#offline-areas [role=status]:empty { display: none; }
+.saved-areas { list-style: none; margin: 8px 0; padding: 0; }
+.saved-areas li { padding: 8px 0; border-top: 1px solid var(--line); }
+.saved-areas small { display: block; color: var(--ink-2); }
+.saved-areas .link { min-height: 40px; margin-right: 12px; }

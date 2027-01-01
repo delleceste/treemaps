@@ -207,6 +207,18 @@ Select a species to see its distribution, or use **Trees recorded nearby** to lo
 without naming any species. On a server without woodland maps, install the desired regional data with
 `python -m treemaps.import_woods` and restart the service.
 
+## Use it without signal
+
+Open **Nearby**, choose a place and then **Use without signal → Save this area**, in the map menu or under **Filters and tools**
+(**Usa senza segnale → Salva questa zona**). It keeps on the device, in about 4 MB, the trees within 10 km, with their details, comparisons and the
+leaves on the map, and the page itself. Without signal, open the same address: **Nearby** shows the trees on record around your position, from the
+nearest of 49 saved points, and says so. **By sight**, observations and following your location work too. Photos of trees, the background map,
+Explore, Forests and the map of one genus need a connection. With little signal the saved copy takes over after some seconds.
+
+Browsers keep a page only if it comes over HTTPS with a certificate they trust, or from `localhost`. A certificate you made yourself, accepted by hand, is not
+enough, and the Android app has the same limit. Nothing is installed in the browser until somebody saves an area, and removing the last one clears everything.
+The parts are `web/saved-areas.js`, `web/sw.js` and `/api/v1/area`.
+
 ## Identify a tree from photos
 
 Open **Identify → From photos** and take or upload up to five photos of the same tree. On phones the browser asks for the native camera
@@ -270,6 +282,8 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 
 | Endpoint | Returns |
 |---|---|
+| `GET /api/v1/area?lat=43.8&lon=11.3&lang=en` | all that the page shows about the trees within 10 km, to keep for use without signal: answers of `/trees` for 49 points, and of `/species/profile` and `/similar` for each species |
+| `GET /api/v1/app` | the files of the page and a `version` that changes with them, to keep the page for use without signal |
 | `POST /api/v1/identify?lang=en` | one raw `image/jpeg` or a JSON array of 1–5 base64 JPEG strings, up to 8 MiB decoded, returns suggestions with name, common_names and score |
 | `GET /api/v1/search?q=holm+oak&lang=en` | tree species matching a scientific name, synonym or available common name |
 | `GET /api/v1/forests` | available forest maps, attribution, and the outline tile template |
