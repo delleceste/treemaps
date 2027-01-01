@@ -84,9 +84,11 @@ a main tree. This says how widespread a tree is, not the chance of meeting it, a
 The page opens where you left it: same genus, area, centre and zoom, and the same point if "Trees here" was on. This is remembered in the browser only,
 so each browser or phone has its own. A link to another genus or area starts with the whole area.
 
-The outlines of woods, for France, Spain, Portugal, Iceland, Slovakia, Finland, Norway, Sweden, Germany, Québec, eight Italian regions and some protected areas of Romania, are optional. To load them, then restart the service (43 GB to download, 22 of them for Finland and 12 for Québec, then about two hours and 10 GB on disk; needs twice that space while loading, 6 GB more for Finland's largest province, `bsdtar` for France, and GDAL's command-line tools for Germany and Sweden, tested with version 3.13).
+The outlines of woods, for France, Spain, Portugal, Iceland, Slovakia, Finland, Norway, Sweden, Germany, Québec, Ontario, British Columbia, eight Italian regions and some protected areas of Romania, are optional. To load them, then restart the service (43 GB to download, 22 of them for Finland and 12 for Québec, then about two hours and 10 GB on disk; needs twice that space while loading, 6 GB more for Finland's largest province, `bsdtar` for France, and GDAL's command-line tools for Germany and Sweden, tested with version 3.13).
 Norway adds 4.4 GB to download, 45 minutes, and 1 GB on disk. Its maps are in Esri's format, so it needs `ogr2ogr` from GDAL, built with SpatiaLite. What that
-makes of them stays with the downloads in `data/maps/`, which may all be deleted afterwards:
+makes of them stays with the downloads in `data/maps/`, which may all be deleted afterwards.
+Ontario and British Columbia add 12 GB to download and 13 GB of converted files, and need GDAL 3.11 or later, whose `gdal vector simplify-coverage` thins their outlines
+without opening gaps between neighbours; each conversion may take 4 GB of memory, and four run at once:
 
 ```sh
 .venv/bin/python -m treemaps.import_woods                  # every map
@@ -285,6 +287,8 @@ When it is `live`, `layers.records` needs `{key}` replaced with each of a specie
 | [Baumarten](https://www.govdata.de/suche/daten/baumarten), ThüringenForst, Thüringen | outlines of forest stands, most surveyed between 2009 and 2020, one main tree each | CC BY 4.0 |
 | [Nationella marktäckedata](https://www.naturvardsverket.se/verktyg-och-tjanster/kartor-och-karttjanster/nationella-marktackedata), NMD2023, Naturvårdsverket, Sweden | outlines of woods by dominant tree, **estimated from satellite images** of 2021 to 2023 | CC0 1.0 |
 | [Carte écoforestière à jour](https://www.donneesquebec.ca/recherche/dataset/carte-ecoforestiere-avec-perturbations), Ministère des Ressources naturelles et des Forêts, Québec | outlines of woods south of the 52nd parallel, 2026, species with a fifth of the stand or more; neighbours of the same type and trees joined; seven sheets in the far east left out, as they give no species | CC BY 4.0 |
+| [Forest Resources Inventory, Packaged Products Version 2](https://www.arcgis.com/home/item.html?id=9de0dad6f1b3435eb46df8ee49f4ecfd), Ontario | outlines of woods in 44 management units and parks, 2007 to 2016, species with a fifth of the stand or more; neighbours of the same leading species and trees joined; treed bogs and land lately cut or burnt left out | Open Government Licence – Ontario |
+| [VRI 2025, Forest Vegetation Composite Rank 1 Layer](https://catalogue.data.gov.bc.ca/dataset/2ebb35d8-c82f-4a17-9c96-612ac3532d55), British Columbia | outlines of treed stands, 2025, species with a fifth of the stand or more; neighbours joined as in Ontario; hybrid spruce names no species | Open Government Licence – British Columbia |
 | [OpenFreeMap](https://openfreemap.org) | background map, in five themes | OpenStreetMap, ODbL |
 
 ### Which source is trusted
@@ -377,7 +381,7 @@ GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite`
 ### Woods
 
 - When a single species is on the map, the woods with it among their main trees are drawn as pale areas under the dots. "Trees here" names the wood the
-  point is in. Only France, Spain, Portugal (mainland), Iceland, Slovakia, Finland, Norway, Sweden, Germany, Québec, the eight Italian regions listed above and some protected areas of Romania have them.
+  point is in. Only France, Spain, Portugal (mainland), Iceland, Slovakia, Finland, Norway, Sweden, Germany, Québec, Ontario, British Columbia, the eight Italian regions listed above and some protected areas of Romania have them.
 - They show **main trees only**: a species scattered in other woods, such as *Fraxinus ornus*, is under-represented, and no area does not mean no tree.
 - The maps give forest types, not species. `treemaps/woods_sources.py` turns the types of each map into the trees they state, and leaves out what
   a name does not state: "querceto" alone is no species of oak, and "rovere e/o farnia" is neither. **A botanist should check those lists.**
