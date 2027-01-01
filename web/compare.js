@@ -20,11 +20,17 @@ export function bindPlaceComparison({ $, el, tr, fmt, openSpecies }) {
     return el('p', {}, el('strong', { textContent: tr(label) }), ' · ', context, el('br'), counts);
   }
 
-  function group(label, trees) {
+  function group(label, trees, place = current) {
     const details = el('details', {}, el('summary', { textContent: `${tr(label)} · ${fmt.format(trees.length)}` }));
     if (trees.length) {
+      let choice;
+      if (!place) {
+        choice = el('select', { ariaLabel: tr('Compare two places') },
+          el('option', { textContent: tr('First place') }), el('option', { textContent: tr('Second place') }));
+        details.append(choice);
+      }
       details.append(el('ul', {}, ...trees.map(({ name, common }) => el('li', {},
-        el('button', { type: 'button', className: 'link', onclick: () => openSpecies(name) },
+        el('button', { type: 'button', className: 'link', onclick: () => openSpecies(name, place ?? (choice.selectedIndex ? current : first)) },
           el('em', { textContent: name }), common ? ` · ${common}` : null)))));
     } else {
       details.append(el('p', { textContent: tr('No species in this group.') }));
@@ -41,7 +47,7 @@ export function bindPlaceComparison({ $, el, tr, fmt, openSpecies }) {
       output.replaceChildren(el('p', { textContent: tr('Save this search, then search another area to compare the trees listed for both places.') }));
       return;
     }
-    const a = first.species;
+    const a = bySpecies(first);
     const firstRow = locationRow('First place', first, a);
     if (!current || (first.lat === current.lat && first.lon === current.lon && first.radius_km === current.radius_km)) {
       output.replaceChildren(firstRow, el('p', { textContent: tr('Search a second area to compare it with the first place.') }));
@@ -57,16 +63,15 @@ export function bindPlaceComparison({ $, el, tr, fmt, openSpecies }) {
       firstRow,
       locationRow('Second place', current, b),
       el('p', { textContent: tr(note) }),
-      group('Shared species', shared),
-      group('Listed only in the first place', unique(a, b)),
+      group('Shared species', shared, null),
+      group('Listed only in the first place', unique(a, b), first),
       group('Listed only in the second place', unique(b, a)),
     );
   }
 
   save.onclick = () => {
     if (!current) return;
-    const { area, lat, lon, radius_km, squares } = current;
-    first = { area, lat, lon, radius_km, squares, species: bySpecies(current) };
+    first = current;
     render();
   };
   clear.onclick = () => {

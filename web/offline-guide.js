@@ -1,3 +1,5 @@
+import { visualKey, matchTraits, visualStyles } from './visual-key.js';
+import { api } from './api.js';
 const styles = `
   :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.5; }
   body { max-width: 760px; margin: auto; padding: 1rem; }
@@ -10,28 +12,43 @@ const styles = `
   .leaf svg { width: 100%; max-height: 2.5rem; fill: currentColor; }
   .tree p, .tree h3 { margin: 0; overflow-wrap: anywhere; }
   .context { color: GrayText; }
+  table { width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
+  td, th { text-align: left; vertical-align: top; padding: .3rem; border-bottom: 1px solid GrayText; }
   section { margin-top: 2rem; }
   @media print { .filter { display: none; } .tree { break-inside: avoid; } }
 `;
 
-function filterTrees() {
+function filterTrees(visualKey, matchTraits) {
   const search = document.querySelector('input[type="search"]');
   const rows = [...document.querySelectorAll('.tree')];
   const empty = document.querySelector('#no-matches');
   const key = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase();
   search.closest('.filter').hidden = false;
-  search.addEventListener('input', () => {
+  const list = document.querySelector('.trees');
+  const records = rows.map(row => ({ row, traits: JSON.parse(row.dataset.traits) }));
+  const rank = visualKey(document.querySelector('#visual-key'), document.documentElement.lang, update, matchTraits);
+  function update() {
     const words = key(search.value.trim()).split(/\s+/).filter(Boolean);
-    let matches = 0;
-    for (const row of rows) {
-      row.hidden = !words.every(word => key(row.dataset.names).includes(word));
-      if (!row.hidden) matches++;
+    const filtered = records.filter(({ row }) => words.every(word => key(row.dataset.names).includes(word)));
+    const result = rank(filtered);
+    for (const row of rows) row.hidden = true;
+    for (const record of result.rows) {
+      record.row.hidden = false;
+      record.row.querySelector('.visual-reason').textContent = result.explanations.get(record);
+      list.append(record.row);
     }
-    empty.hidden = matches !== 0;
-  });
+    empty.hidden = result.rows.length !== 0;
+  }
+  search.addEventListener('input', update);
+  update();
 }
 
-export function downloadFieldGuide(data, { leafIcon, lang, tr }) {
+export async function downloadFieldGuide(data, { leafIcon, lang, tr }) {
+  const pairs = await api('guide-pairs?lang=' + lang, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data.species.map(s => s.accepted_name ?? s.name)),
+  });
+  const it = lang === 'it';
   const title = tr('Nearby field guide');
   const doc = document.implementation.createHTMLDocument(title);
   doc.documentElement.lang = lang;
@@ -54,7 +71,7 @@ export function downloadFieldGuide(data, { leafIcon, lang, tr }) {
   viewport.name = 'viewport';
   viewport.content = 'width=device-width, initial-scale=1';
   doc.head.prepend(charset);
-  doc.head.append(viewport, el('style', styles));
+  doc.head.append(viewport, el('style', styles + visualStyles));
 
   const main = el('main');
   doc.body.append(main);
@@ -79,7 +96,9 @@ export function downloadFieldGuide(data, { leafIcon, lang, tr }) {
   empty.id = 'no-matches';
   empty.hidden = true;
   empty.setAttribute('role', 'status');
-  main.append(el('h2', tr('Species')), filter, empty);
+  const visual = el('div');
+  visual.id = 'visual-key';
+  main.append(el('h2', tr('Species')), filter, visual, empty);
 
   const list = el('ul');
   list.className = 'trees';
@@ -87,6 +106,7 @@ export function downloadFieldGuide(data, { leafIcon, lang, tr }) {
   for (const species of data.species) {
     const row = el('li');
     row.className = 'tree';
+    row.dataset.traits = JSON.stringify(species.traits ?? {});
     row.dataset.names = [species.name, species.accepted_name, species.common_name].filter(Boolean).join(' ');
     const icon = leafIcon(species.name);
     if (icon.firstElementChild) row.append(doc.importNode(icon, true));
@@ -94,7 +114,9 @@ export function downloadFieldGuide(data, { leafIcon, lang, tr }) {
     const about = el('div');
     const name = el('h3', species.common_name);
     if (!species.common_name) name.append(el('i', species.name));
-    about.append(name);
+    const reason = el('small');
+    reason.className = 'visual-reason';
+    about.append(name, reason);
     const taxonomy = [species.common_name && species.name,
       species.accepted_name !== species.name && species.accepted_name,
       tr(statuses[species.status] ?? statuses.unknown)].filter(Boolean);
@@ -111,6 +133,25 @@ export function downloadFieldGuide(data, { leafIcon, lang, tr }) {
     list.append(row);
   }
   main.append(list);
+
+  if (pairs.length) {
+    main.append(el('h2', tr('Similar trees')), el('p', it
+      ? 'Testi non verificati da un botanico. Alcuni confronti sono in inglese.'
+      : 'These comparisons have not been reviewed by a botanist.'));
+    const parts = { shape: 'Foglia', edge: 'Margine', detail: 'Dettaglio', stalk: 'Picciolo',
+      fruit: 'Frutto', flower: 'Fiore', bark: 'Corteccia', twig: 'Rametto', bud: 'Gemma',
+      habit: 'Portamento', place: 'Habitat' };
+    for (const { a, b, differences, sources } of pairs) {
+      const details = el('details'), table = el('table');
+      details.append(el('summary', a + ' / ' + b), table);
+      table.insertRow().append(el('th'), el('th', a), el('th', b));
+      for (const [part, left, right] of differences) {
+        table.insertRow().append(el('th', it ? parts[part] ?? part : part), el('td', left), el('td', right));
+      }
+      for (const s of sources) details.append(link(s.name, s.url), el('br'));
+      main.append(details);
+    }
+  }
 
   if (data.attribution?.length || data.terms?.length) {
     const credits = el('section');
@@ -135,13 +176,18 @@ export function downloadFieldGuide(data, { leafIcon, lang, tr }) {
     if (terms.childElementCount) credits.append(terms);
     main.append(credits);
   }
-  doc.body.append(el('script', `(${filterTrees.toString()})();`));
+  doc.body.append(el('script', `(${filterTrees.toString()})(${visualKey.toString()}, ${matchTraits.toString()});`));
 
+  saveGuide(doc, 'nearby');
+}
+
+export function saveGuide(doc, kind) {
+  const date = new Date();
   const file = new Blob(['<!doctype html>\n', doc.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
   const url = URL.createObjectURL(file);
   const download = document.createElement('a');
   download.href = url;
-  download.download = `treemaps-nearby-${date.toISOString().slice(0, 10)}.html`;
+  download.download = `treemaps-${kind}-${date.toISOString().slice(0, 10)}.html`;
   document.body.append(download);
   download.click();
   download.remove();

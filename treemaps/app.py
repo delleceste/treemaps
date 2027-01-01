@@ -20,6 +20,8 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import gbif, similar
+from .traits import visual_traits
+from .walks import walk
 from .areas import AREAS, ELSEWHERE, EUROPE_BBOX, EUROPE_L3
 from .build_data import DATA
 from .common_names import GENUS_NAMES
@@ -437,6 +439,7 @@ def trees(
     `share` is the part of the squares (about 1 km, with any tree on record) where the species was found, and `woods_share` the part of the area
     in woods that name it as a main tree. `likely`, the larger of the two, tells common from rare nearby, but it depends on where people
     looked: it is not the chance of meeting the tree. `genera` has the same for each genus.
+    `traits` contains typical identification clues by species. Missing keys mean unknown.
     `wood` is the mapped wood the point itself is in, with the main trees its forest type states, or null."""
     store = request.app.state.store
     if not store.records_uri:
@@ -462,6 +465,7 @@ def trees(
             likely=round(max(tree["squares"] / squares if squares else 0, tree["woods_share"]), 4),
             common_name=common.get(tree["name"]),
             accepted_name=accepted[1] if accepted else None,
+            traits=visual_traits(accepted[1] if accepted else tree["name"]),
             status=store.status(accepted[0], area) if accepted else "unknown",
         )
     found.sort(key=lambda t: -t["likely"])   # stable: equals stay in the order of the records
@@ -596,6 +600,36 @@ async def relatives(
     return dict(genus=genus, species=out)
 
 
+@app.post("/api/v1/walk")
+def walk_guide(request: Request, points: list[tuple[float, float]]):
+    """Tree records within 1 km of each section of a walk in [longitude, latitude] order."""
+    store = request.app.state.store
+    if not store.records_uri:
+        raise HTTPException(503, "Walk guides need local records.")
+    try:
+        sections = list(walk(store, points))
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
+    credits = [export_credit(e) for e in store.exports()]
+    return dict(sections=sections, **with_terms(*credits, INVENTORY, *ALWAYS))
+
+
+@app.post("/api/v1/guide-pairs")
+def guide_pairs(names: list[str], lang: Lang = "en"):
+    """Return each local pair once, including sources from the file defining it."""
+    wanted, seen, out = set(names), set(), []
+    for path in sorted(similar.FILES.glob("*.json")):
+        data = similar.genus_file(path.stem, lang)
+        for pair in data.get("similar") or []:
+            a, b = pair["a"], pair["b"]
+            key = frozenset((a, b))
+            if key <= wanted and key not in seen:
+                seen.add(key)
+                out.append(dict(a=a, b=b, differences=pair["differences"],
+                                sources=data.get("sources", [])))
+    return out
+
+
 @app.get("/api/v1/similar")
 def similar_trees(
     request: Request,
@@ -620,7 +654,7 @@ def similar_trees(
     code = region_at(lon, lat)
     country = (recorded and store.country_at(lat, lon)) or (country_of(code) if code else None)
     country = country if country in AREAS else None
-    file, pairs = similar.genus_file(genus) or {}, similar.pairs(name)
+    file, pairs = similar.genus_file(genus, lang) or {}, similar.pairs(name, lang)
     if not pairs and name not in file.get("species", {}):
         raise HTTPException(404, f"No description of {name} yet")
     near, there = {}, {}
@@ -633,7 +667,7 @@ def similar_trees(
                     found[key] = found.get(key, 0) + squares
 
     def about(other):
-        described = (similar.genus_file(other.partition(" ")[0]) or {}).get("species", {}).get(other)
+        described = (similar.genus_file(other.partition(" ")[0], lang) or {}).get("species", {}).get(other)
         accepted = store.resolve(other)
         if recorded or not code:
             status = store.status(accepted[0], country or "EUROPE") if accepted else "unknown"

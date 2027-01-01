@@ -12,6 +12,7 @@
 | Species profiles | Checklist, range, local records, mapped woods and favourites | Details → Save species or Copy link |
 | Reference photos | Credited GBIF photos with links to the original records | Tap a map leaf or open Details → tap a photo to enlarge it |
 | Similar trees | Side-by-side differences, with nearby records first and an option to include planted trees | Details → Similar trees → Compare |
+| Visual identification across genera | Illustrated choices, ranked matches and missing clues in English and Italian, also offline | Nearby → Identify by sight |
 | Visible clues | Put leaves on the tree, fallen leaves, buds, twigs, bark, fruit or cones, or flowers first in comparisons | Similar trees → Compare → What can you see? |
 | Identification keys | Keep both possibilities open when a clue is missing. The shortlist includes descriptions for planted trees too. | Similar trees → Step by step → I can’t tell |
 | Nearest records | Distance to grid centres | Details → Find nearest records |
@@ -30,19 +31,32 @@
 The checklist now includes garden hybrids. The records importer groups recognised synonyms under one name.
 See the [data catalogue](docs/DATA_SOURCES.md) for downloads, checksums and GBIF queries.
 
-## Next steps for identification
-
-1. **Keep the chosen location.** When opening Similar trees through Details from a photo result, a Nearby search or a map leaf, use the original point even if the map has moved. Show which place the comparison uses.
-2. **Take comparisons offline.** Include identification clues and their sources in the downloaded guide, starting with pairs of species in the local list.
-
-The [lookalike descriptions](docs/LOOKALIKES.md) still need botanical review and Italian translation. Coverage gaps include China and rare European records.
-
 ## Seasonal information
 
 Leaf comparisons are available all year. **Fallen leaves** puts the leaf edge first and suggests a check on the tree
 itself, such as the buds of [beech and hornbeam](treemaps/lookalikes/Fagus.json).
 
-## Walk planning
+## Second step — identification and walk planning
 
-- **Route guides.** Draw a walk or import a GPX track, see which trees are recorded along each section and download the guide. Show the extent of each recording cell so walkers can judge how close the record is to the path.
-- **Elevation profiles.** Plot height against distance along the route. Selecting a stretch would highlight it on the map and show the trees recorded there.
+Implemented in the working tree except for the review and translation work in item 5.
+Elevation profiles use GPX files with elevations at every point. Drawn walks have section lists and cell outlines.
+The estimates below refer to the original plan.
+
+1. **Make local identification reliable** (small). Keep the original point when opening Similar trees through Details from a photo result, Nearby, a map leaf or either place in Compare places. Show the comparison point and radius. Use the same coordinate uncertainty threshold as Nearby for local records in comparisons and identification keys.
+2. **Improve visual identification** (medium). Selecting lobes on a simple leaf should rule out known compound leaves and needles, even when leaf type was skipped. Expand coverage of lobes, fruit and leaf arrangement with explicit, sourced traits. Keep unknown traits distinct from conflicts.
+3. **Take comparisons offline** (medium). Include side-by-side differences and sources for pairs of species in the downloaded local list.
+4. **Suggest the next clue** (medium). Offer the observation that best separates the remaining candidates, accounting for missing data. Let users skip it. Make this work offline too.
+5. **Review and translate descriptions** (large). Arrange botanical review and Italian translation of the [lookalike descriptions](docs/LOOKALIKES.md). Track coverage gaps in China and among rare European records.
+6. **Route guides** (large). Draw a walk or import a GPX track, see which trees are recorded along each section and download the guide. Show the extent of each recording cell so walkers can judge how close the record is to the path.
+7. **Elevation profiles** (medium). Plot height against distance along the route. Selecting a stretch would highlight it on the map and show the trees recorded there.
+
+### Review and verification
+
+The [first Italian batch](treemaps/lookalikes/it) covers ten species, ten pairs and 52 key steps
+in Quercus, Fagus, Carpinus and Castanea. Complete the remaining oak paths and local comparisons,
+then prioritise Acer, Fraxinus, Ulmus and Tilia by recorded squares in Italy.
+Preliminary source checks are recorded for the ten species. Botanical approval remains open. The [review worksheet instructions](docs/LOOKALIKES.md#review-worksheet)
+include China and rare European records.
+
+The API tests cover uncertainty and walk sections. [Browser checks](tests/guide.html) cover comparison
+locations, online and offline shortlist order, GPX parsing and walk downloads.

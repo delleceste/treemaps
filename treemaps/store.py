@@ -286,7 +286,9 @@ class Store:
         dlon = dlat / max(math.cos(math.radians(lat)), 0.05)
         where, args = self._own_where(genus, region, (lon - dlon, lat - dlat, lon + dlon, lat + dlat))
         out = {}
-        for species, x, y, surveyed, n in self.rows(f"SELECT species, lon, lat, surveyed, n FROM own.squares WHERE {where} AND species != ''", args):
+        sql = f"""SELECT species, lon, lat, surveyed, n FROM own.squares
+                  WHERE {where} AND species != '' AND accuracy <= ?"""
+        for species, x, y, surveyed, n in self.rows(sql, (*args, max(km, 2) * 1000)):
             if distance_km(lat, lon, y, x) <= km:
                 a, b, c = out.get(species, (0, 0, 0))
                 out[species] = (a + 1, b + surveyed, c + n)

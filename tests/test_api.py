@@ -691,6 +691,20 @@ def trees(client, **params):
     return r.json(), {t["name"]: t for t in r.json()["species"]}
 
 
+def test_nearby_visual_traits_use_the_accepted_species(own):
+    from treemaps.traits import visual_traits
+
+    _, rows = trees(own)
+    assert rows["Quercus ilex"]["traits"]["fruit"] == "acorn"
+    assert rows["Quercus conferta"]["traits"] == visual_traits("Quercus frainetto")
+    assert visual_traits("Acer platanoides") == dict(leaf="simple", arrangement="opposite", lobes="pointed", fruit="winged")
+    assert visual_traits("Acer campestre")["lobes"] == "rounded"
+    assert visual_traits("Fraxinus excelsior")["leaf"] == "compound"
+    assert visual_traits("Picea abies") == dict(leaf="needles", fruit="cone")
+    assert visual_traits("Platanus × hispanica")["arrangement"] == "alternate"
+    assert visual_traits("Acer unknown") == {}
+
+
 def test_viewport_follows_visible_bounds(own):
     def view(box, **params):
         return own.get("/api/v1/view", params={"bbox": box, **params}).json()
@@ -1735,3 +1749,85 @@ def test_pictures_are_open_and_credited(client, fake, monkeypatch):
         ("1", "Ann", "CC BY 4.0", False), ("6", "Eve", "CC0 1.0", False), ("2", "Ann", "CC BY 4.0", False), ("9", "Herbarium", "CC BY 4.0", True)]
     assert d["pictures"][0]["small"].startswith("https://api.gbif.org/v1/image/cache/") and "/occurrence/1/media/" in d["pictures"][0]["small"]
     assert d["gallery"].endswith("taxonKey=6NZ8C") and all(licences == gbif.LICENCES for _, licences in asked)
+
+
+def test_uncertain_squares_do_not_enter_the_local_key(oaks, tmp_path):
+    with sqlite3.connect(tmp_path / "records.sqlite") as db:
+        db.execute("UPDATE squares SET accuracy=350240 WHERE species LIKE 'Quercus f%' OR species='Quercus conferta'")
+    params = dict(lat=43, lon=11)
+    d = oaks.get("/api/v1/similar", params=dict(name="Quercus ilex", **params)).json()
+    assert d["keys"]["near"] is None
+    assert all(o["where"] != "near" for o in d["others"])
+    assert "Quercus conferta" not in trees(oaks, radius_km=20, **params)[1]
+
+
+def test_walk_cells_and_sections(own):
+    response = own.post("/api/v1/walk", json=[[11, 44], [11, 44.02]])
+    assert response.status_code == 200
+    parts = response.json()["sections"]
+    assert len(parts) == 3 and parts[0]["line"][-1] == parts[1]["line"][0]
+    assert 2.2 < parts[-1]["end"] < 2.3
+    assert parts[0]["cells"] == [[11, 44, ["Quercus frainetto", "Quercus ilex"]]]
+    assert parts[2]["cells"] == []
+    for bad in ([], [[11, 44]] * 2, [[11, 44], [11, 48]], [[11, 89], [11, 89.01]]):
+        assert own.post("/api/v1/walk", json=bad).status_code == 422
+
+
+def test_guide_pairs_only_between_local_species(own):
+    names = ["Fagus sylvatica", "Carpinus betulus"]
+    assert own.post("/api/v1/guide-pairs", json=names[:1]).json() == []
+    pair, = own.post("/api/v1/guide-pairs?lang=it", json=names * 2).json()
+    assert {pair["a"], pair["b"]} == set(names)
+    assert pair["sources"]
+    assert "nervature" in str(pair["differences"])
+    for name in names:
+        d = own.get("/api/v1/similar", params=dict(name=name, lat=43, lon=11, lang="it")).json()
+        assert d["this"]["shape"].startswith("Semplice")
+        row = next(o for o in d["others"] if o["name"] == names[1 - names.index(name)])
+        assert row["differences"][0][1] == pair["differences"][0][1 if name == pair["a"] else 2]
+
+
+def test_italian_drafts_follow_source_fields_and_pair_direction():
+    from treemaps import italian
+
+    for path in (similar.FILES / "it").glob("*.json"):
+        genus = path.stem
+        original = similar.genus_file(genus)
+        translated = similar.genus_file(genus, "it")
+        assert similar.mistakes(genus, translated) == []
+        draft = italian.draft(similar.FILES, genus)
+        assert translated["sources"] == original["sources"]
+        assert translated["note"] == draft["note"]
+        for name, fields in draft["species"].items():
+            assert translated["species"][name] == original["species"][name] | fields
+            assert translated["species"][name] != original["species"][name]
+        for step, choices in original["key"].items():
+            for i, (part, text, dest) in enumerate(choices):
+                label = draft["key"][step][i] if step in draft["key"] else text
+                assert translated["key"][step][i] == [part, label, dest]
+        for pair in draft["similar"]:
+            a, b = pair["a"], pair["b"]
+            assert similar.pairs(a, "it")[b] == list(map(tuple, pair["differences"]))
+            assert similar.pairs(b, "it")[a] == [(k, y, x) for k, x, y in pair["differences"]]
+            assert similar.pairs(a)[b] != similar.pairs(a, "it")[b]
+
+
+def test_italian_draft_rejects_misaligned_content():
+    from treemaps import italian
+
+    for change in ({"key": {"1": ["Una sola scelta"]}}, {"key": {"999": ["A", "B"]}},
+                   {"species": {"Quercus ilex": {"shape": "Manca il frutto"}}},
+                   {"similar": [dict(a="Quercus frainetto", b="Quercus ilex", differences=[["fruit", "A", "B"]])]}):
+        with pytest.raises(ValueError):
+            italian.translate(OAKS, {"genus": "Quercus", "species": {}} | change)
+
+
+def test_oak_draft_online_and_offline(own):
+    names = ["Quercus cerris", "Quercus pubescens"]
+    pair, = own.post("/api/v1/guide-pairs?lang=it", json=names).json()
+    assert "squame ricurve" in str(pair["differences"])
+    for lang in ("it", "en", "it"):
+        reply = own.get("/api/v1/similar", params=dict(name=names[0], lat=43, lon=11, lang=lang)).json()
+        row = next(o for o in reply["others"] if o["name"] == names[1])
+        assert (pair["differences"] == row["differences"]) == (lang == "it")
+        assert reply["this"]["shape"].startswith("Semplice" if lang == "it" else "Simple")

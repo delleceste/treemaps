@@ -1,0 +1,84 @@
+{
+  "genus": "Castanea",
+  "species": {
+    "Castanea sativa": {
+      "shape": "Semplice, da ovale allungata a lanceolata, appuntita, 10–30 × 5–9 cm. Base arrotondata, appena cuoriforme o assottigliata",
+      "edge": "Grandi denti separati da incavi poco profondi. Ogni nervatura laterale termina in un dente con una punta sottile come una setola",
+      "stalk": "1–2,5 cm",
+      "detail": "Consistente, con nervature laterali parallele non ramificate. Il feltro morbido sotto le foglie giovani spesso scompare presto",
+      "fruit": "Riccio sferico molto spinoso, di solito di 5–7 cm. Si apre in quattro parti e contiene per lo più tre castagne brune e lucide di 2–3 cm",
+      "flower": "Giallo pallido, in amenti rigidi di 10–25 cm, in maggio e giugno dopo le foglie. Odore intenso",
+      "bark": "Inizialmente liscia e bruno-olivastra. Sui vecchi tronchi è grigio-bruna con lunghi solchi profondi, spesso a spirale",
+      "other": "Rametti robusti, privi di peli, leggermente angolosi, con puntini chiari. Tronchi enormi negli esemplari vecchi"
+    }
+  },
+  "similar": [
+    {
+      "a": "Castanea sativa",
+      "b": "Aesculus hippocastanum",
+      "differences": [
+        [
+          "shape",
+          "Una sola lamina lunga e stretta, 10–30 cm",
+          "5–7 foglioline disposte come le dita di una mano"
+        ],
+        [
+          "edge",
+          "Grandi denti con punta sottile, uno per nervatura laterale",
+          "Denti piccoli e irregolari, più di uno per nervatura laterale"
+        ],
+        [
+          "stalk",
+          "Corto, 1–2,5 cm",
+          "Lungo, con foglioline prive di picciolo"
+        ],
+        [
+          "detail",
+          "Foglie alterne sul rametto",
+          "Foglie opposte a coppie"
+        ],
+        [
+          "fruit",
+          "Riccio con spine fitte e sottili, di solito tre castagne appuntite",
+          "Capsula verde con poche spine robuste e 1–2 semi rotondi senza punta"
+        ],
+        [
+          "flower",
+          "Lunghi amenti giallastri in maggio e giugno",
+          "Pannocchie bianche erette in primavera"
+        ],
+        [
+          "bark",
+          "Solchi lunghi e profondi, spesso a spirale",
+          "Si sfalda in squame e placche"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      "Foglia larga circa 5 cm ma lunga 13–23 cm, gradualmente assottigliata verso il picciolo. Entrambe le facce senza peli anche da giovane",
+      "Base arrotondata o appena cuoriforme. Se la base si assottiglia, la foglia è larga più di 5 cm o pelosa sotto"
+    ],
+    "2": [
+      "Denti piccoli, poco più che punte sottili. Foglia larga 3–5 cm",
+      "Denti grandi e triangolari separati da incavi"
+    ],
+    "3": [
+      "Foglia lunga al massimo 13 cm, con fitto feltro bianco-grigiastro sotto per tutta l’estate. Un solo frutto per riccio, ricci piccoli",
+      "Foglia in genere più lunga di 13 cm, verde sotto o con peluria variabile. Di solito 2–3 castagne per riccio"
+    ],
+    "4": [
+      "Picciolo di appena 0,6–1,2 cm, peloso come il rametto giovane. Spine del riccio corte e robuste",
+      "Picciolo di solito di 1–2,5 cm. Rametto giovane quasi senza peli. Riccio con spine lunghe e fitte"
+    ]
+  },
+  "review": {
+    "Castanea sativa": {
+      "source": "https://www.treesandshrubsonline.org/articles/castanea/castanea-sativa/",
+      "checked": "Dentatura, peluria giovanile e riccio spinoso",
+      "question": "Riccio di circa 3,8–5,1 cm nella fonte contro 5–7 cm nella scheda. Verificare se si includono le spine."
+    }
+  },
+  "note": "La peluria sotto le foglie si dirada durante l’estate e varia sullo stesso albero. Osserva più foglie, i rametti giovani e i ricci. Nei castagneti sono frequenti gli ibridi tra castagno europeo e giapponese, difficili da riconoscere con certezza a vista."
+}

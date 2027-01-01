@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { matchTraits } from '../web/visual-key.js';
 import { keyProgress, orderClues } from '../web/clues.js';
 
 test('choosing a clue preserves the other differences and the original order can be restored', () => {
@@ -50,4 +51,38 @@ test('skipping every question ends with every species once, including grouped re
   const { names, question } = keyProgress(key, [null, null, null]);
   assert.equal(question, undefined);
   assert.deepEqual(names, ['A', 'B', 'C', 'D']);
+});
+
+test('visual clues distinguish unrecorded traits from conflicts across genera', () => {
+  const choices = { leaf: 'simple', arrangement: 'opposite', lobes: 'pointed', fruit: 'winged' };
+  const ash = { leaf: 'compound', arrangement: 'opposite', fruit: 'winged' };
+  assert.deepEqual(matchTraits(ash, choices), {
+    matches: ['opposite', 'winged'], conflicts: ['simple'], unknown: ['pointed'],
+  });
+  assert.deepEqual(matchTraits(undefined, choices).unknown, Object.values(choices));
+  assert.deepEqual(matchTraits(choices, choices).matches, Object.values(choices));
+  assert.deepEqual(matchTraits(ash, {}), { matches: [], conflicts: [], unknown: [] });
+});
+
+test('lobes alone rule out compound leaves and needles but keep unknown leaves', () => {
+  for (const leaf of ['compound', 'needles']) {
+    assert.deepEqual(matchTraits({ leaf }, { lobes: 'pointed' }).conflicts, ['simple']);
+  }
+  assert.deepEqual(matchTraits({}, { lobes: 'pointed' }).conflicts, []);
+});
+
+import { profile } from '../web/walk.js';
+
+test('profile uses cumulative kilometres and requires an elevation for every point', () => {
+  const values = profile([[11, 44, 0], [11, 44.01, 20], [11, 44, 10]]);
+  assert.ok(Math.abs(values[2][0] - 2.224) < .001);
+  assert.deepEqual(values.map(p => p[1]), [0, 20, 10]);
+  assert.deepEqual(profile([[11, 44, 0], [11, 44.01]]), []);
+});
+
+test('Italian notes promote buds and twigs like their English counterparts', () => {
+  const parts = ['edge', 'bark', 'other'];
+  assert.deepEqual(orderClues(parts, 'bud', 'Gemme smussate').visible, ['other']);
+  assert.deepEqual(orderClues(parts, 'twig', 'Rametti robusti').visible, ['other']);
+  assert.equal(orderClues(parts, 'fallen', 'Getti giovani grigi').check, 'other');
 });

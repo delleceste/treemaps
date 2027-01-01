@@ -1,0 +1,119 @@
+{
+  "genus": "Carpinus",
+  "species": {
+    "Carpinus betulus": {
+      "shape": "Semplice, ovale, 4–10 × 2–5 cm, con breve punta. Base arrotondata o poco cuoriforme, talvolta asimmetrica",
+      "edge": "Doppiamente dentato, con 2–5 dentini tra i denti maggiori posti al termine delle nervature",
+      "stalk": "0,6–1,2 cm, inizialmente sericeo",
+      "detail": "Pieghettata, con 10–13 paia di nervature laterali diritte e infossate, non biforcate al margine. Opaca su entrambe le facce",
+      "fruit": "Grappoli penduli fino a 8 cm. Brattee trilobate di 2,5–4 cm con lobo centrale più lungo e piccola noce costoluta alla base",
+      "flower": "Amenti maschili di circa 4 cm, racchiusi nelle gemme in inverno, si aprono poco prima delle foglie",
+      "bark": "Grigia e liscia, con striature verticali argentee. Tronco scanalato",
+      "other": "Gemme sottili e appuntite fino a 1 cm, rivolte verso il rametto. Sulle siepi spesso restano le foglie secche"
+    },
+    "Carpinus orientalis": {
+      "shape": "Semplice, piccola, ovale, con breve punta, 2,5–5 × 1,2–2,5 cm",
+      "edge": "Denti doppi, fitti, fini e regolari",
+      "stalk": "0,6–1 cm, con peli sericei",
+      "detail": "Scura e piuttosto lucida sopra, con 12–15 paia di nervature laterali. Peli sericei lungo la nervatura centrale",
+      "fruit": "Grappoli di 4–7 cm. Brattee di 1,5–2,2 cm a forma di D, senza lobi e con denti grossi sul lato curvo",
+      "flower": "Amenti maschili racchiusi nelle gemme in inverno, si aprono in primavera",
+      "bark": "Grigia, leggermente ruvida e fessurata negli esemplari vecchi",
+      "other": "Di solito alberello di 5–10 m o cespuglio fitto sui pendii asciutti. A oriente si trovano forme con foglie più grandi"
+    }
+  },
+  "similar": [
+    {
+      "a": "Carpinus betulus",
+      "b": "Ostrya carpinifolia",
+      "differences": [
+        [
+          "shape",
+          "4–10 cm, base spesso asimmetrica",
+          "7–10 cm, base arrotondata e simmetrica"
+        ],
+        [
+          "detail",
+          "10–13 paia di nervature laterali non biforcate al margine",
+          "12–15 paia, alcune si biforcano vicino al margine"
+        ],
+        [
+          "fruit",
+          "Grappoli radi con brattee verdi trilobate",
+          "Grappoli biancastri e fitti simili al luppolo. Ogni frutto è racchiuso in un sacchetto cartaceo"
+        ],
+        [
+          "flower",
+          "Amenti maschili racchiusi nelle gemme in inverno",
+          "Amenti maschili esposti a gruppi di due o tre in punta ai rametti tutto l’inverno"
+        ],
+        [
+          "bark",
+          "Liscia, grigia con striature argentee. Tronco scanalato",
+          "Grigio-bruna, presto ruvida, si divide in squame allungate"
+        ]
+      ]
+    },
+    {
+      "a": "Carpinus betulus",
+      "b": "Carpinus orientalis",
+      "differences": [
+        [
+          "shape",
+          "4–10 × 2–5 cm",
+          "2,5–5 × 1,2–2,5 cm"
+        ],
+        [
+          "detail",
+          "Opaca, con 10–13 paia di nervature laterali",
+          "Scura e lucida sopra, con 12–15 paia di nervature laterali"
+        ],
+        [
+          "fruit",
+          "Brattee trilobate di 2,5–4 cm",
+          "Brattee a D senza lobi, dentate su un lato, di 1,5–2,2 cm"
+        ],
+        [
+          "habit",
+          "Albero alto fino a 30 m",
+          "Di solito alberello o cespuglio sui pendii asciutti"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      "Di solito almeno 17 paia di nervature laterali fitte e diritte. Grappoli compatti simili al luppolo",
+      "Di solito fino a 16 paia di nervature laterali. Grappoli radi e penduli con brattee simili a foglie"
+    ],
+    "2": [
+      "Foglia larga 4–5 cm, con base asimmetrica, spesso molto cuoriforme. Picciolo di 1,2–2 cm",
+      "Foglia stretta, larga 2–4 cm, con base arrotondata o appena cuoriforme. Picciolo fino a 1,2 cm"
+    ],
+    "3": [
+      "Foglie piccole, per lo più di 2,5–5 cm, lucide sopra. Brattee a D di 1,5–2,2 cm",
+      "Foglie per lo più più lunghe di 5 cm. Brattee in genere più lunghe di 2,2 cm"
+    ],
+    "4": [
+      "Denti con minuscole punte setolose. Brattee senza lobi, a forma di D",
+      "Denti senza setole. Brattee trilobate"
+    ],
+    "5": [
+      "Tre lobi quasi simmetrici, quello centrale spesso dentato su entrambi i lati. Gemme appuntite fino a 1 cm",
+      "Tre lobi disuguali, uno molto piccolo, quello centrale spesso dentato su un lato solo. Gemme smussate di 3–4 mm"
+    ]
+  },
+  "review": {
+    "Carpinus betulus": {
+      "source": "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-betulus/",
+      "checked": "Nervature, dentatura doppia e brattee trilobate",
+      "question": "Verificare la variabilità della lunghezza delle gemme."
+    },
+    "Carpinus orientalis": {
+      "source": "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-orientalis/",
+      "checked": "Nervature e brattee a D",
+      "question": "La descrizione e il commento della fonte divergono sulla dentatura delle brattee. Verificare su flora regionale."
+    }
+  },
+  "note": "Osserva le brattee che avvolgono i frutti. Possono avere tre lobi, una forma a D o essere ripiegate in grappoli simili al luppolo. Senza frutti aiutano le dimensioni delle foglie e il numero di nervature laterali, ma i valori si sovrappongono."
+}

@@ -76,3 +76,46 @@ The descriptions help to recognise a tree. They must not be used to decide wheth
 - **China**: its map has about 3,700 tree species in at least 3 squares. Left out on 2026-12-31, as it is several times the work done for Europe.
 - **Rare names in Europe**, about 800 in only one or two squares: mostly mistakes, or single trees in collections.
 - An idea for both, not built: ask an AI for the differences when someone taps such a tree, clearly marked as unchecked.
+
+## Italian translations
+
+1. Use the review worksheet to select common trees in Italy. Start with Quercus, Fagus, Carpinus
+   and Castanea. Continue with Acer, Fraxinus, Ulmus and Tilia, then Pinus, Picea, Abies and Larix,
+   followed by Betula, Corylus, Populus and Salix. Include Mediterranean and ornamental trees.
+2. Add a UTF-8 file under `treemaps/lookalikes/it/<Genus>.json`. Use [Fagus](../treemaps/lookalikes/it/Fagus.json)
+   as a model. Match the English genus and species names. Translate every populated field for each
+   included species. Keep the original measurements and qualifiers. The loader inherits source indices.
+3. Translate comparison rows in the file that owns the English pair. Keep both names, their order
+   and the sequence of part identifiers. For each translated key step, supply the two Italian
+   choice texts in the English order. The loader inherits each part and destination. Compare both
+   choices with the original whenever a key changes. Omitted entries remain in English.
+4. Check diagnostic characters against floras or monographs. In `review`, record the source URL,
+   the specific clues checked and the outstanding question for each species. Flag discrepancies
+   for an Italian regional flora check. Only the human reviewer fills in reviewer, date and corrections.
+5. Run `.venv/bin/python -m treemaps.similar check Fagus` with the affected genera, then run
+   `.venv/bin/python -m pytest -q` and `node --test tests/test_clues.mjs`. Restart the service
+   to reload cached files. Download a new offline guide to pick up changed comparisons.
+
+## Review worksheet
+
+Run `.venv/bin/python -m treemaps.similar review > review.csv` with local records installed.
+Append genus names after `review` to narrow the list. Use a new filename to preserve previous reviews.
+The worksheet lists Italy first, then Europe (including Italy) and China. Each region is sorted by
+decreasing square count, down to a single square. The same species can appear in several regions.
+Desk checks, outstanding questions and the reviewer’s decision have separate columns. A sourced row has references
+in the description file. It still needs botanical review.
+
+For each name, compare the description, [trait tags](../treemaps/traits.py), pair differences and
+identification key with the cited flora. Check variation and exceptions, especially when a trait
+excludes candidates. Record corrections, reviewer and date. Check [Italian drafts](../treemaps/lookalikes/it)
+against the same sources and keep the comparison in the correct order in both directions.
+
+### Preliminary source checks
+
+For farnia (*Quercus robur*) and rovere (*Q. petraea*), the International Dendrology Society’s
+[robur](https://www.treesandshrubsonline.org/articles/quercus/quercus-robur/) and
+[petraea](https://www.treesandshrubsonline.org/articles/quercus/quercus-petraea/) accounts
+support the contrast between short leaf stalks and long acorn stalks in farnia, with the reverse
+in rovere. They also support more regular lobing in rovere. This desk check covers those qualitative
+differences only. The numerical ranges, especially lobe counts and acorn stalk lengths, vary between
+accounts. Review them against the regional flora before using them as cutoffs. Botanical sign-off is pending.
