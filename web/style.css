@@ -204,7 +204,12 @@ dialog form button { min-height: 44px; padding: 0 20px; border: 1px solid var(--
   background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; color: var(--accent);
 }
 #photo-status:empty { display: none; }
-#photo-unavailable, #photo-results .unsure { padding: 8px 12px; border-left: 3px solid var(--introduced); background: var(--hover); }
+#photo-limit p { margin: 0 0 8px; }
+#photo-limit a { display: inline-block; padding: 10px 4px; }
+#photo-elsewhere a { display: block; padding: 8px 0 4px; }
+#photo-limit button { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+#photo-left { color: var(--ink-2); font-size: .9rem; }
+#photo-elsewhere, #photo-limit, #photo-results .unsure { padding: 8px 12px; border-left: 3px solid var(--introduced); background: var(--hover); }
 #photo .modes { margin-bottom: 12px; }
 #photo-position { min-height: 36px; max-width: 100%; }
 /* The button above the clues already names them. */

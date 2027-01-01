@@ -2,13 +2,15 @@
 
 import logging
 import re
+from functools import partial
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
 from test_api import build_db, client, fake, own, service  # noqa: F401  (fixtures)
 from treemaps.privacy import PAGE, notice
-from treemaps.visitors import KINDS, Visitors, who
+from treemaps.visitors import KINDS, PHOTOS_A_DAY, PHOTOS_A_DAY_PER_ADDRESS, Visitors, who
 
 CONTACT = "Ada <b>Example</b>, ada@example.org"
 
@@ -58,6 +60,38 @@ def test_allowance_fills_up_and_is_forgotten():
 
 def test_every_allowance_is_full_within_an_hour():
     assert all(most / per_minute < 50 for _, most, per_minute in KINDS.values())   # as the privacy notice promises
+
+
+def test_share_of_photo_identifications_lasts_a_day():
+    day = [1]
+    visitors = Visitors(today=lambda: day[0])
+    assert [visitors.may_identify("1.2.3.4") for _ in range(PHOTOS_A_DAY_PER_ADDRESS + 2)] == [True] * PHOTOS_A_DAY_PER_ADDRESS + [False] * 2
+    assert visitors.may_identify("5.6.7.8")
+    day[0] = 2
+    visitors.new_day()
+    assert not visitors.identified and visitors.may_identify("1.2.3.4")
+
+
+def test_public_server_limits_photo_identifications(public, monkeypatch):
+    sent = []
+
+    def plantnet(request):
+        sent.append(request)
+        return httpx.Response(200, json={"results": []})
+
+    def post(photo=b"\xff\xd8\xfftest"):
+        return public.post("/api/v1/identify", content=photo, headers={"Content-Type": "image/jpeg"})
+
+    monkeypatch.setenv("PLANTNET_API_KEY", "test-key")
+    monkeypatch.setattr(httpx, "AsyncClient", partial(httpx.AsyncClient, transport=httpx.MockTransport(plantnet)))
+    assert public.get("/api/v1/health").json()["identify_daily"] == PHOTOS_A_DAY
+    public.app.state.visitors = Visitors({})
+    assert post(b"no photo").status_code == 400 and not public.app.state.visitors.identified   # only what goes to Pl@ntNet counts
+    assert {post().status_code for _ in range(PHOTOS_A_DAY_PER_ADDRESS)} == {200}
+    refused = post()
+    assert refused.status_code == 429 and "tomorrow" in refused.json()["detail"] and len(sent) == PHOTOS_A_DAY_PER_ADDRESS
+    monkeypatch.setattr(service, "PUBLIC", False)
+    assert post().status_code == 200 and public.get("/api/v1/health").json()["identify_daily"] is None
 
 
 def test_one_house_is_one_visitor():

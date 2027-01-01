@@ -33,7 +33,7 @@ from .regions import describe as region_names, region_at, regions
 from .licences import ALWAYS, CHECKLIST, INVENTORY, OBSERVATIONS, credit, with_terms, wood_credit
 from .privacy import notice
 from .store import GENUS_LEAF_FORMAT, LEAF_FORMAT, Store
-from .visitors import Limit, Visitors
+from .visitors import PHOTOS_A_DAY, Limit, Visitors
 from .woods import FOREST_LEVELS, LEVELS, Woods
 
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -233,9 +233,10 @@ def add_woods(woods, answer):
 @app.get("/api/v1/health")
 def health(request: Request):
     """`https_port`: where the same pages are served over HTTPS, which browsers want before they tell a location; null if nowhere.
-    `identify`: whether the server can have photos identified."""
+    `identify`: whether the server can have photos identified; `identify_daily`: how many times a day for one person, null if there is no limit."""
     port = os.environ.get("TREEMAPS_HTTPS_PORT", "")
-    return dict(ok=True, https_port=int(port) if port.isdigit() else None, identify=bool(plantnet_key()), inventory_records=request.app.state.store.rows("SELECT count(*) FROM inventory")[0][0])
+    return dict(ok=True, https_port=int(port) if port.isdigit() else None, identify=bool(plantnet_key()), identify_daily=PHOTOS_A_DAY if PUBLIC else None,
+                inventory_records=request.app.state.store.rows("SELECT count(*) FROM inventory")[0][0])
 
 
 @app.get("/privacy", response_class=HTMLResponse)
@@ -284,6 +285,8 @@ async def identify(request: Request, lang: Lang = "en"):
         raise HTTPException(413, "The photos are larger than 8 MiB in total.")
     if any(not photo.startswith(b"\xff\xd8\xff") for photo in photos):
         raise HTTPException(400, "Invalid JPEG photo.")
+    if PUBLIC and not request.app.state.visitors.may_identify(request.client.host if request.client else "unknown"):
+        raise HTTPException(429, "You have used today’s photo identifications. Try again tomorrow.")
 
     try:
         async with httpx.AsyncClient(timeout=20) as client:

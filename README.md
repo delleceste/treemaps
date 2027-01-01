@@ -228,9 +228,13 @@ permission are unavailable. **Record observation** keeps a suggestion with the p
 
 Create a [Pl@ntNet API key](https://my.plantnet.org/) and write it in the file `data/plantnet.key`, which git ignores: it works at once,
 without a restart. Or set `PLANTNET_API_KEY` in the server environment before starting Uvicorn. Keep the key out of source control and
-browser code. Without a key the page says so beforehand, and photos can still be taken and kept with an observation.
+browser code. Without a key **Identify** shows only the way by sight, with a link to Pl@ntNet's own app; photos can still be kept with an observation.
 The [free plan](https://my.plantnet.org/pricing) allows commercial use up to 500 identifications per day across the account.
 Higher commercial volumes require a [paid agreement](https://my.plantnet.org/terms_of_use).
+
+One key serves everybody who uses the server, so with `TREEMAPS_PUBLIC=1` each person gets 5 identifications a day (counted in the browser) and each
+network address 20 (counted on the server, as several people can share one). The numbers are in `treemaps/visitors.py`. Days begin at midnight UTC, like
+Pl@ntNet's. When the share is used up, the page offers the way by sight and Pl@ntNet's own app. A private server has no such limit.
 
 ## Open it to everybody
 

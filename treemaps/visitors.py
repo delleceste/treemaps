@@ -20,6 +20,11 @@ KINDS = {
 }
 MOST_VISITORS = 100_000   # remembered at a time
 
+# Pl@ntNet gives the whole server 500 identifications a day, so everybody gets a share. The browser keeps to the first number, which is for a person;
+# the server holds an address to the second, as several people can share one.
+PHOTOS_A_DAY = 5
+PHOTOS_A_DAY_PER_ADDRESS = 20
+
 
 def who(address):
     """One visitor: an IPv4 address or an IPv6 network, as a house gets 2**64 addresses or more."""
@@ -33,8 +38,9 @@ def who(address):
 
 
 class Visitors:
-    def __init__(self, kinds=KINDS, clock=time.monotonic):
-        self.kinds, self.clock = kinds, clock
+    def __init__(self, kinds=KINDS, clock=time.monotonic, today=lambda: int(time.time() // 86400)):
+        self.kinds, self.clock, self.today = kinds, clock, today   # days begin at midnight UTC, as Pl@ntNet's do
+        self.day, self.identified = today(), {}   # visitor: photo identifications on that day
         self.left = {}   # (visitor, kind): (requests left, when that was)
         self.swept = clock()
 
@@ -55,11 +61,26 @@ class Visitors:
         self.left[key] = left - 1, now
         return 0
 
+    def may_identify(self, address):
+        """Counts a photo identification. False if the visitor has had today's share."""
+        self.new_day()
+        visitor = who(address)
+        if self.identified.get(visitor, 0) >= PHOTOS_A_DAY_PER_ADDRESS:
+            return False
+        self.identified[visitor] = self.identified.get(visitor, 0) + 1
+        return True
+
+    def new_day(self):
+        if self.day != self.today():
+            self.day, self.identified = self.today(), {}
+
     async def forget(self):
-        """Sweeps every few minutes, also when nobody comes: the privacy notice promises that addresses go within an hour."""
+        """Sweeps every few minutes, also when nobody comes: the privacy notice promises that addresses go within an hour,
+        and those that had photos identified after midnight."""
         while True:
             await asyncio.sleep(300)
             self.sweep(self.clock())
+            self.new_day()
 
     def sweep(self, now):
         """Forgets those whose allowance is full again, and everybody if there are still too many."""

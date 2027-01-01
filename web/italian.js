@@ -138,8 +138,13 @@ const labels = {
   'Identify a tree': 'Identifica un albero',
   'From photos': 'Dalle foto',
   'By sight': 'A vista',
-  'This server cannot identify photos at the moment. You can identify the tree by sight, or take photos and keep them with an observation.':
-    'Questo server al momento non può identificare le foto. Puoi riconoscere l’albero a vista, oppure scattare foto e conservarle con un’osservazione.',
+  'You can still identify the tree by sight, or with Pl@ntNet’s own free app: then search for its name here.':
+    'Puoi ancora riconoscere l’albero a vista, o con l’app gratuita di Pl@ntNet: poi cerca qui il suo nome.',
+  'Do you have a photo? Pl@ntNet’s own free app can name the tree: then search for its name here.':
+    'Hai una foto? L’app gratuita di Pl@ntNet può dirti il nome dell’albero: poi cercalo qui.',
+  'Pl@ntNet’s app': 'App di Pl@ntNet',
+  'You have used today’s photo identifications. Try again tomorrow.': 'Hai usato le identificazioni da foto di oggi. Riprova domani.',
+  'Photo identifications left today': 'Identificazioni da foto rimaste oggi',
   'Where is the tree?': 'Dove si trova l’albero?',
   'The place shown in Nearby': 'Il luogo mostrato in «In zona»',
   'Record without identifying': 'Registra senza identificare',

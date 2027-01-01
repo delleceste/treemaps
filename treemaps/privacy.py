@@ -13,8 +13,8 @@ def notice(public, contact):
         who = escape(contact)
         parts = dict(
             who_en=f"Responsible for this site: {who}.", who_it=f"Titolare del trattamento: {who}.",
-            log_en="We keep no record of it. To limit the number of requests, we count them by address in the server's memory, and forget the address within an hour.",
-            log_it="Non lo registriamo. Per limitare il numero di richieste le contiamo per indirizzo nella memoria del server, e dimentichiamo l'indirizzo entro un'ora.",
+            log_en="We keep no record of it. To limit the number of requests, we count them by address in the server's memory, and forget the address within an hour, or after midnight (UTC) if you had a photo identified: each address can do that a limited number of times a day.",
+            log_it="Non lo registriamo. Per limitare il numero di richieste le contiamo per indirizzo nella memoria del server, e dimentichiamo l'indirizzo entro un'ora, o dopo la mezzanotte (UTC) se hai fatto identificare una foto: ogni indirizzo può farlo un numero limitato di volte al giorno.",
             live_en="", live_it="")
     else:
         parts = dict(

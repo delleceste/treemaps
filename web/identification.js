@@ -4,12 +4,14 @@ import { visualKey, matchTraits } from './visual-key.js';
 
 const UNSURE = 0.3;   // a photo score below this is more of a guess
 const FIRST = 12;     // trees shown at first by sight
+const USED = 'photo-identifications';   // in localStorage: how many today
 
 // `place`: the trees that Nearby shows now, if any. `record`: opens a new observation of a tree, with photos and its place.
 export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, whereAmI, mapCentre, openCandidate, openDetails, place, record }) {
   const photoDialog = $('photo'), photoVideo = $('photo-video');
   const photoFiles = [];
-  let cameraRequest = 0, photoRevision = 0, photoPoint = null, canSend = true, bySight = false;
+  let cameraRequest = 0, photoRevision = 0, photoPoint = null, bySight = false;
+  let canSend = false, daily = null, asked = false, choice = false;   // `daily`: identifications a day, null if unlimited; `choice`: by sight, as last chosen
 
   function stopCamera() {
     cameraRequest++;
@@ -19,15 +21,39 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
     $('photo-take').disabled = false;
   }
 
+  const today = () => new Date().toISOString().slice(0, 10);   // in UTC, as the server and Pl@ntNet count
+  function usedToday() {
+    try { const { day, n } = JSON.parse(localStorage.getItem(USED)); return day === today() ? n : 0; } catch { return 0; }
+  }
+  function countOne() {
+    try { localStorage.setItem(USED, JSON.stringify({ day: today(), n: usedToday() + 1 })); } catch { /* the server counts too */ }
+  }
+  const left = () => daily === null ? Infinity : Math.max(0, daily - usedToday());
+
+  function showLeft() {
+    $('photo-left').hidden = daily === null || !left();
+    $('photo-left').textContent = `${tr('Photo identifications left today')}: ${left()}`;
+  }
+
+  // No more photos today: offers the other ways.
+  function showLimit(why) {
+    $('photo-status').textContent = why;
+    $('photo-send').hidden = $('photo-left').hidden = true;
+    $('photo-limit').hidden = false;
+  }
+
   function resetPhotoResults() {
     photoRevision++;
     $('photo-send').hidden = !photoFiles.length || !canSend;
+    $('photo-limit').hidden = true;
+    showLeft();
     $('photo-send').disabled = false;
     $('photo-record').hidden = !photoFiles.length;
     $('photo-clear').disabled = !photoFiles.length;
     $('photo-results').replaceChildren();
     $('photo-status').textContent = '';
     $('photo-open').textContent = tr('Identify');
+    if (canSend && !left()) showLimit(tr('You have used today’s photo identifications. Try again tomorrow.'));
   }
 
   function renderPhotos() {
@@ -46,7 +72,7 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
     photoFiles.push(...files.slice(0, slots).map(file => ({ file, url: URL.createObjectURL(file) })));
     renderPhotos();
     resetPhotoResults();
-    if (files.length > slots) $('photo-status').textContent = tr('You can add up to five photos.');
+    if (files.length > slots && left()) $('photo-status').textContent = tr('You can add up to five photos.');
   }
 
   function syncPhotoPoint() {
@@ -86,25 +112,40 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
       syncPhotoPoint();
     } else if (sight) loadSight();
   }
-  $('identify-photo').onclick = () => setWay(false);
-  $('identify-sight').onclick = () => setWay(true);
+  $('identify-photo').onclick = () => setWay(choice = false);
+  $('identify-sight').onclick = $('photo-to-sight').onclick = () => setWay(choice = true);
+
+  // Whether the server can have photos identified: if not, only the way by sight is shown.
+  async function askServer() {
+    const answer = await api('health').catch(() => null);
+    if (!answer) return;   // keeps what was known
+    asked = true;
+    const could = canSend, before = daily;
+    canSend = answer.identify === true;
+    daily = answer.identify_daily ?? null;
+    $('identify-ways').hidden = !canSend;
+    $('photo-elsewhere').hidden = canSend;
+    if (canSend === could && daily === before) return;
+    if (!$('photo-results').hasChildNodes()) resetPhotoResults();
+    if (!canSend && photoDialog.open) setWay(true);
+  }
+  const firstAnswer = askServer();
 
   // `fresh`: start from the place that Nearby shows, whatever was chosen before.
-  function open({ sight, fresh } = {}) {
+  async function open({ sight, fresh } = {}) {
+    if (asked) askServer();   // the key may have come or gone since
+    else await Promise.race([firstAnswer, new Promise(done => setTimeout(done, 1000))]);
+    if (!asked) askServer();
+    if (photoDialog.open) return;   // tapped twice
+    if (sight !== undefined) choice = sight;
     const nearby = $('photo-position').querySelector('[value=nearby]'), known = Boolean(place()?.species.length);
     nearby.hidden = nearby.disabled = !known;
     if (fresh && known) $('photo-position').value = 'nearby';
     else if ($('photo-position').value === 'nearby' && !known) $('photo-position').value = 'current';
     $('photo-map-point').hidden = $('photo-position').value !== 'map';
     photoDialog.showModal();
-    setWay(sight ?? bySight);
-    api('health').then(({ identify }) => {
-      if (canSend === (identify !== false)) return;
-      canSend = !canSend;
-      $('photo-unavailable').hidden = canSend;
-      $('photo-sharing').hidden = !canSend;
-      if (!$('photo-results').hasChildNodes()) resetPhotoResults();
-    }, () => {});   // without an answer, sending will say what is wrong
+    if (canSend && !$('photo-results').hasChildNodes()) resetPhotoResults();   // a new day may have begun
+    setWay(choice || !canSend);
   }
 
   // ---- by sight ----
@@ -312,7 +353,7 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
       const [matches, nearby] = await Promise.all([
         api('identify?lang=' + lang, {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(photos),
-        }),
+        }).then(answer => { countOne(); showLeft(); return answer; }),
         treesAround().catch(() => null),
       ]);
       if (revision !== photoRevision) return;
@@ -328,8 +369,9 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
       showMatches(matches, nearby, nearby?.at ?? (position === 'map' ? photoPoint : null));
     } catch (error) {
       if (revision !== photoRevision) return;
-      status.textContent = error.message;
       $('photo-send').disabled = false;
+      if ([429, 503].includes(error.status)) showLimit(error.message);
+      else status.textContent = error.message;
     }
   };
   return { open };

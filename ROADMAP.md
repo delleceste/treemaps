@@ -4,7 +4,7 @@
 
 | Feature | Implementation | Use |
 |---|---|---|
-| Photo identification | Native capture, Pl@ntNet, local evidence | Identify → add up to five photos → send |
+| Photo identification | Native capture, Pl@ntNet, local evidence, a daily share for everybody on a public server; hidden without a key | Identify → add up to five photos → send |
 | Search and navigation | Names, synonyms, families and areas | Explore → search → select a result |
 | Forests | Selectable woodland polygons | Forests → zoom in → tap a stand |
 | Local field guide | Ranked list, leaf shapes and name cloud, with filters for native species and main trees of mapped woods | Nearby → choose a point and radius |

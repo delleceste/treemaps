@@ -207,12 +207,11 @@
 
 <dialog id="photo" aria-labelledby="photo-title">
   <h2 id="photo-title">Identify a tree</h2>
-  <div class="modes" role="group" aria-label="Ways to identify">
+  <div id="identify-ways" class="modes" role="group" aria-label="Ways to identify" hidden>
     <button id="identify-photo" type="button" aria-pressed="true">From photos</button>
     <button id="identify-sight" type="button" aria-pressed="false">By sight</button>
   </div>
   <div id="photo-part">
-    <p id="photo-unavailable" hidden>This server cannot identify photos at the moment. You can identify the tree by sight, or take photos and keep them with an observation.</p>
     <p>Add up to five photos of the same tree. Try a close-up of a leaf, flower, fruit or bark.</p>
     <p id="photo-sharing">Only “Send to Pl@ntNet” shares the photos for identification. Treemaps removes embedded metadata first.</p>
     <div class="photo-actions">
@@ -242,9 +241,17 @@
       <button id="photo-record" type="button" hidden>Record without identifying</button>
     </div>
     <p id="photo-status" role="status"></p>
+    <div id="photo-limit" hidden>
+      <p><span>You can still identify the tree by sight, or with Pl@ntNet’s own free app: then search for its name here.</span></p>
+      <button id="photo-to-sight" type="button">Identify by sight</button>
+      <a href="https://plantnet.org/en/app/" target="_blank" rel="noopener noreferrer">Pl@ntNet’s app</a>
+    </div>
+    <p id="photo-left" hidden></p>
     <div id="photo-results"></div>
   </div>
   <div id="sight-part" hidden>
+    <p id="photo-elsewhere" hidden><span>Do you have a photo? Pl@ntNet’s own free app can name the tree: then search for its name here.</span>
+      <a href="https://plantnet.org/en/app/" target="_blank" rel="noopener noreferrer">Pl@ntNet’s app</a></p>
     <p id="sight-status" role="status"></p>
     <div id="visual-key"></div>
     <ul id="sight-results"></ul>
