@@ -23,7 +23,7 @@ LIST = DOCS / "DATA_SOURCES.md"
 GBIF = "https://api.gbif.org/v1/occurrence/download/request/{}.zip"
 # The download that each query gave. Those without one have not been submitted yet.
 EXPORTS = {"europe": ("0026188-261214114630708", "10.15468/dl.cmz233", "2027-06-30"), "cn": ("0026638-261214114630708", "10.15468/dl.4uekpe", "2027-06-30"),
-           "europe-more": None, "ca": None, "ru": None, "us": None}
+           "europe-more": None, "ca": None, "ru": None, "tr": None, "us": None}
 HEAD = """# Where the data came from
 
 Everything needed to get the data again. The files themselves are too large for git: they are in `data/`, which git ignores.

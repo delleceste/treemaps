@@ -871,6 +871,21 @@ def test_russia_is_in_europe_as_far_as_the_urals_and_in_an_export_of_its_own(own
     assert {d["dataset"] for d in own.get("/api/v1/genera/Quercus/sources?area=RU").json()["datasets"]} == {"d1"}
 
 
+def test_turkey_is_in_europe_as_far_as_the_straits_and_in_an_export_of_its_own(own, tmp_path):
+    row = lambda lat, lon: world_row("Quercus turcica", lat, lon, 1, genus="Quercus", countrycode="TR")
+    # Edirne, Gallipoli, the European shore of Istanbul; then Canakkale, Bursa, the Asian shore, Ankara, Kas.
+    europe = [row(41.68, 26.56), row(40.41, 26.67), row(41.05, 28.99)]
+    asia = [row(40.13, 26.42), row(40.18, 29.06), row(40.99, 29.06), row(39.93, 32.86), row(36.2, 29.64)]
+    use_own_copy(tmp_path, [world_row("Quercus ilex", 44.0, 11.0, 7), *europe])
+    squares = lambda area: [s["squares"] for s in species(own, area=area)[0]["species"] if s["name"] == "Quercus turcica"]
+    assert squares("EUROPE") == [3] and species(own, area="TR")[0]["source"] == "live"   # the corner alone would pass for the whole
+    use_own_copy(tmp_path, europe + asia, sql=export_query.query([], "TR"), key="0000004-4")
+    assert squares("EUROPE") == [3] and squares("TR") == [8]
+    tile = lambda area: own.get(f"/api/v1/records/6/37/24.mvt?genus=Quercus&area={area}").status_code   # Ankara, which the tiles must leave out of Europe too
+    assert (tile("EUROPE"), tile("TR")) == (204, 200)
+    assert trees(own, lat=39.93, lon=32.86)[0]["area"]["code"] == "TR"
+
+
 def test_russia_has_only_its_own_regions():
     parts, names = regions.regions(), areas_of_the_world.AREAS["RU"]["l3"]
     assert len(set(names)) == 21 and {"RUC", "NCS", "SAK"} < set(names) and not {"KRY", "BLT", "TCS", "UKR"} & set(names)
@@ -1440,6 +1455,30 @@ def test_slovakia_joins_the_storeys_of_each_stand(tmp_path):
     assert [slovakia.trees("x", row) for row in rows[:3]] == [["Fagus sylvatica", "Picea abies"], [], ["Fraxinus excelsior", "Quercus robur"]]
     assert not set(woods_sources.SLOVAKIA) & set(woods_sources.SLOVAKIA_GROUPS)
     assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) and "\n" not in slovak for name, slovak in woods_sources.SLOVAKIA.values())
+
+
+def test_portugal_names_the_tree_of_a_class_and_no_groups():
+    portugal = woods_sources.SOURCES["portugal"]
+    trees = lambda name: portugal.trees(*[portugal.read(dict(cos25v1_n4_l=name))[0], {}])
+    assert trees("Florestas de sobreiro") == trees("Superfícies silvopastoris de sobreiro") == ["Quercus suber"]
+    assert trees("Florestas de pinheiro bravo") == ["Pinus pinaster"] and trees("Superfícies agrossilvícolas de pinheiro manso") == ["Pinus pinea"]
+    assert trees("Florestas de outros carvalhos") == trees("Florestas de outras resinosas") == trees("Florestas de acácias") == []
+
+
+def test_iceland_names_genera_of_one_species_and_leaves_scrub_out():
+    iceland = woods_sources.SOURCES["iceland"]
+
+    def wood(*codes):
+        row = {f"yfirtegund{i}": code for i, code in enumerate(codes, 1)}
+        kind, _ = iceland.read(row)
+        return kind, iceland.trees(kind, row)
+
+    assert wood("L", "G", "B") == ("Ræktað skóglendi: lerki, greni, birki", ["Larix sibirica", "Betula pubescens"])   # spruce may be of several species
+    assert wood("F", "F", None) == ("Ræktað skóglendi: fura", ["Pinus contorta"])
+    assert wood(None, None, None) == wood("0", "", None) == ("Ræktað skóglendi: tegund óskráð", [])
+    natural = lambda kind: iceland.read(dict(grodurfelag_text=kind))
+    assert natural("Birkiskógur") == ("Birkiskógur", "") and iceland.trees("Birkiskógur", {}) == ["Betula pubescens"]
+    assert natural("Birkikjarr") is natural(None) is None
 
 
 def test_norway_names_spruce_only_where_no_other_is_planted():

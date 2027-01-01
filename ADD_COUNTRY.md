@@ -96,16 +96,18 @@ kill $(cat data/service.pid)
 
 Strike out what is done. In this order:
 
-1. **The user submits** `docs/gbif-export/europe-more.sql` and `us.sql` at <https://www.gbif.org/occurrence/download/sql> and gives the keys. `ca.sql` and `ru.sql` are waiting too.
+1. **The user submits** `docs/gbif-export/europe-more.sql`, `us.sql` and `tr.sql` at <https://www.gbif.org/occurrence/download/sql> and gives the keys. `ca.sql` and `ru.sql` are waiting too.
 2. **Merge** the branch `similar-trees` into `main`, once the other work in the main folder is committed. Load nothing before: the importer on `main` does not know the
    genera that GBIF names differently.
 3. **Load Europe's second export**: `python -m treemaps.import_gbif KEY`. It brings the dwarf fan palm, the Leyland cypress, *Myrica faya* (11,968 records, for GBIF *Morella*), *Nothofagus alpina* and
    *N. obliqua* (1,236, *Lophozonia*), *Rhamnus fallax* (333, *Atadinus*) and a few *Malus* and *Echinopsis*. Check that *Myrica gale* still has its 47,000 squares.
 4. **Load China again**, from the file already in `data/gbif-exports/`: `python -m treemaps.import_gbif 0026638-261214114630708`. It brings back 28 species of trees, such as *Myrica rubra*.
-5. **Load the United States.** Then look for piled specimens (step 1.5), put the key in `EXPORTS` in `treemaps/data_sources.py`, as for Europe's, and change the texts that say "read live".
-6. Restart both services. Woods of the United States: Michigan first, after reading what its codes mean.
+5. **Load the United States and Turkey.** Then look for piled specimens (step 1.5), put the key in `EXPORTS` in `treemaps/data_sources.py`, as for Europe's, and change the texts that say "read live".
+6. **Put the new forest data in place**: Portugal and Iceland are loaded, with all the other maps, in `data/woods-next/full/woods.sqlite` (1 January 2027). If `data/woods.sqlite` has not changed since 31 December 2026,
+   stop both services and move that file over it; else run `python -m treemaps.import_woods portugal iceland`. Then delete `data/woods-next/`. Until the merge the live app does not know Iceland as a country.
+7. Restart both services. Woods of the United States: Michigan first, after reading what its codes mean.
 
-## Countries so far (30 December 2026)
+## Countries so far (1 January 2027)
 
 | Country | Observations | Woods |
 |---|---|---|
@@ -130,12 +132,12 @@ Strike out what is done. In this order:
 | Mexico | not added yet; one query, for the user to submit | looked at, nothing loaded. See below |
 | Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
 | Romania | loaded | loaded: 36,195 woods, in some protected areas only. See below |
-| Portugal | loaded | **Ready to load**: official map of 2025, CC BY. See below |
-| Iceland | loaded with Europe, but not in the list of countries | **Ready to load**, once its letters for species are explained. CC BY 4.0. See below |
+| Portugal | loaded | loaded on the branch `similar-trees`, 388,863 woods, mainland only; live after the merge. See below |
+| Iceland | loaded with Europe; in the list of countries after the merge | loaded on the branch `similar-trees`, 48,132 woods; live after the merge. A doubt about selling. See below |
 | Switzerland | loaded | some cantons only; the national map is given on request. See below |
 | Austria | loaded | nothing open found that names species. See below |
 | Belgium | loaded | Flanders: species of 1990, terms unclear. Wallonia: not settled. See below |
-| Turkey | only the European corner (1,968 squares); 145,339 open records in all, so a query of its own is needed | nothing found in a first search |
+| Turkey | in the list of areas after the merge, read live from GBIF until the user submits `docs/gbif-export/tr.sql`; the European corner (1,968 squares) is loaded with Europe | nothing found in a first search |
 | Other European countries | loaded | not looked at yet |
 
 ### France: BD Forêt V2, IGN
@@ -424,21 +426,24 @@ No open map found that gives today's woods with their species. The right one exi
 The national geoportal is closed because of the war, the others give no reason. Look for no way round, and use no copies from elsewhere. What the user can do: open `data.forest.gov.ua` in a browser, and write to Ukrderzhlisproekt
 (office@lisproekt.gov.ua) for the outlines of stands with their main species, under CC BY 4.0 and with commercial use named, now or when martial law ends.
 
-### Portugal, Iceland, Switzerland, Austria, Belgium, Turkey (looked at on 1 January 2027, nothing loaded)
+### Portugal, Iceland, Switzerland, Austria, Belgium, Turkey (1 January 2027)
 
 - **Portugal**: [Carta de Uso e Ocupação do Solo 2025](https://dados.gov.pt/datasets/carta-de-uso-e-ocupacao-do-solo-cos-serie-2-2018v4-2025v1), Direção-Geral do Território, December 2026, "cc-by" on dados.gov.pt. Mainland only.
-  1,104,426 areas of all land uses, 102 classes, from half a hectare. File: `https://geo2.dgterritorio.gov.pt/cos/S2/COS2025/COS2025v1-S2-gpkg.zip` (876 MB, GeoPackage; fields `cos25v1_n4_c`, `cos25v1_n4_l`).
-  The classes of the edition of 2023 name cork oak, holm oak, chestnut, carob, eucalyptus, maritime pine and stone pine, in woods and in open woodland with pasture or crops (montado). "Outros carvalhos", "acácias", "outras folhosas"
-  and "outras resinosas" name no species. To do: the class list of 2025, the exact licence version, the share of each class.
-- **Iceland**: Land og skógur, service `https://gis.is/geoserver/land_og_skogur/wfs`. Its access field points to <https://www.natt.is/en/resources/open-data>, which says CC BY 4.0, but speaks of the Natural Science Institute's own data.
-  - `raektad_skoglendi`, planted woods: 51,573 areas, 53,262 ha, 46,219 of them with up to three species, as letters: B 10,695 ha, L 9,676, G 8,642, F 4,932, Ö 2,666, R 1,014, YT 933, V 611, E 349. Probably birch,
-    larch, spruce, pine, poplar ..., but find the official list first: several letters may stand for a genus.
-  - `natturulegt_birkilendi`, natural birch woods: 6,715 areas; 45,694 ha of woods and 98,546 ha of scrub (birkikjarr), which by our rule is not woods.
-- **Switzerland**: the WSL's [map of 15 dominant species](https://ckan.opendata.swiss/de/dataset/tree-species-map-of-switzerland) (10 m, 2020, also as GeoPackage) fits best, but "Access will be granted upon request": a letter for the user.
+  Loaded: 388,863 woods, 3,639,460 ha, exactly the sum of the publisher's own hectares; 86% name a tree. Terms, from the record: "Licença de utilização - CC-BY-4.0 […]. Em qualquer utilização ou divulgação da informação, deve ser
+  atribuída a respetiva autoria à Direção-Geral do Território (DGT), através da menção «Fonte: Direção-Geral do Território (DGT)», acompanhada da referência à licença CC BY 4.0 e da indicação de eventuais alterações efetuadas à informação."
+  - Montado (classes 4, pastures and fields under trees, 724,827 ha) counts as woods. Without a tree: other broadleaves 244,347 ha, other oaks 167,953, other conifers 34,080, acacias 31,659.
+  - "Eucalipto" is taken for *Eucalyptus globulus* (974,904 ha): the map does not say it, [florestas.pt](https://florestas.pt/conhecer/as-especies-florestais-mais-comuns-da-floresta-portuguesa/) does.
+- **Iceland**: Land og skógur, service `https://gis.is/geoserver/land_og_skogur/wfs`. Loaded: 48,132 woods. **A doubt to settle before charging money**: the [record](https://gatt.natt.is/geonetwork/srv/api/records/%7BCA9E0748-7B39-4651-9B5F-157792F019D8%7D)
+  says "Attribution 4.0 International (CC BY 4.0)", and right after it "Ekki er heimilt að selja gögnin til þriðja aðila" (the data may not be sold to third parties). CC BY allows it. Ask landupplysingar@landogskogur.is.
+  - `raektad_skoglendi`, planted woods: 51,573 areas, 53,262 ha, about 9,000 of them copies of an outline with another genus. The letters are explained in the official catalogue
+    [510 Skógrækt](https://utgafa.ni.is/landupplysingar/gagnalysingar-fitjuskrar/510skograekt_skograektin_lmi_04012023.pdf): they are genera. `ICELAND` in `woods_sources.py` names a species where the reports of the forest service say that one
+    prevails (birch, pine, larch, poplar, rowan). Pine and larch are the least certain. Spruce, willow, alder and fir name none.
+  - `natturulegt_birkilendi`, natural birch: 45,694 ha of woods, loaded; 98,546 ha of scrub (birkikjarr) left out, as by our rule it is not woods.
+- **Switzerland**: the WSL's [map of 15 dominant species](https://ckan.opendata.swiss/de/dataset/tree-species-map-of-switzerland) (10 m, 2020, also as GeoPackage) fits best, but "Access will be granted upon request": the letter is a draft in the user's Gmail. Its licence is CC BY-SA, which would bind what we derive from it.
   Cantons publish maps of stands as open data: [Thurgau](https://ckan.opendata.swiss/dataset/forstliche-bestandeskarte) names the main species; St. Gallen, Zürich (a viewer only) and
   [Jura](https://ckan.opendata.swiss/dataset/plan-de-gestion-forestiere-peuplement-forestier) (source to be named, 24 MB) have maps of stands whose species were not checked: the servers of Thurgau and St. Gallen did not answer. Glarus gives stages of growth only.
 - **Austria**: the BFW's map of tree species has 26 classes, 64% right over all, but what is described for download has [4 classes](https://inspire.lfrz.gv.at/000605/ds/BAK_Beschreibung_4Klassen.pdf), such as conifer and broadleaved: of no use here.
-  No licence found. A letter to the BFW could ask for the 26 classes.
+  No licence found. The letter to the BFW, asking for the 26 classes and written permission, is a draft in the user's Gmail.
 - **Belgium**: Flanders' [Bosreferentielaag 2000](https://www.vlaanderen.be/datavindplaats/catalogus/bosreferentielaag-2000) has a species code for each wood (`BMS`), but taken over from the survey of 1990. Terms: "De gegevens zijn beschermd door het
   auteursrecht", with the rules of GDI-Vlaanderen and "Bron: ANB". Wallonia: the University of Liège published a [map of species for 2021](https://orbi.uliege.be/handle/2268/347553) in 2026; no download or licence found. The region's server could not be read.
 - **Turkey**: no open map of the forest service's stands (meşcere) found. 240,316 records in GBIF, 145,339 open, 135,099 of these in Asia.

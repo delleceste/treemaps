@@ -178,6 +178,34 @@ GROUP BY genus, species, countryCode, datasetKey, license,
   ROUND(decimalLatitude, 2), ROUND(decimalLongitude, 2)
 ```
 
+### `gbif-export/tr.sql`
+
+Not submitted yet.
+
+```sql
+SELECT
+  genus,
+  species,
+  countryCode,
+  datasetKey,
+  license,
+  ROUND(decimalLatitude, 2) AS lat,
+  ROUND(decimalLongitude, 2) AS lon,
+  COUNT(*) AS records,
+  MAX("year") AS lastYear,
+  MIN(coordinateUncertaintyInMeters) AS bestUncertainty
+FROM occurrence
+WHERE kingdom = 'Plantae'
+  AND countryCode = 'TR'
+  AND hasCoordinate = TRUE
+  AND hasGeospatialIssues = FALSE
+  AND occurrenceStatus = 'DETECTED'
+  AND license IN ('CC0_1_0', 'CC_BY_4_0')
+  AND basisOfRecord IN ('HUMAN_OBSERVATION', 'MACHINE_OBSERVATION', 'OBSERVATION', 'OCCURRENCE', 'PRESERVED_SPECIMEN', 'MATERIAL_SAMPLE', 'MATERIAL_CITATION')
+GROUP BY genus, species, countryCode, datasetKey, license,
+  ROUND(decimalLatitude, 2), ROUND(decimalLongitude, 2)
+```
+
 ### `gbif-export/us.sql`
 
 Not submitted yet.
@@ -841,3 +869,26 @@ NMD2023 v2.2, Naturvårdsverket, a satellite estimate of 2021 to 2023, joined to
 | File | Bytes | Got on | Checksum | URL |
 |---|---|---|---|---|
 | `sverige-nmd2023-v2_2.zip` | 2187697131 | 2026-12-30 | `328f39365a4288069f84e8c8999cd438c0d5dc5d8c8f478f5de0e2435746ce1b` | <https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2023/Basskikt_v2_x/NMD2023_basskikt_v2_2.zip> |
+
+### Portugal: `portugal`
+
+Fonte: Direção-Geral do Território (DGT), Carta de Uso e Ocupação do Solo, COS2025v1-S2 (CC BY 4.0)  
+<https://dados.gov.pt/datasets/carta-de-uso-e-ocupacao-do-solo-cos-serie-2-2018v4-2025v1>
+
+| File | Bytes | Got on | Checksum | URL |
+|---|---|---|---|---|
+| `COS2025v1-S2-gpkg.zip` | 876190334 | 2027-01-01 | `ee2675f6eebc90c6ec8df37f6ddf3ddf1ed88d5e02afe9ea19fa7d25a4a9ebfa` | <https://geo2.dgterritorio.gov.pt/cos/S2/COS2025/COS2025v1-S2-gpkg.zip> |
+
+```sql
+SELECT cos25v1_n4_l, geom FROM cos2025v1 WHERE cos25v1_n4_c GLOB '5.1.*' OR cos25v1_n4_c GLOB '4.*'
+```
+
+### Iceland: `iceland`
+
+Land og skógur, Ræktað skóglendi and Náttúrulegt birkilendi á Íslandi (CC BY 4.0)  
+<https://gatt.natt.is/geonetwork/srv/api/records/%7BCA9E0748-7B39-4651-9B5F-157792F019D8%7D>
+
+| File | Bytes | Got on | Checksum | URL |
+|---|---|---|---|---|
+| `iceland-raektad_skoglendi.gpkg` | 73633792 | 2027-01-01 | `b7b24476136ce918117a57169c4ea2c6a6d2c0abec31ba7b6cf222fef84a722f` | <https://gis.is/geoserver/land_og_skogur/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=geopackage&typeNames=land_og_skogur:raektad_skoglendi> |
+| `iceland-natturulegt_birkilendi.gpkg` | 313765888 | 2027-01-01 | `c50556b165ad74547eec944345c3e7a860eb2819a6e027747165230cfd1eb376` | <https://gis.is/geoserver/land_og_skogur/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=geopackage&typeNames=land_og_skogur:natturulegt_birkilendi> |

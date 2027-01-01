@@ -551,6 +551,41 @@ def estimated(classes):
     return read, lambda name, row: [species for species in classes[row["class"] - 1][1:] if species]
 
 
+# Portugal: the woods, and the pastures and fields under trees (montado), among the classes of its map of land use. Its words name one species each, except
+# "eucalipto": nearly all of it is Eucalyptus globulus (florestas.pt, "As espécies florestais mais comuns"). "Azinheira" is the holm oak that GBIF calls
+# Quercus rotundifolia, as nine in ten of its records in Portugal do; Spain's map says Quercus ilex for it.
+PORTUGAL = {"sobreiro": "Quercus suber", "azinheira": "Quercus rotundifolia", "castanheiro": "Castanea sativa", "alfarrobeira": "Ceratonia siliqua",
+            "eucalipto": "Eucalyptus globulus", "pinheiro bravo": "Pinus pinaster", "pinheiro manso": "Pinus pinea"}
+
+
+def trees_portugal(name, row):
+    return [PORTUGAL[tree]] if (tree := name.partition(" de ")[2]) in PORTUGAL else []
+
+
+# Iceland: the letters of its catalogue "510 Skógrækt" (January 2023), which stand for genera, and the species that each means there, by the forest service's
+# own reports (FRA 2010, and the Forest Reference Level 2021-2025, pages on the "FMPs"). Birch is "predominantly" the native one. Most pine is Pinus contorta
+# and most larch "Siberian or Russian", one species for Kew: the others are few, but a plantation may be of them. Spruce may be of five, so it names none.
+ICELAND = {code: (name, trees) for code, name, *trees in (
+    ("B", "birki", "Betula pubescens"), ("E", "elri"), ("F", "fura", "Pinus contorta"), ("G", "greni"), ("L", "lerki", "Larix sibirica"),
+    ("R", "reynir", "Sorbus aucuparia"), ("V", "víðir"), ("Þi", "þinur"), ("Þö", "þöll"), ("Ö", "ösp", "Populus trichocarpa"),
+    ("A", "askur", "Fraxinus excelsior"), ("Á", "álmur", "Ulmus glabra"), ("D", "döglingsviður", "Pseudotsuga menziesii"), ("YT", "ýmsar tegundir"))}
+
+
+def planted_iceland(row):
+    """The letters of up to three main trees, in their order."""
+    return list(dict.fromkeys(code for n in "123" if (code := row[f"yfirtegund{n}"]) in ICELAND))
+
+
+def read_iceland(row):
+    if "grodurfelag_text" in row:   # the natural birch: woods, and scrub (birkikjarr) to leave out
+        return ("Birkiskógur", "") if row["grodurfelag_text"] == "Birkiskógur" else None
+    return "Ræktað skóglendi: " + (", ".join(ICELAND[code][0] for code in planted_iceland(row)) or "tegund óskráð"), ""
+
+
+def trees_iceland(name, row):
+    return ["Betula pubescens"] if name == "Birkiskógur" else [species for code in planted_iceland(row) for species in ICELAND[code][1]]
+
+
 # Germany, by the German Aerospace Center. Its authors say which species they mean (Wegler et al. 2025, table 1). Oak and birch are two species each. Larch they
 # take for Larix decidua, but Larix kaempferi is planted too and they do not tell them apart. Douglas fir names no tree on purpose: where official maps could be
 # compared, 5 to 10% of these areas were Douglas fir and most of the others spruce, and it covers twice the area that the national inventory has. Alder names none
@@ -717,4 +752,16 @@ SOURCES = dict(
         # Forest on firm ground is 111 to 117, on wetland 121 to 127; 118 and 128 are clear-cuts.
         3006, "", *estimated(SWEDEN), area="SE",
         raster=Raster({ground + n: n for ground in (110, 120) for n in range(1, 8)} | {23: 8, 43: 8}, "NMD2023bas_v2_2.tif")),
+    portugal=Source(
+        22, "Portugal", 2025, "Fonte: Direção-Geral do Território (DGT), Carta de Uso e Ocupação do Solo, COS2025v1-S2 (CC BY 4.0)",
+        "https://dados.gov.pt/datasets/carta-de-uso-e-ocupacao-do-solo-cos-serie-2-2018v4-2025v1",
+        [("https://geo2.dgterritorio.gov.pt/cos/S2/COS2025/COS2025v1-S2-gpkg.zip", "COS2025v1-S2-gpkg.zip")],
+        3763, "", lambda row: (row["cos25v1_n4_l"], ""), trees_portugal, area="PT",
+        query="SELECT cos25v1_n4_l, geom FROM cos2025v1 WHERE cos25v1_n4_c GLOB '5.1.*' OR cos25v1_n4_c GLOB '4.*'"),
+    iceland=Source(
+        23, "Iceland", 2026, "Land og skógur, Ræktað skóglendi and Náttúrulegt birkilendi á Íslandi (CC BY 4.0)",
+        "https://gatt.natt.is/geonetwork/srv/api/records/%7BCA9E0748-7B39-4651-9B5F-157792F019D8%7D",
+        [(f"https://gis.is/geoserver/land_og_skogur/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=geopackage&typeNames=land_og_skogur:{layer}",
+          f"iceland-{layer}.gpkg") for layer in ("raektad_skoglendi", "natturulegt_birkilendi")],
+        3057, "", read_iceland, trees_iceland, area="IS"),
 )
