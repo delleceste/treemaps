@@ -645,7 +645,7 @@ export const parks = [
     "city": "Schleiden",
     "country": "DE",
     "kind": "broadleaf",
-    "coordinates": [6.43, 50.61],
+    "coordinates": [6.439, 50.615],
     "description": "Esplora la faggeta del Kermeter lungo i sentieri del Wilder Weg. Confronta i faggi con le altre latifoglie del bosco.",
     "descriptionEn": "Explore Kermeter’s beech woodland along the Wilder Weg. Compare the beeches with other broadleaf trees in the wood.",
     "url": "https://www.nationalpark-eifel.de/en/experience-national-park/barrier-free-accessibility/fully-accessible-wild-kermeter/wild-kermeter/"
@@ -695,7 +695,7 @@ export const parks = [
     "city": "Baiersbronn",
     "country": "DE",
     "kind": "conifer",
-    "coordinates": [8.23, 48.51],
+    "coordinates": [8.223, 48.507],
     "description": "Lungo il Lotharpfad osserva come il bosco si ricostituisce dopo la tempesta del 1999. Confronta i giovani abeti rossi con le conifere adulte ai margini.",
     "descriptionEn": "Along the Lotharpfad, look at how the forest has grown back since the 1999 storm. Compare young spruces with the mature conifers around the edges.",
     "url": "https://www.nationalpark-schwarzwald.de/erleben/unterwegs-im-park/erlebnispfade/lotharpfad"
@@ -768,7 +768,7 @@ export const parks = [
     "coordinates": [-1.11, 42.99],
     "description": "Nella faggeta pirenaica cerca gli abeti bianchi tra i faggi. Anche d’inverno gli aghi degli abeti si distinguono dai rami spogli dei faggi.",
     "descriptionEn": "Look for silver fir among the Pyrenean beechwoods. In winter, the fir needles stand out against the bare beech branches.",
-    "url": "https://espaciosnaturales.navarra.es/documents/57648/134201/RoncesvallesIrati%2BDiagnosis.pdf/4a9235a4-599c-44a7-102d-7dca7a39dd13#page=14"
+    "url": "https://www.visitnavarra.es/es/-/que-ver-en-la-selva-de-irati-y-alrededores-lugares-imprescindibles"
   },
   {
     "name": "Sierra de Guadarrama – Montes de Valsaín",
