@@ -17,17 +17,29 @@ from .scatter import SAMPLE_SIDE, STEPS, Scatter, number
 
 EXTENT = 4096
 TILE_FORMAT = 3  # raise when the content of the tiles changes
-LEAF_FORMAT = 9  # the same for the leaf tiles
+LEAF_FORMAT = 10  # the same for the leaf tiles, and for the other contents of wide.sqlite
 GENUS_LEAF_FORMAT = 3   # the same for those of one genus alone, which are not in wide.sqlite
+PRECISE = 2000  # metres: all trees together are drawn and counted only from records placed no worse
 LEAVES_FROM = 10  # zoom, for the 1 km squares; from the larger ones of wide.sqlite:
 LEAVES_FROM_WIDE = 5
+DRAWN_TO = 12  # leaves of all trees are drawn beforehand up to this zoom; closer in, a tile holds few squares
 GENUS_LEAVES_FROM = 8   # further out they would hide the dots, which show where a genus grows
+# The place of a square from `mx` and `my`, which are in the index by place. The longitude is exact. The latitude is by a straight line, right to 0.002°
+# between 40 and 41.25, where the line through Turkey needs it.
+PLACE = dict(lon="round(mx * 360 - 180, 2)", lat="40.1 + (0.37821628 - my) * 273.3291")
 CELLS = 256  # points closer than 1/256 of a tile are drawn as one
 
 
 def mercator(lon, lat):
     """Web-mercator position as fractions 0..1 of the world, origin top-left."""
     return (lon + 180) / 360, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2
+
+
+def spot(west, south, east, north):
+    """SQL and its values for the squares of a box, to find them by the index (genus, mx, my). A hair wider, as both sides are rounded numbers."""
+    left, top = mercator(west, min(north, 89.9))
+    right, bottom = mercator(east, max(south, -89.9))
+    return " AND mx BETWEEN ? AND ? AND my BETWEEN ? AND ?", [left - 1e-9, right + 1e-9, top - 1e-9, bottom + 1e-9]
 
 
 def marks(n):
@@ -55,9 +67,18 @@ class Store:
         self.leaves_tile = lru_cache(maxsize=1000)(self._leaves_tile)
         self.scatter = Scatter(self._leaf_rows, lambda z: 1 if z >= LEAVES_FROM else STEPS[LEAVES_FROM - 1 - z])
         self.status_in = lru_cache(maxsize=50_000)(self._status_in)
-        self.resolve = lru_cache(maxsize=20_000)(self._resolve)
+        self.resolve = lru_cache(maxsize=40_000)(self._resolve)
         self.synonyms = lru_cache(maxsize=2_000)(self._synonyms)
         self.mostly_trees = lru_cache(maxsize=5000)(self._mostly_trees)
+        self.genera = lru_cache(maxsize=100)(self._genera)
+
+    def warm(self):
+        """Does what the first visitors would have to wait for. Takes some seconds."""
+        self.search_words
+        for name in self.wide_names.values() if self.wide_uri else ():
+            self.is_tree(name)
+        for area in ("EUROPE", "IT"):
+            self.genera(area)
 
     def rows(self, sql, args=()):
         if not hasattr(self.local, "db"):
@@ -72,7 +93,7 @@ class Store:
         row = self.rows("SELECT genus FROM species WHERE genus = ? LIMIT 1", (name.strip().capitalize(),))
         return row[0][0] if row else None
 
-    def genera(self, area):
+    def _genera(self, area):
         """Tree genera that WCVP lists in the area, native or introduced, largest first."""
         l3 = AREAS[area]["l3"]
         listed = f"AND id IN (SELECT species_id FROM range WHERE area IN ({marks(len(l3))}))" if l3 else ""
@@ -124,6 +145,7 @@ class Store:
 
     @cached_property
     def search_names(self):
+        """[(genus, name, ((key, its words), ...), common names, all keys in one text)] of every tree."""
         names = {}
         for genus, name, family, alias in self.rows(
             "SELECT s.genus, s.name, s.family, n.name FROM species s JOIN names n ON s.id = n.species_id WHERE s.is_tree"
@@ -136,8 +158,17 @@ class Store:
         for (genus, name), aliases in names.items():
             labels = common.get(name, (None,) * 5)
             keys = {self._search_key(alias) for alias in aliases.union(filter(None, labels))}
-            out.append((genus, name, tuple((key, tuple(key.split())) for key in keys if key), labels))
+            out.append((genus, name, tuple((key, tuple(key.split())) for key in keys if key), labels, "\n".join(keys)))
         return out
+
+    @cached_property
+    def search_words(self):
+        """{word: numbers of the entries of search_names that have it}"""
+        words = {}
+        for number, (_, _, keys, _, _) in enumerate(self.search_names):
+            for word in {word for _, parts in keys for word in parts}:
+                words.setdefault(word, []).append(number)
+        return words
 
     def search(self, query, lang):
         q = self._search_key(query)
@@ -162,12 +193,16 @@ class Store:
             return best
 
         hits = []
-        for genus, name, keys, common in self.search_names:
+        for genus, name, keys, common, text in self.search_names:
+            if not all(token in text for token in tokens):   # quick, and true of every match
+                continue
             score = rank(keys)
             if score < 5:
                 hits.append((score, name, genus, common[idx] or common[1]))
         if not hits and len(tokens[0]) >= 4:
-            for genus, name, keys, common in self.search_names:
+            near = {number for token in tokens if len(token) >= 4 for word, numbers in self.search_words.items()
+                    if abs(len(word) - len(token)) <= 1 and self._one_edit(token, word) for number in numbers}
+            for genus, name, keys, common, _ in (self.search_names[number] for number in sorted(near)):
                 extra_words = [len(words) - len(tokens) for _, words in keys if self._search_words(tokens, words, fuzzy=True)]
                 if extra_words:
                     hits.append((5 + min(extra_words), name, genus, common[idx] or common[1]))
@@ -263,32 +298,34 @@ class Store:
         return dict(key=rows[0][0], doi=rows[0][1], created=rows[0][2])
 
     @staticmethod
-    def _own_where(genus, area, bbox=None, lon="lon", lat="lat"):
+    def _own_where(genus, area, lon="lon", lat="lat"):
         sql, args = "genus = ?", [genus]
         if area == "EUROPE":
             sql += " AND " + inside(area, lon, lat)
         else:
             sql += " AND country = ?"
             args.append(area)
-        if bbox:
-            sql += " AND lon BETWEEN ? AND ? AND lat BETWEEN ? AND ?"
-            args += [bbox[0], bbox[2], bbox[1], bbox[3]]
         return sql, args
 
     def squares(self, genus, area, bbox=None):
         """{species: (squares, of which surveyed, sightings outside inventories)}. Records named only to genus are left out."""
-        where, args = self._own_where(genus, area, bbox)
-        rows = self.rows(f"SELECT species, count(*), sum(surveyed), sum(n) FROM own.squares WHERE {where} AND species != '' GROUP BY species", args)
+        if self.wide_uri and not bbox:
+            rows = self.rows("SELECT species, squares, surveyed, records FROM far.totals WHERE genus = ? AND area = ?", (genus, area))
+            return {r[0]: r[1:] for r in rows}
+        where, args = self._own_where(genus, area, **PLACE if bbox else {})
+        place, box = spot(*bbox) if bbox else ("", [])
+        rows = self.rows(f"SELECT species, count(*), sum(surveyed), sum(n) FROM own.squares WHERE {where}{place} AND species != '' GROUP BY species", (*args, *box))
         return {r[0]: r[1:] for r in rows}
 
     def squares_near(self, genus, lat, lon, km, region="EUROPE"):
         dlat = km / 111.0
         dlon = dlat / max(math.cos(math.radians(lat)), 0.05)
-        where, args = self._own_where(genus, region, (lon - dlon, lat - dlat, lon + dlon, lat + dlat))
+        where, args = self._own_where(genus, region)
+        place, box = spot(lon - dlon, lat - dlat, lon + dlon, lat + dlat)
         out = {}
         sql = f"""SELECT species, lon, lat, surveyed, n FROM own.squares
-                  WHERE {where} AND species != '' AND accuracy <= ?"""
-        for species, x, y, surveyed, n in self.rows(sql, (*args, max(km, 2) * 1000)):
+                  WHERE {where}{place} AND species != '' AND accuracy <= ?"""
+        for species, x, y, surveyed, n in self.rows(sql, (*args, *box, max(km, 2) * 1000)):
             if distance_km(lat, lon, y, x) <= km:
                 a, b, c = out.get(species, (0, 0, 0))
                 out[species] = (a + 1, b + surveyed, c + n)
@@ -346,27 +383,27 @@ class Store:
         step = next((n for n in steps if size <= 20000 * n * n), None)
         if not step:
             return None, [], None
-        cells, countries = {}, {}
         recorded = {} if coverage and step == 1 else None
-        bounds = west, south, east, north
-        rows = (self._precise_tree_rows(*bounds) if step == 1
-                else ((*row, False) for row in self._leaf_rows(step, *bounds, None, "EUROPE")))
-        for name, country, x, y, surveyed in rows:
-            if step == 1 and not (west <= x <= east and south <= y <= north):
-                continue
-            square = (x, y) if step == 1 else (number(x, step), number(y, step))
-            cells.setdefault(name, set()).add(square)
-            countries.setdefault(name, Counter())[country] += 1
-            if recorded is not None:
-                recorded[x, y] = bool(surveyed) or recorded.get((x, y), False)
-        names = sorted(cells, key=lambda name: (-len(cells[name]), name))
+        if step == 1:
+            cells, countries = {}, {}
+            for name, country, x, y, surveyed in self._precise_tree_rows(west, south, east, north):
+                if not (west <= x <= east and south <= y <= north):
+                    continue
+                cells.setdefault(name, set()).add((x, y))
+                countries.setdefault(name, Counter())[country] += 1
+                if recorded is not None:
+                    recorded[x, y] = bool(surveyed) or recorded.get((x, y), False)
+            squares = {name: len(where) for name, where in cells.items()}
+            country_of = {name: found.most_common(1)[0][0] for name, found in countries.items()}
+        else:
+            squares, country_of = self._wide_counts(step, west, south, east, north)
+        names = sorted(squares, key=lambda name: (-squares[name], name))
         common = self.common_names(names, lang) if names else {}
         species = []
         for name in names:
             accepted = self.resolve(name)
             species.append(dict(name=name, accepted_name=accepted[1] if accepted else None,
-                                common_name=common.get(name), squares=len(cells[name]),
-                                country=countries[name].most_common(1)[0][0]))
+                                common_name=common.get(name), squares=squares[name], country=country_of[name]))
         return step, species, None if recorded is None else [[x, y, survey] for (x, y), survey in recorded.items()]
 
     def trees_near(self, lat, lon, km):
@@ -419,6 +456,27 @@ class Store:
         """The first zoom with leaves."""
         return LEAVES_FROM if not self.wide_uri else GENUS_LEAVES_FROM if genus else LEAVES_FROM_WIDE
 
+    @cached_property
+    def wide_names(self):
+        """{number in wide.sqlite: species}"""
+        return dict(self.rows("SELECT id, species FROM far.names"))
+
+    def _wide_counts(self, step, west, south, east, north):
+        """({species: number of larger squares in the box with it}, {species: the country that has most of them}) of every tree.
+        Counted by the database, as there may be a million rows, and other requests can go on meanwhile."""
+        i0, i1, j0, j1 = number(west, step), number(east, step), number(south, step), number(north, step)
+        box = (step, *range(j0, j1 + 1), i0, i1)
+        where = f"step = ? AND j IN ({marks(j1 - j0 + 1)}) AND i BETWEEN ? AND ?"
+        squares, best = {}, {}
+        for name, country, n, first in self.rows(f"""SELECT name, country, count(*), min((j + 18000) * 36000 + i + 18000) FROM far.wide INDEXED BY wide_spot
+                                                     WHERE {where} AND sample / {SAMPLE_SIDE**2} <= {PRECISE} GROUP BY name, country""", box):
+            squares[name] = squares.get(name, 0) + n
+            best[name] = min(best.get(name, (1,)), (-n, first, country))
+        for name, again in self.rows(f"SELECT name, sum(more) FROM far.shared WHERE {where} GROUP BY name", box):
+            squares[name] -= again   # a square on a border counts once, not once for each country
+        names = {number: name for number in squares if self.is_tree(name := self.wide_names[number])}
+        return {name: squares[number] for number, name in names.items()}, {name: best[number][2] for number, name in names.items()}
+
     def _wide_rows(self, step, west, south, east, north, genus, area):
         """One recorded 1 km square per species, country and larger square (see wide.join_squares)."""
         i0, i1, j0, j1 = number(west, step), number(east, step), number(south, step), number(north, step)
@@ -428,7 +486,7 @@ class Store:
             where, more = ("country = ?", [area]) if area != "EUROPE" else (inside(area, lon, lat), [])
             found = self.rows(f"SELECT species, country, i, j, sample FROM far.names CROSS JOIN far.wide ON name = id WHERE genus = ? AND {rows} AND {where}", (genus, *args, *more))
         else:
-            found = self.rows(f"SELECT species, country, i, j, sample FROM far.wide CROSS JOIN far.names ON id = name WHERE {rows} AND sample / {SAMPLE_SIDE**2} <= 2000", args)
+            found = self.rows(f"SELECT species, country, i, j, sample FROM far.wide CROSS JOIN far.names ON id = name WHERE {rows} AND sample / {SAMPLE_SIDE**2} <= {PRECISE}", args)
         # Every step divides SAMPLE_SIDE, so the low digits give offsets within this step too.
         return [(name, country, (i * step + sample % step) / 100, (j * step + sample // SAMPLE_SIDE % step) / 100)
                 for name, country, i, j, sample in found if genus or self.is_tree(name)]
@@ -456,7 +514,7 @@ class Store:
     def _leaves_tile(self, z, x, y, genus=None, area="EUROPE", species=None):
         if z < self.leaves_from(genus):
             return b""
-        if z < LEAVES_FROM and not genus:
+        if z <= DRAWN_TO and not genus and self.wide_uri:
             return next((data for data, in self.rows("SELECT data FROM far.tiles WHERE z = ? AND x = ? AND y = ?", (z, x, y))), b"")
         return self.draw_leaves(z, x, y, genus, area, species)
 
@@ -472,8 +530,13 @@ class Store:
         """What our own copy and the checklist know of a species, and of its records in the 0.01° square around a point.
         None if neither has it."""
         genus = name.partition(" ")[0]
-        countries = self.rows(f"""SELECT country, count(*), sum(surveyed > 0), sum({inside('EUROPE')}) FROM own.squares
-                                  WHERE genus = ? AND species = ? GROUP BY country""", (genus, name))
+        if self.wide_uri:
+            totals = {area: counts for area, *counts in self.rows("SELECT area, squares, surveyed FROM far.totals WHERE genus = ? AND species = ?", (genus, name))}
+            europe = totals.pop("EUROPE", [0])[0]
+            countries = [(country, *counts) for country, counts in totals.items()]
+        else:
+            countries = self.rows("SELECT country, count(*), sum(surveyed) FROM own.squares WHERE genus = ? AND species = ? GROUP BY country", (genus, name))
+            europe = self.rows(f"SELECT count(*) FROM own.squares WHERE genus = ? AND species = ? AND {inside('EUROPE')}", (genus, name))[0][0]
         found = self.resolve(name)
         if not countries and not found:
             return None
@@ -485,7 +548,7 @@ class Store:
             name=name, genus=genus, accepted_name=about[0], family=about[1], lifeform=about[2],
             common_names={k: v for k, v in zip(("it", "en", "de", "fr", "es"), names[0]) if v} if names else {},
             here=dict(country=here[0][0], surveyed=any(r[1] for r in here), records=sum(r[2] for r in here)) if here else None,
-            europe=sum(r[3] for r in countries), countries={c: n for c, n, *_ in sorted(countries, key=lambda r: (-r[1], r[0]))}, squares=sum(r[1] for r in countries),
+            europe=europe, countries={c: n for c, n, *_ in sorted(countries, key=lambda r: (-r[1], r[0]))}, squares=sum(r[1] for r in countries),
             surveyed=sum(r[2] for r in countries), native_in=describe(self.native_in(found[0])) if found else [])
 
     def common_names(self, names, lang):
@@ -515,8 +578,7 @@ class Store:
         """Vector tile, layer `records`. Properties: `species`; `kind`: "survey", "sighting", or "both" where an
         inventory and other sightings agree; `total`: sightings at the point, rounded down to 1, 10, 100…"""
         n, pad = 2**z, 1 / 64
-        # `mx` and `my` are in the index. The latitude is by a straight line, right to 0.002° between 40 and 41.25, where the line through Turkey needs it.
-        where, args = self._own_where(genus, area, lon="mx * 360 - 180", lat="40.1 + (0.37821628 - my) * 273.3291")
+        where, args = self._own_where(genus, area, **PLACE)
         rows = self.rows(
             f"""SELECT species, CASE WHEN NOT surveyed THEN 'sighting' WHEN n > 0 THEN 'both' ELSE 'survey' END kind,
                        CAST((mx*{n}-{x}+1)*{CELLS} AS INT) cx, CAST((my*{n}-{y}+1)*{CELLS} AS INT) cy, sum(n)

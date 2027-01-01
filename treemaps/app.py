@@ -6,6 +6,7 @@ Run:  .venv/bin/uvicorn treemaps.app:app --port 8000      (API docs at /docs)
 import asyncio
 import base64
 import binascii
+import gzip
 import json
 import logging
 import os
@@ -17,8 +18,9 @@ import httpx
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.datastructures import Headers
 
 from . import gbif, similar
 from .traits import visual_traits
@@ -42,6 +44,8 @@ LOOK_AROUND = 20   # km: trees on record so near count as growing "here" when te
 # For everybody on the internet: limits requests, keeps no addresses, and shows only our own copy of the records, so that visitors do not load GBIF's service.
 PUBLIC = os.environ.get("TREEMAPS_PUBLIC", "") == "1"
 CONTACT = os.environ.get("TREEMAPS_CONTACT", "").strip()   # who runs the public server and how to reach them, for the privacy notice
+# How long browsers keep a map tile, {address has the version of the data: header}. With the version in it, an address should never change its content.
+KEPT = {False: "public, max-age=86400", True: "public, max-age=2592000, immutable"}
 ENOUGH_WOODS = 0.1   # or, without any records, until one tree is a main one in the woods of this part of the area
 
 Area = Annotated[str, Query(description="WORLD, EUROPE or an ISO country code, see /api/v1/areas")]
@@ -58,14 +62,16 @@ async def lifespan(app):
     app.state.store = Store(DATA / "trees.sqlite", DATA / "records.sqlite", DATA / "wide.sqlite")
     app.state.woods = Woods(DATA / "woods.sqlite")
     app.state.gbif = gbif.Gbif(DATA / "gbif-cache.sqlite")
+    warming = asyncio.create_task(asyncio.to_thread(app.state.store.warm))
     yield
     forgetting.cancel()
+    await warming
     await app.state.gbif.close()
 
 
 app = FastAPI(title="Treemaps API", version="0.1.0", lifespan=lifespan)
 app.add_middleware(Limit, on=lambda: PUBLIC)   # first, so inside the others: a refusal gets their headers too
-app.add_middleware(GZipMiddleware, minimum_size=1000)
+app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])
 
 
@@ -193,7 +199,11 @@ async def describe(request, rows, area, lang):
     """Add the common name and what the WCVP checklist says to each row."""
     store, client = request.app.state.store, request.app.state.gbif
 
+    ours = store.common_names([row["name"] for row in rows], lang) if store.records_uri else {}
+
     async def common(row):
+        if row["name"] in ours:
+            return ours[row["name"]]
         return await client.common_name(row["gbif_keys"][0], row["name"], lang) if row["gbif_keys"] else None
 
     for row, common_name in zip(rows, await asyncio.gather(*map(common, rows))):
@@ -331,7 +341,7 @@ async def species(
         checklist_note=AREAS[area].get("coarse"),
     )
     if export := store.export(genus, area):
-        squares = store.squares(genus, area, box)
+        squares = await asyncio.to_thread(store.squares, genus, area, box)   # not here, where every other request would wait for it
         rows, others = await own_rows(request, area, squares, limit, lang, include)
         tiles = f"/api/v1/records/{{z}}/{{x}}/{{y}}.mvt?genus={genus}&area={area}&v={store.version}"
         return add_woods(request.app.state.woods, answer | dict(
@@ -398,7 +408,7 @@ async def near(
     store, client = request.app.state.store, request.app.state.gbif
     genus, area = check_genus(store, genus), check_area(area)
     if store.export(genus, area):
-        rows, others = await own_rows(request, area, store.squares_near(genus, lat, lon, radius_km, AREAS[area]["region"]), 15, lang)
+        rows, others = await own_rows(request, area, await asyncio.to_thread(store.squares_near, genus, lat, lon, radius_km, AREAS[area]["region"]), 15, lang)
         return dict(genus=genus, lat=lat, lon=lon, radius_km=radius_km, source="own", species=rows, others=others)
     check_live(genus, area)
     key = await client.match(genus, "GENUS")
@@ -583,7 +593,7 @@ async def tree(
     store = request.app.state.store
     if not store.records_uri:
         raise HTTPException(503, "This needs our own copy of the records: see import_gbif in the README")
-    found = store.tree(name, lat, lon)
+    found = await asyncio.to_thread(store.tree, name, lat, lon)
     if not found:
         raise HTTPException(404, f"No records of {name!r}")
     if not found["common_names"]:
@@ -764,7 +774,7 @@ def tile(request, draw, z, x, y, genus, area):
     store = request.app.state.store
     data = getattr(store, draw)(check_genus(store, genus), check_area(area), z, x, y)
     return Response(data, 200 if data else 204, media_type="application/vnd.mapbox-vector-tile",
-                    headers={"Cache-Control": "public, max-age=86400"})
+                    headers={"Cache-Control": KEPT[bool(request.query_params.get("v"))]})
 
 
 @app.get("/api/v1/inventory/{z}/{x}/{y}.mvt")
@@ -797,16 +807,29 @@ def leaves_tile(request: Request, z: int, x: int, y: int, genus: str | None = No
         raise HTTPException(404, "There is no own copy of the records")
     genus = check_genus(store, genus) if genus else None
     data = store.leaves_tile(z, x, y, genus, check_area(area), species if genus else None)
-    return Response(data, 200 if data else 204, media_type="application/vnd.mapbox-vector-tile", headers={"Cache-Control": "public, max-age=86400"})
+    return Response(data, 200 if data else 204, media_type="application/vnd.mapbox-vector-tile", headers={"Cache-Control": KEPT[bool(request.query_params.get("v"))]})
 
 
 class WebFiles(StaticFiles):
-    """Makes browsers ask every time whether a file has changed. Otherwise they may run an old script on a new page."""
+    """Makes browsers ask every time whether a file has changed. Otherwise they may run an old script on a new page.
+    Compresses each file once: the library of the map has a megabyte."""
 
-    def file_response(self, *args, **kwargs):
-        response = super().file_response(*args, **kwargs)
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.compressed = {}   # path: (time of change and size, content)
+
+    def file_response(self, full_path, stat_result, scope, status_code=200):
+        response = super().file_response(full_path, stat_result, scope, status_code)
         response.headers["Cache-Control"] = "no-cache"
-        return response
+        asked = Headers(scope=scope)
+        if (not isinstance(response, FileResponse) or scope["method"] != "GET" or "range" in asked or stat_result.st_size < 1000
+                or "gzip" not in asked.get("accept-encoding", "") or Path(full_path).suffix not in (".html", ".js", ".mjs", ".css", ".json", ".svg")):
+            return response
+        state = stat_result.st_mtime_ns, stat_result.st_size
+        if self.compressed.get(full_path, (None,))[0] != state:
+            self.compressed[full_path] = state, gzip.compress(Path(full_path).read_bytes())
+        headers = {name: value for name, value in response.headers.items() if name != "content-length"}
+        return Response(self.compressed[full_path][1], status_code, headers | {"content-encoding": "gzip", "vary": "Accept-Encoding"})
 
 
 @app.get("/api/v1/forests")
@@ -843,7 +866,7 @@ def forest_tile(request: Request, z: int, x: int, y: int):
         raise HTTPException(404, "No such tile")
     data = woods.forest_tile(z, x, y)
     return Response(data, 200 if data else 204, media_type="application/vnd.mapbox-vector-tile",
-                    headers={"Cache-Control": "public, max-age=86400"})
+                    headers={"Cache-Control": KEPT[bool(request.query_params.get("v"))]})
 
 
 @app.get("/api/v1/woods/{z}/{x}/{y}.mvt")
@@ -854,7 +877,7 @@ def woods_tile(request: Request, z: int, x: int, y: int, species: str):
         raise HTTPException(404, "No such tile")
     data = woods.tile(species, z, x, y)
     return Response(data, 200 if data else 204, media_type="application/vnd.mapbox-vector-tile",
-                    headers={"Cache-Control": "public, max-age=86400"})
+                    headers={"Cache-Control": KEPT[bool(request.query_params.get("v"))]})
 
 
 app.mount("/", WebFiles(directory=WEB, html=True), name="web")

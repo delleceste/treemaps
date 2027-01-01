@@ -39,10 +39,10 @@ CREATE TABLE range(species_id INTEGER, area TEXT, introduced INTEGER);
 CREATE TABLE inventory(genus TEXT, species TEXT, country TEXT, lon REAL, lat REAL, mx REAL, my REAL);
 """
 INDEXES = """
-CREATE INDEX species_genus ON species(genus);
+CREATE INDEX species_genus ON species(genus, is_tree);
 CREATE INDEX names_name ON names(name);
-CREATE INDEX range_species ON range(species_id);
-CREATE INDEX range_area ON range(area);
+CREATE INDEX range_species ON range(species_id, area, introduced);
+CREATE INDEX range_area ON range(area, species_id);
 CREATE INDEX inventory_genus ON inventory(genus, mx, my, species, country, lon, lat);
 ANALYZE;
 """

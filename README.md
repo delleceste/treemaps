@@ -26,7 +26,7 @@ node --test tests/test_clues.mjs              # identification logic, Node.js 22
 ```
 
 The tree genera of Europe come from our own copy of the GBIF records (squares of about 1 km, no live requests); any other genus is read live.
-To load an export, then restart the service (about 4 minutes, 2 GB of memory and 4.4 GB on disk; needs twice that space while loading):
+To load an export, then restart the service (about 4 minutes for Europe and 9 more to prepare the leaves of all areas, 3 GB of memory, 4.4 GB on disk and 2 GB for `data/wide.sqlite`; needs twice that space while loading):
 
 ```sh
 .venv/bin/python -m treemaps.import_gbif 0026188-261214114630708
@@ -249,6 +249,7 @@ trees.example.org {
 ```
 
 Use one process: each would count visitors on its own. Do not let port 8000 be reached from outside.
+It uses several processors even so, as the database works beside the program. For some seconds after a start, the first searches are slow.
 
 ## API
 
@@ -350,7 +351,7 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
 
 ### Leaf icons
 
-- `web/leaves/` holds a detailed drawing of each shape, with a shaded half, small veins and fruits, fetched when a leaf is at least 80 real pixels large
+- `web/leaf-drawings.json` holds a detailed drawing of each shape, with a shaded half, small veins and fruits, fetched when a leaf is at least 80 real pixels large
   (`web/leafdetail.js` paints it). It is made from the same tools and by the same command as `web/leaves.json`.
 - `web/leaves.json` holds 236 leaf shapes as SVG paths, a shape for each of the 228 genera, and one for 260 species, which make up 96% of the
   squares in Italy and in Europe. `treemaps/leaves.py` says which tree has which shape, and `treemaps/leaf_shapes.py` draws them: change either, then
@@ -372,8 +373,8 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
 - Place names give way to leaves, but cities, and towns from zoom 9, are written over them.
 - "Trees here" has leaves from zoom 5, a scale of about 100 km, and one genus from zoom 8, as further out they would hide its dots. Before zoom 10 the
   density squares are larger, 2 km at zoom 9 and twice as wide with each step out. Each leaf still sits on a recorded 1 km square
-  for that species, chosen from the most precise records in the larger square. They are prepared in `data/wide.sqlite`:
-  importing an export does it, or run `python -m treemaps.wide` and restart the service. Without that file leaves start at zoom 10.
+  for that species, chosen from the most precise records in the larger square. They are prepared in `data/wide.sqlite`, which
+  has the leaves of all trees ready up to zoom 12, and the numbers of squares for the lists: importing an export does it, or run `python -m treemaps.wide` and restart the service. Without that file leaves start at zoom 10.
 - Density depends on where people looked, and in a square crowded with species all leaves shrink, so compare sizes only within a view, and only among leaves that have room.
 - A record says only which 1 km square a tree is in. A leaf stands somewhere in a square with the species, so **a leaf is not the position of a tree**.
 

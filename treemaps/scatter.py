@@ -77,13 +77,17 @@ class Scatter:
         cells, touched, step = {}, {}, self.step(z)
         half = step / 200
         world = TILE * 2**z
+        places = {}   # many species share a place
         for name, country, lon, lat in self.load(step, west - half, south - half, east + half, north + half, *what):
-            square = number(lon, step), number(lat, step)
-            x, y = pixels(lon, lat, z)
-            if not (0 <= x <= world and 0 <= y < world):
+            place = places.get((lon, lat))
+            if place is None:
+                x, y = pixels(lon, lat, z)
+                if x == world:  # +180° belongs to the last tile, whose right edge is exclusive.
+                    x = math.nextafter(world, 0)
+                place = places[lon, lat] = (number(lon, step), number(lat, step)), x, y
+            square, x, y = place
+            if not (0 <= x < world and 0 <= y < world):
                 continue
-            if x == world:  # +180° belongs to the last tile, whose right edge is exclusive.
-                x = math.nextafter(world, 0)
             if step > 1 or (what and what[0]):
                 # Only the cell containing the observation may claim its dot.
                 cx, cy = int(x // CELL), int(y // CELL)

@@ -630,10 +630,10 @@ def test_every_genus_has_a_leaf():
 
 
 def test_every_shape_has_a_detailed_drawing():
-    folder = leaves.OUT.with_suffix("")
-    assert {p.stem: p.read_text() for p in folder.glob("*.json")} == leaves.details()  # else run python -m treemaps.leaves
-    kinds = {kind for text in leaves.details().values() for kind, _ in json.loads(text)["layers"]}
-    drawn = set(re.findall(r"kind === '(\w+)'", (folder.parent / "leafdetail.js").read_text()))
+    details = json.loads(json.dumps(leaves.details()))
+    assert json.loads(leaves.DETAILS.read_text()) == details  # else run python -m treemaps.leaves
+    kinds = {kind for layers in details["shapes"].values() for kind, _ in layers}
+    drawn = set(re.findall(r"kind === '(\w+)'", leaves.OUT.with_name("leafdetail.js").read_text()))
     assert kinds == drawn
 
 
@@ -1266,7 +1266,7 @@ def test_each_map_can_be_loaded_alone(wooded, tmp_path):
         assert (result["woods"], result["repeated"], result["hectares"]) == (2, 1, 161)
         woods = service.app.state.woods = woods_store.Woods(path)
         assert woods.rows("SELECT source, count(*) FROM woods GROUP BY 1") == [(1, 2), (2, 1)]   # Friuli's wood is not counted twice
-        assert woods.rows("SELECT count(*) FROM shapes WHERE level = 13") == woods.rows("SELECT count(*) FROM boxes") == [(3,)]
+        assert woods.rows("SELECT count(*) FROM shapes WHERE id >> 32 = 13") == woods.rows("SELECT count(*) FROM boxes") == [(3,)]
     assert woods.of("Fagus sylvatica", "IT")[0] == 92 and [s["region"] for s in woods.of("Fagus sylvatica", "IT")[1]] == ["Friuli Venezia Giulia", "Veneto"]
     assert woods.at(43.005, 11.205)["region"] == "Veneto" and woods.at(43.005, 11.105)["region"] == "Friuli Venezia Giulia"
     assert woods.at(43.015, 11.015) is None and woods.at(43.005, 11.005)["species"] == ["Pinus nigra", "Quercus ilex"]

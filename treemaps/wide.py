@@ -1,27 +1,30 @@
-"""Prepares the leaves of the wider zooms, data/wide.sqlite, from the 1 km squares of data/records.sqlite.
+"""Prepares data/wide.sqlite from the 1 km squares of data/records.sqlite: what would take too long while somebody waits.
 
 Run:  python -m treemaps.wide     after a change to scatter.py or a new trees.sqlite, then restart the service; import_gbif does it by itself
 
 Each zoom further out has four times as many squares in a tile, so they are joined into larger ones: twice as wide, zoom by zoom, which keeps the
-work the same as at zoom 10. Leaves of one genus are then drawn when asked for. Those of all trees would take a second a tile, so they are drawn here.
+work the same as at zoom 10. Leaves of one genus are then drawn when asked for. Those of all trees would take up to a second a tile, so they are drawn here,
+up to zoom 12. `totals` has the squares of each species in each country and in Europe, and `shared` the larger squares that several countries share.
 """
 
 import sqlite3
 import time
 from collections import defaultdict
-from functools import partial
+from functools import lru_cache, partial
 from itertools import product
 from multiprocessing import Pool
 
 from .build_data import DATA
 from .scatter import SAMPLE_SIDE, STEPS, TILE, middle, pixels
-from .store import LEAF_FORMAT, LEAVES_FROM, LEAVES_FROM_WIDE, Store
+from .store import DRAWN_TO, LEAF_FORMAT, LEAVES_FROM, LEAVES_FROM_WIDE, PRECISE, Store, inside
 
 SCHEMA = f"""
 PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA cache_size=-512000; PRAGMA threads=8; PRAGMA user_version={LEAF_FORMAT};
 CREATE TABLE made_from(key TEXT, created TEXT);
 CREATE TABLE names(id INTEGER PRIMARY KEY, genus TEXT, species TEXT);
 CREATE TABLE wide(step INTEGER, name INTEGER, j INTEGER, i INTEGER, country TEXT, sample INTEGER, PRIMARY KEY(step, name, j, i, country)) WITHOUT ROWID;
+CREATE TABLE shared(step INTEGER, j INTEGER, i INTEGER, name INTEGER, more INTEGER, PRIMARY KEY(step, j, i, name)) WITHOUT ROWID;
+CREATE TABLE totals(genus TEXT, species TEXT, area TEXT, squares INTEGER, surveyed INTEGER, records INTEGER, PRIMARY KEY(genus, species, area)) WITHOUT ROWID;
 CREATE TABLE tiles(z INTEGER, x INTEGER, y INTEGER, data BLOB, PRIMARY KEY(z, x, y));
 """
 
@@ -43,6 +46,14 @@ def join_squares(db):
         db.execute("""INSERT INTO wide SELECT ?, name, (j + 36000) / 2 - 18000 AS j2, (i + 36000) / 2 - 18000 AS i2, country, min(sample)
                       FROM wide WHERE step = ? GROUP BY name, j2, i2, country""", (step, finer))
     db.execute("CREATE INDEX wide_spot ON wide(step, j, i, name, country, sample)")
+    db.execute(f"""INSERT INTO shared SELECT step, j, i, name, count(*) - 1 FROM wide INDEXED BY wide_spot
+                   WHERE sample / {SAMPLE_SIDE**2} <= {PRECISE} GROUP BY step, j, i, name HAVING count(*) > 1""")
+
+
+def count_species(db):
+    for area, where in ("country", "1"), ("'EUROPE'", inside("EUROPE")):
+        db.execute(f"""INSERT INTO totals SELECT genus, species, {area}, count(*), sum(surveyed), sum(n) FROM own.squares
+                       WHERE species != '' AND {where} GROUP BY 1, 2, 3""")
 
 
 def groups_of_tiles(db):
@@ -55,17 +66,31 @@ def groups_of_tiles(db):
             for a, b in product((-half, half), repeat=2):   # its corners may be in several tiles
                 x, y = (max(0, min(2**z - 1, int(p // TILE))) for p in pixels(lon + a, lat + b, z))
                 groups[z, x // 8, y // 8].add((z, x, y))
+    half = 0.005
+    spots = db.execute(f"SELECT DISTINCT lon, lat FROM own.squares WHERE species != '' AND accuracy <= {PRECISE}").fetchall()
+    for z in range(LEAVES_FROM, DRAWN_TO + 1):
+        last = 2**z - 1
+        column = {lon: {max(0, min(last, int(pixels(lon + a, 0, z)[0] // TILE))) for a in (-half, half)} for lon in {lon for lon, _ in spots}}
+        row = {lat: {max(0, min(last, int(pixels(0, lat + a, z)[1] // TILE))) for a in (-half, half)} for lat in {lat for _, lat in spots}}
+        for x, y in {(x, y) for lon, lat in spots for x in column[lon] for y in row[lat]}:
+            groups[z, x // 8, y // 8].add((z, x, y))
     return sorted((sorted(group) for group in groups.values()), key=len, reverse=True)
 
 
 def draw(paths, group):
-    store = Store(*paths)
+    store = open_store(paths)
     return [(*tile, data) for tile in group if (data := store.draw_leaves(*tile))]
+
+
+@lru_cache(maxsize=1)
+def open_store(paths):
+    return Store(*paths)
 
 
 def build(trees, records, path, run=map):
     """Write `path` anew. `run` does the drawing: map, or that of a pool."""
     new = path.with_suffix(".new")
+    open_store.cache_clear()
     new.unlink(missing_ok=True)
     db = sqlite3.connect(new)
     try:
@@ -75,10 +100,10 @@ def build(trees, records, path, run=map):
         db.execute("INSERT INTO names(genus, species) SELECT DISTINCT genus, species FROM own.squares WHERE species != ''")
         db.execute("CREATE UNIQUE INDEX names_both ON names(genus, species)")
         join_squares(db)
+        count_species(db)
         db.commit()
         done = [row for rows in run(partial(draw, (trees, records, new)), groups_of_tiles(db)) for row in rows]
         db.executemany("INSERT INTO tiles VALUES(?,?,?,?)", done)
-        db.execute("DROP INDEX wide_spot")   # served only the drawing
         db.commit()
         db.execute("DETACH own")
         db.executescript("VACUUM; ANALYZE;")

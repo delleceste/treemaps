@@ -105,3 +105,21 @@ def test_common_names_come_from_open_checklists_only(client):
     assert {row["licence"] for row in read()} <= {"CC0 1.0", "CC BY 4.0"} <= LICENCES.keys() and not OPEN & REFUSED
     assert "Checklist of Vermont Species" not in OPEN and NAMES["url"].endswith("treemaps/name_sources.csv")
     assert all(names and names.keys() <= {"it", "en", "de", "fr", "es"} for names in SPECIES_NAMES.values())
+
+
+def test_pages_are_compressed_once_and_follow_changes(tmp_path):
+    from starlette.applications import Starlette
+    from starlette.routing import Mount
+
+    (tmp_path / "a.js").write_text("let a = 1;" * 500)
+    web = service.WebFiles(directory=tmp_path)
+    with TestClient(Starlette(routes=[Mount("/", web)])) as page:
+        first = page.get("/a.js")
+        assert first.headers["content-encoding"] == "gzip" and first.text == "let a = 1;" * 500 and first.headers["cache-control"] == "no-cache"
+        assert "javascript" in first.headers["content-type"] and int(first.headers["content-length"]) < 200
+        assert page.get("/a.js", headers={"If-None-Match": first.headers["etag"]}).status_code == 304
+        plain = page.get("/a.js", headers={"Accept-Encoding": "identity"})
+        assert plain.text == first.text and "content-encoding" not in plain.headers
+        assert page.get("/a.js", headers={"Range": "bytes=0-4"}).text == "let a"
+        (tmp_path / "a.js").write_text("let b = 2;" * 600)
+        assert page.get("/a.js").text == "let b = 2;" * 600 and len(web.compressed) == 1

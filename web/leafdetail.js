@@ -1,15 +1,15 @@
-// The detailed leaves, for icons that are large on the screen: a darker half, small veins, twigs and fruits. The drawings are in leaves/<shape>.json,
-// made by treemaps/leaves.py. All are in shades of the one colour of the species.
+// The detailed leaves, for icons that are large on the screen: a darker half, small veins, twigs and fruits. The drawings are in leaf-drawings.json,
+// made by treemaps/leaves.py, and fetched when the first one is needed. All are in shades of the one colour of the species.
 
-const drawings = new Map();   // shape -> promise of its layers, or of null where they cannot be had
+let all = null;   // promise of the file, or of null where it cannot be had
+const drawings = new Map();   // shape -> its layers
 
-export function detailOf(shape) {
-  if (!drawings.has(shape)) {
-    drawings.set(shape, fetch(`leaves/${shape}.json`).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
-      if (!d) { drawings.delete(shape); return null; }   // perhaps there is a connection next time
-      return { box: d.box, layers: d.layers.map(([kind, path]) => [kind, new Path2D(path)]) };
-    }));
-  }
+export async function detailOf(shape) {
+  all ??= fetch('leaf-drawings.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  const file = await all;
+  if (!file) { all = null; return null; }   // perhaps there is a connection next time
+  if (!file.shapes[shape]) return null;
+  if (!drawings.has(shape)) drawings.set(shape, { box: file.box, layers: file.shapes[shape].map(([kind, path]) => [kind, new Path2D(path)]) });
   return drawings.get(shape);
 }
 

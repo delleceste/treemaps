@@ -1,6 +1,7 @@
 """Read-only queries on data/woods.sqlite (from import_woods): outlines of woods and their main trees, from the maps of some regions."""
 
 import math
+import re
 import sqlite3
 import threading
 from collections import Counter
@@ -19,7 +20,13 @@ FOREST_LEVELS = range(10, LEVELS[-1] + 1)
 WORLD = 1 << 26  # coordinates are whole numbers of 1/WORLD of the world's width, about 0.4 m in Italy
 FINEST = 14  # the level at which a tile has a grid line for each coordinate: 4096 of them in 1/2**14 of the world
 FORMAT = 2  # raise when the content of the tiles changes
-LAYOUT = 2  # raise when pack() changes; kept in the file as its user_version
+LAYOUT = 3  # raise when pack() or the tables change; kept in the file as its user_version
+
+
+def shape_id(level, wood):
+    """The key of an outline in `shapes`, also written so in SQL. One plain number: SQLite, when it looks for a key of two columns in a
+    table WITHOUT ROWID, reads whole outlines on the way."""
+    return level << 32 | wood
 
 
 def pack(shape, level):
@@ -47,16 +54,25 @@ def pack(shape, level):
     return bytes(out)
 
 
+NUMBER = re.compile(rb"[\x80-\xff]*[\x00-\x7f]")   # a number as pack() writes it
+
+
+class Numbers(dict):
+    """{bytes of a number: the number}. Most steps between points are short, so the same few come again and again."""
+
+    def __missing__(self, text):
+        n = sum((byte & 127) << 7 * i for i, byte in enumerate(text))
+        n = ~(n >> 1) if n & 1 else n >> 1
+        if len(self) < 100_000:
+            self[text] = n
+        return n
+
+
+NUMBERS = Numbers()
+
+
 def unpack(blob):
-    values, n, bits = [], 0, 0
-    for byte in blob:
-        if byte > 127:
-            n |= (byte & 127) << bits
-            bits += 7
-        else:
-            n |= byte << bits
-            values.append(~(n >> 1) if n & 1 else n >> 1)
-            n = bits = 0
+    values = list(map(NUMBERS.__getitem__, NUMBER.findall(blob)))
     shift, polygons = values[:2]
     counts, q = values[2:polygons + 2], polygons + 2
     sizes, q = values[q:q + sum(counts)], q + sum(counts)
@@ -88,10 +104,17 @@ def clip(ring, low, high):
     return ring
 
 
-def inside(shape, x, y):
-    """Whether a point is in a shape from unpack()."""
+def heights(shape):
+    """The rings of a shape from unpack(), each with its lowest and highest y, for inside()."""
+    return [(ring, min(y for _, y in ring), max(y for _, y in ring)) for polygon in shape for ring in polygon if ring]
+
+
+def inside(rings, x, y):
+    """Whether a point is in a shape, given by heights()."""
     found = False
-    for ring in (r for polygon in shape for r in polygon):   # a hole turns it back to outside
+    for ring, low, high in rings:   # a hole turns it back to outside
+        if not low <= y <= high:
+            continue
         for (x1, y1), (x2, y2) in zip(ring[-1:] + ring[:-1], ring):
             if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
                 found = not found
@@ -169,14 +192,14 @@ class Woods:
         """The regions of the area whose woods are mapped, of whatever trees, with the page of each map."""
         return sorted((dict(name=s["region"], url=s["url"]) for s in self.sources().values() if within(s["area"], area)), key=lambda r: r["name"])
 
-    def _at(self, lat, lon):
+    def _at(self, lat, lon, shapes):
+        """The number of the wood at a point, or None. `shapes` keeps the outlines read, for the next point: some have a hundred thousand corners."""
         x, y = (round(v * WORLD) for v in mercator(lon, max(-85, min(85, lat))))
-        for wood, kind, category, source, blob in self.rows(
-                """SELECT w.id, w.type, w.category, w.source, g.rings FROM boxes b JOIN woods w ON w.id = b.wood
-                   JOIN shapes g ON g.wood = b.wood AND g.level = ?
-                   WHERE b.x0 <= ? AND b.x1 >= ? AND b.y0 <= ? AND b.y1 >= ? ORDER BY b.wood""", (LEVELS[-1], x, x, y, y)):
-            if inside(unpack(blob), x, y):
-                return wood, kind, category, source
+        for wood, in self.rows("SELECT wood FROM boxes WHERE x0 <= ? AND x1 >= ? AND y0 <= ? AND y1 >= ? ORDER BY wood", (x, x, y, y)):
+            if wood not in shapes:
+                shapes[wood] = [heights(unpack(blob)) for blob, in self.rows("SELECT rings FROM shapes WHERE id = ?", (shape_id(LEVELS[-1], wood),))]
+            if any(inside(shape, x, y) for shape in shapes[wood]):
+                return wood
         return None
 
     def forest(self, wood):
@@ -189,15 +212,16 @@ class Woods:
         return found
 
     def forest_at(self, lat, lon):
-        row = self._at(lat, lon)
-        return self.forest(row[0]) if row else None
+        wood = self._at(lat, lon, {})
+        return None if wood is None else self.forest(wood)
 
     def at(self, lat, lon):
         """The wood a point is in, or None."""
-        row = self._at(lat, lon)
-        if row is None:
-            return None
-        wood, kind, category, source = row
+        wood = self._at(lat, lon, {})
+        return None if wood is None else self._about(wood)
+
+    def _about(self, wood):
+        kind, category, source = self.rows("SELECT type, category, source FROM woods WHERE id = ?", (wood,))[0]
         species = [s for s, in self.rows("SELECT species FROM trees WHERE wood = ? ORDER BY 1", (wood,))]
         s = self.sources()[source]
         return dict(type=kind, category=category, species=species, region=s["region"], credit=s["credit"], url=s["url"])
@@ -205,15 +229,18 @@ class Woods:
     def around(self, lat, lon, km):
         """What the woods within km of a point consist of: ({species: share of the area in woods that name it}, the same for genera, the sources
         of those woods). Asked at points of a grid, as outlines may be far larger than the area."""
-        steps, points, species, genera, sources = 6, 0, Counter(), Counter(), {}
+        steps, points, species, genera, sources, shapes, woods = 6, 0, Counter(), Counter(), {}, {}, {}
         for i in range(-steps, steps + 1):
             for j in range(-steps, steps + 1):
                 if math.hypot(i, j) > steps:
                     continue
                 points += 1
                 north, east = i * km / steps / 111, j * km / steps / 111 / max(math.cos(math.radians(lat)), 0.05)
-                wood = self.at(lat + north, lon + east)
-                if wood and wood["species"]:
+                found = self._at(lat + north, lon + east, shapes)
+                if found is None:
+                    continue
+                wood = woods[found] = woods.get(found) or self._about(found)
+                if wood["species"]:
                     species.update(wood["species"])
                     genera.update({name.split()[0] for name in wood["species"]})
                     sources[wood["region"]] = wood
@@ -233,7 +260,7 @@ class Woods:
         rows = self.rows(
             """SELECT w.type, g.rings, b.x0 >= ?1 AND b.x1 <= ?2 AND b.y0 >= ?3 AND b.y1 <= ?4
                FROM boxes b CROSS JOIN trees t ON t.species = ?6 AND t.wood = b.wood
-               CROSS JOIN shapes g ON g.level = ?5 AND g.wood = b.wood CROSS JOIN woods w ON w.id = b.wood
+               CROSS JOIN shapes g ON g.id = (?5 << 32 | b.wood) CROSS JOIN woods w ON w.id = b.wood
                WHERE b.x1 >= ?1 AND b.x0 <= ?2 AND b.y1 >= ?3 AND b.y0 <= ?4 ORDER BY w.type, w.id""",   # CROSS: first what is in the tile
             (left - pad, left + size + pad, top - pad, top + size + pad, z, species))
         return self._polygons(rows, z, left, top, scale, "woods", "type")
@@ -246,7 +273,7 @@ class Woods:
         left, top, scale, pad = x * size, y * size, EXTENT / size, size * MARGIN // EXTENT
         rows = self.rows(
             """SELECT b.wood, g.rings, b.x0 >= ?1 AND b.x1 <= ?2 AND b.y0 >= ?3 AND b.y1 <= ?4
-               FROM boxes b CROSS JOIN shapes g ON g.wood = b.wood AND g.level = ?5
+               FROM boxes b CROSS JOIN shapes g ON g.id = (?5 << 32 | b.wood)
                WHERE b.x1 >= ?1 AND b.x0 <= ?2 AND b.y1 >= ?3 AND b.y0 <= ?4 ORDER BY b.wood""",
             (left - pad, left + size + pad, top - pad, top + size + pad, z))
         return self._polygons(rows, z, left, top, scale, "forests", "wood")

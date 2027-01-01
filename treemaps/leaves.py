@@ -14,6 +14,7 @@ from pathlib import Path
 
 BOX, EDGE = 256, 8   # a grid fine enough for whole numbers
 OUT = Path(__file__).resolve().parent.parent / "web" / "leaves.json"
+DETAILS = OUT.with_name("leaf-drawings.json")
 
 # ---- which shape each genus has: that of its commonest species ----
 
@@ -325,22 +326,15 @@ def build():
 
 
 def details():
-    """{shape: the text of its file in web/leaves/}: each is fetched when it is first drawn large."""
+    """The detailed drawings, {"box": size, "shapes": {shape: its layers}}. All in one file, as a map shows a hundred shapes at once."""
     from .leaf_shapes import SHAPES
 
-    return {name: json.dumps(dict(box=FINE, layers=layers(*SHAPES[name])), separators=(",", ":")) + "\n" for name in sorted({*GENERA.values(), *SPECIES.values()})}
+    return dict(box=FINE, shapes={name: layers(*SHAPES[name]) for name in sorted({*GENERA.values(), *SPECIES.values()})})
 
 
 def main():
-    folder = OUT.with_suffix("")
-    folder.mkdir(exist_ok=True)
-    files = details()
-    for old in folder.glob("*.json"):
-        if old.stem not in files:
-            old.unlink()
-    for name, text in files.items():
-        (folder / f"{name}.json").write_text(text)
-    print(folder, f"{sum(map(len, files.values())) / 1000:.0f} kB in {len(files)} files")
+    DETAILS.write_text(json.dumps(details(), separators=(",", ":")) + "\n")
+    print(DETAILS, f"{DETAILS.stat().st_size / 1000:.0f} kB")
     data = build()
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(OUT, f"{OUT.stat().st_size / 1000:.0f} kB,", len(data["shapes"]), "shapes,", len(GENERA), "genera,", len(SPECIES), "species")

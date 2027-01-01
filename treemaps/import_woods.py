@@ -32,7 +32,7 @@ from pyproj import Transformer
 
 from . import raster_woods
 from .build_data import DATA, fetch
-from .woods import LAYOUT, LEVELS, STORED, WORLD, Woods, inside, layout, pack, unpack
+from .woods import LAYOUT, LEVELS, STORED, WORLD, Woods, heights, inside, layout, pack, shape_id, unpack
 from .woods_sources import SOURCES
 
 SCHEMA = f"""PRAGMA user_version = {LAYOUT};
@@ -40,7 +40,7 @@ CREATE TABLE sources(id INTEGER PRIMARY KEY, credit TEXT, url TEXT, area TEXT, r
 CREATE TABLE woods(id INTEGER PRIMARY KEY, source INTEGER, type TEXT, category TEXT, hectares REAL);
 CREATE TABLE trees(species TEXT, wood INTEGER, PRIMARY KEY(species, wood)) WITHOUT ROWID;
 CREATE INDEX trees_wood ON trees(wood);
-CREATE TABLE shapes(level INTEGER, wood INTEGER, rings BLOB, PRIMARY KEY(level, wood)) WITHOUT ROWID;
+CREATE TABLE shapes(id INTEGER PRIMARY KEY, rings BLOB);
 CREATE VIRTUAL TABLE boxes USING rtree_i32(wood, x0, x1, y0, y1);
 """
 # Tiles of whole regions, which would take seconds to draw. Made again at each import, as they join the sources.
@@ -450,7 +450,9 @@ def start(new, path, numbers):
     if path.exists():
         if {n for n, in db.execute("SELECT id FROM sources")} - numbers:
             for number in numbers:
-                for table in ("trees", "shapes", "boxes"):
+                for level in LEVELS:
+                    db.execute("DELETE FROM shapes WHERE id IN (SELECT ? << 32 | id FROM woods WHERE source = ?)", (level, number))
+                for table in ("trees", "boxes"):
                     db.execute(f"DELETE FROM {table} WHERE wood IN (SELECT id FROM woods WHERE source = ?)", (number,))
                 db.execute("DELETE FROM woods WHERE source = ?", (number,))
                 db.execute("DELETE FROM sources WHERE id = ?", (number,))
@@ -502,7 +504,7 @@ def add(db, source, areas, run):
         db.execute("INSERT INTO woods VALUES(?,?,?,?,?)", (wood, source.number, name, category, hectares))
         db.executemany("INSERT INTO trees VALUES(?,?)", [(s, wood) for s in species])
         db.execute("INSERT INTO boxes VALUES(?,?,?,?,?)", (wood, *box))
-        db.executemany("INSERT INTO shapes VALUES(?,?,?)", [(level, wood, blob) for level, blob in levels.items()])
+        db.executemany("INSERT INTO shapes VALUES(?,?)", [(shape_id(level, wood), blob) for level, blob in levels.items()])
         count["woods"] += 1
         count["hectares"] += hectares
         if species:
@@ -533,8 +535,8 @@ def neighbours(db, numbers):
 def covered(path, job):
     """The wood, if others cover half of it or more; else None."""
     wood, others = job
-    shape = "SELECT rings FROM shapes WHERE level = ? AND wood = ?"
-    mine, *rest = (unpack(reader(path).rows(shape, (LEVELS[-1], w))[0][0]) for w in (wood, *others))
+    shape = "SELECT rings FROM shapes WHERE id = ?"
+    mine, *rest = (heights(unpack(reader(path).rows(shape, (shape_id(LEVELS[-1], w),))[0][0])) for w in (wood, *others))
     (x0, x1, y0, y1), = reader(path).rows("SELECT x0, x1, y0, y1 FROM boxes WHERE wood = ?", (wood,))
     points = [(x0 + (x1 - x0) * (i + 0.5) / 12, y0 + (y1 - y0) * (j + 0.5) / 12) for i in range(12) for j in range(12)]
     points = [p for p in points if inside(mine, *p)]
@@ -575,7 +577,9 @@ def load(path, sources, run=map):
         twice = [w for w in list(run(partial(covered, new), neighbours(db, [source.number for source, _ in sources]))) if w]
         db.execute("CREATE TEMP TABLE twice(wood INTEGER PRIMARY KEY)")
         db.executemany("INSERT INTO twice VALUES(?)", [(w,) for w in twice])
-        for table, column in (("trees", "wood"), ("shapes", "wood"), ("boxes", "wood"), ("woods", "id")):
+        for level in LEVELS:
+            db.execute("DELETE FROM shapes WHERE id IN (SELECT ? << 32 | wood FROM twice)", (level,))
+        for table, column in (("trees", "wood"), ("boxes", "wood"), ("woods", "id")):
             db.execute(f"DELETE FROM {table} WHERE {column} IN (SELECT wood FROM twice)")
         print(len(twice), "woods left out, as another map has them", flush=True)
         db.execute("DROP TABLE IF EXISTS tiles")
