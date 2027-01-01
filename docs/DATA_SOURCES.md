@@ -35,6 +35,7 @@ In `data/gbif-exports/`, for `import_gbif`. GBIF deletes a download after some m
 |---|---|---|---|---|
 | `0026188-261214114630708.zip` | 311898013 | 2026-12-30 | `56afd4a006d33bcecffd94d79cb9b4b1e88621f5c815383da610f27f77f64d13` | <https://api.gbif.org/v1/occurrence/download/request/0026188-261214114630708.zip> |
 | `0026638-261214114630708.zip` | 14597379 | 2026-12-30 | `9dc50dad42aa074a234f9ba107ee8e01fdcd85e47ef2a151a377fe903e750660` | <https://api.gbif.org/v1/occurrence/download/request/0026638-261214114630708.zip> |
+| `0030038-261214114630708.zip` | 33867819 | 2027-01-01 | `ca448c8a560ed389ca57614923af436f34037c3567639a7c00239f996f4e4eba` | <https://api.gbif.org/v1/occurrence/download/request/0030038-261214114630708.zip> |
 
 ### `gbif-export/europe.sql`
 
@@ -208,7 +209,7 @@ GROUP BY genus, species, countryCode, datasetKey, license,
 
 ### `gbif-export/us.sql`
 
-Not submitted yet.
+Download key `0030038-261214114630708`, <https://doi.org/10.15468/dl.sp63r2>. GBIF keeps the file until 2027-07-01.
 
 ```sql
 SELECT

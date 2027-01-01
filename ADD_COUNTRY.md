@@ -96,13 +96,15 @@ kill $(cat data/service.pid)
 
 Strike out what is done. In this order:
 
-1. **The user submits** `docs/gbif-export/europe-more.sql`, `us.sql` and `tr.sql` at <https://www.gbif.org/occurrence/download/sql> and gives the keys. `ca.sql` and `ru.sql` are waiting too.
+1. **The user submits** `docs/gbif-export/europe-more.sql` and `tr.sql` (`us.sql` is done: key `0030038-261214114630708`; `0030036-261214114630708` is the same query sent twice) at <https://www.gbif.org/occurrence/download/sql> and gives the keys. `ca.sql` and `ru.sql` are waiting too.
 2. **Merge** the branch `similar-trees` into `main`, once the other work in the main folder is committed. Load nothing before: the importer on `main` does not know the
    genera that GBIF names differently.
 3. **Load Europe's second export**: `python -m treemaps.import_gbif KEY`. It brings the dwarf fan palm, the Leyland cypress, *Myrica faya* (11,968 records, for GBIF *Morella*), *Nothofagus alpina* and
    *N. obliqua* (1,236, *Lophozonia*), *Rhamnus fallax* (333, *Atadinus*) and a few *Malus* and *Echinopsis*. Check that *Myrica gale* still has its 47,000 squares.
 4. **Load China again**, from the file already in `data/gbif-exports/`: `python -m treemaps.import_gbif 0026638-261214114630708`. It brings back 28 species of trees, such as *Myrica rubra*.
-5. **Load the United States and Turkey.** Then look for piled specimens (step 1.5), put the key in `EXPORTS` in `treemaps/data_sources.py`, as for Europe's, and change the texts that say "read live".
+   China and the United States are already loaded in `data/records-next/records.sqlite`, a copy of the live records of 31 December 2026. If those have not changed, load Europe's second export into it
+   and move it over `data/records.sqlite` instead of steps 3 to 5, then run `python -m treemaps.wide`. The common names of the new species are only fetched by `import_gbif` itself.
+5. **Load the United States** (`python -m treemaps.import_gbif 0030038-261214114630708`) **and Turkey.** Then look for piled specimens (step 1.5), put the key in `EXPORTS` in `treemaps/data_sources.py`, as for Europe's, and change the texts that say "read live".
 6. **Put the new forest data in place**: Portugal and Iceland are loaded, with all the other maps, in `data/woods-next/full/woods.sqlite` (1 January 2027). If `data/woods.sqlite` has not changed since 31 December 2026,
    stop both services and move that file over it; else run `python -m treemaps.import_woods portugal iceland`. Then delete `data/woods-next/`. Until the merge the live app does not know Iceland as a country.
 7. Restart both services. Woods of the United States: Michigan first, after reading what its codes mean.
@@ -128,7 +130,7 @@ Strike out what is done. In this order:
 | Czechia | loaded | open map found and described, not loaded: **the user has to download 14 files, which needs an account**. See below |
 | Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec loaded, 1,460,242 woods. See below |
 | Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
-| United States | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/us.sql`; leaves done | looked at, nothing loaded. See below |
+| United States | 3.4 million records of 554 genera, key `0030038-261214114630708`, loaded in a copy and live after the merge; until then read live from GBIF. Three points that are no place left out (`NOWHERE`); leaves done | looked at, nothing loaded. See below |
 | Mexico | not added yet; one query, for the user to submit | looked at, nothing loaded. See below |
 | Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
 | Romania | loaded | loaded: 36,195 woods, in some protected areas only. See below |

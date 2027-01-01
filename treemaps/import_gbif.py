@@ -52,9 +52,13 @@ to_wgs84 = Transformer.from_crs(3035, 4326, always_xy=True)
 
 # Middles of a country, where records known only to be "in China" were put: thousands of species on one spot, and next to none around it.
 # In China the first is a checklist of mountains 1,000 km away, the others are museum and laboratory specimens. In Russia they are museum specimens
-# labelled "Russian Federation", "Siberia" or nothing, on round or central points of Siberia.
+# labelled "Russian Federation", "Siberia" or nothing, on round or central points of Siberia. In the United States they are 4,300 specimens of a botanic
+# garden in Florida, tropical palms among them, put in Minnesota; sequences from GenBank, with seaweeds, put in Kansas; and 5,000 specimens from all over Florida.
 NOWHERE = {("CN", 35.86, 104.2), ("CN", 38.07, 104.69), ("CN", 36.52, 103.89), ("CN", 35.0, 105.0),
-           ("RU", 61.95, 96.58), ("RU", 61.52, 105.32), ("RU", 60.0, 100.0)}
+           ("RU", 61.95, 96.58), ("RU", 61.52, 105.32), ("RU", 60.0, 100.0),
+           ("US", 44.73, -93.18), ("US", 38.82, -96.33), ("US", 28.0, -82.0)}
+# Datasets of no standing trees: DNA in the sea water of Monterey Bay, with 19,000 records of Platycladus.
+NO_TREES = {"e0b59ee7-19ae-4eb0-9217-33317fb50d47"}
 
 
 # Trees that are in the records under two names. Kew has them as one species; the second is the name that GBIF uses for most of its records.
@@ -81,6 +85,7 @@ def usable(row):
         and row.get("basisofrecord", BASIS[0]) in BASIS
         and row.get("occurrencestatus", "DETECTED") in ("DETECTED", "PRESENT")
         and row.get("hasgeospatialissues", "false") == "false"
+        and row.get("datasetkey") not in NO_TREES
         and bool(row.get("eeacellcode") or (row.get("lat") and row.get("lon") and (row["countrycode"], float(row["lat"]), float(row["lon"])) not in NOWHERE))
     )
 

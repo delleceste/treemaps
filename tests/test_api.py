@@ -1457,6 +1457,12 @@ def test_slovakia_joins_the_storeys_of_each_stand(tmp_path):
     assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) and "\n" not in slovak for name, slovak in woods_sources.SLOVAKIA.values())
 
 
+def test_records_that_mark_no_place_or_no_tree_are_left_out():
+    row = dict(genus="Platycladus", species="Platycladus orientalis", countrycode="US", datasetkey="d1", lat="36.8", lon="-121.85", license="CC0_1_0", records="1")
+    assert import_gbif.usable(row) and not import_gbif.usable(row | dict(datasetkey="e0b59ee7-19ae-4eb0-9217-33317fb50d47"))   # DNA in sea water
+    assert not import_gbif.usable(row | dict(lat="28.0", lon="-82.0")) and import_gbif.usable(row | dict(lat="28.0", lon="-82.01"))   # "Florida"
+
+
 def test_portugal_names_the_tree_of_a_class_and_no_groups():
     portugal = woods_sources.SOURCES["portugal"]
     trees = lambda name: portugal.trees(*[portugal.read(dict(cos25v1_n4_l=name))[0], {}])
