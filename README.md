@@ -22,7 +22,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m treemaps.build_data        # downloads 120 MB, builds data/trees.sqlite (130 MB)
 .venv/bin/uvicorn treemaps.app:app --port 8000 # http://localhost:8000
 .venv/bin/python -m pytest -q
-node --test tests/test_clues.mjs              # identification logic, Node.js 22.7+
+node --test tests/*.mjs                       # identification logic and copies of observations, Node.js 22.7+
 ```
 
 The tree genera of Europe come from our own copy of the GBIF records (squares of about 1 km, no live requests); any other genus is read live.
@@ -110,13 +110,14 @@ or save the species on this device to find it under **Saved**.
 
 ## Identify a tree without knowing its genus
 
-Open **Nearby → Identify by sight** (**In zona → Riconosci a vista** in Italian) after choosing a place.
+Open **Identify → By sight** (**Identifica → A vista** in Italian) and say where the tree is. From **Nearby**,
+**Filters and tools → Identify by sight** starts from the place shown there.
 Pick the illustrated traits you can see, in any order. For example, try a simple leaf, opposite leaves on
 the twig, five pointed lobes and winged fruit. Tap a choice again to remove it. Skip uncertain clues.
 
 The list ranks trees by the number of matching traits, preserving the local ranking for ties. Species with
 missing information remain visible. **Show conflicts** brings back trees whose typical traits differ from
-your choices. **Details** opens the species profile with photos when online. The same illustrated controls
+your choices. **Photos and details** opens the species profile, and **Record observation** keeps the tree with its place. The same illustrated controls
 work in newly downloaded offline guides, with no network or photo upload required.
 
 These traits describe typical specimens and coverage varies. The [trait rules](treemaps/traits.py) use
@@ -153,7 +154,7 @@ and no botanist has checked them yet.
 
 ## Plan a walk and record a sighting
 
-In **Nearby → Plan a walk**, choose **Draw**, tap points on the map and select **Find trees**.
+In **Nearby → Filters and tools → Plan a walk**, choose **Draw**, tap points on the map and select **Find trees**.
 Alternatively, **Import GPX** accepts a single track segment or route. Only longitude and latitude
 are sent to the Treemaps server for the search. If every point has an elevation, the profile shows
 metres against kilometres. Tap the profile or a section heading to highlight that stretch and its
@@ -170,8 +171,14 @@ see its grid cell outlined on the map. Distances are measured to cell centres an
 within the recorded area.
 
 Use **Record observation** in a profile or **Saved → Add observation** to keep a dated note. Adding the map centre
-is optional. You can edit or remove your entries under **Saved**. These entries are stored in the browser on this
-device and are separate from the public occurrence data. Clearing site data removes them.
+or your own position is optional, and so are up to five photos, made smaller and without their hidden information.
+You can edit or remove your entries under **Saved**. They are stored in the browser on this device and are separate
+from the public occurrence data. Clearing site data removes them, so **Save a copy** now and then: **Load a copy** adds
+what is missing, here or on another device, photos included. **Save as a table** writes a CSV file for a spreadsheet.
+
+**Share on iNaturalist** under an observation explains how to give it to others: Treemaps sends nothing, it opens the
+site and lets you take along the photos and the text. Observations confirmed there under CC BY or CC0 reach GBIF, and
+this map when its copy of the records is next loaded.
 
 ## Search and discover trees
 
@@ -185,10 +192,10 @@ native status, or trees identified as main species in mapped woods.
 
 The list shows recorded squares and the estimated share of the search area where mapped woods name the species as a
 main tree. Open a species' map by selecting its name, or choose **Details** for its field guide entry.
-Use **Download offline guide** to save those results, leaf illustrations, and sources as one HTML file.
+The view, the filters and the other tools are under **Filters and tools**. Use **Download offline guide** there to save those results, leaf illustrations, and sources as one HTML file.
 The download also includes side-by-side comparisons for documented pairs in the local list.
 Open the file in a browser to read and search the guide without a connection.
-The primary controls use Italian when the browser prefers Italian.
+The page is in Italian when the browser prefers Italian, in English otherwise. Forest types, and the terms of the data sources, stay in the language of the source.
 
 ## Explore forests
 
@@ -202,7 +209,7 @@ without naming any species. On a server without woodland maps, install the desir
 
 ## Identify a tree from photos
 
-Open **Identify** and take or upload up to five photos of the same tree. On phones the browser asks for the native camera
+Open **Identify → From photos** and take or upload up to five photos of the same tree. On phones the browser asks for the native camera
 with the rear lens preferred. The browser and operating system decide which camera or picker opens. Desktop webcam capture
 needs HTTPS or localhost. Try combining a leaf close-up with bark, flowers or fruit.
 
@@ -216,10 +223,12 @@ Compare with nearby records using the device's current location or a point you c
 Pl@ntNet receives the photos and language preference. Each suggestion keeps its photo score and shows any geographic
 evidence available, including recorded squares, mapped woodland share, and whether the selected stand names the species.
 You can sort by photo score or nearby evidence. Photo identification also works when nearby records or location
-permission are unavailable.
+permission are unavailable. **Record observation** keeps a suggestion with the photos and the place, and
+**Record without identifying** keeps the photos alone.
 
-Create a [Pl@ntNet API key](https://my.plantnet.org/) and set `PLANTNET_API_KEY` in the server environment before starting
-Uvicorn. Keep the key out of source control and browser code. Without a key, capture and preview still work.
+Create a [Pl@ntNet API key](https://my.plantnet.org/) and write it in the file `data/plantnet.key`, which git ignores: it works at once,
+without a restart. Or set `PLANTNET_API_KEY` in the server environment before starting Uvicorn. Keep the key out of source control and
+browser code. Without a key the page says so beforehand, and photos can still be taken and kept with an observation.
 The [free plan](https://my.plantnet.org/pricing) allows commercial use up to 500 identifications per day across the account.
 Higher commercial volumes require a [paid agreement](https://my.plantnet.org/terms_of_use).
 

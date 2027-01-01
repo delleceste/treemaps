@@ -1,9 +1,15 @@
 import { api } from './api.js';
+import { shrink, toText } from './photos.js';
+import { visualKey, matchTraits } from './visual-key.js';
 
-export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, whereAmI, mapCentre, openCandidate, openDetails }) {
+const UNSURE = 0.3;   // a photo score below this is more of a guess
+const FIRST = 12;     // trees shown at first by sight
+
+// `place`: the trees that Nearby shows now, if any. `record`: opens a new observation of a tree, with photos and its place.
+export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, whereAmI, mapCentre, openCandidate, openDetails, place, record }) {
   const photoDialog = $('photo'), photoVideo = $('photo-video');
   const photoFiles = [];
-  let cameraRequest = 0, photoRevision = 0, photoPoint = null;
+  let cameraRequest = 0, photoRevision = 0, photoPoint = null, canSend = true, bySight = false;
 
   function stopCamera() {
     cameraRequest++;
@@ -15,8 +21,9 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
 
   function resetPhotoResults() {
     photoRevision++;
-    $('photo-send').hidden = !photoFiles.length;
+    $('photo-send').hidden = !photoFiles.length || !canSend;
     $('photo-send').disabled = false;
+    $('photo-record').hidden = !photoFiles.length;
     $('photo-clear').disabled = !photoFiles.length;
     $('photo-results').replaceChildren();
     $('photo-status').textContent = '';
@@ -36,7 +43,7 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
 
   function addPhotos(files) {
     const slots = 5 - photoFiles.length;
-    photoFiles.push(...files.slice(0, slots).map(file => ({ url: URL.createObjectURL(file) })));
+    photoFiles.push(...files.slice(0, slots).map(file => ({ file, url: URL.createObjectURL(file) })));
     renderPhotos();
     resetPhotoResults();
     if (files.length > slots) $('photo-status').textContent = tr('You can add up to five photos.');
@@ -45,11 +52,126 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
   function syncPhotoPoint() {
     $('photo-map-point').hidden = $('photo-position').value !== 'map';
     $('photo-coordinates').textContent = !$('photo-map-point').hidden && photoPoint
-      ? photoPoint.slice().reverse().join(', ') : '';
+      ? photoPoint.slice().reverse().map(n => n.toFixed(4)).join(', ') : '';
     resetPhotoResults();
+    if (bySight) loadSight();
   }
 
-  $('photo-open').onclick = () => photoDialog.showModal();
+  // [lon, lat] of the tree as far as the person said, or null. "Nearby" is a place they looked at, not where a tree stands.
+  async function treePoint() {
+    const position = $('photo-position').value;
+    return position === 'map' ? photoPoint : position === 'current' ? whereAmI() : null;
+  }
+
+  // The trees on record around the chosen place, or null without one.
+  async function treesAround() {
+    if ($('photo-position').value === 'nearby') return place();
+    const at = await treePoint();
+    if (!at) return null;
+    const [lon, lat] = at;
+    return Object.assign(await api('trees?' + new URLSearchParams({ lat: lat.toFixed(3), lon: lon.toFixed(3), lang })), { at });
+  }
+
+  function setWay(sight) {
+    bySight = sight;
+    if (sight) stopCamera();
+    $('identify-photo').ariaPressed = String(!sight);
+    $('identify-sight').ariaPressed = String(sight);
+    $('photo-part').hidden = $('photo-answer').hidden = $('photo-clear').hidden = sight;
+    $('sight-part').hidden = !sight;
+    const none = $('photo-position').querySelector('[value=none]');
+    none.hidden = none.disabled = sight;   // what grows around is what this way starts from
+    if (sight && $('photo-position').value === 'none') {
+      $('photo-position').value = 'current';
+      syncPhotoPoint();
+    } else if (sight) loadSight();
+  }
+  $('identify-photo').onclick = () => setWay(false);
+  $('identify-sight').onclick = () => setWay(true);
+
+  // `fresh`: start from the place that Nearby shows, whatever was chosen before.
+  function open({ sight, fresh } = {}) {
+    const nearby = $('photo-position').querySelector('[value=nearby]'), known = Boolean(place()?.species.length);
+    nearby.hidden = nearby.disabled = !known;
+    if (fresh && known) $('photo-position').value = 'nearby';
+    else if ($('photo-position').value === 'nearby' && !known) $('photo-position').value = 'current';
+    $('photo-map-point').hidden = $('photo-position').value !== 'map';
+    photoDialog.showModal();
+    setWay(sight ?? bySight);
+    api('health').then(({ identify }) => {
+      if (canSend === (identify !== false)) return;
+      canSend = !canSend;
+      $('photo-unavailable').hidden = canSend;
+      $('photo-sharing').hidden = !canSend;
+      if (!$('photo-results').hasChildNodes()) resetPhotoResults();
+    }, () => {});   // without an answer, sending will say what is wrong
+  }
+
+  // ---- by sight ----
+
+  let sightRequest = 0, sightTrees = null, sightShown = '', sightCount = FIRST;
+  const rankBySight = visualKey($('visual-key'), lang, () => { sightCount = FIRST; renderSight(); }, matchTraits);
+  $('visual-key').querySelector('details').open = true;
+
+  async function loadSight() {
+    const mine = ++sightRequest, position = $('photo-position').value, wanted = `${position} ${position === 'map' ? photoPoint : ''}`;
+    if (sightTrees && wanted === sightShown && position !== 'nearby') return;
+    sightTrees = null;
+    sightShown = wanted;
+    renderSight();
+    $('sight-status').textContent = position === 'map' && !photoPoint ? tr('Choose the tree’s location on the map first.') : tr('Looking for trees…');
+    if (position === 'map' && !photoPoint) return;
+    try {
+      const found = await treesAround();
+      if (mine !== sightRequest) return;
+      sightTrees = found;
+      $('sight-status').textContent = !found?.species.length ? tr('No trees are on record here. Try a larger distance or another area.')
+        : `${fmt.format(found.species.length)} ${tr('tree species')} · ${fmt.format(found.radius_km)} km`;
+    } catch (error) {
+      if (mine !== sightRequest) return;
+      sightShown = '';
+      $('sight-status').replaceChildren(`${error.message} `, tr('Or choose a point on the map.'), ...(error.link ? [' ', error.link] : []));
+    }
+    renderSight();
+  }
+
+  function renderSight() {
+    const all = sightTrees?.species ?? [], { rows, active, explanations } = rankBySight(all), shown = active ? rows.slice(0, sightCount) : [];
+    $('visual-key').hidden = !all.length;
+    $('sight-more').hidden = !active || rows.length <= shown.length;
+    $('sight-results').replaceChildren(...shown.map(s => {
+      const name = s.accepted_name ?? s.name, nearby = sightTrees;
+      return el('li', {}, leafIcon(s.name), el('div', {}, el('strong', { textContent: s.common_name || s.name }), s.common_name ? el('em', { textContent: s.name }) : null,
+        el('small', { className: 'visual-reason', textContent: explanations.get(s) }),
+        el('div', { className: 'photo-choices' },
+          el('button', { type: 'button', textContent: tr('Photos and details'), ariaLabel: `${tr('Photos and details')}: ${s.name}`, onclick: () => {
+            photoDialog.close();
+            openDetails(name, nearby, () => open({ sight: true }));
+          } }),
+          el('button', { type: 'button', textContent: tr('Record observation'), ariaLabel: `${tr('Record observation')}: ${s.name}`,
+            onclick: () => recordTree({ name, common_name: s.common_name }, nearby.at) }))));
+    }));
+  }
+  $('sight-more').onclick = () => { sightCount += 3 * FIRST; renderSight(); };
+
+  // ---- recording ----
+
+  async function recordTree(tree, at, files = []) {
+    const photos = [];
+    for (const file of files) try { photos.push(await shrink(file)); } catch { /* a picture that this browser cannot open */ }
+    photoDialog.close();
+    record({ ...tree, photos, location: at ? { lon: Number(at[0].toFixed(5)), lat: Number(at[1].toFixed(5)) } : null });
+  }
+  $('photo-record').onclick = async () => {
+    $('photo-record').disabled = true;
+    const at = await treePoint().catch(() => null);
+    await recordTree({ name: tr('Unknown tree') }, at, photoFiles.map(p => p.file));
+    $('photo-record').disabled = false;
+  };
+
+  // ---- photos ----
+
+  $('photo-open').onclick = () => open();
   photoDialog.onclose = stopCamera;
   $('photo-clear').onclick = () => {
     stopCamera();
@@ -73,7 +195,7 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
   };
   $('photo-use-center').onclick = () => {
     const { lng, lat } = mapCentre();
-    photoPoint = [lng.toFixed(3), lat.toFixed(3)];
+    photoPoint = [lng, lat];
     syncPhotoPoint();
     $('photo-point-cancel').click();
   };
@@ -121,34 +243,11 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
     };
   }
 
-  async function encodePhoto(url) {
-    const img = el('img', { src: url });
-    await img.decode().catch(() => { throw Error(tr('A photo could not be opened. Remove it and try a JPEG or PNG.')); });
-    const scale = Math.min(1, 1500 / Math.max(img.naturalWidth, img.naturalHeight));
-    const canvas = el('canvas', {
-      width: Math.max(1, Math.round(img.naturalWidth * scale)),
-      height: Math.max(1, Math.round(img.naturalHeight * scale)),
-    });
-    const context = canvas.getContext('2d');
-    context.fillStyle = '#fff';
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(img, 0, 0, canvas.width, canvas.height);
-    return canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+  async function encodePhoto(file) {
+    return toText(await shrink(file).catch(() => { throw Error(tr('A photo could not be opened. Remove it and try a JPEG or PNG.')); }));
   }
 
-  async function nearbyPhotoTrees(position, revision) {
-    if (position === 'none') return null;
-    try {
-      const [lon, lat] = position === 'map' ? photoPoint : await whereAmI();
-      if (revision !== photoRevision) return null;
-      const query = new URLSearchParams({ lat: Number(lat).toFixed(3), lon: Number(lon).toFixed(3), lang });
-      return await api('trees?' + query).catch(() => ({ lon: Number(lon), lat: Number(lat), species: [] }));
-    } catch {
-      return null;
-    }
-  }
-
-  function showMatches(matches, nearby) {
+  function showMatches(matches, nearby, at) {
     const results = $('photo-results');
     const choices = matches.map(match => {
       const local = nearby?.species.find(tree => tree.name === match.name || tree.accepted_name === match.name);
@@ -177,16 +276,21 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
         } }, leafIcon(name), el('em', { textContent: name }), common_names[0],
         el('span', { textContent: `${tr('Photo score')} ${percent.format(score)}` })),
         evidence.length ? el('ul', { className: 'photo-evidence' }, ...evidence.map(text => el('li', { textContent: text }))) : null,
-        el('button', { type: 'button', className: 'photo-species-details', textContent: tr('Species details'),
-          ariaLabel: tr('Species details') + ' · ' + name, onclick: () => {
+        el('div', { className: 'photo-choices' }, el('button', { type: 'button', className: 'photo-species-details', textContent: tr('Photos and details'),
+          ariaLabel: tr('Photos and details') + ' · ' + name, onclick: () => {
             photoDialog.close();
-            openDetails(local?.accepted_name ?? name, nearby, () => photoDialog.showModal());
-          } }));
+            openDetails(local?.accepted_name ?? name, nearby, () => open({ sight: false }));
+          } }),
+        el('button', { type: 'button', className: 'photo-species-details', textContent: tr('Record observation'),
+          ariaLabel: tr('Record observation') + ' · ' + name,
+          onclick: () => recordTree({ name: local?.accepted_name ?? name, common_name: local?.common_name ?? common_names[0] }, at, photoFiles.map(p => p.file)) })));
       }));
     }
     sort.onchange = render;
     render();
-    results.replaceChildren(nearby?.species.length ? el('label', {}, tr('Sort suggestions'), ' ', sort) : null, rows);
+    const unsure = matches.length && matches[0].score < UNSURE
+      ? el('p', { className: 'unsure', textContent: tr('No clear match. Compare the photos and details, or add a close-up of another part of the tree.') }) : '';
+    results.replaceChildren(unsure, nearby?.species.length ? el('label', {}, tr('Sort suggestions'), ' ', sort) : '', rows);
   }
 
   $('photo-send').onclick = async () => {
@@ -201,15 +305,15 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
     status.textContent = tr('Identifying…');
     try {
       const photos = [];
-      for (const { url } of [...photoFiles]) {
-        photos.push(await encodePhoto(url));
+      for (const { file } of [...photoFiles]) {
+        photos.push(await encodePhoto(file));
         if (revision !== photoRevision) return;
       }
       const [matches, nearby] = await Promise.all([
         api('identify?lang=' + lang, {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(photos),
         }),
-        nearbyPhotoTrees(position, revision),
+        treesAround().catch(() => null),
       ]);
       if (revision !== photoRevision) return;
       status.textContent = matches.length ? tr('Select a suggestion to see its map.') : tr('No match. Try a closer photo.');
@@ -221,11 +325,12 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
       $('photo-send').disabled = false;
       $('photo-send').hidden = !!matches.length;
       if (matches.length) $('photo-open').textContent = tr('Photo results');
-      showMatches(matches, nearby);
+      showMatches(matches, nearby, nearby?.at ?? (position === 'map' ? photoPoint : null));
     } catch (error) {
       if (revision !== photoRevision) return;
       status.textContent = error.message;
       $('photo-send').disabled = false;
     }
   };
+  return { open };
 }

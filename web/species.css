@@ -1,9 +1,11 @@
 #species-profile { width: min(36rem, calc(100% - 24px)); }
-#species-heading { display: flex; align-items: center; gap: 12px; }
+#species-top { position: sticky; z-index: 1; top: -1em; display: flex; align-items: flex-start; gap: 8px; margin: -1em -1em 0; padding: 1em 1em 8px; background: var(--surface); }
+#species-top form { margin: 0; }
+#species-top button { width: 44px; min-height: 44px; padding: 0; border: 0; font-size: 20px; cursor: pointer; }
+#species-heading { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
 #species-heading .leaf { flex: 0 0 32px; width: 32px; height: 32px; }
 #species-heading h2, #species-heading p { margin: 0; overflow-wrap: anywhere; }
-#species-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 8px; }
-#species-actions form { margin: 0; }
+#species-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
 #species-actions button {
   min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px;
   background: var(--surface); cursor: pointer;

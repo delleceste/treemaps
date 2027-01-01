@@ -61,3 +61,18 @@
   padding: 4px 10px;
   cursor: pointer;
 }
+
+.observation-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 10px; }
+#observation-kept { margin: 12px 0 6px; color: var(--ink-2); font-size: 0.875rem; }
+.observation-photos { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.observation-photos:empty { display: none; }
+.observation-photos figure { position: relative; margin: 0; }
+.observation-photos img { display: block; width: 76px; height: 76px; object-fit: cover; border-radius: 6px; }
+.observation-row .observation-photos button { padding: 0; border: 0; background: none; cursor: pointer; }
+.observation-photos button.large, .observation-photos button.large img { width: 100%; height: auto; }
+#observation-editor .observation-photos figure button {
+  position: absolute; top: -6px; right: -6px; min-height: 0; width: 32px; height: 32px; padding: 0; border-radius: 50%; color: var(--ink);
+}
+.observation-share summary { padding: 10px 0; color: var(--accent); cursor: pointer; }
+.observation-share p { margin: 0 0 8px; font-size: 0.9375rem; }
+.observation-share [role="status"] { white-space: pre-wrap; }

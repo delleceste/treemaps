@@ -8,17 +8,17 @@
 | Search and navigation | Names, synonyms, families and areas | Explore → search → select a result |
 | Forests | Selectable woodland polygons | Forests → zoom in → tap a stand |
 | Local field guide | Ranked list, leaf shapes and name cloud, with filters for native species and main trees of mapped woods | Nearby → choose a point and radius |
-| Simple view | Full-screen names ranked by how widespread the trees are nearby | Nearby → Simple view → choose genera or species |
+| Simple view | Full-screen names ranked by how widespread the trees are nearby | Nearby → Filters and tools → Simple view → choose genera or species |
 | Species profiles | Checklist, range, local records, mapped woods and favourites | Details → Save species or Copy link |
 | Reference photos | Credited GBIF photos with links to the original records | Tap a map leaf or open Details → tap a photo to enlarge it |
 | Similar trees | Side-by-side differences, with nearby records first and an option to include planted trees | Details → Similar trees → Compare |
-| Visual identification across genera | Illustrated choices, ranked matches and missing clues in English and Italian, also offline | Nearby → Identify by sight |
+| Visual identification across genera | Illustrated choices, ranked matches and missing clues in English and Italian, also offline | Identify → By sight |
 | Visible clues | Put leaves on the tree, fallen leaves, buds, twigs, bark, fruit or cones, or flowers first in comparisons | Similar trees → Compare → What can you see? |
 | Identification keys | Keep both possibilities open when a clue is missing. The shortlist includes descriptions for planted trees too. | Similar trees → Step by step → I can’t tell |
 | Nearest records | Distance to grid centres | Details → Find nearest records |
-| Offline guide | Standalone HTML with sources | Nearby → Download offline guide |
-| Personal observations | Browser-local notes and optional coordinates | Saved → Add observation |
-| Compare places | Shared and unique species | Nearby → Compare two places → Set as first place → select another |
+| Offline guide | Standalone HTML with sources | Nearby → Filters and tools → Download offline guide |
+| Personal observations | Browser-local notes with photos and optional place, a copy to save and load, a table, and how to share on iNaturalist | Saved → Add observation, or Identify → Record observation |
+| Compare places | Shared and unique species | Nearby → Filters and tools → Compare two places → Set as first place → select another |
 | Record coverage | Cells with forest surveys or sightings alone | Explore or Nearby → Record coverage |
 | Map legend | Symbols for active layers | Expand Map legend |
 | Explore | List follows the viewport, with common and scientific name filters | Pan or zoom, filter by name or Saved only, and sort by recorded cells or name |

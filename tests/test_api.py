@@ -1659,6 +1659,19 @@ def test_health_names_the_https_port(client, monkeypatch):
     assert client.get("/api/v1/health").json()["https_port"] == 8443
 
 
+def test_photo_key_from_a_file_without_a_restart(client, monkeypatch, tmp_path):
+    monkeypatch.delenv("PLANTNET_API_KEY", raising=False)
+    health = lambda: client.get("/api/v1/health")
+    assert health().json()["identify"] is False
+    (tmp_path / "plantnet.key").write_text(" \n")
+    assert health().json()["identify"] is False
+    (tmp_path / "plantnet.key").write_text("file-key\n")
+    assert health().json()["identify"] is True and "file-key" not in health().text
+    assert service.plantnet_key() == "file-key"
+    monkeypatch.setenv("PLANTNET_API_KEY", "other-key")
+    assert service.plantnet_key() == "other-key"
+
+
 def test_the_list_of_downloads_is_complete():
     text = data_sources.LIST.read_text()
     missing = [path.name for _, url, path in data_sources.files() if f"`{path.name}`" not in text or f"<{url}>" not in text]

@@ -93,7 +93,7 @@ The descriptions help to recognise a tree. They must not be used to decide wheth
    the specific clues checked and the outstanding question for each species. Flag discrepancies
    for an Italian regional flora check. Only the human reviewer fills in reviewer, date and corrections.
 5. Run `.venv/bin/python -m treemaps.similar check Fagus` with the affected genera, then run
-   `.venv/bin/python -m pytest -q` and `node --test tests/test_clues.mjs`. Restart the service
+   `.venv/bin/python -m pytest -q` and `node --test tests/*.mjs`. Restart the service
    to reload cached files. Download a new offline guide to pick up changed comparisons.
 
 ## Review worksheet

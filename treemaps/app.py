@@ -232,9 +232,10 @@ def add_woods(woods, answer):
 
 @app.get("/api/v1/health")
 def health(request: Request):
-    """`https_port`: where the same pages are served over HTTPS, which browsers want before they tell a location; null if nowhere."""
+    """`https_port`: where the same pages are served over HTTPS, which browsers want before they tell a location; null if nowhere.
+    `identify`: whether the server can have photos identified."""
     port = os.environ.get("TREEMAPS_HTTPS_PORT", "")
-    return dict(ok=True, https_port=int(port) if port.isdigit() else None, inventory_records=request.app.state.store.rows("SELECT count(*) FROM inventory")[0][0])
+    return dict(ok=True, https_port=int(port) if port.isdigit() else None, identify=bool(plantnet_key()), inventory_records=request.app.state.store.rows("SELECT count(*) FROM inventory")[0][0])
 
 
 @app.get("/privacy", response_class=HTMLResponse)
@@ -243,10 +244,20 @@ def privacy():
     return notice(PUBLIC, CONTACT)
 
 
+def plantnet_key():
+    """The server's key for identifying photos: PLANTNET_API_KEY, or the file plantnet.key in the data directory, read anew each time so that it
+    works without a restart. Empty if there is none."""
+    key = os.getenv("PLANTNET_API_KEY", "").strip()
+    try:
+        return key or (DATA / "plantnet.key").read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeDecodeError):
+        return ""
+
+
 @app.post("/api/v1/identify")
 async def identify(request: Request, lang: Lang = "en"):
     """Identify one raw JPEG or a JSON array of up to five base64 JPEGs (8 MiB total)."""
-    key = os.getenv("PLANTNET_API_KEY", "").strip()
+    key = plantnet_key()
     if not key:
         raise HTTPException(503, "The server needs a Pl@ntNet API key to identify photos.")
     mime = request.headers.get("content-type")

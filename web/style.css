@@ -155,7 +155,7 @@ input:focus-visible + .swatch { outline: 2px solid var(--accent); outline-offset
 .cloud button { max-width: 100%; min-height: 32px; padding: 2px 0; border: 0; background: none; color: var(--c); line-height: 1.15; overflow-wrap: anywhere; cursor: pointer; }
 .cloud button:hover { text-decoration: underline; }
 .native { --c: var(--native); } .introduced { --c: var(--introduced); } .unlisted, .unknown { --c: var(--ink-2); }
-#wood { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--native); background: var(--hover); font-size: 14px; }
+#wood { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--native); background: var(--hover); font-size: 14px; }
 #place-help, #place-note { color: var(--ink-2); font-size: 14px; }
 #place-help b { color: var(--c); font-weight: 600; }
 #place-list { margin: 0; padding: 0; list-style: none; }
@@ -204,6 +204,23 @@ dialog form button { min-height: 44px; padding: 0 20px; border: 1px solid var(--
   background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; color: var(--accent);
 }
 #photo-status:empty { display: none; }
+#photo-unavailable, #photo-results .unsure { padding: 8px 12px; border-left: 3px solid var(--introduced); background: var(--hover); }
+#photo .modes { margin-bottom: 12px; }
+#photo-position { min-height: 36px; max-width: 100%; }
+/* The button above the clues already names them. */
+#photo .visual-key summary { display: none; }
+#sight-status { margin: 8px 0 0; color: var(--ink-2); }
+#sight-results { margin: 8px 0; padding: 0; list-style: none; }
+#sight-results li { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+#sight-results li > div { flex: 1; min-width: 0; }
+#sight-results .leaf { width: 32px; height: 32px; margin: 4px 0 0; }
+#sight-results strong, #sight-results em { display: block; }
+#sight-results .visual-reason { padding: 2px 0 6px; }
+.photo-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.photo-choices button { min-height: 40px; padding: 0 8px; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--hover); cursor: pointer; }
+/* Common names come in small letters from some lists. */
+.pick strong { display: block; }
+.pick small::first-letter, .pick strong::first-letter, .tree header p::first-letter, #species-title::first-letter, #sight-results strong::first-letter { text-transform: uppercase; }
 #photo form { margin-top: 12px; }
 
 .maplibregl-popup-content { background: var(--surface); color: var(--ink); border-radius: 8px; padding: 12px 28px 12px 14px; max-height: 40dvh; overflow: auto; }
@@ -264,7 +281,11 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
 #photo-results label select { margin: 4px 0; min-height: 36px; }
 #photo-results .photo-evidence { margin: 4px 0 8px; padding-left: 24px; color: var(--ink-2); font-size: .9rem; }
 
-#field-guide { margin-top: 10px; }
+#place-tools { border-bottom: 1px solid var(--line); }
+#place-tools > summary { padding: 9px 0; font-weight: 600; cursor: pointer; }
+.place-where { border: 0; padding: 0; align-items: center; }
+#wood summary { cursor: pointer; }
+#wood p { margin: 4px 0 0; }
 #guide-search, #view-search {
   width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px;
   background: var(--surface); font-size: 16px;
@@ -313,7 +334,8 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
   #panel.closed { bottom: auto; }
 }
 
-#photo-results .photo-species-details { width: auto; margin: 0 0 6px 6px; min-height: 36px; border: 0; }
+#photo-results .photo-choices { margin: 0 0 10px; }
+#photo-results .photo-species-details { width: auto; min-height: 40px; border: 1px solid var(--line); color: inherit; background: var(--hover); }
 .tree footer { flex-wrap: wrap; }
 
 #all-trees { min-height: 44px; }

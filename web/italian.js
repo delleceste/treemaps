@@ -119,6 +119,48 @@ const labels = {
     'Le illustrazioni mostrano le forme tipiche delle foglie. Alcune rappresentano l’intero genere.',
   'Ranked by the greater of recorded-square share or estimated area where each species is a main tree in mapped woods.':
     'L’ordine segue il valore maggiore tra la quota di quadrati con segnalazioni e la quota stimata dell’area in cui la specie è principale nei boschi cartografati.',
+  'Treemaps is free software under the': 'Treemaps è software libero con licenza',
+  'source code': 'codice sorgente',
+  'occurrence records': 'segnalazioni',
+  'counted by squares of about 1 km': 'contate per quadrati di circa 1 km',
+  'forest inventory plots': 'aree di rilievo degli inventari forestali',
+  'native ranges and names': 'areali originari e nomi',
+  'trees only, regions joined into countries': 'solo alberi, regioni riunite in paesi',
+  'outlines of the regions of those ranges': 'contorni delle regioni di quegli areali',
+  'outlines simplified': 'contorni semplificati',
+  'background map': 'mappa di sfondo',
+  'common names': 'nomi comuni',
+  'only the name most of them agree on; for some well-known trees our own': 'solo il nome su cui concorda la maggior parte; per alcuni alberi noti, scelto da noi',
+  'outlines of woods by forest type': 'contorni dei boschi per tipo',
+  'outlines simplified, main trees read from the types': 'contorni semplificati, alberi principali ricavati dai tipi',
+  'Filters and tools': 'Filtri e strumenti',
+  'Identify by sight': 'Riconosci a vista',
+  'Identify a tree': 'Identifica un albero',
+  'From photos': 'Dalle foto',
+  'By sight': 'A vista',
+  'This server cannot identify photos at the moment. You can identify the tree by sight, or take photos and keep them with an observation.':
+    'Questo server al momento non può identificare le foto. Puoi riconoscere l’albero a vista, oppure scattare foto e conservarle con un’osservazione.',
+  'Where is the tree?': 'Dove si trova l’albero?',
+  'The place shown in Nearby': 'Il luogo mostrato in «In zona»',
+  'Record without identifying': 'Registra senza identificare',
+  'Unknown tree': 'Albero sconosciuto',
+  'Photos and details': 'Foto e scheda',
+  'Show more trees': 'Mostra altri alberi',
+  'Or choose a point on the map.': 'Oppure scegli un punto sulla mappa.',
+  'No clear match. Compare the photos and details, or add a close-up of another part of the tree.':
+    'Nessuna corrispondenza chiara. Confronta le foto e la scheda, oppure aggiungi un primo piano di un’altra parte dell’albero.',
+  'The server needs a Pl@ntNet API key to identify photos.': 'Questo server al momento non può identificare le foto.',
+  'Pl@ntNet’s request limit has been reached. Try again later.': 'Raggiunto il limite di richieste a Pl@ntNet. Riprova più tardi.',
+  'Pl@ntNet could not process this photo. Try again later.': 'Pl@ntNet non ha potuto elaborare la foto. Riprova più tardi.',
+  'The photos are larger than 8 MiB in total.': 'Le foto superano in tutto gli 8 MiB.',
+  'Explore needs local records. Search for a genus to use live records.': 'Esplora richiede segnalazioni locali. Cerca un genere per usare quelle in linea.',
+  'tree': 'albero',
+  'shrub': 'arbusto',
+  'shrub or tree': 'arbusto o albero',
+  'subshrub, shrub or tree': 'suffrutice, arbusto o albero',
+  'subshrub or shrub': 'suffrutice o arbusto',
+  'scrambling shrub or tree': 'arbusto sarmentoso o albero',
+  'climbing shrub or tree': 'arbusto rampicante o albero',
   'Native': 'Autoctona',
   'Introduced': 'Introdotta',
   'Unlisted locally': 'Assente dalla lista locale',
@@ -190,6 +232,7 @@ const attributes = {
     'Names of': 'Nomi di',
     'Live camera preview': 'Anteprima della fotocamera',
     'Field guide view': 'Vista della guida locale',
+    'Ways to identify': 'Modi per identificare',
     'Filter trees here': 'Filtra gli alberi in zona',
   },
   placeholder: {
@@ -214,7 +257,7 @@ export function italian(text) {
 export function localizeItalian() {
   // Translate direct text nodes so controls retain their inputs, icons and event listeners.
   const scope = document.querySelectorAll(
-    'body > header *, #main-nav *, #saved *, #credits *, #panel *, #simple *, #photo *, #photo-point-controls *, #too-far, #restore',
+    'body > header *, #main-nav *, #about-licence *, #about form *, #saved *, #credits *, #panel *, #simple *, #photo *, #photo-point-controls *, #too-far, #restore',
   );
   for (const element of scope) {
     for (const node of element.childNodes) {

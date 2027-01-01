@@ -184,7 +184,7 @@ export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, sho
   }
 
   $('species-show-map').textContent = label('Show map');
-  $('species-profile-close').textContent = label('Close');
+  $('species-profile-close').ariaLabel = label('Close');
   $('species-share').textContent = label('Copy link');
   $('species-share-address').ariaLabel = label('Species link');
   $('species-show-map').onclick = () => {

@@ -10,7 +10,7 @@ export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply,
     coverage.nextElementSibling.textContent = 'Copertura delle segnalazioni';
     saved.nextElementSibling.textContent = 'Solo salvati';
     sort.previousElementSibling.textContent = 'Ordina per';
-    sort.options[0].textContent = 'Celle con segnalazioni';
+    sort.options[0].textContent = 'Più segnalati';
     sort.options[1].textContent = 'Nome A–Z';
     more.textContent = 'Mostra altri alberi';
     search.placeholder = 'Filtra per nome';
@@ -55,7 +55,7 @@ export function bindExplore({ $, el, lang, fmt, leafIcon, bounds, active, apply,
         ? (it ? 'Nessuna segnalazione locale in questa vista.' : 'No local records in this view.')
         : !rows.length
           ? (it ? 'Nessun albero corrisponde al filtro.' : 'No trees match this filter.')
-          : (it ? 'Celle con segnalazioni per specie' : 'Recorded cells per species') + ' · ' + fmt.format(data.step / 100) + '°';
+          : (it ? 'Quadrati con segnalazioni, larghi circa ' : 'Squares with records, about ') + fmt.format(Math.max(1, Math.round(data.step * 1.11))) + (it ? ' km' : ' km wide');
     let count = 0;
     list.replaceChildren();
     function nextPage() {
