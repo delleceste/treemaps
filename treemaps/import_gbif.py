@@ -54,9 +54,11 @@ to_wgs84 = Transformer.from_crs(3035, 4326, always_xy=True)
 # In China the first is a checklist of mountains 1,000 km away, the others are museum and laboratory specimens. In Russia they are museum specimens
 # labelled "Russian Federation", "Siberia" or nothing, on round or central points of Siberia. In the United States they are 4,300 specimens of a botanic
 # garden in Florida, tropical palms among them, put in Minnesota; sequences from GenBank, with seaweeds, put in Kansas; and 5,000 specimens from all over Florida.
+# In Turkey: museum specimens without a locality, sequences from GenBank, and the round middle of the country for seed banks.
 NOWHERE = {("CN", 35.86, 104.2), ("CN", 38.07, 104.69), ("CN", 36.52, 103.89), ("CN", 35.0, 105.0),
            ("RU", 61.95, 96.58), ("RU", 61.52, 105.32), ("RU", 60.0, 100.0),
-           ("US", 44.73, -93.18), ("US", 38.82, -96.33), ("US", 28.0, -82.0)}
+           ("US", 44.73, -93.18), ("US", 38.82, -96.33), ("US", 28.0, -82.0),
+           ("TR", 39.06, 35.18), ("TR", 38.93, 35.57), ("TR", 39.0, 35.0)}
 # Datasets of no standing trees: DNA in the sea water of Monterey Bay, with 19,000 records of Platycladus.
 NO_TREES = {"e0b59ee7-19ae-4eb0-9217-33317fb50d47"}
 

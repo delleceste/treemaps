@@ -35,6 +35,8 @@ In `data/gbif-exports/`, for `import_gbif`. GBIF deletes a download after some m
 |---|---|---|---|---|
 | `0026188-261214114630708.zip` | 311898013 | 2026-12-30 | `56afd4a006d33bcecffd94d79cb9b4b1e88621f5c815383da610f27f77f64d13` | <https://api.gbif.org/v1/occurrence/download/request/0026188-261214114630708.zip> |
 | `0026638-261214114630708.zip` | 14597379 | 2026-12-30 | `9dc50dad42aa074a234f9ba107ee8e01fdcd85e47ef2a151a377fe903e750660` | <https://api.gbif.org/v1/occurrence/download/request/0026638-261214114630708.zip> |
+| `0030116-261214114630708.zip` | 4791594 | 2027-01-01 | `29e8faf3b0b5a142048c90d17575bb142e8bbf19abd2e2ff709a953bbff2d52e` | <https://api.gbif.org/v1/occurrence/download/request/0030116-261214114630708.zip> |
+| `0030118-261214114630708.zip` | 1735994 | 2027-01-01 | `620d9e28ec5ad915e8190ae184a333bbba5cbf7f1de9ac48db00814fbf43cf4f` | <https://api.gbif.org/v1/occurrence/download/request/0030118-261214114630708.zip> |
 | `0030038-261214114630708.zip` | 33867819 | 2027-01-01 | `ca448c8a560ed389ca57614923af436f34037c3567639a7c00239f996f4e4eba` | <https://api.gbif.org/v1/occurrence/download/request/0030038-261214114630708.zip> |
 
 ### `gbif-export/europe.sql`
@@ -96,7 +98,7 @@ GROUP BY genus, species, countryCode, datasetKey, license,
 
 ### `gbif-export/europe-more.sql`
 
-Not submitted yet.
+Download key `0030116-261214114630708`, <https://doi.org/10.15468/dl.wrzmyr>. GBIF keeps the file until 2027-07-01.
 
 ```sql
 SELECT
@@ -181,7 +183,7 @@ GROUP BY genus, species, countryCode, datasetKey, license,
 
 ### `gbif-export/tr.sql`
 
-Not submitted yet.
+Download key `0030118-261214114630708`, <https://doi.org/10.15468/dl.a64v2q>. GBIF keeps the file until 2027-07-01.
 
 ```sql
 SELECT
