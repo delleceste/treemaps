@@ -25,8 +25,10 @@ BY_GENUS = {"US"}
 WITHOUT = {"US": ["5f06e39d-81cf-4606-8891-6db72600231b", "c4e1739b-e225-4773-b2ca-b9dd90846c62"]}
 
 # Trees planted everywhere for which the checklist, as for many garden hybrids, names no country: the Leyland cypress.
-# For the US, genera where GBIF's downloads put trees that Kew's checklist has in another: found by asking GBIF for each of the 2,098 tree species.
-ALSO = {"EUROPE": ["Hesperotropsis"],
+# The others are genera where GBIF's downloads put trees that Kew's checklist has in another: found by asking GBIF for each tree species of Europe and the US.
+# An export replaces all that was loaded of a genus, so ask for both names together: Morella with Myrica, Lophozonia with Nothofagus, Atadinus with Rhamnus,
+# Eriolobus and Tormimalus with Malus, Trichocereus with Echinopsis.
+ALSO = {"EUROPE": "Hesperotropsis Atadinus Eriolobus Lophozonia Morella Tormimalus Trichocereus".split(),
         "US": """Alloberberis Atamisquea Blakella Breynia Capparidastrum Chloromeles Cicca Cynophalla Eriomalus Glochidion Holacantha
                  Kirganelia Morella Porlieria Quadrella Talipariti Tricerma""".split()}
 

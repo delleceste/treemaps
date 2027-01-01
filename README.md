@@ -37,7 +37,8 @@ To make a new export, log in at <https://www.gbif.org/occurrence/download/sql>, 
 of Europe), and use the download key from GBIF's email. `python -m treemaps.export_query WORLD some-folder` writes the six queries for the
 whole planet. Loading a genus again replaces it, within Europe or within the other country that the export is about.
 
-`docs/gbif-export/europe-more.sql` asks for the dwarf fan palm and the Leyland cypress, which the first export lacked. Until it is submitted and loaded, they are read live.
+`docs/gbif-export/europe-more.sql` asks for the dwarf fan palm and the Leyland cypress, which the first export lacked, and for trees that GBIF has in a genus unknown to Kew: above all the faya tree of the
+Azores, Madeira and the Canaries, and two southern beeches. Until it is submitted and loaded, the first two are read live and the others are incomplete.
 
 China has an export of its own, made with `docs/gbif-export/cn.sql` (one query for all plants; the import keeps the genera with trees):
 

@@ -92,6 +92,19 @@ kill $(cat data/service.pid)
 
 - Tell the user, in a table: source, year, licence, what was loaded, what was not and why. Quote the terms.
 
+## Still to do (1 January 2027)
+
+Strike out what is done. In this order:
+
+1. **The user submits** `docs/gbif-export/europe-more.sql` and `us.sql` at <https://www.gbif.org/occurrence/download/sql> and gives the keys. `ca.sql` and `ru.sql` are waiting too.
+2. **Merge** the branch `similar-trees` into `main`, once the other work in the main folder is committed. Load nothing before: the importer on `main` does not know the
+   genera that GBIF names differently.
+3. **Load Europe's second export**: `python -m treemaps.import_gbif KEY`. It brings the dwarf fan palm, the Leyland cypress, *Myrica faya* (11,968 records, for GBIF *Morella*), *Nothofagus alpina* and
+   *N. obliqua* (1,236, *Lophozonia*), *Rhamnus fallax* (333, *Atadinus*) and a few *Malus* and *Echinopsis*. Check that *Myrica gale* still has its 47,000 squares.
+4. **Load China again**, from the file already in `data/gbif-exports/`: `python -m treemaps.import_gbif 0026638-261214114630708`. It brings back 28 species of trees, such as *Myrica rubra*.
+5. **Load the United States.** Then look for piled specimens (step 1.5), put the key in `EXPORTS` in `treemaps/data_sources.py`, as for Europe's, and change the texts that say "read live".
+6. Restart both services. Woods of the United States: Michigan first, after reading what its codes mean.
+
 ## Countries so far (30 December 2026)
 
 | Country | Observations | Woods |

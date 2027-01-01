@@ -147,16 +147,26 @@ def stage(db, rows):
     return kept, left_out
 
 
-def use_kew_genera(db, store):
-    """Keep only genera with trees. The page finds trees by Kew's genera: species that GBIF has in one unknown to Kew get Kew's name (Morella cerifera: Myrica cerifera)."""
+def use_kew_genera(db, store, asked):
+    """The page finds trees by Kew's genera: species that GBIF has in one unknown to Kew get Kew's name (Morella cerifera: Myrica cerifera).
+
+    `asked`: whether the export names its genera. If so, trees that come to a genus it did not ask for are left out, as loading replaces a genus as a whole:
+    these few would take the place of all the others. If not, it holds all plants, and only genera with trees are kept."""
     db.execute("CREATE TEMP TABLE trees(genus TEXT PRIMARY KEY)")
     db.executemany("INSERT INTO trees VALUES(?)", [(g,) for g, in store.rows("SELECT DISTINCT genus FROM species WHERE is_tree")])
-    db.execute("CREATE TEMP TABLE moved(old TEXT PRIMARY KEY, genus TEXT, species TEXT)")
-    for old, in db.execute("SELECT DISTINCT species FROM staged WHERE species != '' AND genus NOT IN (SELECT genus FROM trees)").fetchall():
+    db.execute("CREATE TEMP TABLE had AS SELECT DISTINCT genus FROM staged")
+    db.execute("CREATE TEMP TABLE moved(old TEXT PRIMARY KEY, genus TEXT, species TEXT, was TEXT)")
+    for old, was in db.execute("SELECT species, min(genus) FROM staged WHERE species != '' AND genus NOT IN (SELECT genus FROM trees) GROUP BY 1").fetchall():
         if new := MOVED.get(old) or (store.resolve(old) or (0, None))[1]:
-            db.execute("INSERT INTO moved VALUES(?,?,?)", (old, new.partition(" ")[0], new))
+            db.execute("INSERT INTO moved VALUES(?,?,?,?)", (old, new.partition(" ")[0], new, was))
     db.execute("UPDATE staged SET (genus, species) = (SELECT genus, species FROM moved WHERE old = staged.species) WHERE species IN (SELECT old FROM moved)")
-    db.execute("DELETE FROM staged WHERE genus NOT IN (SELECT genus FROM trees)")
+    if asked:
+        alone = [g for g, in db.execute("SELECT DISTINCT genus FROM staged WHERE genus NOT IN (SELECT genus FROM had) ORDER BY 1")]
+        if alone:
+            print(f"left out: GBIF has some {', '.join(alone)} under another genus, and the export does not ask for both")
+        db.execute("DELETE FROM staged WHERE genus NOT IN (SELECT genus FROM had) OR genus IN (SELECT was FROM moved)")
+    else:
+        db.execute("DELETE FROM staged WHERE genus NOT IN (SELECT genus FROM trees)")
 
 
 def stage_inventory(db, store):
@@ -200,8 +210,7 @@ def load(path, store, key, info, rows, datasets):
                                 INSERT INTO covered SELECT genus, 'EUROPE', export FROM before; DROP TABLE before;""")
         db.executescript("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA temp_store=FILE; PRAGMA cache_size=-256000; PRAGMA threads=4;" + SCHEMA)
         read = sum(stage(db, rows))
-        if region != "EUROPE":
-            use_kew_genera(db, store)
+        use_kew_genera(db, store, asked=region == "EUROPE" or "genus IN" in info["request"]["sql"])
         if not db.execute("SELECT 1 FROM staged LIMIT 1").fetchone():
             raise SystemExit("The export has no usable records; nothing was changed.")
         if region == "EUROPE":

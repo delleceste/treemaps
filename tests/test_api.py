@@ -586,7 +586,8 @@ def test_leaves_need_our_own_copy(client):
 def test_every_genus_has_a_leaf():
     folder = leaves.OUT.parent.parent / "docs" / "gbif-export"
     exported = {genus for name in ("europe", "europe-more") for genus in re.findall(r"'([A-Z][a-z]+)'", (folder / f"{name}.sql").read_text().split("genus IN")[1])}
-    assert exported == set(leaves.GENERA) - {g for group in leaves.ELSEWHERE.values() for g in group.split()}
+    gbif_only = set(export_query.ALSO["EUROPE"]) - {"Hesperotropsis"}   # get Kew's genus when loaded
+    assert gbif_only < exported and exported - gbif_only == set(leaves.GENERA) - {g for group in leaves.ELSEWHERE.values() for g in group.split()}
     assert {*leaves.GENERA.values(), *leaves.SPECIES.values()} == set(leaf_shapes.SHAPES)
     assert json.loads(leaves.OUT.read_text()) == leaves.build()  # else run python -m treemaps.leaves
     assert leaves.leaf_of("Quercus robur") == "oak-english" and leaves.leaf_of("Nonsense alba") is None
@@ -907,6 +908,28 @@ def test_trees_in_genera_that_kew_does_not_have_get_its_names(own, tmp_path):
     assert (result["records"], result["left_out"], result["squares"], result["genera"]) == (6, 12, 2, 1)
     data, found = species(own, area="US")
     assert data["source"] == "own" and [(name, s["squares"], s["records"]) for name, s in found.items() if s["squares"]] == [("Quercus ilex", 2, 6)]
+
+
+def test_trees_under_another_genus_never_replace_the_rest_of_theirs(own, tmp_path, capsys):
+    db = sqlite3.connect(tmp_path / "trees.sqlite")
+    db.execute("INSERT INTO names SELECT 'Oldoak ilex', id, 0 FROM species WHERE name = 'Quercus ilex'")
+    db.commit()
+    db.close()
+    before = species(own, area="EUROPE")[0]
+    rows = [world_row("Oldoak ilex", 45.0, 12.0, 3, genus="Oldoak"), world_row("Fagus sylvatica", 45.0, 12.0, 1, genus="Fagus")]
+    use_own_copy(tmp_path, rows, sql=export_query.query(["Oldoak", "Fagus"], "EUROPE"), key="0000004-4")
+    assert "Quercus" in capsys.readouterr().out and species(own, area="EUROPE")[0]["squares"] == before["squares"]
+    both = [rows[0], world_row("Quercus ilex", 44.0, 11.0, 7)]   # asked for together
+    use_own_copy(tmp_path, both, sql=export_query.query(["Oldoak", "Quercus"], "EUROPE"), key="0000005-5")
+    ilex = species(own, area="EUROPE")[1]["Quercus ilex"]
+    assert ilex["records"] == 10 and ilex["squares"] >= 2
+
+
+def test_the_second_query_for_europe_asks_for_both_names():
+    sql = (leaves.OUT.parent.parent / "docs" / "gbif-export" / "europe-more.sql").read_text()
+    genera = re.findall(r"'(\w+)'", sql.split("genus IN")[1])
+    assert sql == export_query.query(genera, "EUROPE") and set(export_query.ALSO["EUROPE"]) < set(genera)
+    assert {"Chamaerops", "Myrica", "Nothofagus", "Rhamnus", "Malus", "Echinopsis"} < set(genera)
 
 
 def test_relatives_leave_out_the_tree_itself_and_say_where_they_are_native(client):

@@ -117,7 +117,7 @@ WHERE kingdom = 'Plantae'
   AND occurrenceStatus = 'DETECTED'
   AND license IN ('CC0_1_0', 'CC_BY_4_0')
   AND basisOfRecord IN ('HUMAN_OBSERVATION', 'MACHINE_OBSERVATION', 'OBSERVATION', 'OCCURRENCE', 'PRESERVED_SPECIMEN', 'MATERIAL_SAMPLE', 'MATERIAL_CITATION')
-  AND genus IN ('Chamaerops', 'Hesperotropsis')
+  AND genus IN ('Atadinus', 'Chamaerops', 'Echinopsis', 'Eriolobus', 'Hesperotropsis', 'Lophozonia', 'Malus', 'Morella', 'Myrica', 'Nothofagus', 'Rhamnus', 'Tormimalus', 'Trichocereus')
 GROUP BY genus, species, countryCode, datasetKey, license,
   ROUND(decimalLatitude, 2), ROUND(decimalLongitude, 2)
 ```
