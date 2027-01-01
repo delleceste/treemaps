@@ -1,0 +1,42 @@
+{
+  "genus": "Taxus",
+  "species": {},
+  "similar": [
+    {
+      "a": "Taxus baccata",
+      "b": "Abies alba",
+      "differences": [
+        [
+          "shape",
+          "1–3 cm, morbidi",
+          "1,5–3 cm, più rigidi"
+        ],
+        [
+          "edge",
+          "si assottiglia in punta morbida",
+          "apice ottuso e inciso"
+        ],
+        [
+          "stalk",
+          "picciolo corto con base decorrente sul rametto verde",
+          "base tonda a ventosa, lascia una cicatrice circolare sul rametto grigio bruno"
+        ],
+        [
+          "detail",
+          "verde pallido sotto, senza bande bianche, senza odore di resina",
+          "due bande bianche nette sotto, odore di resina"
+        ],
+        [
+          "fruit",
+          "seme in coppa rossa",
+          "grande cono eretto che si disgrega sulla pianta"
+        ],
+        [
+          "bark",
+          "bruno rossastra desquamante",
+          "grigia, liscia a lungo"
+        ]
+      ]
+    }
+  ]
+}

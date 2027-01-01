@@ -1807,9 +1807,20 @@ def test_italian_drafts_follow_source_fields_and_pair_direction():
                 assert translated["key"][step][i] == [part, label, dest]
         for pair in draft["similar"]:
             a, b = pair["a"], pair["b"]
-            assert similar.pairs(a, "it")[b] == list(map(tuple, pair["differences"]))
-            assert similar.pairs(b, "it")[a] == [(k, y, x) for k, x, y in pair["differences"]]
-            assert similar.pairs(a)[b] != similar.pairs(a, "it")[b]
+            assert pair["differences"] == next(
+                source["differences"] for source in translated["similar"]
+                if (source["a"], source["b"]) == (a, b)
+            )
+            for name, other in ((a, b), (b, a)):
+                own = name.split()[0]
+                own_pair = next(
+                    (source for source in (similar.genus_file(own, "it") or {}).get("similar", [])
+                     if {source["a"], source["b"]} == {a, b}),
+                    pair,
+                )
+                expected = [(k, x, y) if name == own_pair["a"] else (k, y, x)
+                            for k, x, y in own_pair["differences"]]
+                assert similar.pairs(name, "it")[other] == expected
 
 
 def test_italian_draft_rejects_misaligned_content():

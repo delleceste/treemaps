@@ -1,0 +1,1149 @@
+{
+  "genus": "Picea",
+  "note": "Fai girare un ago tra due dita. Gli aghi piatti scivolano, quelli a quattro facce rotolano. Cerca a terra i coni e osserva lunghezza e margine delle squame. Ombra ed età cambiano molto gli aghi. Le specie affini coltivate si ibridano. Nel Nord Europa Picea abies e Picea obovata presentano forme intermedie. I rametti spogli sono ruvidi per i pioli legnosi.",
+  "species": {
+    "Picea abies": {
+      "shape": "Aghi singoli a quattro facce di 1–2,5 cm. Sopra il rametto si sovrappongono e puntano avanti, sotto si dividono ai due lati",
+      "edge": "Punta cornea da smussata ad acuta, poco pungente",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Verde scuro uniforme sulle quattro facce, spesso lucido, con tenui linee chiare",
+      "fruit": "Cono pendulo di 9–17 cm, il più lungo tra le specie comuni. Squame sottili ristrette in punta, tronche o dentate. Cade intero",
+      "flower": "Coni maschili rosso porpora, femminili giovani verdi o da rossastri a viola",
+      "bark": "Sottile, bruno-rossastra, a piccole squame sottili",
+      "other": "Rametti da bruno-arancio a rossastri, senza peli o quasi, spesso penduli. Gemme senza resina"
+    },
+    "Picea sitchensis": {
+      "shape": "Aghi singoli piatti di 1,5–2,5 cm, rigidi, sporgenti tutt’intorno al rametto",
+      "edge": "Punta dura e molto pungente",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Una faccia verde vivo, l’altra con due larghe bande bianco-argentee",
+      "fruit": "Cono pendulo di 5–10 cm, da paglierino a bruno-arancio chiaro. Squame cartacee più lunghe che larghe, con punta ondulata e frastagliata",
+      "bark": "Grigia, poi violacea scura o bruno-rossastra, con squame sottili che si staccano",
+      "other": "Rametti senza peli da beige chiaro a giallastri. Vecchi tronchi allargati alla base"
+    },
+    "Picea pungens": {
+      "shape": "Aghi singoli a quattro facce di 1,6–3 cm, robusti, rigidi e curvi, sporgenti tutt’intorno al rametto",
+      "edge": "Spina acuta molto pungente",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Da verde azzurro a bianco argenteo, talvolta verde opaco. Stesso colore sulle quattro facce",
+      "fruit": "Cono pendulo di 5–12 cm, bruno paglierino chiaro e lucido. Squame sottili e flessibili, ristrette in una punta frastagliata e ondulata",
+      "flower": "Coni maschili rossi, femminili giovani verde chiaro o rossi",
+      "bark": "Grigio-bruna, spessa, profondamente solcata e squamosa sui vecchi tronchi",
+      "other": "Rametti robusti senza peli, da bruno-gialli a bruno-arancio. Squame delle gemme ripiegate in punta"
+    },
+    "Picea laxa": {
+      "shape": "Aghi singoli a quattro facce di 0,8–2 cm, appena curvi, fitti sopra il rametto",
+      "edge": "Punta cornea acuta o un po’ smussata, poco pungente",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Verde azzurro chiaro su tutte le facce. Strofinati emanano un odore sgradevole di topo",
+      "fruit": "Cono pendulo di 2,5–7 cm, sottile, bruno chiaro. Poche squame sottili e flessibili a margine arrotondato e intero",
+      "flower": "Giovani coni femminili verdi o rossastri",
+      "bark": "Grigio-bruna, sottile e squamosa",
+      "other": "Anche Picea glauca. Rametti sottili, di solito senza peli, da grigiastri a bruno chiaro. Gemma smussata"
+    },
+    "Picea obovata": {
+      "shape": "Aghi singoli a quattro facce di 1–1,8 cm, rivolti in avanti sopra il rametto, divisi sotto",
+      "edge": "Punta acuta o un po’ smussata",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Verde intenso quasi uniforme sulle quattro facce",
+      "fruit": "Cono pendulo di 6–10 cm, bruno lucido. Squame sottili a ventaglio con bordo arrotondato, intero o finemente dentato",
+      "flower": "Giovani coni femminili porpora",
+      "other": "Rametti bruni con peli minuscoli. Forme intermedie con Picea abies tramite Picea × fennica"
+    },
+    "Picea × lutzii": {
+      "shape": "Aghi singoli appena appiattiti, ancora un po’ quadrangolari, tutt’intorno al rametto",
+      "edge": "Punta acuta ma meno pungente che in Picea sitchensis",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Linee bianche più evidenti su una faccia, meno numerose sulle due esterne. Caratteri intermedi tra i genitori",
+      "fruit": "Cono pendulo di 3–7 cm, simile a quello di Picea sitchensis ma più corto e con squame più arrotondate",
+      "other": "Ibrido tra Picea laxa e Picea sitchensis, con caratteri dei due genitori in proporzioni variabili"
+    },
+    "Picea omorika": {
+      "shape": "Aghi singoli piatti lunghi 0,8–2 cm e larghi circa 2 mm, sovrapposti e rivolti in avanti sopra il rametto, divisi sotto",
+      "edge": "Estremità smussata con punta minuscola, non punge",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Una faccia verde scuro lucido, l’altra con due larghe bande bianche",
+      "fruit": "Cono pendulo ovato di 3–6 cm, da nero-bluastro a viola da giovane, poi bruno cannella lucido. Squame rigide quasi tonde",
+      "flower": "Coni maschili rosso chiaro, femminili giovani viola",
+      "bark": "Sottile, bruno-rossastra, si stacca in placche",
+      "other": "Chioma a guglia strettissima. Rami corti ricadenti con punta rialzata. Rametti bruni e pelosi"
+    },
+    "Picea × fennica": {
+      "shape": "Aghi singoli a quattro facce, simili a quelli dei genitori Picea abies e Picea obovata",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Verde scuro quasi uniforme sulle quattro facce",
+      "fruit": "Cono pendulo piccolo come in Picea obovata. Squame arrotondate con margine finemente dentato o più simili a quelle di Picea abies",
+      "other": "Ibrido tra Picea abies e Picea obovata, comune in Finlandia e nella Russia settentrionale. Molte forme intermedie"
+    },
+    "Picea orientalis": {
+      "shape": "Aghi singoli a quattro facce di soli 6–10 mm, spessi, diritti, fitti e aderenti sopra il rametto",
+      "edge": "Punta smussata o arrotondata, non punge",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Verde molto scuro e lucido, quasi senza bianco visibile",
+      "fruit": "Cono pendulo di 6–10 cm, sottile, ristretto alle estremità, viola da giovane poi bruno. Squame arrotondate a margine intero",
+      "flower": "Coni maschili rosso intenso, femminili giovani porpora",
+      "bark": "Bruna, si stacca in piccole squame sottili",
+      "other": "Rametti sottili bruno chiaro con fitti peli corti. Chioma densa"
+    },
+    "Picea mariana": {
+      "shape": "Aghi singoli a quattro facce di 0,6–1,8 cm, rigidi e fitti",
+      "edge": "Punta cornea un po’ smussata, poco pungente",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Verde azzurro opaco con linee biancastre su ogni faccia, più numerose sulle due superiori",
+      "fruit": "Cono pendulo ovato di soli 2–3,5 cm, porpora scuro poi grigio-bruno opaco. Squame rigide finemente dentate. Persiste per anni",
+      "flower": "Giovani coni femminili porpora intenso",
+      "bark": "Da rossastra a grigio-bruna, sottile e squamosa",
+      "other": "Rametti bruni con fitti peli corti. Chioma stretta, spesso irregolare"
+    },
+    "Picea engelmannii": {
+      "shape": "Aghi singoli a quattro facce di 1,5–2,5 cm, sottili, flessibili, rivolti in avanti",
+      "edge": "Appuntiti ma flessibili e morbidi al tatto",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Da verde azzurro a grigio-verde su tutte le facce. Odore sgradevole se strofinati",
+      "fruit": "Cono pendulo di 3,5–7,5 cm, bruno chiaro. Squame sottili, flessibili, più lunghe che larghe, con punta frastagliata e ondulata",
+      "flower": "Giovani coni femminili verdi sfumati di rosso",
+      "bark": "Rossastra, sottile, squamosa e resinosa",
+      "other": "Rametti giallo chiaro con peli minuscoli. Chioma a guglia stretta"
+    },
+    "Picea × albertiana": {
+      "shape": "Aghi singoli a quattro facce, curvi, distribuiti quasi tutt’intorno al rametto, più fitti sopra",
+      "edge": "Punta corta e acuta",
+      "stalk": "Su pioli legnosi più alti che in Picea laxa, persistenti, che rendono ruvidi i rametti spogli",
+      "detail": "Verde azzurro con linee chiare sulle quattro facce",
+      "fruit": "Cono pendulo di 2,5–6 cm, bruno lucido, più corto e con squame più rigide che in Picea laxa. Bordo arrotondato, intero o ondulato",
+      "bark": "Grigia e solcata alla base, più bianca e a placche squadrate in alto",
+      "other": "Ibrido tra Picea laxa e Picea engelmannii. Comprende la cultivar nana da giardino ‘Conica’, fitta e conica"
+    },
+    "Picea breweriana": {
+      "shape": "Aghi singoli piatti di 2–3 cm, sporgenti tutt’intorno ai rametti penduli",
+      "edge": "Punta smussata, non punge",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Una faccia verde scuro lucido, l’altra con bande bianche",
+      "fruit": "Cono pendulo di 6–12 cm, ristretto alle estremità, porpora poi bruno-arancio. Squame arrotondate a margine intero, alla fine ripiegate all’indietro",
+      "flower": "Coni maschili bruni, femminili giovani rosso porpora scuro",
+      "bark": "Da grigia a bruna, si sfalda",
+      "other": "Rametti sottili come fruste, penduli a cortina, spesso lunghi 2 m. Non ancora penduli nei primi 10–20 anni"
+    },
+    "Picea jezoensis": {
+      "shape": "Aghi singoli piatti e sottili di 1–2 cm, fitti e sovrapposti sopra il rametto, divisi ai lati sotto",
+      "edge": "Punta corta, poco pungente",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Una faccia verde scuro, l’altra con due larghe bande bianco-argentee",
+      "fruit": "Cono pendulo di 4–7,5 cm, bruno chiaro. Squame sottili, strette, più lunghe che larghe, a margine frastagliato",
+      "flower": "Giovani coni femminili cremisi",
+      "bark": "Grigia a squame tonde, profondamente fessurata negli alberi vecchi",
+      "other": "Rametti lucidi senza peli da giallastri a bruno-rossastri. Gemme resinose"
+    },
+    "Picea polita": {
+      "shape": "Aghi singoli a quattro facce di 1,5–2 cm, molto spessi e rigidi, curvi a falce, tutt’intorno al rametto",
+      "edge": "Spina dura molto pungente",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Verde scuro lucido su tutte le facce",
+      "fruit": "Cono pendulo di 8–10 cm, bruno. Squame larghe e arrotondate con bordo irregolarmente dentato",
+      "flower": "Giovani coni femminili verde giallastro",
+      "bark": "Grigia e ruvida, a piccole scaglie irregolari",
+      "other": "Rametti robusti senza peli da giallo chiaro a bruno-gialli. Le vecchie squame delle gemme formano una guaina scura alla base dei getti"
+    },
+    "Picea smithiana": {
+      "shape": "Aghi singoli a quattro facce, sottili e curvi, lunghi 2–4 cm, tra i più lunghi del genere, tutt’intorno al rametto",
+      "edge": "Si assottigliano in una punta fine",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Da verde vivo a verde scuro uniforme sulle quattro facce",
+      "fruit": "Cono pendulo di 10–18 cm, bruno lucido. Squame larghe e arrotondate a margine intero",
+      "flower": "Giovani coni femminili verde vivo",
+      "bark": "Grigio-bruna con solchi superficiali e squame tonde o squadrate",
+      "other": "Rametti penduli, lucidi, senza peli, da grigi a bruno chiaro"
+    },
+    "Picea alcoquiana": {
+      "shape": "Aghi singoli a quattro facce, appena appiattiti, di 1–2 cm, rigidi, rivolti in avanti sopra il rametto, divisi sotto",
+      "edge": "Punta corta e acuta",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Verde scuro. Bande bianche evidenti su due facce, tenui sulle altre due",
+      "fruit": "Cono pendulo di 6–12 cm, porpora poi bruno. Squame arrotondate o appena ristrette, finemente dentate",
+      "flower": "Giovani coni femminili porpora rossastro",
+      "bark": "Da grigia a grigio-bruna, in scaglie sottili",
+      "other": "Rametti laterali senza peli, getti principali pelosi"
+    },
+    "Picea asperata": {
+      "shape": "Aghi singoli a quattro facce di 1–1,8 cm, rigidi, spesso curvi, tutt’intorno al rametto",
+      "edge": "Punta acuta e pungente",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "fruit": "Cono pendulo di 8–12 cm, grigio fulvo poi castano. Squame arrotondate a margine intero",
+      "bark": "Grigio-bruna e ruvida, si sfalda in scaglie sottili irregolari",
+      "other": "Rametti bruno-giallo chiaro, profondamente scanalati, con o senza peli. Da lontano ricorda Picea abies"
+    },
+    "Picea koyamae": {
+      "shape": "Aghi singoli a quattro facce, appena appiattiti, di 8–12 mm, fitti e robusti",
+      "edge": "Punta acuta o smussata",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Verde scuro, spesso con patina azzurrina. Bande bianche evidenti su due facce, tenui sulle altre due",
+      "fruit": "Cono pendulo di 4–10 cm, bruno chiaro. Squame larghe e arrotondate, molto consistenti, finemente dentate",
+      "flower": "Giovani coni femminili verde chiaro",
+      "bark": "Grigio-bruna, in scaglie cartacee",
+      "other": "Rametti bruno-rossastri con lieve patina cerosa, quasi senza peli sui getti principali. Gemme resinose"
+    },
+    "Picea rubens": {
+      "shape": "Aghi singoli a quattro facce di 1–1,5 cm, sottili, curvi e ritorti, fitti sopra il rametto",
+      "edge": "Punta corta",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Verde lucido da giallastro a scuro, senza riflessi azzurri",
+      "fruit": "Cono pendulo di 3–5 cm, bruno-rossastro lucido. Squame rigide, arrotondate, intere o finemente dentate. Cade poco dopo la maturazione",
+      "flower": "Giovani coni femminili verdi o verde violaceo",
+      "bark": "Bruno-rossastra e squamosa",
+      "other": "Rametti bruni e pelosi. Chioma stretta"
+    },
+    "Picea glehnii": {
+      "shape": "Aghi singoli a quattro facce, appena appiattiti, di 6–12 mm, sottili e fitti",
+      "edge": "Punta smussata, acuta sugli alberi giovani",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Verde intenso. Bande bianche evidenti su due facce, solo linee interrotte sulle altre due",
+      "fruit": "Cono pendulo di 5–8 cm, viola poi bruno lucido. Squame quasi tonde, intere o finemente dentate",
+      "flower": "Giovani coni femminili viola, raramente verdi",
+      "bark": "Dal bruno-rossastro al cioccolato, in scaglie sottili, insolita nel genere",
+      "other": "Rametti bruno-rossastri con fitti peli corti, spesso solo nei solchi"
+    },
+    "Picea likiangensis": {
+      "shape": "Aghi singoli piuttosto piatti a quattro facce di 0,8–1,5 cm, sovrapposti sopra il rametto, divisi sotto",
+      "edge": "Punta acuta o smussata",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Due bande bianche su un lato, l’altro verde con una o poche linee bianche interrotte",
+      "fruit": "Cono pendulo di 5–8 cm. Squame sottili e flessibili, più lunghe che larghe, a margine ondulato e frastagliato",
+      "bark": "Grigia, spessa, profondamente solcata",
+      "other": "Rametti da giallo chiaro a bruno-arancio o bruno-rossastri, di solito più o meno pelosi"
+    },
+    "Picea brachytyla": {
+      "shape": "Aghi singoli piatti lunghi 1–2,4 cm e larghi 1–1,5 mm, sovrapposti sopra il rametto e divisi sotto",
+      "edge": "Punta un po’ smussata o acuta e cornea",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Una faccia verde, l’altra con due larghe bande bianco-azzurre",
+      "fruit": "Cono pendulo di 6–12 cm, bruno opaco. Squame larghe e arrotondate a bordo intero o ristrette e ondulate",
+      "flower": "Giovani coni femminili verdastri sfumati di porpora",
+      "bark": "Grigio-bruna chiara e liscia, poi scura e profondamente fessurata",
+      "other": "Rametti penduli da gialli a bruno-arancio, senza peli o poco pelosi"
+    },
+    "Picea morrisonicola": {
+      "shape": "Aghi singoli a quattro facce di 1–1,5 cm",
+      "edge": "Punta acuta",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "fruit": "Cono pendulo di 5–7 cm, violaceo. Squame arrotondate a margine intero",
+      "bark": "Grigio-bruna, squamosa, si sfalda",
+      "other": "Rametti senza peli, bruni o bruno-giallastri"
+    },
+    "Picea schrenkiana": {
+      "shape": "Aghi singoli a quattro facce smussate, di 2–3,5 cm, rigidi, fitti, rivolti in avanti sopra il rametto",
+      "edge": "Si assottigliano in una punta acuta",
+      "stalk": "Su un piolo legnoso che resta sul rametto e lo rende ruvido quando perde gli aghi",
+      "detail": "Verde scuro da opaco a lucido, uniforme su tutte le facce",
+      "fruit": "Cono pendulo di 7–10 cm, bruno scuro lucido. Squame molto sovrapposte, arrotondate, con margine intero o ondulato",
+      "other": "Rametti penduli grigi, senza peli o con pochi peli. Chioma spesso strettissima"
+    }
+  },
+  "similar": [
+    {
+      "a": "Picea abies",
+      "b": "Abies alba",
+      "differences": [
+        [
+          "shape",
+          "A quattro facce, rotola tra le dita",
+          "Piatto, 1,5–3 cm, non rotola"
+        ],
+        [
+          "edge",
+          "Una sola punta acuta o smussata e cornea",
+          "Punta arrotondata con piccolo incavo"
+        ],
+        [
+          "stalk",
+          "Su piolo legnoso, rametti spogli ruvidi come una raspa",
+          "Base a ventosa tonda, rametti spogli lisci"
+        ],
+        [
+          "detail",
+          "Verde uniforme su tutte le facce",
+          "Verde scuro sopra, due bande bianche sotto"
+        ],
+        [
+          "fruit",
+          "Pendulo, cade intero",
+          "Eretto, si disfa sull’albero e non si trova intero a terra"
+        ],
+        [
+          "bark",
+          "Bruno-rossastra a piccole squame",
+          "Grigiastra, a lungo liscia"
+        ]
+      ]
+    },
+    {
+      "a": "Picea abies",
+      "b": "Picea sitchensis",
+      "differences": [
+        [
+          "shape",
+          "A quattro facce, rotola tra le dita",
+          "Piatto, non rotola"
+        ],
+        [
+          "edge",
+          "Punta da smussata ad acuta, poco pungente",
+          "Spina dura molto pungente"
+        ],
+        [
+          "detail",
+          "Verde uniforme",
+          "Verde su un lato, due bande bianco-argentee sull’altro"
+        ],
+        [
+          "fruit",
+          "9–17 cm, squame consistenti ristrette in punta tronca",
+          "5–10 cm, squame cartacee ondulate e frastagliate"
+        ],
+        [
+          "bark",
+          "Bruno-rossastra a piccole squame",
+          "Da grigia a bruno-violacea, placche sottili poco aderenti"
+        ],
+        [
+          "twig",
+          "Da bruno-arancio a rossastro",
+          "Da beige chiaro a giallastro"
+        ]
+      ]
+    },
+    {
+      "a": "Picea abies",
+      "b": "Picea obovata",
+      "differences": [
+        [
+          "shape",
+          "1–2,5 cm",
+          "1–1,8 cm"
+        ],
+        [
+          "fruit",
+          "9–17 cm, squame ristrette in punta tronca o dentata",
+          "6–10 cm, squame regolarmente arrotondate"
+        ],
+        [
+          "twig",
+          "Senza peli o quasi",
+          "Con peli minuscoli"
+        ]
+      ]
+    },
+    {
+      "a": "Picea abies",
+      "b": "Picea orientalis",
+      "differences": [
+        [
+          "shape",
+          "1–2,5 cm",
+          "Solo 6–10 mm, aderenti al rametto"
+        ],
+        [
+          "edge",
+          "Da smussati ad acuti",
+          "Sempre smussati o arrotondati"
+        ],
+        [
+          "detail",
+          "Verde scuro spesso lucido",
+          "Verde molto scuro e lucido"
+        ],
+        [
+          "fruit",
+          "9–17 cm, squame tronche o dentate in punta",
+          "6–10 cm, sottile, squame arrotondate a margine intero"
+        ],
+        [
+          "twig",
+          "Senza peli o quasi",
+          "Con fitti peli corti"
+        ]
+      ]
+    },
+    {
+      "a": "Picea abies",
+      "b": "Picea omorika",
+      "differences": [
+        [
+          "shape",
+          "A quattro facce, rotola tra le dita",
+          "Piatto, non rotola"
+        ],
+        [
+          "detail",
+          "Verde uniforme",
+          "Verde scuro su un lato, due larghe bande bianche sull’altro"
+        ],
+        [
+          "fruit",
+          "9–17 cm, lungo e cilindrico",
+          "3–6 cm, ovato"
+        ],
+        [
+          "habit",
+          "Cono largo",
+          "Guglia strettissima"
+        ]
+      ]
+    },
+    {
+      "a": "Picea abies",
+      "b": "Picea pungens",
+      "differences": [
+        [
+          "shape",
+          "1–2,5 cm, per lo più rivolti avanti",
+          "1,6–3 cm, robusti, tutt’intorno al rametto"
+        ],
+        [
+          "edge",
+          "Poco pungente",
+          "Spina acuta molto pungente"
+        ],
+        [
+          "detail",
+          "Verde scuro",
+          "Da verde azzurro ad argenteo, raramente verde opaco"
+        ],
+        [
+          "fruit",
+          "9–17 cm, squame consistenti",
+          "5–12 cm, paglierino, squame flessibili ondulate e frastagliate"
+        ]
+      ]
+    },
+    {
+      "a": "Picea abies",
+      "b": "Picea × fennica",
+      "differences": [
+        [
+          "fruit",
+          "9–17 cm, squame ristrette in punta tronca o dentata",
+          "Piccolo come in Picea obovata, squame più tonde e finemente dentate"
+        ]
+      ]
+    },
+    {
+      "a": "Picea abies",
+      "b": "Pseudotsuga menziesii",
+      "differences": [
+        [
+          "shape",
+          "A quattro facce, rotola tra le dita",
+          "Piatto e morbido, non rotola"
+        ],
+        [
+          "edge",
+          "Rigido, da smussato ad acuto",
+          "Morbido, smussato o acuto"
+        ],
+        [
+          "stalk",
+          "Su piolo legnoso, rametti spogli ruvidi",
+          "Breve picciolo sottile, rametti spogli quasi lisci"
+        ],
+        [
+          "fruit",
+          "9–17 cm, nulla sporge tra le squame",
+          "Tra le squame sporgono linguette a tre punte"
+        ],
+        [
+          "bark",
+          "Piccole squame sottili",
+          "Spessa e suberosa, profondamente fessurata con l’età"
+        ]
+      ]
+    },
+    {
+      "a": "Picea abies",
+      "b": "Picea asperata",
+      "differences": [
+        [
+          "shape",
+          "1–2,5 cm, divisi sotto il rametto",
+          "1–1,8 cm, tutt’intorno al rametto"
+        ],
+        [
+          "edge",
+          "Poco pungente",
+          "Rigido e pungente"
+        ],
+        [
+          "fruit",
+          "9–17 cm, squame tronche o dentate",
+          "8–12 cm, inizialmente grigio fulvo, squame arrotondate a margine intero"
+        ],
+        [
+          "bark",
+          "Piccole squame sottili",
+          "Si sfalda in scaglie sottili irregolari"
+        ]
+      ]
+    },
+    {
+      "a": "Picea obovata",
+      "b": "Picea × fennica",
+      "differences": [
+        [
+          "fruit",
+          "Squame arrotondate a bordo di solito intero",
+          "Squame arrotondate e finemente dentate o più simili a quelle di Picea abies"
+        ]
+      ]
+    },
+    {
+      "a": "Picea sitchensis",
+      "b": "Picea × lutzii",
+      "differences": [
+        [
+          "shape",
+          "Chiaramente piatto",
+          "Appena appiattito, ancora un po’ quadrangolare"
+        ],
+        [
+          "edge",
+          "Spina molto pungente",
+          "Acuto ma meno pungente"
+        ],
+        [
+          "detail",
+          "Faccia verde vivo quasi priva di linee bianche",
+          "Qualche linea bianca anche sulla faccia verde"
+        ],
+        [
+          "fruit",
+          "5–10 cm, squame più lunghe che larghe",
+          "3–7 cm, squame più arrotondate"
+        ]
+      ]
+    },
+    {
+      "a": "Picea sitchensis",
+      "b": "Picea jezoensis",
+      "differences": [
+        [
+          "shape",
+          "1,5–2,5 cm, tutt’intorno al rametto",
+          "1–2 cm, sovrapposti sopra, divisi sotto"
+        ],
+        [
+          "edge",
+          "Spina dura molto pungente",
+          "Punta corta poco pungente"
+        ],
+        [
+          "fruit",
+          "5–10 cm",
+          "4–7,5 cm, cremisi da giovane"
+        ]
+      ]
+    },
+    {
+      "a": "Picea sitchensis",
+      "b": "Picea omorika",
+      "differences": [
+        [
+          "shape",
+          "1,5–2,5 cm, tutt’intorno al rametto",
+          "0,8–2 cm, sovrapposti sopra, divisi sotto"
+        ],
+        [
+          "edge",
+          "Spina dura molto pungente",
+          "Estremità smussata con punta minuscola"
+        ],
+        [
+          "fruit",
+          "5–10 cm, chiaro, squame cartacee frastagliate",
+          "3–6 cm, ovato, bruno lucido, squame rigide quasi tonde"
+        ],
+        [
+          "twig",
+          "Senza peli",
+          "Peloso"
+        ],
+        [
+          "habit",
+          "Cono largo e aperto",
+          "Guglia strettissima"
+        ]
+      ]
+    },
+    {
+      "a": "Picea sitchensis",
+      "b": "Picea pungens",
+      "differences": [
+        [
+          "shape",
+          "Piatto, non rotola tra le dita",
+          "A quattro facce, rotola tra le dita"
+        ],
+        [
+          "detail",
+          "Verde da un lato, bande argentee dall’altro",
+          "Verde azzurro o argenteo uniforme"
+        ],
+        [
+          "fruit",
+          "Squame cartacee, cade presto dopo la maturazione",
+          "Squame sottili ma resistenti, spesso persiste fino all’autunno seguente"
+        ],
+        [
+          "bark",
+          "Squame sottili poco aderenti",
+          "Spessa e profondamente solcata con l’età"
+        ]
+      ]
+    },
+    {
+      "a": "Picea sitchensis",
+      "b": "Pseudotsuga menziesii",
+      "differences": [
+        [
+          "edge",
+          "Spina dura molto pungente",
+          "Morbido, non punge"
+        ],
+        [
+          "stalk",
+          "Su piolo legnoso, rametti spogli ruvidi",
+          "Breve picciolo sottile, rametti spogli quasi lisci"
+        ],
+        [
+          "fruit",
+          "Nulla sporge tra le squame cartacee",
+          "Tra le squame sporgono linguette a tre punte"
+        ],
+        [
+          "bark",
+          "Squame sottili poco aderenti",
+          "Spessa e suberosa, profondamente fessurata con l’età"
+        ]
+      ]
+    },
+    {
+      "a": "Picea pungens",
+      "b": "Abies concolor",
+      "differences": [
+        [
+          "shape",
+          "Rigido a quattro facce, rotola tra le dita",
+          "Piatto e flessibile, non rotola"
+        ],
+        [
+          "edge",
+          "Spina acuta molto pungente",
+          "Smussato, non punge"
+        ],
+        [
+          "stalk",
+          "Su piolo legnoso, rametti spogli ruvidi",
+          "Base a ventosa tonda, rametti spogli lisci"
+        ],
+        [
+          "fruit",
+          "Pendulo, cade intero",
+          "Eretto, si disfa sull’albero"
+        ]
+      ]
+    },
+    {
+      "a": "Picea pungens",
+      "b": "Picea engelmannii",
+      "differences": [
+        [
+          "shape",
+          "Robusti e rigidi, tutt’intorno al rametto",
+          "Sottili e flessibili, rivolti avanti"
+        ],
+        [
+          "edge",
+          "Molto pungente",
+          "Morbido al tatto"
+        ],
+        [
+          "fruit",
+          "5–12 cm",
+          "3,5–7,5 cm"
+        ],
+        [
+          "twig",
+          "Robusto, senza peli",
+          "Con peli minuscoli"
+        ]
+      ]
+    },
+    {
+      "a": "Picea pungens",
+      "b": "Picea laxa",
+      "differences": [
+        [
+          "shape",
+          "1,6–3 cm, robusti",
+          "0,8–2 cm, sottili"
+        ],
+        [
+          "edge",
+          "Spina acuta molto pungente",
+          "Poco pungente"
+        ],
+        [
+          "fruit",
+          "5–12 cm, squame ristrette in punta ondulata e frastagliata",
+          "2,5–7 cm, squame arrotondate a margine intero"
+        ]
+      ]
+    },
+    {
+      "a": "Picea pungens",
+      "b": "Picea polita",
+      "differences": [
+        [
+          "shape",
+          "1,6–3 cm",
+          "1,5–2 cm, molto spessi e falciformi"
+        ],
+        [
+          "detail",
+          "Da verde azzurro ad argenteo, raramente verde opaco",
+          "Verde scuro lucido"
+        ],
+        [
+          "fruit",
+          "Squame sottili, flessibili e ristrette",
+          "Squame larghe e arrotondate a bordo dentato"
+        ]
+      ]
+    },
+    {
+      "a": "Picea laxa",
+      "b": "Picea engelmannii",
+      "differences": [
+        [
+          "shape",
+          "0,8–2 cm",
+          "1,5–2,5 cm, flessibili e morbidi"
+        ],
+        [
+          "fruit",
+          "Squame arrotondate a margine intero",
+          "Squame più lunghe che larghe, frastagliate in punta"
+        ],
+        [
+          "twig",
+          "Di solito senza peli",
+          "Con peli minuscoli"
+        ]
+      ]
+    },
+    {
+      "a": "Picea laxa",
+      "b": "Picea × albertiana",
+      "differences": [
+        [
+          "stalk",
+          "Pioli bassi",
+          "Pioli più alti"
+        ],
+        [
+          "fruit",
+          "Squame sottili e flessibili",
+          "Cono più corto, squame più rigide"
+        ]
+      ]
+    },
+    {
+      "a": "Picea laxa",
+      "b": "Picea mariana",
+      "differences": [
+        [
+          "shape",
+          "0,8–2 cm",
+          "0,6–1,8 cm"
+        ],
+        [
+          "detail",
+          "Verde azzurro chiaro, odore sgradevole se strofinati",
+          "Verde azzurro più scuro e opaco"
+        ],
+        [
+          "fruit",
+          "2,5–7 cm, sottile e chiaro, squame flessibili, cade presto",
+          "2–3,5 cm, ovato, squame rigide, persiste per anni"
+        ],
+        [
+          "twig",
+          "Di solito senza peli",
+          "Con fitti peli corti"
+        ]
+      ]
+    },
+    {
+      "a": "Picea laxa",
+      "b": "Picea × lutzii",
+      "differences": [
+        [
+          "shape",
+          "A quattro facce",
+          "Appena appiattito"
+        ],
+        [
+          "edge",
+          "Poco pungente",
+          "Acuto"
+        ],
+        [
+          "detail",
+          "Colore quasi uniforme su tutte le facce",
+          "Più bianco su una faccia"
+        ],
+        [
+          "fruit",
+          "Squame arrotondate a margine intero",
+          "Squame un po’ frastagliate, più simili a quelle di Picea sitchensis"
+        ]
+      ]
+    },
+    {
+      "a": "Picea omorika",
+      "b": "Picea jezoensis",
+      "differences": [
+        [
+          "edge",
+          "Estremità smussata con punta minuscola",
+          "Punta corta"
+        ],
+        [
+          "fruit",
+          "Ovato, squame rigide quasi tonde",
+          "Cilindrico, squame sottili, strette e frastagliate"
+        ],
+        [
+          "twig",
+          "Bruno e peloso",
+          "Da giallastro a bruno-rossastro, lucido e senza peli"
+        ],
+        [
+          "habit",
+          "Guglia strettissima",
+          "Cono più largo"
+        ]
+      ]
+    },
+    {
+      "a": "Picea omorika",
+      "b": "Picea breweriana",
+      "differences": [
+        [
+          "shape",
+          "0,8–2 cm, divisi sotto il rametto",
+          "2–3 cm, tutt’intorno al rametto"
+        ],
+        [
+          "fruit",
+          "3–6 cm, ovato",
+          "6–12 cm, ristretto alle estremità"
+        ],
+        [
+          "habit",
+          "Guglia stretta con rametti laterali corti",
+          "Rametti penduli a lunghe cortine, tranne negli alberi giovani"
+        ]
+      ]
+    },
+    {
+      "a": "Picea omorika",
+      "b": "Picea brachytyla",
+      "differences": [
+        [
+          "shape",
+          "Larghi circa 2 mm",
+          "Larghi 1–1,5 mm"
+        ],
+        [
+          "fruit",
+          "3–6 cm, ovato",
+          "6–12 cm, cilindrico"
+        ],
+        [
+          "habit",
+          "Guglia stretta con rami corti",
+          "Rami lunghi e aperti, rametti penduli"
+        ]
+      ]
+    },
+    {
+      "a": "Picea jezoensis",
+      "b": "Picea brachytyla",
+      "differences": [
+        [
+          "fruit",
+          "4–7,5 cm, squame strette e frastagliate",
+          "6–12 cm, squame per lo più larghe e arrotondate"
+        ],
+        [
+          "habit",
+          "Rametti non penduli",
+          "Rametti penduli"
+        ]
+      ]
+    },
+    {
+      "a": "Picea orientalis",
+      "b": "Picea glehnii",
+      "differences": [
+        [
+          "detail",
+          "Verde molto lucido su tutte le facce",
+          "Due facce con bande bianche evidenti"
+        ],
+        [
+          "fruit",
+          "6–10 cm, sottile",
+          "5–8 cm"
+        ],
+        [
+          "bark",
+          "Bruna a piccole squame",
+          "Da bruno-rossastra a cioccolato, scaglie sottili"
+        ]
+      ]
+    },
+    {
+      "a": "Picea mariana",
+      "b": "Picea rubens",
+      "differences": [
+        [
+          "detail",
+          "Verde azzurro opaco",
+          "Verde lucido da giallastro a scuro"
+        ],
+        [
+          "fruit",
+          "2–3,5 cm, grigio-bruno opaco, persiste per anni",
+          "3–5 cm, bruno-rossastro lucido, cade presto"
+        ]
+      ]
+    },
+    {
+      "a": "Picea abies",
+      "b": "Picea rubens",
+      "differences": [
+        [
+          "shape",
+          "1–2,5 cm",
+          "1–1,5 cm, curvi e ritorti"
+        ],
+        [
+          "fruit",
+          "9–17 cm",
+          "3–5 cm"
+        ],
+        [
+          "twig",
+          "Senza peli o quasi",
+          "Peloso"
+        ]
+      ]
+    },
+    {
+      "a": "Picea smithiana",
+      "b": "Picea schrenkiana",
+      "differences": [
+        [
+          "shape",
+          "2–4 cm, sottili e curvi",
+          "2–3,5 cm, rigidi e più fitti"
+        ],
+        [
+          "fruit",
+          "10–18 cm",
+          "7–10 cm"
+        ]
+      ]
+    },
+    {
+      "a": "Picea smithiana",
+      "b": "Picea breweriana",
+      "differences": [
+        [
+          "shape",
+          "A quattro facce, rotola tra le dita",
+          "Piatto, non rotola"
+        ],
+        [
+          "edge",
+          "Punta fine e acuta",
+          "Smussato"
+        ],
+        [
+          "detail",
+          "Verde uniforme",
+          "Verde su un lato, bande bianche sull’altro"
+        ],
+        [
+          "fruit",
+          "10–18 cm",
+          "6–12 cm"
+        ]
+      ]
+    },
+    {
+      "a": "Picea alcoquiana",
+      "b": "Picea koyamae",
+      "differences": [
+        [
+          "shape",
+          "1–2 cm",
+          "8–12 mm"
+        ],
+        [
+          "fruit",
+          "Porpora da giovane",
+          "Verde chiaro da giovane"
+        ]
+      ]
+    },
+    {
+      "a": "Picea glehnii",
+      "b": "Picea koyamae",
+      "differences": [
+        [
+          "fruit",
+          "5–8 cm, viola da giovane",
+          "4–10 cm, verde chiaro da giovane"
+        ],
+        [
+          "bark",
+          "Da bruno-rossastra a cioccolato",
+          "Grigio-bruna"
+        ],
+        [
+          "twig",
+          "Con fitti peli corti",
+          "Quasi senza peli sui getti principali"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      "Aghi piatti, non rotolano tra le dita. Una faccia verde e l’altra con due bande bianche o argentee evidenti",
+      "Aghi a quattro facce o quasi, rotolano tra le dita. Nessuna faccia tutta verde opposta a una bianca"
+    ],
+    "2": [
+      "Punta dura, acuta e molto pungente",
+      "Estremità smussata o con punta corta poco pungente"
+    ],
+    "3": [
+      "Faccia verde senza linee bianche o con tracce appena visibili. Aghi chiaramente piatti. Coni di 5–10 cm",
+      "Qualche linea bianca anche sulla faccia verde. Aghi appena appiattiti. Coni di 3–7 cm"
+    ],
+    "4": [
+      "Aghi di 2–3 cm tutt’intorno al rametto. Negli alberi adulti rametti penduli a lunghe cortine",
+      "Aghi per lo più sotto i 2 cm, divisi ai due lati sotto il rametto"
+    ],
+    "5": [
+      "Faccia verde con una o poche linee bianche interrotte",
+      "Faccia verde uniforme"
+    ],
+    "6": [
+      "Cono ovato di 3–6 cm con squame rigide quasi tonde. Rametti pelosi. Chioma a guglia strettissima",
+      "Cono cilindrico di 4–12 cm. Rametti senza peli o quasi. Chioma più larga"
+    ],
+    "7": [
+      "Cono di 4–7,5 cm, squame sottili e strette a margine frastagliato",
+      "Cono di 6–12 cm, squame per lo più larghe e arrotondate. Rametti penduli"
+    ],
+    "8": [
+      "Aghi rigidi con punta acuta molto pungente, tutt’intorno al rametto",
+      "Aghi smussati o acuti ma poco pungenti o flessibili"
+    ],
+    "9": [
+      "Aghi per lo più di 2–3,5 cm",
+      "Aghi di 1–2 cm"
+    ],
+    "10": [
+      "Aghi robusti, di solito azzurrini o argentei. Rametti robusti da bruno-gialli a bruno-arancio",
+      "Aghi verde scuro, fitti. Rametti grigi e penduli"
+    ],
+    "11": [
+      "Aghi molto spessi, curvi a falce, verde scuro lucido. Squame dei coni a margine dentato",
+      "Aghi più sottili, diritti o appena curvi. Se ci sono coni, le squame hanno margine intero"
+    ],
+    "12": [
+      "Aghi a quattro facce di colore quasi uniforme. Coni di 8–12 cm",
+      "Aghi appena appiattiti, più bianchi su una faccia. Coni di 3–7 cm"
+    ],
+    "13": [
+      "Aghi lunghi e sottili, di solito di 2–4 cm. Rametti penduli grigiastri",
+      "Aghi per lo più di 1–2,5 cm"
+    ],
+    "14": [
+      "Cono di 10–18 cm. Aghi sottili e curvi",
+      "Cono di 7–10 cm. Aghi rigidi e fitti"
+    ],
+    "15": [
+      "Aghi molto corti, di solito di 6–12 mm",
+      "Aghi di solito più lunghi di 12 mm"
+    ],
+    "16": [
+      "Aghi verde scuro molto lucido su tutte le facce, smussati e aderenti al rametto",
+      "Aghi con linee o bande bianche evidenti su almeno due facce"
+    ],
+    "17": [
+      "Cono ovato di 2–3,5 cm, persiste per anni. Aghi verde azzurro opaco",
+      "Cono cilindrico di 2,5–10 cm, cade prima"
+    ],
+    "18": [
+      "Aghi verde azzurro chiaro quasi uniforme, odore sgradevole se strofinati",
+      "Aghi verde scuro con due facce nettamente più bianche delle altre"
+    ],
+    "19": [
+      "Corteccia da bruno-rossastra a cioccolato in scaglie sottili. Rametti con fitti peli corti almeno nei solchi",
+      "Corteccia grigio-bruna a scaglie cartacee. Getti principali quasi senza peli"
+    ],
+    "20": [
+      "Aghi azzurrini o grigio-verdi, spesso con odore sgradevole se strofinati",
+      "Aghi verdi uniformi o con bande bianche su due facce, senza riflessi azzurri"
+    ],
+    "21": [
+      "Cono ovato di 2–3,5 cm, persistente per anni, con squame rigide",
+      "Cono più lungo e sottile di 2,5–7,5 cm, con squame sottili"
+    ],
+    "22": [
+      "Squame più lunghe che larghe, con punta frastagliata e ondulata. Aghi morbidi e flessibili",
+      "Squame arrotondate a margine intero o appena ondulato"
+    ],
+    "23": [
+      "Due facce dell’ago nettamente più bianche delle altre due",
+      "Le quattro facce quasi dello stesso verde"
+    ],
+    "24": [
+      "Squame consistenti e arrotondate con bordo quasi regolare. Cono di 6–12 cm",
+      "Squame sottili e flessibili con bordo ondulato e frastagliato. Cono di 5–8 cm"
+    ],
+    "25": [
+      "Cono di 9–17 cm, squame ristrette in punta tronca o dentata",
+      "Cono fino a 10 cm, squame arrotondate"
+    ],
+    "26": [
+      "Cono di 3–5 cm. Aghi curvi e ritorti, verde lucido da giallastro a scuro",
+      "Cono di 5–10 cm"
+    ],
+    "27": [
+      "Rametti con peli minuscoli",
+      "Rametti senza peli"
+    ]
+  },
+  "review": {
+    "Picea abies": {
+      "source": "https://www.treesandshrubsonline.org/articles/picea/picea-abies/",
+      "checked": "Aghi a sezione quadrangolare, con linee stomatiche sulle quattro facce.",
+      "question": "Verificare quanto il margine delle squame del cono vari tra le popolazioni."
+    }
+  }
+}

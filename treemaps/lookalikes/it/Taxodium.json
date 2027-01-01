@@ -1,0 +1,32 @@
+{
+  "genus": "Taxodium",
+  "species": {},
+  "similar": [
+    {
+      "a": "Taxodium distichum",
+      "b": "Larix decidua",
+      "differences": [
+        [
+          "shape",
+          "aghi su due file complanari su rametti laterali morbidi",
+          "ciuffi di molti aghi su brevi speroni legnosi"
+        ],
+        [
+          "fruit",
+          "tondo, si disgrega",
+          "ovato, resta intero sul rametto per anni"
+        ],
+        [
+          "bark",
+          "fibrosa a lunghe strisce",
+          "a squame spesse"
+        ],
+        [
+          "place",
+          "piantato vicino all’acqua",
+          "montagne, piantagioni e terreni più asciutti"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "genus": "Tsuga",
+  "species": {},
+  "similar": [
+    {
+      "a": "Tsuga heterophylla",
+      "b": "Picea abies",
+      "differences": [
+        [
+          "shape",
+          "piatti, morbidi e in due file",
+          "a quattro facce, rigidi, tutt’intorno al rametto"
+        ],
+        [
+          "edge",
+          "punta arrotondata",
+          "punta acuta"
+        ],
+        [
+          "detail",
+          "bianco sotto",
+          "verde uniforme su tutte le facce"
+        ],
+        [
+          "fruit",
+          "2–2,5 cm",
+          "10–15 cm"
+        ],
+        [
+          "habit",
+          "getto apicale pendulo",
+          "getto apicale rigido ed eretto"
+        ]
+      ]
+    },
+    {
+      "a": "Tsuga heterophylla",
+      "b": "Abies alba",
+      "differences": [
+        [
+          "shape",
+          "0,6–1,8 cm, lunghi e corti mescolati",
+          "1,5–3 cm, in file regolari"
+        ],
+        [
+          "edge",
+          "arrotondato e finemente dentato",
+          "inciso, a margine liscio"
+        ],
+        [
+          "stalk",
+          "picciolo sottile su piccolo cuscinetto sporgente",
+          "cicatrice tonda e piatta, rametto liscio"
+        ],
+        [
+          "fruit",
+          "pendulo, 2–2,5 cm",
+          "eretto, 10–15 cm, si disgrega sulla pianta"
+        ],
+        [
+          "habit",
+          "getto apicale pendulo",
+          "getto apicale rigido ed eretto"
+        ]
+      ]
+    }
+  ]
+}

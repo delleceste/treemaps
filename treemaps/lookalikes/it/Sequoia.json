@@ -1,0 +1,37 @@
+{
+  "genus": "Sequoia",
+  "species": {},
+  "similar": [
+    {
+      "a": "Sequoia sempervirens",
+      "b": "Abies alba",
+      "differences": [
+        [
+          "shape",
+          "6–18 mm, corte squame sui getti principali",
+          "1,5–3 cm, aghi anche sui getti principali"
+        ],
+        [
+          "edge",
+          "punta breve",
+          "apice ottuso inciso"
+        ],
+        [
+          "stalk",
+          "base decorrente sul rametto verde",
+          "base tonda a ventosa, lascia una cicatrice circolare"
+        ],
+        [
+          "fruit",
+          "2–2,5 cm, pendulo",
+          "grande cono eretto che si disgrega sulla pianta"
+        ],
+        [
+          "bark",
+          "rossa, spessa e morbida",
+          "grigia, liscia, poi fessurata in piccole placche"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "genus": "Pseudotsuga",
+  "species": {},
+  "similar": [
+    {
+      "a": "Pseudotsuga menziesii",
+      "b": "Picea abies",
+      "differences": [
+        [
+          "shape",
+          "piatti, morbidi e flessibili",
+          "a quattro facce, rigidi, rotolano tra le dita"
+        ],
+        [
+          "stalk",
+          "lascia una piccola cicatrice ovale, rametti spogli quasi lisci",
+          "inserito su un piolo bruno, rametti spogli ruvidi come una raspa"
+        ],
+        [
+          "detail",
+          "due bande grigiastre sotto, odore dolce e fruttato se strofinati",
+          "verde uniforme su tutte le facce"
+        ],
+        [
+          "fruit",
+          "5–10 cm, con brattee a tre punte sporgenti",
+          "10–15 cm, senza brattee visibili"
+        ],
+        [
+          "bark",
+          "bruna, sugherosa, profondamente solcata",
+          "bruno rossastra, sottile, finemente desquamante"
+        ],
+        [
+          "bud",
+          "lunghe, sottili e appuntite",
+          "più corte e ovoidali"
+        ]
+      ]
+    },
+    {
+      "a": "Pseudotsuga menziesii",
+      "b": "Abies grandis",
+      "differences": [
+        [
+          "shape",
+          "2–3 cm, disposti intorno al rametto",
+          "3–6 cm, in due file complanari"
+        ],
+        [
+          "edge",
+          "mai inciso",
+          "inciso"
+        ],
+        [
+          "stalk",
+          "piccola cicatrice ovale",
+          "cicatrice circolare piatta"
+        ],
+        [
+          "detail",
+          "bande grigiastre sotto",
+          "bande bianche sotto, odore di pompelmo se strofinati"
+        ],
+        [
+          "fruit",
+          "pendulo, cade intero, con brattee sporgenti",
+          "eretto, si disgrega sulla pianta, con brattee nascoste"
+        ],
+        [
+          "bud",
+          "lunghe e acuminate",
+          "piccole, ottuse, poco resinose"
+        ]
+      ]
+    },
+    {
+      "a": "Pseudotsuga menziesii",
+      "b": "Picea sitchensis",
+      "differences": [
+        [
+          "shape",
+          "morbidi e sottili",
+          "rigidi e appiattiti"
+        ],
+        [
+          "edge",
+          "ottuso o poco appuntito, non punge",
+          "acutissimo, punge la mano"
+        ],
+        [
+          "stalk",
+          "rametti spogli quasi lisci",
+          "inserito su un piolo, rametti spogli ruvidi"
+        ],
+        [
+          "detail",
+          "bande grigiastre sotto",
+          "bande bianco azzurre su un lato"
+        ],
+        [
+          "fruit",
+          "brattee sporgenti a tre punte",
+          "squame sottili cartacee a bordo ondulato, brattee invisibili"
+        ],
+        [
+          "bark",
+          "solcata e sugherosa",
+          "sottile, a scaglie libere tondeggianti"
+        ]
+      ]
+    }
+  ]
+}
