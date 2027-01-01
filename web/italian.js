@@ -97,6 +97,10 @@ const labels = {
   'Download offline guide': 'Scarica la guida offline',
   'Downloaded': 'Scaricata il',
   'Sources and terms': 'Fonti e condizioni d’uso',
+  'Terms and conditions': 'Termini e condizioni',
+  'Sources of what the map shows now:': 'Fonti di ciò che la mappa mostra ora:',
+  'The sources set these terms:': 'Le fonti pongono queste condizioni:',
+  'Treemaps is not an official product of any of them, and none of them endorses it.': 'Treemaps non è un prodotto ufficiale di nessuna di esse, e nessuna lo approva.',
   'tree species': 'specie arboree',
   'Native status applies to this whole region': 'Lo stato di autoctonia vale per l’intera regione',
   'No trees match these filters.': 'Nessun albero corrisponde a questi filtri.',
@@ -204,7 +208,7 @@ export function italian(text) {
 export function localizeItalian() {
   // Translate direct text nodes so controls retain their inputs, icons and event listeners.
   const scope = document.querySelectorAll(
-    'body > header *, #main-nav *, #saved *, #panel *, #simple *, #photo *, #photo-point-controls *, #too-far, #restore',
+    'body > header *, #main-nav *, #saved *, #credits *, #panel *, #simple *, #photo *, #photo-point-controls *, #too-far, #restore',
   );
   for (const element of scope) {
     for (const node of element.childNodes) {

@@ -165,7 +165,7 @@ input:focus-visible + .swatch { outline: 2px solid var(--accent); outline-offset
 #credits-line span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } #credits-line u { color: var(--accent); }
 #panel.closed #credits-line { display: none; }
 
-/* The simple view covers everything with names; the credits move into it while it is open. */
+/* The simple view covers everything with names; the line with the sources moves into it while it is open. */
 #message a, #simple-message a { color: var(--accent); }
 #simple { position: fixed; z-index: 4; inset: 0; display: flex; flex-direction: column; background: var(--surface); }
 #simple-content { flex: 1; overflow: auto; overscroll-behavior: contain; width: 100%; max-width: 760px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 16px 12px; }
@@ -180,8 +180,9 @@ input:focus-visible + .swatch { outline: 2px solid var(--accent); outline-offset
 #simple footer button { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--hover); cursor: pointer; }
 #simple #credits-line { width: 100%; max-width: 760px; margin: 0 auto; }
 .busy #simple-cloud { opacity: .45; }
-#credits { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 13px; line-height: 1.4; }
-#credits h2 { margin: 0 0 6px; font-size: 14px; color: var(--ink); } #credits p { margin: 8px 0; }
+#credits { padding: 16px; color: var(--ink-2); font-size: 13px; line-height: 1.4; }
+#credits form { position: sticky; bottom: -16px; margin: 0 -16px -16px; padding: 8px 16px 12px; background: var(--surface); }
+#credits h2 { margin: 0 0 6px; color: var(--ink); } #credits p { margin: 8px 0; }
 #credits ul { margin: 0; padding: 0; list-style: none; } #credits li { padding: 3px 0; } #credits a { color: var(--accent); }
 #credits dl, #credits dd { margin: 0 0 6px; }
 .link { padding: 10px 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-align: left; cursor: pointer; }

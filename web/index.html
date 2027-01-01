@@ -119,13 +119,6 @@
       </details>
     </div>
     <button id="about-open" type="button" class="link">About the data, and what the map cannot tell you</button>
-    <section id="credits">
-      <h2>Credits and terms of use: <span id="credits-area"></span></h2>
-      <ul id="sources"></ul>
-      <p>The sources set these terms:</p>
-      <dl id="terms"></dl>
-      <p>Treemaps is not an official product of any of them, and none of them endorses it.</p>
-    </section>
   </div>
   <button id="credits-line" type="button" title="Show the credits and terms of use"></button>
 </section>
@@ -235,6 +228,16 @@
   <div id="species-profile-content"></div>
 </dialog>
 
+<dialog id="credits" aria-labelledby="credits-title">
+  <h2 id="credits-title">Terms and conditions</h2>
+  <p>Sources of what the map shows now: <b id="credits-area"></b></p>
+  <ul id="sources"></ul>
+  <p>The sources set these terms:</p>
+  <dl id="terms"></dl>
+  <p>Treemaps is not an official product of any of them, and none of them endorses it.</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
 <dialog id="about">
   <h2>About the data</h2>
   <p>The map shows <b>where a species was found, not how many trees there are</b>.</p>
@@ -273,7 +276,7 @@
   <p><b>Native, introduced, not listed</b> come from Kew's World Checklist. “Not listed” means the checklist does not
      have the species in that area: often a planted tree or a misidentification.</p>
   <p>Oaks, willows and other groups hybridise and are often confused. Treat species-level maps of them with care.</p>
-  <p>The sources, their licences and their terms are at the bottom of the panel, for the area on the map.</p>
+  <p>The line at the bottom of the panel names the sources of the area on the map. Their licences and terms are under "Terms and conditions" in the ⋮ menu.</p>
   <details id="datasets"></details>
   <p>Treemaps is free software under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL</a>:
      <a href="https://github.com/delleceste/treemaps" target="_blank" rel="noopener">source code</a>.</p>
@@ -281,6 +284,6 @@
 </dialog>
 
 <noscript>This map needs JavaScript.</noscript>
-<script type="module" src="app.js?v=31"></script>
+<script type="module" src="app.js?v=32"></script>
 </body>
 </html>

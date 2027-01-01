@@ -20,8 +20,8 @@ So for a European country the work is usually step 2 only.
 1. **Terms first.** Read the licence on the publisher's own page before downloading much. Load only data that may be reused commercially
    with credit: CC0, CC BY, IODL 2.0, Licence Ouverte, or a public body's written terms that say as much. Not "NC", not "ND", not "no licence found":
    put those in the table below and let the user decide.
-2. **Credits and terms are always on the page.** Whenever an area is on the map, the bottom of the panel names its sources, and below the list come the
-   full credits, the terms **quoted word for word in their own language**, and what Treemaps changed. See step 4. Quote the terms in the reply to the user too.
+2. **Credits and terms are always on the page.** Whenever an area is on the map, the bottom of the panel names its sources. That line, and "Terms and
+   conditions" in the ⋮ menu, open the full credits, the terms **quoted word for word in their own language**, and what Treemaps changed. See step 4. Quote the terms in the reply to the user too.
 3. **Do not get around checks for humans** (captcha, ALTCHA, registration, national login). Ask the user to download those files, and say which.
 4. **The most authoritative source wins**, and no place counts twice. Official maps before research maps, research maps before guesses.
 5. List a tree for a wood only if the source states it. "Deciduous oaks" is no species. Shrubland, bare and burnt land are not woods.
@@ -76,7 +76,7 @@ of a genus with similar leaves (`ELSEWHERE` there, as done for China: a genus wi
 
 1. Copy the sentences that set the conditions from the publisher's page, exactly, with the address and the language.
 2. Give what was changed ("outlines simplified, ..."): CC BY asks for it.
-3. Open the page for that country and check that the line at the bottom of the panel, the credits and the quote are there, on a phone's width too.
+3. Open the page for that country and check that the line at the bottom of the panel is there, and the credits and the quote in the window it opens, on a phone's width too.
 
 ## Step 5. Test and publish
 

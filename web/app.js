@@ -104,7 +104,8 @@ map.touchZoomRotate.disableRotation();
     el('summary', { textContent: lang === 'it' ? 'Colore delle foglie' : 'Leaf colour' }),
     el('fieldset', { id: 'tints' }));
   tints.addEventListener('toggle', () => { if (tints.open) renderTints(); });
-  menu.append(trigger, el('div', { className: 'map-menu-panel' }, follow, countries, themes, tints));
+  const terms = el('button', { id: 'terms-open', type: 'button', textContent: lang === 'it' ? 'Termini e condizioni' : 'Terms and conditions' });
+  menu.append(trigger, el('div', { className: 'map-menu-panel' }, follow, countries, themes, tints, terms));
   countries.addEventListener('toggle', () => {
     if (!countries.open) return;
     for (const option of $('country-options').querySelectorAll('button[data-area]')) {
@@ -117,6 +118,7 @@ map.touchZoomRotate.disableRotation();
   }
   menu.addEventListener('toggle', () => { if (!menu.open) close(); });
   follow.addEventListener('click', () => { close(); trigger.focus(); });
+  terms.addEventListener('click', () => { close(); trigger.focus(); $('credits').showModal(); });
   document.addEventListener('pointerdown', event => { if (!menu.contains(event.target)) close(); });
   menu.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !menu.open) return;
@@ -476,10 +478,10 @@ function statusText(s) {
   return [s.common_name, synonym, text].filter(Boolean).join(' · ');
 }
 
-// Whom the data in view comes from and on what terms: a line that always stays at the bottom of the panel, and all of it at the end of the list.
+// Whom the data in view comes from and on what terms: a line that always stays at the bottom of the panel, and all of it in a window that the line and the menu open.
 function showCredits(d) {
   const link = (text, href) => el('a', { href, target: '_blank', rel: 'noopener', textContent: text });
-  $('credits-line').replaceChildren(el('span', { textContent: `${d.area.name}: ${[...new Set(d.attribution.map(a => a.short))].join(', ')}` }), el('u', { textContent: 'Credits and terms' }));
+  $('credits-line').replaceChildren(el('span', { textContent: `${d.area.name}: ${[...new Set(d.attribution.map(a => a.short))].join(', ')}` }), el('u', { textContent: tr('Terms and conditions') }));
   $('credits-area').textContent = d.area.name;
   $('sources').replaceChildren(...d.attribution.map(a => el('li', {}, link(a.name, a.url), `: ${a.what}. ${a.licences.join(' or ')}.${a.changes ? ` Changed here: ${a.changes}.` : ''}`)));
   $('terms').replaceChildren(...d.terms.flatMap(t => [el('dt', {}, link(t.licence, t.url)), el('dd', {}, el('q', { lang: t.lang, textContent: t.terms }))]));
@@ -1310,7 +1312,6 @@ function showSimple(on) {
   $('simple').hidden = !on;
   $('main-nav').hidden = on;
   for (const part of [$('map'), $('panel'), document.querySelector('header')]) part.inert = on;
-  $(on ? 'simple-content' : 'content').append($('credits'));
   $(on ? 'simple' : 'panel').append($('credits-line'));
 }
 
@@ -1720,7 +1721,7 @@ new MutationObserver(() => {
 }).observe($('summary'), { childList: true, characterData: true, subtree: true });
 
 wide.onchange = window.onresize = () => { showHeight(); map.setPadding(framing()); if (leafRange && measureLeaves()) syncMap(); };
-$('credits-line').onclick = () => $('credits').scrollIntoView({ behavior: 'smooth' });
+$('credits-line').onclick = () => $('credits').showModal();
 $('about-open').onclick = () => { $('about').showModal(); listDatasets(); };
 
 async function listDatasets() {
