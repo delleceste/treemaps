@@ -8,6 +8,8 @@ with observations (GBIF) next to forest-inventory plots (EU-Forest) and a check 
 
 **Nearby** uses a fixed search radius and shows every tree species recorded around you, or around a point you tap, as a tag cloud or a list.
 
+Tap a **park icon** for trees to look for and an official visitor guide. The [park list](PARKS.md) explains the conifer and broadleaf icons.
+
 Each species has a **leaf icon**, beside its name and on the map, where more leaves appear as you zoom in.
 
 It covers Europe, country by country, and opens on Italy. It is a web service with a JSON API
