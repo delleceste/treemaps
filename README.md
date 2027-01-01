@@ -40,7 +40,7 @@ of Europe), and use the download key from GBIF's email. `python -m treemaps.expo
 whole planet. Loading a genus again replaces it, within Europe or within the other country that the export is about.
 
 `docs/gbif-export/europe-more.sql` asks for the dwarf fan palm and the Leyland cypress, which the first export lacked, and for trees that GBIF has in a genus unknown to Kew: above all the faya tree of the
-Azores, Madeira and the Canaries, and two southern beeches. Until it is submitted and loaded, the first two are read live and the others are incomplete.
+Azores, Madeira and the Canaries, and two southern beeches. It is loaded after the first and adds to it.
 
 China has an export of its own, made with `docs/gbif-export/cn.sql` (one query for all plants; the import keeps the genera with trees):
 
@@ -51,15 +51,14 @@ China has an export of its own, made with `docs/gbif-export/cn.sql` (one query f
 Its open records are mostly herbarium specimens. Few state how exactly they were placed, and many sit on the middle of a county or a mountain range, so
 single squares hold hundreds of species. Four squares that only mean "somewhere in China" are left out (`NOWHERE` in `treemaps/import_gbif.py`).
 
-Canada can be chosen too, but until its export is loaded (`docs/gbif-export/ca.sql`) it is read live from GBIF.
+Canada, Russia, Turkey and the United States have theirs too: `ca.sql`, `ru.sql`, `tr.sql` and `us.sql` in the same folder, keys in `treemaps/data_sources.py`.
 
-So can Russia (`docs/gbif-export/ru.sql`). Europe's export holds Russia only as far as the Urals: that part is on the map of Europe and in "Trees here", but the
-map of Russia needs the whole country. Once Russia's own export is loaded it takes the place of that part, and loading Europe's again leaves it alone. The map of
-Europe shows Russia as far as 67° E.
+Europe's export holds Russia only as far as the Urals. Russia's own takes the place of that part, and loading Europe's again leaves it alone. The map of Europe shows Russia
+as far as 67° E.
 
-So can Turkey (`docs/gbif-export/tr.sql`). Like Russia, it is partly in Europe: the map of Europe shows what lies north-west of the Dardanelles and the Bosporus.
+Turkey, like Russia, is partly in Europe: the map of Europe shows what lies north-west of the Dardanelles and the Bosporus.
 
-The United States too (`docs/gbif-export/us.sql`): 50 states and Washington, without Puerto Rico and the other territories. The query names the genera with trees, and leaves
+The United States are the 50 states and Washington, without Puerto Rico and the other territories. The query names the genera with trees, and leaves
 out New York's street-tree counts of 1995 and 2005, as that of 2015 is there. The checklist goes by state, but the map of the country calls native what is native in any of them.
 
 To open it from a phone on the same network, add `--host 0.0.0.0` and browse to this computer's address.

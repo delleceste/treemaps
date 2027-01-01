@@ -96,18 +96,9 @@ kill $(cat data/service.pid)
 
 Strike out what is done. In this order:
 
-1. ~~The user submits Europe's second request, the United States and Turkey~~: done on 1 January 2027, keys in `treemaps/data_sources.py`. Canada and Russia too, the same day: no request is open.
-2. **Merge** the branch `similar-trees` into `main`, once the other work in the main folder is committed. Load nothing before: the importer on `main` does not know the
-   genera that GBIF names differently.
-3. **Load Europe's second export**: `python -m treemaps.import_gbif KEY`. It brings the dwarf fan palm, the Leyland cypress, *Myrica faya* (11,968 records, for GBIF *Morella*), *Nothofagus alpina* and
-   *N. obliqua* (1,236, *Lophozonia*), *Rhamnus fallax* (333, *Atadinus*) and a few *Malus* and *Echinopsis*. Check that *Myrica gale* still has its 47,000 squares.
-4. **Load China again**, from the file already in `data/gbif-exports/`: `python -m treemaps.import_gbif 0026638-261214114630708`. It brings back 28 species of trees, such as *Myrica rubra*.
-   China, the United States, Europe's second export, Turkey, Canada and Russia are already loaded in `data/records-next/records.sqlite`, a copy of the live records of 31 December 2026. If those have not changed, move it
-   over `data/records.sqlite` instead of steps 3 to 5, then run `python -m treemaps.wide`. The common names of the new species are only fetched by `import_gbif` itself.
-5. **Load the United States** (`python -m treemaps.import_gbif 0030038-261214114630708`) **and Turkey.** Then look for piled specimens (step 1.5), put the key in `EXPORTS` in `treemaps/data_sources.py`, as for Europe's, and change the texts that say "read live".
-6. **Put the new forest data in place**: Portugal and Iceland are loaded, with all the other maps, in `data/woods-next/full/woods.sqlite` (1 January 2027). If `data/woods.sqlite` has not changed since 31 December 2026,
-   stop both services and move that file over it; else run `python -m treemaps.import_woods portugal iceland`. Then delete `data/woods-next/`. Until the merge the live app does not know Iceland as a country.
-7. Restart both services. Woods of the United States: Michigan first, after reading what its codes mean.
+1. ~~The exports of the United States, Canada, Russia, Turkey, China and Europe's second~~: in place since 1 January 2027, keys in `treemaps/data_sources.py`.
+2. ~~The woods of Portugal and Iceland~~: in place since 1 January 2027. Ontario and British Columbia: see their sections below.
+3. Woods of the United States: Michigan first, after reading what its codes mean. New Brunswick, Nova Scotia and Yukon: the user has to read their licences.
 
 ## Countries so far (1 January 2027)
 
@@ -128,9 +119,9 @@ Strike out what is done. In this order:
 | Bulgaria | loaded | Not loaded: the map is very good, but nothing allows its reuse yet. The user can ask the forest agency. See below |
 | Moldova | loaded, but only 815 squares | Not loaded: the official map has species for its 89,635 areas (bare ones have none), but the forest catalogue record says "Cu drept de autor". One letter may settle it. See below |
 | Czechia | loaded | open map found and described, not loaded: **the user has to download 14 files, which needs an account**. See below |
-| Canada | 720,241 records of 386 genera, key `0030153-261214114630708`, loaded in a copy and live after the merge; 16 centres of the country and its provinces are in `NOWHERE`; leaves done | Québec loaded, 1,460,242 woods. See below |
-| Russia | the whole country loaded in a copy, key `0030156-261214114630708`, live after the merge; until then the part west of the Urals, with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
-| United States | 3.4 million records of 554 genera, key `0030038-261214114630708`, loaded in a copy and live after the merge; until then read live from GBIF. Three points that are no place left out (`NOWHERE`); leaves done | looked at, nothing loaded. See below |
+| Canada | 719,789 records of 386 genera, key `0030153-261214114630708`, loaded; 16 centres of the country and its provinces are in `NOWHERE`; leaves done | Québec loaded, 1,460,242 woods. See below |
+| Russia | 998,763 records of 285 genera in the whole country, key `0030156-261214114630708`, loaded; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
+| United States | 3.4 million records of 554 genera, key `0030038-261214114630708`, loaded; three points that are no place left out (`NOWHERE`); leaves done | looked at, nothing loaded. See below |
 | Mexico | not added yet; one query, for the user to submit | looked at, nothing loaded. See below |
 | Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
 | Romania | loaded | loaded: 36,195 woods, in some protected areas only. See below |
@@ -139,7 +130,7 @@ Strike out what is done. In this order:
 | Switzerland | loaded | some cantons only; the national map is given on request. See below |
 | Austria | loaded | nothing open found that names species. See below |
 | Belgium | loaded | Flanders: species of 1990, terms unclear. Wallonia: not settled. See below |
-| Turkey | in the list of areas after the merge, key `0030118-261214114630708`, about 25,000 squares, thinly spread: loaded in a copy, live after the merge; until then read live from GBIF. Three points that are no place left out | nothing found in a first search |
+| Turkey | 33,026 records, key `0030118-261214114630708`, about 25,000 squares, thinly spread: loaded. Three points that are no place left out | nothing found in a first search |
 | Other European countries | loaded | not looked at yet |
 
 ### France: BD Forêt V2, IGN
