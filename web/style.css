@@ -333,16 +333,17 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
 #map-menu summary { cursor: pointer; }
 .map-menu-panel {
   position: absolute; top: calc(100% + 4px); right: 0;
-  width: min(230px, calc(100vw - 24px)); max-height: 55dvh; overflow-y: auto;
+  width: min(230px, calc(100vw - 24px)); max-height: 60dvh; overflow-y: auto;
   background: var(--surface); color: var(--ink); border: 1px solid var(--line);
   border-radius: 8px; padding: 4px;
 }
-.map-menu-panel button, .map-menu-panel summary {
+.map-menu-panel button, .map-menu-panel > a, .map-menu-panel summary {
   width: 100%; min-height: 44px; padding: 10px 12px; text-align: left;
 }
 .map-menu-panel button { border: 0; background: transparent; cursor: pointer; }
+.map-menu-panel > a { display: block; color: inherit; text-decoration: none; }
 #country-options, .continent-options { padding-left: 12px; }
-.map-menu-panel button:hover, .map-menu-panel button[aria-current=true],
+.map-menu-panel button:hover, .map-menu-panel > a:hover, .map-menu-panel button[aria-current=true],
 #follow-me[aria-pressed=true] { background: var(--hover); }
 #panel li:is(.map-selected, .solo) {
   background: color-mix(in srgb, var(--accent) 15%, transparent);

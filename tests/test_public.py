@@ -1,0 +1,96 @@
+"""A server open to everybody: TREEMAPS_PUBLIC."""
+
+import logging
+import re
+
+import pytest
+from fastapi.testclient import TestClient
+
+from test_api import build_db, client, fake, own, service  # noqa: F401  (fixtures)
+from treemaps.privacy import PAGE, notice
+from treemaps.visitors import KINDS, Visitors, who
+
+CONTACT = "Ada <b>Example</b>, ada@example.org"
+
+
+@pytest.fixture
+def public(own, monkeypatch):
+    monkeypatch.setattr(service, "PUBLIC", True)
+    monkeypatch.setattr(service, "CONTACT", CONTACT)
+    return own
+
+
+def test_no_whole_world_and_nothing_live(public, fake):
+    assert "WORLD" not in {a["code"] for a in public.get("/api/v1/areas").json()}
+    assert public.get("/api/v1/genera?area=WORLD").status_code == 404
+    assert public.get("/api/v1/genera/Quercus/species?area=IT").json()["source"] == "own"
+    for path in ("genera/Quercus/species?area=WORLD", "genera/Quercus/species?area=CN", "near?genus=Quercus&lat=40&lon=110&area=CN"):
+        answer = public.get("/api/v1/" + path)
+        assert answer.status_code == 404 and "api.gbif.org" not in answer.text, path
+
+
+def test_private_server_keeps_the_world_and_has_no_limit(own):
+    assert "WORLD" in {a["code"] for a in own.get("/api/v1/areas").json()}
+    own.app.state.visitors = Visitors({"other": (re.compile("/api/"), 1, 1)})
+    assert {own.get("/api/v1/areas").status_code for _ in range(5)} == {200}
+
+
+def test_one_request_too_many(public):
+    public.app.state.visitors = Visitors({"other": (re.compile("/api/"), 2, 1)})
+    answers = [public.get("/api/v1/areas", headers={"Origin": "https://example.org"}) for _ in range(3)]
+    assert [a.status_code for a in answers] == [200, 200, 429]
+    assert "Too many requests" in answers[2].json()["detail"] and 0 < int(answers[2].headers["Retry-After"]) <= 60
+    assert answers[2].headers["access-control-allow-origin"] == "*"
+    assert public.get("/privacy").status_code == public.get("/").status_code == 200   # only the API counts
+
+
+def test_allowance_fills_up_and_is_forgotten():
+    now = [0.0]
+    visitors = Visitors({"photos": (re.compile("/photo"), 2, 6), "other": (re.compile("/api/"), 5, 60)}, clock=lambda: now[0])
+    assert [visitors.wait("1.2.3.4", "/photo") for _ in range(3)] == [0, 0, 10]
+    assert visitors.wait("1.2.3.4", "/api/x") == visitors.wait("5.6.7.8", "/photo") == visitors.wait("1.2.3.4", "/style.css") == 0
+    now[0] = 10
+    assert [visitors.wait("1.2.3.4", "/photo") for _ in range(2)] == [0, 10]
+    now[0] = 100
+    visitors.sweep(now[0])
+    assert not visitors.left
+
+
+def test_every_allowance_is_full_within_an_hour():
+    assert all(most / per_minute < 50 for _, most, per_minute in KINDS.values())   # as the privacy notice promises
+
+
+def test_one_house_is_one_visitor():
+    assert who("2001:db8:1:2:3::4") == who("2001:db8:1:2:ffff::1") != who("2001:db8:1:3::1")
+    assert who("::ffff:1.2.3.4") == who("1.2.3.4") and who("testclient") == "testclient"
+
+
+def test_slow_paths_exist():
+    paths = [getattr(r, "path", "") for r in service.app.routes]
+    slow = {p for p in paths if KINDS["slow"][0].match(re.sub(r"\{\w+\}", "x", p))}
+    assert len(slow) == 10 and KINDS["photos"][0].match("/api/v1/identify") and "/api/v1/identify" in paths
+
+
+def test_needs_a_contact_and_keeps_no_log(tmp_path, monkeypatch):
+    build_db(tmp_path / "trees.sqlite")
+    monkeypatch.setattr(service, "DATA", tmp_path)
+    monkeypatch.setattr(service, "PUBLIC", True)
+    monkeypatch.setattr(service, "CONTACT", "")
+    with pytest.raises(RuntimeError, match="TREEMAPS_CONTACT"), TestClient(service.app):
+        pass
+    monkeypatch.setattr(service, "CONTACT", CONTACT)
+    log = logging.getLogger("uvicorn.access")
+    try:
+        with TestClient(service.app):
+            assert log.disabled
+    finally:
+        log.disabled = False
+
+
+def test_privacy_notice(public):
+    page = public.get("/privacy")
+    assert page.headers["content-type"].startswith("text/html") and page.text == notice(True, CONTACT)
+    assert page.text.count("Ada &lt;b&gt;Example&lt;/b&gt;, ada@example.org") == 2 and "private copy" not in page.text and "copia privata" not in page.text
+    private = notice(False, "")
+    assert "private copy" in private and "copia privata" in private and "We keep no record" not in private and "$" not in page.text + private
+    assert PAGE.read_text().count("<li>") == 2 * 8   # both languages say the same things

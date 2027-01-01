@@ -107,7 +107,8 @@ bindParks({ map, Marker: maplibregl.Marker, Popup: maplibregl.Popup, el, lang })
     el('fieldset', { id: 'tints' }));
   tints.addEventListener('toggle', () => { if (tints.open) renderTints(); });
   const terms = el('button', { id: 'terms-open', type: 'button', textContent: lang === 'it' ? 'Termini e condizioni' : 'Terms and conditions' });
-  menu.append(trigger, el('div', { className: 'map-menu-panel' }, follow, countries, themes, tints, terms));
+  const privacy = el('a', { href: '/privacy' + (lang === 'it' ? '#it' : ''), textContent: 'Privacy' });
+  menu.append(trigger, el('div', { className: 'map-menu-panel' }, follow, countries, themes, tints, terms, privacy));
   countries.addEventListener('toggle', () => {
     if (!countries.open) return;
     for (const option of $('country-options').querySelectorAll('button[data-area]')) {
@@ -1746,7 +1747,8 @@ const startSimple = !initialSpecies && !params.has('details') && (params.has('si
 if (startSimple) { history.replaceState({ simple: true }, ''); showSimple(true); $('simple-where').textContent = 'Finding you…'; }
 try {
   state.areas = await api('areas');
-  const [world, europe, ...countries] = state.areas;
+  const world = state.areas.find(a => a.code === 'WORLD'), europe = state.areas.find(a => a.code === 'EUROPE');   // a public server has no world
+  const countries = state.areas.filter(a => a !== world && a !== europe);
   countries.sort((a, b) => a.name.localeCompare(b.name));
   function areaOption(code, name, bounds) {
     const button = el('button', { type: 'button', textContent: name, onclick: () => {
@@ -1765,7 +1767,7 @@ try {
     ['Oceania', 'Oceania', [110, -55, 180, 0]],
   ];
   $('country-options').replaceChildren(
-    el('details', {}, el('summary', { textContent: lang === 'it' ? 'Mondo' : world.name }),
+    !world ? areaOption(europe.code, lang === 'it' ? 'Europa' : europe.name) : el('details', {}, el('summary', { textContent: lang === 'it' ? 'Mondo' : world.name }),
       el('div', { className: 'continent-options' },
         areaOption(world.code, lang === 'it' ? 'Tutto il mondo' : 'Whole world'),
         areaOption(europe.code, lang === 'it' ? 'Europa' : europe.name),

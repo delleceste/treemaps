@@ -61,7 +61,7 @@ export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, sho
       message.textContent = label('Looking for recorded squares…');
       try {
         const [lon, lat] = origin();
-        const { squares } = await api('species/nearest?' + new URLSearchParams({ name, lat, lon, radius_km: radius.value }));
+        const { squares } = await api('species/nearest?' + new URLSearchParams({ name, lat: lat.toFixed(4), lon: lon.toFixed(4), radius_km: radius.value }));
         if (mine !== generation || !dialog.open) return;
         message.textContent = squares.length ? '' : label('No recorded squares within this radius.');
         results.replaceChildren(...squares.map(square => el('li', {}, el('button', {

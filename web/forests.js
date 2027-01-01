@@ -107,7 +107,7 @@ export function bindForests({ $, el, map, tr, fmt, active, syncMap, updateLegend
     status('Looking up this forest…');
     try {
       const [lon, lat] = point;
-      const wood = await api(id == null ? 'forests/at?' + new URLSearchParams({ lon, lat }) : 'forests/' + id);
+      const wood = await api(id == null ? 'forests/at?' + new URLSearchParams({ lon: lon.toFixed(4), lat: lat.toFixed(4) }) : 'forests/' + id);
       if (active() && mine === request) render(wood, point);
     } catch {
       if (active() && mine === request) status('Could not look up this forest. Try again.');

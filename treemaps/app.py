@@ -7,6 +7,7 @@ import asyncio
 import base64
 import binascii
 import json
+import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -16,7 +17,7 @@ import httpx
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import gbif, similar
@@ -28,7 +29,9 @@ from .common_names import GENUS_NAMES
 from .densest import densest
 from .regions import describe as region_names, region_at, regions
 from .licences import ALWAYS, CHECKLIST, INVENTORY, OBSERVATIONS, credit, with_terms, wood_credit
+from .privacy import notice
 from .store import GENUS_LEAF_FORMAT, LEAF_FORMAT, Store
+from .visitors import Limit, Visitors
 from .woods import FOREST_LEVELS, LEVELS, Woods
 
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -36,6 +39,9 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 # from rare. The data is in squares of about 1 km, so a smaller radius makes no sense.
 RADII, ENOUGH_SPECIES, ENOUGH_SQUARES = (2, 5, 10, 20), 10, 5
 LOOK_AROUND = 20   # km: trees on record so near count as growing "here" when telling similar ones apart
+# For everybody on the internet: limits requests, keeps no addresses, and shows only our own copy of the records, so that visitors do not load GBIF's service.
+PUBLIC = os.environ.get("TREEMAPS_PUBLIC", "") == "1"
+CONTACT = os.environ.get("TREEMAPS_CONTACT", "").strip()   # who runs the public server and how to reach them, for the privacy notice
 ENOUGH_WOODS = 0.1   # or, without any records, until one tree is a main one in the woods of this part of the area
 
 Area = Annotated[str, Query(description="WORLD, EUROPE or an ISO country code, see /api/v1/areas")]
@@ -44,14 +50,21 @@ Lang = Literal["it", "en", "de", "fr", "es"]
 
 @asynccontextmanager
 async def lifespan(app):
+    if PUBLIC and not CONTACT:
+        raise RuntimeError("Set TREEMAPS_CONTACT to a name and an email address: the privacy notice must say who runs a public server.")
+    logging.getLogger("uvicorn.access").disabled = PUBLIC   # its lines hold addresses and places
+    app.state.visitors = Visitors()
+    forgetting = asyncio.create_task(app.state.visitors.forget())
     app.state.store = Store(DATA / "trees.sqlite", DATA / "records.sqlite", DATA / "wide.sqlite")
     app.state.woods = Woods(DATA / "woods.sqlite")
     app.state.gbif = gbif.Gbif(DATA / "gbif-cache.sqlite")
     yield
+    forgetting.cancel()
     await app.state.gbif.close()
 
 
 app = FastAPI(title="Treemaps API", version="0.1.0", lifespan=lifespan)
+app.add_middleware(Limit, on=lambda: PUBLIC)   # first, so inside the others: a refusal gets their headers too
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])
 
@@ -63,9 +76,15 @@ async def gbif_failed(request, error):
 
 def check_area(area):
     area = area.upper()
-    if area not in AREAS:
+    if area not in AREAS or (PUBLIC and area == "WORLD"):
         raise HTTPException(404, f"Unknown area '{area}'")
     return area
+
+
+def check_live(genus, area):
+    """Before asking GBIF for records that our own copy lacks."""
+    if PUBLIC:
+        raise HTTPException(404, f"There are no records of {genus} for {AREAS[area]['name']} here.")
 
 
 def check_genus(store, name):
@@ -208,6 +227,12 @@ def health(request: Request):
     return dict(ok=True, https_port=int(port) if port.isdigit() else None, inventory_records=request.app.state.store.rows("SELECT count(*) FROM inventory")[0][0])
 
 
+@app.get("/privacy", response_class=HTMLResponse)
+def privacy():
+    """The privacy notice, in English and Italian."""
+    return notice(PUBLIC, CONTACT)
+
+
 @app.post("/api/v1/identify")
 async def identify(request: Request, lang: Lang = "en"):
     """Identify one raw JPEG or a JSON array of up to five base64 JPEGs (8 MiB total)."""
@@ -264,7 +289,8 @@ async def identify(request: Request, lang: Lang = "en"):
 @app.get("/api/v1/areas")
 def areas():
     """Areas that can be queried, with the bounding box to frame them."""
-    return [dict(code=c, name=a["name"], bbox=a["bbox"], has_inventory=c == "EUROPE" or bool(a["inv"]), in_europe=a["region"] == "EUROPE") for c, a in AREAS.items()]
+    return [dict(code=c, name=a["name"], bbox=a["bbox"], has_inventory=c == "EUROPE" or bool(a["inv"]), in_europe=a["region"] == "EUROPE")
+            for c, a in AREAS.items() if not (PUBLIC and c == "WORLD")]
 
 
 @app.get("/api/v1/genera")
@@ -320,6 +346,7 @@ async def species(
             sources=f"/api/v1/genera/{genus}/sources?area={area}",
         ))
 
+    check_live(genus, area)
     key = await client.match(genus, "GENUS")
     if key is None:
         raise HTTPException(404, f"GBIF has no exact match for genus {genus}")
@@ -373,6 +400,7 @@ async def near(
     if store.export(genus, area):
         rows, others = await own_rows(request, area, store.squares_near(genus, lat, lon, radius_km, AREAS[area]["region"]), 15, lang)
         return dict(genus=genus, lat=lat, lon=lon, radius_km=radius_km, source="own", species=rows, others=others)
+    check_live(genus, area)
     key = await client.match(genus, "GENUS")
     counts, total = await client.species_counts(key, [("geoDistance", f"{lat:.3f},{lon:.3f},{radius_km:g}km")]) if key else ({}, 0)
     rows, others = await merge(request, area, counts, store.inventory_near(genus, lat, lon, radius_km), 15, lang)
@@ -725,6 +753,8 @@ async def where_densest(request: Request, name: Annotated[str, Query(max_length=
     area = next((a for a in ("EUROPE", *ELSEWHERE) if code in AREAS[a]["l3"]), "WORLD")
     if store.export(genus, area) and name not in store.squares(genus, area):
         area = "WORLD"
+    if PUBLIC and not store.export(genus, area):
+        raise HTTPException(404, f"{name} is most recorded where this map has no records of its own")
     return dict(name=name, genus=genus, region=regions()[code]["name"] if code else None, area=dict(code=area, name=AREAS[area]["name"])) | found
 
 

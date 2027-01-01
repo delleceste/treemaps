@@ -223,6 +223,33 @@ Uvicorn. Keep the key out of source control and browser code. Without a key, cap
 The [free plan](https://my.plantnet.org/pricing) allows commercial use up to 500 identifications per day across the account.
 Higher commercial volumes require a [paid agreement](https://my.plantnet.org/terms_of_use).
 
+## Open it to everybody
+
+Everything above is for you and the people you trust. For a server that anybody can reach, set two variables:
+
+```sh
+TREEMAPS_PUBLIC=1 TREEMAPS_CONTACT="Name or company, name@example.org" \
+  .venv/bin/uvicorn treemaps.app:app --host 127.0.0.1 --port 8000
+```
+
+- Each visitor gets an allowance of requests (`treemaps/visitors.py`): ample for using the map, too small to copy all of it. One too many is answered 429.
+- The map shows only our own copy of the records: no whole world, and not the few rare genera that are read live elsewhere. So visitors' browsers ask GBIF for photos only.
+- The server writes no log of requests. The notice at `/privacy` says so, names the contact, and is the address to give to app stores. It starts only with a contact.
+
+Keep it behind a web server on the same computer that has a recognised certificate. That one must keep no log of requests either, or the notice is wrong. With
+[Caddy](https://caddyserver.com), which gets the certificate by itself and keeps no such log unless told to:
+
+```
+trees.example.org {
+    request_body {
+        max_size 12MB
+    }
+    reverse_proxy 127.0.0.1:8000
+}
+```
+
+Use one process: each would count visitors on its own. Do not let port 8000 be reached from outside.
+
 ## API
 
 Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Kotlin client) at `/openapi.json`.
@@ -234,6 +261,7 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/forests` | available forest maps, attribution, and the outline tile template |
 | `GET /api/v1/forests/at?lat=43.77&lon=11.25` | the mapped forest at a point, or null |
 | `GET /api/v1/forests/{wood}` | details for a woodland polygon selected from the outline tiles |
+| `GET /privacy` | the privacy notice as a page, in English and Italian |
 | `GET /api/v1/areas` | the world, Europe and its countries, China, Canada, Russia, Turkey and the United States, with bounding boxes |
 | `GET /api/v1/genera?area=IT` | tree genera in the area, with Italian and English names |
 | `GET /api/v1/genera/{genus}/species?area=IT&bbox=w,s,e,n&lang=it` | species with counts, status, common names, and tile URLs |

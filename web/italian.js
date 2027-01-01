@@ -98,6 +98,12 @@ const labels = {
   'Downloaded': 'Scaricata il',
   'Sources and terms': 'Fonti e condizioni d’uso',
   'Terms and conditions': 'Termini e condizioni',
+  'Use Treemaps at your own risk. Its data has gaps and mistakes, and nobody guarantees that it is right, complete or always available.':
+    'Usa Treemaps a tuo rischio. I suoi dati hanno lacune ed errori, e nessuno garantisce che siano esatti, completi o sempre disponibili.',
+  'Never eat or use any part of a plant because of what you read here or a photo suggests: some are poisonous and look like harmless ones. Ask an expert.':
+    'Non mangiare né usare mai parti di una pianta in base a ciò che leggi qui o suggerisce una foto: alcune sono velenose e somigliano a piante innocue. Chiedi a un esperto.',
+  'A tree on the map may stand on private or dangerous ground, or no longer be there.':
+    'Un albero sulla mappa può trovarsi su un terreno privato o pericoloso, o non esserci più.',
   'Sources of what the map shows now:': 'Fonti di ciò che la mappa mostra ora:',
   'The sources set these terms:': 'Le fonti pongono queste condizioni:',
   'Treemaps is not an official product of any of them, and none of them endorses it.': 'Treemaps non è un prodotto ufficiale di nessuna di esse, e nessuna lo approva.',
