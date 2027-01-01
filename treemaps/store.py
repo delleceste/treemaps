@@ -263,10 +263,10 @@ class Store:
         return dict(key=rows[0][0], doi=rows[0][1], created=rows[0][2])
 
     @staticmethod
-    def _own_where(genus, area, bbox=None, lon="lon"):
+    def _own_where(genus, area, bbox=None, lon="lon", lat="lat"):
         sql, args = "genus = ?", [genus]
         if area == "EUROPE":
-            sql += " AND " + inside(area, lon)
+            sql += " AND " + inside(area, lon, lat)
         else:
             sql += " AND country = ?"
             args.append(area)
@@ -422,7 +422,8 @@ class Store:
         i0, i1, j0, j1 = number(west, step), number(east, step), number(south, step), number(north, step)
         rows, args = f"step = ? AND j IN ({marks(j1 - j0 + 1)}) AND i BETWEEN ? AND ?", [step, *range(j0, j1 + 1), i0, i1]
         if genus:
-            where, more = ("country = ?", [area]) if area != "EUROPE" else (inside(area, "((i * step + sample % step) / 100.0)"), [])
+            lon, lat = "((i * step + sample % step) / 100.0)", f"((j * step + sample / {SAMPLE_SIDE} % step) / 100.0)"
+            where, more = ("country = ?", [area]) if area != "EUROPE" else (inside(area, lon, lat), [])
             found = self.rows(f"SELECT species, country, i, j, sample FROM far.names CROSS JOIN far.wide ON name = id WHERE genus = ? AND {rows} AND {where}", (genus, *args, *more))
         else:
             found = self.rows(f"SELECT species, country, i, j, sample FROM far.wide CROSS JOIN far.names ON id = name WHERE {rows} AND sample / {SAMPLE_SIDE**2} <= 2000", args)
@@ -501,7 +502,7 @@ class Store:
 
     def credits(self, genus, area):
         """Datasets behind the records, largest first."""
-        where, args = self._own_where(genus, area, lon=None)   # for Europe, all datasets of Russia
+        where, args = self._own_where(genus, area, lon=None)   # for Europe, all datasets of Russia and Turkey
         rows = self.rows(
             f"""SELECT c.dataset, d.title, d.doi, group_concat(DISTINCT c.licence), max(c.survey), sum(c.n) FROM own.credits c
                 LEFT JOIN own.datasets d ON d.key = c.dataset WHERE {where} GROUP BY c.dataset ORDER BY 6 DESC, 1""", args)
@@ -512,7 +513,8 @@ class Store:
         """Vector tile, layer `records`. Properties: `species`; `kind`: "survey", "sighting", or "both" where an
         inventory and other sightings agree; `total`: sightings at the point, rounded down to 1, 10, 100…"""
         n, pad = 2**z, 1 / 64
-        where, args = self._own_where(genus, area, lon="mx * 360 - 180")   # `mx` is in the index
+        # `mx` and `my` are in the index. The latitude is by a straight line, right to 0.002° between 40 and 41.25, where the line through Turkey needs it.
+        where, args = self._own_where(genus, area, lon="mx * 360 - 180", lat="40.1 + (0.37821628 - my) * 273.3291")
         rows = self.rows(
             f"""SELECT species, CASE WHEN NOT surveyed THEN 'sighting' WHEN n > 0 THEN 'both' ELSE 'survey' END kind,
                        CAST((mx*{n}-{x}+1)*{CELLS} AS INT) cx, CAST((my*{n}-{y}+1)*{CELLS} AS INT) cy, sum(n)

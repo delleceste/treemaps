@@ -35,6 +35,7 @@ In `data/gbif-exports/`, for `import_gbif`. GBIF deletes a download after some m
 |---|---|---|---|---|
 | `0026188-261214114630708.zip` | 311898013 | 2026-12-30 | `56afd4a006d33bcecffd94d79cb9b4b1e88621f5c815383da610f27f77f64d13` | <https://api.gbif.org/v1/occurrence/download/request/0026188-261214114630708.zip> |
 | `0026638-261214114630708.zip` | 14597379 | 2026-12-30 | `9dc50dad42aa074a234f9ba107ee8e01fdcd85e47ef2a151a377fe903e750660` | <https://api.gbif.org/v1/occurrence/download/request/0026638-261214114630708.zip> |
+| `0030038-261214114630708.zip` | 33867819 | 2027-01-01 | `ca448c8a560ed389ca57614923af436f34037c3567639a7c00239f996f4e4eba` | <https://api.gbif.org/v1/occurrence/download/request/0030038-261214114630708.zip> |
 
 ### `gbif-export/europe.sql`
 
@@ -117,7 +118,7 @@ WHERE kingdom = 'Plantae'
   AND occurrenceStatus = 'DETECTED'
   AND license IN ('CC0_1_0', 'CC_BY_4_0')
   AND basisOfRecord IN ('HUMAN_OBSERVATION', 'MACHINE_OBSERVATION', 'OBSERVATION', 'OCCURRENCE', 'PRESERVED_SPECIMEN', 'MATERIAL_SAMPLE', 'MATERIAL_CITATION')
-  AND genus IN ('Chamaerops', 'Hesperotropsis')
+  AND genus IN ('Atadinus', 'Chamaerops', 'Echinopsis', 'Eriolobus', 'Hesperotropsis', 'Lophozonia', 'Malus', 'Morella', 'Myrica', 'Nothofagus', 'Rhamnus', 'Tormimalus', 'Trichocereus')
 GROUP BY genus, species, countryCode, datasetKey, license,
   ROUND(decimalLatitude, 2), ROUND(decimalLongitude, 2)
 ```
@@ -174,6 +175,64 @@ WHERE kingdom = 'Plantae'
   AND occurrenceStatus = 'DETECTED'
   AND license IN ('CC0_1_0', 'CC_BY_4_0')
   AND basisOfRecord IN ('HUMAN_OBSERVATION', 'MACHINE_OBSERVATION', 'OBSERVATION', 'OCCURRENCE', 'PRESERVED_SPECIMEN', 'MATERIAL_SAMPLE', 'MATERIAL_CITATION')
+GROUP BY genus, species, countryCode, datasetKey, license,
+  ROUND(decimalLatitude, 2), ROUND(decimalLongitude, 2)
+```
+
+### `gbif-export/tr.sql`
+
+Not submitted yet.
+
+```sql
+SELECT
+  genus,
+  species,
+  countryCode,
+  datasetKey,
+  license,
+  ROUND(decimalLatitude, 2) AS lat,
+  ROUND(decimalLongitude, 2) AS lon,
+  COUNT(*) AS records,
+  MAX("year") AS lastYear,
+  MIN(coordinateUncertaintyInMeters) AS bestUncertainty
+FROM occurrence
+WHERE kingdom = 'Plantae'
+  AND countryCode = 'TR'
+  AND hasCoordinate = TRUE
+  AND hasGeospatialIssues = FALSE
+  AND occurrenceStatus = 'DETECTED'
+  AND license IN ('CC0_1_0', 'CC_BY_4_0')
+  AND basisOfRecord IN ('HUMAN_OBSERVATION', 'MACHINE_OBSERVATION', 'OBSERVATION', 'OCCURRENCE', 'PRESERVED_SPECIMEN', 'MATERIAL_SAMPLE', 'MATERIAL_CITATION')
+GROUP BY genus, species, countryCode, datasetKey, license,
+  ROUND(decimalLatitude, 2), ROUND(decimalLongitude, 2)
+```
+
+### `gbif-export/us.sql`
+
+Download key `0030038-261214114630708`, <https://doi.org/10.15468/dl.sp63r2>. GBIF keeps the file until 2027-07-01.
+
+```sql
+SELECT
+  genus,
+  species,
+  countryCode,
+  datasetKey,
+  license,
+  ROUND(decimalLatitude, 2) AS lat,
+  ROUND(decimalLongitude, 2) AS lon,
+  COUNT(*) AS records,
+  MAX("year") AS lastYear,
+  MIN(coordinateUncertaintyInMeters) AS bestUncertainty
+FROM occurrence
+WHERE kingdom = 'Plantae'
+  AND countryCode = 'US'
+  AND hasCoordinate = TRUE
+  AND hasGeospatialIssues = FALSE
+  AND occurrenceStatus = 'DETECTED'
+  AND license IN ('CC0_1_0', 'CC_BY_4_0')
+  AND basisOfRecord IN ('HUMAN_OBSERVATION', 'MACHINE_OBSERVATION', 'OBSERVATION', 'OCCURRENCE', 'PRESERVED_SPECIMEN', 'MATERIAL_SAMPLE', 'MATERIAL_CITATION')
+  AND datasetKey NOT IN ('5f06e39d-81cf-4606-8891-6db72600231b', 'c4e1739b-e225-4773-b2ca-b9dd90846c62')
+  AND genus IN ('Abies', 'Acacia', 'Acaciella', 'Acalypha', 'Acer', 'Achyranthes', 'Acoelorraphe', 'Adenanthera', 'Adenostoma', 'Aegiphila', 'Aesculus', 'Agarista', 'Ailanthus', 'Albizia', 'Alectryon', 'Aleurites', 'Allamanda', 'Alloberberis', 'Alnus', 'Aloe', 'Alphitonia', 'Alstonia', 'Alvaradoa', 'Amelanchier', 'Amelasorbus', 'Amphitecna', 'Amyris', 'Andira', 'Annona', 'Antidesma', 'Aralia', 'Arbutus', 'Archontophoenix', 'Arctostaphylos', 'Ardisia', 'Areca', 'Arenga', 'Aria', 'Arsorbus', 'Artemisia', 'Artocarpus', 'Asimina', 'Atamisquea', 'Avicennia', 'Azadirachta', 'Baccharis', 'Bauhinia', 'Berberis', 'Betula', 'Bischofia', 'Bixa', 'Blakella', 'Blanchardia', 'Bobea', 'Boehmeria', 'Bontia', 'Bourreria', 'Brachychiton', 'Brasiliopuntia', 'Brexia', 'Breynia', 'Brosimum', 'Broussonetia', 'Brugmansia', 'Bruguiera', 'Buddleja', 'Bursera', 'Buxus', 'Byrsonima', 'Caesalpinia', 'Callaeum', 'Calliandra', 'Callicarpa', 'Callitris', 'Callitropsis', 'Calocedrus', 'Calophyllum', 'Calotropis', 'Camellia', 'Camonea', 'Camphora', 'Camptotheca', 'Canella', 'Canotia', 'Capparidastrum', 'Capparis', 'Caragana', 'Carica', 'Carissa', 'Carnegiea', 'Carpinus', 'Cartrema', 'Carya', 'Cascabela', 'Casearia', 'Cassia', 'Castanea', 'Castela', 'Castilla', 'Casuarina', 'Catalpa', 'Catha', 'Ceanothus', 'Cecropia', 'Celtis', 'Ceodes', 'Cephalanthus', 'Cephalotaxus', 'Ceratonia', 'Cercidiphyllum', 'Cercis', 'Cercocarpus', 'Cereus', 'Cestrum', 'Chamaecyparis', 'Chamaecytisus', 'Charpentiera', 'Cheirodendron', 'Chenopodium', 'Chilopsis', 'Chiococca', 'Chionanthus', 'Chloromeles', 'Chrysobalanus', 'Chrysolepis', 'Chrysophyllum', 'Cicca', 'Cinchona', 'Cinnamomum', 'Cissus', 'Citharexylum', 'Citrus', 'Cladrastis', 'Claoxylon', 'Clermontia', 'Clerodendrum', 'Clethra', 'Cliftonia', 'Clusia', 'Coccoloba', 'Coccothrinax', 'Cocos', 'Coffea', 'Colubrina', 'Comarostaphylis', 'Condalia', 'Condaliopsis', 'Conocarpus', 'Consolea', 'Coprosma', 'Cordia', 'Cordyline', 'Cornus', 'Corylus', 'Corymbia', 'Corynocarpus', 'Cotinus', 'Cotoneaster', 'Couroupita', 'Coursetia', 'Crataegus', 'Crossopetalum', 'Crossosoma', 'Cryptocarya', 'Cupania', 'Cupaniopsis', 'Cyanea', 'Cyclophyllum', 'Cydonia', 'Cylindropuntia', 'Cynophalla', 'Cyrilla', 'Cyrtandra', 'Dalbergia', 'Dalea', 'Damburneya', 'Delissea', 'Delonix', 'Dendromecon', 'Denisophytum', 'Dermatophyllum', 'Dichrostachys', 'Dimocarpus', 'Diospyros', 'Distimake', 'Dovyalis', 'Dracaena', 'Drypetes', 'Duranta', 'Ebenopsis', 'Edgeworthia', 'Ehretia', 'Elaeagnus', 'Elaeocarpus', 'Eleutherococcus', 'Enterolobium', 'Eriobotrya', 'Eriomalus', 'Erithalis', 'Erythrina', 'Erythrostemon', 'Erythroxylum', 'Escallonia', 'Esenbeckia', 'Eubotrys', 'Eucalyptus', 'Eucommia', 'Eugenia', 'Euonymus', 'Euphorbia', 'Eurya', 'Exocarpos', 'Exostema', 'Exothea', 'Eysenhardtia', 'Fagus', 'Falcataria', 'Ficus', 'Filicium', 'Firmiana', 'Flacourtia', 'Flindersia', 'Flueggea', 'Forestiera', 'Frangula', 'Fraxinus', 'Fremontodendron', 'Fuchsia', 'Gardenia', 'Garrya', 'Gaudium', 'Geniostoma', 'Geranium', 'Ginkgo', 'Gleditsia', 'Gliricidia', 'Glochidion', 'Glycosmis', 'Gmelina', 'Gordonia', 'Grevillea', 'Grewia', 'Guaiacum', 'Guapira', 'Guettarda', 'Gyminda', 'Gymnanthes', 'Gymnocladus', 'Gynochthodes', 'Haematoxylum', 'Halesia', 'Hamamelis', 'Hamelia', 'Harpullia', 'Harrisia', 'Havardia', 'Hedlundia', 'Helietta', 'Heliocarpus', 'Heliotropium', 'Heptapleurum', 'Heritiera', 'Hesperocyparis', 'Hesperomannia', 'Heteromeles', 'Heterosavia', 'Hibiscadelphus', 'Hibiscus', 'Hippomane', 'Hiptage', 'Holacantha', 'Holodiscus', 'Homalanthus', 'Hovenia', 'Hura', 'Hydrangea', 'Hypelate', 'Hypericum', 'Idesia', 'Ilex', 'Illicium', 'Inga', 'Ipomoea', 'Isodendrion', 'Jacaranda', 'Jacquemontia', 'Jacquinia', 'Jatropha', 'Juglans', 'Juniperus', 'Kadua', 'Kalopanax', 'Karwinskia', 'Khaya', 'Kirganelia', 'Koeberlinia', 'Koelreuteria', 'Kokia', 'Krugiodendron', 'Lagerstroemia', 'Lagunaria', 'Laguncularia', 'Larix', 'Leitneria', 'Leucaena', 'Leucothrinax', 'Licaria', 'Licuala', 'Ligustrum', 'Lindera', 'Liquidambar', 'Liriodendron', 'Livistona', 'Lobelia', 'Lonicera', 'Lophocereus', 'Lophostemon', 'Loropetalum', 'Lucuma', 'Luma', 'Lumnitzera', 'Lyonia', 'Lyonothamnus', 'Lysiloma', 'Maackia', 'Macadamia', 'Macaranga', 'Maclura', 'Magnolia', 'Majidea', 'Malacothamnus', 'Mallotus', 'Malpighia', 'Malus', 'Malva', 'Malvaviscus', 'Mammea', 'Mangifera', 'Manihot', 'Manilkara', 'Mariosousa', 'Maytenus', 'Megaskepasma', 'Melaleuca', 'Melastoma', 'Melia', 'Melicoccus', 'Melicope', 'Melochia', 'Merremia', 'Metopium', 'Metrosideros', 'Mezoneuron', 'Miconia', 'Microdesmia', 'Mimosa', 'Mimusops', 'Montanoa', 'Morella', 'Morinda', 'Moringa', 'Morisonia', 'Morus', 'Mosiera', 'Muntingia', 'Murraya', 'Musa', 'Myoporum', 'Myrcia', 'Myrcianthes', 'Myrciaria', 'Myrica', 'Myroxylon', 'Myrsine', 'Myrtus', 'Neltuma', 'Neraudia', 'Nerium', 'Nicotiana', 'Noronhia', 'Notelaea', 'Nothocestrum', 'Notholithocarpus', 'Nyssa', 'Ochna', 'Ochrosia', 'Oemleria', 'Olea', 'Olneya', 'Oncoba', 'Operculina', 'Opuntia', 'Osmanthus', 'Ostrya', 'Oxydendrum', 'Paliurus', 'Pandanus', 'Paraserianthes', 'Paratrophis', 'Parkinsonia', 'Passiflora', 'Paulownia', 'Pavonia', 'Paxistima', 'Peltophorum', 'Pereskia', 'Perrottetia', 'Persea', 'Petitia', 'Phellodendron', 'Phialanthus', 'Philadelphus', 'Phoenix', 'Photinia', 'Phyllanthus', 'Physocarpus', 'Phytolacca', 'Picea', 'Picramnia', 'Pieris', 'Pilosocereus', 'Pimenta', 'Pinckneya', 'Pinus', 'Piper', 'Pipturus', 'Piscidia', 'Pisonia', 'Pistacia', 'Pithecellobium', 'Pittosporum', 'Planchonella', 'Planera', 'Platanus', 'Platycladus', 'Pleradenophora', 'Pleroma', 'Pluchea', 'Plumeria', 'Podocarpus', 'Polyscias', 'Populus', 'Porlieria', 'Pourthiaea', 'Premna', 'Pritchardia', 'Prunus', 'Pseudalbizzia', 'Pseudocydonia', 'Pseudophoenix', 'Pseudotsuga', 'Pseudoziziphus', 'Psidium', 'Psorodendron', 'Psychotria', 'Psydrax', 'Ptelea', 'Pteralyxia', 'Pterygota', 'Ptychosperma', 'Punica', 'Purshia', 'Pyracantha', 'Pyrularia', 'Pyrus', 'Quadrella', 'Quercus', 'Randia', 'Rauvolfia', 'Reynosia', 'Rhamnus', 'Rhaphiolepis', 'Rhizophora', 'Rhododendron', 'Rhodomyrtus', 'Rhus', 'Ribes', 'Ricinus', 'Robinia', 'Rockia', 'Roystonea', 'Sabal', 'Sabdariffa', 'Salix', 'Samanea', 'Sambucus', 'Santalum', 'Sapindus', 'Sassafras', 'Scaevola', 'Schinus', 'Schoepfia', 'Searsia', 'Senegalia', 'Senna', 'Sequoia', 'Sequoiadendron', 'Sesbania', 'Shepherdia', 'Sideroxylon', 'Simarouba', 'Solanum', 'Sophora', 'Sorbaria', 'Sorbus', 'Sorindeia', 'Spathodea', 'Sphaeropteris', 'Spiraea', 'Spondias', 'Staphylea', 'Stenocereus', 'Sterculia', 'Stewartia', 'Strombocarpa', 'Strychnos', 'Styphnolobium', 'Styrax', 'Suriana', 'Swietenia', 'Syagrus', 'Symplocos', 'Syncarpia', 'Syringa', 'Syzygium', 'Tabebuia', 'Tabernaemontana', 'Talipariti', 'Tamarindus', 'Tamarix', 'Tara', 'Taxodium', 'Taxus', 'Tecoma', 'Terminalia', 'Ternstroemia', 'Tetradium', 'Tetrapanax', 'Thespesia', 'Thrinax', 'Thuja', 'Tilia', 'Toona', 'Torreya', 'Touchardia', 'Toxicodendron', 'Trema', 'Trematolobelia', 'Triadica', 'Tricerma', 'Trichostigma', 'Triphasia', 'Triplaris', 'Tsuga', 'Ulmus', 'Umbellularia', 'Ungnadia', 'Urera', 'Vaccinium', 'Vachellia', 'Vallesia', 'Vauquelinia', 'Vernicia', 'Viburnum', 'Vitex', 'Volkameria', 'Washingtonia', 'Weigela', 'Wigandia', 'Wikstroemia', 'Ximenia', 'Xylococcus', 'Xylosma', 'Yucca', 'Zanthoxylum', 'Zapoteca', 'Zelkova', 'Ziziphus')
 GROUP BY genus, species, countryCode, datasetKey, license,
   ROUND(decimalLatitude, 2), ROUND(decimalLongitude, 2)
 ```
@@ -811,3 +870,26 @@ NMD2023 v2.2, Naturvårdsverket, a satellite estimate of 2021 to 2023, joined to
 | File | Bytes | Got on | Checksum | URL |
 |---|---|---|---|---|
 | `sverige-nmd2023-v2_2.zip` | 2187697131 | 2026-12-30 | `328f39365a4288069f84e8c8999cd438c0d5dc5d8c8f478f5de0e2435746ce1b` | <https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2023/Basskikt_v2_x/NMD2023_basskikt_v2_2.zip> |
+
+### Portugal: `portugal`
+
+Fonte: Direção-Geral do Território (DGT), Carta de Uso e Ocupação do Solo, COS2025v1-S2 (CC BY 4.0)  
+<https://dados.gov.pt/datasets/carta-de-uso-e-ocupacao-do-solo-cos-serie-2-2018v4-2025v1>
+
+| File | Bytes | Got on | Checksum | URL |
+|---|---|---|---|---|
+| `COS2025v1-S2-gpkg.zip` | 876190334 | 2027-01-01 | `ee2675f6eebc90c6ec8df37f6ddf3ddf1ed88d5e02afe9ea19fa7d25a4a9ebfa` | <https://geo2.dgterritorio.gov.pt/cos/S2/COS2025/COS2025v1-S2-gpkg.zip> |
+
+```sql
+SELECT cos25v1_n4_l, geom FROM cos2025v1 WHERE cos25v1_n4_c GLOB '5.1.*' OR cos25v1_n4_c GLOB '4.*'
+```
+
+### Iceland: `iceland`
+
+Land og skógur, Ræktað skóglendi and Náttúrulegt birkilendi á Íslandi (CC BY 4.0)  
+<https://gatt.natt.is/geonetwork/srv/api/records/%7BCA9E0748-7B39-4651-9B5F-157792F019D8%7D>
+
+| File | Bytes | Got on | Checksum | URL |
+|---|---|---|---|---|
+| `iceland-raektad_skoglendi.gpkg` | 73633792 | 2027-01-01 | `b7b24476136ce918117a57169c4ea2c6a6d2c0abec31ba7b6cf222fef84a722f` | <https://gis.is/geoserver/land_og_skogur/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=geopackage&typeNames=land_og_skogur:raektad_skoglendi> |
+| `iceland-natturulegt_birkilendi.gpkg` | 313765888 | 2027-01-01 | `c50556b165ad74547eec944345c3e7a860eb2819a6e027747165230cfd1eb376` | <https://gis.is/geoserver/land_og_skogur/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=geopackage&typeNames=land_og_skogur:natturulegt_birkilendi> |

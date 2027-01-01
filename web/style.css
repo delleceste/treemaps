@@ -46,10 +46,11 @@ header .search input, #photo-open {
   min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); font-size: 14px; cursor: pointer; box-shadow: 0 1px 6px #0005;
 }
 #hint:not([hidden]) ~ #too-far { top: calc(108px + env(safe-area-inset-top)); }
-#themes { min-width: 0; margin: 0; padding: 0 12px; border: 0; }
-#themes input { width: auto; height: auto; padding: 0; box-shadow: none; }
-#themes label { clear: both; display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
-#themes .sample { width: 18px; height: 18px; border: 1px solid var(--ink-2); border-radius: 4px; background: linear-gradient(135deg, #f2f3f0 50%, #0c0c0c 50%); }
+#themes, #tints { min-width: 0; margin: 0; padding: 0 12px; border: 0; }
+#themes input, #tints input { width: auto; height: auto; padding: 0; box-shadow: none; }
+#tints p { margin: 4px 0 8px; max-width: 24ch; font-size: 13px; color: var(--ink-2); }
+#themes label, #tints label { clear: both; display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
+#themes .sample, #tints .sample { width: 18px; height: 18px; border: 1px solid var(--ink-2); border-radius: 4px; background: linear-gradient(135deg, #f2f3f0 50%, #0c0c0c 50%); }
 .tree { font: 14px/1.35 system-ui, sans-serif; }
 .tree header { position: static; display: flex; gap: 10px; }
 .tree .leaf { width: 56px; height: 56px; margin: 0; }

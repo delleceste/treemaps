@@ -11,6 +11,8 @@
 .legend-dot { border-radius: 50%; background: var(--legend-colour); }
 .legend-ring { border: 2px solid var(--legend-colour); border-radius: 50%; }
 .legend-leaf { border-radius: 100% 0 100% 0; background: var(--legend-colour); transform: rotate(-15deg); }
+.legend-mark { display: grid; place-items: center; flex-basis: 14px; height: 14px; margin: 2px -3px 0 0; border-radius: 50%; background: var(--legend-colour); }
+.legend-mark::before { content: '↗'; color: var(--surface, Canvas); font: 700 11px/1 sans-serif; }
 .legend-area { border: 1px solid var(--legend-colour); background: color-mix(in srgb, var(--legend-colour) 35%, transparent); }
 .legend-line, .legend-dash { height: 0; margin-top: 8px; border-top: 2px solid var(--legend-colour); }
 .legend-dash { border-top-style: dashed; }

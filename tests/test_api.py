@@ -621,7 +621,8 @@ def test_leaves_need_our_own_copy(client):
 def test_every_genus_has_a_leaf():
     folder = leaves.OUT.parent.parent / "docs" / "gbif-export"
     exported = {genus for name in ("europe", "europe-more") for genus in re.findall(r"'([A-Z][a-z]+)'", (folder / f"{name}.sql").read_text().split("genus IN")[1])}
-    assert exported == set(leaves.GENERA) - {g for group in leaves.ELSEWHERE.values() for g in group.split()}
+    gbif_only = set(export_query.ALSO["EUROPE"]) - {"Hesperotropsis"}   # get Kew's genus when loaded
+    assert gbif_only < exported and exported - gbif_only == set(leaves.GENERA) - {g for group in leaves.ELSEWHERE.values() for g in group.split()}
     assert {*leaves.GENERA.values(), *leaves.SPECIES.values()} == set(leaf_shapes.SHAPES)
     assert json.loads(leaves.OUT.read_text()) == leaves.build()  # else run python -m treemaps.leaves
     assert leaves.leaf_of("Quercus robur") == "oak-english" and leaves.leaf_of("Nonsense alba") is None
@@ -905,12 +906,80 @@ def test_russia_is_in_europe_as_far_as_the_urals_and_in_an_export_of_its_own(own
     assert {d["dataset"] for d in own.get("/api/v1/genera/Quercus/sources?area=RU").json()["datasets"]} == {"d1"}
 
 
+def test_turkey_is_in_europe_as_far_as_the_straits_and_in_an_export_of_its_own(own, tmp_path):
+    row = lambda lat, lon: world_row("Quercus turcica", lat, lon, 1, genus="Quercus", countrycode="TR")
+    # Edirne, Gallipoli, the European shore of Istanbul; then Canakkale, Bursa, the Asian shore, Ankara, Kas.
+    europe = [row(41.68, 26.56), row(40.41, 26.67), row(41.05, 28.99)]
+    asia = [row(40.13, 26.42), row(40.18, 29.06), row(40.99, 29.06), row(39.93, 32.86), row(36.2, 29.64)]
+    use_own_copy(tmp_path, [world_row("Quercus ilex", 44.0, 11.0, 7), *europe])
+    squares = lambda area: [s["squares"] for s in species(own, area=area)[0]["species"] if s["name"] == "Quercus turcica"]
+    assert squares("EUROPE") == [3] and species(own, area="TR")[0]["source"] == "live"   # the corner alone would pass for the whole
+    use_own_copy(tmp_path, europe + asia, sql=export_query.query([], "TR"), key="0000004-4")
+    assert squares("EUROPE") == [3] and squares("TR") == [8]
+    tile = lambda area: own.get(f"/api/v1/records/6/37/24.mvt?genus=Quercus&area={area}").status_code   # Ankara, which the tiles must leave out of Europe too
+    assert (tile("EUROPE"), tile("TR")) == (204, 200)
+    assert trees(own, lat=39.93, lon=32.86)[0]["area"]["code"] == "TR"
+
+
 def test_russia_has_only_its_own_regions():
     parts, names = regions.regions(), areas_of_the_world.AREAS["RU"]["l3"]
     assert len(set(names)) == 21 and {"RUC", "NCS", "SAK"} < set(names) and not {"KRY", "BLT", "TCS", "UKR"} & set(names)
     assert {c for c, r in parts.items() if r["part"] in ("Siberia", "Russian Far East")} < set(names)
     places = dict(RUC=(55.75, 37.6), NCS=(43.5, 43.5), WSB=(55.0, 73.4), PRM=(43.8, 132.5), MAG=(66.0, -175.0))
     assert {code: regions.region_at(lon, lat) for code, (lat, lon) in places.items()} == {code: code for code in places}
+
+
+def test_the_united_states_are_the_states_and_no_neighbour():
+    parts, names = regions.regions(), areas_of_the_world.AREAS["US"]["l3"]
+    assert len(names) == len(set(names)) == 52 and {c for c, r in parts.items() if r["part"].endswith("U.S.A.")} | {"ASK", "ALU", "HAW"} == set(names)
+    for place, (lat, lon) in dict(NWY=(42.9, -75.5), CAL=(37.0, -120.0), ASK=(64.8, -147.7), HAW=(19.6, -155.5)).items():
+        assert regions.region_at(lon, lat) == place and service.area_at(lat, lon) == "US"
+    assert service.area_at(45.5, -73.6) == "CA" and service.area_at(25.7, -100.3) == "WORLD"   # Montreal, Monterrey
+
+
+def test_the_query_for_the_united_states_names_trees_as_gbif_does():
+    sql = (leaves.OUT.parent.parent / "docs" / "gbif-export" / "us.sql").read_text()
+    genera = re.findall(r"'(\w+)'", sql.split("genus IN")[1])
+    assert sql == export_query.query(genera, "US") and len(sql) < 12_000 and import_gbif.region_of(sql) == "US"
+    assert {"Quercus", "Carya", "Neltuma", "Morella", "Chloromeles", "Sequoia"} < set(genera)
+    assert set(genera) - set(export_query.ALSO["US"]) <= set(leaves.GENERA)   # each has a leaf; the others get Kew's genus when loaded
+    assert all(key in sql for key in export_query.WITHOUT["US"]) and "datasetKey NOT IN" not in export_query.query([], "CA")
+
+
+def test_trees_in_genera_that_kew_does_not_have_get_its_names(own, tmp_path):
+    db = sqlite3.connect(tmp_path / "trees.sqlite")
+    ilex, = db.execute("SELECT id FROM species WHERE name = 'Quercus ilex'").fetchone()
+    db.execute("INSERT INTO names VALUES('Oldoak ilex', ?, 0)", (ilex,))
+    db.commit()
+    db.close()
+    us = lambda species, lat, n: world_row(species, lat, -80.0, n, genus=(species or "Oldoak ?").split()[0], countrycode="US")
+    rows = [us("Oldoak ilex", 40.0, 3), us("Quercus ilex", 40.0, 2), us("Oldoak ilex", 41.0, 1), us("Oldoak nova", 40.0, 5), us("", 40.0, 7)]
+    result = use_own_copy(tmp_path, rows, sql=export_query.query(["Oldoak", "Quercus"], "US"), key="0000003-3")
+    assert (result["records"], result["left_out"], result["squares"], result["genera"]) == (6, 12, 2, 1)
+    data, found = species(own, area="US")
+    assert data["source"] == "own" and [(name, s["squares"], s["records"]) for name, s in found.items() if s["squares"]] == [("Quercus ilex", 2, 6)]
+
+
+def test_trees_under_another_genus_never_replace_the_rest_of_theirs(own, tmp_path, capsys):
+    db = sqlite3.connect(tmp_path / "trees.sqlite")
+    db.execute("INSERT INTO names SELECT 'Oldoak ilex', id, 0 FROM species WHERE name = 'Quercus ilex'")
+    db.commit()
+    db.close()
+    before = species(own, area="EUROPE")[0]
+    rows = [world_row("Oldoak ilex", 45.0, 12.0, 3, genus="Oldoak"), world_row("Fagus sylvatica", 45.0, 12.0, 1, genus="Fagus")]
+    use_own_copy(tmp_path, rows, sql=export_query.query(["Oldoak", "Fagus"], "EUROPE"), key="0000004-4")
+    assert "Quercus" in capsys.readouterr().out and species(own, area="EUROPE")[0]["squares"] == before["squares"]
+    both = [rows[0], world_row("Quercus ilex", 44.0, 11.0, 7)]   # asked for together
+    use_own_copy(tmp_path, both, sql=export_query.query(["Oldoak", "Quercus"], "EUROPE"), key="0000005-5")
+    ilex = species(own, area="EUROPE")[1]["Quercus ilex"]
+    assert ilex["records"] == 10 and ilex["squares"] >= 2
+
+
+def test_the_second_query_for_europe_asks_for_both_names():
+    sql = (leaves.OUT.parent.parent / "docs" / "gbif-export" / "europe-more.sql").read_text()
+    genera = re.findall(r"'(\w+)'", sql.split("genus IN")[1])
+    assert sql == export_query.query(genera, "EUROPE") and set(export_query.ALSO["EUROPE"]) < set(genera)
+    assert {"Chamaerops", "Myrica", "Nothofagus", "Rhamnus", "Malus", "Echinopsis"} < set(genera)
 
 
 def test_relatives_leave_out_the_tree_itself_and_say_where_they_are_native(client):
@@ -1421,6 +1490,36 @@ def test_slovakia_joins_the_storeys_of_each_stand(tmp_path):
     assert [slovakia.trees("x", row) for row in rows[:3]] == [["Fagus sylvatica", "Picea abies"], [], ["Fraxinus excelsior", "Quercus robur"]]
     assert not set(woods_sources.SLOVAKIA) & set(woods_sources.SLOVAKIA_GROUPS)
     assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", name) and "\n" not in slovak for name, slovak in woods_sources.SLOVAKIA.values())
+
+
+def test_records_that_mark_no_place_or_no_tree_are_left_out():
+    row = dict(genus="Platycladus", species="Platycladus orientalis", countrycode="US", datasetkey="d1", lat="36.8", lon="-121.85", license="CC0_1_0", records="1")
+    assert import_gbif.usable(row) and not import_gbif.usable(row | dict(datasetkey="e0b59ee7-19ae-4eb0-9217-33317fb50d47"))   # DNA in sea water
+    assert not import_gbif.usable(row | dict(lat="28.0", lon="-82.0")) and import_gbif.usable(row | dict(lat="28.0", lon="-82.01"))   # "Florida"
+
+
+def test_portugal_names_the_tree_of_a_class_and_no_groups():
+    portugal = woods_sources.SOURCES["portugal"]
+    trees = lambda name: portugal.trees(*[portugal.read(dict(cos25v1_n4_l=name))[0], {}])
+    assert trees("Florestas de sobreiro") == trees("Superfícies silvopastoris de sobreiro") == ["Quercus suber"]
+    assert trees("Florestas de pinheiro bravo") == ["Pinus pinaster"] and trees("Superfícies agrossilvícolas de pinheiro manso") == ["Pinus pinea"]
+    assert trees("Florestas de outros carvalhos") == trees("Florestas de outras resinosas") == trees("Florestas de acácias") == []
+
+
+def test_iceland_names_genera_of_one_species_and_leaves_scrub_out():
+    iceland = woods_sources.SOURCES["iceland"]
+
+    def wood(*codes):
+        row = {f"yfirtegund{i}": code for i, code in enumerate(codes, 1)}
+        kind, _ = iceland.read(row)
+        return kind, iceland.trees(kind, row)
+
+    assert wood("L", "G", "B") == ("Ræktað skóglendi: lerki, greni, birki", ["Larix sibirica", "Betula pubescens"])   # spruce may be of several species
+    assert wood("F", "F", None) == ("Ræktað skóglendi: fura", ["Pinus contorta"])
+    assert wood(None, None, None) == wood("0", "", None) == ("Ræktað skóglendi: tegund óskráð", [])
+    natural = lambda kind: iceland.read(dict(grodurfelag_text=kind))
+    assert natural("Birkiskógur") == ("Birkiskógur", "") and iceland.trees("Birkiskógur", {}) == ["Betula pubescens"]
+    assert natural("Birkikjarr") is natural(None) is None
 
 
 def test_norway_names_spruce_only_where_no_other_is_planted():

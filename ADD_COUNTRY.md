@@ -33,7 +33,10 @@ So for a European country the work is usually step 2 only.
 1. Add the country to `ELSEWHERE` in `treemaps/areas.py`: name, the level-3 codes of the checklist (`treemaps/regions.json` has their names), bounding box.
    The page then shows it at once, read live from GBIF.
 2. `python -m treemaps.export_query XX docs/gbif-export` writes the query. For a country with many more records than China (1.7 million plants), ask by
-   tree genera as for Europe: see `queries` in that file.
+   tree genera as for Europe: see `queries` in that file, and `BY_GENUS`. The downloads follow GBIF's newer list of names, not the one of its plain name service
+   (`v1/species/match`): to learn the genus of a tree there, ask `https://api.gbif.org/v2/species/match?scientificName=NAME&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b`.
+   Genera that Kew does not have go in `ALSO`; the importer gives their trees Kew's names (`use_kew_genera`).
+   GBIF checks a query without a login: POST it to `https://api.gbif.org/v1/occurrence/download/request/validate`.
 3. **Only the user can submit it**, as GBIF wants a login: <https://www.gbif.org/occurrence/download/sql>. Show the query in the chat. The answer needed is the key,
    like `0026188-261214114630708`. The state of a download can be read without a login: `https://api.gbif.org/v1/occurrence/download/KEY`.
 4. `python -m treemaps.import_gbif KEY`. It replaces only that country's records. Look at the datasets it prints as possible inventories.
@@ -89,7 +92,24 @@ kill $(cat data/service.pid)
 
 - Tell the user, in a table: source, year, licence, what was loaded, what was not and why. Quote the terms.
 
-## Countries so far (30 December 2026)
+## Still to do (1 January 2027)
+
+Strike out what is done. In this order:
+
+1. **The user submits** `docs/gbif-export/europe-more.sql` and `tr.sql` (`us.sql` is done: key `0030038-261214114630708`; `0030036-261214114630708` is the same query sent twice) at <https://www.gbif.org/occurrence/download/sql> and gives the keys. `ca.sql` and `ru.sql` are waiting too.
+2. **Merge** the branch `similar-trees` into `main`, once the other work in the main folder is committed. Load nothing before: the importer on `main` does not know the
+   genera that GBIF names differently.
+3. **Load Europe's second export**: `python -m treemaps.import_gbif KEY`. It brings the dwarf fan palm, the Leyland cypress, *Myrica faya* (11,968 records, for GBIF *Morella*), *Nothofagus alpina* and
+   *N. obliqua* (1,236, *Lophozonia*), *Rhamnus fallax* (333, *Atadinus*) and a few *Malus* and *Echinopsis*. Check that *Myrica gale* still has its 47,000 squares.
+4. **Load China again**, from the file already in `data/gbif-exports/`: `python -m treemaps.import_gbif 0026638-261214114630708`. It brings back 28 species of trees, such as *Myrica rubra*.
+   China and the United States are already loaded in `data/records-next/records.sqlite`, a copy of the live records of 31 December 2026. If those have not changed, load Europe's second export into it
+   and move it over `data/records.sqlite` instead of steps 3 to 5, then run `python -m treemaps.wide`. The common names of the new species are only fetched by `import_gbif` itself.
+5. **Load the United States** (`python -m treemaps.import_gbif 0030038-261214114630708`) **and Turkey.** Then look for piled specimens (step 1.5), put the key in `EXPORTS` in `treemaps/data_sources.py`, as for Europe's, and change the texts that say "read live".
+6. **Put the new forest data in place**: Portugal and Iceland are loaded, with all the other maps, in `data/woods-next/full/woods.sqlite` (1 January 2027). If `data/woods.sqlite` has not changed since 31 December 2026,
+   stop both services and move that file over it; else run `python -m treemaps.import_woods portugal iceland`. Then delete `data/woods-next/`. Until the merge the live app does not know Iceland as a country.
+7. Restart both services. Woods of the United States: Michigan first, after reading what its codes mean.
+
+## Countries so far (1 January 2027)
 
 | Country | Observations | Woods |
 |---|---|---|
@@ -110,9 +130,16 @@ kill $(cat data/service.pid)
 | Czechia | loaded | open map found and described, not loaded: **the user has to download 14 files, which needs an account**. See below |
 | Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec loaded, 1,460,242 woods. See below |
 | Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
-| United States, Mexico | not added yet; one query for each country, for the user to submit | looked at, nothing loaded. See below |
+| United States | 3.4 million records of 554 genera, key `0030038-261214114630708`, loaded in a copy and live after the merge; until then read live from GBIF. Three points that are no place left out (`NOWHERE`); leaves done | looked at, nothing loaded. See below |
+| Mexico | not added yet; one query, for the user to submit | looked at, nothing loaded. See below |
 | Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
 | Romania | loaded | loaded: 36,195 woods, in some protected areas only. See below |
+| Portugal | loaded | loaded on the branch `similar-trees`, 388,863 woods, mainland only; live after the merge. See below |
+| Iceland | loaded with Europe; in the list of countries after the merge | loaded on the branch `similar-trees`, 48,132 woods; live after the merge. A doubt about selling. See below |
+| Switzerland | loaded | some cantons only; the national map is given on request. See below |
+| Austria | loaded | nothing open found that names species. See below |
+| Belgium | loaded | Flanders: species of 1990, terms unclear. Wallonia: not settled. See below |
+| Turkey | in the list of areas after the merge, read live from GBIF until the user submits `docs/gbif-export/tr.sql`; the European corner (1,968 squares) is loaded with Europe | nothing found in a first search |
 | Other European countries | loaded | not looked at yet |
 
 ### France: BD Forêt V2, IGN
@@ -401,16 +428,52 @@ No open map found that gives today's woods with their species. The right one exi
 The national geoportal is closed because of the war, the others give no reason. Look for no way round, and use no copies from elsewhere. What the user can do: open `data.forest.gov.ua` in a browser, and write to Ukrderzhlisproekt
 (office@lisproekt.gov.ua) for the outlines of stands with their main species, under CC BY 4.0 and with commercial use named, now or when martial law ends.
 
+### Portugal, Iceland, Switzerland, Austria, Belgium, Turkey (1 January 2027)
+
+- **Portugal**: [Carta de Uso e Ocupação do Solo 2025](https://dados.gov.pt/datasets/carta-de-uso-e-ocupacao-do-solo-cos-serie-2-2018v4-2025v1), Direção-Geral do Território, December 2026, "cc-by" on dados.gov.pt. Mainland only.
+  Loaded: 388,863 woods, 3,639,460 ha, exactly the sum of the publisher's own hectares; 86% name a tree. Terms, from the record: "Licença de utilização - CC-BY-4.0 […]. Em qualquer utilização ou divulgação da informação, deve ser
+  atribuída a respetiva autoria à Direção-Geral do Território (DGT), através da menção «Fonte: Direção-Geral do Território (DGT)», acompanhada da referência à licença CC BY 4.0 e da indicação de eventuais alterações efetuadas à informação."
+  - Montado (classes 4, pastures and fields under trees, 724,827 ha) counts as woods. Without a tree: other broadleaves 244,347 ha, other oaks 167,953, other conifers 34,080, acacias 31,659.
+  - "Eucalipto" is taken for *Eucalyptus globulus* (974,904 ha): the map does not say it, [florestas.pt](https://florestas.pt/conhecer/as-especies-florestais-mais-comuns-da-floresta-portuguesa/) does.
+- **Iceland**: Land og skógur, service `https://gis.is/geoserver/land_og_skogur/wfs`. Loaded: 48,132 woods. **A doubt to settle before charging money**: the [record](https://gatt.natt.is/geonetwork/srv/api/records/%7BCA9E0748-7B39-4651-9B5F-157792F019D8%7D)
+  says "Attribution 4.0 International (CC BY 4.0)", and right after it "Ekki er heimilt að selja gögnin til þriðja aðila" (the data may not be sold to third parties). CC BY allows it. Ask landupplysingar@landogskogur.is.
+  - `raektad_skoglendi`, planted woods: 51,573 areas, 53,262 ha, about 9,000 of them copies of an outline with another genus. The letters are explained in the official catalogue
+    [510 Skógrækt](https://utgafa.ni.is/landupplysingar/gagnalysingar-fitjuskrar/510skograekt_skograektin_lmi_04012023.pdf): they are genera. `ICELAND` in `woods_sources.py` names a species where the reports of the forest service say that one
+    prevails (birch, pine, larch, poplar, rowan). Pine and larch are the least certain. Spruce, willow, alder and fir name none.
+  - `natturulegt_birkilendi`, natural birch: 45,694 ha of woods, loaded; 98,546 ha of scrub (birkikjarr) left out, as by our rule it is not woods.
+- **Switzerland**: the WSL's [map of 15 dominant species](https://ckan.opendata.swiss/de/dataset/tree-species-map-of-switzerland) (10 m, 2020, also as GeoPackage) fits best, but "Access will be granted upon request": the letter is a draft in the user's Gmail. Its licence is CC BY-SA, which would bind what we derive from it.
+  Cantons publish maps of stands as open data: [Thurgau](https://ckan.opendata.swiss/dataset/forstliche-bestandeskarte) names the main species; St. Gallen, Zürich (a viewer only) and
+  [Jura](https://ckan.opendata.swiss/dataset/plan-de-gestion-forestiere-peuplement-forestier) (source to be named, 24 MB) have maps of stands whose species were not checked: the servers of Thurgau and St. Gallen did not answer. Glarus gives stages of growth only.
+- **Austria**: the BFW's map of tree species has 26 classes, 64% right over all, but what is described for download has [4 classes](https://inspire.lfrz.gv.at/000605/ds/BAK_Beschreibung_4Klassen.pdf), such as conifer and broadleaved: of no use here.
+  No licence found. The letter to the BFW, asking for the 26 classes and written permission, is a draft in the user's Gmail.
+- **Belgium**: Flanders' [Bosreferentielaag 2000](https://www.vlaanderen.be/datavindplaats/catalogus/bosreferentielaag-2000) has a species code for each wood (`BMS`), but taken over from the survey of 1990. Terms: "De gegevens zijn beschermd door het
+  auteursrecht", with the rules of GDI-Vlaanderen and "Bron: ANB". Wallonia: the University of Liège published a [map of species for 2021](https://orbi.uliege.be/handle/2268/347553) in 2026; no download or licence found. The region's server could not be read.
+- **Turkey**: no open map of the forest service's stands (meşcere) found. 240,316 records in GBIF, 145,339 open, 135,099 of these in Asia.
+- **For gaps anywhere in Europe**: [ForestPaths](https://zenodo.org/records/13341104), CC BY 4.0, 10 m, 2020: only genera (larch, spruce, pine, beech, oak), an early version "still undergoing validation".
+
 ### North America (looked at on 30 December 2026)
 
 - **Observations**: open plant records are 14.4 million for the US, 3.2 for Canada, 3.7 for Mexico. Leaving out CC BY-NC loses some 62 to 65% of the records of tree genera in the US and
-  Canada, 26% in Mexico. The queries are `docs/gbif-export/cn.sql` with `US`, `CA` or `MX` as the country. Checklist codes: CA = ABT BRC LAB MAN NBR NFL NSC NUN NWT ONT PEI QUE SAS YUK;
-  MX = MXC MXE MXG MXI MXN MXS MXT; US = the mainland states, WDC, ASK, HAW. The Aleutians cross 180°, so give the US a fixed bounding box.
+  Canada, 26% in Mexico. The query for Mexico would be `docs/gbif-export/cn.sql` with `MX` as the country. Checklist codes: CA = ABT BRC LAB MAN NBR NFL NSC NUN NWT ONT PEI QUE SAS YUK;
+  MX = MXC MXE MXG MXI MXN MXS MXT; US: see `treemaps/areas.py`.
 - **Canada, woods**: the best. Polygons with species and shares: Québec (above), [British Columbia](https://catalogue.data.gov.bc.ca/dataset/2ebb35d8-c82f-4a17-9c96-612ac3532d55) (OGL-BC, 6.5 million polygons),
   [Ontario](https://www.arcgis.com/home/item.html?id=9de0dad6f1b3435eb46df8ee49f4ecfd) (OGL-Ontario). The last two are File Geodatabases: convert with `ogr2ogr`. New Brunswick, Yukon and Nova Scotia
   look good too, but the user has to read their licences first (pages with a check for humans).
-- **United States, woods**: national species maps are rasters only (TreeMap 2022, basal area by species; CC0). The importer can read rasters now, if each value is one class.
-- **Inventory plots** need an importer of their own. Québec CC BY 4.0. US FIA is CC0, to be downloaded by the user, with plots moved by up to a mile and up to 20% of the private ones swapped:
+- **United States, woods** (looked at again on 31 December 2026): no national map with outlines, but there are official ones for parts of the country. None is loaded.
+  - **Michigan**, the best start: [stands of the state forests](https://www.arcgis.com/home/item.html?id=eb102ed1dbb84da1ae85989093027709), 159,537 areas, 4.0 million acres, open ground included. Terms: "This dataset is a public
+    record and, as more fully described below, there are no restrictions on the use, reproduction, or distribution of this dataset." `CoverType` has 176 codes: their names are in the MiFI manual, not yet read,
+    so it is not known how many name one species.
+  - **California**: the Forest Service's [Existing Vegetation, Region 5](https://catalog.data.gov/dataset/existing-vegetation-region-5-map-service) (CALVEG), polygons from images of 1998 to 2015. data.gov gives CC0 for it.
+    Its types are partly one species (Douglas fir), partly mixtures ("Mixed Conifer - Fir"). Fields and size not seen, as the server did not answer.
+  - **Minnesota**: [stands of the state forests](https://gisdata.mn.gov/dataset/biota-dnr-forest-inventory), 190,985 areas, of which 145,160 with 3.79 million acres name the main species in words. The best data, but no
+    terms were found with it, and the agency's general licences forbid passing data on or commercial display. Only with a written yes.
+  - **TreeMap 2022** (RDS-2025-0032, 4.5 GB, 30 m, lower 48 states): "can be used without additional permissions or fees". A model that puts the most similar inventory plot on each pixel: good for a region, not for one wood.
+  - Not seen: Washington (RS-FRIS), Wisconsin, and the Forest Service's other regions. Its web sites refuse automated requests (403), so the user would have to download from there.
+- **United States, counts** (31 December 2026): 14.7 million open plant records. Open share by genus: *Acer* 68%, *Quercus* 46%, *Carya* 37%, *Pinus* 26%, *Pseudotsuga* 21%. New York City's street trees are in it three times
+  (1995, 2005, 2015; 1.65 million records): only 2015 is asked for.
+  The query names 578 genera: the 561 of Kew's trees there, and 17 more in which GBIF has some of the 2,098 species (*Morella*, *Alloberberis*, *Chloromeles* ...). Alaska and Hawaii are in, Puerto Rico and the
+  other territories are not: GBIF gives them country codes of their own. Eight middles of the country and of states, looked at on 1 January 2027, have no specimens piled on them.
+- **Inventory plots** need an importer of their own. Québec CC BY 4.0. US [FIA](https://catalog.data.gov/dataset/forest-inventory-and-analysis-database) is CC0 on data.gov, to be downloaded by the user, with plots moved by up to a mile and up to 20% of the private ones swapped:
   never show them as exact. Canada's MAGPlot is only good to 10 km.
 - **Mexico**: the INFyS inventory is good, but the only terms found allow personal use only. Not without a written answer from CONAFOR. INEGI's map names genera, not species.
-- **Leaves missing** for 281 genera of the US (the first 20 are three quarters of the gap), 566 of Mexico.
+- **Leaves**: each US genus has one since 1 January 2027, of the shapes there were. Missing for 566 genera of Mexico, counted before that.

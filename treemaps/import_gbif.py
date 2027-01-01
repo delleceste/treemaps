@@ -52,9 +52,13 @@ to_wgs84 = Transformer.from_crs(3035, 4326, always_xy=True)
 
 # Middles of a country, where records known only to be "in China" were put: thousands of species on one spot, and next to none around it.
 # In China the first is a checklist of mountains 1,000 km away, the others are museum and laboratory specimens. In Russia they are museum specimens
-# labelled "Russian Federation", "Siberia" or nothing, on round or central points of Siberia.
+# labelled "Russian Federation", "Siberia" or nothing, on round or central points of Siberia. In the United States they are 4,300 specimens of a botanic
+# garden in Florida, tropical palms among them, put in Minnesota; sequences from GenBank, with seaweeds, put in Kansas; and 5,000 specimens from all over Florida.
 NOWHERE = {("CN", 35.86, 104.2), ("CN", 38.07, 104.69), ("CN", 36.52, 103.89), ("CN", 35.0, 105.0),
-           ("RU", 61.95, 96.58), ("RU", 61.52, 105.32), ("RU", 60.0, 100.0)}
+           ("RU", 61.95, 96.58), ("RU", 61.52, 105.32), ("RU", 60.0, 100.0),
+           ("US", 44.73, -93.18), ("US", 38.82, -96.33), ("US", 28.0, -82.0)}
+# Datasets of no standing trees: DNA in the sea water of Monterey Bay, with 19,000 records of Platycladus.
+NO_TREES = {"e0b59ee7-19ae-4eb0-9217-33317fb50d47"}
 
 
 # Trees that are in the records under two names. Kew has them as one species; the second is the name that GBIF uses for most of its records.
@@ -68,6 +72,8 @@ SAME = {
 }
 # Two limes were named Tilia begoniifolia. GBIF takes those of Crimea and the Caucasus for the Chinese one.
 MISTAKEN = {("Tilia endochrysea", "RU"): "Tilia dasystyla", ("Tilia endochrysea", "UA"): "Tilia dasystyla"}
+# GBIF's names of trees in genera that Kew does not have, where Kew does not know the name either. The others are found in the checklist: see use_kew_genera.
+MOVED = {f"Chloromeles {s}": f"Malus {s}" for s in ("angustifolia", "coronaria", "ioensis")}
 
 
 def usable(row):
@@ -79,6 +85,7 @@ def usable(row):
         and row.get("basisofrecord", BASIS[0]) in BASIS
         and row.get("occurrencestatus", "DETECTED") in ("DETECTED", "PRESENT")
         and row.get("hasgeospatialissues", "false") == "false"
+        and row.get("datasetkey") not in NO_TREES
         and bool(row.get("eeacellcode") or (row.get("lat") and row.get("lon") and (row["countrycode"], float(row["lat"]), float(row["lon"])) not in NOWHERE))
     )
 
@@ -145,6 +152,28 @@ def stage(db, rows):
     return kept, left_out
 
 
+def use_kew_genera(db, store, asked):
+    """The page finds trees by Kew's genera: species that GBIF has in one unknown to Kew get Kew's name (Morella cerifera: Myrica cerifera).
+
+    `asked`: whether the export names its genera. If so, trees that come to a genus it did not ask for are left out, as loading replaces a genus as a whole:
+    these few would take the place of all the others. If not, it holds all plants, and only genera with trees are kept."""
+    db.execute("CREATE TEMP TABLE trees(genus TEXT PRIMARY KEY)")
+    db.executemany("INSERT INTO trees VALUES(?)", [(g,) for g, in store.rows("SELECT DISTINCT genus FROM species WHERE is_tree")])
+    db.execute("CREATE TEMP TABLE had AS SELECT DISTINCT genus FROM staged")
+    db.execute("CREATE TEMP TABLE moved(old TEXT PRIMARY KEY, genus TEXT, species TEXT, was TEXT)")
+    for old, was in db.execute("SELECT species, min(genus) FROM staged WHERE species != '' AND genus NOT IN (SELECT genus FROM trees) GROUP BY 1").fetchall():
+        if new := MOVED.get(old) or (store.resolve(old) or (0, None))[1]:
+            db.execute("INSERT INTO moved VALUES(?,?,?,?)", (old, new.partition(" ")[0], new, was))
+    db.execute("UPDATE staged SET (genus, species) = (SELECT genus, species FROM moved WHERE old = staged.species) WHERE species IN (SELECT old FROM moved)")
+    if asked:
+        alone = [g for g, in db.execute("SELECT DISTINCT genus FROM staged WHERE genus NOT IN (SELECT genus FROM had) ORDER BY 1")]
+        if alone:
+            print(f"left out: GBIF has some {', '.join(alone)} under another genus, and the export does not ask for both")
+        db.execute("DELETE FROM staged WHERE genus NOT IN (SELECT genus FROM had) OR genus IN (SELECT was FROM moved)")
+    else:
+        db.execute("DELETE FROM staged WHERE genus NOT IN (SELECT genus FROM trees)")
+
+
 def stage_inventory(db, store):
     """Add EU-Forest to `staged`, under the names GBIF uses for the same species. n = 0: these are not GBIF records."""
     iso = {a["inv"]: code for code, a in COUNTRIES.items() if a["inv"]}
@@ -186,11 +215,7 @@ def load(path, store, key, info, rows, datasets):
                                 INSERT INTO covered SELECT genus, 'EUROPE', export FROM before; DROP TABLE before;""")
         db.executescript("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA temp_store=FILE; PRAGMA cache_size=-256000; PRAGMA threads=4;" + SCHEMA)
         read = sum(stage(db, rows))
-        if "genus IN" not in info["request"]["sql"] and region != "EUROPE":   # all plants were asked for
-            trees = [(g,) for g, in store.rows("SELECT DISTINCT genus FROM species WHERE is_tree")]
-            db.execute("CREATE TEMP TABLE trees(genus TEXT PRIMARY KEY)")
-            db.executemany("INSERT INTO trees VALUES(?)", trees)
-            db.execute("DELETE FROM staged WHERE genus NOT IN (SELECT genus FROM trees)")
+        use_kew_genera(db, store, asked=region == "EUROPE" or "genus IN" in info["request"]["sql"])
         if not db.execute("SELECT 1 FROM staged LIMIT 1").fetchone():
             raise SystemExit("The export has no usable records; nothing was changed.")
         if region == "EUROPE":

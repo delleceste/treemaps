@@ -9,7 +9,7 @@ import { bindForests } from './forests.js';
 import { bindPictures } from './pictures.js';
 import { bindSimilar } from './similar.js';
 import { api } from './api.js';
-import { detailOf, drawDetail } from './leafdetail.js';
+import { detailOf, drawDetail, drawMark } from './leafdetail.js';
 import { bindIdentification } from './identification.js';
 import { italian, localizeItalian } from './italian.js';
 import * as maplibregl from './vendor/maplibre-gl.mjs';
@@ -43,6 +43,13 @@ function setColours() {   // of what is drawn on the map; the panel takes its ow
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
 }
 setColours();
+// The colour of the leaves where every tree is shown: by native status, or one colour, with a mark on introduced trees and grey for those not listed.
+const TINTS = {
+  status: ['Native and introduced', 'Autoctone e introdotte'], ink: ['One colour', 'Un colore'], soft: ['One soft colour', 'Un colore tenue'],
+};
+let tint = recall('leaf-tint');
+if (!Object.hasOwn(TINTS, tint)) tint = 'status';
+const oneColour = (name = tint) => name === 'ink' ? (dark ? '#ececec' : '#262626') : name === 'soft' ? (dark ? '#8fb3d1' : '#41688a') : null;
 const EUROPE = [-32, 27, 50, 72];
 const LANGS = ['it', 'en', 'de', 'fr', 'es'];
 const lang = LANGS.find(l => navigator.language.toLowerCase().startsWith(l)) ?? 'en';
@@ -91,7 +98,11 @@ map.touchZoomRotate.disableRotation();
     el('summary', { textContent: lang === 'it' ? 'Tema della mappa' : 'Map theme' }),
     el('fieldset', { id: 'themes' }));
   themes.addEventListener('toggle', () => { if (themes.open) renderThemes(); });
-  menu.append(trigger, el('div', { className: 'map-menu-panel' }, follow, countries, themes));
+  const tints = el('details', {},
+    el('summary', { textContent: lang === 'it' ? 'Colore delle foglie' : 'Leaf colour' }),
+    el('fieldset', { id: 'tints' }));
+  tints.addEventListener('toggle', () => { if (tints.open) renderTints(); });
+  menu.append(trigger, el('div', { className: 'map-menu-panel' }, follow, countries, themes, tints));
   countries.addEventListener('toggle', () => {
     if (!countries.open) return;
     for (const option of $('country-options').querySelectorAll('button[data-area]')) {
@@ -194,7 +205,7 @@ function leafIcon(name) {
 
 // The map asks for each picture when it first needs it: "leaf|shape|colour|pixels", and waits for it to be added.
 map.setMissingStyleImageResolver(async id => {
-  const [kind, shape, colour, across] = id.split('|');
+  const [kind, shape, paint, across] = id.split('|'), marked = paint?.endsWith('~'), colour = marked ? paint.slice(0, -1) : paint;
   if (kind !== 'leaf' || !leaves || map.hasImage(id)) return;
   const ratio = Math.max(1, devicePixelRatio), size = Math.round(across * ratio), edge = Math.max(1.5, size / 16);
   const canvas = Object.assign(document.createElement('canvas'), { width: size, height: size }), c = canvas.getContext('2d');
@@ -208,6 +219,7 @@ map.setMissingStyleImageResolver(async id => {
     c.stroke(path);
     c.fill(path);
   }
+  if (marked) drawMark(c, colour, HALO, size);
   map.addImage(id, c.getImageData(0, 0, size, size), { pixelRatio: size / across });
 });
 
@@ -258,13 +270,15 @@ function syncLeaves(shown) {
     addTowns(layer.minzoom);
     sourceUrls.leaves = url;
   }
-  const colours = place ? ['match', ['get', 'status'], ...Object.entries(STATUS_COLOURS).flat(), GREY]
+  const ink = oneColour(), byStatus = colours => ['match', ['get', 'status'], ...Object.entries(colours).flat(), GREY];
+  const colours = place ? byStatus(ink ? { native: ink, introduced: ink } : STATUS_COLOURS)
     : ['match', ['get', 'species'], ...shown.flatMap(s => [s.name, colour(s.name)]), GREY];
+  const paint = place && ink ? byStatus({ native: ink, introduced: ink + '~' }) : colours;   // ~ asks for the mark
   const filter = !place ? ['in', ['get', 'species'], ['literal', shown.map(s => s.name)]] : state.mode === 'place' && $('native-only').checked ? ['==', ['get', 'status'], 'native'] : null;
   for (const id of ['leaf-names', 'leaves']) { map.setFilter(id, filter); map.moveLayer(id); }
   if (map.getLayer('towns')) map.moveLayer('towns');
   measureLeaves();
-  map.setLayoutProperty('leaves', 'icon-image', ['concat', 'leaf|', ['get', 'leaf'], '|', colours, '|', ['to-string', leafImage()]]);
+  map.setLayoutProperty('leaves', 'icon-image', ['concat', 'leaf|', ['get', 'leaf'], '|', paint, '|', ['to-string', leafImage()]]);
   map.setLayoutProperty('leaves', 'icon-size', byZoom(times => ['/', drawn(times), leafImage()]));
   map.setLayoutProperty('leaf-names', 'text-offset', byZoom(times => ['interpolate', ['linear'], drawn(['*', 2, times]), 20, ['literal', [1.2, 0]], 128, ['literal', [5.7, 0]]]));
   const known = place && $('common').checked ? leafData().species.filter(s => s.common_name).flatMap(s => [s.name, s.common_name]) : [];
@@ -358,6 +372,19 @@ function renderThemes() {
     if (sample) swatch.style.background = sample;
     return el('label', {}, el('input', { type: 'radio', name: 'theme', value: key, checked: key === theme, onchange: () => setTheme(key) }), swatch, name);
   }));
+  if (focused) box.querySelector(':checked')?.focus({ preventScroll: true });
+}
+
+function renderTints() {
+  const box = $('tints'), it = lang === 'it' ? 1 : 0;
+  const focused = box.contains(document.activeElement);
+  box.replaceChildren(...Object.entries(TINTS).map(([key, names]) => {
+    const swatch = el('i', { className: 'sample' });
+    swatch.style.background = oneColour(key) ?? `linear-gradient(135deg, ${STATUS_COLOURS.native} 50%, ${STATUS_COLOURS.introduced} 50%)`;
+    const choose = () => { tint = key; remember('leaf-tint', key); syncMap(); };
+    return el('label', {}, el('input', { type: 'radio', name: 'tint', value: key, checked: key === tint, onchange: choose }), swatch, names[it]);
+  }), el('p', { textContent: it ? 'Sulle mappe di tutti gli alberi. Quelle di un genere hanno un colore per specie.'
+    : 'On maps of all trees. Maps of one genus keep a colour for each species.' }));
   if (focused) box.querySelector(':checked')?.focus({ preventScroll: true });
 }
 
@@ -506,7 +533,7 @@ const coverage = { layer: 'record-coverage', sightings: '#257de0', survey: '#ee9
 const legend = bindLegend({
   $, el, map, lang,
   context: () => ({
-    mode: state.mode, source: state.data?.source, accent: ACCENT, statusColours: STATUS_COLOURS,
+    mode: state.mode, source: state.data?.source, accent: ACCENT, statusColours: STATUS_COLOURS, leafColour: oneColour(),
     grey: GREY, nativeOnly: $('native-only').checked, nearby: Boolean(state.place), coverage,
     species: (state.data?.species ?? []).filter(s => visible(s.name)).map(s => ({ name: s.name, colour: colour(s.name) })),
   }),
