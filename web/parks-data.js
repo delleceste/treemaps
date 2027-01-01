@@ -11,6 +11,16 @@ export const parks = [
     "url": "https://ambiente.comune.fi.it/istruzione/istruzione/pagina/parchi/albereta-anconella"
   },
   {
+    "name": "Bosco delle cascate di Lillaz",
+    "city": "Cogne",
+    "country": "IT",
+    "kind": "conifer",
+    "coordinates": [7.386, 45.596],
+    "description": "Sui sentieri verso le cascate confronta larici e abeti rossi. I larici perdono gli aghi in autunno.",
+    "descriptionEn": "On the paths toward the waterfalls, compare larches and Norway spruces. Larches lose their needles in autumn.",
+    "url": "https://www.pngp.it/visita-il-parco/sentieri-ed-escursioni/escursioni-con-le-ciaspole/valle-di-cogne"
+  },
+  {
     "name": "Bosco di Bruzzano",
     "city": "Milano",
     "country": "IT",
@@ -19,6 +29,16 @@ export const parks = [
     "description": "Tra le radure cerca querce, frassini, pioppi e betulle. Il bosco fa parte del Parco Nord Milano.",
     "descriptionEn": "Look for oaks, ashes, poplars and birches around the clearings. The woodland is part of Parco Nord Milano.",
     "url": "https://www.comune.milano.it/argomenti/ambiente-e-animali/parchi-e-aree-verdi-attrezzate-a-milano/bosco-di-bruzzano"
+  },
+  {
+    "name": "Bosco di Sant’Antonio",
+    "city": "Pescocostanzo",
+    "country": "IT",
+    "kind": "broadleaf",
+    "coordinates": [14.026, 41.946],
+    "description": "Cerca i vecchi faggi dalla chioma a candelabro e confrontali con gli aceri e i peri selvatici della riserva.",
+    "descriptionEn": "Look for old beeches with candelabra-shaped crowns and compare them with the reserve’s maples and wild pears.",
+    "url": "https://www.parks.it/parco.nazionale.majella/iti_dettaglio.php?id_iti=3384"
   },
   {
     "name": "Boscoincittà",
@@ -39,6 +59,16 @@ export const parks = [
     "description": "Dal centro visite sul lago Cecita, cerca i pini larici della Sila e confronta aghi e corteccia con i faggi del bosco.",
     "descriptionEn": "From the visitor centre by Lake Cecita, look for Calabrian black pines and compare their needles and bark with the beeches of the forest.",
     "url": "https://parcosila.it/centri-visita/centro-visita-cupone/"
+  },
+  {
+    "name": "Faggeta vetusta del Monte Cimino",
+    "city": "Soriano nel Cimino",
+    "country": "IT",
+    "kind": "broadleaf",
+    "coordinates": [12.201, 42.408],
+    "description": "Vicino alla sommità cerca i grandi faggi. Osserva la corteccia sui tronchi maturi e i rami bassi degli alberi più giovani.",
+    "descriptionEn": "Near the summit, look for large beeches. Compare the bark on mature trunks with the low branches of younger trees.",
+    "url": "https://www.consiglio.regione.lazio.it/?id=3552&vw=newsDettaglio"
   },
   {
     "name": "Foresta del Cansiglio",
@@ -101,6 +131,26 @@ export const parks = [
     "url": "https://www.parcogargano.it/poi/foresta-umbra/"
   },
   {
+    "name": "Giardini Indro Montanelli",
+    "city": "Milano",
+    "country": "IT",
+    "kind": "broadleaf",
+    "coordinates": [9.199, 45.475],
+    "description": "Vicino a Porta Venezia cerca i vecchi platani e osserva le chiazze chiare della corteccia.",
+    "descriptionEn": "Look for the veteran plane trees near Porta Venezia and examine the pale patches on their bark.",
+    "url": "https://www.comune.milano.it/argomenti/ambiente-e-animali/parchi-e-aree-verdi-attrezzate-a-milano/parco-indro-montanelli"
+  },
+  {
+    "name": "Gran Bosco della Mesola",
+    "city": "Mesola",
+    "country": "IT",
+    "kind": "broadleaf",
+    "coordinates": [12.33, 44.922],
+    "description": "Confronta i lecci sempreverdi con le farnie. Nei tratti più umidi cerca anche i pioppi bianchi.",
+    "descriptionEn": "Compare evergreen holm oaks with pedunculate oaks. In wetter stretches, look for white poplars as well.",
+    "url": "https://www.parks.it/parco.delta.po.er/punti/PRDPgran.html"
+  },
+  {
     "name": "Gran Bosco di Salbertrand",
     "city": "Salbertrand",
     "country": "IT",
@@ -121,6 +171,16 @@ export const parks = [
     "url": "https://www.parcodeinebrodi.it/itinerari-dettaglio.php?id_iti=660"
   },
   {
+    "name": "Lecceta di Montenero · Cinque Terre",
+    "city": "Riomaggiore",
+    "country": "IT",
+    "kind": "broadleaf",
+    "coordinates": [9.746, 44.096],
+    "description": "Sui sentieri sotto il santuario osserva le chiome sempreverdi del leccio. Nei margini più luminosi cerca roverelle e pini marittimi.",
+    "descriptionEn": "On trails beneath the sanctuary, look for evergreen holm oak crowns. At sunnier edges, look for downy oak and maritime pine.",
+    "url": "https://www.parconazionale5terre.it/pagina.php?id=399"
+  },
+  {
     "name": "Oasi Bosco di San Silvestro",
     "city": "Caserta",
     "country": "IT",
@@ -129,6 +189,16 @@ export const parks = [
     "description": "Nella lecceta sopra la Reggia cerca anche cerri, carpini neri e castagni. Controlla il calendario delle visite dell’oasi.",
     "descriptionEn": "In the holm oak woods above the royal palace, look for Turkey oaks, hop-hornbeams and chestnuts. Check the reserve’s visit schedule.",
     "url": "https://www.wwf.it/dove-interveniamo/il-nostro-lavoro-in-italia/oasi/oasi-bosco-san-silvestro/"
+  },
+  {
+    "name": "Parco del Valentino",
+    "city": "Torino",
+    "country": "IT",
+    "kind": "broadleaf",
+    "coordinates": [7.689, 45.052],
+    "description": "Passeggia nei viali del parco e cerca i filari di latifoglie. Il Giardino Roccioso offre un altro punto di osservazione.",
+    "descriptionEn": "Walk the park paths and look for the rows of broadleaf trees. The Rock Garden offers another spot to explore.",
+    "url": "https://www.comune.torino.it/vivere-comune/luoghi/parco-valentino-0"
   },
   {
     "name": "Parco della Pineta di Appiano Gentile e Tradate",
@@ -261,6 +331,16 @@ export const parks = [
     "url": "https://www.comune.milano.it/en/argomenti/ambiente-e-animali/parchi-e-aree-verdi-attrezzate-a-milano/parco-sempione"
   },
   {
+    "name": "Parco Villa Ghigi",
+    "city": "Bologna",
+    "country": "IT",
+    "kind": "broadleaf",
+    "coordinates": [11.332, 44.472],
+    "description": "Nei pressi della villa cerca le roverelle. Scendendo verso il rio, confronta i pioppi e gli ontani dei tratti più umidi.",
+    "descriptionEn": "Look for downy oaks near the villa. Toward the stream, compare poplars and alders in wetter stretches.",
+    "url": "https://www.fondazionevillaghigi.it/parco-villa-ghigi-bologna/"
+  },
+  {
     "name": "Pineta di Castelfusano",
     "city": "Roma",
     "country": "IT",
@@ -269,6 +349,16 @@ export const parks = [
     "description": "Osserva i pini della pineta costiera e confrontali con i lecci. La scheda turistica indica via del Martin Pescatore 66 come punto di riferimento.",
     "descriptionEn": "Look for pines in the coastal woodland and compare them with holm oaks. The visitor guide lists Via del Martin Pescatore 66 as a reference point.",
     "url": "https://www.turismoroma.it/it/luoghi/riserva-naturale-statale-del-litorale-romano-pineta-di-castelfusano"
+  },
+  {
+    "name": "Pineta di Classe",
+    "city": "Ravenna",
+    "country": "IT",
+    "kind": "conifer",
+    "coordinates": [12.279, 44.353],
+    "description": "Dall’area del Primo Maggio segui i percorsi della pineta e osserva come il pino domestico svetta sugli arbusti.",
+    "descriptionEn": "From the Primo Maggio area, follow paths through the pinewood and notice how stone pines rise above the shrubs.",
+    "url": "https://parcodeltapo.it/it/IT4070010.php"
   },
   {
     "name": "Pineta di Porto Ferro · Parco di Porto Conte",
@@ -289,6 +379,16 @@ export const parks = [
     "description": "Nella pineta costiera cerca il pino d’Aleppo e il pino marittimo, poi osserva come il bosco lascia spazio alla macchia.",
     "descriptionEn": "Look for Aleppo and maritime pines in the coastal stand, then see where the woodland gives way to Mediterranean scrub.",
     "url": "https://www.parcodigallipoli.eu/flora/"
+  },
+  {
+    "name": "Pineta di San Vitale",
+    "city": "Ravenna",
+    "country": "IT",
+    "kind": "conifer",
+    "coordinates": [12.224, 44.508],
+    "description": "Sui sentieri della pineta cerca le chiome a ombrello dei pini domestici e osserva il passaggio dalle dune alle bassure.",
+    "descriptionEn": "Look for umbrella-shaped stone pine crowns and notice the shift from dune ridges to low ground along the woodland paths.",
+    "url": "https://www.parks.it/parco.delta.po.er/punti/PRDPpira.html"
   },
   {
     "name": "Pineta Granducale del Parco della Maremma",
@@ -321,6 +421,16 @@ export const parks = [
     "url": "https://capodimonte.cultura.gov.it/biglietti/"
   },
   {
+    "name": "Riserva statale Bosco Fontana",
+    "city": "Marmirolo",
+    "country": "IT",
+    "kind": "broadleaf",
+    "coordinates": [10.742, 45.202],
+    "description": "Sui viali del bosco confronta le foglie lobate della farnia con quelle dentate del carpino bianco.",
+    "descriptionEn": "Along the woodland avenues, compare the lobed leaves of pedunculate oak with the toothed leaves of hornbeam.",
+    "url": "https://www.parks.it/riserva.statale.bosco.fontana/"
+  },
+  {
     "name": "Riserva Tirone–Alto Vesuvio",
     "city": "Ercolano e Trecase",
     "country": "IT",
@@ -329,6 +439,16 @@ export const parks = [
     "description": "Sul sentiero 4 osserva le chiome dei pini domestici e cerca i lecci nei tratti misti. Il punto indica il settore di Trecase. Verifica gli accessi aperti nella guida.",
     "descriptionEn": "On trail 4, look for the crowns of stone pines and spot holm oaks in the mixed woodland. The marker shows the Trecase sector. Check the guide for open entrances.",
     "url": "https://www.parconazionaledelvesuvio.it/visita-il-parco/i-sentieri-del-vesuvio/attraverso-la-riserva-tirone/"
+  },
+  {
+    "name": "Sughereta di Niscemi",
+    "city": "Niscemi",
+    "country": "IT",
+    "kind": "broadleaf",
+    "coordinates": [14.429, 37.114],
+    "description": "Confronta la corteccia spessa e fessurata delle sughere con quella dei lecci. Segui i percorsi pubblici indicati dal gestore.",
+    "descriptionEn": "Compare thick, fissured cork oak bark with holm oak bark. Follow the public routes indicated by the reserve manager.",
+    "url": "https://www.parks.it/riserva.sughereta/"
   },
   {
     "name": "Tenuta di San Rossore",
@@ -341,6 +461,16 @@ export const parks = [
     "url": "https://www.parcosanrossore.org/track/il-paduletto-b004/"
   },
   {
+    "name": "Val Fondillo",
+    "city": "Opi",
+    "country": "IT",
+    "kind": "broadleaf",
+    "coordinates": [13.858, 41.779],
+    "description": "Parti dal fondovalle e osserva il passaggio dai prati alla faggeta lungo i percorsi del parco nazionale.",
+    "descriptionEn": "Start in the valley floor and watch the transition from meadows to beech woodland along the national park trails.",
+    "url": "https://www.parks.it/parco.nazionale.abruzzo/iti_dettaglio.php?id_iti=1825"
+  },
+  {
     "name": "Vallicciola · Monte Limbara",
     "city": "Tempio Pausania",
     "country": "IT",
@@ -349,6 +479,66 @@ export const parks = [
     "description": "A Vallicciola osserva le conifere dei rimboschimenti sul versante nord del Limbara. Cerca pini e confronta la chioma di cedri e sequoie lungo i percorsi.",
     "descriptionEn": "At Vallicciola, look for conifers planted on the north side of Limbara. Compare pines with the crowns of cedars and redwoods along the trails.",
     "url": "https://www.sardegnaforeste.it/ugb/monte-limbara-nord"
+  },
+  {
+    "name": "Villa Ada Savoia",
+    "city": "Roma",
+    "country": "IT",
+    "kind": "conifer",
+    "coordinates": [12.506, 41.937],
+    "description": "Passeggia sui viali e confronta le chiome larghe dei pini con quelle strette dei cipressi.",
+    "descriptionEn": "Walk the park paths and compare broad pine crowns with the narrower crowns of cypresses.",
+    "url": "https://www.turismoroma.it/it/luoghi/villa-ada-savoia"
+  },
+  {
+    "name": "Villa Borghese · Valle dei Platani",
+    "city": "Roma",
+    "country": "IT",
+    "kind": "broadleaf",
+    "coordinates": [12.486, 41.913],
+    "description": "Nella valle tra il laghetto e il Bioparco cerca i platani monumentali. Prenditi il tempo di osservare tronchi e chiome.",
+    "descriptionEn": "In the valley between the lake and the Bioparco, look for the veteran plane trees and take time to examine their trunks and crowns.",
+    "url": "https://www.comune.roma.it/web/it/notizia.page?contentId=NWS1120152"
+  },
+  {
+    "name": "Villa Doria Pamphilj · viali dei lecci",
+    "city": "Roma",
+    "country": "IT",
+    "kind": "broadleaf",
+    "coordinates": [12.447, 41.89],
+    "description": "Intorno al Casino Algardi osserva il portamento del leccio, una quercia che mantiene le foglie in inverno.",
+    "descriptionEn": "Around Casino Algardi, look at the form of holm oak, an oak that holds its leaves through winter.",
+    "url": "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF77018"
+  },
+  {
+    "name": "Nationalpark Donau-Auen – Orth",
+    "city": "Orth an der Donau",
+    "country": "AT",
+    "kind": "broadleaf",
+    "coordinates": [16.71, 48.14],
+    "description": "Sui sentieri di Orth confronta i pioppi e i salici della pianura alluvionale. Cerca i cambiamenti nella vegetazione tra la riva e il bosco più asciutto.",
+    "descriptionEn": "On the paths near Orth, compare the poplars and willows of the floodplain. Look for changes in vegetation between the river bank and drier woodland.",
+    "url": "https://www.donauauen.at/en/visit/experience/hiking-routes/orth-an-der-donau-engl"
+  },
+  {
+    "name": "Nationalpark Hohe Tauern – Zedlacher Paradies",
+    "city": "Matrei in Osttirol",
+    "country": "AT",
+    "kind": "conifer",
+    "coordinates": [12.5, 47.01],
+    "description": "Cerca i grandi larici sopra Zedlach. Confronta la corteccia fessurata dei veterani con quella più liscia degli alberi giovani.",
+    "descriptionEn": "Look for the large larches above Zedlach. Compare the deeply furrowed bark on the veteran trees with the smoother bark of young ones.",
+    "url": "https://hohetauern.at/images/dateien/Blog/2024_14_Sommer_Magazin.pdf#page=14"
+  },
+  {
+    "name": "Nationalpark Kalkalpen – Buchensteig",
+    "city": "Reichraming",
+    "country": "AT",
+    "kind": "broadleaf",
+    "coordinates": [14.46, 47.86],
+    "description": "Percorri un tratto del Buchensteig e osserva le diverse età dei faggi. Cerca i tronchi caduti e le giovani piante che crescono nelle radure.",
+    "descriptionEn": "Walk a section of the Buchensteig and compare beeches of different ages. Look for fallen trunks and seedlings in canopy gaps.",
+    "url": "https://www.kalkalpen.at/wandern-im-weltnaturerbe"
   },
   {
     "name": "Nationalpark Thayatal",
@@ -361,6 +551,36 @@ export const parks = [
     "url": "https://www.np-thayatal.at/en/pages/nature-438.aspx"
   },
   {
+    "name": "Domaine régional Solvay",
+    "city": "La Hulpe",
+    "country": "BE",
+    "kind": "broadleaf",
+    "coordinates": [4.46, 50.73],
+    "description": "Confronta le latifoglie nelle parti boscate e gli alberi isolati sui prati. Il dominio confina con la Foresta di Soignes.",
+    "descriptionEn": "Compare broadleaf trees in the woods with specimens standing alone on the lawns. The estate borders the Sonian Forest.",
+    "url": "https://chateaudelahulpe.be/domaine/en/introduction_flora_and_fauna"
+  },
+  {
+    "name": "Forêt de Soignes – Groenendaal",
+    "city": "Hoeilaart",
+    "country": "BE",
+    "kind": "broadleaf",
+    "coordinates": [4.41, 50.77],
+    "description": "Entra dal settore di Groenendaal e cerca i faggi alti e diritti. Confronta la corteccia liscia dei faggi con quella delle querce.",
+    "descriptionEn": "Enter via Groenendaal and look for the tall, straight beeches. Compare their smooth bark with oak bark.",
+    "url": "https://www.sonianforest.be/discover-experience/visit/"
+  },
+  {
+    "name": "Naturerlebnispark Sihlwald",
+    "city": "Sihlwald",
+    "country": "CH",
+    "kind": "broadleaf",
+    "coordinates": [8.56, 47.27],
+    "description": "Osserva la volta dei faggi e il legno morto lungo i sentieri. Il centro visitatori presso la stazione è un buon riferimento.",
+    "descriptionEn": "Look at the beech canopy and dead wood along the paths. The visitor centre near the station is a useful landmark.",
+    "url": "https://www.wildnispark.ch/de/der-park/naturerlebnispark-sihlwald"
+  },
+  {
     "name": "Schweizerischer Nationalpark – Ofenpass",
     "city": "Zernez",
     "country": "CH",
@@ -371,6 +591,46 @@ export const parks = [
     "url": "https://nationalpark.ch/besuchen/routen/?offer=42361"
   },
   {
+    "name": "Cape Gkreko National Forest Park",
+    "city": "Agia Napa",
+    "country": "CY",
+    "kind": "conifer",
+    "coordinates": [34.0696, 34.9828],
+    "description": "Dalla zona del centro visite, cerca i ginepri fenici lungo il percorso di Afrodite. Nei tratti alberati osserva anche il pino di Calabria.",
+    "descriptionEn": "From the visitor centre area, look for Phoenician junipers on the Aphrodite Trail and Calabrian pine in wooded stretches.",
+    "url": "https://www.visitcyprus.com/discover-cyprus/nature/excursions/cape-gkreko-national-forest-park/"
+  },
+  {
+    "name": "Machairas National Forest Park · Kionia",
+    "city": "Kionia",
+    "country": "CY",
+    "kind": "conifer",
+    "coordinates": [33.1976, 34.9202],
+    "description": "Nell’area di Kionia cerca i pini maturi. Sul sentiero verso Profitis Ilias osserva anche le foglie della quercia dorata.",
+    "descriptionEn": "Look for mature pines around Kionia and watch for the leaves of golden oak on the trail to Profitis Ilias.",
+    "url": "https://www.visitcyprus.com/wp-content/uploads/files/nature_trails_brochure_newlogo.pdf#page=25"
+  },
+  {
+    "name": "Troodos National Forest Park · Mnimata Piskopon",
+    "city": "Troodos",
+    "country": "CY",
+    "kind": "conifer",
+    "coordinates": [32.8924, 34.9401],
+    "description": "Lungo il percorso da Mnimata Piskopon osserva i pini neri e cerca la quercia dorata di Cipro nel sottobosco.",
+    "descriptionEn": "On the trail from Mnimata Piskopon, look for black pines and the Cypriot golden oak in the understorey.",
+    "url": "https://www.visitcyprus.com/discover-cyprus/nature/nature-trails-2/mnimata-piskopon-linear-lefkosia-nicosia-district-troodos-forest-nature-trail/"
+  },
+  {
+    "name": "Krkonošský národní park – Dvorský les",
+    "city": "Rýchory",
+    "country": "CZ",
+    "kind": "broadleaf",
+    "coordinates": [15.85, 50.65],
+    "description": "Tra i vecchi faggi dei Rýchory, cerca tronchi contorti e rami bassi. Il sentiero attraversa una faggeta montana.",
+    "descriptionEn": "Look for twisted trunks and low branches among the old beeches of Rýchory. The trail crosses a mountain beechwood.",
+    "url": "https://www.krnap.cz/media/swmho2jy/krnap_7-divu_aj_web.pdf#page=42"
+  },
+  {
     "name": "Národní park Šumava – Boubínský prales",
     "city": "Kubova Huť",
     "country": "CZ",
@@ -379,6 +639,16 @@ export const parks = [
     "description": "Nella foresta del Boubín osserva l’abete rosso e l’abete bianco accanto ai faggi. Controlla gli avvisi locali sui sentieri percorribili.",
     "descriptionEn": "In the Boubín forest, look for Norway spruce and silver fir alongside beech. Check local notices for open routes.",
     "url": "https://www.npsumava.cz/vylet/boubinsky-prales/"
+  },
+  {
+    "name": "Nationalpark Eifel – Wilder Kermeter",
+    "city": "Schleiden",
+    "country": "DE",
+    "kind": "broadleaf",
+    "coordinates": [6.43, 50.61],
+    "description": "Esplora la faggeta del Kermeter lungo i sentieri del Wilder Weg. Confronta i faggi con le altre latifoglie del bosco.",
+    "descriptionEn": "Explore Kermeter’s beech woodland along the Wilder Weg. Compare the beeches with other broadleaf trees in the wood.",
+    "url": "https://www.nationalpark-eifel.de/en/experience-national-park/barrier-free-accessibility/fully-accessible-wild-kermeter/wild-kermeter/"
   },
   {
     "name": "Nationalpark Hainich",
@@ -421,6 +691,66 @@ export const parks = [
     "url": "https://nationalpark-kellerwald-edersee.de/sites/nationalpark.hessen.de/files/2022-12/image-flyer_nlp_englisch.pdf"
   },
   {
+    "name": "Nationalpark Schwarzwald – Lotharpfad",
+    "city": "Baiersbronn",
+    "country": "DE",
+    "kind": "conifer",
+    "coordinates": [8.23, 48.51],
+    "description": "Lungo il Lotharpfad osserva come il bosco si ricostituisce dopo la tempesta del 1999. Confronta i giovani abeti rossi con le conifere adulte ai margini.",
+    "descriptionEn": "Along the Lotharpfad, look at how the forest has grown back since the 1999 storm. Compare young spruces with the mature conifers around the edges.",
+    "url": "https://www.nationalpark-schwarzwald.de/erleben/unterwegs-im-park/erlebnispfade/lotharpfad"
+  },
+  {
+    "name": "Lahemaa rahvuspark – Ojaäärse",
+    "city": "Võsupere",
+    "country": "EE",
+    "kind": "conifer",
+    "coordinates": [25.97, 59.51],
+    "description": "Segui le indicazioni locali del sentiero Ojaäärse. Osserva i pini nelle radure tra i torrenti Kuresoo e Pikapõllu.",
+    "descriptionEn": "Follow the local signs on the Ojaäärse trail. Look for pines in the open woodland between the Kuresoo and Pikapõllu streams.",
+    "url": "https://visitestonia.com/en/ojaaarse-forest-trail"
+  },
+  {
+    "name": "Rakvere Tammik",
+    "city": "Rakvere",
+    "country": "EE",
+    "kind": "broadleaf",
+    "coordinates": [26.35, 59.34],
+    "description": "Segui il sentiero didattico per osservare da vicino le querce mature e confrontare la forma delle loro chiome.",
+    "descriptionEn": "Take the study trail to see mature oaks up close and compare the shapes of their crowns.",
+    "url": "https://visitestonia.com/en/rakvere-oak-grove-study-trail"
+  },
+  {
+    "name": "Parque Nacional de Aigüestortes i Estany de Sant Maurici",
+    "city": "Espot",
+    "country": "ES",
+    "kind": "conifer",
+    "coordinates": [1.0, 42.58],
+    "description": "Sui sentieri sopra il lago cerca il pino uncinato. Confronta la forma delle chiome esposte con quella degli alberi nei punti riparati.",
+    "descriptionEn": "On paths above the lake, look for mountain pine. Compare the crowns of exposed trees with those growing in shelter.",
+    "url": "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/aiguestortes/valores-naturales/bosques-aiguestortes.html"
+  },
+  {
+    "name": "Parque Nacional de Monfragüe",
+    "city": "Villarreal de San Carlos",
+    "country": "ES",
+    "kind": "broadleaf",
+    "coordinates": [-6.03, 39.85],
+    "description": "Cerca lecci e sughere nel bosco mediterraneo. Confronta la corteccia delle due querce e la forma delle chiome nelle radure.",
+    "descriptionEn": "Look for holm and cork oaks in the Mediterranean woodland. Compare the bark and the crown shapes of the two oaks in the clearings.",
+    "url": "https://www.miteco.gob.es/en/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/monfrague/conservacion-biodiversidad.html"
+  },
+  {
+    "name": "Parque Nacional de Ordesa y Monte Perdido – Valle de Ordesa",
+    "city": "Torla-Ordesa",
+    "country": "ES",
+    "kind": "broadleaf",
+    "coordinates": [-0.06, 42.65],
+    "description": "Dalla Pradera de Ordesa segui il fondovalle verso la faggeta. Cerca le foglie e i ricci dei faggi lungo il percorso.",
+    "descriptionEn": "From the Pradera de Ordesa, follow the valley floor towards the beechwood. Look for beech leaves and the husks of the nuts along the way.",
+    "url": "https://www.miteco.gob.es/en/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/ordesa/guia-visitante/puntos-interes-ordesa.html"
+  },
+  {
     "name": "Parque Nacional Sierra de las Nieves – Las Escaleretas",
     "city": "Parauta",
     "country": "ES",
@@ -431,6 +761,16 @@ export const parks = [
     "url": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/las-escaleretas/255035"
   },
   {
+    "name": "Selva de Irati – Casas de Irati",
+    "city": "Ochagavía",
+    "country": "ES",
+    "kind": "broadleaf",
+    "coordinates": [-1.11, 42.99],
+    "description": "Nella faggeta pirenaica cerca gli abeti bianchi tra i faggi. Anche d’inverno gli aghi degli abeti si distinguono dai rami spogli dei faggi.",
+    "descriptionEn": "Look for silver fir among the Pyrenean beechwoods. In winter, the fir needles stand out against the bare beech branches.",
+    "url": "https://espaciosnaturales.navarra.es/documents/57648/134201/RoncesvallesIrati%2BDiagnosis.pdf/4a9235a4-599c-44a7-102d-7dca7a39dd13#page=14"
+  },
+  {
     "name": "Sierra de Guadarrama – Montes de Valsaín",
     "city": "Valsaín",
     "country": "ES",
@@ -439,6 +779,26 @@ export const parks = [
     "description": "Dal centro di Boca del Asno cerca il pino silvestre nei boschi lungo il rio Eresma.",
     "descriptionEn": "From the Boca del Asno visitor centre, look for Scots pine along the Eresma river.",
     "url": "https://www.parquenacionalsierraguadarrama.es/visita/contacto-cv/cv-valsain"
+  },
+  {
+    "name": "Kolin kansallispuisto",
+    "city": "Lieksa",
+    "country": "FI",
+    "kind": "conifer",
+    "coordinates": [29.89, 63.06],
+    "description": "Sotto Ukko-Koli confronta i tratti ombrosi ad abete rosso con gli ambienti più aperti lungo i sentieri segnalati.",
+    "descriptionEn": "Below Ukko-Koli, compare shady spruce stands with the more open habitats along the marked trails.",
+    "url": "https://www.luontoon.fi/en/destinations/koli-national-park"
+  },
+  {
+    "name": "Nuuksion kansallispuisto",
+    "city": "Espoo",
+    "country": "FI",
+    "kind": "conifer",
+    "coordinates": [24.5, 60.31],
+    "description": "Sui sentieri tra laghi e affioramenti cerca i pini maturi dalla corteccia solcata e gli abeti rossi con licheni pendenti.",
+    "descriptionEn": "On paths between lakes and rocky outcrops, look for mature pines with deeply fissured bark and spruces with hanging lichens.",
+    "url": "https://www.luontoon.fi/fi/kohteet/nuuksion-kansallispuisto/luonto"
   },
   {
     "name": "Patvinsuon kansallispuisto",
@@ -461,6 +821,16 @@ export const parks = [
     "url": "https://www.luontoon.fi/en/destinations/pyha-luosto-national-park"
   },
   {
+    "name": "Seitsemisen kansallispuisto",
+    "city": "Ylöjärvi",
+    "country": "FI",
+    "kind": "conifer",
+    "coordinates": [23.43, 61.93],
+    "description": "Segui Harjupolku per confrontare gli abeti rossi dei tratti ombrosi con gli alberi ai margini delle torbiere.",
+    "descriptionEn": "Follow Harjupolku to compare spruces in the shady woodland with trees at the edges of the bogs.",
+    "url": "https://www.luontoon.fi/en/trails/harjupolku-trail-ylojarvi-30658-en"
+  },
+  {
     "name": "Syötteen kansallispuisto",
     "city": "Syöte",
     "country": "FI",
@@ -469,6 +839,26 @@ export const parks = [
     "description": "Osserva gli abeti rossi delle vecchie foreste, alternati a zone umide. Il centro visitatori di Syöte è vicino all’accesso meridionale.",
     "descriptionEn": "Look for Norway spruce in the old forests between wetlands. Syöte Visitor Centre is near the southern approach.",
     "url": "https://www.luontoon.fi/en/destinations/syote-national-park/nature"
+  },
+  {
+    "name": "Forêt de Fontainebleau – Gorges de Franchard",
+    "city": "Fontainebleau",
+    "country": "FR",
+    "kind": "broadleaf",
+    "coordinates": [2.63, 48.41],
+    "description": "Nel settore di Franchard cerca la quercia George-Sand lungo il percorso. Osserva le latifoglie tra i blocchi di arenaria.",
+    "descriptionEn": "In the Franchard area, look for the George Sand oak along the route. Observe broadleaf trees among the sandstone blocks.",
+    "url": "https://www.tourisme-seine-et-marne.fr/activites/pleine-nature/4971197-sentier-gorges-franchard/"
+  },
+  {
+    "name": "Forêt domaniale de Rambouillet",
+    "city": "Rambouillet",
+    "country": "FR",
+    "kind": "broadleaf",
+    "coordinates": [1.81, 48.67],
+    "description": "Programma una passeggiata tra le querce notevoli della foresta. Cerca le chiome ampie e i rami cavi degli esemplari più vecchi.",
+    "descriptionEn": "Plan a walk among the forest’s notable oaks. Look for spreading crowns and hollow limbs on the oldest specimens.",
+    "url": "https://www.rambouillet-tourisme.fr/decouvrir-le-territoire/nature/la-foret-de-rambouillet/les-arbres-remarquables-en-foret-de-rambouillet/"
   },
   {
     "name": "Parc national de forêts",
@@ -481,6 +871,16 @@ export const parks = [
     "url": "https://www.forets-parcnational.fr/fr/des-decouvertes/visiter-le-parc-national/voir-visiter/les-sites-remarquables"
   },
   {
+    "name": "Parc national des Cévennes – hêtraie de l’Aigoual",
+    "city": "Val-d’Aigoual",
+    "country": "FR",
+    "kind": "broadleaf",
+    "coordinates": [3.55, 44.12],
+    "description": "Percorri il sentiero della faggeta sui versanti dell’Aigoual. Osserva i faggi sotto la volta e nelle aperture soleggiate.",
+    "descriptionEn": "Follow the beechwood trail on the slopes of the Aigoual. Compare beeches beneath the canopy and in sunny openings.",
+    "url": "https://destination.cevennes-parcnational.fr/en/trek/73299-The-beech-forest-walk"
+  },
+  {
     "name": "Parc national du Mercantour – Le Boréon",
     "city": "Saint-Martin-Vésubie",
     "country": "FR",
@@ -489,6 +889,36 @@ export const parks = [
     "description": "Cerca i larici sui versanti della valle del Boréon. In autunno i loro aghi ingialliscono prima di cadere.",
     "descriptionEn": "Look for larches on the slopes of the Boréon valley. Their needles turn yellow before falling in autumn.",
     "url": "https://www.mercantour-parcnational.fr/fr/des-decouvertes/destination-parc-national-du-mercantour/les-grands-sites-du-parc/grands-sites-de-0"
+  },
+  {
+    "name": "Parc naturel régional de la Sainte-Baume – forêt relique",
+    "city": "Plan-d’Aups-Sainte-Baume",
+    "country": "FR",
+    "kind": "broadleaf",
+    "coordinates": [5.76, 43.34],
+    "description": "Cerca faggi e agrifogli nel bosco ombroso ai piedi della falesia. Sui sentieri si passa dalle esposizioni fresche a quelle più soleggiate.",
+    "descriptionEn": "Look for beech and holly in the shady woodland below the cliff. The paths cross from cool slopes to sunnier spots.",
+    "url": "https://www.pnr-saintebaume.fr/fiche-apidae/foret-relique-montagne-de-la-sainte-baume-cote-plan-daups/"
+  },
+  {
+    "name": "Bedgebury National Pinetum",
+    "city": "Goudhurst",
+    "country": "GB",
+    "kind": "conifer",
+    "coordinates": [0.46, 51.08],
+    "description": "Nel pineto botanico confronta la corteccia delle sequoie sempreverdi e di quelle giganti. Cerca i cartellini per confermare le specie.",
+    "descriptionEn": "In the pinetum, compare the bark of coast redwoods and giant sequoias. Check the labels to confirm the species.",
+    "url": "https://www.forestryengland.uk/landscape-bedgebury"
+  },
+  {
+    "name": "Culbin Forest",
+    "city": "Forres",
+    "country": "GB",
+    "kind": "conifer",
+    "coordinates": [-3.68, 57.63],
+    "description": "Sul sentiero di Hill 99 osserva come i pini ricoprono le dune. Vicino agli stagni cerca le betulle.",
+    "descriptionEn": "On the Hill 99 trail, observe how pines cover the dunes. Look for birches near the ponds.",
+    "url": "https://forestryandland.gov.scot/visit/destinations/culbin/trails"
   },
   {
     "name": "Glenmore Forest Park",
@@ -521,6 +951,56 @@ export const parks = [
     "url": "https://www.forestryengland.uk/savernake-forest"
   },
   {
+    "name": "Sherwood Forest National Nature Reserve",
+    "city": "Edwinstowe",
+    "country": "GB",
+    "kind": "broadleaf",
+    "coordinates": [-1.07, 53.2],
+    "description": "Segui il percorso del Major Oak per confrontare la grande quercia con le betulle e le altre querce del bosco.",
+    "descriptionEn": "Follow the Major Oak trail to compare the great oak with the birches and other oaks in the woodland.",
+    "url": "https://visitsherwood.co.uk/explore-the-forest/walks-and-trails/"
+  },
+  {
+    "name": "Foresta di Foloi",
+    "city": "Foloi",
+    "country": "GR",
+    "kind": "broadleaf",
+    "coordinates": [21.75, 37.75],
+    "description": "Sul pianoro di Foloi cerca le grandi querce decidue. Il museo ambientale del paese è un punto di riferimento per i percorsi.",
+    "descriptionEn": "Look for mature deciduous oaks on the Foloi plateau. The village environmental museum is a reference point for local trails.",
+    "url": "https://www.olympianland.gr/en/node/443"
+  },
+  {
+    "name": "Parco nazionale di Parnitha",
+    "city": "Attica",
+    "country": "GR",
+    "kind": "conifer",
+    "coordinates": [23.72, 38.17],
+    "description": "Nella parte alta del parco cerca gli abeti. L’ente turistico descrive un percorso nel bosco con partenza dalla chiesa di Agia Triada.",
+    "descriptionEn": "Look for firs in the upper part of the park. The tourism guide describes a woodland trail starting from Agia Triada church.",
+    "url": "https://www.visitgreece.gr/en/inspirations/athens-in-action"
+  },
+  {
+    "name": "Parco nazionale Kotychi–Strofylia",
+    "city": "Kalogria",
+    "country": "GR",
+    "kind": "conifer",
+    "coordinates": [21.37, 38.14],
+    "description": "Nella foresta costiera osserva la chioma a ombrello del pino domestico e confrontala con quella del pino d’Aleppo.",
+    "descriptionEn": "In the coastal woodland, compare the umbrella-shaped crown of stone pine with the crown of Aleppo pine.",
+    "url": "https://strofilia.olympianland.gr/ecosystem/the-forest/?lang=en"
+  },
+  {
+    "name": "Nacionalni park Paklenica – Velika Paklenica",
+    "city": "Starigrad",
+    "country": "HR",
+    "kind": "conifer",
+    "coordinates": [15.49, 44.31],
+    "description": "Nel parco cerca il pino nero sui pendii rocciosi sopra il canyon. Confronta il portamento degli alberi su roccia esposta con quello nei tratti riparati.",
+    "descriptionEn": "Look for black pine on the rocky slopes above the canyon. Compare the shape of trees on exposed rock with those in sheltered spots.",
+    "url": "https://www.parkovihrvatske.hr/en/nacionalni-park-paklenica-v2"
+  },
+  {
     "name": "Nacionalni park Plitvička jezera – Medveđak",
     "city": "Plitvička Jezera",
     "country": "HR",
@@ -529,6 +1009,16 @@ export const parks = [
     "description": "Nella zona di Medveđak il percorso escursionistico attraversa un bosco di faggi. Consulta le indicazioni del parco per scegliere l’accesso.",
     "descriptionEn": "The hiking trail at Medveđak leads through beech woodland. Check the park’s guidance when choosing an approach.",
     "url": "https://np-plitvicka-jezera.hr/en/medvedak/"
+  },
+  {
+    "name": "Glenveagh National Park – Lough Veagh",
+    "city": "Church Hill",
+    "country": "IE",
+    "kind": "broadleaf",
+    "coordinates": [-7.97, 55.04],
+    "description": "Sui sentieri della valle cerca i querceti autoctoni. Confronta la corteccia delle querce con quella delle betulle.",
+    "descriptionEn": "Look for native oakwoods on the valley paths. Compare oak bark with birch bark.",
+    "url": "https://www.nationalparks.ie/glenveagh/things-to-do/"
   },
   {
     "name": "Killarney National Park",
@@ -571,6 +1061,46 @@ export const parks = [
     "url": "https://atputa.lvm.lv/en/?id=16&option=com_mammadaba&view=object"
   },
   {
+    "name": "Ġonna tal-Buskett",
+    "city": "Siġġiewi",
+    "country": "MT",
+    "kind": "conifer",
+    "coordinates": [14.4, 35.86],
+    "description": "Nel bosco sotto il palazzo di Verdala confronta gli aghi del pino d’Aleppo con le foglie persistenti del leccio.",
+    "descriptionEn": "In the woods below Verdala Palace, compare Aleppo pine needles with the evergreen leaves of holm oak.",
+    "url": "https://birdlifemalta.org/nature-reserves/buskett/"
+  },
+  {
+    "name": "Nationaal Park De Hoge Veluwe",
+    "city": "Otterlo",
+    "country": "NL",
+    "kind": "conifer",
+    "coordinates": [5.82, 52.1],
+    "description": "Osserva i pini silvestri lungo i margini delle radure sabbiose e della brughiera. Cerca le giovani piante al confine tra il bosco e gli spazi aperti.",
+    "descriptionEn": "Look at Scots pine along the edges of sandy clearings and heath. Watch for seedlings where the woods meet open ground.",
+    "url": "https://hogeveluwe.nl/en/nature-and-culture/environmental-management/nature-management/management-of-open-landscapes"
+  },
+  {
+    "name": "Nationaal Park Dwingelderveld – Anserdennen",
+    "city": "Ruinen",
+    "country": "NL",
+    "kind": "conifer",
+    "coordinates": [6.38, 52.8],
+    "description": "Segui il percorso di Anserdennen e osserva il passaggio dal bosco di conifere alla brughiera. Nota dove i pini giovani spuntano al margine.",
+    "descriptionEn": "Follow the Anserdennen route and watch the transition from conifer woods to heath. Look for young pines along the edge.",
+    "url": "https://www.natuurmonumenten.nl/bezoekerscentrum-dwingelderveld/route/wandelroute-anserdennen-dwingelderveld"
+  },
+  {
+    "name": "Schoorlse Duinen",
+    "city": "Schoorl",
+    "country": "NL",
+    "kind": "conifer",
+    "coordinates": [4.68, 52.71],
+    "description": "Dal centro visitatori osserva la pineta delle dune e cerca betulle e altre latifoglie nei tratti più aperti. Segui i percorsi indicati sul posto.",
+    "descriptionEn": "From the visitor centre, observe the dune pinewoods and look for birches and other broadleaf trees in more open patches. Follow the marked routes.",
+    "url": "https://www.staatsbosbeheer.nl/uit-in-de-natuur/locaties/buitencentrum-schoorlse-duinen"
+  },
+  {
     "name": "Gutulia nasjonalpark",
     "city": "Engerdal",
     "country": "NO",
@@ -591,6 +1121,66 @@ export const parks = [
     "url": "https://bpn.gov.pl/bialowieza-national-park"
   },
   {
+    "name": "Las Wolski",
+    "city": "Kraków",
+    "country": "PL",
+    "kind": "broadleaf",
+    "coordinates": [19.85, 50.05],
+    "description": "Sui sentieri presso il colle Sowiniec confronta faggi e querce. Osserva la volta del bosco e la luce che raggiunge gli alberi giovani sotto di essa.",
+    "descriptionEn": "Compare beeches and oaks on the paths around Sowiniec Hill. Observe the canopy and the light reaching the young trees below it.",
+    "url": "https://www.krakow.pl/1818%2Cartykul%2Clas_wolski.html"
+  },
+  {
+    "name": "Rogaliński Park Krajobrazowy – dęby rogalińskie",
+    "city": "Rogalin",
+    "country": "PL",
+    "kind": "broadleaf",
+    "coordinates": [16.94, 52.23],
+    "description": "Cerca le querce monumentali presso il palazzo e confrontale con gli esemplari della valle della Warta. Osserva i rami cavi senza toccarli.",
+    "descriptionEn": "Look for the veteran oaks by the palace and compare them with those in the Warta valley. Observe the hollow limbs from the paths.",
+    "url": "https://go2poznan.pl/en/attractions/rogalin/"
+  },
+  {
+    "name": "Parque Nacional da Peneda-Gerês – Mata de Albergaria",
+    "city": "Terras de Bouro",
+    "country": "PT",
+    "kind": "broadleaf",
+    "coordinates": [-8.13, 41.78],
+    "description": "Confronta la farnia e la quercia dei Pirenei nel bosco di Albergaria. Informati presso il parco sulle modalità di accesso prima della visita.",
+    "descriptionEn": "Compare pedunculate and Pyrenean oak in Albergaria woodland. Check current access arrangements with the park before visiting.",
+    "url": "https://turismo.cm-terrasdebouro.pt/listings/mata-de-albergaria/"
+  },
+  {
+    "name": "Dalby Söderskogs nationalpark",
+    "city": "Dalby",
+    "country": "SE",
+    "kind": "broadleaf",
+    "coordinates": [13.32, 55.67],
+    "description": "Dai sentieri osserva la corteccia liscia dei faggi maturi e le diverse chiome delle latifoglie vicine.",
+    "descriptionEn": "From the paths, look for the smooth bark of mature beeches and the varied crowns of nearby broadleaf trees.",
+    "url": "https://www.sverigesnationalparker.se/en/parks/dalby-soderskog-national-park"
+  },
+  {
+    "name": "Norra Kvills nationalpark",
+    "city": "Vimmerby",
+    "country": "SE",
+    "kind": "conifer",
+    "coordinates": [15.58, 57.77],
+    "description": "Tra i massi e gli stagni osserva le grandi chiome dei pini e quelle più strette degli abeti rossi.",
+    "descriptionEn": "Among the boulders and ponds, compare the broad crowns of mature pines with the narrower crowns of spruces.",
+    "url": "https://www.sverigesnationalparker.se/upptack-nationalparkerna/norra-kvills-nationalpark"
+  },
+  {
+    "name": "Söderåsens nationalpark",
+    "city": "Skäralid",
+    "country": "SE",
+    "kind": "broadleaf",
+    "coordinates": [13.25, 56.04],
+    "description": "Dal centro visitatori di Skäralid cerca le faggete della gola. Confrontale con le querce e gli ontani dei settori più umidi.",
+    "descriptionEn": "From the Skäralid visitor centre, look for the beech woods of the ravine. Compare them with oaks and alders in wetter areas.",
+    "url": "https://www.sverigesnationalparker.se/en/parks/soderasen-national-park"
+  },
+  {
     "name": "Tivedens nationalpark",
     "city": "Tived",
     "country": "SE",
@@ -609,5 +1199,15 @@ export const parks = [
     "description": "Dal villaggio di Tyresta esplora il mosaico di pini sulle rocce e conifere nelle conche più fresche.",
     "descriptionEn": "Start at Tyresta village and explore the pines on rocky ground and the conifers in the cooler hollows.",
     "url": "https://www.sverigesnationalparker.se/en/parks/tyresta-national-park/things-to-do"
+  },
+  {
+    "name": "Triglavski narodni park – Pokljuka",
+    "city": "Gorje",
+    "country": "SI",
+    "kind": "conifer",
+    "coordinates": [13.92, 46.35],
+    "description": "Sull’altopiano cerca le fustaie di abete rosso. Osserva il contrasto tra il bosco fitto e le aperture ai margini delle torbiere.",
+    "descriptionEn": "Look for tall spruce stands on the plateau. Notice how the dense woodland gives way to open ground around the peat bogs.",
+    "url": "https://www.tnp.si/media/1414/zlozenka_tnp_vrh_julijcev_pokljuka_ang_splet.pdf#page=2"
   }
 ];
