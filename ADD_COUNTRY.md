@@ -130,6 +130,12 @@ Strike out what is done. In this order:
 | Mexico | not added yet; one query, for the user to submit | looked at, nothing loaded. See below |
 | Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
 | Romania | loaded | loaded: 36,195 woods, in some protected areas only. See below |
+| Portugal | loaded | **Ready to load**: official map of 2025, CC BY. See below |
+| Iceland | loaded with Europe, but not in the list of countries | **Ready to load**, once its letters for species are explained. CC BY 4.0. See below |
+| Switzerland | loaded | some cantons only; the national map is given on request. See below |
+| Austria | loaded | nothing open found that names species. See below |
+| Belgium | loaded | Flanders: species of 1990, terms unclear. Wallonia: not settled. See below |
+| Turkey | only the European corner (1,968 squares); 145,339 open records in all, so a query of its own is needed | nothing found in a first search |
 | Other European countries | loaded | not looked at yet |
 
 ### France: BD Forêt V2, IGN
@@ -417,6 +423,26 @@ No open map found that gives today's woods with their species. The right one exi
 
 The national geoportal is closed because of the war, the others give no reason. Look for no way round, and use no copies from elsewhere. What the user can do: open `data.forest.gov.ua` in a browser, and write to Ukrderzhlisproekt
 (office@lisproekt.gov.ua) for the outlines of stands with their main species, under CC BY 4.0 and with commercial use named, now or when martial law ends.
+
+### Portugal, Iceland, Switzerland, Austria, Belgium, Turkey (looked at on 1 January 2027, nothing loaded)
+
+- **Portugal**: [Carta de Uso e Ocupação do Solo 2025](https://dados.gov.pt/datasets/carta-de-uso-e-ocupacao-do-solo-cos-serie-2-2018v4-2025v1), Direção-Geral do Território, December 2026, "cc-by" on dados.gov.pt. Mainland only.
+  1,104,426 areas of all land uses, 102 classes, from half a hectare. File: `https://geo2.dgterritorio.gov.pt/cos/S2/COS2025/COS2025v1-S2-gpkg.zip` (876 MB, GeoPackage; fields `cos25v1_n4_c`, `cos25v1_n4_l`).
+  The classes of the edition of 2023 name cork oak, holm oak, chestnut, carob, eucalyptus, maritime pine and stone pine, in woods and in open woodland with pasture or crops (montado). "Outros carvalhos", "acácias", "outras folhosas"
+  and "outras resinosas" name no species. To do: the class list of 2025, the exact licence version, the share of each class.
+- **Iceland**: Land og skógur, service `https://gis.is/geoserver/land_og_skogur/wfs`. Its access field points to <https://www.natt.is/en/resources/open-data>, which says CC BY 4.0, but speaks of the Natural Science Institute's own data.
+  - `raektad_skoglendi`, planted woods: 51,573 areas, 53,262 ha, 46,219 of them with up to three species, as letters: B 10,695 ha, L 9,676, G 8,642, F 4,932, Ö 2,666, R 1,014, YT 933, V 611, E 349. Probably birch,
+    larch, spruce, pine, poplar ..., but find the official list first: several letters may stand for a genus.
+  - `natturulegt_birkilendi`, natural birch woods: 6,715 areas; 45,694 ha of woods and 98,546 ha of scrub (birkikjarr), which by our rule is not woods.
+- **Switzerland**: the WSL's [map of 15 dominant species](https://ckan.opendata.swiss/de/dataset/tree-species-map-of-switzerland) (10 m, 2020, also as GeoPackage) fits best, but "Access will be granted upon request": a letter for the user.
+  Cantons publish maps of stands as open data: [Thurgau](https://ckan.opendata.swiss/dataset/forstliche-bestandeskarte) names the main species; St. Gallen, Zürich (a viewer only) and
+  [Jura](https://ckan.opendata.swiss/dataset/plan-de-gestion-forestiere-peuplement-forestier) (source to be named, 24 MB) have maps of stands whose species were not checked: the servers of Thurgau and St. Gallen did not answer. Glarus gives stages of growth only.
+- **Austria**: the BFW's map of tree species has 26 classes, 64% right over all, but what is described for download has [4 classes](https://inspire.lfrz.gv.at/000605/ds/BAK_Beschreibung_4Klassen.pdf), such as conifer and broadleaved: of no use here.
+  No licence found. A letter to the BFW could ask for the 26 classes.
+- **Belgium**: Flanders' [Bosreferentielaag 2000](https://www.vlaanderen.be/datavindplaats/catalogus/bosreferentielaag-2000) has a species code for each wood (`BMS`), but taken over from the survey of 1990. Terms: "De gegevens zijn beschermd door het
+  auteursrecht", with the rules of GDI-Vlaanderen and "Bron: ANB". Wallonia: the University of Liège published a [map of species for 2021](https://orbi.uliege.be/handle/2268/347553) in 2026; no download or licence found. The region's server could not be read.
+- **Turkey**: no open map of the forest service's stands (meşcere) found. 240,316 records in GBIF, 145,339 open, 135,099 of these in Asia.
+- **For gaps anywhere in Europe**: [ForestPaths](https://zenodo.org/records/13341104), CC BY 4.0, 10 m, 2020: only genera (larch, spruce, pine, beech, oak), an early version "still undergoing validation".
 
 ### North America (looked at on 30 December 2026)
 
