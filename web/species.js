@@ -39,7 +39,7 @@ const it = {
   'Local records could not be searched.': 'Impossibile consultare le segnalazioni locali.',
 };
 
-export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, nearby, showMap, pictures, similar,
+export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, showMap, pictures, similar,
   origin, showSquare, observe, isSaved = () => false, toggleSaved }) {
   const dialog = $('species-profile');
   const label = text => lang === 'it' ? it[text] ?? tr(text) : tr(text);
@@ -89,7 +89,7 @@ export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, nea
       message, results);
   }
 
-  function showFacts(p, local) {
+  function showFacts(p, local, at) {
     const pairs = [
       ['Family', p.family],
       ['Life form', p.lifeform && label(p.lifeform)],
@@ -103,7 +103,7 @@ export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, nea
     const regional = local?.species?.find(s => [s.name, s.accepted_name].some(name => name === p.name || name === p.requested_name));
     const link = (text, href) => el('a', { textContent: text, href, target: '_blank', rel: 'noopener noreferrer' });
     $('species-profile-content').replaceChildren(...[
-      similar ? el('button', { type: 'button', className: 'similar-open', textContent: tr('Similar trees'), onclick: () => similar(p.name) }) : '',
+      similar ? el('button', { type: 'button', className: 'similar-open', textContent: tr('Similar trees'), onclick: () => similar(p.name, at) }) : '',
       pictures ? pictures(p.name) : '',
       facts(pairs),
       p.synonyms.length ? el('details', {}, el('summary', { textContent: label('Also known as') }),
@@ -147,7 +147,7 @@ export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, nea
     history.replaceState(history.state, '', url);
   }
 
-  async function open(name, { nearby: local = nearby?.(), common_name = null, onClose } = {}) {
+  async function open(name, { nearby: local = null, at = local ? [local.lon, local.lat] : origin?.(), common_name = null, onClose } = {}) {
     if (!name) return;
     const mine = ++generation;
     profile = null;
@@ -163,14 +163,14 @@ export function bindSpecies({ $, el, tr, fmt, percent, leafIcon, lang, area, nea
     address(name);
     if (!dialog.open) dialog.showModal();
     try {
-      const result = await api('species/profile?' + new URLSearchParams({ name, area: area() }));
+      const result = await api('species/profile?' + new URLSearchParams({ name, area: local?.area?.code ?? area() }));
       if (mine !== generation || !dialog.open) return;
       profile = result;
       current = { name: result.name, common_name: result.common_names[lang] || result.common_names.en || common_name };
       address(current.name);
       showTitle(current.name, current.common_name);
       updateSave();
-      showFacts(result, local);
+      showFacts(result, local, at);
       status('');
     } catch {
       if (mine === generation && dialog.open) {

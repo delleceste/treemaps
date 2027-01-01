@@ -1,13 +1,17 @@
 """How to tell similar trees apart: treemaps/lookalikes/<Genus>.json, described in docs/LOOKALIKES.md.
 
-Run:  python -m treemaps.similar check [Genus ...]    finds mistakes in the files
+Run:  python -m treemaps.similar review [Genus ...]    writes a CSV review worksheet for Italy, Europe and China
+      python -m treemaps.similar check [Genus ...]    finds mistakes in the files
       python -m treemaps.similar todo [Genus ...]     lists the species on the map of Europe that a file still lacks
 """
 
+import csv
 import json
 import sys
 from functools import lru_cache
 from pathlib import Path
+
+from . import italian
 
 FILES = Path(__file__).resolve().parent / "lookalikes"
 # In the order in which the page shows them: the leaf first (its shape, its lobes or teeth, its stalk, what is peculiar to it), then the rest.
@@ -18,20 +22,23 @@ ENOUGH_SQUARES = 3   # species in fewer squares of Europe are mostly mistakes or
 
 
 @lru_cache(maxsize=None)
-def genus_file(genus):
+def genus_file(genus, lang="en"):
     """The content of a genus' file, or None."""
+    if lang != "en":
+        original = genus_file(genus)
+        return italian.translate(original, italian.draft(FILES, genus)) if lang == "it" and original else original
     path = FILES / f"{genus}.json"
     return json.loads(path.read_text("utf-8")) if genus.isalpha() and path.exists() else None
 
 
-def pairs(name):
+def pairs(name, lang="en"):
     """{other species: [(part, how this one is, how the other is)]}, the most easily confused first.
 
     A pair is written once, in the file of either genus; that of the species' own genus counts if both have it."""
     out = {}
     own = name.partition(" ")[0]
     for genus in (own, *sorted(p.stem for p in FILES.glob("*.json") if p.stem != own)):
-        for pair in (genus_file(genus) or {}).get("similar", ()):
+        for pair in (genus_file(genus, lang) or {}).get("similar", ()):
             if name == pair["a"]:
                 out.setdefault(pair["b"], [(part, a, b) for part, a, b in pair["differences"]])
             elif name == pair["b"]:
@@ -153,20 +160,21 @@ def key_mistakes(key, species, text):
     return out
 
 
-def on_the_map():
-    """{genus: {species: squares}} of the trees recorded in Europe, under the names the checklist accepts. Unnamed hybrids are left out."""
+def on_the_map(region="EUROPE", minimum=ENOUGH_SQUARES):
+    """{genus: {species: squares}} of the trees recorded in a region, under the names the checklist accepts. Unnamed hybrids are left out."""
     from .areas import inside
     from .build_data import DATA
     from .store import Store
     store, out = Store(DATA / "trees.sqlite", DATA / "records.sqlite"), {}
-    for name, n in store.rows(f"SELECT species, count(*) FROM own.squares WHERE {inside('EUROPE')} AND species != '' GROUP BY 1"):
+    where = "country = 'IT'" if region == "IT" else inside(region)
+    for name, n in store.rows(f"SELECT species, count(*) FROM own.squares WHERE {where} AND species != '' GROUP BY 1"):
         found = store.resolve(name)
         if not store.is_tree(name) or (not found and (" x " in name or "×" in name)):
             continue
         accepted = found[1] if found else name
         genus = out.setdefault(accepted.partition(" ")[0], {})
         genus[accepted] = genus.get(accepted, 0) + n
-    return {genus: {s: n for s, n in sorted(names.items(), key=lambda i: -i[1]) if n >= ENOUGH_SQUARES} for genus, names in sorted(out.items())}
+    return {genus: {s: n for s, n in sorted(names.items(), key=lambda i: -i[1]) if n >= minimum} for genus, names in sorted(out.items())}
 
 
 def strangers(d):
@@ -191,12 +199,36 @@ def main():
         for genus in genera or sorted(p.stem for p in FILES.glob("*.json")):
             try:
                 d = genus_file(genus)
+                translated = genus_file(genus, "it")
                 found = mistakes(genus, d) or strangers(d) if d else ["there is no file"]
+                if translated is not d:
+                    found.extend(mistakes(genus, translated))
             except (ValueError, TypeError, KeyError, AttributeError) as e:
                 found = [f"cannot be read: {e!r}"]
             bad += bool(found)
             print(f"{genus}: " + ("; ".join(["wrong", *found]) if found else f"right, {len(d['species'])} species, {len(d.get('similar') or [])} pairs"))
         sys.exit(bool(bad))
+    if what == "review":
+        writer = csv.writer(sys.stdout)
+        writer.writerow(["region", "name", "squares", "description", "Italian draft", "source URLs",
+                         "desk source", "checked clues", "open question", "reviewer", "review date", "corrections"])
+        for region in ("IT", "EUROPE", "CN"):
+            rows = []
+            for genus, names in on_the_map(region, minimum=1).items():
+                if genera and genus not in genera:
+                    continue
+                file = genus_file(genus) or {}
+                translations = italian.draft(FILES, genus)
+                for name, count in names.items():
+                    entry = file.get("species", {}).get(name)
+                    urls = [file["sources"][i]["url"] for i in entry["from"]] if entry else []
+                    review = translations.get("review", {}).get(name, {})
+                    rows.append([region, name, count, "missing" if not entry else "sourced" if urls else "unchecked",
+                                     "yes" if name in translations.get("species", {}) else "no", " ".join(urls),
+                                     review.get("source", ""), review.get("checked", ""), review.get("question", ""),
+                                     "", "", ""])
+            writer.writerows(sorted(rows, key=lambda row: (-row[2], row[1])))
+        return
     if what == "todo":
         for genus, names in on_the_map().items():
             have = (genus_file(genus) or {}).get("species", {})

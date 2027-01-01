@@ -1,6 +1,6 @@
 // Species descriptions put bud and twig notes in "other". Pair comparisons have explicit tags.
 const leaves = { leaf: ['shape', 'edge', 'stalk', 'detail'], fallen: ['edge', 'shape', 'detail', 'stalk'] };
-const notes = { bud: /\bbuds?\b/i, twig: /\b(twigs?|shoots?)\b/i };
+const notes = { bud: /\b(buds?|gemm[ae])\b/i, twig: /\b(twigs?|shoots?|ramett[oi]|gett[oi]|germogl(?:io|i))\b/i };
 
 // Promote the chosen clues without losing the author's order for the rest.
 export function orderClues(parts, sight, other = '') {

@@ -1,0 +1,429 @@
+{
+  "genus": "Quercus",
+  "species": {
+    "Quercus robur": {
+      "shape": "Semplice, lobata, più larga sopra la metà e ristretta alla base. Lunga 5–12 cm, talvolta 17, larga 3–8 cm",
+      "edge": "Da 3 a 7 lobi arrotondati per lato, disuguali per dimensioni e profondità",
+      "stalk": "Molto corto, 2–7 mm, senza peli",
+      "detail": "Due piccole orecchiette alla base spesso coprono il picciolo. Foglia senza peli, verde opaco sopra e verde azzurro sotto. Alcune nervature arrivano agli incavi tra i lobi",
+      "fruit": "Da 1 a 5 ghiande di 1,5–4 cm su un peduncolo sottile, pendulo e senza peli di 2,5–12 cm. La cupola a squame piatte copre da un quinto a un terzo della ghianda. Maturano nel primo anno",
+      "flower": "Fiori femminili distanziati su un peduncolo sottile di 3–10 cm. Amenti maschili senza peli, lunghi 2–6 cm",
+      "bark": "Da giovane liscia e grigia, poi profondamente fessurata in lunghe placche",
+      "other": "Gemme smussate di 2–5 mm, riunite in punta ai rametti. Rametti senza peli. Chioma ampia con rami contorti"
+    },
+    "Quercus petraea": {
+      "shape": "Semplice, lobata, più larga verso la metà. Lunga 6–12 cm, talvolta 16, larga 4–7 cm",
+      "edge": "Da 5 a 8 lobi arrotondati per lato, regolari e poco profondi",
+      "stalk": "Lungo 1–3 cm, giallastro, senza peli",
+      "detail": "Base a cuneo o smussata, senza orecchiette. Lucida sopra. Con una lente si vedono sotto piccoli peli stellati e ciuffi di peli lungo le nervature",
+      "fruit": "Ghiande di 1,5–4 cm, isolate o in gruppi, attaccate al rametto direttamente o con un peduncolo cortissimo. Cupola con numerose squame piccole e fitte. Maturano nel primo anno",
+      "flower": "Fiori femminili in gruppi di 2–6 vicino al rametto. Amenti maschili penduli di 5–8 cm",
+      "bark": "Grigio-bruna, con lunghe creste piuttosto strette. Difficile distinguerla da quella della farnia",
+      "other": "Rametti senza peli. Gemme appuntite di 4–9 mm. Il tronco prosegue diritto fin dentro la chioma"
+    },
+    "Quercus cerris": {
+      "shape": "Semplice e lobata, lunga e stretta, 5–15 × 3–8 cm. Molto variabile sullo stesso albero",
+      "edge": "4–9 lobi angolosi e disuguali per lato, acuti o un po’ smussati, con una piccola punta dura. Incavi poco profondi o estesi quasi fino alla nervatura centrale",
+      "stalk": "0,3–2,5 cm, peloso",
+      "detail": "Verde scuro e ruvida sopra. Sotto, un sottile strato di peli grigi che in parte scompare",
+      "fruit": "Ghianda di 2–5 cm. La cupola ne copre da un terzo a due terzi e ha squame lunghe, strette, ricurve e pelose che le danno un aspetto muschioso. Matura nel secondo anno",
+      "flower": "Amenti maschili di 5–6 cm, prima rossastri poi bruno-giallastri. Quattro stili",
+      "bark": "Grigia, con solchi molto profondi e fessure rossastre o arancioni tra creste dure",
+      "other": "Intorno alle gemme si vedono tutto l’anno lunghe stipole filiformi e contorte"
+    },
+    "Quercus ilex": {
+      "shape": "Semplice, senza lobi, da lanceolata a ovale, appuntita, 4–12 × 1–6 cm",
+      "edge": "Intero o appena ondulato sui rami vecchi. Sulle piante giovani e sui getti bassi può avere denti spinosi",
+      "stalk": "0,4–2 cm, peloso",
+      "detail": "Sempreverde, lucida e verde nerastro sopra, con feltro grigio o fulvo sotto. Nervatura centrale diritta e 7–14 paia di nervature laterali",
+      "fruit": "Ghiande di 1,5–3,5 cm, singole o fino a tre su un peduncolo peloso. La cupola a squame corte e aderenti copre da un terzo a metà della ghianda. Maturano nel primo anno",
+      "flower": "Amenti maschili gialli di 4–7 cm, abbondanti su tutta la chioma in tarda primavera",
+      "bark": "Nerastra, divisa in piccole placche sottili e quadrate, mai suberosa",
+      "other": "Getti giovani grigi e feltrati. Chioma fitta a cupola"
+    },
+    "Quercus pubescens": {
+      "shape": "Semplice, lobata, più larga sopra la metà, lunga 4–10 cm e larga circa la metà",
+      "edge": "4–8 lobi per lato, arrotondati o talvolta appuntiti, poco o molto incisi, spesso ondulati. Mancano le punte dure",
+      "stalk": "0,5–2 cm, peloso",
+      "detail": "Da giovane pelosa su entrambe le facce, poi verde opaco sopra e grigia con morbida peluria sotto. Base smussata o appena cuoriforme",
+      "fruit": "Ghiande di 1–3 cm, da una a quattro, senza peduncolo o con peduncolo corto e peloso. La cupola a squame piccole, piatte e pelose ne copre da un terzo a metà. Maturano nel primo anno",
+      "flower": "Amenti maschili pelosi di 5–10 cm. Tre o quattro stili con estremità strette",
+      "bark": "Grigio scuro, con solchi profondi e creste divise in blocchi corti e ruvidi",
+      "other": "Rametti di un anno e gemme coperti da morbidi peli grigi. Le foglie secche spesso restano fino a primavera"
+    }
+  },
+  "similar": [
+    {
+      "a": "Quercus robur",
+      "b": "Quercus petraea",
+      "differences": [
+        [
+          "shape",
+          "Più larga sopra la metà, ristretta alla base",
+          "Più larga verso la metà"
+        ],
+        [
+          "edge",
+          "3–7 lobi irregolari per lato",
+          "5–8 lobi regolari per lato"
+        ],
+        [
+          "stalk",
+          "Picciolo cortissimo, 2–7 mm",
+          "Picciolo giallastro, 1–3 cm"
+        ],
+        [
+          "detail",
+          "Due orecchiette alla base, niente peli. Alcune nervature raggiungono gli incavi",
+          "Senza orecchiette. Peli stellati sotto, visibili con la lente. Nervature dirette ai lobi"
+        ],
+        [
+          "fruit",
+          "Ghiande su un peduncolo sottile e pendulo di 2,5–12 cm",
+          "Ghiande direttamente sul rametto o con peduncolo cortissimo"
+        ],
+        [
+          "flower",
+          "Fiori femminili distanziati su un lungo peduncolo",
+          "Fiori femminili raggruppati vicino al rametto"
+        ],
+        [
+          "bud",
+          "Smussate, 2–5 mm",
+          "Appuntite, 4–9 mm"
+        ],
+        [
+          "habit",
+          "Il tronco si divide presto in grossi rami contorti",
+          "Il tronco prosegue diritto fin dentro la chioma"
+        ]
+      ]
+    },
+    {
+      "a": "Quercus petraea",
+      "b": "Quercus pubescens",
+      "differences": [
+        [
+          "shape",
+          "6–12 cm",
+          "4–10 cm"
+        ],
+        [
+          "edge",
+          "Lobi molto regolari, arrotondati",
+          "Lobi disuguali, arrotondati o appuntiti, spesso ondulati"
+        ],
+        [
+          "stalk",
+          "1–3 cm, senza peli",
+          "0,5–2 cm, peloso"
+        ],
+        [
+          "detail",
+          "Lucida sopra, sotto peli visibili solo con la lente",
+          "Opaca sopra, sotto morbida peluria grigia evidente sulle foglie giovani"
+        ],
+        [
+          "fruit",
+          "Cupola quasi priva di peli o con peluria fine",
+          "Cupola chiaramente pelosa"
+        ],
+        [
+          "bark",
+          "Creste lunghe e piuttosto strette",
+          "Più scura, con solchi profondi e creste divise in blocchi corti e ruvidi"
+        ],
+        [
+          "twig",
+          "Senza peli",
+          "Rametti di un anno coperti da morbidi peli grigi"
+        ]
+      ]
+    },
+    {
+      "a": "Quercus robur",
+      "b": "Quercus pubescens",
+      "differences": [
+        [
+          "stalk",
+          "Cortissimo, 2–7 mm, senza peli",
+          "0,5–2 cm, peloso"
+        ],
+        [
+          "detail",
+          "Due orecchiette alla base, niente peli",
+          "Orecchiette poco evidenti o assenti, morbida peluria grigia sotto"
+        ],
+        [
+          "fruit",
+          "Ghiande su un peduncolo lungo e sottile, senza peli",
+          "Ghiande senza peduncolo o con peduncolo corto e peloso"
+        ],
+        [
+          "bark",
+          "Lunghe placche",
+          "Blocchi corti e ruvidi"
+        ],
+        [
+          "twig",
+          "Senza peli",
+          "Coperto da morbidi peli grigi"
+        ]
+      ]
+    },
+    {
+      "a": "Quercus cerris",
+      "b": "Quercus pubescens",
+      "differences": [
+        [
+          "shape",
+          "Lunga e stretta, 5–15 cm",
+          "Più larga sopra la metà, 4–10 cm"
+        ],
+        [
+          "edge",
+          "Lobi angolosi con piccola punta dura",
+          "Lobi senza punta dura"
+        ],
+        [
+          "detail",
+          "Ruvida sopra",
+          "Non ruvida, con morbida peluria grigia sotto"
+        ],
+        [
+          "fruit",
+          "Cupola con lunghe squame ricurve che ricordano il muschio",
+          "Cupola con piccole squame piatte"
+        ],
+        [
+          "bark",
+          "Fessure rossastre o arancioni",
+          "Grigia anche nelle fessure"
+        ],
+        [
+          "bud",
+          "Circondate da lunghe stipole filiformi",
+          "Senza stipole filiformi"
+        ]
+      ]
+    },
+    {
+      "a": "Quercus cerris",
+      "b": "Quercus robur",
+      "differences": [
+        [
+          "edge",
+          "Lobi angolosi con piccola punta dura",
+          "Lobi arrotondati senza punta"
+        ],
+        [
+          "stalk",
+          "0,3–2,5 cm, peloso",
+          "2–7 mm, senza peli"
+        ],
+        [
+          "detail",
+          "Ruvida sopra, senza orecchiette",
+          "Liscia, con orecchiette alla base"
+        ],
+        [
+          "fruit",
+          "Cupola senza peduncolo, di aspetto muschioso",
+          "Ghiande su un peduncolo lungo e sottile, cupola liscia"
+        ],
+        [
+          "bark",
+          "Fessure rossastre o arancioni",
+          "Fessure grigio-brune"
+        ],
+        [
+          "bud",
+          "Con lunghe stipole filiformi",
+          "Senza stipole filiformi"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      "Foglia lobata, con incisioni profonde o superficiali ma ben distinte almeno sulla maggior parte delle foglie",
+      "Foglia senza lobi, con margine intero, dentato, spinoso o appena smerlato"
+    ],
+    "2": [
+      "Lobi con setole morbide, sottili come capelli e ben visibili",
+      "Lobi arrotondati, smussati o acuti, al massimo con una corta punta dura, mai con una setola sottile"
+    ],
+    "15": [
+      "Lobi angolosi, ciascuno con una piccola punta dura",
+      "Lobi arrotondati, smussati o appena appuntiti, senza punta dura"
+    ],
+    "16": [
+      "La faccia inferiore è tutta coperta da fitto feltro o peluria grigia persistente",
+      "Sotto, peluria rada che in parte scompare o peli soprattutto a ciuffi agli angoli delle nervature"
+    ],
+    "18": [
+      "Lobi disuguali con incavi da lievi a profondi. Foglia ruvida sopra. Lunghe stipole filiformi intorno alle gemme",
+      "Lobi regolari, larghi e poco incisi. Foglia lucida sopra. Gemme senza stipole filiformi"
+    ],
+    "19": [
+      "Picciolo più corto di 1 cm e due orecchiette alla base della foglia, ai lati del picciolo o sovrapposte ad esso",
+      "Picciolo più lungo di 1 cm o base della foglia senza orecchiette"
+    ],
+    "20": [
+      "6–10 lobi per lato, molti a loro volta lobati, incisi da metà a tre quarti della distanza dalla nervatura centrale. Foglia di 10–25 cm",
+      "Incisioni tra lobi o denti inferiori a metà della distanza dalla nervatura centrale, oppure foglia più corta di 10 cm"
+    ],
+    "21": [
+      "5–15 grossi denti smussati o triangolari o festoni per lato. Foglie fitte alle estremità dei rametti",
+      "3–8 lobi arrotondati ben distinti per lato"
+    ],
+    "22": [
+      "Sotto, peli visibili lungo le nervature. Rametti giovani pelosi",
+      "Sotto, nessun pelo o pochi visibili con la lente. Rametti senza peli"
+    ],
+    "24": [
+      "Peduncolo delle ghiande lungo circa quanto il picciolo, 1–4 cm. Pochi peli agli angoli delle nervature sotto",
+      "Peduncolo lungo e sottile, molto più lungo del picciolo"
+    ],
+    "25": [
+      "Squame della cupola piatte. Foglia verde opaco con orecchiette evidenti",
+      "Cupola larga 18–25 mm con squame libere e appuntite vicino alla base. Foglia spessa e lucida (Spagna nordoccidentale, Portogallo)"
+    ],
+    "26": [
+      "Intera faccia inferiore pelosa o feltrata, anche se in strato sottile",
+      "Faccia inferiore senza peli o con peli solo lungo le nervature o ai loro angoli"
+    ],
+    "27": [
+      "Foglia stretta al centro o a croce, con lobi superiori molto più grandi di quelli inferiori",
+      "Nessuna strozzatura, le dimensioni dei lobi cambiano gradualmente"
+    ],
+    "30": [
+      "Lobi semplici e poco profondi. Foglia grande, di solito più lunga di 10 cm",
+      "Lobi ben incisi o foglia di solito più corta di 10 cm"
+    ],
+    "33": [
+      "Incisioni da metà a tre quarti della distanza dalla nervatura centrale",
+      "Incisioni inferiori a metà della distanza dalla nervatura centrale"
+    ],
+    "34": [
+      "Foglia ruvida o vellutata sopra, con peli stellati. Fitto feltro biancastro sotto",
+      "Foglia adulta quasi senza peli sopra, con peluria o feltro grigio sotto"
+    ],
+    "35": [
+      "Foglia lunga 8–15 cm, con la maggior parte dei lobi a loro volta lobati",
+      "Foglia lunga 4–10 cm, con lobi per lo più semplici"
+    ],
+    "36": [
+      "9–10 paia di nervature laterali parallele. Foglia lucida sopra e picciolo rossastro",
+      "4–8 paia di nervature laterali"
+    ],
+    "37": [
+      "Foglia coriacea, persistente in inverno, con fitto feltro sotto",
+      "Foglia non coriacea, bruna in autunno"
+    ],
+    "39": [
+      "Foglia sottile come carta, verde azzurro sotto con pochi peli. Ghiande deformi (provincia di León, Spagna)",
+      "Peluria grigia o grigio-verde sotto"
+    ],
+    "40": [
+      "Picciolo di 1,5–3 cm quasi senza peli. Foglia più larga nel terzo superiore",
+      "Picciolo di solito più corto di 1,5 cm o chiaramente peloso"
+    ],
+    "41": [
+      "3–8 ghiande riunite su un peduncolo di 1–4 cm. La cupola ne copre solo un quarto",
+      "1–4 ghiande senza peduncolo o con peduncolo corto. La cupola ne copre da un terzo a metà"
+    ],
+    "42": [
+      "Picciolo più corto di 1 cm",
+      "Picciolo lungo almeno 1 cm"
+    ],
+    "46": [
+      "Lobi molto superficiali e regolari o denti smussati. Nervature laterali diritte e parallele che non raggiungono gli incavi",
+      "Lobi evidenti. Nervature laterali non tutte diritte e parallele"
+    ],
+    "48": [
+      "Corteccia grigio chiaro in placche irregolari che si staccano",
+      "Corteccia da grigio-bruna a scura, con creste solide separate da solchi"
+    ],
+    "49": [
+      "Peli morbidi persistenti lungo la nervatura centrale sotto. Rametti giovani pelosi",
+      "Sotto, peli minuscoli visibili solo con la lente. Rametti senza peli"
+    ],
+    "50": [
+      "Peduncolo delle ghiande evidente, di circa 1–4 cm. Lobi un po’ disuguali e talvolta piccole orecchiette alla base",
+      "Ghiande direttamente sul rametto o con peduncolo più corto di 1 cm"
+    ],
+    "51": [
+      "Lobi regolari, arrotondati e poco incisi. Squame della cupola piccole e piatte",
+      "Lobi irregolari, piuttosto stretti e appuntiti. Squame rigonfie come verruche"
+    ],
+    "52": [
+      "Sempreverde, con foglie rigide e coriacee, verdi tutto l’inverno. Sui rametti più vecchi restano le foglie dell’anno prima",
+      "Solo foglie dell’anno in corso, che cadono in autunno, inverno o all’inizio della primavera"
+    ],
+    "53": [
+      "Foglia con punta lunga e sottile e piccoli denti solo nella metà superiore. Cupole ad anelli",
+      "Foglia smussata o con punta corta. Cupole con squame"
+    ],
+    "55": [
+      "Verde e senza peli sotto o solo con ciuffetti agli angoli delle nervature",
+      "Feltro o fitta peluria sotto almeno sulle foglie giovani"
+    ],
+    "59": [
+      "Feltro o peluria giallo oro sotto almeno sulle foglie giovani",
+      "Peli bianchi, grigi o brunastri sotto"
+    ],
+    "61": [
+      "Foglia spessa, convessa e rugosa, con reticolo di nervature in rilievo sotto e piccoli denti solo verso la punta",
+      "Sotto, nessun reticolo di nervature molto sporgente"
+    ],
+    "62": [
+      "Foglia più larga sopra la metà, smussata, con margine intero appena ripiegato in basso. Peli minuti e fitti sotto",
+      "Foglia più larga a metà o sotto la metà, oppure con denti o spine"
+    ],
+    "63": [
+      "Sotto, feltro sottile che scompare lasciando vedere il verde. Arbusto",
+      "Sotto, feltro fitto e persistente"
+    ],
+    "64": [
+      "Margine ondulato con piccoli denti spinosi tutt’intorno anche sui rami vecchi. Foglia lunga solo 1,5–2,5 cm",
+      "Margine piano, intero o con pochi denti sui rami vecchi, oppure foglia più lunga di 2,5 cm"
+    ],
+    "65": [
+      "Corteccia sugherosa che cede sotto l’unghia, oppure liscia e rosso-bruna dove è stato tolto il sughero",
+      "Corteccia dura, divisa in piccole placche sottili"
+    ],
+    "68": [
+      "Foglia di solito più lunga di 4 cm e appuntita. 7–14 paia di nervature laterali",
+      "Foglia di solito più corta di 5 cm e smussata. 5–9 paia di nervature laterali"
+    ]
+  },
+  "review": {
+    "Quercus robur": {
+      "source": "https://www.treesandshrubsonline.org/articles/quercus/quercus-robur/",
+      "checked": "Picciolo corto, orecchiette basali e lungo peduncolo delle ghiande",
+      "question": "Verificare il numero di lobi e la lunghezza del peduncolo su flora italiana."
+    },
+    "Quercus petraea": {
+      "source": "https://www.treesandshrubsonline.org/articles/quercus/quercus-petraea/",
+      "checked": "Picciolo lungo, lobi più regolari e ghiande quasi sessili",
+      "question": "Verificare la variabilità nelle forme ibride."
+    },
+    "Quercus cerris": {
+      "source": "https://www.treesandshrubsonline.org/articles/quercus/quercus-cerris/",
+      "checked": "Squame lineari ricurve della cupola, picciolo e peluria inferiore",
+      "question": "Verificare la persistenza delle stipole."
+    },
+    "Quercus ilex": {
+      "source": "https://www.treesandshrubsonline.org/articles/quercus/quercus-ilex/",
+      "checked": "Variabilità del margine, feltro inferiore e nervature",
+      "question": "Picciolo di 1–2 cm nella fonte consultata contro 0,4–2 cm nella scheda. Verificare il limite inferiore."
+    },
+    "Quercus pubescens": {
+      "source": "https://www.treesandshrubsonline.org/articles/quercus/quercus-pubescens/",
+      "checked": "Peluria su gemme e rametti, ghiande quasi sessili e squame aderenti",
+      "question": "Verificare i caratteri distintivi nelle popolazioni ibride."
+    }
+  },
+  "note": "Le foglie variano molto sullo stesso albero e le querce si ibridano facilmente. Osserva più foglie mature al sole e le ghiande a terra. Per gli ibridi e le forme affini a roverella, rovere e quercia portoghese spesso serve uno specialista. Le foglie di piante giovani, getti bassi e polloni possono ingannare."
+}

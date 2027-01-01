@@ -53,7 +53,7 @@ def groups_of_tiles(db):
         for j, i in db.execute("SELECT DISTINCT j, i FROM wide WHERE step = ?", (step,)):
             lon, lat, half = middle(i, step), middle(j, step), step / 200
             for a, b in product((-half, half), repeat=2):   # its corners may be in several tiles
-                x, y = (int(p // TILE) for p in pixels(lon + a, lat + b, z))
+                x, y = (max(0, min(2**z - 1, int(p // TILE))) for p in pixels(lon + a, lat + b, z))
                 groups[z, x // 8, y // 8].add((z, x, y))
     return sorted((sorted(group) for group in groups.values()), key=len, reverse=True)
 

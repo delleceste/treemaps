@@ -142,7 +142,7 @@ export function bindIdentification({ $, el, leafIcon, lang, tr, fmt, percent, wh
       const [lon, lat] = position === 'map' ? photoPoint : await whereAmI();
       if (revision !== photoRevision) return null;
       const query = new URLSearchParams({ lat: Number(lat).toFixed(3), lon: Number(lon).toFixed(3), lang });
-      return await api('trees?' + query);
+      return await api('trees?' + query).catch(() => ({ lon: Number(lon), lat: Number(lat), species: [] }));
     } catch {
       return null;
     }

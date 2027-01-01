@@ -105,12 +105,34 @@ The main navigation opens **Explore**, **Nearby**, **Forests**, **Identify** and
 to see its checklist names, range, local records when available, and mapped woodland evidence. Copy the species link
 or save the species on this device to find it under **Saved**.
 
+## Identify a tree without knowing its genus
+
+Open **Nearby → Identify by sight** (**In zona → Riconosci a vista** in Italian) after choosing a place.
+Pick the illustrated traits you can see, in any order. For example, try a simple leaf, opposite leaves on
+the twig, five pointed lobes and winged fruit. Tap a choice again to remove it. Skip uncertain clues.
+
+The list ranks trees by the number of matching traits, preserving the local ranking for ties. Species with
+missing information remain visible. **Show conflicts** brings back trees whose typical traits differ from
+your choices. **Details** opens the species profile with photos when online. The same illustrated controls
+work in newly downloaded offline guides, with no network or photo upload required.
+
+These traits describe typical specimens and coverage varies. The [trait rules](treemaps/traits.py) use
+the [lookalike descriptions](docs/LOOKALIKES.md) and selected leaf arrangements from
+[NDSU Extension’s tree key](https://www.ag.ndsu.edu/extension-aben/trees/documents/key-to-trees-and-shrubs-of-nd).
+A full match means all selected traits agree. Several species may match.
+Selecting a lobe shape excludes known compound leaves and needles. **Check next** suggests the
+trait that distinguishes the most remaining pairs with known values. **Skip** sets that
+suggestion aside until you clear the clues. Both features work offline.
+
 ## Similar trees and photos
 
 The card of a leaf on the map and the species **Details** show photos from GBIF, fetched when the page is opened: only
 photos that are themselves under CC0 or CC BY, each with its author and licence, those taken from May to October first.
 
 **Similar trees** shows trees recorded within 20 km first and lets you include planted trees.
+The comparison shows its coordinates and keeps the original photo, leaf or Nearby point when you open
+Details. For species shared by two places, choose which place to use in the shared list.
+The 20 km search excludes records with stated uncertainty greater than 20 km.
 Under **Compare → What can you see?**, choose leaves on the tree, fallen leaves, buds, twigs, bark, fruit or cones,
 or flowers. Matching clues move to the top of each comparison. All clues remain available year-round.
 For example, compare the edges and veins of fallen beech and hornbeam leaves, then check the buds on the tree.
@@ -120,11 +142,24 @@ The leaf may have come from a neighbouring tree.
 possibilities open. Later questions can narrow one group at a time. Open **Possible species** to see the shortlist
 so far, or tap an earlier answer to change it.
 
-The descriptions in [treemaps/lookalikes](treemaps/lookalikes) are in English only. See
+The descriptions in [treemaps/lookalikes](treemaps/lookalikes) are in English. The [Italian drafts](treemaps/lookalikes/it)
+cover ten species across four genera, including the keys for beech, hornbeam and chestnut and part of
+the oak key. Missing translations fall back to English. Online and offline comparisons share the same drafts. See
 [docs/LOOKALIKES.md](docs/LOOKALIKES.md) for the format, sources and gaps. They were written with the aid of AI
 and no botanist has checked them yet.
 
 ## Plan a walk and record a sighting
+
+In **Nearby → Plan a walk**, choose **Draw**, tap points on the map and select **Find trees**.
+Alternatively, **Import GPX** accepts a single track segment or route. Only longitude and latitude
+are sent to the Treemaps server for the search. If every point has an elevation, the profile shows
+metres against kilometres. Tap the profile or a section heading to highlight that stretch and its
+recording cells. **Download walk** saves a standalone HTML guide with section lists and sources.
+
+The walk can be up to 100 km and 20,000 points within ±85° latitude. Split tracks crossing the
+date line. Each kilometre lists local occurrence cells with centres within 1 km of that section,
+excluding records with reported uncertainty over 1 km. A species may occur in multiple sections.
+A blank section means no matching records. No external elevation service is used.
 
 Open a species profile to find the nearest recorded squares to the current map centre. The search uses the local
 occurrence database, includes matching scientific synonyms and looks within 100 km by default. Choose a result to
@@ -148,6 +183,7 @@ native status, or trees identified as main species in mapped woods.
 The list shows recorded squares and the estimated share of the search area where mapped woods name the species as a
 main tree. Open a species' map by selecting its name, or choose **Details** for its field guide entry.
 Use **Download offline guide** to save those results, leaf illustrations, and sources as one HTML file.
+The download also includes side-by-side comparisons for documented pairs in the local list.
 Open the file in a browser to read and search the guide without a connection.
 The primary controls use Italian when the browser prefers Italian.
 
@@ -202,6 +238,8 @@ Interactive documentation is at `/docs`, the OpenAPI schema (for generating a Ko
 | `GET /api/v1/records/{z}/{x}/{y}.mvt?genus=Quercus&area=IT` | our own copy as vector tiles |
 | `GET /api/v1/leaves/{z}/{x}/{y}.mvt` | one point per species and neighbourhood with its `size` and `room`, from zoom 5 (one genus: 8), for drawing leaves; add `genus=Quercus&area=IT` for one genus |
 | `GET /api/v1/view?bbox=11,43,12,44` | species ranked by occupied cells in the visible box, with grid step in hundredths of a degree |
+| `POST /api/v1/walk` | JSON array of longitude/latitude pairs, returns kilometre sections with recording cells and names |
+| `POST /api/v1/guide-pairs?lang=it` | JSON array of accepted names, returns documented local pairs and sources |
 | `GET /api/v1/trees?lat=43.77&lon=11.25&lang=it` | every tree species around a point, of any genus; `radius_km` is chosen if left out |
 | `GET /api/v1/species/nearest?name=Quercus+ilex&lat=43.77&lon=11.25` | nearest recorded grid cells with counts, survey flags and distances in km |
 | `GET /api/v1/species/profile?name=Quercus+ilex&area=IT` | checklist-backed species details, synonyms, native range and mapped woods |

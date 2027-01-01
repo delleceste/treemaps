@@ -366,3 +366,9 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
 @media (max-width: 799.9px) {
   #by-view .chips label { min-height: 44px; }
 }
+
+#walk { margin: 8px 0; }
+#walk summary, #walk svg { cursor: pointer; }
+#walk summary { padding: 8px 0; font-weight: 600; }
+#walk svg { display: block; width: 100%; }
+#walk button { min-height: 36px; border: 1px solid var(--line); background: var(--hover); border-radius: 6px; color: inherit; }

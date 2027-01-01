@@ -1,0 +1,124 @@
+{
+  "genus": "Fagus",
+  "species": {
+    "Fagus sylvatica": {
+      "shape": "Semplice, ovale, 4–10 × 2,5–4 cm o poco più, appuntita, con base arrotondata",
+      "edge": "Liscio e poco ondulato o con pochi dentini, con peli morbidi nelle foglie giovani",
+      "stalk": "0,3–1 cm",
+      "detail": "5–8 paia di nervature laterali diritte, con peli sericei almeno da giovani",
+      "fruit": "Cupola di circa 2,5 cm con setole sottili come aghi. Si apre in quattro valve e contiene due faggiole triangolari. Peduncolo di circa 2,5 cm, peloso",
+      "flower": "Fiori maschili in capolini penduli, con involucro diviso quasi fino alla base",
+      "bark": "Sottile, grigio chiaro, liscia anche in età avanzata",
+      "other": "Gemme brune lunghe, sottili e appuntite, discoste dal rametto"
+    },
+    "Fagus orientalis": {
+      "shape": "Semplice, ovale, 6,5–15,5 × 4–9 cm, di solito più larga sopra la metà. Base a cuneo o arrotondata",
+      "edge": "Intero o appena ondulato",
+      "stalk": "0,6–1,2 cm, peloso",
+      "detail": "8–13 paia di nervature laterali, con lunghi peli sericei lungo le nervature sulla faccia inferiore. Più coriacea di quella del faggio comune",
+      "fruit": "Cupola di circa 2,5 cm con setole sottili in alto e appendici piatte a cucchiaio lunghe 5–15 mm alla base. Peduncolo peloso di 2,5–3,5 cm",
+      "flower": "Fiori maschili in capolini, con involucro inciso al massimo per un terzo",
+      "bark": "Liscia, grigio argenteo",
+      "other": "Gemme lunghe e appuntite come negli altri faggi"
+    }
+  },
+  "similar": [
+    {
+      "a": "Fagus sylvatica",
+      "b": "Carpinus betulus",
+      "differences": [
+        [
+          "shape",
+          "Ovale, piatta, 4–10 cm",
+          "Dimensioni simili, pieghettata lungo le nervature"
+        ],
+        [
+          "edge",
+          "Liscio o ondulato, con peli morbidi da giovane",
+          "Doppiamente dentato lungo tutto il margine"
+        ],
+        [
+          "detail",
+          "5–8 paia di nervature laterali",
+          "10–13 paia di nervature laterali"
+        ],
+        [
+          "fruit",
+          "Faggiole triangolari in una cupola legnosa con setole",
+          "Grappoli penduli di brattee trilobate con una piccola noce"
+        ],
+        [
+          "bark",
+          "Grigia, uniformemente liscia",
+          "Grigia con striature argentee, tronco scanalato"
+        ],
+        [
+          "bud",
+          "Fino a 2 cm, discoste dal rametto",
+          "Fino a 1 cm, aderenti o incurvate verso il rametto"
+        ]
+      ]
+    },
+    {
+      "a": "Fagus sylvatica",
+      "b": "Fagus orientalis",
+      "differences": [
+        [
+          "shape",
+          "4–10 cm, più larga verso la metà",
+          "In genere più grande, 6,5–15,5 cm, spesso più larga sopra la metà"
+        ],
+        [
+          "detail",
+          "5–8 paia di nervature laterali",
+          "8–13 paia di nervature laterali"
+        ],
+        [
+          "fruit",
+          "Cupola con sole setole sottili come aghi",
+          "Alla base della cupola appendici piatte a cucchiaio"
+        ],
+        [
+          "flower",
+          "Involucro del fiore maschile inciso quasi fino alla base",
+          "Involucro inciso al massimo per un terzo"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      "Ogni nervatura laterale termina con un dente netto e acuto",
+      "Margine intero o ondulato, al massimo con denti minuscoli o smussati"
+    ],
+    "2": [
+      "Di solito 5–8 paia di nervature laterali",
+      "Di solito 9–14 paia di nervature laterali"
+    ],
+    "3": [
+      "Setole della cupola tutte sottili come aghi. Cupola di circa 2,5 cm con peduncolo altrettanto lungo",
+      "Appendici inferiori piatte a cucchiaio. Cupola di circa 1,5 cm con peduncolo di 1,5 cm o meno"
+    ],
+    "4": [
+      "Foglia bluastra o grigio-verde sotto. Spesso più fusti dalla base. Le faggiole sporgono molto dalla piccola cupola",
+      "Foglia verde chiaro sotto. Di solito un solo tronco. Cupola di almeno 1,5 cm"
+    ],
+    "5": [
+      "Foglia di solito più lunga di 8 cm e più larga a metà o sopra la metà. Peduncolo della cupola di 2–4 cm",
+      "Foglia lunga 5–8 cm e più larga sotto la metà. Peduncolo della cupola fino a 1,5 cm, raramente 2 cm"
+    ]
+  },
+  "review": {
+    "Fagus sylvatica": {
+      "source": "https://www.treesandshrubsonline.org/articles/fagus/fagus-sylvatica/",
+      "checked": "Nervature, margine e picciolo",
+      "question": "Controllare le eccezioni nelle cultivar a foglie incise."
+    },
+    "Fagus orientalis": {
+      "source": "https://www.treesandshrubsonline.org/articles/fagus/fagus-orientalis/",
+      "checked": "Nervature, perianzio maschile e appendici della cupola",
+      "question": "La chiave separa 5–8 da 9–14 paia di nervature, ma la scheda ne indica 8–13. Verificare la sovrapposizione."
+    }
+  },
+  "note": "Il faggio comune è di gran lunga il più probabile. Nei Balcani e nei parchi si trovano forme intermedie tra faggio orientale, faggio comune e loro ibridi. La cupola delle faggiole è il carattere più affidabile. I faggi purpurei, a foglie incise o a rami penduli sono forme ornamentali del faggio comune."
+}

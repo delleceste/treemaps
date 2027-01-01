@@ -3,6 +3,7 @@ import { api } from './api.js';
 import { keyProgress, orderClues } from './clues.js';
 
 const it = {
+  "Checklist": "Catalogo",
   "Looking…": "Ricerca…",
   "What can you see?": "Che cosa vedi?",
   "Fruit or cones": "Frutti o pigne",
@@ -79,6 +80,7 @@ export function bindSimilar({ $, el, leafIcon, lang, fmt, pictures }) {
     $('similar-sight').value = '';
     $('similar-observation').hidden = true;
     $('similar').scrollTop = 0;
+    $('similar-place').textContent = '';
     $('similar-title').textContent = name;
     $('similar-leaf').replaceChildren(leafIcon(name));
     $('similar-common').textContent = '';
@@ -91,6 +93,8 @@ export function bindSimilar({ $, el, leafIcon, lang, fmt, pictures }) {
       $('similar-title').textContent = answer.name;
       $('similar-common').textContent = answer.this.common_name ?? '';
       $('similar-planted').checked = answer.this.status !== 'native';   // where one planted tree is, there may be others
+      $('similar-place').textContent = [answer.place, lat.toFixed(3) + ', ' + lon.toFixed(3),
+        answer.recorded ? answer.radius_km + ' km' : tr('Checklist')].join(' · ');
       renderSimilar();
     } catch (e) {
       if (mine === alikeRequest) $('similar-content').replaceChildren(el('p', { textContent: e.message }));
@@ -220,7 +224,7 @@ export function bindSimilar({ $, el, leafIcon, lang, fmt, pictures }) {
       ...Object.entries(options).map(([value, label]) => el('option', { value, textContent: tr(label) })));
     const dialog = el('dialog', { id: 'similar' },
       el('header', {}, el('span', { id: 'similar-leaf' }), el('div', {}, el('h2', { id: 'similar-title' }), el('p', { id: 'similar-common' })), el('form', { method: 'dialog' }, el('button', { textContent: '✕', ariaLabel: tr('Close') }))),
-      modes, el('label', { id: 'similar-observation' }, tr('What can you see?'), sight),
+      el('p', { id: 'similar-place', className: 'note' }), modes, el('label', { id: 'similar-observation' }, tr('What can you see?'), sight),
       el('label', { className: 'switch' }, planted, tr("I'm in a park, garden or street: planted trees too")), el('div', { id: 'similar-content' }));
     modes.setAttribute('role', 'group');
     dialog.setAttribute('aria-labelledby', 'similar-title');

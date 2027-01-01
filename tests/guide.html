@@ -1,0 +1,94 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Field guide regression tests</title>
+<output>Running</output>
+<script type="module">
+import { bindSpecies } from '../web/species.js';
+import { matchTraits, visualKey } from '../web/visual-key.js';
+import { downloadFieldGuide } from '../web/offline-guide.js';
+import { bindWalk, parseWalk } from '../web/walk.js';
+
+const el = (tag, props, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(c => c != null));
+  return node;
+};
+const check = (condition, name) => { if (!condition) throw Error(name); };
+const output = document.querySelector('output');
+const species = [
+  { name: 'Ash', traits: { leaf: 'compound', arrangement: 'opposite' } },
+  { name: 'Unknown', traits: {} },
+  { name: 'Maple', traits: { leaf: 'simple', arrangement: 'opposite', lobes: 'pointed' } },
+  { name: 'Plane', traits: { leaf: 'simple', arrangement: 'alternate', lobes: 'pointed' } },
+];
+const leafIcon = () => el('span');
+let blob;
+HTMLAnchorElement.prototype.click = function() { blob = this.href; };
+const fetchBlob = window.fetch;
+window.fetch = async path => Response.json(path.includes('guide-pairs') ? [
+  { a: 'Maple', b: 'Plane', differences: [['edge', 'a', 'b']], sources: [{ name: 'Source', url: 'https://example.org/' }] }
+] : path.includes('walk') ? { sections: [{ start: 0, end: .5, line: [[11,44],[11,44.004]], cells: [[11,44,['Ash']]] }], attribution: [], terms: [] }
+  : { name: 'Maple', common_names: {}, synonyms: [], native_in: [], attribution: [] });
+try {
+  const nodes = {};
+  const $ = id => nodes[id] ??= el(id === 'species-profile' ? 'dialog' : 'div');
+  document.body.append($('species-profile'));
+  let location = [10, 40], used;
+  const details = bindSpecies({ $, el, tr: s => s, lang: 'en', area: () => 'IT', leafIcon,
+    origin: () => location, similar: (name, at) => { used = at; } });
+  for (const [options, expected] of [[{ nearby: { lon: 12, lat: 45 } }, '12,45'], [{ at: [13, 46] }, '13,46'], [{}, '10,40']]) {
+    location = [10, 40];
+    await details.open('Maple', options);
+    location = [0, 0];
+    $('species-profile-content').querySelector('.similar-open').click();
+    check(used.join() === expected, 'Original comparison location');
+  }
+  $('species-profile').close();
+  const root = el('div');
+  let online;
+  const rank = visualKey(root, 'en', () => online = rank(species), matchTraits);
+  await downloadFieldGuide({ area: { name: 'Test' }, radius_km: 2, species }, { leafIcon, lang: 'en', tr: s => s });
+  const frame = el('iframe');
+  const ready = new Promise(resolve => frame.onload = resolve);
+  frame.srcdoc = await (await fetchBlob(blob)).text();
+  document.body.append(frame);
+  await ready;
+  const offline = frame.contentDocument;
+  check(offline.querySelector('table') && offline.querySelector('a').textContent === 'Source', 'Offline comparisons');
+  const click = (node, label) => [...node.querySelectorAll('button')].find(b => b.textContent === label).click();
+  for (const label of ['Five pointed', 'Skip', 'Opposite', 'Show conflicts (2)', 'Clear clues']) {
+    click(root, label);
+    click(offline, label);
+    const names = [...offline.querySelectorAll('.tree:not([hidden]) h3')].map(h => h.textContent);
+    check(names.join() === online.rows.map(r => r.name).join(), 'Offline order after ' + label);
+    if (label === 'Five pointed') check(names.join() === 'Maple,Plane,Unknown' && root.textContent.includes('Check next'), 'Suggestion');
+  }
+  const xml = '<gpx xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg><trkpt lat="44" lon="11"><ele>0</ele></trkpt><trkpt lat="44.004" lon="11"><ele>10</ele></trkpt></trkseg></trk></gpx>';
+  const track = parseWalk(xml);
+  check(track.length === 2 && track[1][2] === 10, 'GPX import');
+  let geo, fitted;
+  const map = { getStyle: () => ({ layers: [] }), isStyleLoaded: () => true,
+    getSource: () => ({ setData: d => geo = d }), fitBounds: b => fitted = b };
+  const walkRoot = el('details', { open: true });
+  const walk = bindWalk({ root: walkRoot, el, lang: 'en', map });
+  click(walkRoot, 'Draw');
+  for (const point of track) walk.add(point);
+  await [...walkRoot.querySelectorAll('button')].find(b => b.textContent === 'Find trees').onclick();
+  walkRoot.querySelector('div details summary').click();
+  check(fitted && geo.features.some(f => f.properties.kind === 'cell'), 'Highlight walk');
+  click(walkRoot, 'Download walk');
+  check((await (await fetchBlob(blob)).text()).includes('Ash'), 'Walk download');
+  const file = walkRoot.querySelector('input');
+  const transfer = new DataTransfer();
+  transfer.items.add(new File([xml], 'walk.gpx'));
+  file.files = transfer.files;
+  await file.onchange();
+  const graph = walkRoot.querySelector('svg');
+  check(graph?.querySelector('polyline'), 'Imported profile');
+  graph.getBoundingClientRect = () => ({ left: 0, width: 100 });
+  fitted = null;
+  graph.dispatchEvent(new MouseEvent('click', { clientX: 50 }));
+  check(fitted && graph.querySelector('rect'), 'Profile selects a walk section');
+  output.textContent = 'PASS';
+} catch (e) { output.textContent = 'FAIL ' + e.stack; }
+</script>

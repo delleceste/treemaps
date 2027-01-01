@@ -1,3 +1,5 @@
+import { bindWalk } from './walk.js';
+import { visualKey, matchTraits, visualStyles } from './visual-key.js';
 import { bindSheet, bindFollow } from './mobile.js';
 import { bindExplore } from './explore.js?v=4';
 import { bindLegend } from './legend.js?v=2';
@@ -358,6 +360,7 @@ async function setTheme(name) {
   marker.remove();
   marker = new maplibregl.Marker({ color: ACCENT });
   lightenNames();
+  walk.paint();
   if (state.data) renderList();
   drawPlace();
   syncMap();
@@ -635,9 +638,11 @@ function syncPoints(id, layer, on, names, colourProperty, paint, kinds) {
   map.moveLayer(id);
 }
 
+const walk = bindWalk({ map, el, lang, root: $('walk') });
 map.on('click', async e => {
   const open = card?.isOpen();   // this tap closes it
   if (press.done) { press.done = false; return; }   // the end of a long press
+  if (state.mode === 'place' && walk.add(e.lngLat.wrap().toArray())) return;
   if (state.mode === 'forest') { forests.click(e); return; }
   const leaf = leafAt(e.point);
   if (leaf) { showTree(leaf); return; }
@@ -736,7 +741,7 @@ async function showTree({ name, size, at: [lon, lat], densest = null }) {
     alike, pictures(name, { changed: () => settle() }), others,
     d.native_in.length ? el('p', { className: 'range', textContent: `Native to ${some(d.native_in, 3)}` }) : '',
     el('dl', {}, ...facts.flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })])),
-    el('footer', {}, el('button', { type: 'button', textContent: tr('Species details'), onclick: () => speciesDetails.open(d.accepted_name ?? name) }), state.mode === 'genus' && state.solo === name ? null : only, link('Wikipedia', `https://${lang}.wikipedia.org/w/index.php?search=${query}`), link('GBIF', `https://www.gbif.org/species/search?q=${query}`)));
+    el('footer', {}, el('button', { type: 'button', textContent: tr('Species details'), onclick: () => speciesDetails.open(d.accepted_name ?? name, { at: [lon, lat], nearby: null }) }), state.mode === 'genus' && state.solo === name ? null : only, link('Wikipedia', `https://${lang}.wikipedia.org/w/index.php?search=${query}`), link('GBIF', `https://www.gbif.org/species/search?q=${query}`)));
   const settle = () => {   // now that the size is known
     if (!popup.isOpen()) return;
     // Above or below the leaf, wherever the map has to move less to show all of the card.
@@ -834,7 +839,7 @@ const press = { timer: null, at: null, touch: false, done: false };
 
 function moveArea(x, y) {
   clearTimeout(press.timer);
-  if (state.mode !== 'place' || press.done) return;
+  if (state.mode !== 'place' || walk.drawing() || press.done) return;
   press.done = true;
   const box = map.getCanvas().getBoundingClientRect(), { lng, lat } = map.unproject([x - box.x, y - box.y]).wrap();
   hint(null);
@@ -881,6 +886,7 @@ function setMode(mode) {
   if (state.mode === 'view') explore.stop();
   if (state.mode === 'forest') forests.leave();
   state.mode = mode;
+  if (mode !== 'place') walk.close();
   for (const m of ['genus', 'place', 'forest']) {
     $(`mode-${m}`).ariaPressed = String(m === mode || (mode === 'view' && m === 'genus'));
     $(`by-${m}`).hidden = m !== mode;
@@ -1011,7 +1017,9 @@ function renderWood(wood) {
 // Latin names, unless common ones are asked for. Two trees can share a common name: the one found more often gets it.
 const commonName = (s, all) => $('common').checked && s.common_name && all.find(o => o.common_name === s.common_name) === s ? s.common_name : null;
 
-const placeComparison = bindPlaceComparison({ $, el, tr, fmt, openSpecies: name => speciesDetails.open(name) });
+const placeComparison = bindPlaceComparison({ $, el, tr, fmt, openSpecies: (name, nearby) => speciesDetails.open(name, { nearby }) });
+document.head.append(el('style', { textContent: visualStyles }));
+const rankBySight = visualKey($('visual-key'), lang, () => renderPlace({ guideOnly: true }), matchTraits);
 const guideViews = { list: 'place-list', shapes: 'place-shapes', cloud: 'cloud' };
 const savedGuideView = recall('field-guide-view');
 let guideView = Object.hasOwn(guideViews, savedGuideView) ? savedGuideView : recall('nearby-list') === false ? 'cloud' : 'list';
@@ -1037,10 +1045,11 @@ function renderPlace({ guideOnly = false } = {}) {
   }
   const key = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase();
   const words = key($('guide-search').value.trim()).split(/\s+/).filter(Boolean);
-  const listed = d.species.filter(s =>
+  const filtered = d.species.filter(s =>
     (!$('native-only').checked || s.status === 'native') &&
     (!$('guide-woods').checked || s.woods_share > 0) &&
     (!words.length || words.every(word => key([s.name, s.accepted_name, s.common_name].filter(Boolean).join(' ')).includes(word))));
+  const { rows: listed, active, explanations } = rankBySight(filtered);
   const total = fmt.format(d.species.length);
   $('summary').replaceChildren(el('b', { textContent: listed.length === d.species.length ? total : `${fmt.format(listed.length)} / ${total}` }),
     ` ${tr('tree species')} · ${fmt.format(d.radius_km)} km`);
@@ -1058,7 +1067,7 @@ function renderPlace({ guideOnly = false } = {}) {
     const byName = new Intl.Collator(lang).compare;
     const common = s => commonName(s, d.species), label = s => common(s) ?? s.name;
     $('cloud').append(...listed.slice(0, CLOUD).sort((a, b) => byName(label(a), label(b))).map(s => {
-      const tag = el('button', { type: 'button', className: s.status, title: `${s.name} · ${foundIn(s, d)}`, onclick: () => showSpecies(s) },
+      const tag = el('button', { type: 'button', className: s.status, title: [s.name, foundIn(s, d), explanations.get(s)].filter(Boolean).join(' · '), onclick: () => showSpecies(s) },
         leafIcon(s.name), common(s) ?? el('em', { textContent: s.name }));
       tag.style.fontSize = `${(top ? 13 + 21 * s.likely / top : 13).toFixed(1)}px`;
       return el('li', { treeName: s.name }, tag);
@@ -1075,15 +1084,19 @@ function renderPlace({ guideOnly = false } = {}) {
         leafIcon(s.name), el(s.common_name ? 'strong' : 'em', { textContent: s.common_name || s.name }),
         el('small', { textContent: [s.common_name && s.name, status].filter(Boolean).join(' · ') }));
       const details = el('button', { type: 'button', className: 'link guide-details', textContent: tr('Details'),
-        ariaLabel: `${tr('Details')}: ${s.common_name || s.name}`, onclick: () => speciesDetails.open(s.accepted_name ?? s.name) });
-      if (shapes) return el('li', { treeName: s.name }, pick, details);
+        ariaLabel: `${tr('Details')}: ${s.common_name || s.name}`, onclick: () => speciesDetails.open(s.accepted_name ?? s.name, { nearby: d }) });
+      const reason = active ? el('small', { className: 'visual-reason', textContent: explanations.get(s) }) : null;
+      if (shapes) return el('li', { treeName: s.name }, pick, reason, details);
       const evidence = el('small', { className: 'guide-evidence' },
         s.squares ? el('span', { textContent: `${fmt.format(s.squares)} / ${fmt.format(d.squares)} ${tr('recorded squares')}` +
           (s.surveyed ? ` (${fmt.format(s.surveyed)} ${tr('from forest surveys')})` : '') }) : null,
         s.woods_share ? el('span', { textContent: `${s.woods_share < 0.01 ? '<' + percent.format(0.01) : percent.format(s.woods_share)} ${tr('of the area as a main tree in mapped woods')}` }) : null);
-      return el('li', { treeName: s.name }, pick, details, evidence);
+      return el('li', { treeName: s.name }, pick, details, reason, evidence);
     }));
   }
+  if (active && listed.length && guideView !== 'cloud') $('place-help').textContent = lang === 'it'
+    ? 'Prima le specie con più indizi corrispondenti. Apri Scheda per vedere le foto.'
+    : 'Trees matching more clues come first. Open Details for photos.';
   $('place-note').textContent = notes.join(' ');
   if (!guideOnly) showCredits(d);
 }
@@ -1273,7 +1286,7 @@ $('nearby-center').onclick = () => {
   lookAround(lng, lat, { whose: tr('the centre of the map'), frame: true });
 };
 $('guide-download').onclick = () => {
-  if (state.place) downloadFieldGuide(state.place, { leafIcon, lang, tr });
+  if (state.place) downloadFieldGuide(state.place, { leafIcon, lang, tr }).catch(e => message(e.message));
 };
 $('radius').onchange = () => { if (point) lookAround(...point, { frame: true }); };
 $('native-only').onchange = () => { renderPlace(); mapReady.then(syncMap); };
@@ -1427,7 +1440,7 @@ const openSimilar = bindSimilar({ $, el, leafIcon, lang, fmt, pictures });
 const saved = new Map((recall('saved-species') ?? []).map(tree => [tree.name, tree]));
 const speciesDetails = bindSpecies({
   $, el, tr, fmt, percent, leafIcon, lang, pictures,
-  similar: name => openSimilar(name, map.getCenter().wrap().toArray()),
+  similar: openSimilar,
   origin: () => map.getCenter().wrap().toArray(),
   showSquare: showRecordedSquare,
   observe(tree) {
@@ -1435,7 +1448,6 @@ const speciesDetails = bindSpecies({
     observations.add(tree);
   },
   area: () => state.area,
-  nearby: () => state.place,
   isSaved: name => saved.has(name),
   toggleSaved(tree) {
     if (saved.has(tree.name)) saved.delete(tree.name);
