@@ -1,0 +1,220 @@
+{
+  "genus": "Fraxinus",
+  "species": {
+    "Fraxinus ornus": {
+      "shape": "Composta, opposta, con 5–9 foglioline, di solito 7, da ovate a oblunghe, lunghe 3–7 cm, talvolta 10 cm",
+      "edge": "Denti fini e irregolari. La fogliolina termina bruscamente in una punta corta",
+      "stalk": "Ogni fogliolina ha un picciolo ben visibile, più lungo in quella terminale",
+      "detail": "Sulla faccia inferiore, lungo la parte basale della nervatura centrale, si trovano peli spesso color ruggine",
+      "fruit": "Samare con una sola ala stretta, lunghe 2–2,5 cm, in grappoli fitti alle estremità dei rametti con foglie",
+      "flower": "Vistosi, bianco crema, profumati, con petali stretti. Formano grandi pannocchie insieme alle foglie",
+      "bark": "Liscia e grigia anche negli alberi vecchi",
+      "other": "Gemme feltrate da grigie a brunastre. L’albero supera raramente i 10–15 m"
+    },
+    "Fraxinus excelsior": {
+      "shape": "Composta, opposta, di solito con 9–13 foglioline lanceolate, talvolta solo 7, lunghe 5–11 cm",
+      "edge": "Denti fini, più numerosi delle nervature laterali. Punta allungata",
+      "stalk": "Foglioline laterali senza picciolo o quasi. Solo quella terminale ha un picciolo evidente",
+      "detail": "Verde scuro sopra, più chiara sotto con peli lungo la nervatura centrale. Nessun ciuffo color ruggine all’attacco delle foglioline",
+      "fruit": "Samare di 2,5–5 cm con una sola ala piatta, stretta e appena ritorta, in grappoli penduli. Manca il piccolo calice alla base",
+      "flower": "Senza petali, in ciuffi violacei sui rametti ancora spogli, prima delle foglie",
+      "bark": "A lungo liscia e grigio-verdastra, poi solcata nel senso della lunghezza",
+      "other": "Gemme grandi e nerissime, il carattere più utile in ogni stagione"
+    },
+    "Fraxinus angustifolia": {
+      "shape": "Composta, opposta, con 5–13 foglioline strette, lunghe 3–9 cm e larghe solo 0,8–2,5 cm",
+      "edge": "Denti acuti e distanziati, di solito tanti quante le nervature laterali. Mancano vicino alla base stretta",
+      "stalk": "Foglioline laterali senza picciolo o quasi. Picciolo principale privo di peli",
+      "detail": "Sotto è priva di peli oppure, negli esemplari orientali, ne ha solo lungo la parte basale della nervatura centrale",
+      "fruit": "Samare di 2–5 cm con una sola ala piatta, senza piccolo calice alla base",
+      "flower": "Senza petali, in brevi grappoli con pochi fiori sui rametti ancora spogli, prima delle foglie",
+      "bark": "Grigia, presto percorsa da una rete di fessure sottili e profonde",
+      "other": "Gemme bruno scuro, mai nerissime. Spesso tre foglie allo stesso livello sul rametto"
+    }
+  },
+  "similar": [
+    {
+      "a": "Fraxinus excelsior",
+      "b": "Fraxinus angustifolia",
+      "differences": [
+        [
+          "shape",
+          "Foglioline piuttosto larghe, lunghe 5–11 cm",
+          "Foglioline strette, lunghe 3–9 cm, di solito larghe meno di 2,5 cm"
+        ],
+        [
+          "edge",
+          "Molti denti fini, più numerosi delle nervature laterali",
+          "Denti più grossi e distanziati, circa uno per nervatura laterale"
+        ],
+        [
+          "detail",
+          "Peli lungo la nervatura centrale sotto",
+          "Spesso senza peli sotto, a oriente con peli alla base della nervatura centrale"
+        ],
+        [
+          "bark",
+          "A lungo liscia, poi con solchi longitudinali",
+          "Presto con una rete di fessure sottili e profonde"
+        ],
+        [
+          "bud",
+          "Nerissime",
+          "Bruno scuro"
+        ]
+      ]
+    },
+    {
+      "a": "Fraxinus excelsior",
+      "b": "Fraxinus ornus",
+      "differences": [
+        [
+          "shape",
+          "Di solito 9–13 foglioline lunghe",
+          "Di solito 7 foglioline più corte e larghe"
+        ],
+        [
+          "stalk",
+          "Foglioline laterali inserite direttamente sull’asse della foglia",
+          "Ogni fogliolina ha un picciolo evidente"
+        ],
+        [
+          "fruit",
+          "2,5–5 cm, in grappoli che pendono sotto le foglie",
+          "2–2,5 cm, in grappoli fitti alle estremità dei rametti con foglie"
+        ],
+        [
+          "flower",
+          "Senza petali, prima delle foglie",
+          "Pannocchie bianche e profumate insieme alle foglie"
+        ],
+        [
+          "bark",
+          "Solcata negli alberi vecchi",
+          "Rimane liscia e grigia"
+        ],
+        [
+          "bud",
+          "Nerissime e dure",
+          "Da grigie a brunastre, feltrate"
+        ]
+      ]
+    },
+    {
+      "a": "Fraxinus angustifolia",
+      "b": "Fraxinus ornus",
+      "differences": [
+        [
+          "shape",
+          "Fino a 13 foglioline strette",
+          "Di solito 7 foglioline larghe"
+        ],
+        [
+          "edge",
+          "Denti acuti e distanziati",
+          "Denti fini e irregolari"
+        ],
+        [
+          "stalk",
+          "Foglioline laterali senza picciolo",
+          "Ogni fogliolina ha un picciolo evidente"
+        ],
+        [
+          "flower",
+          "Senza petali, prima delle foglie",
+          "Pannocchie bianche e profumate insieme alle foglie"
+        ],
+        [
+          "bark",
+          "Con una rete di fessure sottili",
+          "Liscia e grigia"
+        ],
+        [
+          "bud",
+          "Bruno scuro, dure",
+          "Da grigie a brunastre, feltrate"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      "Ogni fogliolina laterale ha un picciolo evidente, lungo circa 3–15 mm",
+      "Foglioline laterali inserite sull’asse della foglia senza picciolo o quasi"
+    ],
+    "2": [
+      "Foglioline biancastre sotto, con piccioli sottili di 5–15 mm privi di ali",
+      "Foglioline verdi o solo un po’ più chiare sotto"
+    ],
+    "3": [
+      "Denti acuti, quasi spinosi, su 7–13 foglioline piccole, lunghe 2–6 cm",
+      "Denti fini, poco pronunciati o assenti, mai spinosi. Di solito fino a 7 foglioline, al massimo 9"
+    ],
+    "4": [
+      "Fiori e frutti in grandi grappoli alle estremità dei rametti con foglie",
+      "Fiori e frutti in grappoli sul legno più vecchio, sotto le foglie. Resta un piccolo calice alla base del frutto"
+    ],
+    "5": [
+      "Picciolo principale non ingrossato alla base. Fiori con petali bianchi stretti",
+      "Picciolo principale chiaramente ingrossato alla base. Fiori senza petali"
+    ],
+    "6": [
+      "Solo 3–5 foglioline, talvolta 7, lunghe 2–7 cm. Frutto lungo al massimo 2,5 cm",
+      "Di solito 7–9 foglioline, per lo più lunghe oltre 7 cm. Frutto lungo almeno 3 cm"
+    ],
+    "7": [
+      "Foglioline lunghe 10–25 cm e larghe 4–8 cm, quasi senza denti. Frutto lungo 5–8 cm e largo oltre 7 mm",
+      "Foglioline lunghe 5–15 cm e larghe al massimo 5 cm, di solito con denti poco pronunciati. Frutto largo meno di 7 mm"
+    ],
+    "8": [
+      "Un ciuffo fitto di peli color ruggine all’attacco di ciascuna fogliolina",
+      "Nessun ciuffo color ruggine all’attacco delle foglioline"
+    ],
+    "9": [
+      "Foglioline arrotondate o oblique alla base, inserite direttamente sull’asse della foglia",
+      "Foglioline ristrette alla base in un picciolo appena accennato. Rametti con quattro spigoli smussati"
+    ],
+    "10": [
+      "Di solito 3–7 foglioline, raramente 9",
+      "Di solito 9–13 foglioline nelle foglie adulte, raramente 7 o meno. Nessun piccolo calice alla base del frutto"
+    ],
+    "11": [
+      "Foglioline grandi, di 8–16 cm, larghe e pelose sotto, quasi senza denti",
+      "Foglioline in genere più corte di 10 cm, chiaramente dentate almeno nella metà superiore"
+    ],
+    "12": [
+      "3–5 foglioline con piccoli denti smussati solo sopra la metà. Frutto lungo al massimo 2,5 cm",
+      "Di solito 5–9 foglioline, dentate quasi tutt’intorno. Frutto lungo oltre 2 cm, con ala più lunga del seme"
+    ],
+    "13": [
+      "Denti più numerosi delle nervature laterali. Gemme nerissime",
+      "Denti distanziati, circa tanti quante le nervature laterali. Gemme brune"
+    ],
+    "14": [
+      "Gemme bruno-nerastre. Picciolo principale ingrossato alla base",
+      "Gemme brune e dure. Foglioline strette, picciolo principale non ingrossato. Frutto senza piccolo calice"
+    ],
+    "15": [
+      "Piccioli e rametti giovani senza peli",
+      "Piccioli e rametti giovani coperti da fitta peluria"
+    ]
+  },
+  "review": {
+    "Fraxinus ornus": {
+      "source": "https://www.treesandshrubsonline.org/articles/fraxinus/fraxinus-ornus/",
+      "checked": "Gemme grigie, numero di foglioline e pannocchie bianche con petali stretti",
+      "question": "Verificare la posizione della peluria color ruggine e l’altezza tipica negli orno-ostrieti italiani."
+    },
+    "Fraxinus excelsior": {
+      "source": "https://www.treesandshrubsonline.org/articles/fraxinus/fraxinus-excelsior/",
+      "checked": "Gemme nere, forma e numero delle foglioline e peluria lungo la nervatura centrale",
+      "question": "Verificare il colore delle gemme negli ibridi con F. angustifolia."
+    },
+    "Fraxinus angustifolia": {
+      "source": "https://www.treesandshrubsonline.org/articles/fraxinus/fraxinus-angustifolia/",
+      "checked": "Dentatura, base stretta, picciolo della fogliolina terminale e fiori senza corolla",
+      "question": "Verificare il numero minimo di foglioline e la peluria nelle popolazioni italiane."
+    }
+  },
+  "note": "Osserva più foglie di un ramo adulto. I getti giovani hanno foglioline più numerose, piccole e con denti più grossi. Le gemme aiutano in ogni stagione. Dove convivono, F. excelsior e F. angustifolia formano ibridi con caratteri intermedi. Un piccolo calice alla base del frutto distingue i frassini americani. F. pallisae è una grafia alternativa di F. pallisiae."
+}

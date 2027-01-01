@@ -1831,3 +1831,23 @@ def test_oak_draft_online_and_offline(own):
         row = next(o for o in reply["others"] if o["name"] == names[1])
         assert (pair["differences"] == row["differences"]) == (lang == "it")
         assert reply["this"]["shape"].startswith("Semplice" if lang == "it" else "Simple")
+
+
+def test_italian_key_paths_to_translated_species():
+    from treemaps import italian
+
+    for path in (similar.FILES / "it").glob("*.json"):
+        draft = italian.draft(similar.FILES, path.stem)
+        key = similar.genus_file(path.stem).get("key")
+        if not key:
+            continue
+
+        def visit(step):
+            names = set()
+            for _, _, target in key[step]:
+                names.update(visit(target) if isinstance(target, str) else target)
+            if names.intersection(draft["species"]):
+                assert step in draft["key"], (path.stem, step)
+            return names
+
+        visit("1")

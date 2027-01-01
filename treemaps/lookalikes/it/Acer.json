@@ -1,0 +1,260 @@
+{
+  "genus": "Acer",
+  "species": {
+    "Acer campestre": {
+      "shape": "Semplice, di solito con cinque lobi, talvolta tre. Contorno pentagonale, base a cuore. Piccola, 3–8,5 × 3–8 cm",
+      "edge": "Lobi smussati o arrotondati, con margini interi, ondulati o con pochi denti smussati. Incavi ampi",
+      "stalk": "Fino a 5 cm, peloso, verde o rosso sul lato superiore. Se spezzato emette un liquido lattiginoso",
+      "detail": "Piuttosto spessa, con una frangia di peli fini sul margine. Verde chiaro e spesso pelosa sotto",
+      "fruit": "Due samare di 2–3,5 cm ciascuna con le ali allineate. Parte che contiene il seme appiattita, di solito pelosa",
+      "flower": "Giallo-verdi, a gruppi di circa dieci in piccole infiorescenze erette, insieme alle foglie o dopo",
+      "bark": "Da grigia a bruno chiaro, con fessure poco profonde lungo il tronco",
+      "other": "Sui rametti si formano spesso creste di sughero. Frequente nelle siepi"
+    },
+    "Acer pseudoplatanus": {
+      "shape": "Semplice, con cinque lobi, raramente tre. Contorno pentagonale, base a cuore, 6–20 × 6–23 cm",
+      "edge": "Lobi ovati con punta corta, incisi fino a circa metà della lamina. Numerosi denti grossi, ravvicinati e piuttosto smussati. Incavi stretti e acuti",
+      "stalk": "6–20 cm, fino a 30 cm, verde o rosso, con un leggero solco. Non emette liquido lattiginoso",
+      "detail": "Verde scuro e opaca sopra, più chiara sotto, con peli al massimo lungo le nervature. Spessa al tatto",
+      "fruit": "Due samare lunghe fino a 4,5 cm ciascuna, con ali ad angolo acuto o poco più aperto. Parte che contiene il seme arrotondata",
+      "flower": "Giallo-verdi, a gruppi di 25–150 in grappoli penduli stretti e lunghi 10–25 cm, dopo la comparsa delle foglie",
+      "bark": "Grigia, poi bruno chiaro. Negli alberi vecchi si stacca in larghe placche",
+      "other": "Gemme grandi e verdi"
+    },
+    "Acer negundo": {
+      "shape": "Composta da 3–7 foglioline, raramente 9, disposte sui due lati dell’asse con una in punta. Foglioline di 4–13,5 × 3–8 cm",
+      "edge": "Foglioline appuntite con pochi denti grossi e irregolari. Quella terminale è spesso divisa in tre lobi",
+      "stalk": "4,5–10,5 cm, da verde a rosso. Piccioli delle singole foglioline di 1–28 mm",
+      "detail": "Foglie opposte, verde chiaro, da prive di peli a pelose sotto. Le foglioline laterali hanno spesso la base asimmetrica",
+      "fruit": "Due samare di 0,9–4,5 cm ciascuna con ali ad angolo acuto. Formano lunghi grappoli penduli, spesso persistenti in inverno",
+      "flower": "Senza petali. Sulle piante maschili compaiono in ciuffi penduli prima delle foglie, su quelle femminili in grappoli penduli mentre le foglie si aprono",
+      "bark": "Verde da giovane, poi grigia con fessure lungo il tronco",
+      "other": "Rametti giovani verdi o violacei, spesso coperti da una patina cerosa bianco-azzurra"
+    }
+  },
+  "similar": [
+    {
+      "a": "Acer platanoides",
+      "b": "Acer pseudoplatanus",
+      "differences": [
+        [
+          "edge",
+          "Pochi denti grandi. Denti e lobi con punte lunghe e sottilissime. Incavi arrotondati",
+          "Molti denti grossi e smussati, fitti. Punte corte e incavi stretti e acuti"
+        ],
+        [
+          "stalk",
+          "Se spezzato emette un liquido lattiginoso",
+          "Se spezzato emette un liquido limpido"
+        ],
+        [
+          "detail",
+          "Sottile, verde brillante e lucida sotto",
+          "Più spessa, opaca, più chiara o grigiastra sotto"
+        ],
+        [
+          "fruit",
+          "Ali quasi allineate, parte con il seme appiattita",
+          "Ali ad angolo acuto, parte con il seme arrotondata"
+        ],
+        [
+          "flower",
+          "Grappoli gialli eretti prima delle foglie",
+          "Lunghi grappoli penduli dopo le foglie"
+        ],
+        [
+          "bark",
+          "Fessure fitte e poco profonde, senza placche",
+          "Si stacca in larghe placche"
+        ],
+        [
+          "bud",
+          "Rossastre",
+          "Verdi"
+        ]
+      ]
+    },
+    {
+      "a": "Acer platanoides",
+      "b": "Acer campestre",
+      "differences": [
+        [
+          "shape",
+          "Lunga 10–25 cm",
+          "Di solito lunga 3–8 cm"
+        ],
+        [
+          "edge",
+          "Lobi e denti con punte sottili",
+          "Lobi smussati o arrotondati, margini interi o ondulati"
+        ],
+        [
+          "stalk",
+          "6–20 cm, senza peli",
+          "Fino a 5 cm, peloso"
+        ],
+        [
+          "fruit",
+          "Senza peli, 3,5–5 cm",
+          "Di solito peloso, 2–3,5 cm"
+        ],
+        [
+          "twig",
+          "Liscio",
+          "Spesso con creste di sughero"
+        ]
+      ]
+    },
+    {
+      "a": "Acer negundo",
+      "b": "Fraxinus excelsior",
+      "differences": [
+        [
+          "shape",
+          "3–7 foglioline",
+          "9–13 foglioline"
+        ],
+        [
+          "edge",
+          "Pochi denti grossi e irregolari o lobi",
+          "Denti piccoli e regolari"
+        ],
+        [
+          "stalk",
+          "Foglioline con piccioli corti",
+          "Foglioline laterali quasi senza picciolo"
+        ],
+        [
+          "fruit",
+          "Samare in coppia",
+          "Samare singole"
+        ],
+        [
+          "twig",
+          "Verde, spesso con patina azzurrina",
+          "Grigio e robusto"
+        ],
+        [
+          "bud",
+          "Piccole, verdi o violacee, nascoste dal picciolo",
+          "Grandi e nere"
+        ]
+      ]
+    },
+    {
+      "a": "Acer negundo",
+      "b": "Fraxinus angustifolia",
+      "differences": [
+        [
+          "shape",
+          "3–7 foglioline larghe",
+          "Di solito 7–13 foglioline strette"
+        ],
+        [
+          "edge",
+          "Pochi denti grossi e irregolari o lobi",
+          "Denti acuti e regolari"
+        ],
+        [
+          "fruit",
+          "Samare in coppia",
+          "Samare singole"
+        ],
+        [
+          "twig",
+          "Verde, spesso con patina azzurrina",
+          "Grigio-verde"
+        ],
+        [
+          "bud",
+          "Piccole, verdi o violacee",
+          "Brune"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      "Foglia composta da tre o più foglioline distinte su un unico asse",
+      "Foglia semplice con una sola lamina, con o senza lobi"
+    ],
+    "2": [
+      "Foglioline con almeno dieci denti piccoli e regolari per lato. Picciolo lungo e senza peli",
+      "Foglioline con margine intero o con pochi denti in genere più grandi"
+    ],
+    "3": [
+      "Pochi frutti insieme, con parte contenente il seme spessa e pelosa. Sempre tre foglioline, quelle laterali quasi senza picciolo",
+      "Molti frutti in grappoli penduli, con parte contenente il seme sottile. Da tre a nove foglioline, ciascuna con il proprio picciolo"
+    ],
+    "6": [
+      "Molte foglie con cinque o più foglioline",
+      "Tutte le foglie con tre foglioline"
+    ],
+    "7": [
+      "Foglioline a margine intero o con pochi dentini vicino alla punta",
+      "Foglioline con denti grossi o piccoli lobi"
+    ],
+    "8": [
+      "Picciolo sottile e rosso. Rametti bruni al secondo anno",
+      "Picciolo per lo più verde o solo in parte rosso. Rametti verdi per anni, spesso con patina azzurrina"
+    ],
+    "9": [
+      "Foglia senza lobi o al massimo con due piccole sporgenze",
+      "Foglia con lobi ben distinti"
+    ],
+    "20": [
+      "Foglia rotondeggiante a stella, in genere con almeno sette lobi, tutti con denti fini o acuti",
+      "Tre o cinque lobi, oppure fino a sette con margine intero o pochi denti grandi"
+    ],
+    "26": [
+      "Il picciolo spezzato emette un liquido bianco lattiginoso",
+      "Il picciolo spezzato emette un liquido limpido o nessun liquido"
+    ],
+    "27": [
+      "Lobi con estremità smussate o arrotondate. Foglia di solito di 3–8 cm",
+      "Lobi appuntiti o foglia molto più grande"
+    ],
+    "37": [
+      "Margine dei lobi intero o ondulato, oppure con denti pochi, smussati o distanziati",
+      "Molti denti ravvicinati lungo tutto il margine dei lobi"
+    ],
+    "54": [
+      "Corteccia del tronco o dei rami con strisce bianche longitudinali",
+      "Corteccia senza strisce bianche"
+    ],
+    "63": [
+      "Foglia argentata, biancastra o bluastra sotto. Piccoli fiori sui rametti spogli a fine inverno, frutti maturi in primavera",
+      "Foglia verde, grigio-verde o pelosa sotto. Fiori insieme alle foglie o dopo"
+    ],
+    "66": [
+      "Tre lobi principali e al massimo altri due molto piccoli alla base",
+      "Cinque lobi principali"
+    ],
+    "70": [
+      "Faccia inferiore interamente coperta da peluria vellutata giallastra o brunastra",
+      "Faccia inferiore senza peli o con peli soprattutto sulle nervature"
+    ],
+    "72": [
+      "Lobi con punte corte e denti grossi piuttosto smussati. Foglia di solito di 10–20 cm. Gemme grandi e verdi",
+      "Lobi con punte lunghe e sottili. Foglia di solito più corta di 13 cm"
+    ]
+  },
+  "review": {
+    "Acer campestre": {
+      "source": "https://www.treesandshrubsonline.org/articles/acer/acer-campestre/",
+      "checked": "Base a cuore, incavi ampi e liquido lattiginoso del picciolo",
+      "question": "La fonte ammette anche lobi acuti e sette lobi. Verificare le eccezioni prima di escludere esemplari."
+    },
+    "Acer pseudoplatanus": {
+      "source": "https://www.treesandshrubsonline.org/articles/acer/acer-pseudoplatanus/",
+      "checked": "Forma dei lobi, dentatura grossolana, dimensioni della lamina e del picciolo",
+      "question": "Verificare quanto varia l’angolo tra le ali delle samare."
+    },
+    "Acer negundo": {
+      "source": "https://www.treesandshrubsonline.org/articles/acer/acer-negundo/",
+      "checked": "Fioritura maschile e femminile rispetto all’apertura delle foglie, patina sui getti",
+      "question": "Verificare la variabilità locale della fioritura e la persistenza dei frutti."
+    }
+  },
+  "note": "Gli aceri hanno foglie opposte. Verificalo perché platani e liquidambar hanno foglie simili ma alterne. Osserva più foglie della chioma, evitando i getti vigorosi. Controlla se il picciolo spezzato emette un liquido lattiginoso. Gli aceri meridionali (opalus, obtusatum, hyrcanum, granatense) si confondono e si ibridano con A. monspessulanum. In giardino sono frequenti gli ibridi."
+}

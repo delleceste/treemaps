@@ -50,6 +50,36 @@
       "flower": "Amenti maschili pelosi di 5–10 cm. Tre o quattro stili con estremità strette",
       "bark": "Grigio scuro, con solchi profondi e creste divise in blocchi corti e ruvidi",
       "other": "Rametti di un anno e gemme coperti da morbidi peli grigi. Le foglie secche spesso restano fino a primavera"
+    },
+    "Quercus suber": {
+      "shape": "Semplice, senza lobi, da ovale a ovata, spesso convessa, 3–7 × 1,5–4 cm",
+      "edge": "Pochi denti bassi e distanziati, ciascuno con una minuscola punta. Talvolta il margine è intero",
+      "stalk": "0,6–2 cm, feltrato",
+      "detail": "Sempreverde, scura e lucida sopra, con un corto feltro bianco-grigiastro sotto. Nervatura centrale un po’ sinuosa. 4–7 paia di nervature laterali ad angolo acuto, spesso terminanti in un dente",
+      "fruit": "Ghianda di 1,5–4,5 cm. La cupola, stretta alla base, ne copre almeno metà. Le squame superiori sono lunghe, poco aderenti e grigie. Matura nel primo o nel secondo anno",
+      "flower": "Amenti maschili con asse feltrato. Fiori femminili con tre stili corti",
+      "bark": "Sughero spesso e morbido con solchi profondi. Dove è stato asportato il sughero, il tronco è liscio e bruno-rossastro",
+      "other": "Chioma aperta, irregolare e più chiara di quella del leccio"
+    },
+    "Quercus rubra": {
+      "shape": "Semplice, lobata, dal contorno ovale, 12–20 × 6–12 cm",
+      "edge": "7–11 lobi in tutto, con incisioni che di solito non arrivano a metà strada verso la nervatura centrale. Punte acute con una setola all’estremità",
+      "stalk": "2,5–5 cm, senza peli, spesso rosso",
+      "detail": "Verde opaco sopra. Sotto è chiara e quasi priva di peli, al massimo con piccoli ciuffi agli angoli delle nervature",
+      "fruit": "Ghianda larga, lunga 1,5–3 cm. La cupola spessa, a piattino, larga 2–3,5 cm, ne copre al massimo un quarto. Matura nel secondo anno",
+      "flower": "Amenti maschili sottili di 5–8 cm",
+      "bark": "A lungo liscia e grigia. Poi tra solchi poco profondi si formano lunghe creste piatte, lucide e chiare, simili a tracce di sci",
+      "other": "Gemme di 4–7 mm, bruno-rossastre scure, senza peli o con un ciuffetto in punta. Rametti robusti, bruno-rossastri"
+    },
+    "Quercus frainetto": {
+      "shape": "Semplice, lobata, grande, più larga sopra la metà, 10–25 × 8–15 cm. Foglie fitte alle estremità dei rametti",
+      "edge": "6–10 lobi lunghi e smussati per lato, spesso a loro volta lobati. Incavi stretti che arrivano da metà a tre quarti della distanza dalla nervatura centrale",
+      "stalk": "Cortissimo, 2–10 mm, peloso",
+      "detail": "Orecchiette alla base. Verde scuro sopra, con morbida peluria grigiastra sotto",
+      "fruit": "Ghiande di 1,2–2 cm, a gruppi di 2–4, quasi senza peduncolo. La cupola con squame larghe, pelose e poco aderenti ne copre da un terzo a metà. Maturano nel primo anno",
+      "flower": "Amenti maschili bruno-dorati, lunghi 5–8 cm",
+      "bark": "Grigio chiaro, con solchi sottili che delimitano piccole creste",
+      "other": "Gemme grandi e chiare, di circa 1 cm. Rametti appena pelosi, presto privi di peli"
     }
   },
   "similar": [
@@ -242,6 +272,119 @@
           "Senza stipole filiformi"
         ]
       ]
+    },
+    {
+      "a": "Quercus robur",
+      "b": "Quercus frainetto",
+      "differences": [
+        [
+          "shape",
+          "5–12 cm",
+          "10–25 cm, foglie fitte alle estremità dei rametti"
+        ],
+        [
+          "edge",
+          "3–7 lobi per lato, incisi per meno della metà",
+          "6–10 lobi per lato, spesso a loro volta lobati, incisi da metà a tre quarti"
+        ],
+        [
+          "detail",
+          "Senza peli sotto",
+          "Morbida peluria grigiastra sotto"
+        ],
+        [
+          "fruit",
+          "Ghiande su un peduncolo lungo e sottile",
+          "Ghiande quasi senza peduncolo"
+        ],
+        [
+          "bark",
+          "Fessure profonde, placche allungate",
+          "Grigio chiaro, solchi sottili"
+        ],
+        [
+          "bud",
+          "2–5 mm",
+          "Circa 1 cm, chiare"
+        ]
+      ]
+    },
+    {
+      "a": "Quercus ilex",
+      "b": "Quercus suber",
+      "differences": [
+        [
+          "shape",
+          "4–12 cm, appuntita",
+          "3–7 cm, ovale, spesso convessa"
+        ],
+        [
+          "detail",
+          "Nervatura centrale diritta, 7–14 paia di nervature laterali",
+          "Nervatura centrale un po’ sinuosa, 4–7 paia di nervature laterali ad angolo acuto"
+        ],
+        [
+          "fruit",
+          "Squame della cupola corte e aderenti",
+          "Squame superiori della cupola lunghe, poco aderenti e grigie"
+        ],
+        [
+          "bark",
+          "Nerastra e dura, in piccole placche quadrate",
+          "Sughero spesso e morbido, tronco bruno-rossastro dove è stato asportato"
+        ],
+        [
+          "habit",
+          "Chioma fitta e scura a cupola",
+          "Chioma aperta, irregolare e più chiara"
+        ]
+      ]
+    },
+    {
+      "a": "Quercus rubra",
+      "b": "Quercus palustris",
+      "differences": [
+        [
+          "shape",
+          "Grande, 12–20 cm, ovale",
+          "Più piccola, 5–16 cm, molto incisa"
+        ],
+        [
+          "edge",
+          "7–11 lobi, incisi per meno di metà della distanza dalla nervatura centrale",
+          "5–7 lobi stretti, incisi ben oltre la metà, con ampi incavi a U"
+        ],
+        [
+          "stalk",
+          "Piuttosto robusto, spesso rosso",
+          "Sottile, verde o giallastro"
+        ],
+        [
+          "detail",
+          "Opaca sopra, quasi senza peli sotto",
+          "Lucida sopra, con evidenti ciuffi di peli bruni agli angoli delle nervature sotto"
+        ],
+        [
+          "fruit",
+          "Ghianda di 1,5–3 cm in una cupola spessa a piattino larga 2–3,5 cm",
+          "Ghianda di 1–1,6 cm, quasi sferica, in una cupola sottile a piattino larga 1–1,6 cm"
+        ],
+        [
+          "bark",
+          "Con l’età, lunghe creste piatte e lucide simili a tracce di sci",
+          "A lungo sottile e liscia, con fessure poco profonde"
+        ],
+        [
+          "bud",
+          "4–7 mm, bruno-rossastre scure",
+          "Piccole, 3–5 mm"
+        ],
+        [
+          "habit",
+          "Rami robusti rivolti verso l’alto, chioma ampia",
+          "Rami bassi penduli, molti rametti corti e secchi"
+        ]
+      ]
     }
   ],
   "key": {
@@ -396,6 +539,30 @@
     "68": [
       "Foglia di solito più lunga di 4 cm e appuntita. 7–14 paia di nervature laterali",
       "Foglia di solito più corta di 5 cm e smussata. 5–9 paia di nervature laterali"
+    ],
+    "3": [
+      "Foglia più larga in punta, con 2–5 lobi poco profondi in quella zona, ristretta alla base",
+      "Foglia ovale o oblunga con lobi lungo entrambi i lati"
+    ],
+    "5": [
+      "Foglia lunga e stretta con pochi lobi poco profondi. Alcune foglie dello stesso albero sono prive di lobi",
+      "Foglia larga, tutte le foglie chiaramente lobate"
+    ],
+    "6": [
+      "Tutta la faccia inferiore è coperta da peluria persistente bianca, grigia o fulva",
+      "Faccia inferiore verde o giallastra, senza peli oppure con ciuffi agli angoli delle nervature o squamette che si staccano strofinando"
+    ],
+    "8": [
+      "Incisioni tra i lobi inferiori a metà della distanza dalla nervatura centrale",
+      "Incisioni tra i lobi superiori a metà della distanza dalla nervatura centrale"
+    ],
+    "9": [
+      "Verde opaco sopra, chiara e quasi senza peli sotto. Picciolo spesso rosso",
+      "Lucida sopra, giallastra o ramata sotto, con squamette che si staccano strofinando. Picciolo robusto e giallo"
+    ],
+    "66": [
+      "Sughero spesso, morbido e profondamente solcato su tutto il tronco",
+      "Sughero sottile, duro o presente solo a chiazze"
     ]
   },
   "review": {
@@ -423,6 +590,21 @@
       "source": "https://www.treesandshrubsonline.org/articles/quercus/quercus-pubescens/",
       "checked": "Peluria su gemme e rametti, ghiande quasi sessili e squame aderenti",
       "question": "Verificare i caratteri distintivi nelle popolazioni ibride."
+    },
+    "Quercus suber": {
+      "source": "https://www.treesandshrubsonline.org/articles/quercus/quercus-suber/",
+      "checked": "Forma convessa, dimensioni e 4–7 paia di nervature laterali",
+      "question": "Verificare la variabilità dei tempi di maturazione delle ghiande nelle popolazioni italiane."
+    },
+    "Quercus rubra": {
+      "source": "https://www.treesandshrubsonline.org/articles/quercus/quercus-rubra/",
+      "checked": "Profondità degli incavi e ciuffetti agli angoli delle nervature",
+      "question": "Verificare la sovrapposizione con Q. palustris nelle foglie più incise."
+    },
+    "Quercus frainetto": {
+      "source": "https://www.treesandshrubsonline.org/articles/quercus/quercus-frainetto/",
+      "checked": "Numero e profondità dei lobi, orecchiette basali e peluria inferiore",
+      "question": "Verificare le dimensioni massime delle foglie e del picciolo in Italia."
     }
   },
   "note": "Le foglie variano molto sullo stesso albero e le querce si ibridano facilmente. Osserva più foglie mature al sole e le ghiande a terra. Per gli ibridi e le forme affini a roverella, rovere e quercia portoghese spesso serve uno specialista. Le foglie di piante giovani, getti bassi e polloni possono ingannare."

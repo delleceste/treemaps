@@ -143,8 +143,8 @@ possibilities open. Later questions can narrow one group at a time. Open **Possi
 so far, or tap an earlier answer to change it.
 
 The descriptions in [treemaps/lookalikes](treemaps/lookalikes) are in English. The [Italian drafts](treemaps/lookalikes/it)
-cover ten species across four genera, including the keys for beech, hornbeam and chestnut and part of
-the oak key. Missing translations fall back to English. Online and offline comparisons share the same drafts. See
+cover 19 species across six genera, including complete keys for beech, hornbeam, chestnut and ash,
+plus selected paths for oak and maple. Missing translations fall back to English. Online and offline comparisons share the same drafts. See
 [docs/LOOKALIKES.md](docs/LOOKALIKES.md) for the format, sources and gaps. They were written with the aid of AI
 and no botanist has checked them yet.
 
