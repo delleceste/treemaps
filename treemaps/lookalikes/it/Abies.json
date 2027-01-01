@@ -1,0 +1,604 @@
+{
+  "genus": "Abies",
+  "note": "Osserva i rametti laterali bassi in buona luce. In tutti gli abeti gli aghi in alto nella chioma e sui rametti con coni sono più corti, appuntiti e rivolti verso l’alto. I coni si disgregano sulla pianta. Quelli interi a terra sono di altri alberi. Nei parchi gli abeti si ibridano. Le rare specie cinesi richiedono uno specialista. Le etichette delavayi spesso indicano altre specie.",
+  "species": {
+    "Abies alba": {
+      "shape": "Aghi singoli piatti di 1,5–3 cm in due file a pettine, quelli superiori nettamente più corti. Rametto visibile dall’alto",
+      "edge": "Apice arrotondato e inciso, appuntito solo sui rametti con coni",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro lucido senza linee bianche sopra, due strette bande biancastre sotto",
+      "fruit": "Cono eretto di 10–15 cm (fino a 20), largo 3–5 cm, da verde a bruno rossastro. Brattee sporgenti ripiegate in basso. Si disgrega sulla pianta",
+      "flower": "Coni maschili di circa 2 cm, giallo verdastro con sfumature dal porpora al rosso",
+      "bark": "Liscia e grigio bruna da giovane, poi grigio argento chiaro, squamosa e screpolata alla base",
+      "other": "Rametti grigio chiaro o bruno giallastro con peli scuri sparsi. Gemme con poca o nessuna resina"
+    },
+    "Abies grandis": {
+      "shape": "Aghi singoli piatti di 3–6 cm in due file a pettine sullo stesso piano, lunghi e corti mescolati",
+      "edge": "Apice arrotondato e inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde lucido senza linee bianche sopra, due bande bianche sotto. Forte odore di pompelmo se strofinati",
+      "fruit": "Cono eretto di 5–10 cm (fino a 12), largo 3–4 cm, da verde chiaro a brunastro. Brattee nascoste. Si disgrega sulla pianta",
+      "flower": "Coni maschili di 1,2–1,8 cm, verde giallastro",
+      "bark": "Sottile, da verde oliva a verde grigiastro con molte vesciche resinose, poi grigio bruna a piccole placche",
+      "other": "Rametti sottili verde oliva quasi glabri. Gemme piccole poco resinose"
+    },
+    "Abies nordmanniana": {
+      "shape": "Aghi singoli piatti di 2–3,5 cm, fitti. Quelli superiori rivolti in avanti coprono il rametto, quelli inferiori si aprono ai lati",
+      "edge": "Apice arrotondato e inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro molto lucido con solco sopra, due bande biancastre sotto. Spesso leggermente incurvati verso l’interno",
+      "fruit": "Cono eretto di 10–16 cm (fino a 20), largo 4–6 cm, da verde a bruno rossastro. Brattee molto sporgenti ripiegate in basso",
+      "flower": "Coni maschili di 1–2 cm, giallastri",
+      "bark": "Grigia e liscia per molti anni, poi grigio nerastro, squamosa e screpolata",
+      "other": "Rametti lucidi bruno giallastro o grigiastro con peli corti. Gemme ovoidali senza resina. Rami spesso fino a terra"
+    },
+    "Abies procera": {
+      "shape": "Aghi singoli di 1–3,5 cm, larghi 1,5 mm, piatti, molto fitti, tutti rivolti in alto a coprire il rametto visto dall’alto",
+      "edge": "Apice arrotondato, raramente appena inciso",
+      "stalk": "Primi 2–3 mm aderenti al rametto, poi brusca piega verso l’alto come una mazza da hockey",
+      "detail": "Verde azzurro o grigiastro su entrambe le facce, con solco superiore",
+      "fruit": "Cono eretto enorme di 14–25 cm (fino a 30), largo 5–8 cm, quasi coperto da grandi brattee verdi cartacee ripiegate in basso",
+      "flower": "Coni maschili di 1,5–2,5 cm, gialli con sfumature rosse",
+      "bark": "Liscia grigio argento chiaro con vesciche resinose. Sui vecchi tronchi fessure strette e profonde tra placche piatte",
+      "other": "Rametti bruno rossastro con fine peluria ruggine"
+    },
+    "Abies concolor": {
+      "shape": "Aghi singoli di 4–6 cm, larghi 2–3 mm, radi e irregolari, divaricati e incurvati verso l’alto",
+      "edge": "Apice arrotondato o a punta ottusa, al massimo appena inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde grigiastro o azzurro uniforme, solco superiore assente o lieve. Odore di agrumi se strofinati",
+      "fruit": "Cono eretto di 7–12 cm, largo 3–4,5 cm, verdastro o purpureo poi bruno. Brattee nascoste",
+      "flower": "Coni maschili di 1,2–2 cm, sfumati di rosso",
+      "bark": "Liscia e grigia con vesciche resinose. Sui vecchi tronchi squamosa e profondamente fessurata alla base",
+      "other": "Gemme tonde molto resinose. Nella forma californiana lowiana aghi più verdi, incisi e solcati in file complanari"
+    },
+    "Abies pinsapo": {
+      "shape": "Aghi corti, spessi e rigidi di 0,6–2 cm, perpendicolari tutto intorno al rametto come uno scovolino",
+      "edge": "Apice ottuso o brevemente appuntito, senza incisione",
+      "stalk": "Base larga poco o per nulla ritorta, senza vero picciolo",
+      "detail": "Verde grigiastro o grigio azzurro con tenui linee bianche su entrambe le facce",
+      "fruit": "Cono eretto di 9–14 cm, largo 3–4 cm, da porpora verdastro a bruno. Brattee nascoste",
+      "flower": "Coni maschili di soli 5–7 mm, gialli con rosso o violetto",
+      "bark": "Grigio scuro liscia, poi ruvida e squamosa",
+      "other": "Rametti robusti brunastri glabri. Spesso cresce bene su calcare"
+    },
+    "Abies sibirica": {
+      "shape": "Aghi morbidi molto stretti di 1,5–3 cm, larghi 1–1,5 mm, fitti, quelli superiori rivolti in avanti lungo il rametto",
+      "edge": "Apice arrotondato, inciso o appuntito",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde chiaro vivo sopra con al massimo poche brevi linee bianche verso l’apice, due strette bande grigiastre sotto",
+      "fruit": "Cono eretto di 5–9,5 cm, largo 2,5–3,5 cm, da azzurrognolo a bruno. Brattee nascoste lunghe circa metà delle squame",
+      "flower": "Coni maschili di 1,5 cm, gialli con sfumature rosse",
+      "bark": "Liscia grigio verdastro con molte vesciche resinose, poi a placche spesse",
+      "other": "Rametti lisci al tatto grigio giallastro, inizialmente con peli fini. Gemme piccole tonde molto resinose. Chioma stretta a guglia"
+    },
+    "Abies cephalonica": {
+      "shape": "Aghi rigidi piatti di 1,5–3,5 cm, larghi 2–2,5 mm, distribuiti tutto intorno al rametto o quasi",
+      "edge": "Punta acuta pungente senza incisione",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro lucido sopra, due bande biancastre nette sotto",
+      "fruit": "Cono eretto di 10–16 cm (fino a 20), largo 3,5–5 cm, da verdastro a bruno rossastro chiaro. Brattee sporgenti ripiegate in basso",
+      "flower": "Coni maschili di 1,2–1,8 cm, gialli con sfumature rosse",
+      "bark": "Grigia rosata o brunastra, liscia per molti anni, poi a piccole placche dure",
+      "other": "Rametti glabri lucidi da giallastri a bruno rossastro. Gemme resinose"
+    },
+    "Abies balsamea": {
+      "shape": "Aghi piatti di 1,5–2,5 cm, larghi 2 mm, in due file sui rami bassi, rivolti in alto e in avanti al sole",
+      "edge": "Apice arrotondato appena inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro sopra spesso con punti bianchi verso l’apice, due bande biancastre sotto. Forte odore balsamico se strofinati",
+      "fruit": "Cono eretto di 5–8 cm, largo 2–3 cm, violetto porpora o verde, poi bruno. Brattee nascoste o visibili solo in punta",
+      "flower": "Coni maschili di soli 6 mm, giallastri con sfumature porpora",
+      "bark": "Grigio chiaro liscia con vesciche resinose rilevate, poi grigio bruno scuro e desquamante",
+      "other": "Rametti grigio cenere con corti peli grigi. Gemme interamente coperte di resina"
+    },
+    "Abies koreana": {
+      "shape": "Aghi corti di 1–2 cm, larghi 2–2,5 mm, spesso più larghi verso l’apice, tutto intorno al rametto senza separazione",
+      "edge": "Apice ottuso o inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro lucido sopra, due larghe bande biancastre molto luminose sotto, visibili da lontano",
+      "fruit": "Cono eretto di 4–7 cm, largo 2–3 cm, blu violetto, rossastro o verdastro con brattee appena sporgenti. Numerosi anche su piccoli alberi",
+      "flower": "Coni maschili di 1 cm, gialli con sfumature rosse",
+      "bark": "Liscia grigio chiaro con vesciche resinose, poi a placche ruvide grigio scuro",
+      "other": "Piccolo albero da giardino a piramide larga. Rametti grigio giallastro presto glabri"
+    },
+    "Abies lasiocarpa": {
+      "shape": "Aghi stretti di 2,5–4,5 cm, larghi 1,5–2 mm, fitti sopra, rivolti in avanti e in alto",
+      "edge": "Apice ottuso talora appena appuntito o inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde grigiastro chiaro o azzurro con linee bianche anche al centro della faccia superiore. Odore balsamico se strofinati",
+      "fruit": "Cono eretto di 6–10 cm, largo 2,3–3,5 cm, da porpora a bruno. Brattee nascoste",
+      "flower": "Coni maschili di 1,5–2 cm, gialli con sfumature violette",
+      "bark": "Liscia grigio biancastro, poi screpolata. Nella forma meridionale arizonica spessa, sugherosa e bianco crema",
+      "other": "Guglia molto sottile con rami corti. Rametti grigi con peli bruno ruggine. Gemme molto resinose"
+    },
+    "Abies veitchii": {
+      "shape": "Aghi piatti di 1–3 cm, larghi 1,5–2,2 mm, fitti, rivolti in avanti e in alto a coprire in parte o del tutto il rametto",
+      "edge": "Apice troncato e inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro sopra, due larghe bande bianco gesso sotto che lasciano pochissimo verde",
+      "fruit": "Cono eretto di 4–8 cm, largo 2–3 cm, da blu porpora a bruno nerastro. Punte delle brattee appena visibili",
+      "flower": "Coni maschili di 1–1,5 cm, gialli con sfumature rosse",
+      "bark": "Sempre liscia, da verdastra a grigia",
+      "other": "Vecchi tronchi scanalati alla base con cavità sotto i rami maggiori. Rametti brunastri pelosi. Gemme purpuree resinose"
+    },
+    "Abies homolepis": {
+      "shape": "Aghi rigidi piatti di 1,5–3 cm, larghi 2–3,5 mm, divisi regolarmente da uno spazio a V lungo il rametto",
+      "edge": "Apice arrotondato o assottigliato, appena inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro sopra, due larghe bande bianche sotto. Lieve odore di menta se strofinati",
+      "fruit": "Cono eretto di 7–10 cm, largo 2,5–3,5 cm, da violetto a bruno. Brattee nascoste",
+      "flower": "Coni maschili giallastri",
+      "bark": "Grigio rosato, perde sottili squame cartacee, poi ruvida a piccole placche irregolari",
+      "other": "Rametti beige chiaro glabri con solchi profondi che si accentuano nel secondo e terzo anno"
+    },
+    "Abies × borisii-regis": {
+      "shape": "Aghi piatti fino a 3 cm, aspetto intermedio tra abete bianco e greco",
+      "edge": "Perlopiù appuntiti e appena pungenti, talora arrotondati o appena incisi",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Apici variabili sulla stessa pianta, a differenza delle incisioni regolari dell’abete bianco",
+      "fruit": "Cono eretto di circa 15 cm, assottigliato in alto. Brattee sporgenti",
+      "other": "Rametti con fitti peli corti. Gemme resinose. Ibrido tra abete bianco e greco dove gli areali si incontrano nei Balcani"
+    },
+    "Abies amabilis": {
+      "shape": "Aghi piatti di 2–3 cm, larghi 1,5–2 mm, in file complanari. Quelli inferiori aperti ai lati, quelli superiori aderenti al rametto e rivolti in avanti",
+      "edge": "Apice troncato o inciso, spesso larghezza massima sopra la metà",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro lucido con solco sopra, due larghe bande bianco argento sotto. Odore di scorza d’arancia se strofinati",
+      "fruit": "Cono eretto di 8–15 cm, largo 5–8 cm, da porpora a bruno scuro. Brattee nascoste",
+      "flower": "Coni maschili di 1–1,5 cm, giallastri con sfumature rosse",
+      "bark": "Liscia grigio biancastro con vesciche resinose, bruna e solcata solo in vecchiaia",
+      "other": "Gemme piccole tonde simili a gocce di resina. Rametti con peluria chiara"
+    },
+    "Abies sachalinensis": {
+      "shape": "Aghi morbidissimi e stretti di 1,2–3,5 cm, larghi 1–1,5 mm, molto fitti, rivolti in avanti sopra, divisi sotto il rametto",
+      "edge": "Apice nettamente inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro lucido sopra, due strette bande bianco verdastro opaco sotto",
+      "fruit": "Cono eretto di 5–8 cm, largo 2–3 cm, da porpora scuro a bruno scuro. Brattee bruno rossastro perlopiù sporgenti e ripiegate in basso",
+      "flower": "Coni maschili di 1 cm, giallastri con sfumature rosse",
+      "bark": "Liscia grigio brunastro lucido con vesciche resinose, poi a placche irregolari, bruno rossastro sotto",
+      "other": "Rametti bruno rossastro o grigiastro con lievi creste e peli nei solchi. Gemme molto resinose"
+    },
+    "Abies holophylla": {
+      "shape": "Aghi rigidi piatti di 2–4 cm, quasi perpendicolari e rivolti in alto sopra, a pettine ai lati sotto",
+      "edge": "Appuntiti o a punta ottusa, pungenti sulle piante giovani, mai incisi",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde vivo lucido sopra, due bande pallide poco evidenti sotto",
+      "fruit": "Cono eretto di circa 14 cm, da verde a bruno chiaro. Brattee nascoste",
+      "other": "Rametti grigio giallastro glabri appena solcati. Gemme poco resinose"
+    },
+    "Abies numidica": {
+      "shape": "Aghi corti spessi robusti di 1,5–2 cm, larghi 2 mm, molto fitti sopra, eretti o persino rivolti indietro sui rametti vigorosi",
+      "edge": "Apice arrotondato talora inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro sopra spesso con macchia grigia di punti bianchi verso l’apice, bande bianche sotto",
+      "fruit": "Cono eretto di 12–18 cm, largo 3,5–4,5 cm, bruno. Brattee nascoste",
+      "bark": "Grigia liscia, poi squamosa e screpolata",
+      "other": "Rametti bruni lucidi glabri. Gemme grandi con poca o nessuna resina"
+    },
+    "Abies fraseri": {
+      "shape": "Aghi corti piatti di 1,5–2,5 cm, aperti verso l’alto e in avanti, a pettine ai lati sotto",
+      "edge": "Apice arrotondato e inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro lucido sopra, due larghe bande bianchissime sotto",
+      "fruit": "Cono eretto piccolo di 3,5–6 cm, porpora, quasi coperto da brattee bruno dorate sporgenti e rivolte in basso",
+      "bark": "Liscia, poi rossastra e squamosa",
+      "other": "Rametti con fitti peli corti rossastri. Gemme piccole molto resinose"
+    },
+    "Abies cilicica": {
+      "shape": "Aghi sottili piatti di 2–3 cm, aperti in alto e in avanti. Sui rametti deboli formano una V aperta sopra",
+      "edge": "Apice arrotondato o appuntito, lievemente inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde chiaro vivo sopra, più radi che nell’abete del Caucaso. Due strette bande biancastre sotto",
+      "fruit": "Cono eretto allungato di 16–20 cm, largo 5–6 cm, bruno rossastro. Brattee nascoste e squame molto larghe, 3,5–5 cm",
+      "bark": "Grigio cenere liscia, poi squamosa",
+      "other": "Rametti grigio bruni con peli rigidi sparsi. Gemme quasi senza resina, con squame carenate libere all’apice"
+    },
+    "Abies pindrow": {
+      "shape": "Aghi lunghi sottili morbidi di 3–6 cm, larghi 1,5–2 mm, rivolti in avanti sopra e aperti ai lati",
+      "edge": "Apice diviso in due punte acute disuguali, intero nelle piante giovani",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde lucido sopra, due tenui bande grigiastre sotto",
+      "fruit": "Cono eretto di 10–14 cm (fino a 18), largo 6–7 cm, da porpora intenso a bruno. Brattee nascoste",
+      "bark": "Liscia grigia, poi spessa e grigio bruna con solchi",
+      "other": "Rametti grigiastri lisci e glabri. Gemme grandi tonde molto resinose. Chioma stretta con rami brevi"
+    },
+    "Abies firma": {
+      "shape": "Aghi molto rigidi e larghi fino a 3,5 cm, diritti ai due lati, con ampio spazio a V sopra. Più larghi a metà",
+      "edge": "Due punte acute pungenti nelle piante giovani, ottuse e incise in quelle vecchie",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde lucido sopra, due bande grigiastre poco evidenti sotto",
+      "fruit": "Cono eretto di 9–13 cm, largo 4–5 cm, da verde giallastro a bruno. Brattee sporgenti dritte, senza piega verso il basso",
+      "bark": "Presto squamosa, screpolata sulle piante vecchie",
+      "other": "Rametti grigio bruni appena solcati con peli corti nei solchi. Gemme piccole poco resinose"
+    },
+    "Abies forrestii": {
+      "shape": "Aghi piatti fitti di 2–4 cm",
+      "edge": "Apice arrotondato o troncato, inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro sopra, molto bianco sotto",
+      "fruit": "Cono eretto fino a 9 cm, violetto porpora. Brattee appena sporgenti",
+      "other": "Rametti bruno rossastro scuro glabri, con fitti peli rossi nella forma georgei. Difficile da distinguere dagli altri abeti cinesi affini"
+    },
+    "Abies nebrodensis": {
+      "shape": "Aghi corti rigidi piatti di 1,2–2 cm",
+      "edge": "Apice arrotondato o appena inciso",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Simile all’abete bianco, con aghi più corti e rigidi",
+      "fruit": "Cono eretto di circa 8 cm",
+      "other": "Rametti con peli corti bruni. Spontaneo solo nelle Madonie in Sicilia, altrove in collezione"
+    },
+    "Abies magnifica": {
+      "shape": "Aghi singoli di 2–4 cm, a quattro facce, rotolano tra le dita. Rivolti in alto a coprire il rametto, meno fitti che nell’abete nobile",
+      "edge": "Apice ottuso senza incisione",
+      "stalk": "Base aderente al rametto, poi bruscamente piegata verso l’alto",
+      "detail": "Verde grigiastro su ogni lato, mai solcati sopra",
+      "fruit": "Cono eretto enorme di 14–22 cm, largo circa la metà, da violetto a bruno. Brattee nascoste, sporgenti nella forma shastensis",
+      "bark": "Ruvida rossastra e solcata sui vecchi tronchi",
+      "other": "Piramide slanciata e regolare. Rametti con peluria fine"
+    },
+    "Abies bracteata": {
+      "shape": "Aghi lunghi piatti rigidi di 3–6 cm, in due file ai lati di uno spazio ampio a V",
+      "edge": "Punta acuta e pungente, mai incisa",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro lucido senza solco sopra, due larghe bande bianco azzurre sotto",
+      "fruit": "Cono eretto ovato di 7–10 cm, irto di spine rigide lunghe 2,5–5 cm",
+      "bark": "Liscia bruna, screpolata alla base nei vecchi alberi",
+      "other": "Gemme inconfondibili, sottili, appuntite, di 1,5–2,5 cm, bruno chiaro e senza resina. Rametti verdastri glabri. Chioma a guglia"
+    },
+    "Abies fargesii": {
+      "shape": "Aghi piatti di 2–3 cm, fitti e quasi perpendicolari sopra, in parte eretti, a pettine ai lati sotto",
+      "edge": "Apice inciso, talora profondamente",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro con solco sopra, bande bianche sotto",
+      "fruit": "Cono eretto ovato di 5–8 cm, porpora o bruno rossastro. Brattee poco sporgenti ripiegate all’indietro",
+      "other": "Rametti bruno rossastro o purpurei, glabri. Gemme resinose"
+    },
+    "Abies spectabilis": {
+      "shape": "Aghi lunghi piatti di 2,5–6 cm, sollevati dal rametto con spazio a V sopra",
+      "edge": "Apice arrotondato e bifido",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro lucido sopra, due larghe bande bianco vivo sotto",
+      "fruit": "Cono eretto grande di 14–18 cm, violetto porpora. Brattee nascoste o appena visibili",
+      "bark": "Ruvida e squamosa",
+      "other": "Rametti bruno rossastro profondamente solcati, con peli nei solchi. Gemme grandi tonde resinose. Chioma larga"
+    },
+    "Abies × insignis": {
+      "shape": "Aghi piatti di 2–3 cm, larghi 2–3 mm, diritti o falcati",
+      "detail": "Verde vivo lucido sopra, due bande biancastre sotto",
+      "fruit": "Cono molto simile a quello dell’abete di Spagna",
+      "bark": "Grigio cenere o biancastra",
+      "other": "Ibrido ornamentale tra abete del Caucaso e abete di Spagna, in più forme. Rametti bruni inizialmente pelosi. Fogliame fittissimo"
+    },
+    "Abies recurvata": {
+      "shape": "Aghi rigidi di 1,5–3,5 cm, quelli superiori spesso piegati verso il tronco, a pettine ai lati sotto",
+      "edge": "Appuntito, spesso acuto, senza incisione",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde vivo lucido o azzurrognolo sopra, verde più pallido sotto senza bande bianche nette",
+      "fruit": "Cono eretto di 5–10 cm, da violetto porpora a grigio bruno. Brattee nascoste",
+      "bark": "Grigio scuro o bruno rossastro, ruvida",
+      "other": "Rametti glabri lucidi, grigio giallastro chiaro. Gemme molto resinose"
+    },
+    "Abies delavayi": {
+      "shape": "Aghi singoli piatti",
+      "edge": "Margini fortemente revoluti, carattere distintivo della specie",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "other": "Secondo un manuale del 1940 la specie autentica non era coltivata in Occidente. Gli esemplari così etichettati erano spesso altri abeti cinesi come fabri e forrestii"
+    },
+    "Abies nephrolepis": {
+      "shape": "Aghi stretti, fitti e rivolti in avanti come nell’abete siberiano, ma più corti",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Bande inferiori poco bianche",
+      "fruit": "Cono eretto più piccolo che nell’abete siberiano",
+      "bark": "Ruvida sul tronco",
+      "other": "Rametti lisci al tatto, più pelosi che nell’abete siberiano"
+    },
+    "Abies chensiensis": {
+      "shape": "Aghi rigidi piatti di 1,6–3,4 cm, aperti in due file, più larghi sopra la metà",
+      "edge": "Apice arrotondato e inciso, con due punte acute nelle piante giovani",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Verde scuro lucido sopra, bande inferiori verde grigiastro poco evidenti",
+      "fruit": "Cono eretto di 7–10 cm, da verde a bruno cannella. Brattee nascoste",
+      "other": "Rametti glabri grigio giallastro, poi grigio scuro. Gemme poco resinose"
+    },
+    "Abies × vilmorinii": {
+      "shape": "Aghi spessi coriacei rigidi di 2–3 cm, larghi 3 mm, rivolti in alto, più radi sotto",
+      "edge": "A punta acuta",
+      "detail": "Verde scuro sopra, verde azzurro e fortemente carenato sotto",
+      "fruit": "Cono eretto fusiforme di 14–20 cm, largo 4–5 cm",
+      "bark": "Rossastra e rugosa",
+      "other": "Ibrido ornamentale di abete greco e abete di Spagna. Rami glabri, lunghi, spesso penduli"
+    },
+    "Abies kawakamii": {
+      "shape": "Aghi stretti piatti poco oltre 1–2 cm, fitti sopra",
+      "stalk": "Base stretta e ritorta. Cadendo lascia una cicatrice piatta e circolare",
+      "detail": "Bande inferiori tenui",
+      "fruit": "Cono eretto cilindrico. Semi e ali neri",
+      "other": "Originario di Taiwan, molto raro in collezione"
+    },
+    "Abies marocana": {
+      "shape": "Aghi rigidi di 1–2 cm, più radi che nell’abete di Spagna e in parte aperti ai lati",
+      "edge": "A punta acuta",
+      "detail": "Verde scuro lucido sopra con banda bianca mediana",
+      "fruit": "Cono eretto di 10–18 cm, largo 3,5–5 cm. Brattee nascoste",
+      "other": "Affinissimo all’abete di Spagna e spesso considerato una sua forma. Gemme più grandi e meno resinose"
+    }
+  },
+  "similar": [
+    {
+      "a": "Abies alba",
+      "b": "Picea abies",
+      "differences": [
+        [
+          "shape",
+          "Aghi piatti e morbidi in due file a pettine, di 1,5–3 cm",
+          "Aghi a sezione quadrangolare che rotolano tra le dita, di 1–2,5 cm, tutto intorno al rametto"
+        ],
+        [
+          "edge",
+          "Apice arrotondato e inciso",
+          "Apice rigido e appuntito"
+        ],
+        [
+          "stalk",
+          "Lascia il rametto liscio con cicatrici circolari piatte",
+          "Su un piolo bruno. Rametti vecchi ruvidi come una raspa"
+        ],
+        [
+          "detail",
+          "Verde scuro sopra, due bande bianche sotto",
+          "Verde uniforme su tutte le facce"
+        ],
+        [
+          "fruit",
+          "Eretto, si disgrega sulla pianta",
+          "Pendulo, cade intero e si trova sotto la pianta"
+        ],
+        [
+          "bark",
+          "Grigio argento chiaro",
+          "Bruno rossastro, finemente desquamante"
+        ]
+      ]
+    },
+    {
+      "a": "Abies procera",
+      "b": "Picea pungens",
+      "differences": [
+        [
+          "shape",
+          "Piatti, morbidi, rivolti in alto",
+          "A sezione quadrangolare, rigidi, tutto intorno al rametto"
+        ],
+        [
+          "edge",
+          "Apice arrotondato",
+          "Molto pungente, fa male stringerlo"
+        ],
+        [
+          "stalk",
+          "Lascia il rametto liscio con cicatrici piatte",
+          "Su un piolo. Rametti spogli ruvidi"
+        ],
+        [
+          "fruit",
+          "Molto grande, eretto, si disgrega sulla pianta",
+          "Di 6–10 cm, pendulo, cade intero"
+        ]
+      ]
+    },
+    {
+      "a": "Abies concolor",
+      "b": "Picea pungens",
+      "differences": [
+        [
+          "shape",
+          "Di 4–6 cm, piatti e morbidi",
+          "Di 2–3 cm, a sezione quadrangolare, rigidi"
+        ],
+        [
+          "edge",
+          "Apice ottuso",
+          "Molto pungente, fa male stringerlo"
+        ],
+        [
+          "stalk",
+          "Lascia il rametto liscio con cicatrici piatte",
+          "Su un piolo. Rametti spogli ruvidi"
+        ],
+        [
+          "detail",
+          "Odore di agrumi",
+          "Nessun odore di agrumi"
+        ],
+        [
+          "fruit",
+          "Eretto, si disgrega sulla pianta",
+          "Pendulo, cade intero"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      "Pagina superiore degli aghi verde grigiastro o azzurro come quella inferiore, con linee bianche per tutta la lunghezza",
+      "Pagina superiore verde uniforme, al massimo con una macchia grigiastra verso la punta o una singola banda bianca mediana"
+    ],
+    "2": [
+      "Aghi spessi e rigidi, al massimo 2 cm, disposti a scovolino tutto intorno al rametto",
+      "Aghi più morbidi, divaricati o rivolti in alto, perlopiù di 2–6 cm"
+    ],
+    "3": [
+      "Base degli aghi superiori aderente al rametto per 2–3 mm, poi piegata bruscamente verso l’alto",
+      "Aghi subito divaricati rispetto al rametto, senza base aderente"
+    ],
+    "4": [
+      "Aghi piatti, non rotolano tra le dita. Solco sulla pagina superiore",
+      "Aghi a sezione quadrangolare, rotolano tra le dita. Nessun solco sopra"
+    ],
+    "5": [
+      "Aghi di 4–6 cm, radi, aperti ai lati e ricurvi verso l’alto. Odore di agrumi se strofinati",
+      "Aghi di 2,5–4,5 cm, stretti, fitti e rivolti in avanti. Odore balsamico se strofinati"
+    ],
+    "6": [
+      "Aghi perlopiù con un’unica punta dura e pungente, senza incisione",
+      "Apici arrotondati, incisi o divisi in due"
+    ],
+    "7": [
+      "Aghi di 3–6 cm in due file complanari. Gemme molto lunghe e sottili, di 1,5–2,5 cm",
+      "Aghi di 1–4 cm. Gemme corte"
+    ],
+    "8": [
+      "Aghi sporgenti tutto intorno al rametto o quasi",
+      "Aghi inferiori disposti a pettine ai lati, con il rametto scoperto sotto"
+    ],
+    "9": [
+      "Banda bianca anche al centro della pagina superiore. Aghi di 1–2 cm",
+      "Bande bianche solo sotto. Aghi di 1,5–3,5 cm"
+    ],
+    "10": [
+      "Aghi piatti con due bande biancastre ben visibili sotto",
+      "Aghi spessi, con forte carena sotto"
+    ],
+    "11": [
+      "Due bande biancastre o azzurrognole ben visibili sotto",
+      "Pagina inferiore verde chiaro con bande appena visibili"
+    ],
+    "12": [
+      "Aghi piatti. Rametti con fitta peluria corta",
+      "Aghi spessi con forte carena sotto. Rametti glabri"
+    ],
+    "13": [
+      "Aghi superiori ripiegati verso il tronco",
+      "Aghi superiori dritti, rivolti in alto e verso l’esterno"
+    ],
+    "14": [
+      "Apice diviso in due punte acute",
+      "Apice ottuso, con o senza una lieve incisione"
+    ],
+    "15": [
+      "Aghi sottili e morbidi di 3–6 cm",
+      "Aghi molto rigidi fino a 3,5 cm"
+    ],
+    "16": [
+      "Rametti con peli corti nei solchi poco profondi",
+      "Rametti glabri"
+    ],
+    "17": [
+      "Aghi perlopiù lunghi 3–6 cm",
+      "Aghi perlopiù lunghi 1–3 cm"
+    ],
+    "18": [
+      "Aghi in due file a pettine sullo stesso piano. Odore di pompelmo se strofinati",
+      "Aghi sollevati a V sul rametto, bianco brillante sotto. Nessun odore di pompelmo"
+    ],
+    "19": [
+      "Rametto visibile dall’alto, con aghi a pettine ai lati, sullo stesso piano o a V aperta",
+      "Rametto nascosto dall’alto oppure aghi disposti tutto intorno"
+    ],
+    "20": [
+      "Bande inferiori tenui grigiastre o verdastre. Aghi rigidi",
+      "Bande inferiori bianche o biancastre, ben visibili"
+    ],
+    "21": [
+      "Apice degli aghi inciso",
+      "Apice degli aghi mai inciso"
+    ],
+    "22": [
+      "Rametti con corti peli nei solchi poco profondi. Brattee sporgenti dal cono",
+      "Rametti glabri. Brattee nascoste nel cono"
+    ],
+    "23": [
+      "Rametti glabri",
+      "Rametti pelosi almeno da giovani"
+    ],
+    "24": [
+      "Aghi verdi sopra fino alla punta. Rametti beige chiaro con solchi profondi",
+      "Aghi spessi, spesso con macchia grigia sopra vicino alla punta. Rametti bruni lucidi e lisci"
+    ],
+    "25": [
+      "Forte odore balsamico strofinando gli aghi. Gemme interamente coperte di resina",
+      "Odore balsamico debole o assente. Squame delle gemme visibili"
+    ],
+    "26": [
+      "Apici variabili sullo stesso rametto, molti appuntiti, altri arrotondati, pochi incisi",
+      "Apici quasi tutti arrotondati e incisi"
+    ],
+    "27": [
+      "Aghi rigidi di soli 1,2–2 cm",
+      "Aghi morbidi, i più lunghi di 2–3 cm"
+    ],
+    "28": [
+      "Aghi verde scuro in due file complanari, quelli superiori lunghi circa metà degli inferiori",
+      "Aghi verde chiaro vivo inclinati in alto e in avanti a V aperta"
+    ],
+    "30": [
+      "Aghi di 1–2 cm tutto intorno al rametto, spesso più larghi verso l’apice, bianchissimi sotto",
+      "Aghi a pettine ai lati sotto il rametto, rivolti in alto o in avanti sopra"
+    ],
+    "31": [
+      "Aghi molto stretti, di 1–1,5 mm, morbidi con strette bande opache sotto",
+      "Aghi larghi circa 2 mm o più, oppure con bande bianco brillante sotto"
+    ],
+    "32": [
+      "Aghi verde scuro lucido. Rametti lievemente costoluti, bruno rossastro o grigiastro",
+      "Aghi verde più chiaro o opaco. Rametti lisci al tatto"
+    ],
+    "33": [
+      "Corteccia liscia con vesciche resinose. Aghi di 1,5–3 cm",
+      "Corteccia del tronco ruvida. Aghi più corti"
+    ],
+    "34": [
+      "Margini degli aghi marcatamente arrotolati verso il basso",
+      "Margini degli aghi piatti o appena ripiegati"
+    ],
+    "35": [
+      "Rametti glabri",
+      "Rametti pelosi almeno da giovani"
+    ],
+    "36": [
+      "Aghi spessi di 1,5–2 cm spesso con macchia grigia sopra verso la punta, alcuni ripiegati indietro",
+      "Aghi di 2–4 cm, verdi fino alla punta. Rametti bruno rossastro o purpurei"
+    ],
+    "37": [
+      "Gemme con poca o nessuna resina. Aghi di 2–3,5 cm",
+      "Gemme coperte di resina"
+    ],
+    "38": [
+      "Aghi fittissimi e lucidi, coprono il rametto",
+      "Aghi più radi, verde chiaro vivo e rivolti in alto e verso l’esterno"
+    ],
+    "39": [
+      "Brattee molto sporgenti dal cono e ripiegate in basso. Aghi verde molto scuro",
+      "Brattee del cono appena visibili o nascoste. Aghi verde vivo, alcuni falciformi"
+    ],
+    "40": [
+      "Odore di scorza d’arancia strofinando gli aghi. Aghi laterali perpendicolari, rametti piatti",
+      "Nessun odore di scorza d’arancia"
+    ],
+    "41": [
+      "Bande inferiori larghe e bianchissime, lasciano pochissimo verde",
+      "Bande inferiori strette o tenui, con verde tra loro e ai lati"
+    ],
+    "42": [
+      "Apice troncato e inciso. Aghi di 1,5–3 cm. Cono di 4–8 cm con sole punte delle brattee visibili",
+      "Apice arrotondato e inciso"
+    ],
+    "43": [
+      "Aghi di 1,5–2,5 cm. Cono di 3,5–6 cm quasi coperto da brattee bruno dorato ripiegate",
+      "Aghi fino a 4 cm. Cono fino a 9 cm, violetto, con brattee appena sporgenti"
+    ],
+    "44": [
+      "Forte odore balsamico strofinando gli aghi. Rametti grigio cenere con corti peli grigi",
+      "Odore balsamico debole o assente. Semi con ali nere, anch’essi neri"
+    ]
+  },
+  "review": {
+    "Abies grandis": {
+      "source": "https://www.treesandshrubsonline.org/articles/abies/abies-grandis/",
+      "checked": "Aghi dei getti vegetativi a pettine, con base ritorta e due bande inferiori. Brattee incluse nel cono.",
+      "question": "Verificare il limite superiore della lunghezza tipica dei coni. La fonte indica 5–7 cm, eccezionalmente 12."
+    }
+  }
+}

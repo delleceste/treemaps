@@ -1837,19 +1837,30 @@ def test_italian_drafts_follow_source_fields_and_pair_direction():
         assert similar.mistakes(genus, translated) == []
         draft = italian.draft(similar.FILES, genus)
         assert translated["sources"] == original["sources"]
-        assert translated["note"] == draft["note"]
+        assert translated.get("note") == draft.get("note", original.get("note"))
         for name, fields in draft["species"].items():
             assert translated["species"][name] == original["species"][name] | fields
             assert translated["species"][name] != original["species"][name]
-        for step, choices in original["key"].items():
+        for step, choices in (original.get("key") or {}).items():
             for i, (part, text, dest) in enumerate(choices):
-                label = draft["key"][step][i] if step in draft["key"] else text
+                label = draft["key"][step][i] if step in draft.get("key", {}) else text
                 assert translated["key"][step][i] == [part, label, dest]
         for pair in draft["similar"]:
             a, b = pair["a"], pair["b"]
-            assert similar.pairs(a, "it")[b] == list(map(tuple, pair["differences"]))
-            assert similar.pairs(b, "it")[a] == [(k, y, x) for k, x, y in pair["differences"]]
-            assert similar.pairs(a)[b] != similar.pairs(a, "it")[b]
+            assert pair["differences"] == next(
+                source["differences"] for source in translated["similar"]
+                if (source["a"], source["b"]) == (a, b)
+            )
+            for name, other in ((a, b), (b, a)):
+                own = name.split()[0]
+                own_pair = next(
+                    (source for source in (similar.genus_file(own, "it") or {}).get("similar", [])
+                     if {source["a"], source["b"]} == {a, b}),
+                    pair,
+                )
+                expected = [(k, x, y) if name == own_pair["a"] else (k, y, x)
+                            for k, x, y in own_pair["differences"]]
+                assert similar.pairs(name, "it")[other] == expected
 
 
 def test_italian_draft_rejects_misaligned_content():
@@ -1871,3 +1882,41 @@ def test_oak_draft_online_and_offline(own):
         row = next(o for o in reply["others"] if o["name"] == names[1])
         assert (pair["differences"] == row["differences"]) == (lang == "it")
         assert reply["this"]["shape"].startswith("Semplice" if lang == "it" else "Simple")
+
+
+def test_italian_key_paths_to_translated_species():
+    from treemaps import italian
+
+    for path in (similar.FILES / "it").glob("*.json"):
+        draft = italian.draft(similar.FILES, path.stem)
+        key = similar.genus_file(path.stem).get("key")
+        if not key:
+            continue
+
+        def visit(step):
+            names = set()
+            for _, _, target in key[step]:
+                names.update(visit(target) if isinstance(target, str) else target)
+            if names.intersection(draft["species"]):
+                assert step in draft["key"], (path.stem, step)
+            return names
+
+        visit("1")
+
+
+def test_all_elm_and_lime_entries_have_italian_drafts():
+    from treemaps import italian
+
+    for genus in ("Ulmus", "Tilia"):
+        original = similar.genus_file(genus)
+        draft = italian.draft(similar.FILES, genus)
+        assert draft["species"].keys() == original["species"].keys()
+        assert draft["key"].keys() == original["key"].keys()
+        assert draft["review"].keys() == draft["species"].keys()
+        assert draft["note"] != original["note"]
+        for name in original["species"]:
+            english = similar.pairs(name)
+            translated = similar.pairs(name, "it")
+            assert translated.keys() == english.keys()
+            for other, differences in english.items():
+                assert translated[other] != differences, (name, other)

@@ -1,0 +1,32 @@
+{
+  "genus": "Betula",
+  "species": {},
+  "similar": [
+    {
+      "a": "Betula maximowicziana",
+      "b": "Tilia platyphyllos",
+      "differences": [
+        [
+          "shape",
+          "Largamente ovale, base a cuore quasi simmetrica",
+          "Da rotonda a cuoriforme, base spesso asimmetrica"
+        ],
+        [
+          "detail",
+          "Nervature laterali regolarmente distanziate lungo una nervatura centrale",
+          "Più nervature principali partono dal picciolo"
+        ],
+        [
+          "fruit",
+          "Amenti lunghi, sottili e penduli",
+          "Nucule tonde pendenti da una brattea cartacea chiara"
+        ],
+        [
+          "bark",
+          "Si stacca in sottili strisce orizzontali",
+          "Grigia, con creste sottili, non si sfalda"
+        ]
+      ]
+    }
+  ]
+}

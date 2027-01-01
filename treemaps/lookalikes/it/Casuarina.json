@@ -1,0 +1,22 @@
+{
+  "genus": "Casuarina",
+  "species": {},
+  "similar": [
+    {
+      "a": "Casuarina equisetifolia",
+      "b": "Pinus halepensis",
+      "differences": [
+        [
+          "shape",
+          "rametti verdi articolati ogni 5–13 mm, separabili alle articolazioni",
+          "veri aghi a coppie, senza articolazioni"
+        ],
+        [
+          "fruit",
+          "cono sotto 2,5 cm",
+          "cono di 5 cm o più"
+        ]
+      ]
+    }
+  ]
+}

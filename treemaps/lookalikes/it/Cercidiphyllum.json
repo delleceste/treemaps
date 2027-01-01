@@ -1,0 +1,32 @@
+{
+  "genus": "Cercidiphyllum",
+  "species": {},
+  "similar": [
+    {
+      "a": "Cercidiphyllum japonicum",
+      "b": "Tilia cordata",
+      "differences": [
+        [
+          "shape",
+          "Base simmetrica, punta smussata",
+          "Base spesso asimmetrica, punta corta e acuta"
+        ],
+        [
+          "edge",
+          "Denti bassi e arrotondati",
+          "Denti fini e acuti"
+        ],
+        [
+          "detail",
+          "Foglie opposte sui getti lunghi, senza ciuffi sotto",
+          "Foglie alterne, con ciuffi color ruggine agli angoli delle nervature sotto"
+        ],
+        [
+          "fruit",
+          "Piccoli baccelli ricurvi",
+          "Nucule tonde pendenti da una brattea cartacea"
+        ]
+      ]
+    }
+  ]
+}

@@ -8,6 +8,8 @@ with observations (GBIF) next to forest-inventory plots (EU-Forest) and a check 
 
 **Nearby** uses a fixed search radius and shows every tree species recorded around you, or around a point you tap, as a tag cloud or a list.
 
+Tap a **park icon** for trees to look for and an official visitor guide. The [park list](PARKS.md) explains the conifer and broadleaf icons.
+
 Each species has a **leaf icon**, beside its name and on the map, where more leaves appear as you zoom in.
 
 It covers Europe, country by country, and opens on Italy. It is a web service with a JSON API
@@ -145,8 +147,8 @@ possibilities open. Later questions can narrow one group at a time. Open **Possi
 so far, or tap an earlier answer to change it.
 
 The descriptions in [treemaps/lookalikes](treemaps/lookalikes) are in English. The [Italian drafts](treemaps/lookalikes/it)
-cover ten species across four genera, including the keys for beech, hornbeam and chestnut and part of
-the oak key. Missing translations fall back to English. Online and offline comparisons share the same drafts. See
+cover 160 species across twelve genera, including complete keys for pine, spruce, fir, larch, elm, lime, beech, hornbeam, chestnut and ash,
+plus selected paths for oak and maple. Missing translations fall back to English. Online and offline comparisons share the same drafts. See
 [docs/LOOKALIKES.md](docs/LOOKALIKES.md) for the format, sources and gaps. They were written with the aid of AI
 and no botanist has checked them yet.
 

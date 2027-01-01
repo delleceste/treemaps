@@ -1,0 +1,630 @@
+{
+  "genus": "Pinus",
+  "note": "Conta prima gli aghi in più fascetti: due, tre o cinque. Cerca poi coni maturi, sulla pianta e a terra. Pino uncinato, pino mugo e pino silvestre si ibridano facilmente. Senza coni i primi due sono indistinguibili. Il pino nero ha diverse forme regionali con aghi più lunghi, più corti o più morbidi.",
+  "species": {
+    "Pinus sylvestris": {
+      "shape": "Aghi a coppie di 3–7 cm (fino a 9 sui giovani alberi), larghi 1,5–2 mm, di solito ritorti",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto, a punta",
+      "stalk": "Guaina corta grigia di 5–8 mm, ridotta a 3–4 mm con l’età",
+      "detail": "Verde azzurro o verde grigiastro, a differenza degli altri pini comuni a due aghi",
+      "fruit": "Cono di 3–6 cm, appuntito, pendulo e rivolto indietro, beige grigiastro opaco. Squame da piatte a rialzate, con punta minima o assente. Cade poco dopo la dispersione dei semi",
+      "flower": "Coni maschili di 8–12 mm, gialli o rosa",
+      "bark": "Rosso arancio, sottile e desquamante sulla parte alta del tronco e sui rami, a spesse placche grigio brune in basso",
+      "other": "Rametti giovani verdi, poi beige grigiastro. Gemme bruno arancio più o meno resinose"
+    },
+    "Pinus pinaster": {
+      "shape": "Aghi a coppie, alcuni a tre, di 10–25 cm, molto spessi, circa 2 mm",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto, con punta rigida e pungente",
+      "stalk": "Guaina persistente di circa 2 cm",
+      "detail": "Gli aghi più spessi tra i pini europei, da verdi a verde giallastro, divaricati",
+      "fruit": "Cono di 9–18 cm (7–22), ovato allungato, simmetrico e lucido, da bruno chiaro a castano. Carena trasversale e umbone pungente. Spesso chiuso per anni",
+      "bark": "Molto spessa, profondamente solcata, a chiazze bruno rossastro, nerastre e beige",
+      "other": "Gemme grandi senza resina, con squame lunghe, libere, ripiegate all’indietro e frangiate di bianco"
+    },
+    "Pinus nigra": {
+      "shape": "Aghi a coppie di 8–16 cm (4–7 cm nella sottospecie dalmatica), spessi 1–2 mm, dritti o curvi, poco o per nulla ritorti",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto, a punta",
+      "stalk": "Guaina persistente di 10–12 mm",
+      "detail": "Da verde scuro a verde chiaro, mai azzurrognoli. Si piegano senza spezzarsi",
+      "fruit": "Cono di 5–10 cm, simmetrico, bruno chiaro, quasi sessile, con spina minima o assente. Cade intero poco dopo la dispersione dei semi",
+      "flower": "Coni maschili di 15–25 mm, gialli",
+      "bark": "Grigio scuro o chiaro, con solchi profondi tra creste e placche. Mai arancione in alto",
+      "other": "Rametti giovani verde giallastro, poi bruni. Gemme di solito con chiazze di resina bianco grigiastra"
+    },
+    "Pinus halepensis": {
+      "shape": "Aghi a coppie, raramente a tre, di 5–12 cm (fino a 15), sottili, 1 mm o meno, ritorti",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto, morbidi",
+      "stalk": "Guaina persistente ma fragile",
+      "detail": "Verde chiaro, morbidi, radi lungo i rametti. Chioma che lascia filtrare la luce",
+      "fruit": "Cono di 6–12 cm su peduncolo spesso e squamoso di circa 1 cm, pendulo o ripiegato, da bruno rossastro a bruno giallastro lucido. Squame piatte senza spine. Persiste per anni",
+      "bark": "Liscia grigio argento a lungo, poi bruno porpora, solcata e squamosa",
+      "other": "Rametti giovani sottili lisci grigio verdi. Gemme piccole di circa 8 mm"
+    },
+    "Pinus pinea": {
+      "shape": "Aghi a coppie di 10–18 cm (fino a 28), spessi circa 1,5 mm",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto",
+      "stalk": "Guaina persistente di 1–1,5 cm",
+      "detail": "Verde medio. Sugli alberi giovani misti ad aghi singoli corti verde azzurro di 1,5–4 cm",
+      "fruit": "Cono di 8–15 cm, largo, quasi tondo e lucido, con squame a cupola liscia. Semi di 15–20 mm, coperti di polvere nera e quasi senza ala",
+      "bark": "Spessa, profondamente solcata in placche da bruno rossastre ad arancio con margini nerastri",
+      "other": "Chioma cespugliosa e tondeggiante da giovane, poi ad ampio ombrello. Squame delle gemme ripiegate e frangiate di bianco"
+    },
+    "Pinus mugo": {
+      "shape": "Aghi a coppie di 2,3–7,5 cm, larghi 1–2 mm, da dritti a lievemente ritorti",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto",
+      "stalk": "Guaina grigia persistente di 15–18 mm",
+      "detail": "Da verde vivo a verde scuro, fitti. Restano sul rametto per 4–9 anni",
+      "fruit": "Cono di 2–5 cm, simmetrico, quasi sessile e bruno. Squame sottili e piatte con umbone centrale circondato da linea scura",
+      "flower": "Coni maschili di circa 10 mm, gialli o rossi",
+      "bark": "Sottile, da grigio bruna a nerastra, a piccole placche angolose. Mai arancione",
+      "other": "Arbusto di 1–3 m, raramente più alto, con diversi fusti ricurvi prostrati alla base. Gemme molto resinose"
+    },
+    "Pinus contorta": {
+      "shape": "Aghi a coppie, raramente a tre, di 3–8 cm, larghi 0,7–2 mm, molto ritorti",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto, con punta acuta o piuttosto ottusa",
+      "stalk": "Guaina corta persistente di 3–6 mm (fino a 10)",
+      "detail": "Verde scuro negli alberi costieri, verde giallastro in quelli dell’interno",
+      "fruit": "Cono di 2–6 cm, asimmetrico o quasi regolare, quasi sessile, bruno chiaro lucido. Ogni squama ha una spina fine e fragile. Spesso chiuso per anni",
+      "flower": "Coni maschili di 5–15 mm, rosso arancio poi gialli",
+      "bark": "Bruna, a piccole placche squamose, solcata negli alberi costieri",
+      "other": "Gemme bruno rossastro scuro, poco resinose. Spesso due o più verticilli di rametti laterali in un getto annuo"
+    },
+    "Pinus uncinata": {
+      "shape": "Aghi a coppie di 2,3–7,5 cm, larghi 1–2 mm, da dritti a lievemente ritorti come nel pino mugo",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto",
+      "stalk": "Guaina grigia persistente di 15–18 mm",
+      "detail": "Da verde vivo a verde scuro, fitti. Restano sul rametto per 4–9 anni",
+      "fruit": "Cono di 2,5–7 cm, molto asimmetrico, bruno scuro lucido, ripiegato. Sul lato esterno ha squame a piramide spessa e uncinata verso la base del cono",
+      "flower": "Coni maschili di circa 10 mm, gialli o rossi",
+      "bark": "Da grigio cenere brunastro a nerastra, a placche squamose angolose. Mai arancione",
+      "other": "Albero eretto di 12–20 m con unico tronco diritto. Gemme molto resinose"
+    },
+    "Pinus strobus": {
+      "shape": "Aghi a cinque di 6–14 cm, sottili, larghi 0,7–1 mm, diritti",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto, con punta morbida e acuta",
+      "stalk": "Guaina presto caduca",
+      "detail": "Da verde intenso a verde azzurro, morbidi, con linee chiare solo sulle facce interne",
+      "fruit": "Cono di 8–20 cm, stretto, spesso ricurvo, pendulo su peduncolo di 2–3 cm. Squame sottili quasi piatte senza spine. Semi con lunga ala",
+      "flower": "Coni maschili di 10–15 mm, gialli",
+      "bark": "Grigio bruna, in vecchiaia profondamente solcata in larghe creste squamose purpuree",
+      "other": "Rametti giovani con peli fini all’inizio e presto quasi glabri, senza colore biancastro. Gemme di 4–5 mm"
+    },
+    "Pinus radiata": {
+      "shape": "Aghi a tre di 9–15 cm (fino a 20), larghi 1,3–1,8 mm, diritti o poco ritorti",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto",
+      "stalk": "Guaina di 1,5–2 cm, persistente alla base",
+      "detail": "Da verde vivo a verde intenso, fitti",
+      "fruit": "Cono di 7–15 cm, molto asimmetrico, con squame esterne gonfie e tonde, spina minima o assente. Resta chiuso per molti anni sui rami",
+      "flower": "Coni maschili di 10–15 mm, bruno arancio",
+      "bark": "Bruno rossastra, poi grigia con solchi profondi tra lunghe creste squamose",
+      "other": "Vecchi coni chiusi in gruppi anche sui rami grossi. Una rara forma ha aghi a coppie"
+    },
+    "Pinus cembra": {
+      "shape": "Aghi a cinque di 5–9 cm (fino a 12), rigidi e diritti",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto",
+      "stalk": "Guaina presto caduca",
+      "detail": "Verde scuro fuori e biancastri dentro",
+      "fruit": "Cono di 4–8 cm, ovato ed eretto, lungo meno di 1,5 volte la larghezza, da purpureo a bruno. Non si apre. Semi grandi senza ali",
+      "flower": "Coni maschili purpurei",
+      "bark": "Grigio bruna, squamosa e solcata con l’età",
+      "other": "Rametti giovani con fitto feltro bruno arancio. Chioma giovane stretta e fitta. Ad alta quota su Alpi e Carpazi"
+    },
+    "Pinus canariensis": {
+      "shape": "Aghi a tre di 15–30 cm, sottili, di circa 1 mm",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto, morbidi",
+      "stalk": "Guaina persistente di circa 2 cm",
+      "detail": "Da verde vivo a verde giallastro, penduli se lunghi. Sul tronco e sui rami spesso spuntano ciuffi di corti aghi giovani verde azzurro",
+      "fruit": "Cono di 10–20 cm, simmetrico, castano lucido, leggermente ripiegato. Squame basse e arrotondate senza spine",
+      "bark": "Molto spessa, squamosa e solcata, a chiazze bruno rossastro e beige",
+      "other": "Gemme grandi senza resina, con squame libere, ripiegate e frangiate di bianco"
+    },
+    "Pinus sibirica": {
+      "shape": "Aghi a cinque di 6–11 cm (fino a 13), larghi 1,2–1,7 mm, dritti o appena curvi",
+      "stalk": "Guaina caduca di sottili squame bruno arancio",
+      "detail": "Verdi fuori con linee bianche sulle facce interne, in fitti ciuffi alle estremità dei rametti",
+      "fruit": "Cono di 5–12 cm, da ovato a conico, di solito lungo oltre 1,5 volte la larghezza, bruno scuro. Si apre appena. Semi di 10–14 mm, senza ali e a guscio sottile",
+      "flower": "Coni maschili rossastri",
+      "bark": "Liscia bruno chiaro, poi grigia, squamosa e profondamente solcata",
+      "other": "Rametti giovani con fitta peluria giallo pallido. Squame delle gemme lucide"
+    },
+    "Pinus wallichiana": {
+      "shape": "Aghi a cinque di 10–20 cm, sottili, spesso piegati vicino alla base",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto, molto morbidi",
+      "stalk": "Guaina caduca",
+      "detail": "Flessibili, in genere penduli, verdi fuori e con linee bianco azzurre dentro",
+      "fruit": "Cono di 15–30 cm, lungo e stretto, pendulo su peduncolo di 2–5 cm, bruno chiaro, molto resinoso. Squame ottuse senza spine. Semi alati",
+      "flower": "Coni maschili in gruppi fitti sui rami bassi",
+      "bark": "Liscia da giovane, poi grigio bruna con piccole placche fessurate",
+      "other": "Rametti giovani glabri con pruina bianco azzurra"
+    },
+    "Pinus peuce": {
+      "shape": "Aghi a cinque di 5–10 cm, sottili, di 0,7–0,8 mm, piuttosto rigidi e diritti",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto",
+      "stalk": "Guaina di 1–1,5 cm, cade il primo autunno",
+      "detail": "Rivolti in avanti lungo il rametto, verde lucido fuori e con linee bianche dentro",
+      "fruit": "Cono di 9–18 cm (da 5 al limite degli alberi), pendulo su peduncolo di 1 cm, bruno arancio. Squame sottili, tonde, rigonfie, senza spine. Semi alati",
+      "bark": "Liscia grigio argento, poi ruvida e infine a grossi riquadri bruni",
+      "other": "Rametti giovani verdi, del tutto glabri e senza pruina. Chioma stretta e fitta"
+    },
+    "Pinus brutia": {
+      "shape": "Aghi a coppie, raramente a tre, di 10–18 cm, spessi circa 1 mm, fino a 29 cm o di soli 5–9 cm in forme rare",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto",
+      "stalk": "Guaina persistente di 10–15 mm",
+      "detail": "Da verde vivo a verde giallastro o più scuro, un po’ più rigidi che nel pino d’Aleppo",
+      "fruit": "Cono di 5–11 cm su peduncolo molto breve e grosso, rivolto in avanti o eretto, bruno rossastro lucido. Squame larghe e basse senza spine",
+      "bark": "Inizialmente sottile, desquamante e rosso arancio, poi spessa e solcata a chiazze bruno rossastro e beige",
+      "other": "Squame delle gemme con lunghe punte libere, ripiegate e frangiate di bianco. Coni spesso in verticilli di 2–6"
+    },
+    "Pinus banksiana": {
+      "shape": "Aghi a coppie, corti di 2–4 cm (fino a 5), larghi 1–1,5 mm, ritorti e divaricati",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto, a punta acuta o piuttosto ottusa",
+      "stalk": "Guaina molto corta di 3–6 mm",
+      "detail": "Da verde giallastro a verde scuro, rigidi",
+      "fruit": "Cono di 3–5 cm, conico allungato, molto curvo, rivolto verso l’apice del ramo. Liscio e senza spine, resta chiuso per anni",
+      "flower": "Coni maschili di 10–15 mm, da gialli a bruno arancio",
+      "bark": "Da bruno arancio a bruno rossastro o bruno scuro, squamosa",
+      "other": "Gemme molto resinose. Rami senza ordine regolare"
+    },
+    "Pinus ponderosa": {
+      "shape": "Aghi a tre, alcuni a due, di 10–25 cm, spessi circa 1,5 mm, piuttosto rigidi",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto, a punta acuta",
+      "stalk": "Guaina oltre 1,5 cm da fresca, ridotta a un moncone scuro di 4–8 mm",
+      "detail": "Da verde giallastro a verde scuro, fitti, molto profumati",
+      "fruit": "Cono di 8–15 cm, simmetrico e lucido, con robuste spine sporgenti. Cadendo lascia alcune squame sul ramo",
+      "flower": "Coni maschili di 2–9 cm, da rosso scuro a purpurei",
+      "bark": "Scura e solcata, sugli alberi vecchi a placche molto larghe da giallastre a color cannella",
+      "other": "Gemme resinose. Rametti giovani senza pruina"
+    },
+    "Pinus heldreichii": {
+      "shape": "Aghi a coppie di 6–11 cm (talora solo 3–6), spessi circa 1,5 mm, rigidi",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto, con punta acuta o piuttosto ottusa",
+      "detail": "Verdi e fitti, disposti intorno al rametto in anelli simili a spazzole",
+      "fruit": "Cono di 7–9 cm, da giallastro a bruno chiaro, poco lucido. Squame sottili e deboli con punta brevissima o assente, talora ripiegata",
+      "flower": "Coni maschili giallo vivo in grappoli fitti",
+      "bark": "Chiara e liscia, poi grigio cenere a placche angolose",
+      "other": "Rametti giovani con pruina bianco grigiastra, chiari fino a 3 anni in certi alberi. Gemme brune senza resina. Balcani e Italia meridionale"
+    },
+    "Pinus taeda": {
+      "shape": "Aghi a tre, alcuni a due, di 12–18 cm (10–25), larghi 1–2 mm, dritti e poco ritorti",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto, a punta",
+      "stalk": "Guaina di 1,5–2,5 cm, persistente alla base",
+      "detail": "Da verde giallastro vivo a intenso, si piegano facilmente",
+      "fruit": "Cono di 6–12 cm, simmetrico, bruno giallastro opaco e quasi sessile. Ogni squama ha spina robusta acuta a tre facce. Cade dopo la dispersione dei semi",
+      "flower": "Coni maschili di 2–4 cm, gialli",
+      "bark": "Bruno rossastra, solcata in creste squamose o placche quadrate. Senza tasche di resina",
+      "other": "Gemme bruno rossastro chiaro poco resinose"
+    },
+    "Pinus rigida": {
+      "shape": "Aghi a tre, raramente fino a cinque, di 5–14 cm, larghi 1–1,5 mm, ritorti e rigidi",
+      "edge": "Finemente dentati, lievemente ruvidi al tatto, a punta",
+      "stalk": "Guaina persistente di 9–12 mm",
+      "detail": "Da verde intenso a verde giallastro. Spesso spuntano ciuffi direttamente dal tronco",
+      "fruit": "Cono di 3–9 cm, simmetrico, a base piatta da aperto, bruno chiaro. Una spina sottile e acuta su ogni squama. Spesso persiste a gruppi per anni",
+      "flower": "Coni maschili di circa 2 cm, gialli",
+      "bark": "Bruno rossastra, con profondi solchi e lunghe creste piatte e squamose",
+      "other": "Gemme resinose. Chioma irregolare"
+    },
+    "Pinus × rhaetica": {
+      "shape": "Aghi a coppie, intermedi tra quelli del pino silvestre e del pino montano",
+      "detail": "Verde grigiastro come il pino silvestre o verde fresco come il pino montano, a seconda dell’albero",
+      "fruit": "Squame del cono da piatte a moderatamente uncinate, intermedie tra quelle dei genitori",
+      "bark": "Da bruna a bruno scuro, priva delle sottilissime scaglie arancioni del pino silvestre",
+      "other": "Ibrido tra pino silvestre e pino montano. Si trova qua e là assieme ai genitori ed è molto variabile"
+    },
+    "Pinus koraiensis": {
+      "shape": "Aghi a cinque di 6–13 cm, larghi circa 1 mm, diritti",
+      "edge": "Finemente dentati",
+      "stalk": "Guaina caduca",
+      "detail": "Verde scuro fuori, verde biancastro dentro",
+      "fruit": "Cono di 9–14 cm, da ovato a conico, su corto peduncolo. Punte delle squame ripiegate. Non si apre. Semi di circa 15 mm, senza ali",
+      "bark": "Grigio bruna liscia, poi più scura, squamosa e desquamante",
+      "other": "Rametti giovani con fitta peluria da bruno rossastra a bruno giallastra"
+    },
+    "Pinus parviflora": {
+      "shape": "Aghi a cinque di 3–6 cm (2–8), sottili, larghi 0,8 mm, ritorti",
+      "edge": "Finemente dentati e appuntiti",
+      "stalk": "Guaina che cade nel secondo anno",
+      "detail": "Verde azzurro o verde scuro fuori, bianco vivo dentro. A ciuffi simili a spazzole in punta ai rametti",
+      "fruit": "Cono di 5–10 cm, ovato quasi sessile, con squame arrotondate all’apice. Numeroso, persiste per anni. Semi di 8–10 mm, con ala corta",
+      "flower": "Coni maschili di 5–6 mm, bruno rossastri, in gruppi di 20–30",
+      "bark": "Liscia e grigia a lungo, poi ruvida e desquamante",
+      "other": "Nei giardini albero di solito basso e con chioma espansa"
+    },
+    "Pinus × ascendens": {
+      "shape": "Aghi a coppie come nel pino uncinato e nel pino mugo",
+      "detail": "Da verde vivo a verde scuro, senza tonalità azzurre",
+      "fruit": "Cono asimmetrico, aperto verso l’esterno o curvato in basso. Squame basali esterne rilevate in umbone breve, ottuso e leggermente ripiegato",
+      "other": "Nome usato per gli ibridi tra P. mugo e P. uncinata, detti anche P. rotundata. Arbusto alto o piccolo albero spesso a più fusti"
+    },
+    "Pinus jeffreyi": {
+      "shape": "Aghi a tre di 12–25 cm, sottili, larghi 1,5–2 mm, poco ritorti",
+      "edge": "Finemente dentati, appuntiti",
+      "stalk": "Guaina di 1,5–2,5 cm, persistente alla base",
+      "detail": "Da verde grigiastro a verde azzurro chiaro, rigidi",
+      "fruit": "Cono di 14–30 cm, bruno chiaro, a molte squame, con spine sottili piegate verso l’interno e perciò poco pungenti",
+      "flower": "Coni maschili di 2–3,5 cm, da gialli a purpurei",
+      "bark": "Da bruno giallastro a cannella, a grosse placche. Spesso odora di vaniglia o limone",
+      "other": "Rametti giovani robusti con pruina biancastra. Gemme di 2–3 cm, senza resina"
+    },
+    "Pinus flexilis": {
+      "shape": "Aghi a cinque di 3–7 cm (fino a 9), larghi 1–1,5 mm, ricurvi verso l’alto",
+      "edge": "Lisci o con denti finissimi, appuntiti",
+      "stalk": "Guaina presto caduca",
+      "detail": "Verde scuro, con linee chiare su tutte le facce, più evidenti dentro",
+      "fruit": "Cono di 7–15 cm, bruno giallastro lucido, a peduncolo breve. Squame spesse con punta ottusa scura. Si apre e cade intero. Semi di 10–15 mm, senza ali",
+      "flower": "Coni maschili di circa 15 mm, rosso pallido o gialli",
+      "bark": "Grigio chiaro quasi liscia, poi bruno scuro a placche squamose",
+      "other": "Rametti tenaci e molto flessibili, dapprima a peli fini e presto glabri"
+    },
+    "Pinus bungeana": {
+      "shape": "Aghi a tre di 5–10 cm, piuttosto rigidi e appiattiti",
+      "edge": "Finemente dentati con punta acuta",
+      "stalk": "Guaina presto caduca",
+      "detail": "Da verde chiaro a verde scuro, radi. Odorano di trementina se strofinati",
+      "fruit": "Cono di 5–7 cm, da tondo a ovato, su peduncolo corto e robusto. Ogni squama ha spina triangolare ripiegata. Seme con ala corta e libera",
+      "bark": "Si stacca a chiazze come il platano lasciando un mosaico di colori. Bianco gesso sui vecchi tronchi",
+      "other": "Rami lunghi e sottili, portamento cespuglioso da giovane. Rametti giovani lisci e grigio verdi"
+    },
+    "Pinus densiflora": {
+      "shape": "Aghi a coppie di 8–12 cm, sottili, larghi 0,7–1,2 mm",
+      "edge": "Finemente dentati e appuntiti",
+      "stalk": "Guaina persistente",
+      "detail": "Verde vivo lievemente azzurro, morbidi, a ciuffi alle estremità dei rametti",
+      "fruit": "Cono di 3–7 cm, da beige opaco a bruno dorato, su peduncolo corto, in gruppi di 2–5. Squame piatte con spina piccola o assente. Spesso persistente",
+      "flower": "Coni maschili piccoli, giallo pallido",
+      "bark": "Rosso arancio, sottile e a scaglie o cartacea. A grandi placche sui vecchi tronchi",
+      "other": "Rametti giovani giallo arancio con pruina. Gemme castane. Si coltiva una forma a ombrello con più fusti"
+    },
+    "Pinus monticola": {
+      "shape": "Aghi a cinque di 4–10 cm, larghi 0,7–1 mm, diritti",
+      "edge": "A denti finissimi e appuntiti",
+      "stalk": "Guaina presto caduca",
+      "detail": "Verde azzurro, con linee chiare solo sulle facce interne",
+      "fruit": "Cono di 10–25 cm, stretto, assottigliato e spesso curvo, pendulo su peduncolo fino a 2 cm, bruno giallastro, resinoso. Squame sottili. Semi alati",
+      "flower": "Coni maschili di 10–15 mm, gialli",
+      "bark": "Grigia sottile liscia, poi fessurata in piccole placche da quadrate a esagonali",
+      "other": "Rametti giovani con peluria ruggine. Chioma stretta e fitta"
+    },
+    "Pinus aristata": {
+      "shape": "Aghi a cinque, corti di 2–4 cm, larghi 0,8–1 mm, curvi e addossati",
+      "edge": "Lisci o con pochi denti distanziati, a punta acuta",
+      "stalk": "Squame della guaina ripiegate e poi caduche",
+      "detail": "Verde intenso con puntini bianchi di resina. Persistono 10–17 anni e il ramo sembra uno scovolino",
+      "fruit": "Cono di 4–11 cm, a squame spesse con setola sottile e fragile lunga 4–10 mm. Semi alati",
+      "flower": "Coni maschili di circa 1 cm, da azzurrognoli a rossi",
+      "bark": "Da grigia a bruno rossastra con fessure poco profonde e lunghe creste piatte",
+      "other": "Alberello cespuglioso a crescita lenta"
+    },
+    "Pinus armandii": {
+      "shape": "Aghi a cinque di 8–15 cm, sottili, larghi 1–1,5 mm",
+      "edge": "Finemente dentati",
+      "stalk": "Guaina presto caduca",
+      "detail": "Verde vivo senza linee chiare sulla faccia esterna",
+      "fruit": "Cono di 8–20 cm su peduncolo robusto di 2–3 cm, da cilindrico rigonfio a conico, bruno giallastro. Squame spesse e rigide. Semi di 10–15 mm, senza ali",
+      "flower": "Coni maschili di 1,5–2,5 cm, bianco verdastro con punta rossa",
+      "bark": "Liscia grigio brunastra, poi fessurata in placche",
+      "other": "Rametti giovani glabri. Rami espansi orizzontali"
+    },
+    "Pinus luchuensis": {
+      "shape": "Aghi a coppie di 8–15 cm",
+      "detail": "Verde scuro",
+      "fruit": "Cono di 4–5 cm, ovato, con squame appuntite. Semi alati",
+      "bark": "Bruno grigiastra profondamente solcata, con creste piatte suddivise in placche desquamanti",
+      "other": "Originario delle isole Ryukyu in Giappone. Piantato solo in zone miti"
+    },
+    "Pinus pungens": {
+      "shape": "Aghi a coppie, talora a tre, di 3–8 cm, sottili, larghi 1,4–2,1 mm, ritorti",
+      "edge": "Denti ruvidi e punta acuta",
+      "stalk": "Guaina di 5–10 mm, persistente alla base",
+      "detail": "Verde scuro o verde giallastro, molto rigidi",
+      "fruit": "Cono di 5–10 cm, largo, pesante, bruno chiaro. Ogni squama porta un robusto uncino curvo e acuto. Persiste in verticilli per anni",
+      "flower": "Coni maschili di circa 15 mm, gialli secondo una fonte, rossi secondo un’altra",
+      "bark": "Da bruno rossastro a bruno scuro, a placche squamose",
+      "other": "Piccolo albero irregolare a cima piatta. Gemme resinose"
+    },
+    "Pinus thunbergii": {
+      "shape": "Aghi a coppie di 6–12 cm, larghi 0,7–1,2 mm, spesso ritorti",
+      "edge": "Finemente dentati, ruvidi, con punta acuta",
+      "stalk": "Guaina persistente",
+      "detail": "Da verde scuro a verde vivo, rigidi",
+      "fruit": "Cono di 4–7 cm, su corto peduncolo, da grigio bruno a color nocciola. Squame piatte con piccolissima spina. Talvolta molto numerosi",
+      "bark": "Grigio scuro o nerastro, con solchi longitudinali e placche irregolari",
+      "other": "Gemme invernali biancastre di 1,5–2 cm a squame frangiate. Getti giovani con peluria bianca. Tronco spesso storto o biforcuto"
+    },
+    "Pinus sabiniana": {
+      "shape": "Aghi a tre di 15–32 cm, larghi circa 1,5 mm, poco ritorti",
+      "edge": "Finemente dentati e appuntiti",
+      "stalk": "Guaina fino a 2,4 cm, persistente alla base",
+      "detail": "Verde azzurro opaco o pallido, radi e penduli",
+      "fruit": "Cono di 15–25 cm, massiccio, bruno, su peduncolo fino a 5 cm. Squame con uncini ascendenti fino a 2 cm. Semi di circa 2 cm, con ala corta",
+      "flower": "Coni maschili di 10–15 mm, gialli",
+      "bark": "Da bruno scuro a nerastra, profondamente solcata e arancio nelle fessure",
+      "other": "Chioma rada e trasparente, tronco spesso biforcuto. Rametti giovani pruinosi"
+    },
+    "Pinus coulteri": {
+      "shape": "Aghi a tre di 15–30 cm, spessi circa 2 mm, ritorti",
+      "edge": "Finemente dentati con punta acuta",
+      "stalk": "Guaina lunga di 2–4 cm, persistente alla base",
+      "detail": "Da verde grigiastro a verde scuro, rigidi, in un ciuffo eretto e non pendulo",
+      "fruit": "Cono di 20–35 cm, il più pesante di tutti, bruno giallastro. Squame con robusti uncini ascendenti di 2,5–3 cm. Semi di 15–22 mm con ala ben sviluppata",
+      "flower": "Coni maschili fino a 2,5 cm, purpurei, poi bruno arancio",
+      "bark": "Da grigio bruno scuro a nerastra, con solchi profondi e creste tonde",
+      "other": "Rametti giovani robusti e pruinosi. Gemme grandi resinose"
+    },
+    "Pinus muricata": {
+      "shape": "Aghi a coppie di 8–15 cm, larghi 1,2–2 mm, poco ritorti e rigidi",
+      "edge": "Dentati con breve punta",
+      "stalk": "Guaina persistente fino a 1,5 cm",
+      "detail": "Verde giallastro scuro, o verde azzurro nelle forme settentrionali",
+      "fruit": "Cono di 4–9 cm, asimmetrico, castano lucido, in verticilli di 1–5. Squame esterne rigonfie con robusti uncini ricurvi. Resta chiuso per decenni",
+      "flower": "Coni maschili di 15–20 mm, da rosa a rossastri",
+      "bark": "Bruno chiaro e liscia, poi ruvida con lunghi solchi profondi",
+      "other": "I vecchi coni possono essere in parte inglobati dal ramo in crescita"
+    },
+    "Pinus resinosa": {
+      "shape": "Aghi a coppie di 9–17 cm, diritti o poco ritorti",
+      "edge": "Finemente dentati con breve punta",
+      "stalk": "Guaina di 1–2,5 cm, persistente alla base",
+      "detail": "Verde giallastro intenso, fragili, si spezzano di netto se piegati",
+      "fruit": "Cono di 3,5–6 cm, simmetrico quasi sessile, bruno rossastro chiaro. Senza spine. Cadendo lascia le squame basali sul ramo",
+      "flower": "Coni maschili di circa 15 mm, porpora scuro",
+      "bark": "Bruno rossastro chiaro, con fessure tra placche piatte squamose",
+      "other": "Rametti giovani da bruno arancio a bruno rossastro. Gemme resinose bruno rossastro"
+    },
+    "Pinus ayacahuite": {
+      "shape": "Aghi a cinque di 10–18 cm, sottili, larghi 0,7–1 mm",
+      "edge": "Denti minuscoli e distanziati",
+      "stalk": "Guaina di 1,5–2,5 cm, presto caduca",
+      "detail": "Verde vivo fuori, bianco azzurro dentro. Si piegano facilmente senza pendere",
+      "fruit": "Cono di 15–40 cm, allungato, assottigliato, pendulo e resinoso. Squame lunghe e sottili con apici ripiegati. Semi di 8–10 mm, alati",
+      "flower": "Coni maschili di 7–10 mm, gialli",
+      "bark": "Liscia grigio cenere, poi ruvida a piccole placche",
+      "other": "Rametti giovani grigio chiaro con aghi riuniti alle estremità"
+    },
+    "Pinus albicaulis": {
+      "shape": "Aghi a cinque di 3–7 cm, larghi 1–1,5 mm, rigidi e perlopiù curvi",
+      "edge": "Lisci o con denti finissimi verso la punta, appuntiti",
+      "stalk": "Guaina di circa 1 cm, presto caduca",
+      "detail": "Verde giallastro, biancastri dentro, con linee chiare anche fuori",
+      "fruit": "Cono di 4–8 cm, da ovato a tondo, porpora opaco. Non si apre e si disgrega sulla pianta. Semi di 7–11 mm, senza ali",
+      "flower": "Coni maschili scarlatti di 10–15 mm",
+      "bark": "Grigio chiaro, a placche sottili con l’età",
+      "other": "Spesso più fusti con chioma tondeggiante"
+    },
+    "Pinus cembroides": {
+      "shape": "Aghi a tre o a due, raramente a quattro, di 2–6 cm, sottili, larghi 0,6–1 mm, ricurvi",
+      "edge": "Lisci, senza ruvidità al tatto",
+      "stalk": "Guaina che si fende e si ripiega a rosetta alla base",
+      "detail": "Da verde opaco a verde azzurro, bianchi all’interno in alcuni alberi",
+      "fruit": "Cono di 3–5 cm, quasi tondo, con sole 15–25 squame fertili, senza vere spine. Semi di 10–17 mm, privi di ali e con guscio durissimo",
+      "bark": "Da bruno rossastro a grigio nerastro, squamosa, arancio nelle fessure",
+      "other": "Alberello a chioma arrotondata"
+    },
+    "Pinus montezumae": {
+      "shape": "Aghi a cinque, da quattro a sei, di 15–30 cm, da robusti ed eretti a sottili e penduli",
+      "edge": "Finemente dentati",
+      "stalk": "Guaina persistente per anni, bruna, di circa 1,5 cm",
+      "detail": "A ciuffi rigidi come scovolini o penduli, con linee chiare su tutte le facce",
+      "fruit": "Cono di 12–15 cm, poco curvo, bruno chiaro, in gruppi di 2–3. Squame spesse e dure con piccola spina di solito caduca. Semi alati",
+      "bark": "Bruno rossastra, poi grigio bruna scura, con profonde fessure tra placche squamose",
+      "other": "Rametti molto grossi, ruvidi e bruno rossastri"
+    },
+    "Pinus × schwerinii": {
+      "shape": "Aghi a cinque di 8–13 cm, sottili",
+      "detail": "Da verde vivo a verde azzurro, penduli, riuniti all’estremità dei rametti",
+      "fruit": "Cono di 8–20 cm su peduncolo di 2–4 cm, pendulo. Squame rigonfie, ben aperte a maturità. Semi alati",
+      "bark": "Liscia e grigio chiaro a lungo",
+      "other": "Ibrido ornamentale tra pino dell’Himalaya e pino strobo. Rametti giovani pruinosi con peli molto corti e radi"
+    },
+    "Pinus tabuliformis": {
+      "shape": "Aghi a coppie, alcuni a tre, di 6–15 cm, spessi 1–1,5 mm, spesso poco ritorti",
+      "edge": "Appuntiti",
+      "stalk": "Guaina persistente di 10–15 mm",
+      "detail": "Verde scuro, rigidi",
+      "fruit": "Cono di 4–9 cm, ovato, da bruno giallastro a bruno scuro. Squame rialzate con spina ricurva acuta. Persiste per alcuni anni",
+      "flower": "Coni maschili di circa 2 cm, gialli",
+      "bark": "Grigio scuro o brunastro, solcata a grosse placche. Rossastra sui rami di certi alberi",
+      "other": "Chioma piatta con l’età. Gemme bruno chiaro quasi senza resina"
+    }
+  },
+  "similar": [],
+  "key": {
+    "1": [
+      "Aghi in fascetti di cinque",
+      "Aghi in fascetti di due o tre"
+    ],
+    "2": [
+      "Guaina cartacea persistente per anni alla base del fascetto. Aghi di 15–30 cm",
+      "Guaina alla base del fascetto presto caduca o ripiegata indietro. Aghi di 2–20 cm"
+    ],
+    "3": [
+      "Aghi di 2–4 cm con puntini bianchi di resina, fitti come uno scovolino lungo il ramo",
+      "Aghi senza puntini bianchi di resina"
+    ],
+    "4": [
+      "Aghi perlopiù più lunghi di 10 cm",
+      "Aghi perlopiù più corti di 10 cm"
+    ],
+    "5": [
+      "Aghi flosci perlopiù penduli. Rametti giovani con pruina biancastra",
+      "Aghi divaricati, appena o per nulla penduli. Rametti giovani senza pruina"
+    ],
+    "6": [
+      "Aghi perlopiù di 13–20 cm. Coni di 15–30 cm",
+      "Aghi perlopiù di 8–13 cm. Coni di 8–20 cm"
+    ],
+    "7": [
+      "Rametti giovani con fitta peluria da bruno rossastro a bruno giallastro",
+      "Rametti giovani glabri o con peluria rada"
+    ],
+    "8": [
+      "Coni di 15–40 cm con squame sottili e lunghe ripiegate all’apice. Semi alati",
+      "Coni di 8–20 cm a squame spesse e rigide. Semi grandi senza ala"
+    ],
+    "9": [
+      "Rametti giovani con fitta peluria feltrosa da bruno arancio a giallastra",
+      "Rametti giovani glabri o con cortissimi peli fini"
+    ],
+    "10": [
+      "Coni di 9–14 cm, con apici delle squame chiaramente ripiegati",
+      "Apici delle squame appena o per nulla ripiegati. Coni di 4–12 cm"
+    ],
+    "11": [
+      "Aghi di 5–9 cm. Coni corti e larghi, di lunghezza inferiore a una volta e mezza la larghezza",
+      "Aghi di 6–13 cm. Coni di lunghezza superiore a una volta e mezza la larghezza"
+    ],
+    "12": [
+      "Aghi perlopiù di 3–6 cm, ritorti o curvi. Coni ovoidali con squame spesse",
+      "Aghi perlopiù di 5–10 cm, dritti. Coni lunghi e stretti con squame sottili"
+    ],
+    "13": [
+      "Aghi ritorti in ciuffi a pennello, bianco brillante all’interno e senza linee chiare all’esterno",
+      "Aghi incurvati verso l’alto, con linee chiare anche all’esterno"
+    ],
+    "14": [
+      "Coni di 7–15 cm, bruno giallastro, si aprono e cadono interi",
+      "Coni di 4–8 cm, porpora, non si aprono e si disgregano sulla pianta"
+    ],
+    "15": [
+      "Aghi piuttosto rigidi, rivolti in avanti lungo il rametto. Rametti giovani verdi e glabri",
+      "Aghi divaricati in ciuffi radi. Rametti giovani con peli fini, almeno all’inizio"
+    ],
+    "16": [
+      "Corteccia matura con solchi lunghi e profondi tra creste larghe. Peluria dei rametti presto caduca",
+      "Corteccia matura fessurata in piccole placche da quadrangolari a esagonali. Peluria ruggine persistente sui rametti giovani"
+    ],
+    "20": [
+      "Aghi perlopiù a tre",
+      "Aghi perlopiù a due"
+    ],
+    "21": [
+      "Guaina alla base del fascetto caduca oppure fessurata e ripiegata a rosetta",
+      "Guaina chiusa e persistente intorno alla base del fascetto, almeno nel tratto inferiore"
+    ],
+    "22": [
+      "Aghi finemente dentati, ruvidi al tatto, di 5–10 cm. Corteccia desquamante a chiazze come nei platani",
+      "Aghi a margine liscio di 2–6 cm. Corteccia non desquamante a chiazze"
+    ],
+    "23": [
+      "Aghi perlopiù più corti di 15 cm",
+      "Aghi perlopiù più lunghi di 15 cm"
+    ],
+    "24": [
+      "Aghi rigidi e ritorti, spesso in ciuffi anche direttamente dal tronco. Guaina di circa 1 cm",
+      "Aghi dritti o appena ritorti, senza ciuffi sul tronco. Guaina di 1,5–2,5 cm"
+    ],
+    "25": [
+      "Coni asimmetrici, squame esterne rigonfie e lisce. Restano chiusi sui rami per molti anni",
+      "Coni simmetrici, con robusta spina acuta su ogni squama, presto caduchi"
+    ],
+    "26": [
+      "Aghi verde grigiastro o azzurro. Rametti giovani con pruina biancastra",
+      "Aghi da verde puro a verde giallastro. Rametti giovani senza pruina evidente"
+    ],
+    "27": [
+      "Aghi radi e penduli. Chioma tanto rada da lasciar vedere attraverso",
+      "Aghi rigidi, non penduli"
+    ],
+    "28": [
+      "Coni con aculei corti e sottili curvati verso l’interno. Guaina degli aghi di 1,5–2,5 cm",
+      "Coni molto pesanti con spine ricurve di 2,5–3 cm. Guaina degli aghi di 2–4 cm"
+    ],
+    "29": [
+      "Aghi morbidi e sottili, circa 1 mm, i più lunghi penduli. Spesso corti ciuffi verde azzurro sul tronco",
+      "Aghi larghi fino a 2 mm, consistenti e non penduli. Nessun ciuffo verde azzurro sul tronco"
+    ],
+    "30": [
+      "Coni lucidi con robusti aculei. Alcune squame restano sul ramo quando cadono",
+      "Coni bruno giallastro opaco con una robusta spina a tre facce su ogni squama"
+    ],
+    "32": [
+      "Aghi perlopiù più corti di 8 cm",
+      "Aghi perlopiù più lunghi di 8 cm"
+    ],
+    "33": [
+      "Aghi sottili, di circa 1 mm o meno, facilmente flessibili",
+      "Aghi più spessi, di 1,2 mm o più, rigidi o consistenti"
+    ],
+    "34": [
+      "Coni di 5–12 cm con squame spesse, dure, lucide e senza aculeo. Persistono per anni",
+      "Coni di 3–7 cm, opachi, di solito con un piccolo aculeo sulle squame"
+    ],
+    "35": [
+      "Coni su un grosso peduncolo di circa 1 cm, penduli o rivolti indietro. Aghi di 5–12 cm",
+      "Coni quasi sessili, rivolti in avanti o eretti. Aghi perlopiù di 10–18 cm"
+    ],
+    "36": [
+      "Corteccia rosso arancio, sottile e desquamante soprattutto nella parte alta del tronco",
+      "Corteccia grigia o grigio bruna, profondamente solcata"
+    ],
+    "38": [
+      "Aghi molto grossi, spessi circa 2 mm, perlopiù di 12–25 cm. Guaina di circa 2 cm",
+      "Aghi spessi 1,2–1,8 mm, perlopiù di 8–18 cm. Guaina di solito più corta di 2 cm"
+    ],
+    "39": [
+      "Aghi fragili, si spezzano di netto se piegati",
+      "Aghi flessibili che non si spezzano di netto"
+    ],
+    "40": [
+      "Coni quasi sferici di 8–15 cm, con squame lisce bombate. Semi di 15–20 mm in polvere nera. Chioma a ombrello",
+      "Coni più lunghi che larghi, fino a 10 cm. Semi piccoli con ala lunga"
+    ],
+    "41": [
+      "Coni asimmetrici con robusti uncini, rimangono chiusi in verticilli sui rami per decenni",
+      "Coni simmetrici o quasi, aperti a maturità, senza robusti uncini"
+    ],
+    "42": [
+      "Rametti giovani con pruina grigio biancastra, chiari a lungo. Aghi in verticilli fitti a pennello",
+      "Rametti giovani verdi, giallastri o bruni, senza pruina grigio biancastra"
+    ],
+    "43": [
+      "Gemme invernali vistosamente bianche o biancastre su tutta la superficie",
+      "Gemme invernali brune o con resina grigiastra"
+    ],
+    "44": [
+      "Coni con aculeo minuscolo o assente, cadono presto dopo la dispersione dei semi",
+      "Coni con evidente punta acuminata su ogni squama"
+    ],
+    "50": [
+      "Guaina alla base del fascetto fessurata e ripiegata a rosetta. Aghi a margine liscio",
+      "Guaina persistente e chiusa alla base degli aghi. Margini degli aghi finemente ruvidi"
+    ],
+    "51": [
+      "Aghi verde evidentemente azzurro o grigiastro, di solito ritorti",
+      "Aghi verde scuro, vivo o giallastro, senza tonalità azzurre"
+    ],
+    "52": [
+      "Tronco in alto e rami rosso arancio, desquamanti in lamine cartacee",
+      "Tronco in alto da bruno a bruno scuro, senza sottili squame arancioni"
+    ],
+    "53": [
+      "Rametti giovani grigio chiaro o verde grigiastro dal primo anno",
+      "Rametti giovani verdi, arancioni o bruni"
+    ],
+    "54": [
+      "Aghi sottili, di 1 mm o meno, morbidi e radi. Chioma rada",
+      "Aghi spessi circa 1,5 mm, rigidi, in fitti verticilli a pennello"
+    ],
+    "55": [
+      "Aghi chiaramente ritorti. Guaina di massimo 1 cm",
+      "Aghi dritti o appena ritorti. Guaina di circa 1,5 cm"
+    ],
+    "56": [
+      "Aghi a dentatura ruvida, molto rigidi, larghi 1,4–2,1 mm. Coni con robusto uncino su ogni squama",
+      "Aghi finemente dentati. Coni lisci o con aculei sottili e fragili"
+    ],
+    "57": [
+      "Aghi di 2–4 cm molto divaricati. Coni curvi e lisci, rivolti verso l’apice del ramo",
+      "Aghi perlopiù di 3–8 cm. Coni non rivolti verso l’apice del ramo, con aculeo sottile su ogni squama"
+    ],
+    "58": [
+      "Coni simmetrici con squame piatte tutt’intorno. Arbusto basso a più fusti",
+      "Coni asimmetrici o con squame esterne rilevate. Albero o arbusto alto"
+    ],
+    "59": [
+      "Squame esterne con alte sporgenze piramidali uncinate verso la base del cono. Tronco unico e dritto",
+      "Squame esterne appena rilevate, corte e ottuse. Spesso a più fusti"
+    ]
+  },
+  "review": {}
+}

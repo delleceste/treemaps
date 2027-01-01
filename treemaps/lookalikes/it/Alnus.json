@@ -1,0 +1,27 @@
+{
+  "genus": "Alnus",
+  "species": {},
+  "similar": [
+    {
+      "a": "Alnus cordata",
+      "b": "Tilia cordata",
+      "differences": [
+        [
+          "shape",
+          "Base simmetrica",
+          "Base spesso asimmetrica"
+        ],
+        [
+          "detail",
+          "Una nervatura centrale con nervature laterali",
+          "Più nervature principali partono dal picciolo. Ciuffi color ruggine sotto"
+        ],
+        [
+          "fruit",
+          "Coni legnosi",
+          "Nucule tonde pendenti da una brattea chiara simile a un’ala"
+        ]
+      ]
+    }
+  ]
+}

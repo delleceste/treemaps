@@ -1,3 +1,4 @@
+import { bindParks } from './parks.js';
 import { bindWalk } from './walk.js';
 import { visualKey, matchTraits, visualStyles } from './visual-key.js';
 import { bindSheet, bindFollow } from './mobile.js';
@@ -89,6 +90,7 @@ const map = new maplibregl.Map({
   dragRotate: false, pitchWithRotate: false, touchPitch: false,
 });
 map.touchZoomRotate.disableRotation();
+bindParks({ map, Marker: maplibregl.Marker, Popup: maplibregl.Popup, el, lang });
 {
   const menu = el('details', { id: 'map-menu' });
   const trigger = el('summary', { textContent: '⋮', ariaLabel: lang === 'it' ? 'Menu della mappa' : 'Map menu' });

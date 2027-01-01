@@ -1,0 +1,32 @@
+{
+  "genus": "Metasequoia",
+  "species": {},
+  "similar": [
+    {
+      "a": "Metasequoia glyptostroboides",
+      "b": "Larix decidua",
+      "differences": [
+        [
+          "shape",
+          "aghi su due file complanari su rametti laterali morbidi",
+          "ciuffi di molti aghi su brevi speroni legnosi"
+        ],
+        [
+          "fruit",
+          "tondo, a peduncolo lungo",
+          "ovato, eretto, persistente sul rametto per anni"
+        ],
+        [
+          "bark",
+          "bruno rossastra a strisce",
+          "da grigia a bruno rossastra a grosse squame"
+        ],
+        [
+          "twig",
+          "rametti invernali spogli lisci, con gemme a coppie opposte",
+          "rametti invernali spogli con file di corti speroni"
+        ]
+      ]
+    }
+  ]
+}

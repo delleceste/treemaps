@@ -1,0 +1,73 @@
+{
+  "genus": "Corylus",
+  "species": {},
+  "similar": [
+    {
+      "a": "Corylus avellana",
+      "b": "Ulmus glabra",
+      "differences": [
+        [
+          "shape",
+          "Quasi rotonda, una punta corta, base simmetrica",
+          "Più lunga, spesso con tre punte, base molto asimmetrica"
+        ],
+        [
+          "stalk",
+          "0,6–1,2 cm, ben visibile, con peli appiccicosi",
+          "2–7 mm, per lo più nascosto dal lobo arrotondato della base"
+        ],
+        [
+          "detail",
+          "Morbida e pelosa",
+          "Ruvida come carta vetrata sopra"
+        ],
+        [
+          "fruit",
+          "Nocciole in un involucro fogliaceo",
+          "Samare piatte e cartacee di 1,5–2,5 cm in primavera"
+        ],
+        [
+          "flower",
+          "Lunghi amenti gialli in inverno",
+          "Piccoli ciuffi rossastri a inizio primavera"
+        ],
+        [
+          "bark",
+          "Sottile, lucida, bruno chiaro",
+          "Grigia, prima liscia poi con creste"
+        ]
+      ]
+    },
+    {
+      "a": "Corylus avellana",
+      "b": "Tilia platyphyllos",
+      "differences": [
+        [
+          "shape",
+          "Base simmetrica o quasi, incavo stretto",
+          "Base a cuore, leggermente asimmetrica"
+        ],
+        [
+          "edge",
+          "Denti doppi grossi e disuguali",
+          "Denti fini, regolari e semplici"
+        ],
+        [
+          "stalk",
+          "0,6–1,2 cm",
+          "2–5 cm"
+        ],
+        [
+          "fruit",
+          "Nocciole in un involucro fogliaceo",
+          "Piccole nucule tonde pendenti da una lunga brattea cartacea"
+        ],
+        [
+          "habit",
+          "Arbusto con molti fusti",
+          "Grande albero"
+        ]
+      ]
+    }
+  ]
+}

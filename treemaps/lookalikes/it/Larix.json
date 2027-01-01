@@ -1,0 +1,413 @@
+{
+  "genus": "Larix",
+  "note": "Per distinguere i larici osserva il margine delle squame di più coni maturi, che restano sui rametti per anni. Nelle piantagioni Larix decidua, Larix kaempferi e il loro ibrido si incrociano ripetutamente. Alcuni esemplari sono difficili da classificare. Per molti autori Larix marschlinsii e Larix eurolepis indicano lo stesso ibrido.",
+  "species": {
+    "Larix decidua": {
+      "shape": "Aghi morbidi, piatti e stretti, a ciuffi di 30–40, caduchi in autunno, lunghi 2–4 cm",
+      "edge": "Punta smussata o appena acuta",
+      "stalk": "Senza picciolo. A ciuffi su corti speroni legnosi, singoli lungo i nuovi getti",
+      "detail": "Verde chiaro vivo, senza bande bianche evidenti sotto. Gialli in autunno",
+      "fruit": "Cono eretto di 2–4 cm, ovato, più lungo che largo. 40–60 squame diritte o incurvate all’interno, mai ripiegate all’indietro. A volte si vedono le punte delle brattee",
+      "flower": "Giovani coni femminili da rosso vivo a porpora, raramente bianchi, a inizio primavera",
+      "bark": "Dapprima grigiastra e liscia, poi bruna, spessa e profondamente fessurata",
+      "other": "Getti nuovi giallo paglierino, senza peli né patina cerosa"
+    },
+    "Larix kaempferi": {
+      "shape": "Aghi morbidi, piatti, piuttosto larghi, a ciuffi di 20–40 o più, caduchi in autunno, lunghi 1,5–3,5 cm",
+      "edge": "Punta di solito smussata",
+      "stalk": "Senza picciolo. A ciuffi su corti speroni legnosi, singoli lungo i nuovi getti",
+      "detail": "Da verde azzurro a grigio-verde, con due bande biancastre evidenti sotto. Gialli in autunno",
+      "fruit": "Cono eretto di 1,5–3,5 cm, quasi largo quanto lungo. I margini delle squame si ripiegano molto all’indietro, dando al cono l’aspetto di una rosellina",
+      "flower": "Giovani coni femminili verdastri con margini rosa e brattee ripiegate all’indietro",
+      "bark": "Rossastra da giovane, poi bruna. Si stacca in strisce strette lasciando cicatrici rosse",
+      "other": "Getti nuovi bruno-rossastri con patina cerosa, con o senza peli"
+    },
+    "Larix × marschlinsii": {
+      "shape": "Aghi morbidi e piatti a ciuffi, caduchi in autunno, lunghi 2,5–3,5 cm o poco più, più larghi che in Larix decidua",
+      "edge": "Punta acuta o smussata",
+      "stalk": "Senza picciolo. A ciuffi su corti speroni legnosi, singoli lungo i nuovi getti",
+      "detail": "Da verdi a verde azzurro, con lieve patina cerosa e due bande grigiastre sotto",
+      "fruit": "Cono eretto di 2,5–4 cm, più lungo che largo. Margini delle squame rivolti all’esterno, meno che in Larix kaempferi",
+      "flower": "Giovani coni femminili rosa, con brattee ripiegate all’indietro",
+      "bark": "Grigia e squamosa da giovane, poi solcata",
+      "other": "Ibrido molto piantato di Larix decidua × kaempferi. Per molti autori Larix eurolepis è lo stesso albero. Getti giallastri con lieve patina cerosa"
+    },
+    "Larix sibirica": {
+      "shape": "Aghi morbidi, piatti e sottilissimi a ciuffi, caduchi in autunno, lunghi 2–5 cm",
+      "edge": "Punta acuta",
+      "stalk": "Senza picciolo. A ciuffi su corti speroni legnosi, singoli lungo i nuovi getti",
+      "detail": "Verde chiaro, senza bande bianche evidenti. Si aprono circa dieci giorni prima di Larix decidua",
+      "fruit": "Cono eretto ovato di 2–5 cm. Circa 30 squame larghe quanto lunghe, vellutate fuori e appena incurvate all’interno. Brattee nascoste",
+      "flower": "Giovani coni femminili di solito verdi, talvolta biancastri o brunastri",
+      "bark": "Come in Larix decidua",
+      "other": "Getti nuovi grigio-giallastri, di solito pelosi"
+    },
+    "Larix gmelinii": {
+      "shape": "Aghi morbidi e piatti a ciuffi, caduchi in autunno, lunghi 2–3 cm",
+      "edge": "Estremità smussata o con breve punta ottusa",
+      "stalk": "Senza picciolo. A ciuffi su corti speroni legnosi, singoli lungo i nuovi getti",
+      "detail": "Verde vivo senza bande bianche evidenti",
+      "fruit": "Cono eretto ovato di 1–2,5 cm, si apre molto. Circa 20 squame sottili senza peli, tronche o incavate in punta",
+      "flower": "Giovani coni femminili rosa pallido o verdi",
+      "bark": "Liscia e bruno-rossastra da giovane, poi più scura, squamosa e fessurata",
+      "other": "Getti nuovi giallastri o rossastri, di solito pelosi. Specie molto variabile con diverse varietà"
+    },
+    "Larix laricina": {
+      "shape": "Aghi morbidi e stretti a ciuffi, caduchi in autunno, lunghi 2,5–3,5 cm",
+      "edge": "Punta smussata",
+      "stalk": "Senza picciolo. A ciuffi su corti speroni legnosi, singoli lungo i nuovi getti",
+      "detail": "Verde chiaro appena azzurrino, a sezione triangolare",
+      "fruit": "Cono eretto di soli 1,5–2 cm, quasi tondo. Solo 12–15 squame senza peli, incurvate all’interno",
+      "flower": "Giovani coni femminili con brattee verdi al centro e rosse ai margini",
+      "bark": "Bruno-rossastra, a squame sottili",
+      "other": "Getti nuovi giallo-rossastri, senza peli, di solito con patina azzurrina"
+    },
+    "Larix × czekanowskii": {
+      "shape": "Aghi morbidi a ciuffi, caduchi in autunno, molto simili a quelli dei genitori Larix sibirica e Larix gmelinii",
+      "stalk": "Senza picciolo. A ciuffi su corti speroni legnosi, singoli lungo i nuovi getti",
+      "fruit": "Cono eretto di circa 3 cm. Squame appena rossastre e pelose fuori, rivolte all’esterno a maturità",
+      "other": "Ibrido naturale di Larix sibirica e Larix gmelinii"
+    },
+    "Larix occidentalis": {
+      "shape": "Aghi piuttosto rigidi a ciuffi di 14–40, caduchi in autunno, lunghi 2,5–5 cm, a sezione triangolare",
+      "edge": "Punta acuta",
+      "stalk": "Senza picciolo. A ciuffi su corti speroni legnosi, singoli lungo i nuovi getti",
+      "detail": "Verde chiaro, arrotondati sopra, con una carena sotto",
+      "fruit": "Cono eretto di 2,5–4 cm. Brattee strette e appuntite che sporgono molto oltre le squame",
+      "flower": "Giovani coni femminili con brattee brune o rosate e lunga nervatura centrale verde",
+      "bark": "Grigio-bruna scura e sottile. Sui vecchi alberi rosso cannella, molto spessa e profondamente solcata",
+      "other": "Getti nuovi bruno-arancio, pelosi all’inizio"
+    }
+  },
+  "similar": [
+    {
+      "a": "Larix decidua",
+      "b": "Larix kaempferi",
+      "differences": [
+        [
+          "shape",
+          "Aghi stretti",
+          "Aghi più larghi"
+        ],
+        [
+          "detail",
+          "Verde chiaro vivo, senza bande evidenti sotto",
+          "Verde azzurro, due bande biancastre evidenti sotto"
+        ],
+        [
+          "fruit",
+          "Più lungo che largo, squame diritte o incurvate all’interno",
+          "Quasi largo quanto lungo, margini delle squame ripiegati come una rosellina"
+        ],
+        [
+          "flower",
+          "Giovani coni femminili da rossi a porpora",
+          "Giovani coni femminili verdastri con margini rosa"
+        ],
+        [
+          "bark",
+          "Bruna, con fessure profonde",
+          "Si stacca in strisce strette lasciando cicatrici rosse"
+        ],
+        [
+          "twig",
+          "Giallo paglierino senza patina",
+          "Bruno-rossastro con patina cerosa"
+        ]
+      ]
+    },
+    {
+      "a": "Larix decidua",
+      "b": "Larix × marschlinsii",
+      "differences": [
+        [
+          "shape",
+          "Aghi stretti",
+          "Aghi più larghi, spesso più lunghi"
+        ],
+        [
+          "detail",
+          "Verde chiaro vivo",
+          "Da verde a verde azzurro con due bande grigiastre sotto"
+        ],
+        [
+          "fruit",
+          "Squame diritte o incurvate all’interno",
+          "Margini delle squame appena rivolti all’esterno"
+        ],
+        [
+          "twig",
+          "Giallo paglierino senza patina",
+          "Giallastro con lieve patina"
+        ]
+      ]
+    },
+    {
+      "a": "Larix kaempferi",
+      "b": "Larix × marschlinsii",
+      "differences": [
+        [
+          "detail",
+          "Verde azzurro con due bande biancastre evidenti sotto",
+          "Da verde a verde azzurro, bande meno evidenti"
+        ],
+        [
+          "fruit",
+          "Quasi largo quanto lungo, margini delle squame molto ripiegati",
+          "Più lungo che largo, margini appena rivolti all’esterno"
+        ],
+        [
+          "twig",
+          "Bruno-rossastro con spessa patina cerosa",
+          "Giallastro con lieve patina"
+        ]
+      ]
+    },
+    {
+      "a": "Larix decidua",
+      "b": "Larix sibirica",
+      "differences": [
+        [
+          "shape",
+          "2–4 cm",
+          "2–5 cm, più sottili"
+        ],
+        [
+          "edge",
+          "Punta smussata o appena acuta",
+          "Punta acuta"
+        ],
+        [
+          "fruit",
+          "40–60 squame, talvolta si vedono le punte delle brattee",
+          "Circa 30 squame vellutate fuori, brattee nascoste"
+        ],
+        [
+          "flower",
+          "Giovani coni femminili da rossi a porpora",
+          "Giovani coni femminili di solito verdi"
+        ],
+        [
+          "twig",
+          "Senza peli",
+          "Di solito peloso"
+        ]
+      ]
+    },
+    {
+      "a": "Larix sibirica",
+      "b": "Larix × czekanowskii",
+      "differences": [
+        [
+          "fruit",
+          "Squame vellutate appena incurvate all’interno",
+          "Squame poco pelose rivolte all’esterno"
+        ]
+      ]
+    },
+    {
+      "a": "Larix gmelinii",
+      "b": "Larix × czekanowskii",
+      "differences": [
+        [
+          "fruit",
+          "1–2,5 cm, squame senza peli",
+          "Circa 3 cm, squame poco pelose"
+        ]
+      ]
+    },
+    {
+      "a": "Larix sibirica",
+      "b": "Larix gmelinii",
+      "differences": [
+        [
+          "shape",
+          "2–5 cm",
+          "2–3 cm"
+        ],
+        [
+          "edge",
+          "Punta acuta",
+          "Punta smussata"
+        ],
+        [
+          "fruit",
+          "2–5 cm, squame vellutate incurvate all’interno",
+          "1–2,5 cm, squame senza peli, aperte e incavate"
+        ]
+      ]
+    },
+    {
+      "a": "Larix gmelinii",
+      "b": "Larix laricina",
+      "differences": [
+        [
+          "fruit",
+          "Circa 20 squame aperte, tronche o incavate",
+          "1,5–2 cm, 12–15 squame arrotondate incurvate all’interno"
+        ],
+        [
+          "twig",
+          "Di solito peloso",
+          "Senza peli, con patina azzurrina"
+        ]
+      ]
+    },
+    {
+      "a": "Larix decidua",
+      "b": "Larix laricina",
+      "differences": [
+        [
+          "detail",
+          "Verde chiaro vivo",
+          "Verde appena azzurrino"
+        ],
+        [
+          "fruit",
+          "2–4 cm, 40–60 squame",
+          "1,5–2 cm, quasi tondo, 12–15 squame"
+        ],
+        [
+          "twig",
+          "Giallo paglierino senza patina",
+          "Giallo-rossastro con patina azzurrina"
+        ]
+      ]
+    },
+    {
+      "a": "Larix decidua",
+      "b": "Larix occidentalis",
+      "differences": [
+        [
+          "fruit",
+          "Brattee nascoste o appena visibili",
+          "Brattee lunghe e strette sporgenti tra le squame"
+        ],
+        [
+          "bark",
+          "Bruna con fessure profonde",
+          "Rosso cannella, molto spessa sui vecchi alberi"
+        ]
+      ]
+    },
+    {
+      "a": "Larix decidua",
+      "b": "Cedrus libani",
+      "differences": [
+        [
+          "shape",
+          "Aghi morbidi, cadono in autunno",
+          "Aghi rigidi, verdi tutto l’inverno"
+        ],
+        [
+          "fruit",
+          "2–4 cm, resta intero sul rametto per anni",
+          "8–10 cm, a barile, si disfa sull’albero"
+        ]
+      ]
+    },
+    {
+      "a": "Larix kaempferi",
+      "b": "Cedrus atlantica",
+      "differences": [
+        [
+          "shape",
+          "Aghi morbidi e piatti, cadono in autunno",
+          "Aghi rigidi a tre o quattro facce, verdi tutto l’inverno"
+        ],
+        [
+          "edge",
+          "Smussati",
+          "Appuntiti e pungenti"
+        ],
+        [
+          "fruit",
+          "1,5–3,5 cm, simile a una rosellina, persiste per anni",
+          "5–7,5 cm, a barile, si disfa sull’albero"
+        ]
+      ]
+    },
+    {
+      "a": "Larix decidua",
+      "b": "Pseudolarix amabilis",
+      "differences": [
+        [
+          "shape",
+          "Aghi di 2–4 cm, larghi fino a 1 mm",
+          "Aghi di 3–7 cm, larghi 2,5–3,5 mm"
+        ],
+        [
+          "fruit",
+          "2–4 cm, resta intero per anni",
+          "6–7,5 cm, squame spesse e appuntite, si disfa a maturità"
+        ]
+      ]
+    },
+    {
+      "a": "Larix decidua",
+      "b": "Taxodium distichum",
+      "differences": [
+        [
+          "shape",
+          "Aghi a ciuffi su corti speroni",
+          "Aghi su due file piatte come una penna"
+        ],
+        [
+          "detail",
+          "Gli aghi cadono uno a uno",
+          "Gli aghi cadono insieme al rametto"
+        ],
+        [
+          "fruit",
+          "Ovato con squame sottili",
+          "Sferico di circa 2,5 cm con squame spesse a scudo"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      "Aghi verde azzurro o grigio-verdi con bande biancastre o grigiastre sotto",
+      "Aghi verde chiaro o vivo uniforme senza bande evidenti sotto"
+    ],
+    "2": [
+      "Cono fino a 2 cm, quasi tondo, con sole 12–15 squame incurvate all’interno",
+      "Cono di solito di 2–4 cm, con numerose squame dai margini rivolti all’esterno"
+    ],
+    "3": [
+      "Cono quasi largo quanto lungo, a rosellina, con margini delle squame molto ripiegati. Getti bruno-rossastri con patina cerosa",
+      "Cono più lungo che largo, margini delle squame appena rivolti all’esterno. Getti giallastri"
+    ],
+    "4": [
+      "Tra le squame del cono sporgono brattee lunghe, strette e appuntite",
+      "Tra le squame non sporgono brattee lunghe, al massimo brevi punte"
+    ],
+    "5": [
+      "Cono fino a 2,5 cm con 12–25 squame senza peli",
+      "Cono di solito di 2,5–4 cm o con almeno 30 squame"
+    ],
+    "6": [
+      "Cono di 1,5–2 cm con 12–15 squame arrotondate incurvate all’interno. Getti senza peli con patina azzurrina",
+      "Cono con circa 20 squame aperte, tronche o incavate in punta. Getti di solito pelosi"
+    ],
+    "7": [
+      "Le punte delle squame mature si piegano all’esterno",
+      "Squame mature diritte o incurvate all’interno"
+    ],
+    "8": [
+      "Squame brune uniformi. Getti giallastri con lieve patina",
+      "Squame appena rossastre e pelose fuori. Larice di origine siberiana"
+    ],
+    "9": [
+      "Cono con circa 30 squame vellutate e brattee nascoste. Getti di solito pelosi. Aghi appuntiti",
+      "Cono con 40–60 squame e punte delle brattee spesso visibili. Getti senza peli giallo paglierino. Aghi di solito smussati"
+    ]
+  },
+  "review": {
+    "Larix kaempferi": {
+      "source": "https://www.treesandshrubsonline.org/articles/larix/larix-kaempferi/",
+      "checked": "Margini delle squame fortemente ripiegati. Getti lunghi pruinosi, glabri o inizialmente pelosi.",
+      "question": "Verificare la variabilità della lunghezza dei coni in coltivazione."
+    }
+  }
+}

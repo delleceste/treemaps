@@ -52,10 +52,14 @@ The estimates below refer to the original plan.
 
 ### Review and verification
 
-The [first Italian batch](treemaps/lookalikes/it) covers ten species, ten pairs and 52 key steps
-in Quercus, Fagus, Carpinus and Castanea. Complete the remaining oak paths and local comparisons,
-then prioritise Acer, Fraxinus, Ulmus and Tilia by recorded squares in Italy.
-Preliminary source checks are recorded for the ten species. Botanical approval remains open. The [review worksheet instructions](docs/LOOKALIKES.md#review-worksheet)
+The [Italian drafts](treemaps/lookalikes/it) cover 160 species, 135 comparisons and 244 key steps.
+Ulmus and Tilia have all descriptions, comparisons and key steps translated, including comparisons
+filed under other genera. Fagus, Carpinus, Castanea and Fraxinus also have complete keys.
+The Quercus and Acer keys cover the paths to the translated species. Pinus, Picea, Abies and Larix
+have complete species descriptions and keys. Most comparisons filed under Pinus and Abies still
+need translation. Betula, Corylus, Populus and Salix are next for species descriptions. Source checks
+cover selected traits or taxonomy only.
+Botanical approval remains open. The [review worksheet instructions](docs/LOOKALIKES.md#review-worksheet)
 include China and rare European records.
 
 The API tests cover uncertainty and walk sections. [Browser checks](tests/guide.html) cover comparison

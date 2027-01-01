@@ -1,0 +1,38 @@
+export const parks = [
+  {
+    name: 'Parco Naturale di Cervia',
+    city: 'Cervia',
+    kind: 'conifer',
+    coordinates: [12.32771, 44.27325],
+    description: 'Sul percorso botanico confronta il pino domestico e il pino marittimo. L’accesso è da viale Carlo Forlanini, nella zona delle Terme.',
+    descriptionEn: 'Compare stone pine and maritime pine along the botanical trail. Enter from Viale Carlo Forlanini in the spa district.',
+    url: 'https://www.turismo.comunecervia.it/it/scopri-il-territorio/ambiente-e-natura/parchi-riserve-naturali/parco-naturale',
+  },
+  {
+    name: 'Pineta di Castelfusano',
+    city: 'Roma',
+    kind: 'conifer',
+    coordinates: [12.340116, 41.727326],
+    description: 'Osserva i pini della pineta costiera e confrontali con i lecci. La scheda turistica indica via del Martin Pescatore 66 come punto di riferimento.',
+    descriptionEn: 'Look for pines in the coastal woodland and compare them with holm oaks. The visitor guide lists Via del Martin Pescatore 66 as a reference point.',
+    url: 'https://www.turismoroma.it/it/luoghi/riserva-naturale-statale-del-litorale-romano-pineta-di-castelfusano',
+  },
+  {
+    name: 'Bosco di Bruzzano',
+    city: 'Milano',
+    kind: 'broadleaf',
+    coordinates: [9.18336, 45.5265],
+    description: 'Tra le radure cerca querce, frassini, pioppi e betulle. Il bosco fa parte del Parco Nord Milano.',
+    descriptionEn: 'Look for oaks, ashes, poplars and birches around the clearings. The woodland is part of Parco Nord Milano.',
+    url: 'https://www.comune.milano.it/argomenti/ambiente-e-animali/parchi-e-aree-verdi-attrezzate-a-milano/bosco-di-bruzzano',
+  },
+  {
+    name: 'Parco Regionale Urbano del Pineto',
+    city: 'Roma',
+    kind: 'broadleaf',
+    coordinates: [12.428694, 41.924154],
+    description: 'Oltre alla pineta d’ingresso, cerca le sughere della macchia e confronta querce, lecci e alberi di Giuda nel Bosco della Vita.',
+    descriptionEn: 'Beyond the pine grove at the entrance, look for cork oaks in the scrub. Compare oaks, holm oaks and Judas trees in the Bosco della Vita.',
+    url: 'https://www.turismoroma.it/it/luoghi/parco-regionale-urbano-del-pineto',
+  },
+];

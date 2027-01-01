@@ -1,0 +1,924 @@
+{
+  "genus": "Tilia",
+  "note": "I tigli si incrociano facilmente e molti esemplari piantati sono ibridi. Osserva le foglie della chioma. Quelle dei getti attorno al tronco sono più grandi e pelose. Gira la foglia e controlla soprattutto il colore, i peli e i ciuffetti sulla faccia inferiore. Poi senti al tatto se i frutti hanno costole.",
+  "species": {
+    "Tilia cordata": {
+      "shape": "Semplice, quasi rotonda, a cuore, di 3–6 cm, larga circa quanto è lunga. Termina bruscamente in una punta corta",
+      "edge": "Denti fini e acuti",
+      "stalk": "1,5–3 cm, sottile, senza peli",
+      "detail": "Verde scuro sopra, verde azzurro sotto. Senza peli salvo ciuffetti color ruggine agli angoli delle nervature. Le piccole nervature trasversali sono poco evidenti",
+      "fruit": "Nucula tonda di circa 5–6 mm, a guscio sottile, liscia o con costole appena accennate. Si schiaccia facilmente",
+      "flower": "Gruppi di 4–15 fiori sporgenti lateralmente o verso l’alto. Fra i tre tigli comuni è l’ultimo a fiorire",
+      "bark": "Simile negli altri tigli, liscia da giovane e solcata con l’età"
+    },
+    "Tilia platyphyllos": {
+      "shape": "Semplice, arrotondata a cuore, spesso asimmetrica, di 6–12 cm. Termina bruscamente in una punta corta",
+      "edge": "Denti regolari e acuti senza setole",
+      "stalk": "1,5–5 cm, peloso",
+      "detail": "Verde su entrambe le facce. Sotto ha peli semplici e morbidi, soprattutto sulle nervature. Spesso pelosa anche sopra, raramente quasi senza peli",
+      "fruit": "Nucula di 8–10 mm con cinque costole marcate, feltrata e legnosa, troppo dura da schiacciare",
+      "flower": "Pochi e grandi, penduli, di solito tre insieme, al massimo sei. È il primo tiglio a fiorire",
+      "bark": "Simile negli altri tigli, liscia da giovane e solcata con l’età",
+      "other": "Getti giovani di solito pelosi. Tronco regolare senza escrescenze"
+    },
+    "Tilia × europaea": {
+      "shape": "Semplice, largamente ovale, di 6–10 cm. Base a cuore e asimmetrica o quasi diritta. Punta corta",
+      "edge": "Denti acuti",
+      "stalk": "3–5 cm, senza peli",
+      "detail": "Verde scuro opaco sopra, verde sotto, senza peli salvo ciuffi chiari agli angoli delle nervature. Le piccole nervature trasversali sporgono sotto",
+      "fruit": "Nucula con costole poco marcate, feltrata, a guscio duro",
+      "flower": "Gruppi penduli di 5–10 fiori",
+      "bark": "Simile negli altri tigli, liscia da giovane e solcata con l’età",
+      "other": "Tronco spesso con escrescenze e numerosi getti alla base. Tipico tiglio dei viali"
+    },
+    "Tilia tomentosa": {
+      "shape": "Semplice, quasi rotonda, di 5–10 cm. Base da cuoriforme a quasi diritta. Punta corta",
+      "edge": "Denti acuti, alcuni doppi. Talvolta piccoli lobi",
+      "stalk": "2–3,5 cm, feltrato. Nella forma pendula (petiolaris) 3–6 cm",
+      "detail": "Verde scuro sopra. Sotto, un fitto feltro bianco di peli stellati, senza ciuffi. Al vento mostra riflessi argentati",
+      "fruit": "Nucula ovale di 8–10 mm con feltro bianco, piccole verruche e cinque spigoli appena visibili. Nella forma pendula è appiattita con cinque solchi",
+      "flower": "Gruppi penduli di 7–10 fiori molto profumati. Fiorisce per ultimo, a fine luglio",
+      "bark": "Simile negli altri tigli, liscia da giovane e solcata con l’età",
+      "other": "Getti giovani lanosi. Rami eretti e rigidi, ricadenti nella forma pendula"
+    },
+    "Tilia × euchlora": {
+      "shape": "Semplice, da rotonda a ovale, a cuore asimmetrico, di 5–10 cm. Termina bruscamente in una punta corta",
+      "edge": "Denti fini, regolari e acuti, con minuscole setole in punta",
+      "stalk": "3–5 cm, senza peli",
+      "detail": "Verde scuro molto lucido sopra. Verde più chiaro sotto, senza peli salvo ciuffi bruni agli angoli delle nervature",
+      "fruit": "Nucula allungata, ristretta alle due estremità, con costole poco marcate e superficie feltrata",
+      "flower": "Gruppi penduli di 3–7 fiori a fine luglio",
+      "other": "I rami esterni ricadono dolcemente. Piantato lungo le strade"
+    },
+    "Tilia americana": {
+      "shape": "Semplice, largamente ovale, di 10–20 cm. Base da cuoriforme a diritta. Termina bruscamente in una punta corta",
+      "edge": "Denti grossi con punte lunghe",
+      "stalk": "3–5 cm, senza peli",
+      "detail": "Sotto verde chiaro e lucida, con ciuffetti agli angoli delle nervature laterali ma non dove le nervature partono dal picciolo. La forma heterophylla ha un feltro bianco sotto",
+      "fruit": "Nucula da tonda a ovale, a guscio spesso, senza costole",
+      "flower": "Grandi, di circa 1,5 cm di diametro, in gruppi penduli di 6–15",
+      "bark": "Simile negli altri tigli, liscia da giovane e solcata con l’età",
+      "other": "Nordamericano. Getti robusti, verdi e senza peli"
+    },
+    "Tilia dasystyla": {
+      "shape": "Semplice, da rotonda a ovale, di 5–8 cm nella forma della Crimea e 7–13 cm in quella caucasica. Base a cuore o asimmetrica",
+      "edge": "Denti acuti, ciascuno con una punta filiforme di circa 1 mm",
+      "detail": "Verde su entrambe le facce. Sopra è lucida nella forma della Crimea e opaca in quella caucasica. Sotto ha ciuffi bruno chiaro agli angoli delle nervature",
+      "fruit": "Nucula da tonda a ovale di circa 1 cm, con cinque costole ben visibili",
+      "flower": "3–7 o più, spesso con lo stilo centrale peloso",
+      "other": "Spontaneo in Crimea, nel Caucaso e nella Turchia settentrionale"
+    },
+    "Tilia endochrysea": {
+      "shape": "Semplice, ovale larga o stretta, talvolta quasi triangolare, di 7–16 cm. Alcune foglie hanno 3–5 lobi verso la punta. Base asimmetrica",
+      "edge": "Pochi dentini distanti 5–12 mm",
+      "stalk": "3–7 cm, quasi senza peli",
+      "detail": "Sotto, feltro bianco-grigiastro di peli stellati, talvolta caduchi",
+      "fruit": "Tondo e coriaceo. A differenza degli altri tigli, si apre in cinque parti quando si secca",
+      "flower": "8–32 fiori in infiorescenze lunghe 9–16 cm",
+      "bark": "Grigia con lunghe fessure scure",
+      "other": "Della Cina meridionale. Le segnalazioni in Crimea e nel Caucaso sono probabilmente del tiglio caucasico, a lungo chiamato anch’esso T. begoniifolia"
+    },
+    "Tilia amurensis": {
+      "shape": "Semplice, da rotonda a largamente ovale, di 4,5–6 cm. Base a cuore, punta acuta, talvolta divisa in tre lobi",
+      "edge": "Denti acuti di circa 1 mm, più grossi di quelli del tiglio selvatico",
+      "stalk": "2–3,5 cm, sottile, senza peli",
+      "detail": "Verdastra sotto, senza peli salvo ciuffi agli angoli delle nervature",
+      "fruit": "Nucula da tonda a ovale di 5–8 mm, feltrata, con cinque spigoli più o meno evidenti. Guscio sottile",
+      "flower": "3–20 fiori in infiorescenze di 3–5 cm. Mancano le squame simili a petali",
+      "bark": "Grigio scuro, sottile, si sfalda"
+    },
+    "Tilia mongolica": {
+      "shape": "Semplice, quasi rotonda, di 4–7 cm, di solito con tre lobi come una piccola foglia d’acero. Punta acuta",
+      "edge": "Pochi denti grossi e triangolari con punte sottili",
+      "stalk": "2–3,5 cm, sottile, rossastro e senza peli",
+      "detail": "Lucida sopra, chiara o bluastra sotto, senza peli salvo ciuffi agli angoli delle nervature",
+      "fruit": "Piccola nucula di 6–8 mm, pelosa, con cinque spigoli poco evidenti",
+      "flower": "6–20 fiori o più in infiorescenze di 5–8 cm",
+      "bark": "Grigiastra, si stacca in pezzi irregolari",
+      "other": "Piccolo albero slanciato. Getti rossastri. Foglie rossastre quando si aprono"
+    },
+    "Tilia japonica": {
+      "shape": "Semplice, quasi rotonda, a cuore, di 5–10 cm. Termina bruscamente in una punta corta",
+      "edge": "Denti fini e acuti",
+      "stalk": "2,5–5 cm, sottile, senza peli",
+      "detail": "Verde azzurro sotto, senza peli salvo ciuffi agli angoli delle nervature",
+      "fruit": "Nucula ovale, a guscio sottile, senza costole",
+      "flower": "Gruppi penduli di 7–40 fiori. Accanto agli stami ci sono squame simili a petali"
+    },
+    "Tilia henryana": {
+      "shape": "Semplice, da rotonda a largamente ovale, di 5–12 cm. Base a cuore o diritta. Punta corta e stretta",
+      "edge": "Caratteristico per le setole morbide di 3–5 mm in cui termina ogni nervatura",
+      "stalk": "2–5 cm, di solito peloso",
+      "detail": "Sotto, peli stellati brunastri e ciuffi. Nella forma subglabra restano solo i ciuffi",
+      "fruit": "Nucula di 7–9 mm con cinque costole",
+      "flower": "Grandi gruppi di 20–100 fiori a fine estate",
+      "bark": "Grigio chiaro, fessurata",
+      "other": "Foglie giovani spesso rosa bronzeo"
+    },
+    "Tilia mandshurica": {
+      "shape": "Semplice, da rotonda a ovale, di 8–15 cm. Base a cuore, talvolta con lobi poco marcati",
+      "edge": "Denti grossi e triangolari di 1,5–5 mm con punte lunghe",
+      "stalk": "2–7 cm, robusto e feltrato",
+      "detail": "Feltro da grigio a biancastro di peli stellati sotto, senza ciuffi agli angoli delle nervature",
+      "fruit": "Nucula tonda di 7–9 mm, con costole appena visibili, feltrata",
+      "flower": "6–12 fiori, raramente 20, in infiorescenze feltrate",
+      "bark": "Grigio scuro, con fessure longitudinali negli alberi vecchi",
+      "other": "Getti giovani e gemme con feltro brunastro"
+    },
+    "Tilia maximowicziana": {
+      "shape": "Semplice, da rotonda a ovale, di 8–14 cm. Base a cuore asimmetrica. Termina bruscamente in una punta corta",
+      "edge": "Denti grossi e larghi con una punta minuscola",
+      "stalk": "3–7 cm, spesso feltrato",
+      "detail": "Sotto, feltro grigio di peli stellati che in parte scompare col tempo e ciuffi bruni agli angoli delle nervature",
+      "fruit": "Nucula tonda di circa 1 cm con cinque costole",
+      "flower": "Gruppi penduli e feltrati di 10–18 fiori",
+      "other": "Giapponese. Getti giovani feltrati"
+    },
+    "Tilia × haynaldiana": {
+      "shape": "Semplice, a cuore, intermedia tra quelle del tiglio nostrano e del tiglio argentato",
+      "edge": "Denti acuti",
+      "detail": "Peli stellati sotto come nel tiglio argentato, ma più radi, tanto che si intravede il verde",
+      "fruit": "Con costole come nel tiglio nostrano",
+      "other": "Ibrido tra tiglio nostrano e tiglio argentato, nei Balcani e in Ungheria"
+    },
+    "Tilia × juranyiana": {
+      "shape": "Semplice, a cuore, intermedia tra quelle del tiglio selvatico e del tiglio argentato",
+      "edge": "Denti con una piccola punta acuta",
+      "detail": "Lucida sopra, con pochi peli stellati sparsi sotto",
+      "fruit": "Nucula ovale con costole poco marcate",
+      "other": "Ibrido tra tiglio selvatico e tiglio argentato, trovato per la prima volta in Ungheria"
+    }
+  },
+  "similar": [
+    {
+      "a": "Tilia cordata",
+      "b": "Tilia × europaea",
+      "differences": [
+        [
+          "shape",
+          "3–6 cm, larga quanto lunga",
+          "6–10 cm"
+        ],
+        [
+          "stalk",
+          "1,5–3 cm",
+          "3–5 cm"
+        ],
+        [
+          "detail",
+          "Bluastra sotto, ciuffi color ruggine, nervature trasversali appena visibili",
+          "Verde sotto, ciuffi chiari, nervature trasversali in rilievo"
+        ],
+        [
+          "fruit",
+          "Guscio sottile, facile da schiacciare, senza costole",
+          "Guscio duro, costole poco marcate"
+        ],
+        [
+          "flower",
+          "Infiorescenze sporgenti di lato o verso l’alto",
+          "Infiorescenze pendule"
+        ],
+        [
+          "habit",
+          "Tronco solitamente regolare",
+          "Spesso escrescenze e molti getti alla base"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia platyphyllos",
+      "b": "Tilia × europaea",
+      "differences": [
+        [
+          "shape",
+          "6–12 cm, rotonda",
+          "6–10 cm, largamente ovale"
+        ],
+        [
+          "stalk",
+          "Peloso",
+          "Senza peli"
+        ],
+        [
+          "detail",
+          "Peli morbidi su tutta la faccia inferiore, soprattutto sulle nervature",
+          "Senza peli sotto salvo ciuffi agli angoli delle nervature"
+        ],
+        [
+          "fruit",
+          "Cinque costole marcate",
+          "Costole poco marcate"
+        ],
+        [
+          "flower",
+          "Di solito tre insieme",
+          "5–10 insieme"
+        ],
+        [
+          "twig",
+          "Getti giovani di solito pelosi",
+          "Senza peli"
+        ],
+        [
+          "habit",
+          "Tronco regolare",
+          "Escrescenze e getti alla base"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia cordata",
+      "b": "Tilia platyphyllos",
+      "differences": [
+        [
+          "shape",
+          "3–6 cm",
+          "6–12 cm"
+        ],
+        [
+          "stalk",
+          "1,5–3 cm, senza peli",
+          "1,5–5 cm, peloso"
+        ],
+        [
+          "detail",
+          "Bluastra sotto, senza peli salvo ciuffi color ruggine",
+          "Verde sotto con peli morbidi"
+        ],
+        [
+          "fruit",
+          "Guscio sottile, facile da schiacciare, senza costole",
+          "Legnoso con cinque costole marcate"
+        ],
+        [
+          "flower",
+          "4–15 insieme, rivolti verso l’esterno, tardivi",
+          "Di solito tre, penduli, precoci"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia tomentosa",
+      "b": "Tilia platyphyllos",
+      "differences": [
+        [
+          "edge",
+          "Denti acuti, alcuni doppi",
+          "Denti semplici regolari"
+        ],
+        [
+          "detail",
+          "Fitto feltro bianco sotto",
+          "Verde sotto con peli semplici e morbidi"
+        ],
+        [
+          "fruit",
+          "Piccole verruche e spigoli poco evidenti",
+          "Cinque costole marcate"
+        ],
+        [
+          "flower",
+          "7–10 insieme, a fine luglio",
+          "Di solito tre insieme, in giugno"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia × euchlora",
+      "b": "Tilia × europaea",
+      "differences": [
+        [
+          "edge",
+          "Denti fini e regolari con minuscole setole in punta",
+          "Denti acuti senza setole"
+        ],
+        [
+          "detail",
+          "Molto lucida sopra, ciuffi bruni",
+          "Opaca sopra, ciuffi chiari"
+        ],
+        [
+          "fruit",
+          "Ristretto alle due estremità",
+          "Quasi tondo"
+        ],
+        [
+          "habit",
+          "Rami esterni ricadenti, base senza getti",
+          "Getti attorno alla base"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia × euchlora",
+      "b": "Tilia cordata",
+      "differences": [
+        [
+          "shape",
+          "5–10 cm",
+          "3–6 cm"
+        ],
+        [
+          "stalk",
+          "3–5 cm",
+          "1,5–3 cm"
+        ],
+        [
+          "detail",
+          "Molto lucida sopra, verde sotto",
+          "Poco lucida sopra, bluastra sotto"
+        ],
+        [
+          "fruit",
+          "Allungato, ristretto alle due estremità",
+          "Tondo, a guscio sottile"
+        ],
+        [
+          "flower",
+          "3–7, penduli",
+          "4–15, rivolti di lato o verso l’alto"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia × euchlora",
+      "b": "Tilia dasystyla",
+      "differences": [
+        [
+          "edge",
+          "Denti fini con minuscole setole in punta",
+          "Denti con punta filiforme di circa 1 mm"
+        ],
+        [
+          "fruit",
+          "Ristretto alle due estremità, con costole poco marcate",
+          "Arrotondato alle due estremità, con costole evidenti"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia dasystyla",
+      "b": "Tilia platyphyllos",
+      "differences": [
+        [
+          "edge",
+          "Denti con punta filiforme di circa 1 mm",
+          "Denti corti e acuti senza punta filiforme"
+        ],
+        [
+          "detail",
+          "Senza peli sotto salvo ciuffi bruni",
+          "Peli morbidi sotto"
+        ],
+        [
+          "flower",
+          "Stilo spesso peloso",
+          "Stilo senza peli"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia endochrysea",
+      "b": "Tilia dasystyla",
+      "differences": [
+        [
+          "shape",
+          "Spesso più lunga che larga, talvolta lobata in punta",
+          "Da rotonda a ovale, senza lobi"
+        ],
+        [
+          "edge",
+          "Dentini distanti 5–12 mm",
+          "Denti fitti, circa 4–5 per cm, con punte filiformi"
+        ],
+        [
+          "detail",
+          "Feltro bianco-grigiastro sotto",
+          "Verde sotto, con ciuffi bruni"
+        ],
+        [
+          "fruit",
+          "Coriaceo, si apre",
+          "Legnoso, costoluto, resta chiuso"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia endochrysea",
+      "b": "Tilia tomentosa",
+      "differences": [
+        [
+          "shape",
+          "Spesso più lunga che larga, talvolta lobata in punta",
+          "Quasi rotonda"
+        ],
+        [
+          "edge",
+          "Dentini molto distanziati",
+          "Denti acuti e fitti"
+        ],
+        [
+          "stalk",
+          "Quasi senza peli",
+          "Feltrato"
+        ],
+        [
+          "fruit",
+          "Coriaceo, si apre",
+          "Duro, resta chiuso"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia americana",
+      "b": "Tilia platyphyllos",
+      "differences": [
+        [
+          "shape",
+          "10–20 cm",
+          "6–12 cm"
+        ],
+        [
+          "edge",
+          "Denti grossi con punte lunghe",
+          "Denti regolari e acuti"
+        ],
+        [
+          "stalk",
+          "Senza peli",
+          "Peloso"
+        ],
+        [
+          "detail",
+          "Lucida sotto, senza peli salvo piccoli ciuffi",
+          "Peli morbidi sotto"
+        ],
+        [
+          "fruit",
+          "Senza costole",
+          "Cinque costole marcate"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia americana",
+      "b": "Tilia × europaea",
+      "differences": [
+        [
+          "shape",
+          "10–20 cm",
+          "6–10 cm"
+        ],
+        [
+          "edge",
+          "Denti grossi con punte lunghe",
+          "Denti corti e acuti"
+        ],
+        [
+          "detail",
+          "Nessun ciuffo dove le nervature partono dal picciolo",
+          "Ciuffi anche all’attacco del picciolo"
+        ],
+        [
+          "fruit",
+          "Guscio spesso, senza costole",
+          "Costole poco marcate"
+        ],
+        [
+          "flower",
+          "Circa 1,5 cm di diametro, con squame simili a petali",
+          "Più piccoli, senza queste squame"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia tomentosa",
+      "b": "Tilia mandshurica",
+      "differences": [
+        [
+          "edge",
+          "Denti fini e acuti",
+          "Denti grossi e triangolari con punte lunghe"
+        ],
+        [
+          "detail",
+          "Feltro bianco puro sotto",
+          "Feltro da grigio a biancastro sotto"
+        ],
+        [
+          "twig",
+          "Lanoso e bianco",
+          "Feltro brunastro"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia mandshurica",
+      "b": "Tilia maximowicziana",
+      "differences": [
+        [
+          "detail",
+          "Nessun ciuffo agli angoli delle nervature",
+          "Ciuffi bruni agli angoli delle nervature"
+        ],
+        [
+          "fruit",
+          "Costole appena visibili, 7–9 mm",
+          "Cinque costole, circa 1 cm"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia × haynaldiana",
+      "b": "Tilia tomentosa",
+      "differences": [
+        [
+          "detail",
+          "Peli più radi, si intravede il verde",
+          "Fitto feltro bianco"
+        ],
+        [
+          "fruit",
+          "Costole ben visibili",
+          "Spigoli poco evidenti"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia × haynaldiana",
+      "b": "Tilia platyphyllos",
+      "differences": [
+        [
+          "detail",
+          "Peli stellati, grigiastra sotto",
+          "Peli semplici e morbidi, verde sotto"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia × juranyiana",
+      "b": "Tilia tomentosa",
+      "differences": [
+        [
+          "detail",
+          "Lucida sopra, peli stellati sparsi sotto",
+          "Opaca sopra, fitto feltro bianco sotto"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia × juranyiana",
+      "b": "Tilia cordata",
+      "differences": [
+        [
+          "detail",
+          "Peli stellati sparsi sotto",
+          "Senza peli sotto salvo ciuffi color ruggine"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia cordata",
+      "b": "Tilia amurensis",
+      "differences": [
+        [
+          "edge",
+          "Denti fini",
+          "Denti più grossi con punta più lunga"
+        ],
+        [
+          "detail",
+          "Bluastra sotto",
+          "Verdastra sotto"
+        ],
+        [
+          "bark",
+          "Non si sfalda",
+          "Sottile, si sfalda"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia cordata",
+      "b": "Tilia japonica",
+      "differences": [
+        [
+          "shape",
+          "3–6 cm",
+          "5–10 cm"
+        ],
+        [
+          "stalk",
+          "1,5–3 cm",
+          "2,5–5 cm"
+        ],
+        [
+          "flower",
+          "4–15 insieme, senza squame simili a petali",
+          "7–40 insieme, con squame simili a petali"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia amurensis",
+      "b": "Tilia japonica",
+      "differences": [
+        [
+          "shape",
+          "4,5–6 cm, talvolta con tre lobi in punta",
+          "5–10 cm, mai lobata"
+        ],
+        [
+          "stalk",
+          "2–3,5 cm",
+          "2,5–5 cm"
+        ],
+        [
+          "detail",
+          "Verdastra sotto",
+          "Verde azzurro sotto"
+        ],
+        [
+          "fruit",
+          "Cinque spigoli più o meno evidenti",
+          "Senza costole"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia mongolica",
+      "b": "Tilia amurensis",
+      "differences": [
+        [
+          "shape",
+          "Di solito trilobata",
+          "Raramente lobata"
+        ],
+        [
+          "edge",
+          "Pochi denti grossi",
+          "Molti denti di circa 1 mm"
+        ],
+        [
+          "bark",
+          "Si stacca in pezzi irregolari",
+          "Sottile, si sfalda"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia mongolica",
+      "b": "Tilia cordata",
+      "differences": [
+        [
+          "shape",
+          "Di solito trilobata come una piccola foglia d’acero",
+          "Mai lobata"
+        ],
+        [
+          "edge",
+          "Pochi denti grossi e triangolari",
+          "Molti denti fini"
+        ],
+        [
+          "twig",
+          "Rossastro",
+          "Verdastro o brunastro"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia mongolica",
+      "b": "Acer tataricum",
+      "differences": [
+        [
+          "detail",
+          "Foglie alterne, con ciuffi di peli sotto",
+          "Foglie opposte a coppie, senza ciuffi"
+        ],
+        [
+          "fruit",
+          "Nucule tonde su una brattea cartacea",
+          "Coppie di samare, spesso rosse"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia henryana",
+      "b": "Tilia platyphyllos",
+      "differences": [
+        [
+          "edge",
+          "Setole morbide di 3–5 mm lungo tutto il margine",
+          "Denti corti e acuti"
+        ],
+        [
+          "flower",
+          "20–100 insieme a fine estate",
+          "Di solito tre insieme, in giugno"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia platyphyllos",
+      "b": "Davidia involucrata",
+      "differences": [
+        [
+          "edge",
+          "Denti acuti",
+          "Denti grossi con punta lunga"
+        ],
+        [
+          "detail",
+          "Base asimmetrica",
+          "Base simmetrica, punta lunga"
+        ],
+        [
+          "fruit",
+          "Piccole nucule su una brattea cartacea",
+          "Un solo frutto duro simile a una susina su un lungo peduncolo"
+        ],
+        [
+          "flower",
+          "Piccoli, giallastri, accanto a una brattea stretta",
+          "Capolino sferico tra due grandi brattee bianche"
+        ]
+      ]
+    },
+    {
+      "a": "Tilia tomentosa",
+      "b": "Populus alba",
+      "differences": [
+        [
+          "shape",
+          "A cuore, mai profondamente lobata",
+          "Sui getti vigorosi lobata come una foglia d’acero"
+        ],
+        [
+          "edge",
+          "Molti denti acuti",
+          "Pochi denti smussati"
+        ],
+        [
+          "fruit",
+          "Nucule su una brattea cartacea",
+          "Amenti con semi cotonosi"
+        ],
+        [
+          "bark",
+          "Grigio-bruna, con solchi sottili",
+          "Biancastra, con rombi scuri"
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "1": [
+      "Denti che terminano in setole morbide di 3–5 mm",
+      "Denti acuti con punta lunga al massimo 1–2 mm"
+    ],
+    "2": [
+      "Sotto, peli stellati che formano un feltro bianco, grigio o brunastro o un sottile strato grigio",
+      "Sotto, verde o bluastra, senza peli salvo ciuffetti oppure con peli semplici e morbidi"
+    ],
+    "3": [
+      "Dentini distanti 5–12 mm. Foglia spesso più lunga che larga, talvolta lobata in punta",
+      "Denti ravvicinati. Foglia larga circa quanto è lunga"
+    ],
+    "4": [
+      "Peli stellati radi o sparsi che lasciano intravedere il verde",
+      "Feltro fitto che nasconde il verde"
+    ],
+    "5": [
+      "Lucida sopra, con pochi peli stellati sparsi sotto. Frutto con costole poco marcate",
+      "Opaca sopra, con peluria uniforme ma rada sotto. Frutto con costole evidenti"
+    ],
+    "6": [
+      "Denti fini e acuti, alcuni doppi. Feltro bianco puro sotto",
+      "Denti grossi e larghi. Feltro grigio o bianco-grigiastro sotto"
+    ],
+    "7": [
+      "Sotto, oltre al feltro, ciuffi bruni agli angoli delle nervature",
+      "Nessun ciuffo agli angoli delle nervature sotto"
+    ],
+    "8": [
+      "Foglie piccole, di solito con tre lobi come quelle di un acero. Pochi denti grossi",
+      "Foglie senza lobi o raramente con tre lobi in punta. Molti denti"
+    ],
+    "9": [
+      "Foglie di solito di 10–20 cm. Denti grossi con punte lunghe",
+      "Foglie di solito più corte di 12 cm"
+    ],
+    "10": [
+      "Peli morbidi sotto, soprattutto sulle nervature. Picciolo peloso",
+      "Senza peli sotto salvo ciuffi agli angoli delle nervature. Picciolo senza peli"
+    ],
+    "11": [
+      "Bluastra sotto o foglie di appena 4–6 cm. Piccole nervature trasversali appena visibili sotto",
+      "Verde sotto, 5–13 cm. Piccole nervature trasversali in rilievo sotto"
+    ],
+    "12": [
+      "Denti piuttosto grossi, di circa 1 mm, appuntiti. Corteccia sottile che si sfalda",
+      "Denti fini e acuti. Corteccia solcata che non si sfalda"
+    ],
+    "13": [
+      "Foglie di 3–6 cm con piccioli di 1,5–3 cm. Fiori senza squame simili a petali",
+      "Foglie di 5–10 cm con piccioli di 2,5–5 cm. Squame simili a petali accanto agli stami"
+    ],
+    "14": [
+      "Denti con una minuscola setola o punta filiforme. Foglie spesso molto lucide sopra",
+      "Denti semplicemente appuntiti. Foglie opache sopra"
+    ],
+    "15": [
+      "Frutto allungato, ristretto alle due estremità, con costole poco marcate. Alberi piantati con rami esterni ricadenti",
+      "Frutto arrotondato alle due estremità, con cinque costole evidenti. Spontaneo in Crimea e nel Caucaso"
+    ],
+    "16": [
+      "Frutto legnoso con cinque costole marcate",
+      "Frutto con costole appena visibili"
+    ]
+  },
+  "review": {
+    "Tilia cordata": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-cordata/",
+      "checked": "Forma rotondeggiante e base a cuore asimmetrica",
+      "question": "Controllare la visibilità delle nervature trasversali nelle cultivar."
+    },
+    "Tilia platyphyllos": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-platyphyllos/",
+      "checked": "Dimensioni relative e peluria nelle forme europee occidentali",
+      "question": "Controllare la peluria delle sottospecie mediterranee."
+    },
+    "Tilia × europaea": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-x-europaea/",
+      "checked": "Origine ibrida, ciuffi di peli e infiorescenze pendule",
+      "question": "Controllare la variabilità delle costole dei frutti."
+    },
+    "Tilia tomentosa": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-tomentosa/",
+      "checked": "Forma della chioma e feltro dei rametti",
+      "question": "La fonte indica foglie di 6–11 cm. Verificare l’intervallo locale e le forme pendule."
+    },
+    "Tilia × euchlora": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-x-euchlora/",
+      "checked": "Rami ricadenti e infiorescenze pendule di 3–7 fiori",
+      "question": "Verificare la fertilità e la forma dei frutti nelle cultivar."
+    },
+    "Tilia americana": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-americana/",
+      "checked": "Peluria bianca sotto le foglie di selezioni di heterophylla",
+      "question": "Controllare i ciuffi basali nelle altre forme."
+    },
+    "Tilia dasystyla": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-dasystyla/",
+      "checked": "Base della foglia, dentatura e ciuffi bruni",
+      "question": "Verificare i limiti dimensionali tra forme caucasiche e della Crimea."
+    },
+    "Tilia endochrysea": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-endochrysea/",
+      "checked": "Forma della lamina e colore all’apertura",
+      "question": "Verificare le segnalazioni attribuite a T. begoniifolia nel Caucaso."
+    },
+    "Tilia amurensis": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-amurensis/",
+      "checked": "Dimensioni del frutto e guscio fragile",
+      "question": "La fonte indica 10–30 fiori e ammette raramente staminodi. Verificare la variabilità prima di escludere esemplari."
+    },
+    "Tilia mongolica": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-mongolica/",
+      "checked": "Rametti rossastri al sole e variabilità dei lobi",
+      "question": "La fonte descrive lobi occasionali. Verificare la frequenza delle foglie trilobate."
+    },
+    "Tilia japonica": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-japonica/",
+      "checked": "Staminodi e frutto privo di costole",
+      "question": "La fonte riporta 3–25 fiori, raramente 35. Controllare i limiti della scheda."
+    },
+    "Tilia henryana": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-henryana/",
+      "checked": "Colore delle foglie giovani e peli stellati",
+      "question": "Verificare la lunghezza delle setole marginali nella forma subglabra."
+    },
+    "Tilia mandshurica": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-mandshurica/",
+      "checked": "Piccioli robusti e peli stellati",
+      "question": "Verificare la presenza di ciuffi agli angoli delle nervature."
+    },
+    "Tilia maximowicziana": {
+      "source": "https://www.treesandshrubsonline.org/articles/tilia/tilia-maximowicziana/",
+      "checked": "Peluria dei getti e ciuffi bruni sotto le foglie",
+      "question": "La fonte indica 15–20 fiori. Verificare il numero nelle piante coltivate."
+    },
+    "Tilia × haynaldiana": {
+      "source": "https://real.mtak.hu/143263/1/article-p227.pdf#page=51",
+      "checked": "Parentela tra T. platyphyllos e T. tomentosa nella checklist ungherese",
+      "question": "Manca una fonte per la densità dei peli stellati e le costole del frutto."
+    },
+    "Tilia × juranyiana": {
+      "source": "https://real.mtak.hu/143263/1/article-p227.pdf#page=51",
+      "checked": "Parentela tra T. cordata e T. tomentosa nella checklist ungherese",
+      "question": "Verificare la lucentezza e i peli stellati nelle popolazioni spontanee."
+    }
+  }
+}

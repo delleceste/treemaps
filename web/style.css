@@ -373,3 +373,21 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
 #walk summary { padding: 8px 0; font-weight: 600; }
 #walk svg { display: block; width: 100%; }
 #walk button { min-height: 36px; border: 1px solid var(--line); background: var(--hover); border-radius: 6px; color: inherit; }
+
+.park-marker {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #205738;
+  color: #fff;
+  box-shadow: 0 1px 5px #0007;
+  cursor: pointer;
+}
+.park-marker svg { width: 100%; height: 100%; fill: currentColor; }
+.park-marker:focus-visible { outline: 3px solid #abdcff; outline-offset: 2px; }
+.park-card { padding-right: 10px; }
+.park-card p { margin: 0.45em 0; }
