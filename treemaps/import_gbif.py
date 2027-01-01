@@ -290,7 +290,7 @@ async def add_common_names(path, store, transport=None):
     async def fetch_one(name):
         try:
             key = await client.match(name, "SPECIES")
-            found = await client.common_names(key) if key else {}
+            found = await client.common_names(key, name) if key else {}
         except GbifError:
             return None   # tried again at the next import
         return (name, *(found.get(lang) for lang in LANGUAGES))

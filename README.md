@@ -403,7 +403,7 @@ The [data user agreement](https://www.gbif.org/terms/data-user) (version of 15 S
 - **Do not disturb GBIF's service** through the API. The cache and the limit of 4 parallel requests are there for that.
 
 Before publishing: check that no genus is still read live, so that all contributing datasets are listed.
-Before charging: replace the live service with our own export (step 4 in the estimate), and check the licences of the common names, which GBIF collects from many checklists.
+Before charging: replace the live service with our own export (step 4 in the estimate), and read the licences again. Common names come only from the checklists in [name_sources.csv](treemaps/name_sources.csv), whose licences allow it; `python -m treemaps.name_sources` looks for new ones after an import.
 
 GBIF limits request rates, so its answers are cached in `data/gbif-cache.sqlite` (counts for a day, names for 90 days).
 

@@ -94,3 +94,14 @@ def test_privacy_notice(public):
     private = notice(False, "")
     assert "private copy" in private and "copia privata" in private and "We keep no record" not in private and "$" not in page.text + private
     assert PAGE.read_text().count("<li>") == 2 * 8   # both languages say the same things
+
+
+def test_common_names_come_from_open_checklists_only(client):
+    from treemaps.common_names import SPECIES_NAMES
+    from treemaps.licences import LICENCES, NAMES
+    from treemaps.name_sources import OPEN, REFUSED, read
+
+    assert client.get("/api/v1/genera/Quercus/species?area=IT&lang=it").json()["species"][0]["common_name"] == "leccio"   # not "sughera", which most say
+    assert {row["licence"] for row in read()} <= {"CC0 1.0", "CC BY 4.0"} <= LICENCES.keys() and not OPEN & REFUSED
+    assert "Checklist of Vermont Species" not in OPEN and NAMES["url"].endswith("treemaps/name_sources.csv")
+    assert all(names and names.keys() <= {"it", "en", "de", "fr", "es"} for names in SPECIES_NAMES.values())

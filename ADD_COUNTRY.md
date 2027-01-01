@@ -104,7 +104,7 @@ Strike out what is done. In this order:
 
 | Country | Observations | Woods |
 |---|---|---|
-| Italy | loaded | 8 regions loaded, see `woods_sources.py`. Veneto has its detailed map of types from the Region's map service since 31 December 2026; the page of the maps, updated on 14 October 2026, puts them all under IODL 2.0, with the office to be credited (a 2006 PDF in the old download still forbade passing it on). One doubt to settle before a public release: for Emilia-Romagna only the site's general notes say CC BY 4.0. Missing: Alto Adige (potential vegetation only), Valle d'Aosta (CC BY 4.0, but needs SPID: ask the user), Abruzzo (reportedly non-commercial), Puglia, Basilicata, Sicilia (no licence stated), Toscana (coarse, conflicting licences), Sardegna (partial), Marche, Umbria, Molise, Campania, Calabria (nothing found in a brief search) |
+| Italy | loaded | 8 regions loaded, see `woods_sources.py`. Veneto has its detailed map of types from the Region's map service since 31 December 2026; the page of the maps, updated on 14 October 2026, puts them all under IODL 2.0, with the office to be credited (a 2006 PDF in the old download still forbade passing it on). Emilia-Romagna: the [legal notes](https://ambiente.regione.emilia-romagna.it/it/note-legali) of the site with the map give CC BY 4.0, "per qualsiasi fine, anche commerciale", and apply to the "materiali scaricabili da questo sito"; the Region's catalogue of metadata has no record of the map that says otherwise (read on 1 January 2027). Missing: Alto Adige (potential vegetation only), Valle d'Aosta (CC BY 4.0, but needs SPID: ask the user), Abruzzo (reportedly non-commercial), Puglia, Basilicata, Sicilia (no licence stated), Toscana (coarse, conflicting licences), Sardegna (partial), Marche, Umbria, Molise, Campania, Calabria (nothing found in a brief search) |
 | China | loaded: 774,897 records of 1,050 genera, key `0026638-261214114630708`. Mostly specimens, piled on the middles of counties and mountains; 208 genera given leaves | no open map found in a first search |
 | France | loaded | loaded, 1,679,640 woods. See below |
 | Spain | loaded | loaded, 911,270 woods. See below |
@@ -182,7 +182,7 @@ Strike out what is done. In this order:
   them together by the number of the stand (`IDPS`). Both are of 2025; the plans they come from began between 2016 and 2025, and each lasts ten years.
 - CC BY 4.0, by the national catalogue's entries for [the outlines](https://data.slovensko.sk/datasety/2896fcca-3332-4d1a-a2bc-fd11c21ac538) and
   [the description](https://data.slovensko.sk/datasety/9d34d917-a383-4aa1-845f-cbe4ae92529c). There is no sentence to quote: the entries set the fields for the work, the database and the
-  special right on databases to `http://publications.europa.eu/resource/authority/licence/CC_BY_4_0`. The catalogue answers questions at `https://data.slovensko.sk/api/sparql`.
+  special right on databases to `http://publications.europa.eu/resource/authority/licence/CC_BY_4_0`. Both entries were made by NLC itself (read again on 1 January 2027). The catalogue answers questions at `https://data.slovensko.sk/api/sparql`.
 - The files are on NLC's SharePoint, open to all, but it sets a cookie first and gives a 403 without it. A new year has new addresses: take them from the catalogue. NLC's
   [own page](https://web.nlcsk.org/datasety.html) stops at 2023 and states no licence.
 - Species with 20% of the stand or more, its storeys weighted by their area; codes from table 3 of the [code lists for forest plans](https://khulag.tuzvo.sk/sites/default/files/ciselniky_pouzivane_pri_vyhotovovani_psl.pdf).
@@ -356,7 +356,7 @@ Strike out what is done. In this order:
   gives polygons with a habitat code of the EU's directive. Only some protected areas: 1.06 million of the 7.04 million hectares of forest (national inventory, 2013-2018).
   The service has nothing for Bucegi, Retezat, Semenic, Letea or Babadag.
 - Terms: the [record on geoportal.gov.ro](https://geoportal.gov.ro/metadata_manager_v2/rest/metadata/item/1686212590648r8144069666490401/html) links to the EU's "noConditionsApply": "No conditions
-  apply to access and use." The download service (WFS) says the same: "Fees: no conditions apply", "AccessConstraints: None". No credit is asked for; we give it. There is no page of terms with a named licence.
+  apply to access and use." The download service (WFS) says the same: "Fees: no conditions apply", "AccessConstraints: None", in the name of the ministry (read again on 1 January 2027). No credit is asked for; we give it. There is no page of terms with a named licence.
 - What names species: the ministry's names of the habitats, without the trees that such a wood may lack according to the national guide of 2014 (address in `woods_sources.py`). 90% of the area.
   *Quercus robur* in the mixed riverside woods (91F0) and *Tilia tomentosa* (91Z0, not in the guide) rest on the name alone. The largest without:
   91M0 (65,932 ha, "pure or mixed" Turkey, sessile or Hungarian oak) and 92A0 (19,581 ha, white willow or white or black poplar).

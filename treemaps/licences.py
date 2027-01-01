@@ -83,5 +83,7 @@ REGIONS = credit("WGSRPD, Biodiversity Information Standards, TDWG", "https://ww
                  "TDWG", ["CC BY 4.0"], "outlines simplified")
 BACKGROUND = credit("OpenFreeMap © OpenMapTiles, data from OpenStreetMap contributors", "https://www.openstreetmap.org/copyright", "background map",
                     "OpenStreetMap", ["ODbL 1.0"])
-ALWAYS = [CHECKLIST, REGIONS, BACKGROUND]
+NAMES = credit("Catalogue of Life, GRIN and other checklists, collected by GBIF", "https://github.com/delleceste/treemaps/blob/main/treemaps/name_sources.csv",
+               "common names", "GBIF", ["CC0 1.0", "CC BY 4.0"], "only the name most of them agree on; for some well-known trees our own")
+ALWAYS = [CHECKLIST, REGIONS, NAMES, BACKGROUND]
 OBSERVATIONS = dict(what="occurrence records", short="GBIF", licences=["CC0 1.0", "CC BY 4.0"])

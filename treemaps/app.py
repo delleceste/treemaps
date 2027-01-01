@@ -194,7 +194,7 @@ async def describe(request, rows, area, lang):
     store, client = request.app.state.store, request.app.state.gbif
 
     async def common(row):
-        return await client.common_name(row["gbif_keys"][0], lang) if row["gbif_keys"] else None
+        return await client.common_name(row["gbif_keys"][0], row["name"], lang) if row["gbif_keys"] else None
 
     for row, common_name in zip(rows, await asyncio.gather(*map(common, rows))):
         found = store.resolve(row["name"])
@@ -590,7 +590,7 @@ async def tree(
         client = request.app.state.gbif
         try:
             key = await client.match(name, "SPECIES")
-            found["common_names"] = await client.common_names(key) if key else {}
+            found["common_names"] = await client.common_names(key, name) if key else {}
         except gbif.GbifError:
             pass
     accepted = store.resolve(name)
@@ -623,7 +623,7 @@ async def relatives(
         if found and found[2] and found[0] not in seen and len(out) < limit:
             seen.add(found[0])
             out.append(dict(name=name, records=counts[key], native_in=region_names(store.native_in(found[0])), key=key))
-    for row, common in zip(out, await asyncio.gather(*(client.common_name(r.pop("key"), lang) for r in out))):
+    for row, common in zip(out, await asyncio.gather(*(client.common_name(r.pop("key"), r["name"], lang) for r in out))):
         row["common_name"] = common
     return dict(genus=genus, species=out)
 

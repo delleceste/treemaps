@@ -65,7 +65,8 @@ class FakeGbif:
             counts = [dict(name=str(k), count=n) for k, n in COUNTS.items()]
             return httpx.Response(200, json=dict(count=160, facets=[dict(field="SPECIES_KEY", counts=counts)]))
         if path.endswith("/vernacularNames"):
-            names = [dict(vernacularName=n, language="ita") for n in ("Elce", "Leccio", "leccio")] if path == "species/1/vernacularNames" else []
+            names = [dict(vernacularName=n, language="ita", source="TAXREF") for n in ("Elce", "Leccio", "leccio")]
+            names += [dict(vernacularName="sughera", language="ita", source=s) for s in ("Checklist of Vermont Species", "a new one", None, "a new one")] if names else [] if path == "species/1/vernacularNames" else []
             return httpx.Response(200, json=dict(results=names))
         return httpx.Response(200, json=dict(canonicalName=NAMES[int(path.split("/")[1])]))
 

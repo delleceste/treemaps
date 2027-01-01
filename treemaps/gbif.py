@@ -16,6 +16,8 @@ from urllib.parse import urlencode
 import httpx
 
 from . import mvt
+from .common_names import SPECIES_NAMES
+from .name_sources import OPEN
 
 API = "https://api.gbif.org/v1/"
 # "adhoc" tiles accept every search filter. The finer "density" tiles silently ignore
@@ -141,15 +143,15 @@ class Gbif:
         d = await self.get(f"species/{key}", ttl=90 * DAY)
         return d.get("canonicalName") or d["scientificName"]
 
-    async def common_names(self, key):
-        """{language: the common name most sources agree on}, for the languages that have one."""
+    async def common_names(self, key, name):
+        """{language: the common name most open sources agree on, or ours}, for the languages that have one. `name`: the species of this key."""
         d = await self.get(f"species/{key}/vernacularNames", [("limit", 300)], 90 * DAY)
         out = {}
         for lang, code in LANGUAGES.items():
-            names = Counter(r["vernacularName"].strip().lower() for r in d["results"] if r.get("language") == code)
+            names = Counter(r["vernacularName"].strip().lower() for r in d["results"] if r.get("language") == code and r.get("source") in OPEN)
             if names:
                 out[lang] = names.most_common(1)[0][0]
-        return out
+        return out | SPECIES_NAMES.get(name, {})
 
     async def catalogue_key(self, name):
         """The key of a species in the Catalogue of Life, which the pages of www.gbif.org use, or None."""
@@ -190,10 +192,10 @@ class Gbif:
             out += [picture for _, picture in sorted(found, key=lambda f: f[0])]   # everybody's first photo, then the second ones
         return out[:limit]
 
-    async def common_name(self, key, lang):
+    async def common_name(self, key, name, lang):
         """None when there is no common name, or GBIF fails."""
         try:
-            return (await self.common_names(key)).get(lang)
+            return (await self.common_names(key, name)).get(lang)
         except GbifError:
             return None
 
