@@ -210,13 +210,15 @@ without naming any species. On a server without woodland maps, install the desir
 ## Use it without signal
 
 Open **Nearby**, choose a place and then **Use without signal → Save this area**, in the map menu or under **Filters and tools**
-(**Usa senza segnale → Salva questa zona**). It keeps on the device, in about 4 MB, the trees within 10 km, with their details, comparisons and the
-leaves on the map, and the page itself. Without signal, open the same address: **Nearby** shows the trees on record around your position, from the
-nearest of 49 saved points, and says so. **By sight**, observations and following your location work too. Photos of trees, the background map,
-Explore, Forests and the map of one genus need a connection. With little signal the saved copy takes over after some seconds.
+(**Usa senza segnale → Salva questa zona**). It keeps on the device, in 15 to 60 MB, the trees within 10 km, with their details and comparisons, the
+map with its leaves, roads and names, in every theme, and the page itself. Without signal, open the same address: **Nearby** shows the trees on record around your position, from the
+nearest of 49 saved points, and says so. **By sight**, observations and following your location work too. Photos of trees,
+Explore, Forests and the map of one genus need a connection, and the map is coarse outside the area. With little signal the saved copy takes over after some seconds.
 
 Browsers keep a page only if it comes over HTTPS with a certificate they trust, or from `localhost`. A certificate you made yourself, accepted by hand, is not
 enough, and the Android app has the same limit. Nothing is installed in the browser until somebody saves an area, and removing the last one clears everything.
+OpenFreeMap [allows](https://openfreemap.org/tos/) saving an area of its map: at most 3,000 pieces and 50 MB each time, 4 at once, started by the person. The code keeps to that: in a large city
+only the centre gets the finest pieces.
 The parts are `web/saved-areas.js`, `web/sw.js` and `/api/v1/area`.
 
 ## Identify a tree from photos

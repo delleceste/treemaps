@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { answerFrom, km, tilesOf } from '../web/saved-areas.js';
+import { answerFrom, fromTheCentre, km, tilesOf } from '../web/saved-areas.js';
 
 const place = (lat, lon) => ({ lat, lon, species: [{ name: `oak ${lat}` }] });
 const pack = (lat, lon, name) => ({ lat, lon, name, date: '2027-01-01', radius_km: 10, areas: [{ code: 'IT' }], places: [place(lat, lon), place(lat + 0.0225, lon)],
@@ -27,6 +27,13 @@ test('details and comparisons by name; nothing for what was not saved', () => {
   for (const path of ['species/profile?name=toString', 'similar?name=Acer+rubrum&lat=46&lon=13', 'view?bbox=1,2,3,4', 'health']) assert.equal(answerFrom(packs, path), undefined);
   assert.deepEqual(answerFrom(packs, 'areas'), [{ code: 'IT' }]);
   assert.equal(answerFrom([], 'areas'), undefined);
+});
+
+test('the coarse pieces come first, then those at the centre', () => {
+  const area = { lat: 43.8, lon: 11.3, radius_km: 10 }, all = tilesOf(area, 12), sorted = fromTheCentre(area, all);
+  assert.deepEqual([...sorted].sort(), [...all].sort());
+  assert.deepEqual(sorted.map(t => t.split('/')[0]), sorted.map(t => t.split('/')[0]).sort());
+  assert.equal(sorted.find(t => t.startsWith('14/')), tilesOf({ ...area, radius_km: 0 }, 14)[0]);
 });
 
 test('the pieces of map cover the circle', () => {

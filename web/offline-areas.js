@@ -3,7 +3,8 @@ import { api } from './api.js';
 import { keepPage, removeArea, saveArea, savedAreas } from './saved-areas.js';
 
 // `where()`: {lat, lon} of the pin, or null. `nameAt(lat, lon)`: promises a town near there, or null. `show(area)`: opens its list.
-export function bindOfflineAreas({ root, el, lang, t, fmt, where, nameAt, show }) {
+// `styles`: the names of the background map's themes.
+export function bindOfflineAreas({ root, el, lang, t, fmt, styles, where, nameAt, show }) {
   const MB = bytes => `${new Intl.NumberFormat(navigator.language, { maximumFractionDigits: 1 }).format(bytes / 1e6)} MB`;
   const day = date => new Date(`${date}T12:00`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
   const status = el('p', { role: 'status' }), list = el('ul', { className: 'saved-areas' });
@@ -15,8 +16,8 @@ export function bindOfflineAreas({ root, el, lang, t, fmt, where, nameAt, show }
     if (at) keep({ ...at, name: await nameAt(at.lat, at.lon) ?? `${fmt.format(Number(at.lat.toFixed(2)))} ${fmt.format(Number(at.lon.toFixed(2)))}` });
   } });
   root.append(el('summary', { textContent: t('Use without signal', 'Usa senza segnale') }),
-    el('p', { textContent: t('Keeps on this device the trees within 10 km of the pin, with their details, comparisons and leaves on the map. Photos and the background map still need a connection.',
-      'Conserva su questo dispositivo gli alberi entro 10 km dal segnaposto, con schede, confronti e foglie sulla mappa. Le foto e la mappa di sfondo richiedono comunque la connessione.') }),
+    el('p', { textContent: t('Keeps on this device the trees within 10 km of the pin, with their details and comparisons, and the map with its leaves, roads and names: 15 to 60 MB, most in cities. Photos still need a connection.',
+      'Conserva su questo dispositivo gli alberi entro 10 km dal segnaposto, con schede e confronti, e la mappa con foglie, strade e nomi: da 15 a 60 MB, di più in città. Le foto richiedono comunque la connessione.') }),
     save, bar, status, list);
 
   function why(error) {
@@ -32,8 +33,9 @@ export function bindOfflineAreas({ root, el, lang, t, fmt, where, nameAt, show }
     bar.hidden = false;
     status.textContent = t('Saving… keep this page open.', 'Salvataggio in corso… tieni aperta questa pagina.');
     try {
-      await saveArea(api, { ...area, lang }, part => { bar.value = part; });
-      status.textContent = t(`“${area.name}” is saved. Without signal, open Treemaps as usual.`, `«${area.name}» è salvata. Senza segnale, apri Treemaps come al solito.`);
+      const { map } = await saveArea(api, { ...area, lang, styles }, part => { bar.value = part; });
+      status.textContent = t(`“${area.name}” is saved. Without signal, open Treemaps as usual.`, `«${area.name}» è salvata. Senza segnale, apri Treemaps come al solito.`)
+        + (map ? '' : t(' Roads and place names could not be loaded: try “Update” later.', ' Strade e nomi dei luoghi non si sono potuti caricare: prova «Aggiorna» più tardi.'));
     } catch (error) { status.textContent = why(error); }
     saving = false;
     bar.hidden = true;

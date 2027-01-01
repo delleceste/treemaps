@@ -1,6 +1,6 @@
 // Areas kept on this device to use without signal: the trees, their details and comparisons in the browser's database, the page itself and the leaves
-// of the map in its caches. web/sw.js serves those two; api.js asks savedAnswer() when the server does not answer.
-const LIST = 'saved-areas', TILES = 'leaf-tiles', EDGE = 1.5;   // km beyond the circle that its outermost points still tell about
+// and roads of the map in its caches. web/sw.js serves those; api.js asks savedAnswer() when the server does not answer.
+const LIST = 'saved-areas', TILES = 'leaf-tiles', BACKGROUND = 'background-map', EDGE = 1.5;   // km beyond the circle that its outermost points still tell about
 
 export const km = (a, b) => 111.2 * Math.hypot(a.lat - b.lat, (((a.lon - b.lon + 540) % 360) - 180) * Math.cos((a.lat + b.lat) / 360 * Math.PI));
 
@@ -84,7 +84,9 @@ const check = reply => { if (!reply.ok) throw Error(`The server answered ${reply
 
 async function inTurns(items, act, at = 6) {
   const waiting = [...items];
-  await Promise.all(Array.from({ length: at }, async () => { while (waiting.length) await act(waiting.shift()); }));
+  await Promise.all(Array.from({ length: at }, async () => {
+    try { while (waiting.length) await act(waiting.shift()); } catch (error) { waiting.length = 0; throw error; }   // the others stop too
+  }));
 }
 
 // Keeps the files of the page, if they have changed since. The old copy stays until the new one is complete.
@@ -103,21 +105,54 @@ export async function keepPage(tries = 2) {
   for (const old of await caches.keys()) if (old.startsWith('app-') && old !== name) await caches.delete(old);
 }
 
-const wantedTiles = list => new Set(list.flatMap(area => tilesOf(area, area.from)));
 async function dropTiles(list) {   // those that no area needs
-  const wanted = wantedTiles(list), cache = await caches.open(TILES);
-  for (const { url } of await cache.keys()) if (!wanted.has(url.match(/leaves\/(.+)\.mvt$/)?.[1])) await cache.delete(url);
+  for (const [name, first] of [[TILES, area => area.from], [BACKGROUND, () => 0]]) {
+    const wanted = new Set(list.flatMap(area => tilesOf(area, first(area)))), cache = await caches.open(name);
+    for (const { url } of await cache.keys()) {
+      const tile = url.match(/\/(\d+\/\d+\/\d+)(\.mvt)?$/)?.[1];
+      if (tile && !wanted.has(tile)) await cache.delete(url);
+    }
+  }
 }
 
-// `id`: of an area to replace. `progress` gets 0 to 1.
-export async function saveArea(api, { lat, lon, lang, name, id = `${lat.toFixed(4)},${lon.toFixed(4)}` }, progress = () => {}) {
+// The background map of an area, for all its themes. OpenFreeMap allows it: at most 3,000 pieces and 50 MB each time, 4 at once, started by the person
+// (https://openfreemap.org/tos/, read on 2027-01-01). We count them unpacked, which is more than what is sent. In a large city there is no room for all:
+// the coarse pieces come first, then the finest around the centre, and elsewhere the map shows the coarse ones. Gives its size in bytes.
+const MAP = 'https://tiles.openfreemap.org', MOST_BYTES = 47e6, MOST_PIECES = 3000, AT_ONCE = 4;
+export function fromTheCentre({ lat, lon }, tiles) {   // z/x/y, the coarse ones first
+  return tiles.map(tile => {
+    const [z, x, y] = tile.split('/').map(Number), n = 2 ** z;
+    return { tile, z, away: Math.hypot(x + 0.5 - (lon + 180) / 360 * n, y + 0.5 - (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n) };
+  }).sort((a, b) => a.z - b.z || a.away - b.away).map(({ tile }) => tile);
+}
+const LETTERS = ['0-255', '256-511', '768-1023', '1024-1279', '7680-7935', '8192-8447'];   // Latin, Greek, Cyrillic and punctuation
+async function keepBackground(area, styles, progress) {
+  const cache = await caches.open(BACKGROUND);
+  const { tiles: [address] } = await check(await fetch(`${MAP}/planet`)).json();
+  const files = new Map([`${MAP}/planet`, ...styles.map(name => `${MAP}/styles/${name}`), ...['.json', '.png', '@2x.json', '@2x.png'].map(end => `${MAP}/sprites/ofm_f384/ofm${end}`),
+    ...['Regular', 'Bold', 'Italic'].flatMap(face => LETTERS.map(range => `${MAP}/fonts/Noto%20Sans%20${face}/${range}.pbf`))].map(url => [url, url]));
+  for (const tile of fromTheCentre(area, tilesOf(area, 0))) files.set(`${MAP}/planet/${tile}`, address.replace('{z}/{x}/{y}', tile));   // kept as sw.js looks for them
+  if (files.size > MOST_PIECES) throw Error('too large');
+  let size = 0, done = 0;
+  await inTurns(files, async ([key, url]) => {
+    if (size > MOST_BYTES) return;
+    const reply = check(await fetch(url)), body = await reply.arrayBuffer();
+    size += body.byteLength;
+    await cache.put(key, new Response(body, { headers: { 'Content-Type': reply.headers.get('Content-Type') ?? 'application/octet-stream' } }));
+    progress(++done / files.size);
+  }, AT_ONCE);
+  return size;
+}
+
+// `styles`: the themes of the background map. `id`: of an area to replace. Gives the area; its `map` tells whether the background map could be kept too. `progress` gets 0 to 1.
+export async function saveArea(api, { lat, lon, lang, name, styles, id = `${lat.toFixed(4)},${lon.toFixed(4)}` }, progress = () => {}) {
   try {
     await turnOn();
     progress(0.05);
     const pack = await api('area?' + new URLSearchParams({ lat: lat.toFixed(4), lon: lon.toFixed(4), lang }));
-    progress(0.4);
+    progress(0.25);
     await keepPage();
-    progress(0.5);
+    progress(0.3);
     const area = { id, name, lat: pack.lat, lon: pack.lon, radius_km: pack.radius_km, from: pack.leaves.minzoom, date: new Date().toISOString().slice(0, 10) };
     const cache = await caches.open(TILES), tiles = tilesOf(area, area.from);
     let done = 0, size = JSON.stringify(pack).length;
@@ -125,16 +160,22 @@ export async function saveArea(api, { lat, lon, lang, name, id = `${lat.toFixed(
       const path = pack.leaves.tiles.replace('{z}/{x}/{y}', tile), body = await check(await fetch(path)).arrayBuffer();
       size += body.byteLength;
       await cache.put(path.split('?')[0], new Response(body, { headers: { 'Content-Type': 'application/vnd.mapbox-vector-tile' } }));
-      progress(0.5 + 0.5 * ++done / tiles.length);
+      progress(0.3 + 0.2 * ++done / tiles.length);
     });
+    let map = true;
+    try { size += await keepBackground(area, styles, part => progress(0.5 + 0.5 * part)); } catch (error) {
+      if (error.name === 'QuotaExceededError') throw error;
+      map = false;   // the trees are worth keeping without it
+    }
     await inStore('readwrite', store => store.put(pack, id));
-    keepList([{ ...area, size }, ...savedAreas().filter(a => a.id !== id)]);
+    keepList([{ ...area, size, map }, ...savedAreas().filter(a => a.id !== id)]);
     packs.delete(id);
+    navigator.storage?.persist?.().catch(() => {});   // asks the browser not to clear it when space runs short
+    return { ...area, size, map };
   } catch (error) {
     await tidy().catch(() => {});
     throw error;
   }
-  navigator.storage?.persist?.().catch(() => {});   // asks the browser not to clear it when space runs short
 }
 
 export async function removeArea(id) {
@@ -149,6 +190,6 @@ export async function removeArea(id) {
 async function tidy() {
   const left = savedAreas();
   if (left.length) return dropTiles(left);
-  if (window.caches) for (const name of await caches.keys()) if (name === TILES || name.startsWith('app-')) await caches.delete(name);
+  if (window.caches) for (const name of await caches.keys()) if ([TILES, BACKGROUND].includes(name) || name.startsWith('app-')) await caches.delete(name);
   await (await navigator.serviceWorker?.getRegistration('/'))?.unregister();
 }

@@ -357,11 +357,11 @@ function lightenNames() {
   }
 }
 
-async function setTheme(name) {
+async function setTheme(name, again = plain) {   // `again`: load it anew, even if it is the one shown
   const mine = ++themeRequest;
   theme = name;
   renderThemes();
-  if (styleName() === shownStyle && !plain) { remember('map-theme', theme); return; }
+  if (styleName() === shownStyle && !again) { remember('map-theme', theme); return; }
   let style;
   try {
     const answer = await fetch(styleUrl());
@@ -392,7 +392,7 @@ async function setTheme(name) {
   syncMap();
 }
 darkDevice.onchange = () => { if (theme === 'auto') setTheme('auto'); };
-addEventListener('online', () => { if (plain) setTheme(theme); });   // the background map comes back
+addEventListener('online', () => { if (plain || disconnected()) setTheme(theme, true); });   // the background map comes back, and its missing pieces
 
 function renderThemes() {
   const box = $('themes');
@@ -1071,7 +1071,7 @@ const savedGuideView = recall('field-guide-view');
 let guideView = Object.hasOwn(guideViews, savedGuideView) ? savedGuideView : recall('nearby-list') === false ? 'cloud' : 'list';
 
 const offlineAreas = bindOfflineAreas({
-  root: $('offline-areas'), el, lang, t, fmt,
+  root: $('offline-areas'), el, lang, t, fmt, styles: Object.keys(THEMES).filter(name => name !== 'auto'),
   where: () => state.place && point ? { lon: point[0], lat: point[1] } : null,
   async nameAt(lat, lon) {   // from the background map, if it shows one within 15 km
     if (!map.loaded()) await Promise.race([new Promise(done => map.once('idle', done)), new Promise(done => setTimeout(done, 3000))]);
