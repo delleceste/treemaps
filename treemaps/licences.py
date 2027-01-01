@@ -45,6 +45,16 @@ LICENCES = {
     "ODbL 1.0": dict(
         url="https://opendatacommons.org/licenses/odbl/summary/", lang="en",
         terms="You must attribute any public use of the database, or works produced from the database, in the manner specified in the ODbL."),
+    "OGL Ontario 1.0": dict(
+        url="https://www.ontario.ca/page/open-government-licence-ontario", lang="en",
+        terms="You must […] Acknowledge the source of the Information by including any attribution statement specified by the Information Provider(s) and, "
+              "where possible, provide a link to this licence. […] This licence does not grant you any right to use the Information in a way that "
+              "suggests any official status or that the Information Provider endorses you or your use of the Information."),
+    "OGL British Columbia 2.0": dict(
+        url="https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61", lang="en",
+        terms="You must […] Acknowledge the source of the Information by including any attribution statement specified by the Information Provider(s) and, "
+              "where possible, provide a link to this licence […] This licence does not grant you any right to use the Information in a way that "
+              "suggests any official status or that the Information Provider endorses you or your use of the Information"),
 }
 
 

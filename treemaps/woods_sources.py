@@ -132,6 +132,8 @@ class Source:
     join: tuple | None = None            # for shapefiles whose trees are in a table of their own: (attribute, URL, name in data/maps/, path -> {attribute: more attributes})
     query: str | None = None             # for GeoPackages with several tables: what to select, {sheet} being the end of the file's name
     sql: str = ""           # for files that Python cannot read: what ogr2ogr takes from them, before it joins neighbours that are alike
+    layers: dict | None = None           # with `sql`: {name in data/maps/: the layer it calls {layer}}
+    parts: tuple = ("",)    # with `sql`: a large file is converted in parts, each called {part}
     joined: bool = False    # small neighbouring areas of one type become one wood: `query` gives their area and `square`, and those of a square are joined
     by_hand: bool = False   # the files need a login: the user downloads them from `page`
     raster: Raster | None = None         # for a map of pixels: how to make outlines of it
@@ -551,6 +553,104 @@ def estimated(classes):
     return read, lambda name, row: [species for species in classes[row["class"] - 1][1:] if species]
 
 
+# Ontario and British Columbia: forest inventories with the share of each species, as codes, from the official tables: "FIM Forest Resources Inventory
+# Technical Specifications" (November 2009, A1.15) and "Inventory Ground Sampling Field Guide" (Tree Species). None: groups, hybrids and genera.
+ONTARIO = {code: (english, species) for code, english, species in (item.strip().split(" = ") for item in """
+Ab = black ash = Fraxinus nigra; Ag = red ash = Fraxinus pennsylvanica; Aw = white ash = Fraxinus americana; Bb = blue-beech = Carpinus caroliniana; Bc = cherry birch =
+Betula lenta; Bd = basswood = Tilia americana; Be = American beech = Fagus grandifolia; Bf = balsam fir = Abies balsamea; Bg = grey birch = Betula populifolia; Bl = big leaf
+linden = Tilia platyphyllos; Bn = butternut = Juglans cinerea; Bp = European white birch = Betula pendula; Bw = white birch = Betula papyrifera; By = yellow birch =
+Betula alleghaniensis; Cb = black cherry = Prunus serotina; Cd = American chestnut = Castanea dentate; Cr = eastern red cedar = Juniperus virginiana; Ct = cucumber tree =
+Magnolia acuminata; Cw = eastern white cedar = Thuja occidentalis; Er = red elm = Ulmus rubra; Ew = white elm = Ulmus americana; Hb = bitternut hickory = Carya cordiformis;
+He = eastern hemlock = Tsuga canadensis; Hs = shagbark hickory = Carya ovata; Iw = ironwood = Ostrya virginiana; La = tamarack = Larix laricina; Lb = black locust =
+Robinia pseudoacacia; Le = European larch = Larix decidua; Mb = black maple = Acer nigrum; Mh = sugar maple = Acer saccharum; Mm = Manitoba maple = Acer negundo; Mn = Norway
+maple = Acer platanoides; Mp = striped maple = Acer pensylvanicum; Mr = red maple = Acer rubrum; Ms = silver maple = Acer saccharinum; Mt = mountain maple = Acer spicatum; Ob =
+bur oak = Quercus macrocarpa; Op = pin oak = Quercus palustris; Or = red oak = Quercus rubra; Ow = white oak = Quercus alba; Pb = balsam poplar = Populus balsamifera; Pe =
+silver poplar = Populus alba; Pj = jack pine = Pinus banksiana; Pl = largetooth aspen = Populus grandidentata; Pn = Austrian pine = Pinus nigra; Pr = red pine = Pinus
+resinosa; Ps = Scots pine = Pinus sylvestris; Pt = trembling aspen = Populus tremuloides; Pw = white pine = Pinus strobus; Sb = black spruce = Picea mariana; Sc = Colorado
+spruce = Picea pungens; Sn = Norway spruce = Picea abies; Sr = red spruce = Picea rubens; Sw = white spruce = Picea glauca; Tp = tulip tree = Liriodendron tulipifera; Wb =
+black walnut = Juglans nigra""".replace("\n", " ").replace("dentate", "dentata").split(";"))}
+BRITISH_COLUMBIA = {code: (english, species) for code, english, species in (item.strip().split(" = ") for item in """
+BA = amabilis fir = Abies amabilis; BG = grand fir = Abies grandis; BL = subalpine fir = Abies lasiocarpa; CW = western redcedar = Thuja plicata; FD = Douglas-fir =
+Pseudotsuga menziesii; FDC = coastal Douglas-fir = Pseudotsuga menziesii; FDI = interior Douglas-fir = Pseudotsuga menziesii; HM = mountain hemlock = Tsuga mertensiana; HW =
+western hemlock = Tsuga heterophylla; JR = Rocky Mountain juniper = Juniperus scopulorum; LA = alpine larch = Larix lyallii; LT = tamarack = Larix laricina; LW = western
+larch = Larix occidentalis; PA = whitebark pine = Pinus albicaulis; PF = limber pine = Pinus flexilis; PJ = jack pine = Pinus banksiana; PL = lodgepole pine = Pinus
+contorta; PLC = coastal lodgepole pine = Pinus contorta; PLI = interior lodgepole pine = Pinus contorta; PW = western white pine = Pinus monticola; PY = ponderosa pine =
+Pinus ponderosa; SB = black spruce = Picea mariana; SE = Engelmann spruce = Picea engelmannii; SS = Sitka spruce = Picea sitchensis; SW = white spruce = Picea glauca; TW =
+western yew = Taxus brevifolia; YC = yellow-cedar = Callitropsis nootkatensis; ACB = balsam poplar = Populus balsamifera; ACT = black cottonwood = Populus trichocarpa; AT =
+trembling aspen = Populus tremuloides; DR = red alder = Alnus rubra; EP = paper birch = Betula papyrifera; EW = water birch = Betula occidentalis; GP = Pacific dogwood =
+Cornus nuttallii; KC = cascara = Frangula purshiana; MB = bigleaf maple = Acer macrophyllum; QG = Garry oak = Quercus garryana; RA = arbutus =
+Arbutus menziesii""".replace("\n", " ").split(";"))}
+CANADA_GROUPS = dict(ontario=dict(PO="poplar", CE="cedar", Hi="hickory", OX="oak", SX="spruce", PX="pine", AX="ash"),
+                     bc=dict(S="spruce", SX="hybrid spruce", SXW="hybrid spruce", SXL="hybrid spruce", SXS="hybrid spruce", SXE="hybrid spruce", AC="poplar", E="birch",
+                             EA="Alaska paper birch", B="fir", H="hemlock", P="pine", L="larch", A="poplar", AX="hybrid poplar"))
+# The stands, in the order of the squares of 4 km in which neighbours alike are joined. `joined` wants an area too, but the outlines are measured instead.
+CANADA_STANDS = """SELECT a.comp, a.square, 0 AS area, a.geom
+    FROM (SELECT fid, square FROM areas ORDER BY square LIMIT -1) q CROSS JOIN areas a ON a.fid = q.fid"""
+CANADA_SQUARE = "CAST(ST_X(ST_Centroid(Shape)) / 4000 + 1000 AS INTEGER) * 10000 + CAST(ST_Y(ST_Centroid(Shape)) / 4000 AS INTEGER) AS square, Shape"
+# FOR is productive forest: not the treed bogs and rocks, water, or fields. DEPHARV and DEPNAT: lately cut or burnt, and not grown again yet.
+ONTARIO_FORESTS = f"""SELECT OSPCOMP AS comp, {CANADA_SQUARE} FROM "{{layer}}" WHERE POLYTYPE = 'FOR' AND trim(OSPCOMP) <> '' AND trim(DEVSTAGE) NOT IN ('DEPHARV', 'DEPNAT')"""
+# A file for each management unit: name here, name at the publisher, layer with the stands.
+ONTARIO_UNITS = [line.split() for line in """
+AbitibiRiver_2011 pp_FRI_FIMv2_AbitibiRiver_2011_2D.zip Polygon_Forest_Updated24072018
+AlgomaForest_2013 pp_FRI_FIMv2_AlgomaForest_2013_2D.zip Algoma_Forest_2D
+AlgonquinPark_2011 pp_FRI_FIMv2_AlgonquinPark_2011_2D.zip Polygon_Forest_2D
+BancroftMindenForest_2008 pp_FRI_FIMv2_BancroftMindenForest_2008_2D.zip BA_FinalLayer
+MarathomBlock_2008 pp_FRI_FIMv2_MarathomBlock_2008_2D.zip Marathon_Block
+BlackSpruceForest_2015 pp_FRI_FIMv2_BlackSpruceForest_2015_2D.zip FOREST_2D
+CaribouForest_175_2012 pp_FRI_FIMv2_CaribouForest_(175)_2012_2D.zip Polygon_Forest
+CrossrouteForest_2010 pp_FRI_FIMv2_CrossrouteForest_2D_2010.zip Crossroute_Forest
+Dogriver_MatawinForest_2012 pp_FRI_FIMv2_Dogriver_MatawinForest_2012_2D.zip Polygon_Forest
+DrydenForest_2015 pp_FRI_FIMv2_DrydenForest_2015_2D.zip Polygon_Forest_2D
+EnglishRiverForest_2013 pp_FRI_FIMv2_EnglishRiverForest_2013_2D.zip Polygon_Forest_Trim
+FARNORTHCENTRAL_2016 pp_FRI_FIMv2_FARNORTHCENTRAL_2016_2D.gdb.zip Final_FNC
+FARNORTHEAST_2016 pp_FRI_FIMv2_FARNORTHEAST_2016_2D_DRAFT.gdb.zip FarNorEast_INV_2
+Far_North_West_2016 pp_FRI_FIMv2_Far_North_West_2016_2D.gdb.zip Far_North_West_Forest_2D
+FrenchSevernForest_2011 pp_FRI_FIMv2_FrenchSevernForest_2011_2D.zip French_Severn_Forest
+GordenCosensForest_2012 pp_FRI_FIMv2_GordenCosensForest_2012_2D.zip Polygon_Forest
+HearstForest_2007 pp_FRI_FIMv2_HearstForest_2007_2D.zip Polygon_Forest
+KenoraForest_644_2015 pp_FRI_FIMv2_KenoraForest_(644)_2015_2D.zip Polygon_Forest_Kenora_2D
+LacSeulForest_2015 pp_FRI_FIMv2_LacSeulForest_2015_2D.zip Lac_Seul_Forest_2D
+LakeNipigonForest_2014 pp_FRI_FIMv2_LakeNipigonForest_2014_2D.zip LakeNipForest
+LakeSuperior_PP_2016 pp_FRI_FIMv2_LakeSuperior_(PP)_2016_2D.zip Pforest_LSPP_Nov24_2017
+LakeHeadForest_796_2009 pp_FRI_FIMv2_LakeHeadForest_(796)_2009_2D.zip LAKEHEAD_FOREST
+MagpieForest565_2014 pp_FRI_FIMv2_MagpieForest(565)_2014_2D.zip Pforest_2D
+Martel_Forest509_2015 pp_FRI_FIMv2_Martel_Forest(509)_2015_2D.zip MAR_FRI_2D
+MazinawLanark_Forest_140_2014 pp_FRI_FIMv2_MazinawLanark_Forest_(140)_2014_2D.zip forest_2D
+Nagagami_Forest390_2014 pp_FRI_FIMv2_Nagagami_Forest(390)_2014_2D.zip NagInv_Version3
+NorthShore_Forest_630_2013 pp_FRI_FIMv2_NorthShore_Forest_(630)_2013_2D.zip Northshore_2D
+Ogoki_Forest_796_2010 pp_FRI_FIMv2_Ogoki_Forest_(796)_2010_2D.zip Polygon_Forest_2D
+PinelandForest421_2011 pp_FRI_FIMv2_PinelandForest(421)_2011_2D.zip Pineland_eFRI
+PukaskwaPark_2012 pp_FRI_FIMv2_PukaskwaPark_2012_2D.zip Pukaskwa_FRI_2D
+QueticoPP_2009 pp_FRI_FIMv2_QueticoPP_2009_2D.zip Polygon_Forest_2D
+RedLakeForest_2010 pp_FRI_FIMv2_RedLakeForest_2010_2D.zip Redlake
+SapaweForest853_2013 pp_FRI_FIMv2_SapaweForest(853)_2013_2D.zip Sapawe_Pforest_noER_noCR
+SpanishForest210_2013 pp_FRI_FIMv2_SpanishForest(210)_2013_2D.zip SpanishForest_2D
+SudburyForest889_2013 pp_FRI_FIMv2_SudburyForest(889)_2013_2D.zip Sudbury_Forest2D
+TemagamiForest898_2013 pp_FRI_FIMv2_TemagamiForest(898)_2013_2D.zip Temagami
+TimiskamingForest280_2014 pp_FRI_FIMv2_TimiskamingForest(280)_2014_2D.zip Polygon_Forest_2D
+TroutLakeForest120_2013 pp_FRI_FIMv2_TroutLakeForest(120)_2013_2D.zip Polygon_Forest_13082016
+Wabakimi_PP_2012 pp_FRI_FIMv2_Wabakimi_PP_2012_2D.zip Polygon_Forest
+WabigoonForest130_2010 pp_FRI_FIMv2_WabigoonForest(130)_2010_2D.zip Wabigoon_2D
+WhiskeyJack_2008 pp_FRI_FIMv2_WhiskeyJack_2008_2D.zip Pforest2D
+WhiteRiverForest_2010 pp_FRI_FIMv2_WhiteRiverForest_2010_2D.zip Polygon_Forest
+WoodlandCaribouPP_2009 pp_FRI_FIMv2_WoodlandCaribouPP_2009_2D.zip WCP_Seamless
+Nipissing 7ef7f1e9-6db6-4f56-86d4-cd7f2cb9c82a-NiF.zip Nipissing_Forest_3D
+""".strip().split("\n")]
+
+
+def canada_shares(row):
+    """[(code, % of the crown cover), ...] of a stand, the largest first. Ontario writes "Sb  60Bf  40", and British Columbia's columns are put together alike."""
+    return sorted(((code, int(share)) for code, share in re.findall(r"([A-Za-z]+) *(\d+)", row["comp"])), key=lambda t: -t[1])
+
+
+def stands_of(species, groups):
+    """`read` and `trees` for such a map: the type tells the leading species, and the trees are those with a fifth of the stand or more."""
+    def read(row):
+        shares = canada_shares(row)
+        return (f"Forest, leading species {species[shares[0][0]][0] if shares[0][0] in species else groups.get(shares[0][0], shares[0][0])}", "") if shares else None
+    return read, lambda name, row: list(dict.fromkeys(species[code][1] for code, share in canada_shares(row) if share >= 20 and code in species))
+
+
 # Portugal: the woods, and the pastures and fields under trees (montado), among the classes of its map of land use. Its words name one species each, except
 # "eucalipto": nearly all of it is Eucalyptus globulus (florestas.pt, "As espécies florestais mais comuns"). "Azinheira" is the holm oak that GBIF calls
 # Quercus rotundifolia, as nine in ten of its records in Portugal do; Spain's map says Quercus ilex for it.
@@ -758,6 +858,12 @@ SOURCES = dict(
         [("https://geo2.dgterritorio.gov.pt/cos/S2/COS2025/COS2025v1-S2-gpkg.zip", "COS2025v1-S2-gpkg.zip")],
         3763, "", lambda row: (row["cos25v1_n4_l"], ""), trees_portugal, area="PT",
         query="SELECT cos25v1_n4_l, geom FROM cos2025v1 WHERE cos25v1_n4_c GLOB '5.1.*' OR cos25v1_n4_c GLOB '4.*'"),
+    ontario=Source(
+        24, "Ontario", None, "Contains information licensed under the Open Government Licence – Ontario: Forest Resources Inventory, Packaged Products Version 2, units dated 2007 to 2016, "
+        "neighbouring stands of a kind joined (OGL Ontario 1.0)", "https://www.arcgis.com/home/item.html?id=9de0dad6f1b3435eb46df8ee49f4ecfd",
+        [(f"https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/{quote(file)}", f"ontario-{unit}.gdb.zip") for unit, file, _ in ONTARIO_UNITS],
+        3161, "", *stands_of(ONTARIO, CANADA_GROUPS["ontario"]), area="CA", sql=ONTARIO_FORESTS, joined=True, query=CANADA_STANDS,
+        layers={f"ontario-{unit}.gdb.zip": layer for unit, _, layer in ONTARIO_UNITS}),
     iceland=Source(
         23, "Iceland", 2026, "Land og skógur, Ræktað skóglendi and Náttúrulegt birkilendi á Íslandi (CC BY 4.0)",
         "https://gatt.natt.is/geonetwork/srv/api/records/%7BCA9E0748-7B39-4651-9B5F-157792F019D8%7D",

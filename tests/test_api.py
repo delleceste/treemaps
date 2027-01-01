@@ -1083,7 +1083,7 @@ def test_sources_are_told_apart():
     sources = woods_sources.SOURCES.values()
     files = [name for s in sources for _, name in s.files]
     assert len({s.number for s in sources}) == len({s.credit for s in sources}) == len(sources) and len(set(files)) == len(files)
-    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)", "(Licence Ouverte 2.0)", "(no conditions apply)", "(NLOD 1.0)", "(dl-de/by-2-0)", "(CC0 1.0)")) for s in sources)
+    assert all(s.page.startswith("https://") and s.credit.endswith(("(IODL 2.0)", "(CC BY 4.0)", "(Licence Ouverte 2.0)", "(no conditions apply)", "(NLOD 1.0)", "(dl-de/by-2-0)", "(CC0 1.0)", "(OGL Ontario 1.0)", "(OGL British Columbia 2.0)")) for s in sources)
 
 
 def ring(west, south, east, north, clockwise=True):
@@ -1494,6 +1494,39 @@ def test_norway_names_spruce_only_where_no_other_is_planted():
     assert trees(3, 5001) == ["Picea abies", "Pinus sylvestris"] and trees(3, 1103) == trees(2, 3403) == ["Pinus sylvestris"] and trees(5, 3403) == []
     assert trees(4, 3403) == [] and trees(4, 3403, gran=1) == ["Picea abies"] and trees(4, 4601, 1, 1) == ["Pinus sylvestris"]
     assert len(norway.files) == 15 and "/56_25835_" in norway.files[-1][0] and "/18_25833_" in norway.files[3][0]
+
+
+def test_stands_of_ontario_and_british_columbia_name_their_trees():
+    read, trees = woods_sources.stands_of(woods_sources.ONTARIO, woods_sources.CANADA_GROUPS["ontario"])
+    row = dict(comp="Bf  20Sb  50PO  20Cw  10")
+    assert read(row) == ("Forest, leading species black spruce", "") and trees("", row) == ["Picea mariana", "Abies balsamea"]   # cedar has too little, PO is a group
+    assert read(dict(comp="PO 100")) == ("Forest, leading species poplar", "") and read(dict(comp=" ")) is None
+    for table, groups in ((woods_sources.ONTARIO, "ontario"), (woods_sources.BRITISH_COLUMBIA, "bc")):
+        assert not set(table) & set(woods_sources.CANADA_GROUPS[groups])
+        assert all(re.fullmatch(r"[A-Z][a-z]+ [a-z]+", species) and "\n" not in english for english, species in table.values())
+
+
+@pytest.mark.skipif(not shutil.which("gdal") or not shutil.which("ogr2ogr"), reason="needs GDAL 3.11 or later")
+def test_large_inventories_are_thinned_in_parts_and_then_joined(tmp_path):
+    wavy = [(500 + (3 if i % 2 else 0), i * 4.0) for i in range(251)]   # the border of two stands, a point every 4 m
+    left, right = [(0, 0), *wavy, (0, 1000), (0, 0)], [(1000, 0), *wavy, (1000, 1000), (1000, 0)]
+    shape = lambda ring: dict(type="Polygon", coordinates=[ring])
+    stands = [dict(type="Feature", properties=dict(sheet=sheet, comp=comp), geometry=shape(ring))
+              for sheet, comp, ring in (("a", "Sb 100", left), ("a", "Sb 100", right), ("b", "Pj 100", left))]
+    (tmp_path / "x.json").write_text(json.dumps(dict(type="FeatureCollection", features=stands)))
+    subprocess.run(["ogr2ogr", tmp_path / "x.gdb", tmp_path / "x.json", "-f", "OpenFileGDB", "-a_srs", "EPSG:3005", "-nln", "stands", "-lco", "GEOMETRY_NAME=Shape",
+                    "-nlt", "MULTIPOLYGON"], check=True)
+    with zipfile.ZipFile(tmp_path / "x.gdb.zip", "w") as z:
+        for f in (tmp_path / "x.gdb").iterdir():
+            z.write(f, f"x.gdb/{f.name}")
+        z.writestr("x.gdb/stray.shp", b"")   # as in Ontario's Trout Lake
+    shutil.rmtree(tmp_path / "x.gdb")
+    source = dataclasses.replace(woods_sources.SOURCES["ontario"], files=[("", "x.gdb.zip")], epsg=3005, parts=("a", "b"), layers={"x.gdb.zip": "stands"},
+                                 sql=f"SELECT comp, {woods_sources.CANADA_SQUARE} FROM {{layer}} WHERE sheet = '{{part}}'")
+    found = [(row["comp"], decode(data)) for row, decode, data in import_woods.areas_of(source, tmp_path)]
+    assert [(comp, len(rings), round(-sum(map(import_woods.signed_area, rings)))) for comp, rings in found][0] == ("Sb 100", 1, 1_000_000)   # no seam is left
+    assert found[1][0] == "Pj 100" and len(found[1][1][0]) < 20   # the waves of 3 m are gone
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["x.gdb.a.gpkg", "x.gdb.b.gpkg", "x.gdb.zip", "x.json"]
 
 
 @pytest.mark.skipif(not shutil.which("ogr2ogr"), reason="needs ogr2ogr")

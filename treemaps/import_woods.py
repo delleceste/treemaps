@@ -21,6 +21,8 @@ import tempfile
 import time
 import zipfile
 from collections import defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager, nullcontext
 from functools import lru_cache, partial
 from itertools import groupby, islice
 from multiprocessing import Pool
@@ -203,14 +205,36 @@ def geopackage(path, source):
         db.close()
 
 
-def converted(path, source):
-    """A GeoPackage with what source.sql picks from a file that Python cannot read, neighbours alike in all columns made one. Kept for the next time."""
-    out, picked, new = (path.with_suffix(ending) for ending in (".gpkg", ".picked.gpkg", ".new.gpkg"))
-    if not out.exists():
-        run = lambda *args: subprocess.run(["ogr2ogr", *args, "-nln", "areas", "-lco", "GEOMETRY_NAME=geom", "-lco", "SPATIAL_INDEX=NO"], check=True)
-        picked.unlink(missing_ok=True)
-        new.unlink(missing_ok=True)
-        run(picked, path, "-t_srs", f"EPSG:{source.epsg}", "-dialect", "SQLite", "-sql", source.sql)
+DATABASE_FILE = re.compile(r"/(a[0-9a-f]{8}\.\w+|gdb|timestamps)$", re.I)   # with a shapefile left among these, GDAL opens that instead
+
+
+@contextmanager
+def unzipped(path):
+    """The largest Esri geodatabase in a zip, as a folder: GDAL reads one inside a zip very slowly when it is large."""
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder, zipfile.ZipFile(path) as archive:
+        sizes = defaultdict(int)
+        for f in archive.infolist():
+            if inner := re.match(r"(.*?\.gdb)/", f.filename, re.I):
+                sizes[inner[1]] += f.file_size
+        name = max(sizes, key=sizes.get)
+        archive.extractall(folder, [f for f in archive.infolist() if f.filename.startswith(name + "/") and DATABASE_FILE.search(f.filename)])
+        yield Path(folder) / name
+
+
+def to_geopackage(out, database, source, **names):
+    """What source.sql picks from a file that Python cannot read, as a GeoPackage. Neighbours alike in all columns are made one here, unless `joined`
+    does it later."""
+    picked, new = out.with_suffix(".picked.gpkg"), out.with_suffix(".new.gpkg")
+    picked.unlink(missing_ok=True)
+    new.unlink(missing_ok=True)
+    run = lambda *args: subprocess.run(["ogr2ogr", *args, "-nln", "areas", "-lco", "GEOMETRY_NAME=geom", "-lco", "SPATIAL_INDEX=NO"], check=True)
+    if source.joined:
+        run(picked, database, "-dim", "XY", "-nlt", "CONVERT_TO_LINEAR", "-nlt", "PROMOTE_TO_MULTI", "-dialect", "SQLite", "-sql", source.sql.format(**names))
+        # Inventories have a point every few metres. This thins a border alike on both sides, so that `joined_rings` still finds it.
+        subprocess.run(["gdal", "vector", "pipeline", "--quiet", "read", picked, "!", "simplify-coverage", "--tolerance", "5",
+                        "!", "reproject", "--dst-crs", f"EPSG:{source.epsg}", "!", "write", "--lco", "SPATIAL_INDEX=NO", new], check=True)
+    else:
+        run(picked, database, "-t_srs", f"EPSG:{source.epsg}", "-dialect", "SQLite", "-sql", source.sql)
         db = sqlite3.connect(picked)
         kinds = ", ".join(c[1] for c in db.execute("PRAGMA table_info(areas)") if c[1] not in ("fid", "geom"))
         db.execute(f"CREATE INDEX kinds ON areas({kinds})")   # without it ogr2ogr sorts all outlines in memory, 8 GB for Vestland
@@ -219,9 +243,19 @@ def converted(path, source):
         # One outline that crosses itself would make the union of its whole group empty.
         run(new, picked, "-explodecollections", "-sql",
             f"SELECT {kinds}, ST_CollectionExtract(ST_Union(ST_MakeValid(geom)), 3) AS geom FROM areas GROUP BY {kinds}")
-        picked.unlink()
-        new.rename(out)
-    return out
+    picked.unlink()
+    new.rename(out)
+
+
+def converted(path, source):
+    """The GeoPackages made of a download, one for each of source.parts. Kept for the next time."""
+    outs = {part: path.with_suffix(f".{part}.gpkg" if part else ".gpkg") for part in source.parts}
+    if todo := {part: out for part, out in outs.items() if not out.exists()}:
+        with unzipped(path) if source.joined else nullcontext(path) as database, ThreadPoolExecutor(4) as threads:   # each may take 4 GB of memory
+            layer = (source.layers or {}).get(path.name)
+            for done in [threads.submit(to_geopackage, out, database, source, layer=layer, part=part) for part, out in todo.items()]:
+                done.result()
+    return list(outs.values())
 
 
 def joined(source, rows):
@@ -278,13 +312,12 @@ def areas_of(source, folder):
         more = table(fetch(url, folder / name))
     for url, name in source.files:
         path, before = fetch(url, folder / name), count
-        if source.sql:
-            path = converted(path, source)
-        if source.query or path.suffix == ".gpkg":
-            rows = geopackage(path, source)
-            for row, geometry in joined(source, rows) if source.joined else rows:
-                count += 1
-                yield row, joined_rings if source.joined else gpkg_rings, geometry
+        if source.sql or source.query or path.suffix == ".gpkg":
+            for package in converted(path, source) if source.sql else [path]:
+                rows = geopackage(package, source)
+                for row, geometry in joined(source, rows) if source.joined else rows:
+                    count += 1
+                    yield row, joined_rings if source.joined else gpkg_rings, geometry
             continue
         if name.endswith(".json"):
             for row, rings in esri_page(path, source, name == source.files[-1][1]):

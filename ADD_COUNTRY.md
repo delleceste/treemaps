@@ -96,13 +96,13 @@ kill $(cat data/service.pid)
 
 Strike out what is done. In this order:
 
-1. ~~The user submits Europe's second request, the United States and Turkey~~: done on 1 January 2027, keys in `treemaps/data_sources.py`. `ca.sql` and `ru.sql` are still to be submitted, at <https://www.gbif.org/occurrence/download/sql>.
+1. ~~The user submits Europe's second request, the United States and Turkey~~: done on 1 January 2027, keys in `treemaps/data_sources.py`. Canada and Russia too, the same day: no request is open.
 2. **Merge** the branch `similar-trees` into `main`, once the other work in the main folder is committed. Load nothing before: the importer on `main` does not know the
    genera that GBIF names differently.
 3. **Load Europe's second export**: `python -m treemaps.import_gbif KEY`. It brings the dwarf fan palm, the Leyland cypress, *Myrica faya* (11,968 records, for GBIF *Morella*), *Nothofagus alpina* and
    *N. obliqua* (1,236, *Lophozonia*), *Rhamnus fallax* (333, *Atadinus*) and a few *Malus* and *Echinopsis*. Check that *Myrica gale* still has its 47,000 squares.
 4. **Load China again**, from the file already in `data/gbif-exports/`: `python -m treemaps.import_gbif 0026638-261214114630708`. It brings back 28 species of trees, such as *Myrica rubra*.
-   China, the United States, Europe's second export and Turkey are already loaded in `data/records-next/records.sqlite`, a copy of the live records of 31 December 2026. If those have not changed, move it
+   China, the United States, Europe's second export, Turkey, Canada and Russia are already loaded in `data/records-next/records.sqlite`, a copy of the live records of 31 December 2026. If those have not changed, move it
    over `data/records.sqlite` instead of steps 3 to 5, then run `python -m treemaps.wide`. The common names of the new species are only fetched by `import_gbif` itself.
 5. **Load the United States** (`python -m treemaps.import_gbif 0030038-261214114630708`) **and Turkey.** Then look for piled specimens (step 1.5), put the key in `EXPORTS` in `treemaps/data_sources.py`, as for Europe's, and change the texts that say "read live".
 6. **Put the new forest data in place**: Portugal and Iceland are loaded, with all the other maps, in `data/woods-next/full/woods.sqlite` (1 January 2027). If `data/woods.sqlite` has not changed since 31 December 2026,
@@ -128,8 +128,8 @@ Strike out what is done. In this order:
 | Bulgaria | loaded | Not loaded: the map is very good, but nothing allows its reuse yet. The user can ask the forest agency. See below |
 | Moldova | loaded, but only 815 squares | Not loaded: the official map has species for its 89,635 areas (bare ones have none), but the forest catalogue record says "Cu drept de autor". One letter may settle it. See below |
 | Czechia | loaded | open map found and described, not loaded: **the user has to download 14 files, which needs an account**. See below |
-| Canada | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ca.sql`; leaves done | Québec loaded, 1,460,242 woods. See below |
-| Russia | in the list of areas, read live from GBIF until the user submits `docs/gbif-export/ru.sql`; the part west of the Urals is loaded with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
+| Canada | 720,241 records of 386 genera, key `0030153-261214114630708`, loaded in a copy and live after the merge; 16 centres of the country and its provinces are in `NOWHERE`; leaves done | Québec loaded, 1,460,242 woods. See below |
+| Russia | the whole country loaded in a copy, key `0030156-261214114630708`, live after the merge; until then the part west of the Urals, with Europe; leaves done | nothing loaded: the official map names the main tree of each stand, but has no licence. See below |
 | United States | 3.4 million records of 554 genera, key `0030038-261214114630708`, loaded in a copy and live after the merge; until then read live from GBIF. Three points that are no place left out (`NOWHERE`); leaves done | looked at, nothing loaded. See below |
 | Mexico | not added yet; one query, for the user to submit | looked at, nothing loaded. See below |
 | Ukraine | loaded | nothing loaded: the official map of stands is closed to the public. See below |
@@ -397,7 +397,7 @@ Strike out what is done. In this order:
 - Checklist: five regions of European Russia, the North Caucasus, Siberia and the Far East. Kaliningrad is under the Baltic States (BLT) and Crimea under KRY, which is with Ukraine here,
   as GBIF gives its records the country code UA.
 - After loading: much of Siberia and the Far East comes from dots on printed maps ("Flora of Siberia", "Vascular plants of the Soviet Far East") and from lists of
-  local floras, both placed vaguely. Three points that only mean "in Russia" are in `NOWHERE`.
+  local floras, both placed vaguely. Four points that only mean "in Russia" are in `NOWHERE`.
 - **Woods, the official map:** the public forest map of the Federal Forestry Agency (Rosleskhoz), <https://pub.fgislk.gov.ru/map/>, part of the state system ФГИС ЛК. It has the stands
   (лесотаксационные выделы); according to the authors of [a QGIS plugin](https://plugins.qgis.org/plugins/NL_FGISLK_Layers/) each comes with its main tree (`tree_species`). No licence is on the page, only "НСПД Ⓒ".
   The [Forest Code, article 93.7](https://www.consultant.ru/document/cons_doc_LAW_64299/5080283e1d8b648c1c222a65193c6f54d3038470/), leaves the rights to the agency, and data from the register are given for a fee

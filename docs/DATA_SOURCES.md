@@ -36,6 +36,8 @@ In `data/gbif-exports/`, for `import_gbif`. GBIF deletes a download after some m
 | `0026188-261214114630708.zip` | 311898013 | 2026-12-30 | `56afd4a006d33bcecffd94d79cb9b4b1e88621f5c815383da610f27f77f64d13` | <https://api.gbif.org/v1/occurrence/download/request/0026188-261214114630708.zip> |
 | `0026638-261214114630708.zip` | 14597379 | 2026-12-30 | `9dc50dad42aa074a234f9ba107ee8e01fdcd85e47ef2a151a377fe903e750660` | <https://api.gbif.org/v1/occurrence/download/request/0026638-261214114630708.zip> |
 | `0030116-261214114630708.zip` | 4791594 | 2027-01-01 | `29e8faf3b0b5a142048c90d17575bb142e8bbf19abd2e2ff709a953bbff2d52e` | <https://api.gbif.org/v1/occurrence/download/request/0030116-261214114630708.zip> |
+| `0030153-261214114630708.zip` | 45108761 | 2027-01-01 | `f0e8dd73f3ad3cae671b7e69071af5c03a7b66ae763312b834a3ebc5e69e6c61` | <https://api.gbif.org/v1/occurrence/download/request/0030153-261214114630708.zip> |
+| `0030156-261214114630708.zip` | 66692369 | 2027-01-01 | `aac411f9b450f1e26a0e9daec4f95dd295ebce22bb64227f9d6c47b9ccee7b45` | <https://api.gbif.org/v1/occurrence/download/request/0030156-261214114630708.zip> |
 | `0030118-261214114630708.zip` | 1735994 | 2027-01-01 | `620d9e28ec5ad915e8190ae184a333bbba5cbf7f1de9ac48db00814fbf43cf4f` | <https://api.gbif.org/v1/occurrence/download/request/0030118-261214114630708.zip> |
 | `0030038-261214114630708.zip` | 33867819 | 2027-01-01 | `ca448c8a560ed389ca57614923af436f34037c3567639a7c00239f996f4e4eba` | <https://api.gbif.org/v1/occurrence/download/request/0030038-261214114630708.zip> |
 
@@ -127,7 +129,7 @@ GROUP BY genus, species, countryCode, datasetKey, license,
 
 ### `gbif-export/ca.sql`
 
-Not submitted yet.
+Download key `0030153-261214114630708`, <https://doi.org/10.15468/dl.89jp9f>. GBIF keeps the file until 2027-07-01.
 
 ```sql
 SELECT
@@ -155,7 +157,7 @@ GROUP BY genus, species, countryCode, datasetKey, license,
 
 ### `gbif-export/ru.sql`
 
-Not submitted yet.
+Download key `0030156-261214114630708`, <https://doi.org/10.15468/dl.tv2tg3>. GBIF keeps the file until 2027-07-01.
 
 ```sql
 SELECT
@@ -884,6 +886,67 @@ Fonte: Direção-Geral do Território (DGT), Carta de Uso e Ocupação do Solo, 
 
 ```sql
 SELECT cos25v1_n4_l, geom FROM cos2025v1 WHERE cos25v1_n4_c GLOB '5.1.*' OR cos25v1_n4_c GLOB '4.*'
+```
+
+### Ontario: `ontario`
+
+Contains information licensed under the Open Government Licence – Ontario: Forest Resources Inventory, Packaged Products Version 2, units dated 2007 to 2016, neighbouring stands of a kind joined (OGL Ontario 1.0)  
+<https://www.arcgis.com/home/item.html?id=9de0dad6f1b3435eb46df8ee49f4ecfd>
+
+| File | Bytes | Got on | Checksum | URL |
+|---|---|---|---|---|
+| `ontario-AbitibiRiver_2011.gdb.zip` | 483941704 | 2027-01-01 | `921859e72031ce603e6cae7fe260d72b9968664e3a3a806ab5829c14f311dee4` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_AbitibiRiver_2011_2D.zip> |
+| `ontario-AlgomaForest_2013.gdb.zip` | 210935203 | 2027-01-01 | `63b3d222087d4e70243ad77075abfce68405453da0f7e9540c824bfb3cc965a3` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_AlgomaForest_2013_2D.zip> |
+| `ontario-AlgonquinPark_2011.gdb.zip` | 174001132 | 2027-01-01 | `582b0d004f645ac504f76d425025696d3539042cebe5f3bfa78a6267d97320f4` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_AlgonquinPark_2011_2D.zip> |
+| `ontario-BancroftMindenForest_2008.gdb.zip` | 925678486 | 2027-01-01 | `d65e0837bcb6a194a7e084204ea3931b4d5ca1ae38ff7f22d2c080ba4b7501d2` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_BancroftMindenForest_2008_2D.zip> |
+| `ontario-MarathomBlock_2008.gdb.zip` | 136802792 | 2027-01-01 | `af58f39ef9f75559305d2a2846a60c68973b6abd5d5c1841a43a52e8596db435` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_MarathomBlock_2008_2D.zip> |
+| `ontario-BlackSpruceForest_2015.gdb.zip` | 253193696 | 2027-01-01 | `e5334b5cf4ab7a8fc6b728ca0d31b8c43a6812392ef0e628d747b25fd836e5aa` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_BlackSpruceForest_2015_2D.zip> |
+| `ontario-CaribouForest_175_2012.gdb.zip` | 102267730 | 2027-01-01 | `735bcf07a0c6fc5ecf51c75f5051a6d926b747e2b44c9e57d7e634addd136690` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_CaribouForest_%28175%29_2012_2D.zip> |
+| `ontario-CrossrouteForest_2010.gdb.zip` | 251080407 | 2027-01-01 | `3d2949e042be888eeab23276572c4f847cbab9220dc0d91fb7ce159f58f550cc` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_CrossrouteForest_2D_2010.zip> |
+| `ontario-Dogriver_MatawinForest_2012.gdb.zip` | 225529379 | 2027-01-01 | `d8f044b57cf6dbf6acf71bd108e5bf096f7faf072a3da193fffc04bc8ec6f8b6` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_Dogriver_MatawinForest_2012_2D.zip> |
+| `ontario-DrydenForest_2015.gdb.zip` | 61483411 | 2027-01-01 | `011239dc5e3449227c7053e513e604127155d3c20d414520edaa14ddbef426d3` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_DrydenForest_2015_2D.zip> |
+| `ontario-EnglishRiverForest_2013.gdb.zip` | 174333847 | 2027-01-01 | `d58ee85bf8a29d9f97239f1b5f6fb3694f83ba6cce0a617920061c6a3555955b` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_EnglishRiverForest_2013_2D.zip> |
+| `ontario-FARNORTHCENTRAL_2016.gdb.zip` | 78238840 | 2027-01-01 | `d023556c0aacfe605ee1872ce70cc7518d796eacb471b007d84c763627ec5c1d` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_FARNORTHCENTRAL_2016_2D.gdb.zip> |
+| `ontario-FARNORTHEAST_2016.gdb.zip` | 124964682 | 2027-01-01 | `9becbdad9a83c1814fb2f004adccf7a9a021dcabe39e6b00fe1250d9ebde4456` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_FARNORTHEAST_2016_2D_DRAFT.gdb.zip> |
+| `ontario-Far_North_West_2016.gdb.zip` | 218399805 | 2027-01-01 | `653b7f310ff20fc2449e7fa9eb1b001938e0f72453d3e3dc701e669a0aca8c04` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_Far_North_West_2016_2D.gdb.zip> |
+| `ontario-FrenchSevernForest_2011.gdb.zip` | 297085825 | 2027-01-01 | `0ebd7803001f4ab3fec2b9a351adb3974707edadb56c3db7f4a899661d0a9770` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_FrenchSevernForest_2011_2D.zip> |
+| `ontario-GordenCosensForest_2012.gdb.zip` | 283961386 | 2027-01-01 | `97644e710c2b0d058a989ef0169e6525e2b50b0c44b972821e11aabf2b6a4f78` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_GordenCosensForest_2012_2D.zip> |
+| `ontario-HearstForest_2007.gdb.zip` | 213370517 | 2027-01-01 | `27abaadf2af4cedcf4353de3b32ec791c7a86f042caa85512a1ea285594e4e56` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_HearstForest_2007_2D.zip> |
+| `ontario-KenoraForest_644_2015.gdb.zip` | 197636641 | 2027-01-01 | `f10eb8ce0636f4fba0ced34fa6828779547841260de862e8491fca1735b816b6` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_KenoraForest_%28644%29_2015_2D.zip> |
+| `ontario-LacSeulForest_2015.gdb.zip` | 135561883 | 2027-01-01 | `de3f4490bf78dcd410f9ba19c24c2d32d7c6bbd61c42631e273596c761fbf881` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_LacSeulForest_2015_2D.zip> |
+| `ontario-LakeNipigonForest_2014.gdb.zip` | 246333054 | 2027-01-01 | `433998cd1fbdd1c8a23621db7d79db4c90ac269d82bb08c2b7d36cb411476ba8` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_LakeNipigonForest_2014_2D.zip> |
+| `ontario-LakeSuperior_PP_2016.gdb.zip` | 21585848 | 2027-01-01 | `6789a715cb226bf6863855d15a9a27c8cba9134118369e9d36afb4c16e0854c1` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_LakeSuperior_%28PP%29_2016_2D.zip> |
+| `ontario-LakeHeadForest_796_2009.gdb.zip` | 107095764 | 2027-01-01 | `f13fac038abadcfa15b9951e0a7df6fd66f86343a6888d4be12d60e25a814fda` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_LakeHeadForest_%28796%29_2009_2D.zip> |
+| `ontario-MagpieForest565_2014.gdb.zip` | 57722935 | 2027-01-01 | `2f250f3590fc4cefb6f8e906218c4af3f5a96738c554f800b1c17e535b677a06` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_MagpieForest%28565%29_2014_2D.zip> |
+| `ontario-Martel_Forest509_2015.gdb.zip` | 125428452 | 2027-01-01 | `3fe08cd3ca0f9d319342244c5f0cead9c0422ad13484a24fc5cfcd22a18db9eb` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_Martel_Forest%28509%29_2015_2D.zip> |
+| `ontario-MazinawLanark_Forest_140_2014.gdb.zip` | 140200289 | 2027-01-01 | `2fa23bcbb69dcd3d3250d5818269bd1c51935356052b86002ff0cc881f8b26f9` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_MazinawLanark_Forest_%28140%29_2014_2D.zip> |
+| `ontario-Nagagami_Forest390_2014.gdb.zip` | 68598830 | 2027-01-01 | `5138f82f8f848512eb6f3e283cd80ab43cb8b84d875b0dbc41a0eb056eda2830` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_Nagagami_Forest%28390%29_2014_2D.zip> |
+| `ontario-NorthShore_Forest_630_2013.gdb.zip` | 261009483 | 2027-01-01 | `db6cf99b4ff4fef1d821b7e0878764e56277244b89306984e22afce87aeb90f6` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_NorthShore_Forest_%28630%29_2013_2D.zip> |
+| `ontario-Ogoki_Forest_796_2010.gdb.zip` | 240444689 | 2027-01-01 | `c806e586736e1d6d30c48953db31d1ac26e1cc6958e60e36030c78e792f9d213` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_Ogoki_Forest_%28796%29_2010_2D.zip> |
+| `ontario-PinelandForest421_2011.gdb.zip` | 58297482 | 2027-01-01 | `a3fd4603cc654fdabb205a82280676e523905636393745983044e2ce70e6b3f6` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_PinelandForest%28421%29_2011_2D.zip> |
+| `ontario-PukaskwaPark_2012.gdb.zip` | 24195030 | 2027-01-01 | `b4febf6612250bb12b01779e33fa6773e7f7c8d3ed2d62894a5e2d4a18ee29e6` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_PukaskwaPark_2012_2D.zip> |
+| `ontario-QueticoPP_2009.gdb.zip` | 100271662 | 2027-01-01 | `1ccbbb8efc50583032f937f92d956a1cda4b51298b9f8a3e4ea4be58b769e7e7` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_QueticoPP_2009_2D.zip> |
+| `ontario-RedLakeForest_2010.gdb.zip` | 33005719 | 2027-01-01 | `32632445a7b68f032afed89ecb69a068872fdf73c049bd6907ab31d28ff6ad33` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_RedLakeForest_2010_2D.zip> |
+| `ontario-SapaweForest853_2013.gdb.zip` | 50559371 | 2027-01-01 | `ea0ea0cdec1f37f269f8ad7a85606829e9bedb504cb754c7ced13dc3fa05c1fa` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_SapaweForest%28853%29_2013_2D.zip> |
+| `ontario-SpanishForest210_2013.gdb.zip` | 184224738 | 2027-01-01 | `510632b5037470576a8c1692b0a81c4b5727d0c25183779ae52d80ef57bf24e4` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_SpanishForest%28210%29_2013_2D.zip> |
+| `ontario-SudburyForest889_2013.gdb.zip` | 168563127 | 2027-01-01 | `805e2c5852afe871edd195f12c0bc16589bbb27171830f7e9c9f709d5c2ef9c9` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_SudburyForest%28889%29_2013_2D.zip> |
+| `ontario-TemagamiForest898_2013.gdb.zip` | 62629736 | 2027-01-01 | `1ea2c789a02a98bfd8eab107d0b17d4db549766049c46a470d1fc630ed15bc00` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_TemagamiForest%28898%29_2013_2D.zip> |
+| `ontario-TimiskamingForest280_2014.gdb.zip` | 703551634 | 2027-01-01 | `e922ff02734a2a9d43f232304dca5754ffd10b2c5143c201def02fb0b2cdae41` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_TimiskamingForest%28280%29_2014_2D.zip> |
+| `ontario-TroutLakeForest120_2013.gdb.zip` | 195220595 | 2027-01-01 | `bb28725d7411cf9713e13f2344183e8520ef6f6f3589b9677abf3f2ca583b108` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_TroutLakeForest%28120%29_2013_2D.zip> |
+| `ontario-Wabakimi_PP_2012.gdb.zip` | 125946163 | 2027-01-01 | `b337f4a558e95d56608395d0030277a34b54eaa9dd9b13ceab76ab40e6dbd0d7` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_Wabakimi_PP_2012_2D.zip> |
+| `ontario-WabigoonForest130_2010.gdb.zip` | 189950679 | 2027-01-01 | `37b1ce7814bef007cb9dc332151edd1f1fdc23ddf71c7fc9d26927409672b2c0` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_WabigoonForest%28130%29_2010_2D.zip> |
+| `ontario-WhiskeyJack_2008.gdb.zip` | 248047254 | 2027-01-01 | `7844fea8f8f5639f5bf62efd9d53f9d1c780de3aa39f8363133fb7a880b0fe22` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_WhiskeyJack_2008_2D.zip> |
+| `ontario-WhiteRiverForest_2010.gdb.zip` | 116380202 | 2027-01-01 | `4f8cc7b1f6fca5f145b8393c89459d45ad9af00480bc745a860ca81f4869942a` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_WhiteRiverForest_2010_2D.zip> |
+| `ontario-WoodlandCaribouPP_2009.gdb.zip` | 105510489 | 2027-01-01 | `8136d65a6d6192caae191edf44a88b662bf145d21595ba36f0613ca1bb10d4fb` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/pp_FRI_FIMv2_WoodlandCaribouPP_2009_2D.zip> |
+| `ontario-Nipissing.gdb.zip` | 291010216 | 2027-01-01 | `dd631b7f93a292bfc2d8bb910c3f9bdbf810d9a2499951677651ca96bba98625` | <https://ws.gisetl.lrc.gov.on.ca/fmedatadownload/Packages/7ef7f1e9-6db6-4f56-86d4-cd7f2cb9c82a-NiF.zip> |
+
+```sql
+SELECT a.comp, a.square, 0 AS area, a.geom
+    FROM (SELECT fid, square FROM areas ORDER BY square LIMIT -1) q CROSS JOIN areas a ON a.fid = q.fid
+```
+
+```sql
+SELECT OSPCOMP AS comp, CAST(ST_X(ST_Centroid(Shape)) / 4000 + 1000 AS INTEGER) * 10000 + CAST(ST_Y(ST_Centroid(Shape)) / 4000 AS INTEGER) AS square, Shape FROM "{layer}" WHERE POLYTYPE = 'FOR' AND trim(OSPCOMP) <> '' AND trim(DEVSTAGE) NOT IN ('DEPHARV', 'DEPNAT')
 ```
 
 ### Iceland: `iceland`

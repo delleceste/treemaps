@@ -23,7 +23,9 @@ LIST = DOCS / "DATA_SOURCES.md"
 GBIF = "https://api.gbif.org/v1/occurrence/download/request/{}.zip"
 # The download that each query gave. Those without one have not been submitted yet.
 EXPORTS = {"europe": ("0026188-261214114630708", "10.15468/dl.cmz233", "2027-06-30"), "cn": ("0026638-261214114630708", "10.15468/dl.4uekpe", "2027-06-30"),
-           "europe-more": ("0030116-261214114630708", "10.15468/dl.wrzmyr", "2027-07-01"), "ca": None, "ru": None,
+           "europe-more": ("0030116-261214114630708", "10.15468/dl.wrzmyr", "2027-07-01"),
+           "ca": ("0030153-261214114630708", "10.15468/dl.89jp9f", "2027-07-01"),
+           "ru": ("0030156-261214114630708", "10.15468/dl.tv2tg3", "2027-07-01"),
            "tr": ("0030118-261214114630708", "10.15468/dl.a64v2q", "2027-07-01"), "us": ("0030038-261214114630708", "10.15468/dl.sp63r2", "2027-07-01")}
 HEAD = """# Where the data came from
 
