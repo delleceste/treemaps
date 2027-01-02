@@ -15,8 +15,10 @@ export async function api(path, options) {
   const inWords = body => it ? inItalian(body) : body;
   const some = !options?.method && savedAreas().length > 0;
   const nearby = path.startsWith('trees?');
-  const timeout = some || nearby ? AbortSignal.timeout(nearby ? 15_000 : 30_000) : null;
-  const signal = timeout && options?.signal ? AbortSignal.any([timeout, options.signal]) : timeout ?? options?.signal;
+  // An area to save is up to 10 MB, and the server may need 20 s to put it together.
+  const timeout = some || nearby ? AbortSignal.timeout(nearby ? 15_000 : path.startsWith('area?') ? 300_000 : 30_000) : null;
+  // Browsers from before 2024 may lack `any`: there only the caller can stop it.
+  const signal = timeout && options?.signal ? AbortSignal.any?.([timeout, options.signal]) ?? options.signal : timeout ?? options?.signal;
   const asking = fetch('/api/v1/' + path, { ...options, signal });
   let r, timer;
   try {
