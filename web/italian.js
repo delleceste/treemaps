@@ -1,4 +1,10 @@
 const labels = {
+  'Save this area': 'Salva questa zona',
+  'Retry search': 'Riprova la ricerca',
+  'Offline areas': 'Zone offline',
+  'Manage offline areas': 'Gestisci le zone offline',
+  'Download a standalone HTML file with the trees, leaf illustrations and sources for this search.':
+    'Scarica un file HTML autonomo con gli alberi, le illustrazioni delle foglie e le fonti di questa ricerca.',
   'Compare two places': 'Confronta due luoghi',
   'Set as first place': 'Imposta come primo luogo',
   'Replace first place': 'Sostituisci il primo luogo',

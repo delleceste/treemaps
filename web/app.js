@@ -114,11 +114,7 @@ bindParks({ map, Marker: maplibregl.Marker, Popup: maplibregl.Popup, el, lang })
   const offline = el('button', { type: 'button', textContent: lang === 'it' ? 'Usa senza segnale' : 'Use without signal' });
   offline.addEventListener('click', () => {
     close();
-    $('mode-place').click();
-    setPanel({ compact: false });
-    $('place-tools').open = $('offline-areas').open = true;
-    $('offline-areas').scrollIntoView({ block: 'start' });
-    $('offline-areas').querySelector('summary').focus();
+    openOfflineAreas();
   });
   const terms = el('button', { id: 'terms-open', type: 'button', textContent: lang === 'it' ? 'Termini e condizioni' : 'Terms and conditions' });
   const privacy = el('a', { href: '/privacy' + (lang === 'it' ? '#it' : ''), textContent: 'Privacy' });
@@ -867,7 +863,7 @@ map.on('moveend', () => {
 
 const CLOUD = 60;   // more names than this are only in the list
 let marker = new maplibregl.Marker({ color: ACCENT });
-let placeRequest = 0, point = null;   // point: [lon, lat] last asked about
+let placeRequest, placeContext, locationRequest = 0, point = null;   // point: [lon, lat] last asked about
 let hinting;
 
 // A line on the map itself for a moment, as the panel may be hidden.
@@ -967,41 +963,53 @@ function drawPlace() {
   map.addLayer({ id: 'place-line', source: 'place', type: 'line', paint: { 'line-color': color, 'line-width': 2 } });
 }
 
-// `whose`: what the point is, as the simple view calls it.
+function setNearbyStatus(text, failed = false) {
+  $('nearby-status').textContent = text;
+  $('nearby-retry').hidden = !failed;
+}
+
+// `whose`: what the point is called in Nearby and the simple view.
 async function lookAround(lon, lat, { frame = false, whose = t('the place you tapped last', 'dall’ultimo luogo toccato') } = {}) {
-  const mine = ++placeRequest;
+  const location = ++locationRequest;
+  placeRequest?.abort();
+  const request = new AbortController();
+  placeRequest = request;
+  placeContext = { frame, whose };
   point = [lon, lat];
+  state.place = null;
   keepView();
-  busy(true);
-  placeComparison.update(null);
-  $('guide-download').disabled = true;
-  $('summary').textContent = $('simple-where').textContent = tr('Looking for trees…');
   message(null);
+  renderPlace();
+  busy(true);
+  setNearbyStatus(tr('Looking for trees…'));
+  $('summary').textContent = $('simple-where').textContent = tr('Looking for trees…');
+  mapReady.then(() => { drawPlace(); syncMap(); });
   try {
     const query = new URLSearchParams({ lat: lat.toFixed(4), lon: lon.toFixed(4), lang, coverage: true });
     if ($('radius').value) query.set('radius_km', $('radius').value);
-    const place = await api(`trees?${query}`);
-    if (mine !== placeRequest) return;
+    const place = await api(`trees?${query}`, { signal: request.signal });
+    await leavesReady;
+    if (request !== placeRequest) return false;
     state.place = Object.assign(place, { whose });
-  } catch (e) {
-    if (mine !== placeRequest) return;
-    state.place = null;
-    message(e.message);
+    setNearbyStatus('');
+  } catch (error) {
+    if (request !== placeRequest) return false;
+    setNearbyStatus(error.message, true);
+    if (!$('simple').hidden) message(error.message);
   } finally {
-    if (mine === placeRequest) {
+    if (request === placeRequest) {
+      placeRequest = null;
       busy(false);
-      $('guide-download').disabled = !state.place;
+      if (state.mode === 'place') renderPlace();
     }
   }
-  if (state.mode !== 'place') return;
-  await leavesReady;
-  if (state.mode !== 'place' || mine !== placeRequest) return;
-  renderPlace();
+  if (state.mode !== 'place' || location !== locationRequest) return false;
   await mapReady;
-  if (state.mode !== 'place' || mine !== placeRequest) return;
+  if (state.mode !== 'place' || location !== locationRequest) return false;
   drawPlace();
   syncMap();
   if (frame && state.place) framePlace();
+  return Boolean(state.place);
 }
 
 function syncCoverage() {
@@ -1071,21 +1079,45 @@ const savedGuideView = recall('field-guide-view');
 let guideView = Object.hasOwn(guideViews, savedGuideView) ? savedGuideView : recall('nearby-list') === false ? 'cloud' : 'list';
 
 const offlineAreas = bindOfflineAreas({
-  root: $('offline-areas'), el, lang, t, fmt, styles: Object.keys(THEMES).filter(name => name !== 'auto'),
-  where: () => state.place && point ? { lon: point[0], lat: point[1] } : null,
+  root: $('offline-areas'), save: $('offline-save'), el, lang, t, fmt, styles: Object.keys(THEMES).filter(name => name !== 'auto'),
+  where: () => state.place && { lon: state.place.lon, lat: state.place.lat },
   async nameAt(lat, lon) {   // from the background map, if it shows one within 15 km
-    if (!map.loaded()) await Promise.race([new Promise(done => map.once('idle', done)), new Promise(done => setTimeout(done, 3000))]);
+    if (!map.loaded()) await new Promise(resolve => {
+      const done = () => { clearTimeout(timer); map.off('idle', done); resolve(); };
+      const timer = setTimeout(done, 3000);
+      map.on('idle', done);
+    });
     const towns = map.getStyle()?.layers.filter(l => l['source-layer'] === 'place').map(l => l.id) ?? [];
     return (towns.length ? map.queryRenderedFeatures({ layers: towns }) : [])
       .filter(f => /^(city|town|village|suburb|hamlet)$/.test(f.properties.class) && f.geometry.type === 'Point')
       .map(f => ({ name: f.properties[`name:${lang}`] ?? f.properties.name, away: kmBetween({ lat, lon }, { lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }) }))
       .filter(f => f.name && f.away < 15).sort((a, b) => a.away - b.away)[0]?.name ?? null;
   },
-  show(area) { lookAround(area.lon, area.lat, { frame: true, whose: t('the area saved', 'dalla zona salvata') }); },
+  show: showOfflineArea,
 });
+
+function openOfflineAreas(area) {
+  if (area) showOfflineArea(area);
+  else $('mode-place').click();
+  setPanel({ compact: false });
+  $('offline-areas').open = true;
+  $('offline-areas').scrollIntoView({ block: 'start' });
+  $('offline-areas').querySelector('summary').focus();
+}
+
+function showOfflineArea(area) {
+  setMode('place');
+  lookAround(area.lon, area.lat, { frame: true, whose: t('the saved area', 'dal centro della zona salvata') });
+}
 
 function renderPlace({ guideOnly = false } = {}) {
   const d = state.place;
+  $('guide-sight').disabled = $('guide-download').disabled = !d?.species.length;
+  if (d) {
+    const [lat, lon] = [d.lat, d.lon].map(value => value.toFixed(4));
+    setNearbyStatus(t(`Within ${fmt.format(d.radius_km)} km of ${d.whose} · ${lat}, ${lon}`,
+      `Entro ${fmt.format(d.radius_km)} km ${d.whose} · ${lat}, ${lon}`));
+  }
   $('offline-note').hidden = !d?.saved;
   $('offline-note').textContent = d?.saved ? offlineAreas.about(d.saved) : '';
   offlineAreas.sync();
@@ -1203,18 +1235,20 @@ async function whereAmI() {
 // Trees around the device or, if that fails, around the point tapped last, or else the middle of the map.
 // `asked`: the user wants the device's location, so say why there is none.
 async function locate(asked = true) {
+  const request = ++locationRequest;
+  setNearbyStatus(tr('Finding you…'));
   $('summary').textContent = $('simple-where').textContent = tr('Finding you…');
   let here, why, link;
   try { here = await whereAmI(); } catch (e) { why = e.message; link = e.link; }
-  if (state.mode !== 'place') return;
+  if (state.mode !== 'place' || request !== locationRequest) return;
   let last = recall('last-tap'), centre = false;   // `centre`: of a saved area
   if (!here && disconnected()) {   // only a saved area has an answer
     const from = ([lon, lat]) => savedAreas().sort((a, b) => kmBetween(a, { lat, lon }) - kmBetween(b, { lat, lon }))[0];
     const area = from(last ?? map.getCenter().wrap().toArray());
     if (area && !(last && kmBetween(area, { lon: last[0], lat: last[1] }) <= area.radius_km)) { last = [area.lon, area.lat]; centre = true; }
   }
-  await lookAround(...(here ?? last ?? map.getCenter().wrap().toArray()), { frame: true, whose: here ? t('you', 'da te') : centre ? t('the middle of the area saved', 'dal centro della zona salvata') : last ? undefined : t('the middle of the map', 'dal centro della mappa') });
-  if (!why || !state.place || state.mode !== 'place') return;   // without an answer, lookAround has said what went wrong
+  const found = await lookAround(...(here ?? last ?? map.getCenter().wrap().toArray()), { frame: true, whose: here ? t('you', 'da te') : centre ? t('the middle of the area saved', 'dal centro della zona salvata') : last ? undefined : t('the middle of the map', 'dal centro della mappa') });
+  if (!why || !found) return;   // without an answer, lookAround has said what went wrong
   if (last) message(`${asked ? `${why} ` : ''}${centre ? t('Showing the middle of the area saved.', 'Ecco il centro della zona salvata.') : t('Showing the place you tapped last.', 'Ecco l’ultimo luogo toccato.')} `, asked && link);
   else message(`${why} ${t('Showing the middle of the map: press and hold it to choose a place.', 'Ecco il centro della mappa: tienila premuta per scegliere un luogo.')} `, link);
 }
@@ -1340,6 +1374,7 @@ $('mode-genus').onclick = () => {
 $('mode-place').onclick = () => {
   const returning = state.mode !== 'place';
   setMode('place');
+  if (placeRequest) return;
   if (!state.place) return locate(false);
   renderPlace();
   if (returning && nearbyCamera?.point === point) {
@@ -1355,7 +1390,8 @@ $('guide-download').onclick = () => {
   if (state.place) downloadFieldGuide(state.place, { leafIcon, lang, tr }).catch(e => message(e.message));
 };
 $('guide-sight').onclick = () => identification.open({ sight: true, fresh: true });
-$('radius').onchange = () => { if (point) lookAround(...point, { frame: true }); };
+$('nearby-retry').onclick = () => { if (point) lookAround(...point, placeContext); };
+$('radius').onchange = () => { if (point) lookAround(...point, { ...placeContext, frame: true }); };
 $('native-only').onchange = () => { renderPlace(); mapReady.then(syncMap); };
 for (const view of Object.keys(guideViews)) {
   $(`guide-${view}`).onclick = () => {
@@ -1537,6 +1573,11 @@ const speciesDetails = bindSpecies({
 });
 
 function renderSaved() {
+  $('saved-offline-list').replaceChildren(...savedAreas().map(area =>
+    el('li', {}, el('button', { type: 'button', className: 'link', textContent: area.name, onclick: () => {
+      $('saved').close();
+      openOfflineAreas(area);
+    } }))));
   $('saved-empty').hidden = !!saved.size;
   $('saved-list').replaceChildren(...Array.from(saved.values(), ({ name, common_name }) =>
     el('li', {}, el('button', { type: 'button', onclick: () => {
@@ -1544,6 +1585,11 @@ function renderSaved() {
       speciesDetails.open(name, { onClose: () => $('saved').showModal() });
     } }, leafIcon(name), el('em', { textContent: name }), common_name ? ` · ${common_name}` : null))));
 }
+
+$('saved-offline-manage').onclick = () => {
+  $('saved').close();
+  openOfflineAreas();
+};
 
 $('saved-open').onclick = () => {
   renderSaved();

@@ -71,8 +71,16 @@
         <label>Within <select id="radius">
           <option value="">auto</option><option value="2">2 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="20">20 km</option>
         </select></label>
+        <button id="locate" type="button" class="link">My location</button>
         <button id="nearby-center" type="button" class="link">Search this map area</button>
       </div>
+      <p id="nearby-status" role="status"></p>
+      <button id="nearby-retry" type="button" class="link" hidden>Retry search</button>
+      <div class="chips">
+        <button id="guide-sight" type="button" class="link" disabled>Identify by sight</button>
+        <button id="offline-save" type="button" class="link" disabled>Save this area</button>
+      </div>
+      <details id="offline-areas"></details>
       <p id="offline-note" role="status" hidden></p>
       <details id="wood" hidden></details>
       <details id="place-tools">
@@ -88,17 +96,15 @@
             <label><input type="checkbox" id="native-only"> Native only</label>
             <label><input type="checkbox" id="guide-woods"> Main trees of mapped woods</label>
             <label id="common-label" hidden><input type="checkbox" id="common"> Common names</label>
-            <button id="guide-sight" type="button" class="link">Identify by sight</button>
-            <button id="guide-download" type="button" class="link">Download offline guide</button>
           </div>
+          <p>Download a standalone HTML file with the trees, leaf illustrations and sources for this search.</p>
+          <button id="guide-download" type="button" class="link" disabled>Download offline guide</button>
         </div>
         <div class="chips">
           <label><input id="show-coverage" type="checkbox"> Record coverage</label>
-          <button id="locate" type="button" class="link">My location</button>
           <button id="simple-open" type="button" class="link">Simple view</button>
         </div>
         <p id="coverage-note" hidden></p>
-        <details id="offline-areas"></details>
         <details id="walk"></details>
         <details id="place-comparison" hidden>
           <summary>Compare two places</summary>
@@ -142,6 +148,11 @@
   <h2 id="saved-title">Saved trees</h2>
   <p id="saved-empty">Save a species from its details to find it here.</p>
   <ul id="saved-list"></ul>
+  <section aria-labelledby="saved-areas-title">
+    <h3 id="saved-areas-title">Offline areas</h3>
+    <ul id="saved-offline-list"></ul>
+    <button id="saved-offline-manage" type="button" class="link">Manage offline areas</button>
+  </section>
   <section id="observations" aria-labelledby="observations-title">
     <h3 id="observations-title">Field observations</h3>
     <button id="observation-add" type="button" class="link">Add observation</button>

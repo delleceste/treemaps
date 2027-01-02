@@ -17,7 +17,7 @@
 | Identification keys | Keep both possibilities open when a clue is missing. The shortlist includes descriptions for planted trees too. | Similar trees → Step by step → I can’t tell |
 | Nearest records | Distance to grid centres | Details → Find nearest records |
 | Offline guide | Standalone HTML with sources | Nearby → Filters and tools → Download offline guide |
-| Use without signal | Trees, details, comparisons, the map and the page itself kept for 10 km around a point; needs a trusted certificate | Map menu → Use without signal → Save this area |
+| Use without signal | Trees, details, comparisons, the map and the page itself kept for 10 km around a point; needs a trusted certificate | Nearby → Save this area. Reopen under Saved → Offline areas. |
 | Personal observations | Browser-local notes with photos and optional place, a copy to save and load, a table, and how to share on iNaturalist | Saved → Add observation, or Identify → Record observation |
 | Compare places | Shared and unique species | Nearby → Filters and tools → Compare two places → Set as first place → select another |
 | Record coverage | Cells with forest surveys or sightings alone | Explore or Nearby → Record coverage |
@@ -31,6 +31,18 @@
 
 The checklist now includes garden hybrids. The records importer groups recognised synonyms under one name.
 See the [data catalogue](docs/DATA_SOURCES.md) for downloads, checksums and GBIF queries.
+
+## Field workflow improvements and next priorities
+
+1. **Nearby search state** (implemented). A new search clears previous results and disables their actions. Nearby shows the search point and radius, and offers a retry after failure. [Nearby search](web/app.js#L970)
+2. **Offline save recovery** (implemented). Coordinate names cover failed map lookups, removal reports errors, and Nearby requests have a bounded network wait. [Save and removal controls](web/offline-areas.js) · [API fallback](web/api.js)
+3. **Field actions and saved areas** (implemented). Nearby shows My location, Identify by sight and Save this area above the results. Saved opens offline areas directly. The standalone HTML guide remains available under Filters and tools. [Nearby and Saved controls](web/index.html#L69)
+4. **Make parks useful as starting points** (medium). Let people find parks by name or town and open Nearby directly from a park card. The catalogue currently creates a focusable map marker for every park, and its cards link to visitor guides. Measure marker and keyboard navigation behavior on a phone before deciding how to group or show markers by zoom. [Park markers and cards](web/parks.js)
+5. **Continue botanical review and translation** (large, parallel). Start with the common local lookalikes that the identification flow already presents, and track reviewed traits, comparisons and key steps in the existing worksheet. [Review and verification](#review-and-verification)
+
+A field check for items 1–3 starts from a fresh session, selects a place with
+location permission denied, opens identification from the resulting list, saves the area, and reopens its
+trees and map without a connection.
 
 ## Seasonal information
 

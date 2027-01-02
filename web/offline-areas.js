@@ -4,21 +4,26 @@ import { keepPage, removeArea, saveArea, savedAreas } from './saved-areas.js';
 
 // `where()`: {lat, lon} of the pin, or null. `nameAt(lat, lon)`: promises a town near there, or null. `show(area)`: opens its list.
 // `styles`: the names of the background map's themes.
-export function bindOfflineAreas({ root, el, lang, t, fmt, styles, where, nameAt, show }) {
+export function bindOfflineAreas({ root, save, el, lang, t, fmt, styles, where, nameAt, show }) {
   const MB = bytes => `${new Intl.NumberFormat(navigator.language, { maximumFractionDigits: 1 }).format(bytes / 1e6)} MB`;
   const day = date => new Date(`${date}T12:00`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
   const status = el('p', { role: 'status' }), list = el('ul', { className: 'saved-areas' });
-  let saving = false;
+  let saving = false, removing = false;
   const bar = el('progress', { max: 1, hidden: true, ariaLabel: t('Saving', 'Salvataggio') });
-  const save = el('button', { type: 'button', textContent: t('Save this area', 'Salva questa zona'), onclick: async () => {
+  save.onclick = async () => {
     const at = where();
+    if (!at || saving || removing) return;
     saving = save.disabled = true;
-    if (at) keep({ ...at, name: await nameAt(at.lat, at.lon) ?? `${fmt.format(Number(at.lat.toFixed(2)))} ${fmt.format(Number(at.lon.toFixed(2)))}` });
-  } });
+    root.open = true;
+    status.textContent = t('Preparing area…', 'Preparazione della zona…');
+    sync();
+    const name = await Promise.resolve().then(() => nameAt(at.lat, at.lon)).catch(() => null);
+    await keep({ ...at, name: name ?? `${fmt.format(Number(at.lat.toFixed(2)))}, ${fmt.format(Number(at.lon.toFixed(2)))}` });
+  };
   root.append(el('summary', { textContent: t('Use without signal', 'Usa senza segnale') }),
-    el('p', { textContent: t('Keeps on this device the trees within 10 km of the pin, with their details and comparisons, and the map with its leaves, roads and names: 15 to 60 MB, most in cities. Photos still need a connection.',
-      'Conserva su questo dispositivo gli alberi entro 10 km dal segnaposto, con schede e confronti, e la mappa con foglie, strade e nomi: da 15 a 60 MB, di più in città. Le foto richiedono comunque la connessione.') }),
-    save, bar, status, list);
+    el('p', { textContent: t('Save this area keeps the interactive map, trees, details and comparisons within 10 km of the selected point. It uses 15 to 60 MB, usually more in cities. Photos still need a connection.',
+      'Salva questa zona conserva la mappa interattiva, gli alberi, le schede e i confronti entro 10 km dal punto scelto. Occupa da 15 a 60 MB, in genere di più in città. Le foto richiedono comunque la connessione.') }),
+    bar, status, list);
 
   function why(error) {
     if (error.insecure) return t('This page cannot be kept without signal: the browser wants an HTTPS address with a certificate it trusts.',
@@ -31,6 +36,7 @@ export function bindOfflineAreas({ root, el, lang, t, fmt, styles, where, nameAt
     bar.value = 0;
     saving = save.disabled = true;
     bar.hidden = false;
+    sync();
     status.textContent = t('Saving… keep this page open.', 'Salvataggio in corso… tieni aperta questa pagina.');
     try {
       const { map } = await saveArea(api, { ...area, lang, styles }, part => { bar.value = part; });
@@ -43,17 +49,25 @@ export function bindOfflineAreas({ root, el, lang, t, fmt, styles, where, nameAt
   }
 
   function sync() {
-    save.disabled = !where() || saving;
+    save.disabled = !where() || saving || removing;
     list.replaceChildren(...savedAreas().map(area => {
-      const button = (text, onclick) => el('button', { type: 'button', className: 'link', textContent: text, ariaLabel: `${text}: ${area.name}`, onclick });
+      const button = (text, onclick, disabled = false) => el('button', { disabled, type: 'button', className: 'link', textContent: text, ariaLabel: `${text}: ${area.name}`, onclick });
       return el('li', {}, el('strong', { textContent: area.name }), el('small', { textContent: `${day(area.date)} · ${MB(area.size)}` }),
         el('span', {}, button(t('Show', 'Mostra'), () => show(area)),
-          button(t('Update', 'Aggiorna'), () => { if (!saving) keep(area); }),
+          button(t('Update', 'Aggiorna'), () => keep(area), saving || removing),
           button(t('Remove', 'Rimuovi'), async () => {
-            await removeArea(area.id).catch(error => { status.textContent = error.message; });
-            status.textContent = t(`“${area.name}” is removed.`, `«${area.name}» è stata rimossa.`);
+            removing = true;
             sync();
-          })));
+            try {
+              await removeArea(area.id);
+              status.textContent = t(`“${area.name}” is removed.`, `«${area.name}» è stata rimossa.`);
+            } catch (error) {
+              status.textContent = t(`Could not finish removing “${area.name}”. ${error.message}`, `Impossibile completare la rimozione di «${area.name}». ${error.message}`);
+            } finally {
+              removing = false;
+              sync();
+            }
+          }, saving || removing)));
     }));
   }
   root.addEventListener('toggle', sync);

@@ -13,26 +13,35 @@ export const disconnected = () => lost;
 export async function api(path, options) {
   const it = document.documentElement.lang === 'it';   // set by italian.js
   const inWords = body => it ? inItalian(body) : body;
-  const asking = fetch('/api/v1/' + path, options), some = !options?.method && savedAreas().length > 0;
+  const some = !options?.method && savedAreas().length > 0;
+  const nearby = path.startsWith('trees?');
+  const timeout = some || nearby ? AbortSignal.timeout(nearby ? 15_000 : 30_000) : null;
+  const signal = timeout && options?.signal ? AbortSignal.any([timeout, options.signal]) : timeout ?? options?.signal;
+  const asking = fetch('/api/v1/' + path, { ...options, signal });
   let r, timer;
   try {
-    r = await (!some ? asking : Promise.race([asking, new Promise((_, fail) => { timer = setTimeout(() => fail(Error('late')), lost ? 1500 : 7000); })]));
+    r = await (some ? Promise.race([asking, new Promise((_, fail) => {
+      timer = setTimeout(() => fail(Error('late')), lost ? 1500 : 7000);
+    })]) : asking);
     if (some && [502, 503, 504].includes(r.status)) throw Error('away');
     lost = false;
   } catch (error) {
-    if (error.name === 'AbortError') throw error;
+    if (options?.signal?.aborted || error.name === 'AbortError') throw error;
     const saved = some && await savedAnswer(path).catch(() => undefined);
+    options?.signal?.throwIfAborted();
     if (saved) { lost = true; return inWords(saved); }
     r ??= await asking.catch(e => {
-      if (e.name === 'AbortError') throw e;
+      if (options?.signal?.aborted || e.name === 'AbortError') throw e;
       if (some) lost = true;
-      const place = some && path.startsWith('trees?');
       throw Error((it ? 'Il server non risponde. Controlla la connessione.' : 'The server does not answer. Check the connection.')
-        + (place ? it ? ' Questo luogo è fuori dalle zone che hai salvato.' : ' This place is outside the areas you saved.'
-          : some ? it ? ' Le zone salvate sono in «In zona».' : ' Your saved areas are under “Nearby”.' : ''));
+        + (some ? it ? ' Puoi aprire le zone offline in «Salvati».' : ' You can open offline areas under “Saved”.' : ''));
     });
+    lost = some && [502, 503, 504].includes(r.status);
   } finally { clearTimeout(timer); }
-  const body = await r.json().catch(() => ({}));
+  const body = await r.json().catch(error => {
+    if (signal?.aborted) throw error;
+    return {};
+  });
   if (!r.ok) {
     const why = typeof body.detail === 'string' ? body.detail : `The server answered ${r.status}`;
     if (!it) throw refused(why, r.status);

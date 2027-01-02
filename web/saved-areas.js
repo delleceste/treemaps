@@ -84,9 +84,12 @@ const check = reply => { if (!reply.ok) throw Error(`The server answered ${reply
 
 async function inTurns(items, act, at = 6) {
   const waiting = [...items];
-  await Promise.all(Array.from({ length: at }, async () => {
+  const workers = await Promise.allSettled(Array.from({ length: at }, async () => {
     try { while (waiting.length) await act(waiting.shift()); } catch (error) { waiting.length = 0; throw error; }   // the others stop too
   }));
+  // Let any writes already in progress finish before the caller cleans up.
+  const failure = workers.find(worker => worker.status === 'rejected');
+  if (failure) throw failure.reason;
 }
 
 // Keeps the files of the page, if they have changed since. The old copy stays until the new one is complete.

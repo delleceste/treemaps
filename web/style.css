@@ -289,6 +289,11 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
 #place-tools { border-bottom: 1px solid var(--line); }
 #place-tools > summary { padding: 9px 0; font-weight: 600; cursor: pointer; }
 .place-where { border: 0; padding: 0; align-items: center; }
+#by-place > .chips .link, #nearby-retry { min-height: 44px; }
+#nearby-status { margin: 4px 0; color: var(--ink-2); }
+#nearby-status:empty { margin: 0; }
+#saved-offline-list { list-style: none; margin: 0; padding: 0; }
+#saved-offline-list .link, #saved-offline-manage { min-height: 44px; text-align: left; }
 #wood summary { cursor: pointer; }
 #wood p { margin: 4px 0 0; }
 #guide-search, #view-search {
@@ -422,8 +427,8 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
 
 /* areas kept for use without signal */
 #offline-note { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--introduced); background: var(--hover); font-size: .9rem; }
-#offline-areas > button { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-#offline-areas progress { display: block; width: 100%; margin: 8px 0; }
+#offline-areas > summary { cursor: pointer; }
+#offline-areas progress:not([hidden]) { display: block; width: 100%; margin: 8px 0; }
 #offline-areas [role=status]:empty { display: none; }
 .saved-areas { list-style: none; margin: 8px 0; padding: 0; }
 .saved-areas li { padding: 8px 0; border-top: 1px solid var(--line); }

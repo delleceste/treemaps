@@ -111,7 +111,7 @@ or save the species on this device to find it under **Saved**.
 ## Identify a tree without knowing its genus
 
 Open **Identify → By sight** (**Identifica → A vista** in Italian) and say where the tree is. From **Nearby**,
-**Filters and tools → Identify by sight** starts from the place shown there.
+**Identify by sight** starts from the place shown there.
 Pick the illustrated traits you can see, in any order. For example, try a simple leaf, opposite leaves on
 the twig, five pointed lobes and winged fruit. Tap a choice again to remove it. Skip uncertain clues.
 
@@ -192,7 +192,9 @@ native status, or trees identified as main species in mapped woods.
 
 The list shows recorded squares and the estimated share of the search area where mapped woods name the species as a
 main tree. Open a species' map by selecting its name, or choose **Details** for its field guide entry.
-The view, the filters and the other tools are under **Filters and tools**. Use **Download offline guide** there to save those results, leaf illustrations, and sources as one HTML file.
+Use **Filters and tools → Download offline guide** to export the current results, leaf illustrations and sources as a standalone HTML file.
+Use **Save this area** in Nearby to keep the interactive map, trees, details and comparisons for 10 km around the selected point.
+Open or manage those areas under **Saved → Offline areas**.
 The download also includes side-by-side comparisons for documented pairs in the local list.
 Open the file in a browser to read and search the guide without a connection.
 The page is in Italian when the browser prefers Italian, in English otherwise. Forest types, and the terms of the data sources, stay in the language of the source.
