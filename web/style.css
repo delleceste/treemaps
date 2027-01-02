@@ -70,13 +70,13 @@ header .search input, #photo-open {
 .tree .relatives small { display: block; color: var(--ink-2); font-size: 12px; }
 .near li button { padding: 4px 0; border: 0; background: none; color: var(--accent); font: inherit; font-style: italic; text-align: left; cursor: pointer; }
 @media (min-width: 800px) {
-  .tree-card .maplibregl-popup-content { max-height: 60dvh; }
-  .tree .relatives ul { display: block; max-height: 150px; overflow: hidden auto; }
+  .tree .relatives ul { display: block; margin-right: 0; max-height: 150px; overflow: hidden auto; }
   .tree .relatives button { width: calc(100% - 10px); margin-bottom: 4px; }
 }
-.tree footer { display: flex; gap: 14px; align-items: center; margin-right: -14px; }
-.tree footer button { min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--hover); cursor: pointer; }
-.tree footer a { color: var(--accent); padding: 8px 0; }
+.tree footer { display: flex; flex: none; gap: 8px; margin-right: -14px; padding-top: 8px; border-top: 1px solid var(--line); }
+.tree footer button { flex: 1; min-height: 44px; padding: 0 8px; font: inherit; line-height: 1.2; color: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--hover); cursor: pointer; }
+.tree .elsewhere { display: flex; gap: 20px; }
+.tree .elsewhere a { color: var(--accent); padding: 8px 0; }
 #find-me.busy svg { opacity: .35; }
 .me { width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: #1b64be; box-shadow: 0 0 4px #0008; }
 #suggestions {
@@ -229,6 +229,10 @@ dialog form button { min-height: 44px; padding: 0 20px; border: 1px solid var(--
 #photo form { margin-top: 12px; }
 
 .maplibregl-popup-content { background: var(--surface); color: var(--ink); border-radius: 8px; padding: 12px 28px 12px 14px; max-height: 40dvh; overflow: auto; }
+.tree-card { z-index: 2; }   /* above the scale and the credits of the map, below the panel */
+.tree-card .maplibregl-popup-content { display: flex; max-height: min(640px, var(--card-h, 40dvh)); overflow: hidden; }
+.tree-card .tree { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.tree-body { flex: 1 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
 .maplibregl-popup-content ul { margin: 4px 0 0; padding: 0; list-style: none; }
 .maplibregl-popup-close-button { width: 32px; height: 32px; font-size: 20px; color: var(--ink); }
 .maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: var(--surface); }
@@ -346,7 +350,6 @@ body:has(#panel.closed) #photo-point-marker { top: calc((100% - var(--nav-h)) / 
 
 #photo-results .photo-choices { margin: 0 0 10px; }
 #photo-results .photo-species-details { width: auto; min-height: 40px; border: 1px solid var(--line); color: inherit; background: var(--hover); }
-.tree footer { flex-wrap: wrap; }
 
 #all-trees { min-height: 44px; }
 #view-list { margin: 0; padding: 0; list-style: none; }

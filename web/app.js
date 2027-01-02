@@ -181,7 +181,7 @@ function setPanel({ open = true, compact = sheet.compact } = {}) {
 function framing() {
   const nav = $('main-nav').offsetHeight;
   const covered = nav + ($('panel').classList.contains('closed') ? 60 : panelHeight() + 8);
-  return wide.matches ? { top: 20, bottom: 20, left: 410, right: 60 } : { top: 64, bottom: covered, left: 8, right: 8 };
+  return wide.matches ? { top: 20, bottom: 40, left: 410, right: 60 } : { top: 64, bottom: covered, left: 8, right: 8 };
 }
 
 // The part of the map not covered by the header and the panel, as west,south,east,north.
@@ -721,6 +721,7 @@ function highlightTree(name) {
 }
 
 let card = null;   // the popup about a tapped leaf
+let lowered = false;   // whether the panel of a phone was made lower to leave it room
 
 // The leaf, or name of one, at a point of the screen, as { name, size, at }. A finger may miss it a little.
 function leafAt({ x, y }) {
@@ -742,7 +743,13 @@ async function showTree({ name, size, at: [lon, lat], densest = null }) {
     .setLngLat([lon, lat]).setDOMContent(box).addTo(map);
   popup.treeName = name;
   highlightTree(name);
-  popup.once('close', () => { if (card === popup) highlightTree(null); });
+  const panelOpen = () => !$('panel').classList.contains('closed');
+  if (!wide.matches && panelOpen() && !sheet.compact) { lowered = true; setPanel({ compact: true }); }
+  popup.once('close', () => {
+    if (card !== popup) return;   // another one has taken its place
+    highlightTree(null);
+    if (lowered) { lowered = false; setPanel({ open: panelOpen(), compact: false }); }
+  });
   let d;
   try {
     d = await api('tree?' + new URLSearchParams({ name, lat: lat.toFixed(4), lon: lon.toFixed(4) }));
@@ -776,17 +783,22 @@ async function showTree({ name, size, at: [lon, lat], densest = null }) {
   };
   const plain = d.common_names[lang] ?? d.common_names.en, kind = [d.family, tr(d.lifeform)].filter(Boolean).join(', ');
   box.classList.add(d.status);
-  box.replaceChildren(el('header', {}, leafIcon(name), el('div', {}, el('h3', { textContent: name }),
+  const photos = pictures(name, { changed: () => settle() });
+  // The buttons at the foot stay in view; the rest scrolls. On a phone the other trees come before the photos, or they would be out of sight.
+  box.replaceChildren(el('div', { className: 'tree-body' }, el('header', {}, leafIcon(name), el('div', {}, el('h3', { textContent: name }),
     plain ? el('p', { textContent: plain }) : null, kind ? el('p', { className: 'kind', textContent: kind }) : null,
     el('p', { className: 'status', textContent: status }))),
-    alike, pictures(name, { changed: () => settle() }), others,
+    alike, ...(wide.matches ? [photos, others] : [others, photos]),
     d.native_in.length ? el('p', { className: 'range', textContent: `${t('Native to', 'Areale originario:')} ${some(d.native_in, 3)}` }) : '',
     el('dl', {}, ...facts.flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })])),
-    el('footer', {}, el('button', { type: 'button', textContent: tr('Species details'), onclick: () => speciesDetails.open(d.accepted_name ?? name, { at: [lon, lat], nearby: null }) }), state.mode === 'genus' && state.solo === name ? null : only, link('Wikipedia', `https://${lang}.wikipedia.org/w/index.php?search=${query}`), link('GBIF', `https://www.gbif.org/species/search?q=${query}`)));
+    el('p', { className: 'elsewhere' }, link('Wikipedia', `https://${lang}.wikipedia.org/w/index.php?search=${query}`), link('GBIF', `https://www.gbif.org/species/search?q=${query}`))),
+    el('footer', {}, el('button', { type: 'button', textContent: tr('Species details'), onclick: () => speciesDetails.open(d.accepted_name ?? name, { at: [lon, lat], nearby: null }) }), state.mode === 'genus' && state.solo === name ? null : only));
   const settle = () => {   // now that the size is known
     if (!popup.isOpen()) return;
     // Above or below the leaf, wherever the map has to move less to show all of the card.
-    const f = framing(), { x, y } = map.project([lon, lat]), { offsetWidth: w, offsetHeight: h } = popup.getElement(), gap = size / 2 + 2;
+    const f = framing();
+    popup.getElement().style.setProperty('--card-h', `${Math.max(200, innerHeight - f.top - f.bottom - 10)}px`);   // the map left free, less the card's tip
+    const { x, y } = map.project([lon, lat]), { offsetWidth: w, offsetHeight: h } = popup.getElement(), gap = size / 2 + 2;
     const above = Math.max(0, h + gap + f.top - y), below = Math.max(0, y + gap + h - (innerHeight - f.bottom));
     popup.options.anchor = (above <= below ? 'bottom' : 'top') + (x - w / 2 < f.left ? '-left' : x + w / 2 > innerWidth - f.right ? '-right' : '');
     popup.setLngLat([lon, lat]);
