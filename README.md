@@ -396,13 +396,13 @@ with other sources stay with the sightings, such as Andalusia's REDIAM flora, wh
   The densest go first. Explore checks large gaps for other species recorded there, keeping the same minimum distance between leaves of a species.
   Placement is worked out for each zoom (`treemaps/scatter.py`). Names appear at zoom 13.
 - Leaves then grow into the free space around them, until they would touch: on a computer screen to 76 pixels for a scattered species and 120 for one that is
-  everywhere, on a phone to 40 and 80. Where species are crowded they stay small. In the map of one genus a leaf stands on its dot,
+  everywhere, on a phone to 40 and 80. Where species are crowded they stay small. In the map of one genus a leaf stands on a square with the species,
   with room beside it for other species sharing the same square.
-  There, squares with free space around them get a leaf too, even if the same species has one nearby, so dots and circles remain only where they are close together. A species shown alone gets leaves as if the others did not exist. The menu (⋮) of the map can draw the leaves of
+  There, squares with free space around them get a leaf too, even if the same species has one nearby. The dots and circles of the squares are drawn only further out than the first leaves; with **Observations** off there are no leaves, and the circles of the forest surveys stay at every zoom. A species shown alone gets leaves as if the others did not exist. The menu (⋮) of the map can draw the leaves of
   all-tree maps in one colour, dark on a light map and light on a dark one, instead of green for native and brown for introduced trees.
   Introduced trees then have a small arrow in the corner, and those the checklist does not list for the place are grey.
 - Place names give way to leaves, but cities, and towns from zoom 9, are written over them.
-- "Trees here" has leaves from zoom 5, a scale of about 100 km, and one genus from zoom 8, as further out they would hide its dots. Before zoom 10 the
+- "Trees here" has leaves from zoom 5, a scale of about 100 km, and one genus from zoom 8, as further out dots show better where it grows. Before zoom 10 the
   density squares are larger, 2 km at zoom 9 and twice as wide with each step out. Each leaf still sits on a recorded 1 km square
   for that species, chosen from the most precise records in the larger square. They are prepared in `data/wide.sqlite`, which
   has the leaves of all trees ready up to zoom 12, and the numbers of squares for the lists: importing an export does it, or run `python -m treemaps.wide` and restart the service. Without that file leaves start at zoom 10.

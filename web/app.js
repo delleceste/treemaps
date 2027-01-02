@@ -595,6 +595,9 @@ function syncMap() {
   // In our own copy a square with an inventory is a ring; its other sightings show only when the inventories are off.
   syncPoints('own-surveys', own, surveys, names, 'circle-stroke-color', ring, ['survey', 'both']);
   syncPoints('own-sightings', own, sightings, names, 'circle-color', dot, surveys ? ['sighting'] : ['sighting', 'both']);
+  // Where the leaves begin they stand for these squares, so both end there. Without the sightings there are no leaves, and the rings stay.
+  const leavesFrom = leaves && sightings ? d?.layers.leaves?.minzoom : null;
+  for (const id of ['own-surveys', 'own-sightings']) if (map.getLayer(id)) map.setLayerZoomRange(id, 0, leavesFrom ?? 24);
   syncWoods(d?.layers.woods, shown, surveys);
   // Commonest first, so rarer species end up on top.
   for (const [id, [s, key]] of wanted) {
