@@ -56,6 +56,10 @@ const TINTS = {
 let tint = recall('leaf-tint');
 if (!Object.hasOwn(TINTS, tint)) tint = 'status';
 const oneColour = (name = tint) => name === 'ink' ? (dark ? '#ececec' : '#262626') : name === 'soft' ? (dark ? '#8fb3d1' : '#41688a') : null;
+// How large the leaves are drawn: as large as they have room for, or smaller, to see more of the map.
+const LEAF_SIZES = { large: ['Large', 'Grandi'], small: ['Small', 'Piccole'] };
+let leafSize = recall('leaf-size');
+if (!Object.hasOwn(LEAF_SIZES, leafSize)) leafSize = 'large';
 const EUROPE = [-32, 27, 50, 72];
 const LANGS = ['it', 'en', 'de', 'fr', 'es'];
 const lang = LANGS.find(l => navigator.language.toLowerCase().startsWith(l)) ?? 'en';
@@ -111,6 +115,10 @@ bindParks({ map, Marker: maplibregl.Marker, Popup: maplibregl.Popup, el, lang })
     el('summary', { textContent: lang === 'it' ? 'Colore delle foglie' : 'Leaf colour' }),
     el('fieldset', { id: 'tints' }));
   tints.addEventListener('toggle', () => { if (tints.open) renderTints(); });
+  const sizes = el('details', {},
+    el('summary', { textContent: lang === 'it' ? 'Dimensione delle foglie' : 'Leaf size' }),
+    el('fieldset', { id: 'leaf-sizes' }));
+  sizes.addEventListener('toggle', () => { if (sizes.open) renderLeafSizes(); });
   const offline = el('button', { type: 'button', textContent: lang === 'it' ? 'Usa senza segnale' : 'Use without signal' });
   offline.addEventListener('click', () => {
     close();
@@ -118,7 +126,7 @@ bindParks({ map, Marker: maplibregl.Marker, Popup: maplibregl.Popup, el, lang })
   });
   const terms = el('button', { id: 'terms-open', type: 'button', textContent: lang === 'it' ? 'Termini e condizioni' : 'Terms and conditions' });
   const privacy = el('a', { href: '/privacy' + (lang === 'it' ? '#it' : ''), textContent: 'Privacy' });
-  menu.append(trigger, el('div', { className: 'map-menu-panel' }, follow, offline, countries, themes, tints, terms, privacy));
+  menu.append(trigger, el('div', { className: 'map-menu-panel' }, follow, offline, countries, themes, tints, sizes, terms, privacy));
   countries.addEventListener('toggle', () => {
     if (!countries.open) return;
     for (const option of $('country-options').querySelectorAll('button[data-area]')) {
@@ -256,9 +264,17 @@ function measureLeaves() {
   return changed;
 }
 const dense = ['interpolate', ['linear'], ['get', 'size'], 20, 0, 64, 1];
-const drawn = times => ['min', ['*', times, ['get', 'room']], ['+', leafRange[0], ['*', leafRange[1] - leafRange[0], dense]]];
-const drawnSize = ({ size, room, zoom }) => Math.min(room * 2 ** Math.max(0, map.getZoom() - zoom),
-  leafRange[0] + (Math.max(20, Math.min(64, size)) - 20) / 44 * (leafRange[1] - leafRange[0]));
+// Small leaves: their scale, and the size below which none is made smaller, as its shape could not be told. On the map of a genus the leaves are fewer,
+// and needles would be lost over woods of their own colour.
+const small = () => state.mode === 'genus' ? { scale: 0.7, least: 36 } : { scale: 0.55, least: 24 };
+const drawn = times => {
+  const full = ['min', ['*', times, ['get', 'room']], ['+', leafRange[0], ['*', leafRange[1] - leafRange[0], dense]]];
+  return leafSize === 'small' ? ['let', 'full', full, ['min', ['var', 'full'], ['max', small().least, ['*', small().scale, ['var', 'full']]]]] : full;
+};
+const drawnSize = ({ size, room, zoom }) => {
+  const full = Math.min(room * 2 ** Math.max(0, map.getZoom() - zoom), leafRange[0] + (Math.max(20, Math.min(64, size)) - 20) / 44 * (leafRange[1] - leafRange[0]));
+  return leafSize === 'small' ? Math.min(full, Math.max(small().least, small().scale * full)) : full;
+};
 const byZoom = make => ['interpolate', ['exponential', 2], ['zoom'], ...[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].flatMap(z => [z, make(['^', 2, ['-', z, ['get', 'zoom']]])])];
 // Pictures of several sizes, as one that is scaled down a lot looks ragged. A leaf keeps its picture while it grows. Tiles end at zoom 14, so those
 // leaves grow for longer.
@@ -412,6 +428,14 @@ function renderTints() {
   }), el('p', { textContent: it ? 'Sulle mappe di tutti gli alberi. Quelle di un genere hanno un colore per specie.'
     : 'On maps of all trees. Maps of one genus keep a colour for each species.' }));
   if (focused) box.querySelector(':checked')?.focus({ preventScroll: true });
+}
+
+function renderLeafSizes() {
+  const box = $('leaf-sizes'), it = lang === 'it' ? 1 : 0;
+  box.replaceChildren(...Object.entries(LEAF_SIZES).map(([key, names]) => {
+    const choose = () => { leafSize = key; remember('leaf-size', key); syncMap(); };
+    return el('label', {}, el('input', { type: 'radio', name: 'leaf-size', value: key, checked: key === leafSize, onchange: choose }), names[it]);
+  }), el('p', { textContent: it ? 'Con le foglie piccole si vede di più la mappa. Gli alberi mostrati sono gli stessi.' : 'Small leaves leave more of the map in view. The trees shown are the same.' }));
 }
 
 // ---- data ----------------------------------------------------------------
@@ -734,7 +758,7 @@ function leafAt({ x, y }) {
   // Leaves of one species and size in a tile come as a single feature with several points: the nearest is meant.
   const nearest = found => found.flatMap(({ properties: { species: name, ...sizes }, geometry: { type, coordinates } }) =>
     (type === 'Point' ? [coordinates] : coordinates).map(at => ({ name, size: drawnSize(sizes), at }))).sort((a, b) => off(a.at) - off(b.at))[0];
-  const reach = 12;
+  const reach = leafSize === 'small' ? 18 : 12;
   return nearest(map.queryRenderedFeatures([x, y], { layers }).slice(0, 1))
     ?? nearest(map.queryRenderedFeatures([[x - reach, y - reach], [x + reach, y + reach]], { layers })) ?? null;
 }
